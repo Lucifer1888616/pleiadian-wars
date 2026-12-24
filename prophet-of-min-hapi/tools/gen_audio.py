@@ -214,6 +214,18 @@ def act_five():
     ], drums="k.s.k.ss", echo=0.25))
 
 
+def act_six():
+    """Act VI: the title hymn's mode, now moving forward in D."""
+    write("finale", song(126, 16, [
+        ("bass", 0.42, "D2:2 D2:2 A2:2 D2:2 Eb2:2 D2:2 A2:2 F#2:2 C2:2 C2:2 G2:2 C2:2 Eb2:2 Eb2:2 Bb2:2 G2:2 "
+                       "G1:2 G2:2 D2:2 G2:2 Bb1:2 Bb2:2 F2:2 Bb2:2 C2:2 C3:2 G2:2 C3:2 D2:2 D3:2 A2:2 F#2:2"),
+        ("brass", 0.28, "D4:4 F#4:4 A4:6 Bb4:2 A4:4 G4:4 F#4:4 Eb4:4 G4:4 C5:4 Bb4:6 A4:2 G4:8 A4:8 "
+                        "Bb4:4 D5:4 G5:6 F5:2 D5:8 Bb4:8 C5:4 Eb5:4 G5:8 F#5:8 A5:4 D5:4"),
+        ("harp", 0.14, "D5:1 A4:1 F#4:1 A4:1"),
+        ("pad", 0.14, "D3+A3:32 C3+G3:16 Eb3+Bb3:16 G2+D3:32 C3+G3:16 D3+F#3:16"),
+    ], drums="k.hsk.hsk.hskkss", echo=0.22))
+
+
 def sweep(f0, f1, dur, index=2.0, ratio=1.0, decay=10.0):
     t = np.arange(int(dur * SR)) / SR
     f = f0 * (f1 / f0) ** (t / dur)
@@ -257,4 +269,5 @@ if __name__ == "__main__":
     act_three()
     act_four()
     act_five()
+    act_six()
     print("audio written to", os.path.normpath(OUT))

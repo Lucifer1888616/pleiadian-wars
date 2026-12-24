@@ -35,6 +35,8 @@ var lines: Array = []
 var line := 0
 var typed := 0.0
 var after_lines := ""
+var part := 0                 # stage of a mission in several parts
+var carried := {}             # results from the earlier parts
 var crt: ColorRect
 
 
@@ -90,6 +92,8 @@ func _goto(s: String) -> void:
 			audio.play_music("title")
 		"briefing", "outro", "ending":
 			audio.play_music("temple")
+		"tableau", "credits":
+			audio.play_music("title")
 
 
 func _show_lines(kind: String, list: Array, then: String) -> void:
@@ -104,15 +108,34 @@ func _built(id: int) -> bool:
 	return missions.has(id)
 
 
+## The current mission, with the current part's layout laid over it.
+func _data() -> Dictionary:
+	var d: Dictionary = missions[mission_id].duplicate()
+	if d.has("parts"):
+		d.merge(d.parts[part], true)
+	return d
+
+
+func _parts() -> int:
+	return missions[mission_id].get("parts", [null]).size()
+
+
 func _start_mission() -> void:
-	_show_lines("briefing", missions[mission_id].briefing, "game")
+	part = 0
+	carried = {}
+	_show_lines("briefing", _data().briefing, "game")
 
 
 func _start_stage() -> void:
 	world = World.new()
-	world.setup(missions[mission_id], picks.slice(0, player_count), randi())
+	var data := _data()
+	var heroes: Array = picks.slice(0, player_count)
+	# Alone, each part of a split operation belongs to its own disciple.
+	if data.has("parts") and player_count == 1:
+		heroes = [data.character]
+	world.setup(data, heroes, randi())
 	_goto("game")
-	audio.play_music(missions[mission_id].get("music", "mission"))
+	audio.play_music(data.get("music", "mission"))
 	message = "MISSION %d - %s" % [mission_id, missions[mission_id].title]
 	message_t = 3.0
 	if missions[mission_id].has("tag"):
@@ -256,13 +279,21 @@ func _update_screen(hit: Dictionary, dt: float) -> void:
 		"results":
 			if hit.has("ok") and t > 1.0:
 				audio.sfx("select")
-				if mission_id % 5 == 0:
+				if mission_id == 30:
+					_show_lines("ending", missions[30].epilogue, "tableau")
+				elif mission_id % 5 == 0:
 					_goto("act_end")
 				else:
 					_next_mission()
 		"act_end":
 			if hit.has("ok") and t > 0.5:
 				_next_mission()
+		"tableau":
+			if hit.has("ok") and t > 3.0:
+				_goto("credits")
+		"credits":
+			if hit.has("ok") and t > 1.0:
+				_goto("menu")
 
 
 func _next_mission() -> void:
@@ -307,6 +338,8 @@ func _finish_lines() -> void:
 			_start_stage()
 		"results":
 			_goto("results")
+		"tableau":
+			_goto("tableau")
 
 
 func _update_game(hit: Dictionary, dt: float) -> void:
@@ -341,6 +374,18 @@ func _update_game(hit: Dictionary, dt: float) -> void:
 			"shake": shake = maxf(shake, e.value)
 	world.events.clear()
 	if world.phase == "cleared" and world.cleared_time > 3.0:
+		for k in carried:
+			if k == "time":
+				world.time += carried[k]
+			else:
+				world.stats[k] += carried[k]
+		carried = {}
+		if part < _parts() - 1:
+			carried = world.stats.duplicate()
+			carried.time = world.time
+			part += 1
+			_show_lines("briefing", _data().briefing, "game")
+			return
 		save.unlocked = maxi(int(save.unlocked), mission_id + 1)
 		var key := str(mission_id)
 		save.best[key] = maxi(int(save.best.get(key, 0)), world.stats.score)
@@ -358,7 +403,9 @@ func _draw() -> void:
 		"help": _draw_help()
 		"missions": _draw_missions()
 		"select": _draw_select()
-		"briefing", "outro": _draw_lines()
+		"briefing", "outro", "ending": _draw_lines()
+		"tableau": _draw_tableau()
+		"credits": _draw_credits()
 		"game": _draw_game()
 		"results": _draw_results()
 		"act_end": _draw_act_end()
@@ -477,16 +524,18 @@ func _draw_select() -> void:
 
 func _draw_lines() -> void:
 	var who: String = lines[line][0]
-	var m: Dictionary = missions[mission_id]
+	var m: Dictionary = _data()
 	draw_texture(A.tex("bg/far_temple"), Vector2(0, 0))
 	if screen == "outro" or mission_id == 1:
 		for k in 2:
 			draw_texture(A.tex("bg/wall_temple"), Vector2(k * 256, 16), Color(0.55, 0.55, 0.65))
 	if who == "minhapi":
 		_goddess(Vector2(88, 6))
+	elif who == "narrator":
+		draw_texture_rect(A.tex("ui/emblem"), Rect2(96, 24, 128, 128), false)
 	else:
-		var idx: int = {"moshe": 0, "jacob": 1, "sean": 2, "commander": 3, "zhakareth": 4, "pale": 5, "khyrr": 6, "aion": 7, "interrogator": 8, "counterfeit": 9, "impostor": 10, "seraph": 11, "warmaster": 12}[who]
-		draw_rect(Rect2(110, 40, 100, 116), A.RED if who in ["commander", "zhakareth", "khyrr", "interrogator", "counterfeit", "impostor", "seraph", "warmaster"] else A.JADE)
+		var idx: int = {"moshe": 0, "jacob": 1, "sean": 2, "commander": 3, "zhakareth": 4, "pale": 5, "khyrr": 6, "aion": 7, "interrogator": 8, "counterfeit": 9, "impostor": 10, "seraph": 11, "warmaster": 12, "nekhar": 13}[who]
+		draw_rect(Rect2(110, 40, 100, 116), A.RED if who in ["commander", "zhakareth", "khyrr", "interrogator", "counterfeit", "impostor", "seraph", "warmaster", "nekhar"] else A.JADE)
 		draw_texture_rect_region(A.tex("ui/portraits"), Rect2(112, 42, 96, 112), Rect2(idx * 48, 0, 48, 56))
 	draw_rect(Rect2(4, 160, 312, 60), Color(0, 0, 0, 0.88))
 	draw_rect(Rect2(4, 160, 312, 60), A.GOLD, false, 1.0)
@@ -494,8 +543,9 @@ func _draw_lines() -> void:
 		"commander": "IMPERIAL COMMANDER", "zhakareth": "HIGH INQUISITOR ZHA'KARETH",
 		"pale": "THE PALE ARCHITECT", "khyrr": "ARCHITECT KHYRR'ZETH",
 		"aion": "AION-7", "interrogator": "SOVEREIGN INTERROGATOR", "counterfeit": "THE COUNTERFEIT PROPHET",
-		"impostor": "THE EMERALD IMPOSTOR", "seraph": "THE FALSE SERAPH", "warmaster": "THE ETERNAL WARMASTER"}
-	A.text(self, Vector2(12, 165), names[who], A.RED if who in ["commander", "zhakareth", "khyrr", "interrogator", "counterfeit", "impostor", "seraph", "warmaster"] else A.JADE)
+		"impostor": "THE EMERALD IMPOSTOR", "seraph": "THE FALSE SERAPH", "warmaster": "THE ETERNAL WARMASTER",
+		"nekhar": "NEKHAR-6, GOD OF PERPETUITY", "narrator": ""}
+	A.text(self, Vector2(12, 165), names[who], A.RED if who in ["commander", "zhakareth", "khyrr", "interrogator", "counterfeit", "impostor", "seraph", "warmaster", "nekhar"] else A.JADE)
 	var shown := 0
 	var wrapped := A.wrap(lines[line][1], 49)
 	for i in wrapped.size():
@@ -560,6 +610,40 @@ static func optional_done(m: Dictionary, w) -> Array:
 		else:
 			out.append(w.rescued() == w.captives.size())
 	return out
+
+
+## The three disciples before Min-Hapi as seven stars light the Emerald Realm.
+func _draw_tableau() -> void:
+	draw_texture(A.tex("bg/far_current"), Vector2.ZERO)
+	for k in 7:
+		var lit := clampf(t * 2.2 - k, 0.0, 1.0)
+		if lit <= 0.0:
+			continue
+		var at := Vector2(34 + k * 42, 34 - sin(k / 6.0 * PI) * 20.0).round()
+		var glow := 3.0 + sin(t * 3.0 + k) * 1.0
+		draw_line(at, at + Vector2(0, 170), Color(1.0, 0.95, 0.6, 0.07 * lit), 6.0)
+		for d in [Vector2(1, 0), Vector2(0, 1)]:
+			draw_line(at - d * glow * 2.0 * lit, at + d * glow * 2.0 * lit, Color(1, 1, 0.75, lit), 1.0)
+		draw_circle(at, 2.0 * lit, Color(1, 1, 1, lit))
+	_goddess(Vector2(88, 24))
+	draw_rect(Rect2(0, 190, 320, 34), Color(0.0, 0.14, 0.14, 0.9))
+	View.frame(self, "moshe", "idle%d" % (int(t * 2) % 2), Vector2(160, 214), 1)
+	View.frame(self, "jacob", "idle0", Vector2(96, 214), 1)
+	View.frame(self, "sean", "idle0", Vector2(226, 214), -1)
+	if t > 3.0:
+		A.text(self, Vector2(160, 215), "ENTER", A.GOLD, 1)
+
+
+func _draw_credits() -> void:
+	_backdrop(0.7)
+	draw_texture(A.tex("ui/emblem"), Vector2(128, 6))
+	var rows := [["THE PLEIADIAN WARS", A.GOLD], ["PROPHET OF MIN-HAPI", A.JADE], ["", A.DIM],
+		["BASED ON THE PLEIADIAN WARS:", A.WHITE], ["THE BLACK CUBE OF MARS, VOLUMES 1-3", A.WHITE],
+		["BY THE LOGOS / MOSHE REED", A.GOLD], ["STORY MATERIAL: CC BY-SA 4.0", A.DIM], ["", A.DIM],
+		["CODE, ART AND MUSIC: MIT", A.DIM], ["", A.DIM], ["THE WATERS FLOW FREELY.", A.JADE]]
+	for i in rows.size():
+		A.text(self, Vector2(160, 76 + i * 12), rows[i][0], rows[i][1], 1)
+	A.text(self, Vector2(160, 212), "ENTER RETURNS TO THE MENU", A.WHITE, 1)
 
 
 func _draw_act_end() -> void:

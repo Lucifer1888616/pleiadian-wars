@@ -18,7 +18,7 @@ func inputs(w, p: Dictionary) -> Dictionary:
 			out["down"] = true
 		return out
 	var job := _job(w, p)
-	if job != "" and p.hero != job and not p.reserve.is_empty() and p.reserve.hp > 0 and p.grounded:
+	if job != "" and p.hero != job and p.reserve.any(func(r): return r.hero == job and r.hp > 0) and p.grounded:
 		if tick % 10 == 0:
 			out["swap"] = true
 			return out

@@ -1,0 +1,205 @@
+{
+ "title": "THE GOD OF PERPETUITY",
+ "place": "THE CENTRAL ARTIFICIAL UNIVERSE",
+ "theme": "throne",
+ "character": "moshe",
+ "blessed": true,
+ "length": 2080,
+ "ledges": [
+  [
+   220,
+   560
+  ],
+  [
+   700,
+   1040
+  ],
+  [
+   1180,
+   1500
+  ],
+  [
+   1776,
+   1864
+  ],
+  [
+   1976,
+   2064
+  ]
+ ],
+ "doors": [
+  {
+   "x": 130,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 620,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 880,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1140,
+   "floor": 0,
+   "type": "dual"
+  },
+  {
+   "x": 1340,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 1660,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   440,
+   0
+  ],
+  [
+   960,
+   0
+  ],
+  [
+   1420,
+   0
+  ]
+ ],
+ "hazards": [
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 760,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 1260,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.9,
+   "link": -1
+  }
+ ],
+ "enemies": [
+  [
+   660,
+   0,
+   "enforcer"
+  ],
+  [
+   1400,
+   0,
+   "enforcer"
+  ],
+  [
+   420,
+   0,
+   "priest"
+  ],
+  [
+   1060,
+   0,
+   "priest"
+  ],
+  [
+   860,
+   1,
+   "priest"
+  ],
+  [
+   1300,
+   1,
+   "priest"
+  ],
+  [
+   900,
+   0,
+   "cherub"
+  ],
+  [
+   1540,
+   0,
+   "cherub"
+  ]
+ ],
+ "checkpoints": [
+  640,
+  1200
+ ],
+ "require": {},
+ "gate_text": "APPROACH THE THRONE",
+ "boss": {
+  "kind": "nekhar",
+  "name": "NEKHAR-6, GOD OF PERPETUITY",
+  "short": "NEKHAR-6",
+  "hp": 90
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "nekhar",
+   "I have no wish to fight you. I have measured what you want, and I can give it."
+  ],
+  [
+   "nekhar",
+   "Unlimited power. Every inhabited world, bowing to Min-Hapi. No doubt. No apostasy. No loss. Forever."
+  ],
+  [
+   "moshe",
+   "You would make her what you are."
+  ],
+  [
+   "nekhar",
+   "I would make her permanent."
+  ],
+  [
+   "moshe",
+   "I was commissioned to open what was closed. Compulsory submission is one more locked door. No."
+  ],
+  [
+   "nekhar",
+   "Then you will be preserved without your consent."
+  ]
+ ],
+ "outro": [
+  [
+   "nekhar",
+   "If I cease... who maintains the worlds?"
+  ],
+  [
+   "moshe",
+   "That is the next thing we do."
+  ],
+  [
+   "aion",
+   "Warning. The enclosures are failing together. Those inside will fail with them."
+  ],
+  [
+   "minhapi",
+   "Go. Keep the worlds. Break only the bars."
+  ]
+ ],
+ "id": 29,
+ "music": "finale"
+}

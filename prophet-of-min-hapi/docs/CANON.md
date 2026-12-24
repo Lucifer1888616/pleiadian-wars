@@ -39,6 +39,8 @@ None of the following appears in the three volumes.
 | Project PERPETUUM | Brief; loosely echoes the books' Perpetuity Program |
 | NEKHAR-6 | Brief; "derived from the sovereign architecture of Samael" |
 | Mission and boss names, including Zha'Kareth, Dra'Khor, Varkon Rex, Khyrr'Zeth, TITAN-12 | Brief |
+| Act VI: the Sevenfold Path trials and their seven names, the cores, the Executors, NEKHAR-6's offer and the Last Sovereign Directive | Written for the game from the brief |
+| Closing words of Min-Hapi and Moshe | Taken word for word from the brief |
 | Act V: the artificial Egypt, the Emerald Impostor, the False Seraph, the recursive battlefield, the Eternal Warmaster and the Sixfold Destroyer | Written for the game around the Terran Enclosure and the Six Faces. The Destroyer's six phases are named for the Faces |
 | Act IV: AION-7's lines and altered memory as staged here, TITAN-12, the Mnemonic Engine, the capture of the prophet and the Counterfeit Prophet | Written for the game |
 | Act III stages, the Pale Architect's lines and remorse as staged here, Khyrr'Zeth's speech | Written for the game. The books' Mantid director Xyrrh'Ka does not appear |

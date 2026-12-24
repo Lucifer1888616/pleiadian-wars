@@ -1,0 +1,318 @@
+{
+ "title": "THE OPEN CURRENT",
+ "place": "THE COLLAPSING WORLDS",
+ "theme": "current",
+ "character": "moshe",
+ "blessed": true,
+ "tag": [
+  "moshe",
+  "jacob",
+  "sean"
+ ],
+ "roster": [
+  "moshe"
+ ],
+ "collapse": 100.0,
+ "length": 2880,
+ "ledges": [
+  [
+   220,
+   560
+  ],
+  [
+   700,
+   1060
+  ],
+  [
+   1200,
+   1540
+  ],
+  [
+   1680,
+   2040
+  ],
+  [
+   2180,
+   2440
+  ],
+  [
+   2576,
+   2664
+  ],
+  [
+   2776,
+   2864
+  ]
+ ],
+ "doors": [
+  {
+   "x": 130,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 620,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 880,
+   "floor": 1,
+   "type": "rifle"
+  },
+  {
+   "x": 1120,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 1360,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1600,
+   "floor": 0,
+   "type": "dual"
+  },
+  {
+   "x": 1860,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2100,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 2360,
+   "floor": 0,
+   "type": "rifle"
+  }
+ ],
+ "crates": [
+  [
+   420,
+   0
+  ],
+  [
+   960,
+   0
+  ],
+  [
+   1440,
+   0
+  ],
+  [
+   1940,
+   0
+  ]
+ ],
+ "captives": [
+  [
+   500,
+   1
+  ],
+  [
+   1300,
+   1
+  ],
+  [
+   1760,
+   0
+  ],
+  [
+   2300,
+   1
+  ]
+ ],
+ "captive_name": "WORLD-DWELLER",
+ "captive_short": "DWELLERS",
+ "terminals": [
+  [
+   960,
+   1
+  ],
+  [
+   1520,
+   0,
+   "sean"
+  ],
+  [
+   1980,
+   1
+  ]
+ ],
+ "terminal_name": "WORLD STABILIZED",
+ "terminal_short": "STABILIZERS",
+ "pylons": [
+  [
+   780,
+   0
+  ],
+  [
+   2620,
+   0,
+   "projector"
+  ],
+  [
+   2722,
+   0,
+   "projector"
+  ],
+  [
+   2820,
+   1,
+   "projector"
+  ]
+ ],
+ "projector_title": "CAPTIVITY ANCHOR RELEASED",
+ "require": {
+  "terminals": 3,
+  "pylons": 1
+ },
+ "gate_text": "ANSWER THE LAST DIRECTIVE",
+ "enemies": [
+  [
+   440,
+   0,
+   "crawler"
+  ],
+  [
+   1100,
+   0,
+   "crawler"
+  ],
+  [
+   1700,
+   0,
+   "crawler"
+  ],
+  [
+   660,
+   0,
+   "sentry"
+  ],
+  [
+   1400,
+   0,
+   "sentry"
+  ],
+  [
+   2200,
+   0,
+   "sentry"
+  ],
+  [
+   840,
+   1,
+   "sentry"
+  ],
+  [
+   1800,
+   1,
+   "sentry"
+  ],
+  [
+   1240,
+   0,
+   "vessel"
+  ],
+  [
+   1040,
+   0,
+   "drone"
+  ],
+  [
+   2060,
+   0,
+   "drone"
+  ]
+ ],
+ "checkpoints": [
+  840,
+  1580,
+  2260
+ ],
+ "boss": {
+  "kind": "directive",
+  "name": "THE LAST SOVEREIGN DIRECTIVE",
+  "short": "DIRECTIVE",
+  "hp": 84
+ },
+ "optional": [
+  "CARRY ALL FOUR DWELLERS THROUGH",
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "aion",
+   "The worlds will hold only while stabilized. The captivity and the foundations are tangled."
+  ],
+  [
+   "sean",
+   "Then we untangle. My consoles, Jacob's pylon, and three of us to trade between."
+  ],
+  [
+   "moshe",
+   "Liberate the people. Keep their homes."
+  ]
+ ],
+ "outro": [
+  [
+   "aion",
+   "The directive has no recipient. The worlds remain."
+  ],
+  [
+   "jacob",
+   "The people are standing in their doorways."
+  ],
+  [
+   "sean",
+   "Looking out."
+  ],
+  [
+   "moshe",
+   "Let them take as long as they like."
+  ]
+ ],
+ "epilogue": [
+  [
+   "narrator",
+   "The liberated civilizations chose, each in its own time, whether to know the Emerald Realm and the Pleiadian Commonwealth. Many sent envoys. Some sent only greetings."
+  ],
+  [
+   "minhapi",
+   "Moshe Reed, remain my prophet and representative, for as long as you freely will it."
+  ],
+  [
+   "minhapi",
+   "Sir Jacob, guard the liberated sanctuaries. Guard their doors so that they open from within."
+  ],
+  [
+   "minhapi",
+   "Master Sean, build your house of resonance. Keep the sacred teachings, and keep the questions with them."
+  ],
+  [
+   "narrator",
+   "The Sevenfold Resistance did not disband. Remnants of Project PERPETUUM were still out there, and someone was still waiting inside them."
+  ],
+  [
+   "minhapi",
+   "My prophet, my knight and my master of the sacred current, you have defended my realm without becoming servants of domination. Let the waters flow freely between the worlds."
+  ],
+  [
+   "moshe",
+   "We remain your servants, O Min-Hapi, not through chains of necessity, but through the freedom of our devotion."
+  ]
+ ],
+ "id": 30,
+ "music": "finale"
+}

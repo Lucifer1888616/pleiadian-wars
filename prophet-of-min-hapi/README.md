@@ -51,9 +51,9 @@ special `;` technique, player 3 T F G H with R Y U 5. Pads are assigned in order
 | Act III, Missions 11–15: The Architects of Captivity | Playable |
 | Act IV, Missions 16–20: The Machine Dominion | Playable |
 | Act V, Missions 21–25: The War of Artificial Worlds | Playable |
+| Act VI, Missions 26–30: The Prophet's Final Commission, and the ending | Playable |
 | Moshe, Jacob, Sean | Playable |
 | Local co-op for 2–3 | Playable |
-| Missions 26–30 (Act VI) | Listed in Mission Select as *planned* |
 | Online co-op | Not started |
 
 Each mission has its own boss and backdrop. Act II adds timed security beams
@@ -65,11 +65,14 @@ mission: swap between Jacob and Sean with **Q** or **Tab** (pad **Back**;
 B for arrow-key players). Only Jacob breaks pylons; only Sean opens his locks.
 Act V adds obelisks that suppress your special, projectors that shield a boss,
 a paradise that lulls you to a standstill (**jump** to wake), and a war whose
-soldiers fight each other until you light the ceasefire beacons.
+soldiers fight each other until you light the ceasefire beacons. Act VI adds the
+final equipment, six sovereignty cores, an operation played in three parts, and a
+collapsing world where all three disciples tag in turn.
 
 Simplifications to revisit: every stage is built on a ground floor and an upper
-walk, music is shared within an act, and all bosses share one set of attack
-building blocks. The optional
+walk, music is shared within an act, all bosses share one set of attack building
+blocks, and story scenes are portraits with dialogue rather than illustrated
+cutscenes. The optional
 objectives are recorded on the results screen only. Balance has been checked by
 an automated player, not yet by people.
 

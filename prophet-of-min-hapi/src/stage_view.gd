@@ -427,12 +427,16 @@ static func draw_hud(c: CanvasItem, w) -> void:
 		c.draw_rect(Rect2(x + 3, 20, 54 * p.energy / 100.0, 4), A.GOLD if p.energy >= 60 else Color("b69224"))
 		var ammo := "RFL %d" % p.rifle if p.rifle > 0 else ("%s %d" % ["TWN" if p.dual > 0 else "PST", p.pistol] if p.pistol > 0 else "BLADE")
 		if n == 1:
-			A.text(c, Vector2(64, 12), ammo, A.WHITE)
+			A.text(c, Vector2(maxi(64, 9 + p.max_hp * 6), 12), ammo, A.WHITE)
 		else:
 			A.text(c, Vector2(x + width - 4, 17), ammo, A.WHITE, 2)
 	for p in w.players:
 		if not p.reserve.is_empty():
-			A.text(c, Vector2(120, 3) if n == 1 else Vector2(p.index * width + 3, 48), "TAG: %s %d" % [p.reserve.hero, p.reserve.hp], A.DIM)
+			var waiting: Array = p.reserve.map(func(r): return "%s %d" % [r.hero, r.hp])
+			A.text(c, Vector2(108, 3) if n == 1 else Vector2(p.index * width + 3, 48), " ".join(waiting), A.DIM)
+	if w.mission.has("collapse") and w.phase == "advance":
+		c.draw_rect(Rect2(59, 39, 202, 6), Color.BLACK)
+		c.draw_rect(Rect2(60, 40, 2.0 * w.integrity, 4), A.JADE if w.integrity > 35.0 else A.RED)
 	if n == 1:
 		A.text(c, Vector2(316, 3), "%06d" % w.stats.score, A.GOLD, 2)
 		A.text(c, Vector2(316, 14), "%d:%02d" % [int(w.time) / 60, int(w.time) % 60], A.DIM, 2)

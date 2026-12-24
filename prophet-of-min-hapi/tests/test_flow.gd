@@ -76,5 +76,36 @@ func _run() -> void:
 		key(k, false)
 	for i in 3:
 		check(main.world.players[i].x > before[i] + 10, "player %d moves" % (i + 1))
+	# A three-part mission moves from disciple to disciple.
+	main.player_count = 1
+	main.mission_id = 28
+	main._choose_disciples()
+	await wait(20)
+	await tap(KEY_ESCAPE)
+	for i in 3:
+		check(main.screen == "game" and main.world.players[0].hero == ["moshe", "jacob", "sean"][i],
+			"part %d is played by its disciple (%s)" % [i + 1, main.screen])
+		main.world.phase = "cleared"
+		main.world.cleared_time = 9.0
+		await wait(10)
+		if i < 2:
+			check(main.screen == "briefing", "then the next part is briefed")
+			await tap(KEY_ESCAPE)
+	check(main.screen == "outro", "the last part ends the mission (%s)" % main.screen)
+
+	# The last mission leads to the ending, the seven stars and the credits.
+	main.mission_id = 30
+	main._goto("results")
+	await wait(90)
+	await tap(KEY_ENTER)
+	check(main.screen == "ending", "results lead to the ending (%s)" % main.screen)
+	await tap(KEY_ESCAPE)
+	check(main.screen == "tableau", "then the tableau (%s)" % main.screen)
+	await wait(200)
+	await tap(KEY_ENTER)
+	check(main.screen == "credits", "then the credits (%s)" % main.screen)
+	await wait(90)
+	await tap(KEY_ENTER)
+	check(main.screen == "menu", "and back to the menu (%s)" % main.screen)
 	print("flow failures: ", failures)
 	quit(1 if failures > 0 else 0)

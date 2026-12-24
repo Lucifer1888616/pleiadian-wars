@@ -39,6 +39,7 @@ var trail: Array = []         # where the lead disciple has been (memory echo)
 var echo_wait := 0.0
 var lulls: Array = []         # [x0, x1, floor]: comfort that asks you to stay
 var truce := false            # the ceasefire has taken hold
+var integrity := 100.0        # a collapsing world, held together by stabilizers
 var pending: Array = []        # enemies not yet on screen
 var boss = null
 var cam := 0.0
@@ -112,16 +113,19 @@ func _fill_pending(from_x: float) -> void:
 
 func _new_player(index: int, hero: String, x: float) -> Dictionary:
 	var h: Dictionary = Data.HEROES[hero]
-	var reserve := {}
-	var tag: Array = mission.get("tag", [])
-	if tag.size() == 2:
-		var other: String = tag[1] if hero == tag[0] else tag[0]
-		var o: Dictionary = Data.HEROES[other]
-		reserve = {"hero": other, "hp": o.hp, "max_hp": o.hp, "pistol": o.pistol, "rifle": o.rifle, "dual": 0,
-			"energy": 60.0}
+	# The final equipment Min-Hapi grants after the siege.
+	var blessed: bool = mission.get("blessed", false)
+	var reserve: Array = []
+	for other in mission.get("tag", []):
+		if other != hero:
+			var o: Dictionary = Data.HEROES[other]
+			var hp: int = o.hp + (2 if blessed else 0)
+			reserve.append({"hero": other, "hp": hp, "max_hp": hp, "pistol": o.pistol,
+				"rifle": o.rifle + (30 if blessed else 0), "dual": 0, "energy": 100.0 if blessed else 60.0})
+	var bonus := 2 if blessed else 0
 	return {"lull": 0.0, "comfort": 0.0, "reserve": reserve, "swap_t": 0.0, "index": index, "hero": hero, "x": x, "y": GROUND, "vx": 0.0, "vy": 0.0, "face": 1,
-		"grounded": true, "drop": 0.0, "crouch": false, "hp": h.hp, "max_hp": h.hp,
-		"pistol": h.pistol, "rifle": h.rifle, "dual": 0, "energy": 60.0, "inv": 1.0, "cool": 0.0,
+		"grounded": true, "drop": 0.0, "crouch": false, "hp": h.hp + bonus, "max_hp": h.hp + bonus,
+		"pistol": h.pistol, "rifle": h.rifle + bonus * 15, "dual": 0, "energy": 100.0 if blessed else 60.0, "inv": 1.0, "cool": 0.0,
 		"shoot_t": 0.0, "melee_t": 0.0, "hurt_t": 0.0, "walk": 0.0, "door": -1, "door_t": 0.0,
 		"down": false, "revive": 0.0, "dead_t": 0.0, "resonance": 0.0, "bastion": 0.0, "shield": false,
 		"charge": 0.0, "camo": false, "regen": 0.0, "arm_t": 0.0, "prev": {}}
@@ -171,6 +175,7 @@ func step(inputs: Array, dt: float) -> void:
 	_step_objectives(dt)
 	_step_loops()
 	_step_truce()
+	_step_collapse(dt)
 	_step_phase(dt)
 	for f in fx:
 		f.t += dt
@@ -190,7 +195,7 @@ func _step_player(p: Dictionary, held: Dictionary, pressed: Dictionary, dt: floa
 	if p.down:
 		p.dead_t += dt
 		# A tag partner steps in for a fallen disciple.
-		if p.dead_t > 1.0 and not p.reserve.is_empty() and p.reserve.hp > 0:
+		if p.dead_t > 1.0 and next_partner(p) >= 0:
 			_tag(p)
 			p.down = false
 			p.inv = 2.0
@@ -222,7 +227,7 @@ func _step_player(p: Dictionary, held: Dictionary, pressed: Dictionary, dt: floa
 		p.energy = maxf(0.0, p.energy - 18.0 * dt)
 	controllable = _step_lull(p, pressed, dt) and controllable
 	if pressed.get("swap", false) and controllable and p.grounded and p.swap_t <= 0.0 \
-			and not p.reserve.is_empty() and p.reserve.hp > 0:
+			and next_partner(p) >= 0:
 		_tag(p)
 		h = Data.HEROES[p.hero]
 	var dir := 0
@@ -869,7 +874,7 @@ func _damage_target(e: Dictionary, dmg: int, p, melee := false) -> void:
 			boss.hp = boss.max_hp / 2
 			boss.blink = 1.2
 			boss.stun = 1.2
-			emit("msg", "THE RECURSION RAISES THE WARMASTER AGAIN")
+			emit("msg", Data.BOSSES[boss.kind].get("revive", "THE RECURSION RAISES THE WARMASTER AGAIN"))
 			sfx("special")
 			return
 		if boss.hp <= 0:
@@ -1064,6 +1069,7 @@ func _step_objectives(dt: float) -> void:
 			t.progress = maxf(0.0, t.progress - dt)
 		if t.progress >= 1.0:
 			t.on = true
+			integrity = minf(100.0, integrity + 40.0)
 			stats.score += 800
 			sfx("terminal")
 			emit("msg", "%s  %d/%d" % [mission.get("terminal_name", "WARD RESTORED"), terminals_on(), terminals.size()])
@@ -1089,6 +1095,18 @@ func _step_objectives(dt: float) -> void:
 				sfx("pickup")
 				pickups.remove_at(i)
 				break
+
+
+## Stabilizers buy time; if the world comes apart, start from the checkpoint.
+func _step_collapse(dt: float) -> void:
+	var seconds: float = float(mission.get("collapse", 0.0))
+	if seconds <= 0.0 or phase != "advance":
+		return
+	integrity = maxf(0.0, integrity - 100.0 / seconds * dt)
+	if integrity <= 0.0:
+		emit("msg", "THE WORLD COMES APART")
+		integrity = 100.0
+		_continue()
 
 
 ## With every beacon lit the recursion stops issuing orders.
@@ -1131,12 +1149,21 @@ func _step_loops() -> void:
 		return
 
 
+## Index of the next waiting disciple who can still fight, or -1.
+func next_partner(p: Dictionary) -> int:
+	for i in p.reserve.size():
+		if p.reserve[i].hp > 0:
+			return i
+	return -1
+
+
 func _tag(p: Dictionary) -> void:
+	var incoming: Dictionary = p.reserve.pop_at(next_partner(p))
 	var out := {}
 	for k in TAG_KEYS:
 		out[k] = p[k]
-		p[k] = p.reserve[k]
-	p.reserve = out
+		p[k] = incoming[k]
+	p.reserve.append(out)
 	p.swap_t = 0.8
 	p.camo = false
 	p.resonance = 0.0
@@ -1159,7 +1186,10 @@ func _hit_pylon(k: Dictionary, dmg: int, p: Dictionary) -> void:
 		stats.score += 800
 		sfx("boom")
 		fx.append({"kind": "boom", "x": k.x, "y": k.y - 20, "t": 0.0, "life": 0.45})
-		var title: String = {"jacob": "PYLON SHATTERED", "suppress": "OBELISK BROKEN", "projector": "PROJECTOR DESTROYED"}[k.kind]
+		var title: String = {"jacob": "PYLON SHATTERED", "suppress": "OBELISK BROKEN",
+			"projector": mission.get("projector_title", "PROJECTOR DESTROYED"), "core": "CORE SILENCED"}[k.kind]
+		if k.kind == "core":
+			title = "CORE OF %s SILENCED" % Data.FACES[mini(pylons.find(k), 5)][0]
 		emit("msg", title)
 
 
@@ -1232,7 +1262,8 @@ func objective_text() -> String:
 		"defense":
 			return "DEFEND THE ALTAR  WAVE %d/%d" % [wave + 1, mission.defense.size()]
 		"boss":
-			return "DEFEAT THE %s" % mission.boss.short
+			var target: String = mission.boss.short
+			return "DEFEAT %s" % target if target in ["NEKHAR-6", "TITAN-12", "VARKON REX"] else "DEFEAT THE %s" % target
 		"cleared":
 			return "MISSION COMPLETE"
 	var parts: Array = []
@@ -1552,6 +1583,7 @@ func _continue() -> void:
 	hazards = hazards.filter(func(h): return h.age < 0.0)
 	trail.clear()
 	echo_wait = 0.0
+	integrity = 100.0
 	boss = null
 	var was := phase
 	phase = "advance"

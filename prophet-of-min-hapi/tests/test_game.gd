@@ -42,14 +42,17 @@ func _init() -> void:
 	_act_three_rules()
 	_act_four_rules()
 	_act_five_rules()
-	for id in range(1, 26):
+	_act_six_rules()
+	for id in range(1, 31):
 		_playthrough(id, [mission(id).character], true)
 	_playthrough(1, ["moshe", "jacob", "sean"], true)
 	_playthrough(10, ["moshe", "jacob", "sean"], true)
 	_playthrough(14, ["moshe", "jacob", "sean"], true)
 	_playthrough(19, ["jacob", "sean"], true)
 	_playthrough(25, ["moshe", "jacob", "sean"], true)
-	for id in range(1, 26):
+	_playthrough(28, ["moshe", "jacob", "sean"], true)
+	_playthrough(30, ["moshe", "jacob", "sean"], true)
+	for id in range(1, 31):
 		_playthrough(id, [mission(id).character], false)
 	print("failures: ", failures)
 	quit(1 if failures > 0 else 0)
@@ -210,7 +213,7 @@ func _act_four_rules() -> void:
 	p.x = 40.0
 	p.hp = 7
 	run(w, 0.05, {"swap": true})
-	check(p.hero == "sean" and p.reserve.hero == "jacob" and p.reserve.hp == 7, "tagging swaps disciples")
+	check(p.hero == "sean" and p.reserve[0].hero == "jacob" and p.reserve[0].hp == 7, "tagging swaps disciples")
 	run(w, 1.0)
 	p.pistol = 0
 	run(w, 0.05, {"fire": true})
@@ -276,10 +279,43 @@ func _act_five_rules() -> void:
 	check(not w.boss.dead and w.boss.hp == 5, "the warmaster rises once")
 
 
+func _act_six_rules() -> void:
+	var w = lab(["moshe"], {"blessed": true, "tag": ["moshe", "jacob", "sean"]})
+	var p = w.players[0]
+	check(p.hp == 8 and p.energy == 100.0 and p.reserve.size() == 2, "the blessing and two partners")
+	var order: Array = [p.hero]
+	for i in 3:
+		run(w, 1.0)
+		run(w, 0.05, {"swap": true})
+		order.append(p.hero)
+	check(order == ["moshe", "jacob", "sean", "moshe"], "tagging cycles all three (%s)" % str(order))
+
+	w = lab(["moshe"], {"collapse": 2.0, "require": {"terminals": 1}, "terminals": [[900, 0]]})
+	run(w, 2.5)
+	check(w.stats.continues == 1 and w.integrity > 50.0, "a collapsed world restarts from the checkpoint")
+
+	w = lab(["moshe"], {"pylons": [[90, 0, "core"]], "require": {"pylons": 1}})
+	for i in 8:
+		run(w, 0.05, {"fire": true})
+		run(w, 0.5)
+	check(w.pylons_broken() == 1, "shots silence a core")
+
+
 ## god keeps the bot alive to prove the mission can be finished at all.
 func _playthrough(id: int, heroes: Array, god: bool) -> void:
+	var whole := mission(id)
+	for index in whole.get("parts", [{}]).size():
+		var m := whole.duplicate()
+		var team := heroes
+		if m.has("parts"):
+			m.merge(m.parts[index], true)
+			if team.size() == 1:
+				team = [m.character]
+		_play(id, m, team, god)
+
+
+func _play(id: int, m: Dictionary, heroes: Array, god: bool) -> void:
 	var w = World.new()
-	var m := mission(id)
 	w.setup(m, heroes, 3)
 	var bots: Array = []
 	for h in heroes:

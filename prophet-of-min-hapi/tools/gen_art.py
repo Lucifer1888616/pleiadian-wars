@@ -909,6 +909,89 @@ def act_five_props():
     outline(f).save(f"{ROOT}/sprites/projector.png")
 
 
+def hexagon_frames():
+    out = []
+    for i, a in enumerate(BOSS_ANIMS):
+        f = new(BW, BH)
+        d = ImageDraw.Draw(f)
+        drop = 14 if a == "dead0" else (2 if a in ("idle1", "walk1") else 0)
+        cx, cy = 48, 46 + drop
+
+        def hexa(r, turn=0):
+            return [(cx + r * math.cos(math.radians(k * 60 + turn)), cy + r * math.sin(math.radians(k * 60 + turn)))
+                    for k in range(6)]
+        d.polygon(hexa(38, i * 8), outline=md((182, 36, 36)))
+        d.polygon(hexa(31), fill=md((36, 36, 36)))
+        d.line(hexa(31)[3:] + [hexa(31)[0]], fill=md((146, 146, 146)), width=2)
+        for x, y in hexa(31):
+            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=md((182, 146, 36)))
+        d.polygon(hexa(18, 30), fill=md((73, 0, 36)))
+        eye = md((255, 255, 255)) if a in ("hurt", "shoot1") else md((255, 73, 36))
+        d.ellipse([cx - 9, cy - 9, cx + 9, cy + 9], fill=INK)
+        d.ellipse([cx - 5, cy - 5, cx + 5, cy + 5], fill=eye if a != "dead0" else md((73, 36, 36)))
+        out.append(outline(f))
+    return out
+
+
+def nekhar_frames():
+    """A throne-engine: a black cube for a head, six lamps, iron arms."""
+    out = []
+    for i, a in enumerate(BOSS_ANIMS):
+        f = new(BW, BH)
+        d = ImageDraw.Draw(f)
+        drop = 12 if a == "dead0" else (1 if a == "idle1" else 0)
+        iron, gold = md((73, 73, 109)), md((182, 146, 36))
+        d.polygon([(20, 84), (30, 46 + drop), (66, 46 + drop), (76, 84)], fill=iron)
+        d.line([(30, 47 + drop), (20, 83)], fill=shade(iron, 1.6), width=2)
+        for y in (58, 70):
+            d.line([(30, y), (66, y)], fill=gold, width=2)
+        arm = -12 if a in ("shoot0", "shoot1") else 0
+        for side in (-1, 1):
+            for k, dy in enumerate((0, 16)):
+                s = (48 + side * 16, 50 + k * 8 + drop)
+                e = (48 + side * 36, 40 + dy + drop + arm * (1 - k))
+                capsule(d, s, e, 4, iron)
+                d.ellipse([e[0] - 5, e[1] - 5, e[0] + 5, e[1] + 5], fill=gold)
+        d.polygon([(48, 2 + drop), (70, 14 + drop), (70, 38 + drop), (48, 50 + drop), (26, 38 + drop),
+                   (26, 14 + drop)], fill=INK, outline=md((219, 36, 36)))
+        d.line([(26, 14 + drop), (48, 26 + drop), (70, 14 + drop)], fill=md((146, 36, 36)))
+        d.line([(48, 26 + drop), (48, 49 + drop)], fill=md((146, 36, 36)))
+        for k, (x, y) in enumerate(((48, 8), (64, 18), (64, 34), (48, 42), (32, 34), (32, 18))):
+            lamp = md((255, 255, 255)) if a == "hurt" or (k + i) % 6 == 0 else md((255, 182, 0))
+            d.rectangle([x - 2, y - 2 + drop, x + 2, y + 2 + drop], fill=lamp if a != "dead0" else md((73, 36, 0)))
+        out.append(outline(f))
+    return out
+
+
+def directive_frames():
+    out = []
+    for i, a in enumerate(BOSS_ANIMS):
+        f = new(BW, BH)
+        d = ImageDraw.Draw(f)
+        drop = 12 if a == "dead0" else (2 if a in ("idle1", "walk1") else 0)
+        cx, cy = 48, 48 + drop
+        for r, col, turn in ((36, (146, 36, 182), 1), (28, (219, 73, 146), -1), (20, (255, 146, 73), 1)):
+            for k in range(3):
+                start = k * 120 + i * 17 * turn
+                d.arc([cx - r, cy - r, cx + r, cy + r], start, start + 80, fill=md(col), width=3)
+        core = md((255, 255, 255)) if a in ("hurt", "shoot1") else md((255, 219, 109))
+        d.polygon([(cx, cy - 14), (cx + 12, cy), (cx, cy + 14), (cx - 12, cy)], fill=md((36, 0, 73)))
+        d.polygon([(cx, cy - 8), (cx + 6, cy), (cx, cy + 8), (cx - 6, cy)], fill=core if a != "dead0" else INK)
+        out.append(outline(f))
+    return out
+
+
+def core_sprite():
+    f = new(20, 44)
+    d = ImageDraw.Draw(f)
+    d.polygon([(3, 43), (7, 30), (13, 30), (17, 43)], fill=md((73, 73, 73)))
+    d.polygon([(10, 6), (18, 11), (18, 24), (10, 30), (2, 24), (2, 11)], fill=md((36, 36, 36)))
+    d.line([(2, 11), (10, 6), (18, 11)], fill=md((182, 182, 182)))
+    d.ellipse([6, 13, 14, 22], fill=md((255, 36, 36)))
+    d.ellipse([8, 15, 11, 18], fill=md((255, 219, 182)))
+    outline(f).save(f"{ROOT}/sprites/core.png")
+
+
 def bosses():
     cmd = dict(STYLES["trooper"], suit=md((36, 36, 36)), pauldron=md((182, 0, 36)), trim=GOLD,
                helm=md((36, 36, 36)), glow=md((255, 36, 36)), bulk=1.2)
@@ -940,7 +1023,19 @@ def bosses():
                   glow=md((255, 36, 36)), cloak=md((36, 36, 146)), bulk=1.2, pauldron=GOLD)
     warmaster = dict(STYLES["trooper"], suit=md((109, 0, 0)), pauldron=GOLD, helm=md((36, 36, 36)), trim=GOLD,
                      glow=md((255, 219, 0)), cloak=md((73, 0, 0)), bulk=2.2)
-    table = {"archon": scaled_boss(archon, None, 1.6), "warmaster": scaled_boss(warmaster, commander_extra, 1.6),
+    keeper = dict(STYLES["priest"], suit=md((255, 255, 219)), helm=md((219, 182, 36)), headgear="helm",
+                  trim=md((0, 182, 146)), cloak=md((0, 146, 109)), glow=md((73, 255, 182)), bulk=0.8,
+                  pauldron=GOLD, weapon="pistol")
+    command = dict(STYLES["trooper"], suit=md((36, 36, 73)), pauldron=md((219, 36, 36)), helm=md((146, 0, 0)),
+                   trim=GOLD, cloak=md((36, 0, 0)), bulk=1.2)
+    walls = dict(STYLES["enforcer"], suit=md((73, 109, 73)), pauldron=md((146, 182, 146)), helm=md((36, 73, 36)),
+                 bulk=2.8)
+    dims = dict(STYLES["inquisitor"], suit=md((0, 73, 109)), helm=md((0, 109, 146)), cloak=md((36, 0, 109)),
+                glow=md((73, 255, 255)), trim=md((73, 219, 255)), bulk=0.4)
+    table = {"trialkeeper": scaled_boss(keeper, None, 1.6), "hexagon": hexagon_frames(),
+             "exec_command": scaled_boss(command, commander_extra), "exec_walls": scaled_boss(walls, None, 1.6),
+             "exec_dimension": scaled_boss(dims, None), "nekhar": nekhar_frames(), "directive": directive_frames(),
+             "archon": scaled_boss(archon, None, 1.6), "warmaster": scaled_boss(warmaster, commander_extra, 1.6),
              "impostor": impostor_frames(), "seraph": seraph_frames(), "destroyer": destroyer_frames(),
              "titan": scaled_boss(titan, None, 1.6), "interrogator": scaled_boss(interrogator, None),
              "counterfeit": scaled_boss(counterfeit, None, 1.15), "automaton": automaton_frames(),
@@ -1185,6 +1280,14 @@ THEMES = {
                         trim=md((146, 146, 109)), door=md((73, 73, 36)), floor=md((146, 109, 73))),
     "siege": dict(sky=[(0, 36, 36), (109, 36, 36), (255, 109, 36)], wall=md((146, 146, 109)),
                   trim=md((255, 182, 36)), door=md((0, 109, 73)), floor=md((182, 146, 109))),
+    "sanctuary": dict(sky=[(0, 73, 109), (73, 182, 182), (219, 255, 219)], wall=md((219, 219, 182)),
+                      trim=md((255, 219, 36)), door=md((0, 146, 109)), floor=md((219, 219, 182))),
+    "cube": dict(sky=[(0, 0, 0), (36, 0, 0), (73, 0, 36)], wall=md((73, 73, 73)),
+                 trim=md((219, 182, 36)), door=md((36, 36, 36)), floor=md((109, 73, 73))),
+    "throne": dict(sky=[(0, 0, 0), (73, 0, 36), (219, 73, 36)], wall=md((109, 73, 109)),
+                   trim=md((255, 182, 0)), door=md((73, 0, 36)), floor=md((146, 109, 146))),
+    "current": dict(sky=[(0, 0, 73), (0, 73, 109), (73, 219, 182)], wall=md((73, 146, 146)),
+                    trim=md((182, 255, 219)), door=md((36, 73, 146)), floor=md((109, 182, 182))),
 }
 
 
@@ -1423,6 +1526,34 @@ def far_layer(theme):
         for x, y in ((170, 56), (380, 40)):
             d.polygon([(x - 14, y - 9), (x + 14, y - 9), (x + 14, y + 9), (x - 14, y + 9)], fill=md((0, 0, 0)),
                       outline=md((255, 36, 36)))
+    elif theme in ("sanctuary", "current"):       # the Emerald Realm
+        for _ in range(80):
+            d.point((rnd.randrange(W), rnd.randrange(120)), fill=md((255, 255, 219)))
+        for x, hh, ww in ((40, 60, 100), (170, 84, 120), (330, 52, 90), (460, 90, 130)):
+            d.polygon([(x - ww // 2, 184), (x, 184 - hh), (x + ww // 2, 184)], fill=md((0, 109, 73)))
+            d.polygon([(x - 7, 184 - hh + 11), (x, 184 - hh), (x + 7, 184 - hh + 11)], fill=GOLD)
+        for x in range(20, W, 74):                # gardens
+            d.rectangle([x, 160, x + 3, 186], fill=md((109, 73, 36)))
+            for k in (-10, -5, 0, 5, 10):
+                d.line([(x + 1, 160), (x + 1 + k, 150 + abs(k) // 2)], fill=md((36, 182, 73)), width=2)
+        for y in range(186, H, 3):
+            d.line([(0, y), (W, y)], fill=md((0, 146, 146)))
+            for _ in range(22):
+                x = rnd.randrange(W)
+                d.line([(x, y + 1), (x + rnd.randrange(3, 14), y + 1)], fill=md((182, 255, 219)))
+    elif theme == "cube":
+        for x in range(30, W, 120):
+            y = rnd.randrange(24, 90)
+            d.polygon([(x, y), (x + 36, y - 18), (x + 72, y), (x + 72, y + 44), (x + 36, y + 64), (x, y + 44)],
+                      fill=md((36, 36, 36)), outline=md((182, 146, 36)))
+            d.line([(x, y), (x + 36, y + 20), (x + 72, y)], fill=md((182, 36, 36)))
+            d.line([(x + 36, y + 20), (x + 36, y + 63)], fill=md((182, 36, 36)))
+    elif theme == "throne":
+        for k in range(6):
+            a = math.radians(-180 + 18 + k * 29)
+            d.line([(256, 200), (256 + math.cos(a) * 330, 200 + math.sin(a) * 240)], fill=md((255, 146, 0)), width=5)
+        d.polygon([(256, 40), (316, 74), (316, 142), (256, 176), (196, 142), (196, 74)], fill=md((0, 0, 0)),
+                  outline=md((255, 36, 36)))
     else:
         d.ellipse([360, 16, 430, 86], fill=md((255, 219, 182)))
         d.arc([330, 36, 460, 70], 340, 200, fill=md((219, 146, 109)), width=3)
@@ -1517,6 +1648,12 @@ def wall_layer(theme):
                            (x + 28, y0 + 8), (x + 24, y1)]
                 cd.polygon(pts, fill=255)
                 d.line(pts + [pts[0]], fill=th["trim"], width=3)
+            elif theme == "cube":
+                cd.rectangle([x - 22, y0 + 8, x + 22, y1 - 10], fill=255)
+                d.rectangle([x - 25, y0 + 5, x + 25, y1 - 7], outline=th["trim"], width=3)
+            elif theme == "current":
+                cd.ellipse([x - 34, y0 - 2, x + 34, y1 + 2], fill=255)
+                d.arc([x - 37, y0 - 5, x + 37, y1 + 5], 160, 380, fill=th["trim"], width=3)
             elif theme in ("foundry", "orion"):
                 pts = [(x - 24, y0 + 14), (x - 12, y0), (x + 12, y0), (x + 24, y0 + 14), (x + 24, y1 - 10),
                        (x + 12, y1), (x - 12, y1), (x - 24, y1 - 10)]
@@ -1812,7 +1949,7 @@ def architect_bust(skin, eye, bg):
 
 
 def portraits():
-    sheet = new(48 * 13, 56)
+    sheet = new(48 * 14, 56)
     cmd = dict(STYLES["trooper"], suit=md((36, 36, 36)), pauldron=md((182, 0, 36)), trim=GOLD,
                helm=md((36, 36, 36)), glow=md((255, 36, 36)))
     for i, (st, bg) in enumerate(((STYLES["moshe"], md((0, 73, 73))), (STYLES["jacob"], md((0, 36, 73))),
@@ -1842,6 +1979,9 @@ def portraits():
     war = dict(STYLES["trooper"], suit=md((109, 0, 0)), pauldron=GOLD, helm=md((36, 36, 36)), trim=GOLD,
                glow=md((255, 219, 0)))
     sheet.paste(bust(war, md((73, 36, 0))), (48 * 12, 0))
+    bg = new(48, 56, md((36, 0, 0)))
+    bg.alpha_composite(nekhar_frames()[0].crop((24, 0, 72, 56)))
+    sheet.paste(bg, (48 * 13, 0))
     sheet.save(f"{ROOT}/ui/portraits.png")
 
 
@@ -1922,6 +2062,7 @@ def main():
     hatchling_and_vat()
     crawler_and_pylon()
     act_five_props()
+    core_sprite()
     props()
     for t in THEMES:
         far_layer(t)

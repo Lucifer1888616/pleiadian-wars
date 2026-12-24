@@ -787,6 +787,181 @@ M[25] = dict(
         ["minhapi", "Then rest, and afterwards receive what I have kept for you."],
     ])
 
+M[26] = dict(
+    title="THE BLESSING OF MIN-HAPI", place="THE SEVENFOLD PATH", theme="sanctuary", character="moshe",
+    length=3200,
+    ledges=[[200, 520], [660, 980], [1120, 1440], [1580, 1900], [2040, 2360], [2500, 2780], [2896, 2984],
+            [3096, 3184]],
+    doors=doors((130, 0, "plain"), (300, 1, "ammo"), (600, 0, "health"), (760, 1, "rifle"), (1040, 0, "health"),
+                (1280, 1, "dual"), (1520, 0, "ammo"), (1760, 1, "hidden"), (2000, 0, "health"),
+                (2200, 1, "ammo"), (2640, 0, "health")),
+    crates=[[420, 0], [900, 0], [1380, 0], [1960, 0], [2440, 0]],
+    terminals=[[420, 1], [860, 1], [1180, 0], [1380, 1], [1840, 1], [2280, 1], [2720, 1]],
+    terminal_name="TRIAL COMPLETE", terminal_short="TRIALS", require={"terminals": 7},
+    gate_text="MEET THE GUARDIAN",
+    hazards=[H("laser", 0, 1100, 1.0, 2.0), H("vent", 0, 1700, 1.0, 2.0, 0.6), H("laser", 0, 2460, 1.0, 2.0, 1.2)],
+    enemies=E("legionnaire", 0, 560, 1000, 2100) + E("drone", 0, 780, 1600, 2520) + E("acolyte", 0, 1320, 2340)
+            + E("enforcer", 0, 1900),
+    checkpoints=[860, 1500, 2160],
+    boss={"kind": "trialkeeper", "name": "GUARDIAN OF THE SEVEN TRIALS", "short": "GUARDIAN", "hp": 70},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["minhapi", "Before the last road, walk the seven stations of my house."],
+        ["minhapi", "Clarity, restraint, courage, compassion, truthfulness, patience, release. I do not ask you to be flawless."],
+        ["sean", "And the guardian at the end?"],
+        ["minhapi", "A ceremonial construct. It will not kill you. It will be quite thorough."],
+    ],
+    outro=[
+        ["minhapi", "Kneel if you wish. Stand if you wish. Receive what I have kept: strength for the knight, sight for the master."],
+        ["moshe", "And for me?"],
+        ["minhapi", "The same two, and the knowledge that they are with you."],
+    ])
+
+M[27] = dict(
+    title="FORTRESS BEYOND THE CUBE", place="THE CENTRAL DIMENSIONAL STRONGHOLD", theme="cube", character="moshe",
+    blessed=True, length=3360,
+    ledges=[[220, 560], [700, 1040], [1180, 1520], [1660, 2000], [2140, 2480], [2620, 2940], [3056, 3144],
+            [3256, 3344]],
+    doors=doors((130, 0, "plain"), (320, 1, "ammo"), (620, 0, "rifle"), (880, 1, "health"), (1100, 0, "ammo"),
+                (1340, 1, "dual"), (1600, 0, "health"), (1840, 1, "hidden"), (2080, 0, "rifle"),
+                (2320, 1, "ammo"), (2560, 0, "health"), (2840, 0, "dual")),
+    crates=[[420, 0], [960, 0], [1420, 0], [1940, 0], [2500, 0]],
+    pylons=[[500, 1, "core"], [980, 0, "core"], [1440, 1, "core"], [1960, 1, "core"], [2380, 0, "core"],
+            [2880, 1, "core"]],
+    pylon_short="CORES", require={"pylons": 6}, gate_text="FACE THE HEXAGONAL GUARDIAN",
+    hazards=[H("laser", 0, 760, 1.0, 1.8), H("vent", 0, 1240, 1.0, 1.8), H("laser", 0, 1720, 1.0, 1.8, 0.9),
+             H("vent", 0, 2200, 1.0, 1.8, 0.5), H("laser", 0, 2720, 1.0, 1.8, 0.3)],
+    enemies=E("enforcer", 0, 660, 1600, 2600) + E("sentry", 0, 440, 1140, 2060, 2900) + E("sentry", 1, 840, 2240)
+            + E("priest", 0, 900, 1880) + E("guard", 0, 1360, 2440) + E("turret", 1, 1300, 2760)
+            + E("drone", 0, 1040, 2140),
+    spawners=[{"door": 6, "type": "crawler", "count": 3, "every": 4}],
+    checkpoints=[860, 1640, 2420],
+    boss={"kind": "hexagon", "name": "THE HEXAGONAL GUARDIAN", "short": "GUARDIAN", "hp": 84},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["aion", "Six cores sustain sovereignty within the fortress. One for each Face."],
+        ["jacob", "Then six things are about to stop."],
+        ["aion", "I recommend that order be unimportant. It was important to the builders."],
+    ],
+    outro=[
+        ["aion", "No core asserts authority. The fortress is consulting itself and finding no one."],
+        ["sean", "Three control complexes are still issuing orders. They are far apart."],
+        ["moshe", "Then we part for an hour."],
+    ])
+
+
+def complex_part(who, theme, boss, briefing, **level):
+    base = dict(character=who, theme=theme, blessed=True, length=2080,
+                ledges=[[220, 560], [700, 1040], [1180, 1500], [1776, 1864], [1976, 2064]],
+                doors=doors((130, 0, "plain"), (320, 1, "ammo"), (620, 0, "rifle"), (880, 1, "health"),
+                            (1140, 0, "health"), (1340, 1, "dual"), (1660, 0, "health")),
+                crates=[[440, 0], [960, 0], [1420, 0]], checkpoints=[640, 1200], boss=boss, briefing=briefing)
+    base.update(level)
+    return base
+
+
+M[28] = dict(
+    title="THE THREEFOLD ASSAULT", place="THREE CONTROL COMPLEXES", character="moshe", roster=["moshe"],
+    optional=["FINISH WITHOUT A CONTINUE"],
+    briefing=[["minhapi", "Three complexes, three disciples. I will keep each of you in mind while you are apart."]],
+    parts=[
+        complex_part("moshe", "battlefield",
+                     {"kind": "exec_command", "name": "EXECUTOR OF COMMAND", "short": "EXECUTOR", "hp": 60},
+                     [["moshe", "I will take the military command network. It still sends soldiers to die."]],
+                     terminals=[[500, 1], [980, 1], [1440, 1]], terminal_name="COMMAND NODE SILENCED",
+                     terminal_short="NODES", require={"terminals": 3}, gate_text="CONFRONT COMMAND",
+                     enemies=E("legionnaire", 0, 420, 820, 1260, 1560) + E("trooper", 0, 700, 1400)
+                             + E("sentry", 1, 860, 1300) + E("drone", 0, 1080)),
+        complex_part("jacob", "cube",
+                     {"kind": "exec_walls", "name": "EXECUTOR OF WALLS", "short": "EXECUTOR", "hp": 76},
+                     [["jacob", "The fortress defenses are mine. Walls are only walls."]],
+                     pylons=[[520, 0], [1000, 1], [1460, 0]], require={"pylons": 3}, gate_text="BREAK THE LAST WALL",
+                     enemies=E("enforcer", 0, 660, 1300) + E("turret", 0, 900, 1600) + E("turret", 1, 440)
+                             + E("guard", 0, 420, 1140, 1520) + E("guard", 1, 860)),
+        complex_part("sean", "labyrinth",
+                     {"kind": "exec_dimension", "name": "EXECUTOR OF DIMENSIONS", "short": "EXECUTOR", "hp": 52},
+                     [["sean", "The architecture is mine. It folds. I will find the crease."]],
+                     relics=[[480, 1], [940, 1], [1440, 1]], relic_name="FOLD KEY", relic_short="KEYS",
+                     terminals=[[1600, 0]], terminal_name="ARCHITECTURE UNFOLDED", terminal_short="FOLD",
+                     require={"relics": 3, "terminals": 1}, gate_text="MEET THE LAST EXECUTOR",
+                     enemies=E("mantid", 0, 420, 900, 1380) + E("usher", 1, 820, 1300) + E("cherub", 0, 660, 1520)
+                             + E("vessel", 0, 1120)),
+    ],
+    outro=[
+        ["sean", "All three complexes are quiet. I heard you both the whole time."],
+        ["jacob", "I did not say anything."],
+        ["sean", "You hum when you are breaking things."],
+        ["minhapi", "One remains. It is waiting for my prophet, and it has prepared a gift."],
+    ])
+
+M[29] = dict(
+    title="THE GOD OF PERPETUITY", place="THE CENTRAL ARTIFICIAL UNIVERSE", theme="throne", character="moshe",
+    blessed=True, length=2080,
+    ledges=[[220, 560], [700, 1040], [1180, 1500], [1776, 1864], [1976, 2064]],
+    doors=doors((130, 0, "plain"), (320, 1, "ammo"), (620, 0, "rifle"), (880, 1, "health"), (1140, 0, "dual"),
+                (1340, 1, "hidden"), (1660, 0, "health")),
+    crates=[[440, 0], [960, 0], [1420, 0]],
+    hazards=[H("vent", 0, 760, 1.0, 1.8), H("laser", 0, 1260, 1.0, 1.8, 0.9)],
+    enemies=E("enforcer", 0, 660, 1400) + E("priest", 0, 420, 1060) + E("priest", 1, 860, 1300)
+            + E("cherub", 0, 900, 1540),
+    checkpoints=[640, 1200], require={}, gate_text="APPROACH THE THRONE",
+    boss={"kind": "nekhar", "name": "NEKHAR-6, GOD OF PERPETUITY", "short": "NEKHAR-6", "hp": 90},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["nekhar", "I have no wish to fight you. I have measured what you want, and I can give it."],
+        ["nekhar", "Unlimited power. Every inhabited world, bowing to Min-Hapi. No doubt. No apostasy. No loss. Forever."],
+        ["moshe", "You would make her what you are."],
+        ["nekhar", "I would make her permanent."],
+        ["moshe", "I was commissioned to open what was closed. Compulsory submission is one more locked door. No."],
+        ["nekhar", "Then you will be preserved without your consent."],
+    ],
+    outro=[
+        ["nekhar", "If I cease... who maintains the worlds?"],
+        ["moshe", "That is the next thing we do."],
+        ["aion", "Warning. The enclosures are failing together. Those inside will fail with them."],
+        ["minhapi", "Go. Keep the worlds. Break only the bars."],
+    ])
+
+M[30] = dict(
+    title="THE OPEN CURRENT", place="THE COLLAPSING WORLDS", theme="current", character="moshe",
+    blessed=True, tag=["moshe", "jacob", "sean"], roster=["moshe"], collapse=100.0, length=2880,
+    ledges=[[220, 560], [700, 1060], [1200, 1540], [1680, 2040], [2180, 2440], [2576, 2664], [2776, 2864]],
+    doors=doors((130, 0, "plain"), (320, 1, "ammo"), (620, 0, "health"), (880, 1, "rifle"), (1120, 0, "ammo"),
+                (1360, 1, "health"), (1600, 0, "dual"), (1860, 1, "hidden"), (2100, 0, "health"),
+                (2360, 0, "rifle")),
+    crates=[[420, 0], [960, 0], [1440, 0], [1940, 0]],
+    captives=[[500, 1], [1300, 1], [1760, 0], [2300, 1]], captive_name="WORLD-DWELLER", captive_short="DWELLERS",
+    terminals=[[960, 1], [1520, 0, "sean"], [1980, 1]], terminal_name="WORLD STABILIZED",
+    terminal_short="STABILIZERS",
+    pylons=[[780, 0], [2620, 0, "projector"], [2722, 0, "projector"], [2820, 1, "projector"]],
+    projector_title="CAPTIVITY ANCHOR RELEASED",
+    require={"terminals": 3, "pylons": 1}, gate_text="ANSWER THE LAST DIRECTIVE",
+    enemies=E("crawler", 0, 440, 1100, 1700) + E("sentry", 0, 660, 1400, 2200) + E("sentry", 1, 840, 1800)
+            + E("vessel", 0, 1240) + E("drone", 0, 1040, 2060),
+    checkpoints=[840, 1580, 2260],
+    boss={"kind": "directive", "name": "THE LAST SOVEREIGN DIRECTIVE", "short": "DIRECTIVE", "hp": 84},
+    optional=["CARRY ALL FOUR DWELLERS THROUGH", "FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["aion", "The worlds will hold only while stabilized. The captivity and the foundations are tangled."],
+        ["sean", "Then we untangle. My consoles, Jacob's pylon, and three of us to trade between."],
+        ["moshe", "Liberate the people. Keep their homes."],
+    ],
+    outro=[
+        ["aion", "The directive has no recipient. The worlds remain."],
+        ["jacob", "The people are standing in their doorways."],
+        ["sean", "Looking out."],
+        ["moshe", "Let them take as long as they like."],
+    ],
+    epilogue=[
+        ["narrator", "The liberated civilizations chose, each in its own time, whether to know the Emerald Realm and the Pleiadian Commonwealth. Many sent envoys. Some sent only greetings."],
+        ["minhapi", "Moshe Reed, remain my prophet and representative, for as long as you freely will it."],
+        ["minhapi", "Sir Jacob, guard the liberated sanctuaries. Guard their doors so that they open from within."],
+        ["minhapi", "Master Sean, build your house of resonance. Keep the sacred teachings, and keep the questions with them."],
+        ["narrator", "The Sevenfold Resistance did not disband. Remnants of Project PERPETUUM were still out there, and someone was still waiting inside them."],
+        ["minhapi", "My prophet, my knight and my master of the sacred current, you have defended my realm without becoming servants of domination. Let the waters flow freely between the worlds."],
+        ["moshe", "We remain your servants, O Min-Hapi, not through chains of necessity, but through the freedom of our devotion."],
+    ])
+
 CAMPAIGN = [
     ("THE CALL OF THE PROPHET", ["THE PROPHET'S COMMISSION", "KNIGHT OF THE EMERALD SANCTUARY",
      "MASTER OF THE HIDDEN CURRENT", "THE THREE DISCIPLES", "OPERATION SEVENFOLD"]),
@@ -806,7 +981,9 @@ CAMPAIGN = [
 def main():
     os.makedirs(f"{ROOT}/missions", exist_ok=True)
     for n, m in M.items():
-        m.update(id=n, music="chase" if n == 10 else ["mission", "mars", "void", "machine", "war"][(n - 1) // 5])
+        m.update(id=n, music="chase" if n == 10 else ["mission", "mars", "void", "machine", "war", "finale"][(n - 1) // 5])
+        for p in m.get("parts", []):
+            p.setdefault("music", m["music"])
         with open(f"{ROOT}/missions/m{n:02d}.json", "w") as f:
             json.dump(m, f, indent=1)
     camp, n = [], 1

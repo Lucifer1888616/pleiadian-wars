@@ -1,0 +1,530 @@
+{
+ "title": "THE THREEFOLD ASSAULT",
+ "place": "THREE CONTROL COMPLEXES",
+ "character": "moshe",
+ "roster": [
+  "moshe"
+ ],
+ "optional": [
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "Three complexes, three disciples. I will keep each of you in mind while you are apart."
+  ]
+ ],
+ "parts": [
+  {
+   "character": "moshe",
+   "theme": "battlefield",
+   "blessed": true,
+   "length": 2080,
+   "ledges": [
+    [
+     220,
+     560
+    ],
+    [
+     700,
+     1040
+    ],
+    [
+     1180,
+     1500
+    ],
+    [
+     1776,
+     1864
+    ],
+    [
+     1976,
+     2064
+    ]
+   ],
+   "doors": [
+    {
+     "x": 130,
+     "floor": 0,
+     "type": "plain"
+    },
+    {
+     "x": 320,
+     "floor": 1,
+     "type": "ammo"
+    },
+    {
+     "x": 620,
+     "floor": 0,
+     "type": "rifle"
+    },
+    {
+     "x": 880,
+     "floor": 1,
+     "type": "health"
+    },
+    {
+     "x": 1140,
+     "floor": 0,
+     "type": "health"
+    },
+    {
+     "x": 1340,
+     "floor": 1,
+     "type": "dual"
+    },
+    {
+     "x": 1660,
+     "floor": 0,
+     "type": "health"
+    }
+   ],
+   "crates": [
+    [
+     440,
+     0
+    ],
+    [
+     960,
+     0
+    ],
+    [
+     1420,
+     0
+    ]
+   ],
+   "checkpoints": [
+    640,
+    1200
+   ],
+   "boss": {
+    "kind": "exec_command",
+    "name": "EXECUTOR OF COMMAND",
+    "short": "EXECUTOR",
+    "hp": 60
+   },
+   "briefing": [
+    [
+     "moshe",
+     "I will take the military command network. It still sends soldiers to die."
+    ]
+   ],
+   "terminals": [
+    [
+     500,
+     1
+    ],
+    [
+     980,
+     1
+    ],
+    [
+     1440,
+     1
+    ]
+   ],
+   "terminal_name": "COMMAND NODE SILENCED",
+   "terminal_short": "NODES",
+   "require": {
+    "terminals": 3
+   },
+   "gate_text": "CONFRONT COMMAND",
+   "enemies": [
+    [
+     420,
+     0,
+     "legionnaire"
+    ],
+    [
+     820,
+     0,
+     "legionnaire"
+    ],
+    [
+     1260,
+     0,
+     "legionnaire"
+    ],
+    [
+     1560,
+     0,
+     "legionnaire"
+    ],
+    [
+     700,
+     0,
+     "trooper"
+    ],
+    [
+     1400,
+     0,
+     "trooper"
+    ],
+    [
+     860,
+     1,
+     "sentry"
+    ],
+    [
+     1300,
+     1,
+     "sentry"
+    ],
+    [
+     1080,
+     0,
+     "drone"
+    ]
+   ],
+   "music": "finale"
+  },
+  {
+   "character": "jacob",
+   "theme": "cube",
+   "blessed": true,
+   "length": 2080,
+   "ledges": [
+    [
+     220,
+     560
+    ],
+    [
+     700,
+     1040
+    ],
+    [
+     1180,
+     1500
+    ],
+    [
+     1776,
+     1864
+    ],
+    [
+     1976,
+     2064
+    ]
+   ],
+   "doors": [
+    {
+     "x": 130,
+     "floor": 0,
+     "type": "plain"
+    },
+    {
+     "x": 320,
+     "floor": 1,
+     "type": "ammo"
+    },
+    {
+     "x": 620,
+     "floor": 0,
+     "type": "rifle"
+    },
+    {
+     "x": 880,
+     "floor": 1,
+     "type": "health"
+    },
+    {
+     "x": 1140,
+     "floor": 0,
+     "type": "health"
+    },
+    {
+     "x": 1340,
+     "floor": 1,
+     "type": "dual"
+    },
+    {
+     "x": 1660,
+     "floor": 0,
+     "type": "health"
+    }
+   ],
+   "crates": [
+    [
+     440,
+     0
+    ],
+    [
+     960,
+     0
+    ],
+    [
+     1420,
+     0
+    ]
+   ],
+   "checkpoints": [
+    640,
+    1200
+   ],
+   "boss": {
+    "kind": "exec_walls",
+    "name": "EXECUTOR OF WALLS",
+    "short": "EXECUTOR",
+    "hp": 76
+   },
+   "briefing": [
+    [
+     "jacob",
+     "The fortress defenses are mine. Walls are only walls."
+    ]
+   ],
+   "pylons": [
+    [
+     520,
+     0
+    ],
+    [
+     1000,
+     1
+    ],
+    [
+     1460,
+     0
+    ]
+   ],
+   "require": {
+    "pylons": 3
+   },
+   "gate_text": "BREAK THE LAST WALL",
+   "enemies": [
+    [
+     660,
+     0,
+     "enforcer"
+    ],
+    [
+     1300,
+     0,
+     "enforcer"
+    ],
+    [
+     900,
+     0,
+     "turret"
+    ],
+    [
+     1600,
+     0,
+     "turret"
+    ],
+    [
+     440,
+     1,
+     "turret"
+    ],
+    [
+     420,
+     0,
+     "guard"
+    ],
+    [
+     1140,
+     0,
+     "guard"
+    ],
+    [
+     1520,
+     0,
+     "guard"
+    ],
+    [
+     860,
+     1,
+     "guard"
+    ]
+   ],
+   "music": "finale"
+  },
+  {
+   "character": "sean",
+   "theme": "labyrinth",
+   "blessed": true,
+   "length": 2080,
+   "ledges": [
+    [
+     220,
+     560
+    ],
+    [
+     700,
+     1040
+    ],
+    [
+     1180,
+     1500
+    ],
+    [
+     1776,
+     1864
+    ],
+    [
+     1976,
+     2064
+    ]
+   ],
+   "doors": [
+    {
+     "x": 130,
+     "floor": 0,
+     "type": "plain"
+    },
+    {
+     "x": 320,
+     "floor": 1,
+     "type": "ammo"
+    },
+    {
+     "x": 620,
+     "floor": 0,
+     "type": "rifle"
+    },
+    {
+     "x": 880,
+     "floor": 1,
+     "type": "health"
+    },
+    {
+     "x": 1140,
+     "floor": 0,
+     "type": "health"
+    },
+    {
+     "x": 1340,
+     "floor": 1,
+     "type": "dual"
+    },
+    {
+     "x": 1660,
+     "floor": 0,
+     "type": "health"
+    }
+   ],
+   "crates": [
+    [
+     440,
+     0
+    ],
+    [
+     960,
+     0
+    ],
+    [
+     1420,
+     0
+    ]
+   ],
+   "checkpoints": [
+    640,
+    1200
+   ],
+   "boss": {
+    "kind": "exec_dimension",
+    "name": "EXECUTOR OF DIMENSIONS",
+    "short": "EXECUTOR",
+    "hp": 52
+   },
+   "briefing": [
+    [
+     "sean",
+     "The architecture is mine. It folds. I will find the crease."
+    ]
+   ],
+   "relics": [
+    [
+     480,
+     1
+    ],
+    [
+     940,
+     1
+    ],
+    [
+     1440,
+     1
+    ]
+   ],
+   "relic_name": "FOLD KEY",
+   "relic_short": "KEYS",
+   "terminals": [
+    [
+     1600,
+     0
+    ]
+   ],
+   "terminal_name": "ARCHITECTURE UNFOLDED",
+   "terminal_short": "FOLD",
+   "require": {
+    "relics": 3,
+    "terminals": 1
+   },
+   "gate_text": "MEET THE LAST EXECUTOR",
+   "enemies": [
+    [
+     420,
+     0,
+     "mantid"
+    ],
+    [
+     900,
+     0,
+     "mantid"
+    ],
+    [
+     1380,
+     0,
+     "mantid"
+    ],
+    [
+     820,
+     1,
+     "usher"
+    ],
+    [
+     1300,
+     1,
+     "usher"
+    ],
+    [
+     660,
+     0,
+     "cherub"
+    ],
+    [
+     1520,
+     0,
+     "cherub"
+    ],
+    [
+     1120,
+     0,
+     "vessel"
+    ]
+   ],
+   "music": "finale"
+  }
+ ],
+ "outro": [
+  [
+   "sean",
+   "All three complexes are quiet. I heard you both the whole time."
+  ],
+  [
+   "jacob",
+   "I did not say anything."
+  ],
+  [
+   "sean",
+   "You hum when you are breaking things."
+  ],
+  [
+   "minhapi",
+   "One remains. It is waiting for my prophet, and it has prepared a gift."
+  ]
+ ],
+ "id": 28,
+ "music": "finale"
+}
