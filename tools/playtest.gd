@@ -62,7 +62,7 @@ func tick() -> void:
 	var near: Array = sim.npcs.values().filter(func(n): return n.map == p.map_id and n.target == 1).map(func(n): return n.type)
 	sim.tick()
 	if OS.get_environment("DEATHS") != "" and p.events.any(func(e): return e.t == "msg" and e.text.begins_with("You wake")):
-		print("death: %s at %s by %s, bread %d trout %d" % [goal, where, near, p.count("bread"), p.count(FOOD)])
+		print("death: %s at %s by %s, bread %d trout %d, atk %d str %d def %d vit %d" % [goal, where, near, p.count("bread"), p.count(FOOD), p.level("attack"), p.level("strength"), p.level("defense"), p.level("vitality")])
 	if sim.tick_count >= GIVE_UP:
 		print("stuck: ran out of time on ", goal, " ", p.map_id, p.pos, " ", p.action, " deaths ", deaths.size())
 		OS.kill(OS.get_process_id())
