@@ -326,5 +326,16 @@
   "req": {
    "bladecraft": 40
   }
+ },
+ "conquest_ward": {
+  "name": "Ward of Conquest",
+  "icon": "shield",
+  "color": "#ff5a3c",
+  "value": 1800,
+  "slot": "shield",
+  "defence": 18,
+  "req": {
+   "guard": 15
+  }
  }
 }

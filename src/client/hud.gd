@@ -255,7 +255,7 @@ func _refresh_tab() -> void:
 		return
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
-		"quests": you.quests, "combat": [you.protect, you.stance, you.retaliate],
+		"quests": [you.quests, you.inv], "combat": [you.protect, you.stance, you.retaliate],
 		"sound": [audio.music_on, audio.sound_on]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
@@ -328,6 +328,12 @@ func _refresh_tab() -> void:
 						text = stage.journal
 						if stage.has("kill"):
 							text += " (%d/%d)" % [state.kills, stage.kill.count]
+						for item in stage.get("bring", {}):
+							var have := 0
+							for held in you.inv:
+								if held != null and held[0] == item:
+									have += held[1]
+							text += "\n%s: %d/%d" % [DB.item(item).name, mini(have, stage.bring[item]), stage.bring[item]]
 				_tab_box.add_child(_label(q.name, color, 200))
 				_tab_box.add_child(_label(text, Color("#d8ccae"), 200))
 		"sound":
@@ -498,7 +504,7 @@ func _draw() -> void:
 		var m: Dictionary = view.movers[key]
 		var d: Dictionary = m.data
 		var tall := 2.15 if key.begins_with("n") and DB.table("npcs")[d.type].look == "mantid" else 1.75
-		var at := _screen(m.node.position + Vector3(0, tall, 0))
+		var at := _screen(m.node.position + Vector3(0, tall * m.node.scale.y, 0))
 		var max_hp := 0
 		if key.begins_with("p"):
 			max_hp = d.max_hp

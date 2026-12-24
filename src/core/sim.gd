@@ -16,6 +16,7 @@ var players := {}  # id -> PlayerState
 var npcs := {}  # id -> Dictionary
 var ground := {}  # id -> Dictionary
 var depleted := {}  # "map:object" -> tick it returns
+var hazards: Array = []  # {map, tiles, at, damage, source}
 var trades := {}  # player id -> shared trade Dictionary
 var rng := RandomNumberGenerator.new()
 var _next_id := 1
@@ -201,6 +202,8 @@ func tick() -> void:
 		_tick_player(p)
 	for n in npcs.values():
 		_tick_npc(n)
+	# After everyone has moved, so stepping away on the last tick still works.
+	_resolve_hazards()
 
 func _tick_player(p: PlayerState) -> void:
 	p.steps = []
@@ -482,6 +485,8 @@ func _tick_npc(n: Dictionary) -> void:
 				n.pos = to
 				n.steps.append(to)
 		return
+	if def.has("slam") and tick_count >= n.get("next_slam", 0):
+		_slam(n, def.slam, target)
 	var reach := int(def.range)
 	if not _in_range(map, n.pos, target.pos, reach):
 		_npc_step(n, target.pos)
@@ -503,6 +508,35 @@ func _tick_npc(n: Dictionary) -> void:
 		target.action = {"kind": "npc", "id": n.id, "verb": "attack", "wait": 0}
 	if target.hp <= 0:
 		_die(target)
+
+## Marks the tiles under and around the target; they erupt a few ticks later.
+func _slam(n: Dictionary, slam: Dictionary, target: PlayerState) -> void:
+	var map: GameMap = maps[n.map]
+	var tiles: Array[Vector2i] = [target.pos]
+	for d in GameMap.DIRS.slice(0, 4):
+		if map.walkable(target.pos + d):
+			tiles.append(target.pos + d)
+	for i in 6:
+		var t: Vector2i = target.pos + Vector2i(rng.randi_range(-2, 2), rng.randi_range(-2, 2))
+		if map.walkable(t) and not t in tiles:
+			tiles.append(t)
+	n.next_slam = tick_count + int(slam.every)
+	hazards.append({"map": n.map, "tiles": tiles, "at": tick_count + int(slam.delay), "damage": int(slam.damage), "source": n.id})
+	target.message("%s raises its weapon. Move!" % DB.table("npcs")[n.type].name)
+
+func _resolve_hazards() -> void:
+	for h in hazards.duplicate():
+		if not npcs[h.source].alive:
+			hazards.erase(h)
+		elif tick_count >= h.at:
+			hazards.erase(h)
+			for p in players.values():
+				if p.map_id == h.map and p.pos in h.tiles:
+					var dmg := mini(h.damage, p.hp)
+					p.hp -= dmg
+					_hit_event(h.map, p.pos, dmg, npcs[h.source].pos, "blade")
+					if p.hp <= 0:
+						_die(p)
 
 func _npc_step(n: Dictionary, to: Vector2i) -> void:
 	var map: GameMap = maps[n.map]
@@ -818,6 +852,9 @@ func stage_ready(p: PlayerState, quest: String) -> bool:
 	return true
 
 func _condition(p: PlayerState, c: Dictionary) -> bool:
+	for part in c.get("all", []):
+		if not _condition(p, part):
+			return false
 	if c.has("quest"):
 		var want = c.get("stage", "new")
 		var have = quest_stage(p, c.quest)
@@ -862,23 +899,26 @@ func _choose(p: PlayerState, choice: int) -> void:
 					p.message("Quest started: %s." % DB.table("quests")[act[1]].name)
 			"advance":
 				_advance(p, act[1])
-			"take":
-				p.remove_item(act[1], int(act[2]))
 			"shop":
 				p.ui = {"type": "shop", "shop": act[1]}
 	if option.has("goto"):
 		_talk(p, npc, option.goto)
 
-## Completes the current stage if its requirement is met. "bring" items are
-## handed over by the dialogue's own "take" action before this is called.
+## Completes the current stage if its requirement is met, taking any items it
+## asked for. Checked here, not when the dialogue opened: the player may have
+## dropped or banked them since.
 func _advance(p: PlayerState, quest: String) -> void:
 	var state: Dictionary = p.quests.get(quest, {})
 	if state.is_empty() or state.done:
 		return
 	var def: Dictionary = DB.table("quests")[quest]
 	var stage: Dictionary = def.stages[state.stage]
-	if stage.has("kill") and state.kills < int(stage.kill.count):
+	if not stage_ready(p, quest):
+		if stage.has("bring"):
+			p.message("You no longer have everything that was asked for.")
 		return
+	for item in stage.get("bring", {}):
+		p.remove_item(item, int(stage.bring[item]))
 	if state.stage + 1 < def.stages.size():
 		state.stage += 1
 		state.kills = 0
@@ -1004,6 +1044,10 @@ func snapshot(id: int) -> Dictionary:
 	for g in ground.values():
 		if _sees(p, g):
 			s.ground.append({"id": g.id, "pos": g.pos, "item": g.item, "qty": g.qty})
+	s.hazards = []
+	for h in hazards:
+		if h.map == p.map_id:
+			s.hazards.append({"tiles": h.tiles.duplicate(), "ticks": h.at - tick_count})
 	var quest_view := {}
 	for q in p.quests:
 		quest_view[q] = p.quests[q].duplicate()

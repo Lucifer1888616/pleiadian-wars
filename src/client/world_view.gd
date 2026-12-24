@@ -11,6 +11,7 @@ var _static: Node3D
 var _env: WorldEnvironment
 var _marker: MeshInstance3D
 var _marker_time := 0.0
+var _hazards: MeshInstance3D
 
 func _ready() -> void:
 	_env = WorldEnvironment.new()
@@ -117,10 +118,12 @@ func apply(s: Dictionary) -> void:
 		if def.hostile and def.look == "kharzathi":
 			equip = {"weapon": "plasma_blade" if def.style == "blade" else "photon_pistol"}
 		_mover("n%d" % n.id, n, def.look, def.colors, equip, n.type, seen)
+		movers["n%d" % n.id].node.scale = Vector3.ONE * float(def.get("scale", 1.0))
 	for key in movers.keys():
 		if not seen.has(key):
 			movers[key].node.queue_free()
 			movers.erase(key)
+	_show_hazards(s.hazards)
 	var here := {}
 	for g in s.ground:
 		here[g.id] = true
@@ -142,6 +145,21 @@ func apply(s: Dictionary) -> void:
 					m.swing = 0.4
 					_face(m.node, world_pos(Vector2i(event.x, event.y)) - world_pos(from))
 					break
+
+## Red squares on the tiles about to erupt, brighter as the moment nears.
+func _show_hazards(list: Array) -> void:
+	if _hazards:
+		_hazards.queue_free()
+		_hazards = null
+	if list.is_empty():
+		return
+	var b := Models.Builder.new()
+	for h in list:
+		var color := Color("#ff2a1a") if h.ticks <= 1 else Color("#ff9a2a")
+		for t in h.tiles:
+			b.frustum(world_pos(t) + Vector3(0, 0.02, 0), 0.62, 0.62, 0.02, 4, color, PI / 4.0)
+	_hazards = b.node()
+	add_child(_hazards)
 
 func _mover(key: String, data: Dictionary, look: String, colors: Dictionary, equip: Dictionary, stamp: String, seen: Dictionary) -> void:
 	seen[key] = true

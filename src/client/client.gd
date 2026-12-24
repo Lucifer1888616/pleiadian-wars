@@ -157,7 +157,7 @@ func _pick(mouse: Vector2) -> Array:
 		if key == "p%d" % view.me:
 			continue
 		var m: Dictionary = view.movers[key]
-		var d: float = near.call(m.node.position + Vector3(0, 0.8, 0), 34.0)
+		var d: float = near.call(m.node.position + Vector3(0, 0.8 * m.node.scale.y, 0), 34.0 * m.node.scale.y)
 		if d < 0:
 			continue
 		var id: int = m.data.id

@@ -303,5 +303,56 @@
   "wander": 0,
   "level": 0,
   "hp": 1
+ },
+ "dominar": {
+  "name": "Dominar, Face of Conquest",
+  "look": "kharzathi",
+  "level": 38,
+  "hp": 130,
+  "attack": 30,
+  "defence": 22,
+  "max_hit": 6,
+  "style": "blade",
+  "drops": [
+   {
+    "item": "stellar_mark",
+    "chance": 1,
+    "min": 300,
+    "max": 700
+   },
+   {
+    "item": "aetherite",
+    "chance": 0.25,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "resonance_shard",
+    "chance": 1,
+    "min": 30,
+    "max": 60
+   },
+   {
+    "item": "ration",
+    "chance": 1,
+    "min": 2,
+    "max": 4
+   }
+  ],
+  "aggro": 4,
+  "respawn": 100,
+  "wander": 0,
+  "hostile": true,
+  "range": 1,
+  "scale": 1.8,
+  "slam": {
+   "every": 9,
+   "delay": 3,
+   "damage": 12
+  },
+  "colors": {
+   "skin": "#7a3a2a",
+   "cloth": "#3a0e12"
+  }
  }
 }

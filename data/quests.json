@@ -100,5 +100,79 @@
     "energy_cell": 200
    }
   }
+ },
+ "fleet_stores": {
+  "name": "Fleet Stores",
+  "stages": [
+   {
+    "journal": "Quartermaster Ilen is short of food for the fleet. Bring 5 grilled glimmerfin.",
+    "bring": {
+     "cooked_fin": 5
+    }
+   },
+   {
+    "journal": "Now the armourers need metal. Bring Ilen 3 alloy bars.",
+    "bring": {
+     "alloy_bar": 3
+    }
+   }
+  ],
+  "reward": {
+   "xp": {
+    "cookery": 500,
+    "forging": 700
+   },
+   "items": {
+    "stellar_mark": 600,
+    "alloy_plate": 1
+   }
+  }
+ },
+ "forbidden_equation": {
+  "name": "The Forbidden Equation",
+  "stages": [
+   {
+    "journal": "Seraya's equation needs a physical check. Bring 2 Predecessor circuits and 2 fragments.",
+    "bring": {
+     "circuit": 2,
+     "fragment": 2
+    }
+   }
+  ],
+  "reward": {
+   "xp": {
+    "disciplines": 900,
+    "engineering": 900
+   },
+   "items": {
+    "resonance_shard": 300
+   }
+  }
+ },
+ "six_faces": {
+  "name": "The Face of Conquest",
+  "stages": [
+   {
+    "journal": "Drazek says Dominar guards the far south-east of the Martian outskirts. Destroy it. Discipline techniques counter its blade, and you must step off the glowing ground.",
+    "kill": {
+     "npc": "dominar",
+     "count": 1
+    }
+   },
+   {
+    "journal": "Dominar has fallen. Tell Drazek.",
+    "talk": "drazek"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "guard": 2500,
+    "vitality": 1500,
+    "navigation": 800
+   },
+   "items": {
+    "conquest_ward": 1
+   }
+  }
  }
 }

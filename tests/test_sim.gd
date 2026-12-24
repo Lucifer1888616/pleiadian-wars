@@ -68,6 +68,8 @@ func _init() -> void:
 	_pvp()
 	_new_content()
 	_extras()
+	_quests_two()
+	_boss()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
@@ -217,7 +219,9 @@ func _play() -> void:
 	run(sim, 4)
 	check(p.resonance < res, "ward drains")
 
-	# Quest 2, on Mars.
+	# Quest 2, on Mars. These checks are about the quest, so be sturdy.
+	p.xp.vitality = Skills.xp_for_level(60)
+	p.hp = 60
 	use(sim, p, "gate_mars")
 	check(run(sim, 200, func(): return p.map_id == "mars"), "travels to Mars")
 	talk(sim, p, "drazek", ["Why should", "I will fetch"])
@@ -227,7 +231,7 @@ func _play() -> void:
 	for attempt in 80:
 		use(sim, p, "cache")
 		run(sim, 30, func():
-			p.hp = 99 if p.level("vitality") > 99 else p.level("vitality")
+			p.hp = p.level("vitality")
 			return p.action.is_empty())
 		if p.count("cipher") > 0:
 			got = true
@@ -453,3 +457,115 @@ func _extras() -> void:
 	for region in GameAudio.THEMES:
 		check(DB.table("maps").has(region) and GameAudio.compose(region).data.size() > 100000, "theme for " + region)
 	check(GameAudio.THEMES.size() == DB.table("maps").size(), "every region has music")
+
+func give(p: PlayerState, items: Dictionary) -> void:
+	for item in items:
+		p.add_item(item, items[item])
+
+func _quests_two() -> void:
+	var sim := Sim.new(21)
+	var p := sim.add_player(1, "Helper")
+	p.inv.fill(null)
+
+	# Dropping the goods mid-conversation must not complete the stage.
+	talk(sim, p, "quartermaster", ["Does the fleet", "I'll cook"])
+	give(p, {"cooked_fin": 5})
+	sim.command(1, {"t": "interact", "kind": "npc", "id": npc_id(sim, "quartermaster"), "action": "talk"})
+	check(run(sim, 20, func(): return p.ui.type == "dialogue"), "offers the hand-in")
+	sim.command(1, {"t": "item", "slot": p.inv.find(["cooked_fin", 1]), "action": "drop"})
+	sim.command(1, {"t": "dialogue", "choice": 0})
+	check(p.quests.fleet_stores.stage == 0 and p.count("cooked_fin") == 4, "no hand-in without the items")
+	give(p, {"cooked_fin": 1})
+	talk(sim, p, "quartermaster", ["All yours"])
+	check(p.quests.fleet_stores.stage == 1 and p.count("cooked_fin") == 0, "fish handed over")
+	give(p, {"alloy_bar": 3})
+	talk(sim, p, "quartermaster", ["Here are"])
+	check(p.quests.fleet_stores.done and p.count("alloy_plate") == 1 and p.count("alloy_bar") == 0, "Fleet Stores complete")
+
+	p.quests.pale_question = {"stage": 0, "kills": 0, "done": true}
+	talk(sim, p, "seraya", ["What do you", "I'll gather"])
+	give(p, {"circuit": 2, "fragment": 2})
+	talk(sim, p, "seraya", ["Run the test"])
+	check(p.quests.forbidden_equation.done, "Forbidden Equation complete")
+
+func _strong(p: PlayerState, level: int) -> void:
+	for s in ["disciplines", "guard", "vitality"]:
+		p.xp[s] = Skills.xp_for_level(level)
+	p.hp = level
+
+func _boss() -> void:
+	var sim := Sim.new(31)
+	var p := sim.add_player(1, "Slayer")
+	var boss := npc_id(sim, "dominar")
+	p.map_id = "mars"
+	p.pos = Vector2i(39, 41)
+	_strong(p, 99)
+	p.retaliate = false
+	sim.command(1, {"t": "interact", "kind": "npc", "id": boss, "action": "attack"})
+	check(run(sim, 10, func(): return not sim.hazards.is_empty()), "Dominar slams")
+	check(p.pos in sim.hazards[0].tiles and sim.snapshot(1).hazards.size() == 1, "the slam is under the player and visible")
+	var hp := p.hp
+	p.action = {}
+	var safe := p.pos
+	for x in range(-4, 5):
+		for y in range(-4, 5):
+			var t := p.pos + Vector2i(x, y)
+			if safe == p.pos and sim.maps.mars.walkable(t) and not t in sim.hazards[0].tiles and Sim._distance(t, p.pos) <= 3:
+				safe = t
+	p.run = true
+	sim.command(1, {"t": "walk", "x": safe.x, "y": safe.y})
+	var slam: Dictionary = sim.hazards[0]
+	while sim.tick_count < slam.at:
+		sim.tick()
+	check(not p.pos in slam.tiles, "three ticks are enough to get clear")
+
+	# A prepared player who keeps out of the glow can finish the quest.
+	p.quests.prisoner = {"stage": 1, "kills": 0, "done": true}
+	p.pos = Vector2i(36, 27)
+	p.retaliate = true
+	sim.npcs[boss].hp = 130
+	sim.npcs[boss].target = 0
+	sim.hazards.clear()
+	_strong(p, 30)
+	p.inv.fill(null)
+	give(p, {"focus_crystal": 1, "resonance_shard": 500, "ration": 26})
+	sim.command(1, {"t": "item", "slot": 0, "action": "equip"})
+	talk(sim, p, "drazek", ["How do I", "Dominar falls"])
+	p.pos = Vector2i(40, 36)
+	var deaths := 0
+	var won := false
+	for i in 900:
+		if not sim.npcs[boss].alive:
+			won = true
+			break
+		if p.map_id != "mars":
+			deaths += 1
+			break
+		if p.hp <= 14 and p.count("ration") > 0:
+			sim.command(1, {"t": "item", "slot": p.inv.find(["ration", 1]), "action": "eat"})
+		var danger: Array = []
+		for h in sim.hazards:
+			danger.append_array(h.tiles)
+		if p.pos in danger:
+			if p.action.get("kind", "") != "tile":
+				var best := p.pos
+				for x in range(-3, 4):
+					for y in range(-3, 4):
+						var t := p.pos + Vector2i(x, y)
+						# nearest safe tile, preferring ones back toward the lair
+						var score := func(q: Vector2i) -> int: return Sim._distance(q, p.pos) * 10 + Sim._distance(q, Vector2i(40, 39))
+						if sim.maps.mars.walkable(t) and not t in danger and (best == p.pos or score.call(t) < score.call(best)):
+							best = t
+				sim.command(1, {"t": "walk", "x": best.x, "y": best.y})
+		elif p.action.is_empty():
+			sim.command(1, {"t": "interact", "kind": "npc", "id": boss, "action": "attack"})
+		sim.tick()
+		sim.clear_events()
+	check(won and deaths == 0, "a level 30 player who dodges can win")
+	if won:
+		print("boss beaten at level 30 using %d rations" % (26 - p.count("ration")))
+	if won:
+		p.pos = Vector2i(36, 27)
+		talk(sim, p, "drazek", ["Then it"])
+		check(p.quests.six_faces.done, "The Face of Conquest complete")
+	check(sim.hazards.is_empty() or sim.npcs[boss].alive, "slams end with the boss")

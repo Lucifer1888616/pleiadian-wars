@@ -163,6 +163,29 @@
     "node": "report"
    },
    {
+    "if": {
+     "quest": "forbidden_equation",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "eq_done"
+   },
+   {
+    "if": {
+     "all": [
+      {
+       "quest": "forbidden_equation",
+       "stage": "new"
+      },
+      {
+       "quest": "pale_question",
+       "stage": "done"
+      }
+     ]
+    },
+    "node": "eq_offer"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -212,11 +235,74 @@
       ]
      }
     ]
+   },
+   "eq_offer": {
+    "text": "You have seen that our creators had creators. My equation says the chain has a measurable seam. Help me test it?",
+    "options": [
+     {
+      "text": "What do you need?",
+      "goto": "eq_task"
+     },
+     {
+      "text": "Another question first.",
+      "goto": "hello"
+     }
+    ]
+   },
+   "eq_task": {
+    "text": "Two Predecessor circuits, from Imperial caches on Mars, and two fragments from the Citadel.",
+    "options": [
+     {
+      "text": "I'll gather them.",
+      "do": [
+       [
+        "start_quest",
+        "forbidden_equation"
+       ]
+      ]
+     },
+     {
+      "text": "Later."
+     }
+    ]
+   },
+   "eq_done": {
+    "text": "Circuits and fragments. Stand back; if I am right, this will be very quiet.",
+    "options": [
+     {
+      "text": "Run the test.",
+      "do": [
+       [
+        "advance",
+        "forbidden_equation"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
    }
   }
  },
  "quartermaster": {
   "entry": [
+   {
+    "if": {
+     "quest": "fleet_stores",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "fish"
+   },
+   {
+    "if": {
+     "quest": "fleet_stores",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "bars"
+   },
    {
     "node": "hello"
    }
@@ -235,7 +321,84 @@
       ]
      },
      {
+      "text": "Does the fleet need anything?",
+      "goto": "need",
+      "if": {
+       "quest": "fleet_stores",
+       "stage": "new"
+      }
+     },
+     {
       "text": "Nothing today."
+     }
+    ]
+   },
+   "need": {
+    "text": "Food first. Five grilled glimmerfin. Net them at the pool and use a field stove.",
+    "options": [
+     {
+      "text": "I'll cook for the fleet.",
+      "do": [
+       [
+        "start_quest",
+        "fleet_stores"
+       ]
+      ]
+     },
+     {
+      "text": "Not today."
+     }
+    ]
+   },
+   "fish": {
+    "text": "Is that fish I smell? Five, grilled and not charred.",
+    "options": [
+     {
+      "text": "All yours.",
+      "do": [
+       [
+        "advance",
+        "fleet_stores"
+       ]
+      ]
+     },
+     {
+      "text": "Show me your stock.",
+      "do": [
+       [
+        "shop",
+        "quartermaster"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "bars": {
+    "text": "Three alloy bars. The armourers will name a dent after you.",
+    "options": [
+     {
+      "text": "Here are the bars.",
+      "do": [
+       [
+        "advance",
+        "fleet_stores"
+       ]
+      ]
+     },
+     {
+      "text": "Show me your stock.",
+      "do": [
+       [
+        "shop",
+        "quartermaster"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
      }
     ]
    }
@@ -273,6 +436,43 @@
      "stage": 1
     },
     "node": "go"
+   },
+   {
+    "if": {
+     "all": [
+      {
+       "quest": "prisoner",
+       "stage": "done"
+      },
+      {
+       "quest": "six_faces",
+       "stage": "new"
+      }
+     ]
+    },
+    "node": "face_offer"
+   },
+   {
+    "if": {
+     "quest": "six_faces",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "face_report"
+   },
+   {
+    "if": {
+     "quest": "six_faces",
+     "stage": 0
+    },
+    "node": "face_working"
+   },
+   {
+    "if": {
+     "quest": "six_faces",
+     "stage": 1
+    },
+    "node": "face_report"
    },
    {
     "node": "after"
@@ -323,11 +523,6 @@
       "text": "Keep your head down.",
       "do": [
        [
-        "take",
-        "cipher",
-        1
-       ],
-       [
         "advance",
         "prisoner"
        ]
@@ -348,6 +543,61 @@
     "options": [
      {
       "text": "Farewell."
+     }
+    ]
+   },
+   "face_offer": {
+    "text": "One of the Six Faces walks these outskirts. Dominar. While it stands, the legions dare not turn.",
+    "options": [
+     {
+      "text": "How do I fight it?",
+      "goto": "face_how"
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "face_how": {
+    "text": "It fights with a blade, so use a focus crystal and bring food. When the ground glows, be somewhere else.",
+    "options": [
+     {
+      "text": "Dominar falls.",
+      "do": [
+       [
+        "start_quest",
+        "six_faces"
+       ]
+      ]
+     },
+     {
+      "text": "I am not ready."
+     }
+    ]
+   },
+   "face_working": {
+    "text": "South and east. Eat before you are hungry, and watch the ground.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "face_report": {
+    "text": "The legions felt it die. Some of them are already laying down their arms.",
+    "options": [
+     {
+      "text": "Then it begins.",
+      "do": [
+       [
+        "advance",
+        "six_faces"
+       ],
+       [
+        "advance",
+        "six_faces"
+       ]
+      ]
      }
     ]
    }
@@ -445,11 +695,6 @@
      {
       "text": "Then who was first?",
       "do": [
-       [
-        "take",
-        "fragment",
-        3
-       ],
        [
         "advance",
         "pale_question"
@@ -652,11 +897,6 @@
      {
       "text": "Take them.",
       "do": [
-       [
-        "take",
-        "scrap",
-        5
-       ],
        [
         "advance",
         "broken_star"
