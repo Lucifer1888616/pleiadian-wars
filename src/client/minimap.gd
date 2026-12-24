@@ -49,6 +49,13 @@ func _draw() -> void:
 		var def: Dictionary = DB.table("objects")[obj.type]
 		draw_rect(Rect2(_screen(obj.pos) - Vector2(3, 3), Vector2(6, 6)), Color(def.color))
 		draw_rect(Rect2(_screen(obj.pos) - Vector2(3, 3), Vector2(6, 6)), Color.BLACK, false)
+	var pile: Dictionary = snapshot.get("pile", {})
+	if not pile.is_empty() and pile.map == map.id:
+		# Held at the edge of the minimap when it is out of range.
+		var at := _screen(pile.pos).clamp(Vector2(5, 5), size - Vector2(5, 5))
+		for d in [Vector2(4, 4), Vector2(4, -4)]:
+			draw_line(at - d, at + d, Color.BLACK, 4.0)
+			draw_line(at - d, at + d, Color("#ff30ff"), 2.0)
 	for g in snapshot.ground:
 		draw_circle(_screen(g.pos), 2.0, Color("#ff3030"))
 	for n in snapshot.npcs:

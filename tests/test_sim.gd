@@ -72,6 +72,7 @@ func _init() -> void:
 	_boss()
 	_guide()
 	_single_combat()
+	_comforts()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
@@ -639,3 +640,28 @@ func _single_combat() -> void:
 	sim.command(1, {"t": "interact", "kind": "npc", "id": other.id, "action": "attack"})
 	sim.tick()
 	check(not p.action.is_empty(), "free to fight again")
+
+func _comforts() -> void:
+	var sim := Sim.new(61)
+	var p := sim.add_player(1, "Careless")
+	check(sim.snapshot(1).pile.is_empty(), "no pile to begin with")
+	p.map_id = "mars"
+	p.pos = Vector2i(20, 26)
+	p.add_item("sylvan_fruit", 3)
+	sim._die(p)
+	var pile: Dictionary = sim.snapshot(1).pile
+	check(pile.map == "mars" and pile.pos == Vector2i(20, 26) and pile.seconds > 890, "shows where the items are")
+	p.inv.fill(null)
+	p.add_item("burnt_food", 5)
+	p.add_item("cooked_fin", 2)
+	sim.command(1, {"t": "drop_all", "slot": p.inv.find(["burnt_food", 1])})
+	check(p.count("burnt_food") == 0 and p.count("cooked_fin") == 2, "drops every one of a kind, nothing else")
+	var server := GameServer.new()
+	server.save_dir = "user://ban-test-%d" % Time.get_ticks_usec()
+	check(not server.is_banned("Troll", "10.0.0.9"), "no list, no bans")
+	Store.write(server.save_dir + "/banned.json", {"names": ["Troll"], "addresses": ["10.0.0.9"]})
+	check(server.is_banned("tROLL", "10.0.0.1") and server.is_banned("Nice", "10.0.0.9"), "banned by name or address")
+	check(not server.is_banned("Nice", "10.0.0.1"), "others get in")
+	Store.write(server.save_dir + "/banned.json", {"names": "Troll", "addresses": 5})
+	check(not server.is_banned("Nice", "10.0.0.1"), "a malformed list doesn't crash")
+	server.free()

@@ -130,6 +130,13 @@ func command(id: int, c: Dictionary) -> void:
 			_set_protect(p, _str(c, "style"))
 		"item":
 			_item_action(p, _int(c, "slot"), _str(c, "action"))
+		"drop_all":
+			var slot := _int(c, "slot")
+			if slot >= 0 and slot < p.INV_SIZE and p.inv[slot] != null:
+				var item: String = p.inv[slot][0]
+				for i in p.INV_SIZE:
+					if p.inv[i] != null and p.inv[i][0] == item:
+						_item_action(p, i, "drop")
 		"swap":
 			var a := _int(c, "a")
 			var b := _int(c, "b")
@@ -384,7 +391,7 @@ func _engage(p: PlayerState, n: Dictionary) -> void:
 
 func _attack_npc(p: PlayerState, n: Dictionary) -> void:
 	if _engaged_elsewhere(p, n):
-		p.message("You are already fighting something.")
+		p.message("The %s is attacking you. Deal with it first." % DB.table("npcs")[npcs[p.engaged_by].type].name.to_lower())
 		p.action = {}
 		return
 	var weapon := _weapon(p)
@@ -1075,6 +1082,12 @@ func snapshot(id: int) -> Dictionary:
 	for h in hazards:
 		if h.map == p.map_id:
 			s.hazards.append({"tiles": h.tiles.duplicate(), "ticks": h.at - tick_count})
+	s.pile = {}
+	for g in ground.values():
+		if g.death and g.owner == p.name:
+			var left := int((g.expires - tick_count) * TICK)
+			if s.pile.is_empty() or left < s.pile.seconds:
+				s.pile = {"map": g.map, "pos": g.pos, "seconds": left}
 	var quest_view := {}
 	for q in p.quests:
 		quest_view[q] = p.quests[q].duplicate()

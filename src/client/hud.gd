@@ -33,6 +33,7 @@ var _tab_stamp := ""
 var _ui_stamp := ""
 var _hits: Array = []
 var _says: Array = []
+var ignored := {}  # lower-case names whose chat is hidden, this session only
 var _drops: Array = []  # floating experience gains
 var _banner := {"text": "", "life": 0.0}
 
@@ -178,6 +179,9 @@ func toggle_map() -> void:
 		return
 	var at := minimap.centre
 	var region := RegionMap.new(view.map, at)
+	var pile: Dictionary = snapshot.get("pile", {})
+	if not pile.is_empty() and pile.map == view.map.id:
+		region.pile = pile.pos
 	region.walk_to.connect(func(t): command.emit({"t": "walk", "x": t.x, "y": t.y}))
 	_open_info("map", view.map.def.name, region)
 
@@ -251,11 +255,17 @@ func apply(s: Dictionary) -> void:
 	_status.text = "HP %d/%d   Resonance %d/%d\nEnergy %d%%   Combat level %d\n%s" % [you.hp, me.get("max_hp", you.hp),
 		you.resonance, you.max_resonance, you.energy, you.level, view.map.def.name]
 	_run.text = "Run: on" if you.run else "Run: off"
+	var pile: Dictionary = s.get("pile", {})
+	if not pile.is_empty():
+		_status.text += "\nDropped items: %d:%02d left (%s)" % [pile.seconds / 60, pile.seconds % 60,
+			"here" if pile.map == s.map else DB.table("maps")[pile.map].name.get_slice(",", 0)]
 	for event in s.events:
 		match event.t:
 			"msg":
 				log_line(event.text)
 			"chat":
+				if ignored.has(event.from.to_lower()):
+					continue
 				log_line("%s: %s" % [event.from, event.text], Color("#7fd8ff"))
 				_says.append({"name": event.from, "text": event.text, "life": 4.0})
 			"xp":
@@ -303,6 +313,7 @@ func _inventory_entries(slot: int, item: String) -> Array:
 			if def.has("heal"):
 				entries.append(["Eat", item_cmd.call("eat")])
 			entries.append(["Drop", item_cmd.call("drop")])
+			entries.append(["Drop all of these", send.call({"t": "drop_all", "slot": slot})])
 	entries.append(["Examine", func(): log_line("%s. Worth about %d stellar marks." % [def.name, def.value])])
 	return entries
 
@@ -331,7 +342,9 @@ func _refresh_tab() -> void:
 					var item: String = held[0]
 					slot.picked.connect(func(button):
 						var entries := _inventory_entries(i, item)
-						if button == MOUSE_BUTTON_LEFT:
+						if button == MOUSE_BUTTON_LEFT and Input.is_key_pressed(KEY_SHIFT) and snapshot.you.ui.type == "":
+							command.emit({"t": "item", "slot": i, "action": "drop"})
+						elif button == MOUSE_BUTTON_LEFT:
 							entries[0][1].call()
 						else:
 							open_menu(entries))

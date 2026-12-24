@@ -71,6 +71,22 @@ func allow_attempt(address: String, now: int) -> bool:
 	_attempts[address] = recent
 	return true
 
+## Read on every login, so the owner can edit it while the server runs:
+## {"names": ["Troll"], "addresses": ["203.0.113.9"]}
+func is_banned(player_name: String, address: String) -> bool:
+	var path := save_dir + "/banned.json"
+	if not FileAccess.file_exists(path):
+		return false
+	var list := Store.read(path)
+	if list.is_empty():
+		push_warning("banned.json is not valid JSON, so nobody is banned: " + ProjectSettings.globalize_path(path))
+		return false
+	var names = list.get("names", [])
+	var addresses = list.get("addresses", [])
+	if names is Array and names.any(func(n): return n is String and n.to_lower() == player_name.to_lower()):
+		return true
+	return addresses is Array and address in addresses
+
 ## Creates the account on first use. One attempt per connection.
 func login(id: int, protocol: Variant, player_name: Variant, password: Variant) -> void:
 	if not sessions.has(id) or sessions[id].tried:
@@ -85,6 +101,8 @@ func login(id: int, protocol: Variant, player_name: Variant, password: Variant) 
 	var link: ENetPacketPeer = multiplayer.multiplayer_peer.get_peer(id)
 	if not allow_attempt(link.get_remote_address(), Time.get_ticks_msec()):
 		return _refuse(id, "Too many login attempts. Wait a minute.")
+	if is_banned(player_name, link.get_remote_address()):
+		return _refuse(id, "You are banned from this server.")
 	var key: String = player_name.to_lower()
 	for other in sessions.values():
 		if other.get("key", "") == key:
@@ -105,7 +123,7 @@ func login(id: int, protocol: Variant, player_name: Variant, password: Variant) 
 	sim.add_player(id, account.name, account.save)
 	net.s_login.rpc_id(id, true, "")
 	_send_snapshot(id)
-	print("login: %s (%d online)" % [account.name, sim.players.size()])
+	print("login: %s from %s (%d online)" % [account.name, link.get_remote_address(), sim.players.size()])
 
 func _refuse(id: int, why: String) -> void:
 	net.s_login.rpc_id(id, false, why)
@@ -117,6 +135,9 @@ func command(id: int, cmd: Variant) -> void:
 	if not sim.players.has(id) or not cmd is Dictionary or sessions[id].budget <= 0:
 		return
 	sessions[id].budget -= 1
+	var kind = cmd.get("t")
+	if kind is String and kind == "chat" and cmd.get("text") is String:
+		print("chat %s: %s" % [sessions[id].name, cmd.text.left(120).strip_escapes()])
 	sim.command(id, cmd)
 
 func _process(delta: float) -> void:

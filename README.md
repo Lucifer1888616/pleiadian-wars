@@ -24,6 +24,7 @@ under **System Settings > Privacy & Security**.
 | Arrow keys / middle-drag | Turn the camera |
 | Mouse wheel | Zoom |
 | Enter | Chat |
+| Shift-click an item | Drop it |
 | M, or the Map button | Map of the region; click it to walk |
 | Escape | Close a window |
 
@@ -52,6 +53,9 @@ train it.
 Only one creature can fight you at a time. If something else is attacking you,
 deal with it or walk away before starting another fight.
 
+If you die, a purple cross on the minimap and region map marks your dropped
+items, with the time left to collect them.
+
 The **Combat** tab sets your stance (which skill gains experience), auto-retaliate
 and wards. Appearance is under **Worn**. Music and sounds are under **Audio**.
 
@@ -69,6 +73,18 @@ Options after `--`: `--port=`, `--max-players=`, `--save-dir=`.
 Each address may try to log in 10 times a minute. Traffic is encrypted (DTLS), but the client does not verify the server's
 certificate, so someone who can intercept the connection could impersonate the
 server. Players should not reuse a password from elsewhere.
+
+### Dealing with troublemakers
+
+The server's output shows each login with its address, and every chat message.
+To ban someone, put a `banned.json` in the save folder. It is read at each login,
+so no restart is needed. To remove someone who is already on, restart the server.
+
+```json
+{"names": ["SomeName"], "addresses": ["203.0.113.9"]}
+```
+
+Players can also right-click another player and choose **Ignore** to hide their chat.
 
 ## Tests
 

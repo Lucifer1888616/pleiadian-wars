@@ -8,6 +8,7 @@ const SCALE := 9.0
 
 var map: GameMap
 var me := Vector2i.ZERO
+var pile := Vector2i(-1, -1)  # where your dropped items lie, if in this region
 
 func _init(region: GameMap, at: Vector2i) -> void:
 	map = region
@@ -64,4 +65,11 @@ func _draw() -> void:
 		used.append(Rect2(at - Vector2(0, 10), Vector2(w, 11)))
 		draw_string_outline(font, at, label[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color.BLACK)
 		draw_string(font, at, label[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, label[2])
+	if pile.x >= 0:
+		var at := (Vector2(pile) + Vector2(0.5, 0.5)) * SCALE
+		for d in [Vector2(6, 6), Vector2(6, -6)]:
+			draw_line(at - d, at + d, Color.BLACK, 5.0)
+			draw_line(at - d, at + d, Color("#ff30ff"), 3.0)
+		draw_string_outline(font, at + Vector2(8, 4), "Your items", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color.BLACK)
+		draw_string(font, at + Vector2(8, 4), "Your items", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#ff80ff"))
 	draw_circle((Vector2(me) + Vector2(0.5, 0.5)) * SCALE, 5.0, Color("#ff30ff"))

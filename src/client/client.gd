@@ -163,6 +163,14 @@ func _pick(mouse: Vector2) -> Array:
 		var id: int = m.data.id
 		if key.begins_with("p"):
 			var trade: Callable = send.call({"t": "interact", "kind": "player", "id": id})
+			var who: String = m.data.name
+			var key_name := who.to_lower()
+			extra.append(["%s %s" % ["Stop ignoring" if hud.ignored.has(key_name) else "Ignore", who], func():
+				if hud.ignored.erase(key_name):
+					hud.log_line("You will see %s's messages again." % who)
+				else:
+					hud.ignored[key_name] = true
+					hud.log_line("Hiding %s's messages until you leave." % who)])
 			if m.data.pvp and hud.snapshot.you.pvp:
 				found.append([d, "Attack %s (level %d)" % [m.data.name, m.data.level], send.call({"t": "interact", "kind": "player", "id": id, "action": "attack"})])
 				found.append([d + 0.1, "Trade with %s" % m.data.name, trade])
