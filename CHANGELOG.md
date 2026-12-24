@@ -11,6 +11,9 @@
   use A*. Save version 3 (old characters are moved over). Protocol 10.
 - New models: animals, goblins, skeletons, wolves, scarabs, houses, towers,
   trees, rocks, workstations, and more detail on people.
+- People rebuilt at about seven heads tall: rounded bodies, faces, hands with
+  fingers, three hair styles, knees and elbows that bend, shaped armour and a
+  heater shield.
 
 ## 0.7: The 2007 look
 

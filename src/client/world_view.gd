@@ -466,7 +466,7 @@ func _animate(m: Dictionary, delta: float) -> void:
 	var pose := {"leg_l": Vector3(stride, 0, 0), "leg_r": Vector3(-stride, 0, 0),
 		"arm_l": Vector3(-stride * 0.8, 0, -0.06 - breath * 0.012), "arm_r": Vector3(stride * 0.8, 0, 0.06 + breath * 0.012)}
 	var doing: String = "" if moving else m.data.get("doing", "")
-	var weapon: Node3D = node.get_node_or_null("arm_r/weapon")
+	var weapon: Node3D = node.get_node_or_null("arm_r/elbow/weapon")
 	_hold_tool(m, doing)
 	if weapon:
 		weapon.visible = not m.tool
@@ -504,6 +504,20 @@ func _animate(m: Dictionary, delta: float) -> void:
 				pose.arm_l = Vector3(-2.5 * t, 0, -0.4 * t)
 			_:
 				pose.arm_r = Vector3(-2.4 * t, 0, 0)
+	# Knees give as the leg swings through; elbows are never quite straight.
+	var lift: float = cos(m.walk) if moving else 0.0
+	pose["leg_l/knee"] = Vector3(maxf(-lift, 0.0) * 0.95, 0, 0)
+	pose["leg_r/knee"] = Vector3(maxf(lift, 0.0) * 0.95, 0, 0)
+	for arm in ["arm_l", "arm_r"]:
+		var raised: float = absf(pose[arm].x)
+		var bend := -0.1 - raised * 0.25
+		if moving:
+			bend = -0.22 - maxf(-pose[arm].x, 0.0) * 0.5
+		elif doing != "":
+			bend = -0.55
+		elif m.swing > 0.0:
+			bend = -0.1 - (m.swing / 0.4) * 0.7
+		pose[arm + "/elbow"] = Vector3(bend, 0, 0)
 	for part in pose:
 		var limb: Node3D = node.get_node_or_null(part)
 		if limb:
@@ -523,12 +537,12 @@ func _hold_tool(m: Dictionary, doing: String) -> void:
 	if m.tool_kind == kind:
 		return
 	m.tool_kind = kind
-	var held: Node = m.node.get_node_or_null("arm_r/tool")
+	var held: Node = m.node.get_node_or_null("arm_r/elbow/tool")
 	if held:
 		held.name = "old_tool"
 		held.queue_free()
 	m.tool = kind != ""
-	var arm: Node3D = m.node.get_node_or_null("arm_r")
+	var arm: Node3D = m.node.get_node_or_null("arm_r/elbow")
 	if arm and kind != "":
 		var b := Models.Builder.new()
 		b.tex = "metal"
@@ -539,4 +553,6 @@ func _hold_tool(m: Dictionary, doing: String) -> void:
 			Models._weapon(b, kind)
 		var mesh := b.node()
 		mesh.name = "tool"
+		# Tools are laid out about the same grip as weapons.
+		mesh.position.y = 0.255
 		arm.add_child(mesh)

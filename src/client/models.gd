@@ -78,6 +78,31 @@ class Builder:
 				tri(grid[r][i], grid[r][j], grid[r + 1][j], lower, centre, centre)
 				tri(grid[r][i], grid[r + 1][j], grid[r + 1][i], lower, centre, centre)
 
+	## A rounded surface through elliptical rings, each [centre, x radius,
+	## z radius], from one end to the other. Faces pointing further forward
+	## than `front` are left open (2 closes it all round).
+	func loft(rings: Array, sides: int, color: Color, front: float = 2.0, caps: bool = true) -> void:
+		var grid: Array = []
+		for ring in rings:
+			var row: Array = []
+			for i in sides:
+				var a := TAU * i / sides
+				row.append(ring[0] + Vector3(sin(a) * ring[1], 0, cos(a) * ring[2]))
+			grid.append(row)
+		for r in rings.size() - 1:
+			var inside: Vector3 = (rings[r][0] + rings[r + 1][0]) / 2.0
+			for i in sides:
+				var j := (i + 1) % sides
+				if cos(TAU * (i + 0.5) / sides) > front:
+					continue
+				tri(grid[r][i], grid[r][j], grid[r + 1][j], color, inside, inside)
+				tri(grid[r][i], grid[r + 1][j], grid[r + 1][i], color, inside, inside)
+		if caps and front > 1.0:
+			for end in [0, rings.size() - 1]:
+				var other: Vector3 = rings[1 if end == 0 else end - 1][0]
+				for i in sides:
+					tri(rings[end][0], grid[end][i], grid[end][(i + 1) % sides], color, other)
+
 	func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, color: Color, inside: Vector3) -> void:
 		tri(a, b, c, color, inside)
 		tri(a, c, d, color, inside)
@@ -184,16 +209,20 @@ static func _part(parent: Node3D, pivot: Vector3, part: String, build: Callable)
 	holder.position = pivot
 	var b := Builder.new()
 	b.smooth = true
-	b.fixed = "cloth"
+	b.fixed = "skin" if part == "head" else "cloth"
 	build.call(b)
-	holder.add_child(b.node())
+	var mesh := b.node()
+	# Past the fog there is nothing to see.
+	mesh.visibility_range_end = 48.0
+	holder.add_child(mesh)
 	parent.add_child(holder)
 	return holder
 
 static func _worn(equip: Dictionary, slot: String) -> Dictionary:
 	return DB.item(equip[slot]) if equip.has(slot) else {}
 
-## A figure facing +Z. Limbs are separate nodes so they can swing.
+## A figure facing +Z, about seven heads tall. Limbs are separate nodes so they
+## can swing, with knees and elbows below them.
 ## look: a species or a creature kind. extra: hood, crown, staff, trim, robe.
 static func character(look: String, colors: Dictionary, equip: Dictionary = {}, extra: Dictionary = {}) -> Node3D:
 	match look:
@@ -212,201 +241,358 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 	var cloth := Color(colors.get("cloth", "#8a6a48"))
 	var hair := Color(colors.get("hair", "#4a3426"))
 	var eyes := Color(colors.get("eyes", "#3a2a1a"))
-	var mantid := look == "mantid"
-	var lizard := look == "amphibinoid"
 	var bony := look == "skeleton"
-	var tall: float = {"mantid": 1.14, "pleiadian": 1.08, "goblin": 0.85}.get(look, 1.0)
-	var thin: float = {"mantid": 0.55, "amphibinoid": 1.2, "skeleton": 0.45, "machine": 1.15, "goblin": 0.9, "knight": 1.2}.get(look, 1.0)
-	var hip: float = {"mantid": 0.78, "goblin": 0.48, "pleiadian": 0.72}.get(look, 0.66)
+	var tall: float = {"mantid": 1.14, "pleiadian": 1.07, "goblin": 0.8}.get(look, 1.0)
+	var thin: float = {"mantid": 0.62, "amphibinoid": 1.2, "machine": 1.15, "goblin": 0.95, "knight": 1.18}.get(look, 1.0)
+	var hip: float = {"mantid": 0.9, "goblin": 0.56, "pleiadian": 0.86}.get(look, 0.8)
 	var body := _worn(equip, "body")
 	var legwear := _worn(equip, "legs")
 	var gloves := _worn(equip, "hands")
 	var boots := _worn(equip, "feet")
 	# The plain starting tunic takes the colour the player chose.
 	var chest := cloth if body.is_empty() or equip.body == "traveller_tunic" else Color(body.color)
-	var leg_colour := cloth.darkened(0.3) if legwear.is_empty() or equip.legs == "traveller_hose" else Color(legwear.color)
+	var leg_colour := cloth.darkened(0.34) if legwear.is_empty() or equip.legs == "traveller_hose" else Color(legwear.color)
 	var plate: bool = body.get("kind", "") == "plate"
 	var trim := Color(body.trim) if body.has("trim") else Color(extra.get("trim", "#00000000"))
-	if bony:
-		chest = skin
-		leg_colour = skin
-	var armour_tex := "metal" if plate else "cloth"
+	var thigh := hip * 0.5
+	var shin := hip - thigh
+	var upper := 0.27 * tall
+	var fore := 0.24 * tall
+	var boot := Color(boots.color) if not boots.is_empty() else Color("#4a3426")
+	if look in ["goblin", "mantid"] and boots.is_empty():
+		boot = skin.darkened(0.2)
+	var armoured_legs: bool = legwear.get("kind", "") == "plate"
+
 	for side in [-1, 1]:
-		_part(root, Vector3(side * 0.12, hip, 0), "leg_l" if side < 0 else "leg_r", func(b: Builder):
-			b.fixed = "metal" if legwear.get("kind", "") == "plate" else "cloth"
-			# thigh and shin, with a knee between them
-			b.frustum(Vector3(0, -hip * 0.48, 0), 0.082 * thin, 0.115 * thin, hip * 0.5, 7, leg_colour)
-			b.frustum(Vector3(0, -hip + 0.08, 0), 0.066 * thin, 0.086 * thin, hip * 0.45, 7, leg_colour.darkened(0.06))
-			var boot := Color(boots.color) if not boots.is_empty() else leg_colour.darkened(0.4)
-			b.tex = "cloth"
-			b.frustum(Vector3(0, -hip + 0.09, 0), 0.085 * maxf(thin, 0.6), 0.098 * maxf(thin, 0.6), 0.17 if not boots.is_empty() else 0.08, 7, boot)
-			b.box(Vector3(0, -hip + 0.055, 0.045), Vector3(0.17 * maxf(thin, 0.6), 0.11, 0.28), boot))
-		var arm := _part(root, Vector3(side * 0.29 * clampf(thin, 0.8, 1.2), hip + 0.49 * tall, 0), "arm_l" if side < 0 else "arm_r", func(b: Builder):
-			b.fixed = armour_tex
-			b.blob(Vector3(0, 0.0, 0), Vector3(0.105, 0.085, 0.1) * maxf(thin, 0.6), chest.darkened(0.04), 7, 0.0)
-			b.frustum(Vector3(side * 0.012, -0.29, 0), 0.06 * thin, 0.092 * thin, 0.31, 7, chest.darkened(0.08))
+		var leg := _part(root, Vector3(side * 0.092 * maxf(thin, 0.8), hip, 0), "leg_l" if side < 0 else "leg_r", func(b: Builder):
+			if bony:
+				_bone(b, Vector3.ZERO, Vector3(0, -thigh, 0.01), skin)
+				return
+			b.fixed = "metal" if armoured_legs else "cloth"
+			b.loft([[Vector3(0, 0.03, 0), 0.078 * thin, 0.082 * thin], [Vector3(0, -thigh * 0.3, 0), 0.083 * thin, 0.088 * thin],
+				[Vector3(0, -thigh * 0.75, 0), 0.062 * thin, 0.066 * thin], [Vector3(0, -thigh - 0.015, 0), 0.055 * thin, 0.06 * thin]], 8, leg_colour))
+		_part(leg, Vector3(0, -thigh, 0), "knee", func(b: Builder):
+			var fat := maxf(thin, 0.62)
+			if bony:
+				_bone(b, Vector3.ZERO, Vector3(0, -shin + 0.05, 0), skin)
+				b.box(Vector3(0, -shin + 0.025, 0.05), Vector3(0.08, 0.035, 0.18), skin)
+				return
+			b.fixed = "metal" if armoured_legs else "cloth"
+			# calf and shin
+			b.loft([[Vector3(0, 0.02, 0), 0.055 * thin, 0.06 * thin], [Vector3(0, -shin * 0.28, -0.012), 0.06 * thin, 0.068 * thin],
+				[Vector3(0, -shin * 0.66, -0.004), 0.044 * thin, 0.047 * thin], [Vector3(0, -shin + 0.06, 0), 0.036 * thin, 0.039 * thin]], 8, leg_colour.darkened(0.04))
+			if armoured_legs:
+				b.loft([[Vector3(0, 0.055, 0.035), 0.02, 0.012], [Vector3(0, 0.0, 0.048), 0.058, 0.035], [Vector3(0, -0.055, 0.035), 0.02, 0.012]], 8, leg_colour.lightened(0.18))
+			if not boots.is_empty():
+				var top := -shin * 0.45
+				b.loft([[Vector3(0, top, -0.008), 0.062 * fat, 0.068 * fat], [Vector3(0, top - 0.03, -0.008), 0.056 * fat, 0.062 * fat],
+					[Vector3(0, -shin + 0.07, 0), 0.047 * fat, 0.052 * fat]], 8, boot)
+				b.loft([[Vector3(0, top + 0.015, -0.008), 0.066 * fat, 0.072 * fat], [Vector3(0, top - 0.015, -0.008), 0.066 * fat, 0.072 * fat]], 8, boot.darkened(0.25))
+			# the foot: sole, instep and ankle
+			b.loft([[Vector3(0, -shin, 0.038), 0.055 * fat, 0.118], [Vector3(0, -shin + 0.03, 0.04), 0.058 * fat, 0.12],
+				[Vector3(0, -shin + 0.062, 0.026), 0.05 * fat, 0.092], [Vector3(0, -shin + 0.1, 0.0), 0.042 * fat, 0.05]], 8, boot)
+			b.loft([[Vector3(0, -shin - 0.002, 0.038), 0.06 * fat, 0.124], [Vector3(0, -shin + 0.018, 0.038), 0.06 * fat, 0.124]], 8, boot.darkened(0.45)))
+
+		var arm := _part(root, Vector3(side * (0.198 * clampf(thin, 0.85, 1.2) + 0.012), hip + 0.43 * tall, 0), "arm_l" if side < 0 else "arm_r", func(b: Builder):
+			if bony:
+				_bone(b, Vector3.ZERO, Vector3(side * 0.02, -upper, 0), skin)
+				return
+			b.fixed = "metal" if plate else "cloth"
+			var fat := maxf(thin, 0.62)
+			b.loft([[Vector3(-side * 0.05, 0.048, 0), 0.02 * fat, 0.035 * fat], [Vector3(-side * 0.018, 0.025, 0), 0.052 * fat, 0.06 * fat],
+				[Vector3(side * 0.004, -0.055, 0), 0.057 * fat, 0.061 * fat], [Vector3(side * 0.016, -upper * 0.72, 0), 0.046 * fat, 0.048 * fat],
+				[Vector3(side * 0.018, -upper - 0.01, 0), 0.042 * fat, 0.044 * fat]], 8, chest.darkened(0.05))
 			if plate:
-				b.blob(Vector3(side * 0.035, 0.02, 0), Vector3(0.13, 0.09, 0.13), chest.lightened(0.14), 8, 0.0)
+				for i in 3:
+					var y := 0.035 - i * 0.042
+					b.loft([[Vector3(side * 0.022, y + 0.028, 0), 0.06 - i * 0.004, 0.068 - i * 0.004],
+						[Vector3(side * 0.03, y - 0.022, 0), 0.092 - i * 0.008, 0.092 - i * 0.008]], 8, chest.lightened(0.18 - i * 0.05)))
+		var elbow := _part(arm, Vector3(side * 0.018, -upper, 0), "elbow", func(b: Builder):
+			var fat := maxf(thin, 0.62)
 			var glove := Color(gloves.color) if not gloves.is_empty() else skin
-			b.tex = "grain"
-			b.frustum(Vector3(side * 0.012, -0.48, 0), 0.046 * maxf(thin, 0.6), 0.062 * maxf(thin, 0.6), 0.2, 7, skin if gloves.is_empty() else glove)
-			# a mitt of a hand, with a thumb
-			b.box(Vector3(side * 0.012, -0.55, 0), Vector3(0.085, 0.12, 0.1) * maxf(thin, 0.65), glove)
-			b.box(Vector3(side * 0.012 - side * 0.05, -0.53, 0.045), Vector3(0.035, 0.07, 0.04), glove.darkened(0.08))
+			if bony:
+				_bone(b, Vector3.ZERO, Vector3(0, -fore, 0), skin)
+			else:
+				# sleeve to mid-forearm unless gloved or armoured
+				b.fixed = "metal" if plate else "cloth"
+				b.loft([[Vector3(0, 0.02, 0), 0.043 * fat, 0.045 * fat], [Vector3(0, -fore * 0.45, 0), 0.043 * fat, 0.044 * fat],
+					[Vector3(0, -fore * 0.52, 0), 0.045 * fat, 0.046 * fat]], 8, chest.darkened(0.1))
+				b.loft([[Vector3(0, -fore * 0.5, 0), 0.036 * fat, 0.038 * fat], [Vector3(0, -fore + 0.01, 0), 0.026 * fat, 0.028 * fat]], 9, skin)
+				if not gloves.is_empty():
+					b.loft([[Vector3(0, -fore * 0.6, 0), 0.048 * fat, 0.05 * fat], [Vector3(0, -fore + 0.01, 0), 0.031 * fat, 0.033 * fat]], 8, glove)
+			# a hand: palm, four fingers and a thumb
+			var wrist := -fore
+			b.loft([[Vector3(0, wrist + 0.012, 0), 0.022 * fat, 0.03 * fat], [Vector3(0, wrist - 0.03, 0), 0.026 * fat, 0.044 * fat],
+				[Vector3(0, wrist - 0.058, 0), 0.02 * fat, 0.042 * fat]], 8, glove)
+			for i in 4:
+				var z := (i - 1.5) * 0.021 * fat
+				var long := 0.052 if i == 1 or i == 2 else 0.042
+				b.rod(Vector3(0, wrist - 0.052, z), Vector3(-side * 0.012, wrist - 0.052 - long, z), 0.0115 * fat, 0.008 * fat, 4, glove.darkened(0.04 * (i % 2)))
+			b.rod(Vector3(-side * 0.012, wrist - 0.015, 0.03 * fat), Vector3(-side * 0.03, wrist - 0.065, 0.055 * fat), 0.015 * fat, 0.009 * fat, 4, glove)
 			if side > 0 and equip.has("ring"):
-				b.box(Vector3(0.06, -0.52, 0.03), Vector3(0.03, 0.03, 0.03), Color(DB.item(equip.ring).color))
-			if side < 0 and equip.has("shield"):
+				b.box(Vector3(side * 0.024, wrist - 0.06, 0.012), Vector3(0.012, 0.014, 0.024), Color(DB.item(equip.ring).color)))
+		# Things held are laid out about a grip at y = -0.54; put that in the hand.
+		var grip := Vector3(0, 0.54 - fore - 0.045, 0)
+		if side < 0 and equip.has("shield"):
+			var shield := _part(elbow, grip, "shield", func(b: Builder):
 				var sc := Color(DB.item(equip.shield).color)
-				b.tex = "metal"
+				b.fixed = "metal"
 				b.smooth = false
-				b.box(Vector3(-0.11, -0.4, 0.06), Vector3(0.05, 0.4, 0.38), sc)
-				b.frustum(Vector3(-0.11, -0.74, 0.06), 0.0, 0.2, 0.15, 4, sc.darkened(0.08), PI / 4.0, 1.3)
-				b.box(Vector3(-0.145, -0.4, 0.06), Vector3(0.03, 0.14, 0.12), Color("#e0b83a")))
+				# a heater shield: flat top, sides drawing in to a point
+				var rim: Array[Vector2] = [Vector2(-0.18, -0.27), Vector2(0.18, -0.27), Vector2(0.18, -0.47), Vector2(0.11, -0.64),
+					Vector2(0, -0.75), Vector2(-0.11, -0.64), Vector2(-0.18, -0.47)]
+				var outer := Vector3(-0.105, -0.46, 0.05)
+				var inner := Vector3(-0.07, -0.46, 0.05)
+				for i in rim.size():
+					var u: Vector2 = rim[i]
+					var v: Vector2 = rim[(i + 1) % rim.size()]
+					var fu := Vector3(-0.09, u.y, 0.05 + u.x)
+					var fv := Vector3(-0.09, v.y, 0.05 + v.x)
+					var bu := Vector3(-0.065, u.y, 0.05 + u.x)
+					var bv := Vector3(-0.065, v.y, 0.05 + v.x)
+					b.tri(outer, fu, fv, sc.darkened(0.05 * (i % 2)), inner)
+					b.tri(inner, bu, bv, sc.darkened(0.3), outer)
+					b.quad(fu, fv, bv, bu, sc.lightened(0.18), Vector3(-0.078, -0.46, 0.05))
+				b.box(Vector3(-0.11, -0.47, 0.05), Vector3(0.012, 0.42, 0.035), Color("#e0b83a"))
+				b.box(Vector3(-0.11, -0.4, 0.05), Vector3(0.012, 0.035, 0.3), Color("#e0b83a"))
+				b.blob(Vector3(-0.112, -0.44, 0.05), Vector3(0.028, 0.06, 0.06), Color("#e0b83a"), 8, 0.0))
+			shield.rotation.x = 0.08
 		if side > 0 and (equip.has("weapon") or extra.has("staff")):
-			_part(arm, Vector3.ZERO, "weapon", func(b: Builder):
+			_part(elbow, grip, "weapon", func(b: Builder):
 				b.smooth = false
 				b.fixed = "metal"
 				if equip.has("weapon"):
 					_weapon(b, equip.weapon)
 				if extra.has("staff"):
-					b.box(Vector3(0.02, -0.38, 0.1), Vector3(0.05, 1.45, 0.05), Color("#6a4a2a"))
-					b.emblem(Vector3(0.02, 0.44, 0.1), 0.13, Color(extra.staff)))
-	_part(root, Vector3(0, hip, 0), "torso", func(b: Builder):
-		var neck := 0.54 * tall
+					b.box(Vector3(0.02, -0.38, 0.06), Vector3(0.042, 1.5, 0.042), Color("#6a4a2a"))
+					b.emblem(Vector3(0.02, 0.46, 0.06), 0.13, Color(extra.staff)))
+
+	var neck := 0.53 * tall
+	var torso := _part(root, Vector3(0, hip, 0), "torso", func(b: Builder):
+		var y := tall
 		if bony:
 			b.fixed = "grain"
 			# spine, hips and a cage of curved ribs
-			for i in 8:
-				b.blob(Vector3(0, i * neck / 8.0 + 0.03, -0.04), Vector3(0.04, neck / 18.0, 0.04), skin.darkened(0.14), 5, 0.0)
-			b.box(Vector3(0, 0.0, 0), Vector3(0.24, 0.09, 0.13), skin.darkened(0.08))
-			for i in 4:
-				var y := 0.22 + i * 0.085
-				var out := 0.16 - absf(i - 1.6) * 0.015
+			for i in 9:
+				b.blob(Vector3(0, i * neck / 8.0, -0.035), Vector3(0.028, neck / 22.0, 0.03), skin.darkened(0.14), 6, 0.0)
+			b.loft([[Vector3(0, -0.05, 0), 0.06, 0.04], [Vector3(0, 0.02, 0), 0.11, 0.06], [Vector3(0, 0.05, 0), 0.1, 0.05]], 8, skin.darkened(0.08))
+			for i in 5:
+				var h := 0.22 + i * 0.058
+				var out := 0.135 - absf(i - 2.0) * 0.012
 				for side in [-1, 1]:
-					b.rod(Vector3(0, y, -0.06), Vector3(side * out, y - 0.02, 0.0), 0.02, 0.019, 4, skin)
-					b.rod(Vector3(side * out, y - 0.02, 0.0), Vector3(side * 0.025, y - 0.06, 0.09), 0.019, 0.015, 4, skin)
-			b.box(Vector3(0, 0.36, 0.09), Vector3(0.035, 0.24, 0.025), skin.darkened(0.06))
-			b.rod(Vector3(-0.24, neck - 0.04, 0), Vector3(0.24, neck - 0.04, 0), 0.028, 0.028, 4, skin)
+					b.rod(Vector3(0, h, -0.045), Vector3(side * out, h - 0.015, 0.0), 0.014, 0.013, 4, skin)
+					b.rod(Vector3(side * out, h - 0.015, 0.0), Vector3(side * 0.02, h - 0.05, 0.085), 0.013, 0.01, 4, skin)
+			b.box(Vector3(0, 0.33, 0.085), Vector3(0.028, 0.2, 0.018), skin.darkened(0.06))
+			b.rod(Vector3(-0.2, neck - 0.05, 0), Vector3(0.2, neck - 0.05, 0), 0.02, 0.02, 4, skin)
+			b.rod(Vector3(0, neck - 0.05, -0.02), Vector3(0, neck + 0.03, 0), 0.022, 0.022, 5, skin)
 		else:
-			b.fixed = armour_tex
-			b.frustum(Vector3(0, -0.1, 0), 0.19 * thin, 0.185 * thin, 0.15, 8, leg_colour, 0.0, 0.68)
-			b.frustum(Vector3(0, 0.03, 0), 0.175 * thin, 0.235 * thin, 0.27 * tall, 8, chest, 0.0, 0.64)
-			b.frustum(Vector3(0, 0.03 + 0.27 * tall, 0), 0.235 * thin, 0.285 * thin, 0.17 * tall, 8, chest, 0.0, 0.6)
-			b.frustum(Vector3(0, 0.03 + 0.44 * tall, 0), 0.285 * thin, 0.13 * thin, 0.11 * tall, 8, chest.darkened(0.05), 0.0, 0.62)
-			b.box(Vector3(0, 0.04, 0), Vector3(0.36 * thin, 0.065, 0.25 * thin), chest.darkened(0.45))
-			b.box(Vector3(0, 0.04, 0.128 * thin), Vector3(0.07, 0.06, 0.02), Color("#c8a040"))
+			b.fixed = "metal" if plate else "cloth"
+			b.loft([[Vector3(0, -0.09, 0), 0.11 * thin, 0.08 * thin], [Vector3(0, -0.03, -0.004), 0.155 * thin, 0.108 * thin],
+				[Vector3(0, 0.05, 0), 0.135 * thin, 0.092 * thin]], 10, leg_colour)
+			# waist, ribs, chest and the slope of the shoulders
+			b.loft([[Vector3(0, 0.03, 0), 0.14 * thin, 0.098 * thin], [Vector3(0, 0.13 * y, 0), 0.134 * thin, 0.092 * thin],
+				[Vector3(0, 0.3 * y, 0.008), 0.178 * thin, 0.118 * thin], [Vector3(0, 0.4 * y, 0.004), 0.198 * thin, 0.114 * thin],
+				[Vector3(0, 0.47 * y, -0.004), 0.175 * thin, 0.096 * thin], [Vector3(0, 0.515 * y, -0.006), 0.085 * thin, 0.072 * thin],
+				[Vector3(0, 0.535 * y, -0.006), 0.05 * thin, 0.052 * thin]], 10, chest)
+			b.loft([[Vector3(0, neck - 0.04, -0.004), 0.05 * maxf(thin, 0.8), 0.052 * maxf(thin, 0.8)], [Vector3(0, neck + 0.075, 0.004), 0.044 * maxf(thin, 0.8), 0.046 * maxf(thin, 0.8)]], 8, skin)
+			b.loft([[Vector3(0, neck - 0.015, -0.004), 0.072 * thin, 0.068 * thin], [Vector3(0, neck + 0.012, -0.002), 0.058 * thin, 0.058 * thin]], 10, chest.darkened(0.3))
+			if plate:
+				b.loft([[Vector3(0, 0.17 * y, 0.014), 0.142 * thin, 0.1 * thin], [Vector3(0, 0.33 * y, 0.022), 0.188 * thin, 0.12 * thin],
+					[Vector3(0, 0.44 * y, 0.012), 0.188 * thin, 0.11 * thin]], 10, chest.lightened(0.1))
+				b.box(Vector3(0, 0.31 * y, 0.14 * thin), Vector3(0.016, 0.26 * y, 0.016), chest.darkened(0.2))
+			elif not extra.get("robe", false) and look != "goblin":
+				# the tunic's skirt
+				b.loft([[Vector3(0, 0.03, 0), 0.145 * thin, 0.102 * thin], [Vector3(0, -0.08, 0), 0.172 * thin, 0.126 * thin],
+					[Vector3(0, -0.175, 0), 0.19 * thin, 0.138 * thin]], 10, chest.darkened(0.08), 2.0, false)
+			# belt and buckle
+			b.loft([[Vector3(0, 0.022, 0), 0.149 * thin, 0.106 * thin], [Vector3(0, 0.072, 0), 0.147 * thin, 0.104 * thin]], 10, chest.darkened(0.55))
+			b.box(Vector3(0, 0.047, 0.108 * thin), Vector3(0.05, 0.042, 0.012), Color("#c8a040"))
 		if trim.a > 0.0:
-			b.box(Vector3(0, neck * 0.45, 0.16 * thin), Vector3(0.13, neck * 0.9, 0.03), trim)
-			b.emblem(Vector3(0, neck * 0.62, 0.19 * thin), 0.09, trim.lightened(0.4))
+			b.box(Vector3(0, neck * 0.47, 0.128 * thin), Vector3(0.075, neck * 0.82, 0.014), trim)
+			b.emblem(Vector3(0, neck * 0.62, 0.15 * thin), 0.06, trim.lightened(0.4))
 		if extra.get("robe", false):
-			b.frustum(Vector3(0, -hip + 0.1, 0), 0.31, 0.2, hip - 0.06, 8, cloth.darkened(0.12), 0.0, 0.75)
-			b.frustum(Vector3(0, -hip + 0.1, 0), 0.32, 0.31, 0.06, 8, Color(extra.get("trim", "#d8b13c")), 0.0, 0.75)
+			b.loft([[Vector3(0, 0.04, 0), 0.146 * thin, 0.104 * thin], [Vector3(0, -hip * 0.45, 0), 0.2, 0.155],
+				[Vector3(0, -hip + 0.08, 0), 0.25, 0.2]], 14, cloth.darkened(0.12), 2.0, false)
+			b.loft([[Vector3(0, -hip + 0.13, 0), 0.247, 0.197], [Vector3(0, -hip + 0.075, 0), 0.257, 0.207]], 14, Color(extra.get("trim", "#d8b13c")), 2.0, false)
 		if extra.has("apron"):
 			var hide := Color(extra.apron)
-			b.box(Vector3(0, -0.02, 0.165 * thin), Vector3(0.3, 0.5, 0.025), hide)
-			b.box(Vector3(0, neck * 0.55, 0.17 * thin), Vector3(0.2, 0.2, 0.025), hide)
-			b.box(Vector3(0, 0.08, 0.182 * thin), Vector3(0.14, 0.09, 0.015), hide.darkened(0.25))
+			b.box(Vector3(0, -0.11, 0.148 * thin), Vector3(0.21, 0.29, 0.014), hide)
+			b.box(Vector3(0, neck * 0.5, 0.134 * thin), Vector3(0.14, 0.21, 0.014), hide)
+			b.box(Vector3(0, -0.07, 0.158 * thin), Vector3(0.1, 0.07, 0.008), hide.darkened(0.25))
+			for x in [-0.06, 0.06]:
+				b.rod(Vector3(x, neck * 0.69, 0.13 * thin), Vector3(x * 0.6, neck, 0.045), 0.008, 0.008, 4, hide.darkened(0.2))
 		if extra.has("pouch"):
-			b.blob(Vector3(0.2 * thin, -0.06, 0.1), Vector3(0.08, 0.09, 0.06), Color(extra.pouch), 6, 0.1)
+			var leather := Color(extra.pouch)
+			b.loft([[Vector3(0.15 * thin, 0.03, 0.09), 0.018, 0.015], [Vector3(0.16 * thin, -0.02, 0.1), 0.05, 0.035],
+				[Vector3(0.162 * thin, -0.075, 0.1), 0.044, 0.032], [Vector3(0.162 * thin, -0.095, 0.1), 0.015, 0.012]], 9, leather)
 		if equip.has("cape"):
 			# Cloth that falls in folds and flares at the hem.
 			var cape := Color(DB.item(equip.cape).color)
-			for i in 5:
-				var x := (i - 2) * 0.095 * thin
-				var back := -0.19 * thin - 0.018 * (i % 2)
-				var top := Vector3(x * 0.95, neck * 0.88, back + 0.03)
-				var hem := Vector3(x * 1.4, -hip * 0.62, back - 0.1)
-				var half := Vector3(0.05 * thin, 0, 0)
-				var tone := cape.darkened(0.12 * (i % 2))
-				b.quad(top - half, top + half, hem + half * 1.4, hem - half * 1.4, tone, top + Vector3(0, -0.4, 0.5))
-				b.quad(top - half, top + half, hem + half * 1.4, hem - half * 1.4, tone.darkened(0.3), top + Vector3(0, -0.4, -0.7))
-			b.box(Vector3(0, neck * 0.88, -0.13 * thin), Vector3(0.52 * thin, 0.09, 0.16), cape.darkened(0.2))
+			for i in 8:
+				var points: Array = []
+				for k in [i, i + 1]:
+					var u: float = k / 8.0 - 0.5
+					var fold: float = 0.022 if k % 2 == 0 else -0.006
+					points.append([Vector3(u * 0.34 * thin, neck * 0.9, -0.1 * thin - (0.25 - u * u) * 0.07),
+						Vector3(u * 0.42 * thin, neck * 0.4, -0.145 * thin - fold),
+						Vector3(u * 0.55 * thin, -hip * 0.62, -0.21 - fold * 2.0)])
+				for j in 2:
+					var tone := cape.darkened(0.05 * (i % 2) + 0.05 * j)
+					b.quad(points[0][j], points[1][j], points[1][j + 1], points[0][j + 1], tone, points[0][j] + Vector3(0, -0.2, 0.5))
+					b.quad(points[0][j] + Vector3(0, 0, 0.006), points[1][j] + Vector3(0, 0, 0.006), points[1][j + 1] + Vector3(0, 0, 0.006),
+						points[0][j + 1] + Vector3(0, 0, 0.006), tone.darkened(0.28), points[0][j] + Vector3(0, -0.2, -0.7))
+			b.loft([[Vector3(0, neck * 0.89, -0.03), 0.18 * thin, 0.1], [Vector3(0, neck * 0.96, -0.02), 0.09 * thin, 0.075]], 10, cape.darkened(0.18), 0.55, false)
 		if equip.has("neck"):
-			b.box(Vector3(0, neck * 0.8, 0.18 * thin), Vector3(0.09, 0.09, 0.04), Color(DB.item(equip.neck).color))
-		_head(b, look, neck, skin, hair, eyes, equip, extra)
+			var gem := Color(DB.item(equip.neck).color)
+			for side in [-1, 1]:
+				b.rod(Vector3(side * 0.055, neck - 0.01, 0.055), Vector3(0, neck * 0.79, 0.132 * thin), 0.006, 0.006, 3, Color("#d8b13c"))
+			b.blob(Vector3(0, neck * 0.775, 0.138 * thin), Vector3(0.028, 0.033, 0.016), gem, 7, 0.0))
+
+	# The head is modelled at a larger size and fitted to the neck.
+	var head := _part(torso, Vector3(0, neck + 0.045, 0), "head", func(b: Builder):
+		var style := absi(hash(hair.to_html() + cloth.to_html())) % 3
+		if look == "pleiadian" or extra.get("robe", false):
+			style = 1
+		_head(b, look, 0.0, skin, hair, eyes, equip, extra, style)
 		if extra.has("beard"):
 			var beard := Color(extra.beard)
-			b.box(Vector3(0, neck + 0.035, 0.12), Vector3(0.17, 0.09, 0.07), beard)
-			b.rod(Vector3(0, neck + 0.02, 0.13), Vector3(0, neck - 0.13, 0.16), 0.07, 0.008, 5, beard)
-			b.box(Vector3(0, neck + 0.085, 0.142), Vector3(0.12, 0.022, 0.025), beard))
+			b.loft([[Vector3(0, -0.085, 0.11), 0.012, 0.012], [Vector3(0, -0.03, 0.1), 0.062, 0.04], [Vector3(0, 0.025, 0.072), 0.105, 0.07],
+				[Vector3(0, 0.072, 0.048), 0.128, 0.088]], 10, beard, 2.0, false)
+			for side in [-1, 1]:
+				b.rod(Vector3(0, 0.082, 0.145), Vector3(side * 0.068, 0.052, 0.128), 0.017, 0.004, 5, beard.darkened(0.06)))
+	head.scale = Vector3.ONE * 0.8
 	return root
 
-static func _head(b: Builder, look: String, neck: float, skin: Color, hair: Color, eyes: Color, equip: Dictionary, extra: Dictionary) -> void:
+## A long bone with knuckled ends.
+static func _bone(b: Builder, from: Vector3, to: Vector3, color: Color) -> void:
+	b.fixed = "grain"
+	b.rod(from, to, 0.022, 0.018, 6, color)
+	b.blob(from, Vector3(0.034, 0.03, 0.034), color.darkened(0.06), 7, 0.08)
+	b.blob(to, Vector3(0.03, 0.028, 0.03), color.darkened(0.06), 7, 0.08)
+
+## The head, from the chin at y = `neck` to the crown about 0.29 above it.
+static func _head(b: Builder, look: String, neck: float, skin: Color, hair: Color, eyes: Color, equip: Dictionary, extra: Dictionary, style: int = 0) -> void:
 	var helm := _worn(equip, "head")
 	var covered := not helm.is_empty() or extra.has("hood")
+	var at := func(x: float, y: float, z: float) -> Vector3: return Vector3(x, neck + y, z)
+	b.fixed = "skin"
 	match look:
 		"mantid":
-			b.frustum(Vector3(0, neck, 0), 0.06, 0.05, 0.14, 5, skin)
-			b.frustum(Vector3(0, neck + 0.12, 0.02), 0.07, 0.27, 0.3, 3, skin, PI / 2.0, 0.7)
-			for x in [-0.14, 0.14]:
-				b.frustum(Vector3(x, neck + 0.3, 0.14), 0.08, 0.03, 0.12, 5, Color("#141021"))
-				b.frustum(Vector3(x * 0.5, neck + 0.4, 0.05), 0.012, 0.004, 0.24, 3, skin.darkened(0.3))
+			b.loft([[at.call(0, 0.0, 0.01), 0.04, 0.04], [at.call(0, 0.07, 0.03), 0.052, 0.06], [at.call(0, 0.17, 0.02), 0.15, 0.085],
+				[at.call(0, 0.235, 0.0), 0.175, 0.08], [at.call(0, 0.27, -0.01), 0.08, 0.05]], 10, skin)
+			for x in [-1, 1]:
+				b.blob(at.call(x * 0.115, 0.205, 0.062), Vector3(0.062, 0.042, 0.048), Color("#141021"), 10, 0.0)
+				b.blob(at.call(x * 0.1, 0.22, 0.104), Vector3(0.012, 0.01, 0.008), Color("#b8c8ff"), 5, 0.0)
+				b.rod(at.call(x * 0.05, 0.26, 0.02), at.call(x * 0.13, 0.46, 0.08), 0.01, 0.003, 4, skin.darkened(0.3))
+				b.rod(at.call(x * 0.025, 0.035, 0.07), at.call(x * 0.008, -0.02, 0.1), 0.016, 0.003, 4, skin.darkened(0.35))
 		"amphibinoid":
-			b.frustum(Vector3(0, neck, 0.02), 0.17, 0.15, 0.24, 6, skin, 0.0, 0.85)
-			b.box(Vector3(0, neck + 0.09, 0.19), Vector3(0.19, 0.11, 0.18), skin.darkened(0.08))
-			for x in [-0.09, 0.09]:
-				b.box(Vector3(x, neck + 0.18, 0.14), Vector3(0.05, 0.045, 0.04), Color("#ffb020"))
+			b.loft([[at.call(0, -0.01, 0.0), 0.08, 0.08], [at.call(0, 0.06, 0.04), 0.14, 0.15], [at.call(0, 0.13, 0.02), 0.145, 0.14],
+				[at.call(0, 0.2, -0.01), 0.11, 0.1], [at.call(0, 0.235, -0.02), 0.04, 0.04]], 12, skin)
+			b.loft([[at.call(0, 0.045, 0.15), 0.085, 0.045], [at.call(0, 0.075, 0.16), 0.09, 0.048]], 10, skin.darkened(0.14))
+			for x in [-1, 1]:
+				b.blob(at.call(x * 0.095, 0.17, 0.1), Vector3(0.045, 0.04, 0.042), skin.lightened(0.08), 9, 0.0)
+				b.blob(at.call(x * 0.1, 0.173, 0.135), Vector3(0.026, 0.026, 0.012), Color("#ffb020"), 8, 0.0)
+				b.box(at.call(x * 0.1, 0.173, 0.148), Vector3(0.008, 0.034, 0.004), Color("#141008"))
+				b.box(at.call(x * 0.03, 0.11, 0.165), Vector3(0.014, 0.01, 0.008), skin.darkened(0.5))
 			if not covered:
 				for i in 3:
-					b.frustum(Vector3(0, neck + 0.2, -0.02 - i * 0.07), 0.035, 0.0, 0.12 - i * 0.02, 4, skin.darkened(0.3))
-			b.frustum(Vector3(0, -0.14, -0.2), 0.11, 0.07, 0.16, 5, skin)
-			b.box(Vector3(0, -0.2, -0.38), Vector3(0.09, 0.09, 0.34), skin.darkened(0.1))
+					b.frustum(at.call(0, 0.215 - i * 0.012, -0.02 - i * 0.055), 0.028, 0.0, 0.085 - i * 0.015, 4, skin.darkened(0.3))
 		"machine":
-			b.box(Vector3(0, neck + 0.16, 0), Vector3(0.27, 0.26, 0.25), skin)
-			b.box(Vector3(0, neck + 0.18, 0.13), Vector3(0.2, 0.06, 0.02), Color("#7fe8ff"))
-			b.frustum(Vector3(0, neck + 0.29, 0), 0.03, 0.01, 0.12, 4, Color("#d8a83a"))
+			b.fixed = "metal"
+			b.loft([[at.call(0, 0.01, 0.01), 0.08, 0.08], [at.call(0, 0.06, 0), 0.12, 0.12], [at.call(0, 0.2, 0), 0.13, 0.13],
+				[at.call(0, 0.27, 0), 0.07, 0.07]], 12, skin)
+			b.box(at.call(0, 0.15, 0.128), Vector3(0.18, 0.038, 0.016), Color("#7fe8ff"))
+			for x in [-0.13, 0.13]:
+				b.blob(at.call(x, 0.13, 0), Vector3(0.022, 0.045, 0.045), skin.darkened(0.25), 8, 0.0)
+			b.rod(at.call(0, 0.27, 0), at.call(0, 0.38, 0), 0.012, 0.006, 5, Color("#d8a83a"))
 		"skeleton":
-			b.box(Vector3(0, neck + 0.16, 0), Vector3(0.22, 0.2, 0.22), skin)
-			b.box(Vector3(0, neck + 0.04, 0.03), Vector3(0.15, 0.07, 0.15), skin.darkened(0.1))
-			for x in [-0.055, 0.055]:
-				b.box(Vector3(x, neck + 0.18, 0.11), Vector3(0.06, 0.06, 0.02), Color("#120c10"))
+			b.fixed = "grain"
+			b.loft([[at.call(0, 0.09, 0.0), 0.085, 0.09], [at.call(0, 0.15, -0.005), 0.12, 0.128], [at.call(0, 0.23, -0.012), 0.115, 0.12],
+				[at.call(0, 0.275, -0.015), 0.06, 0.065]], 12, skin)
+			b.loft([[at.call(0, 0.0, 0.055), 0.045, 0.045], [at.call(0, 0.04, 0.045), 0.068, 0.06]], 10, skin.darkened(0.08))
+			for x in [-1, 1]:
+				b.blob(at.call(x * 0.047, 0.148, 0.11), Vector3(0.031, 0.029, 0.018), Color("#140d10"), 9, 0.0)
+				b.box(at.call(x * 0.085, 0.09, 0.07), Vector3(0.03, 0.025, 0.05), skin.darkened(0.04))
+			b.tri(at.call(0, 0.118, 0.13), at.call(-0.018, 0.082, 0.118), at.call(0.018, 0.082, 0.118), Color("#1a1012"), at.call(0, 0.1, 0))
+			for i in 6:
+				b.box(at.call(-0.035 + i * 0.014, 0.05, 0.108), Vector3(0.011, 0.022, 0.008), Color("#e8e0c8"))
 		_:
-			b.frustum(Vector3(0, neck, 0), 0.11, 0.145, 0.13, 6, skin)
-			b.frustum(Vector3(0, neck + 0.13, 0), 0.145, 0.1, 0.14, 6, skin)
-			var iris := Color("#ffcf3a") if look == "goblin" else (Color("#3d5bd8") if look == "pleiadian" else eyes)
-			for x in [-0.055, 0.055]:
-				b.box(Vector3(x, neck + 0.14, 0.135), Vector3(0.042, 0.03, 0.02), Color("#f4f0e8"))
-				b.box(Vector3(x, neck + 0.14, 0.147), Vector3(0.022, 0.028, 0.01), iris)
-				b.box(Vector3(x, neck + 0.172, 0.14), Vector3(0.062, 0.016, 0.022), hair.darkened(0.2))
-			b.box(Vector3(0, neck + 0.105, 0.148), Vector3(0.032, 0.062, 0.035), skin.darkened(0.06))
-			b.box(Vector3(0, neck + 0.05, 0.128), Vector3(0.07, 0.018, 0.02), skin.darkened(0.35))
-			if look == "goblin":
+			var goblin := look == "goblin"
+			# skull, cheek and jaw in one surface
+			b.loft([[at.call(0, 0.004, 0.052), 0.034, 0.04], [at.call(0, 0.032, 0.03), 0.076, 0.086], [at.call(0, 0.08, 0.012), 0.108, 0.114],
+				[at.call(0, 0.14, 0.0), 0.126, 0.128], [at.call(0, 0.2, -0.006), 0.128, 0.132], [at.call(0, 0.252, -0.014), 0.103, 0.11],
+				[at.call(0, 0.282, -0.018), 0.05, 0.056]], 12, skin)
+			var iris := Color("#ffcf3a") if goblin else (Color("#3d5bd8") if look == "pleiadian" else eyes)
+			for x in [-1, 1]:
+				# eye, iris, lid and brow
+				b.blob(at.call(x * 0.046, 0.14, 0.119), Vector3(0.022, 0.0125, 0.012), Color("#eee8e0"), 8, 0.0)
+				b.blob(at.call(x * 0.045, 0.14, 0.131), Vector3(0.0095, 0.0105, 0.004), iris, 8, 0.0)
+				b.box(at.call(x * 0.045, 0.14, 0.1355), Vector3(0.007, 0.008, 0.002), Color("#141010"))
+				b.rod(at.call(x * 0.022, 0.151, 0.131), at.call(x * 0.071, 0.152, 0.121), 0.0055, 0.0045, 4, skin.darkened(0.16))
+				b.rod(at.call(x * 0.018, 0.166, 0.136), at.call(x * 0.08, 0.17, 0.118), 0.0085, 0.005, 4, hair.darkened(0.15) if not goblin else skin.darkened(0.3))
+				if not goblin:
+					b.blob(at.call(x * 0.129, 0.125, -0.006), Vector3(0.014, 0.036, 0.024), skin.darkened(0.05), 8, 0.0)
+					b.blob(at.call(x * 0.14, 0.125, 0.0), Vector3(0.005, 0.019, 0.011), skin.darkened(0.25), 6, 0.0)
+			# the nose: bridge, tip and wings
+			var long := 0.03 if goblin else 0.0
+			b.rod(at.call(0, 0.153, 0.126), at.call(0, 0.098, 0.151 + long), 0.009, 0.017, 6, skin.darkened(0.03))
+			b.blob(at.call(0, 0.097, 0.145 + long), Vector3(0.024, 0.013, 0.015), skin.darkened(0.06), 8, 0.0)
+			# lips
+			b.rod(at.call(-0.032, 0.064, 0.112), at.call(0, 0.067, 0.127), 0.004, 0.0065, 4, skin.darkened(0.3))
+			b.rod(at.call(0, 0.067, 0.127), at.call(0.032, 0.064, 0.112), 0.0065, 0.004, 4, skin.darkened(0.3))
+			b.blob(at.call(0, 0.053, 0.115), Vector3(0.024, 0.008, 0.01), skin.darkened(0.14), 8, 0.0)
+			if goblin:
 				for x in [-1, 1]:
-					b.rod(Vector3(x * 0.11, neck + 0.15, -0.01), Vector3(x * 0.34, neck + 0.25, -0.07), 0.06, 0.004, 4, skin.darkened(0.08))
-					b.box(Vector3(x * 0.045, neck + 0.045, 0.14), Vector3(0.018, 0.045, 0.014), Color("#e8e0c0"))
-				b.rod(Vector3(0, neck + 0.13, 0.12), Vector3(0, neck + 0.07, 0.25), 0.042, 0.012, 4, skin.darkened(0.14))
-				# a ragged loincloth and a strap
-				b.box(Vector3(0, -0.14, 0.13), Vector3(0.18, 0.22, 0.02), Color("#6a4a2a"))
-				b.box(Vector3(0, -0.14, -0.13), Vector3(0.18, 0.2, 0.02), Color("#5a3e22"))
-				b.rod(Vector3(-0.17, neck * 0.85, 0.15), Vector3(0.15, 0.08, 0.15), 0.022, 0.022, 4, Color("#5a3a20"))
+					b.rod(at.call(x * 0.11, 0.14, -0.01), at.call(x * 0.34, 0.23, -0.07), 0.05, 0.003, 5, skin.darkened(0.08))
+					b.rod(at.call(x * 0.028, 0.055, 0.12), at.call(x * 0.034, 0.09, 0.132), 0.009, 0.001, 4, Color("#e8e0c0"))
 			elif not covered:
-				b.frustum(Vector3(0, neck + 0.21, -0.02), 0.165, 0.07, 0.11, 6, hair)
-				b.box(Vector3(0, neck + 0.07, -0.13), Vector3(0.24, 0.27 if look == "pleiadian" else 0.2, 0.07), hair)
+				_hair(b, neck, hair, style)
 	if not helm.is_empty():
 		var colour := Color(helm.color)
-		b.tex = "metal"
+		b.fixed = "metal"
 		if helm.get("kind", "") == "cloth":
 			_hood(b, neck, colour)
 		else:
-			b.frustum(Vector3(0, neck + 0.19, 0), 0.18, 0.1, 0.16, 6, colour)
-			b.box(Vector3(0, neck + 0.19, 0.15), Vector3(0.28, 0.035, 0.04), colour.darkened(0.25))
-			b.box(Vector3(0, neck + 0.12, 0.155), Vector3(0.04, 0.14, 0.03), colour)
-			b.box(Vector3(0, neck + 0.37, 0), Vector3(0.035, 0.07, 0.26), Color(helm.get("trim", "#%s" % colour.lightened(0.3).to_html(false))))
+			# a domed helm with a brow band, nasal and cheek guards
+			b.loft([[at.call(0, 0.175, -0.008), 0.143, 0.148], [at.call(0, 0.235, -0.012), 0.132, 0.138], [at.call(0, 0.295, -0.016), 0.085, 0.09],
+				[at.call(0, 0.325, -0.018), 0.02, 0.022]], 12, colour)
+			b.loft([[at.call(0, 0.165, -0.008), 0.149, 0.154], [at.call(0, 0.195, -0.009), 0.147, 0.152]], 12, colour.darkened(0.22))
+			b.loft([[at.call(0, 0.03, -0.02), 0.13, 0.13], [at.call(0, 0.175, -0.008), 0.142, 0.147]], 12, colour.darkened(0.08), 0.35, false)
+			b.box(at.call(0, 0.13, 0.148), Vector3(0.022, 0.085, 0.014), colour)
+			b.box(at.call(0, 0.33, -0.018), Vector3(0.018, 0.04, 0.2), Color(helm.get("trim", "#%s" % colour.lightened(0.3).to_html(false))))
 	elif extra.has("hood"):
 		_hood(b, neck, Color(extra.hood))
 	if extra.has("crown"):
+		b.fixed = "metal"
 		var gold := Color("#f2c84a")
-		b.frustum(Vector3(0, neck + 0.27, 0), 0.155, 0.17, 0.07, 8, gold)
-		for i in 7:
-			var a := TAU * i / 7.0
-			b.frustum(Vector3(sin(a) * 0.14, neck + 0.33, cos(a) * 0.14), 0.035, 0.0, 0.09, 4, gold)
-		b.box(Vector3(0, neck + 0.31, 0.17), Vector3(0.05, 0.05, 0.03), Color(extra.crown))
+		b.loft([[at.call(0, 0.232, -0.01), 0.136, 0.142], [at.call(0, 0.285, -0.012), 0.145, 0.152]], 12, gold, 2.0, false)
+		for i in 8:
+			var a := TAU * i / 8.0
+			b.rod(at.call(sin(a) * 0.14, 0.28, -0.012 + cos(a) * 0.147), at.call(sin(a) * 0.155, 0.355, -0.012 + cos(a) * 0.162), 0.022, 0.002, 4, gold)
+		b.blob(at.call(0, 0.26, 0.138), Vector3(0.022, 0.024, 0.012), Color(extra.crown), 8, 0.0)
+
+## Hair that follows the skull: 0 cropped, 1 to the shoulders, 2 tied back.
+static func _hair(b: Builder, neck: float, hair: Color, style: int) -> void:
+	var at := func(x: float, y: float, z: float) -> Vector3: return Vector3(x, neck + y, z)
+	# the crown, down to the hairline
+	b.loft([[at.call(0, 0.205, -0.01), 0.139, 0.143], [at.call(0, 0.256, -0.016), 0.116, 0.123], [at.call(0, 0.293, -0.02), 0.062, 0.07],
+		[at.call(0, 0.303, -0.022), 0.012, 0.014]], 12, hair)
+	# the sides and back, leaving the face clear
+	var low: float = {0: 0.085, 1: -0.045, 2: 0.07}[style]
+	b.loft([[at.call(0, low, -0.028), 0.112 if style != 1 else 0.14, 0.115], [at.call(0, low + 0.055, -0.022), 0.13 if style != 1 else 0.15, 0.134],
+		[at.call(0, 0.14, -0.012), 0.14, 0.142], [at.call(0, 0.207, -0.01), 0.139, 0.143]], 12, hair.darkened(0.06), 0.4, false)
+	# a fringe swept to one side
+	b.rod(at.call(-0.06, 0.252, 0.095), at.call(0.092, 0.205, 0.105), 0.03, 0.012, 6, hair.lightened(0.05))
+	b.rod(at.call(-0.06, 0.252, 0.095), at.call(-0.108, 0.19, 0.08), 0.028, 0.008, 6, hair)
+	if style == 2:
+		b.blob(at.call(0, 0.19, -0.155), Vector3(0.045, 0.045, 0.04), hair.darkened(0.15), 9, 0.1)
+		b.loft([[at.call(0, 0.18, -0.17), 0.038, 0.03], [at.call(0, 0.07, -0.2), 0.045, 0.032], [at.call(0, -0.05, -0.185), 0.008, 0.008]], 9, hair)
 
 static func _hood(b: Builder, neck: float, colour: Color) -> void:
-	b.frustum(Vector3(0, neck + 0.22, -0.02), 0.19, 0.04, 0.15, 7, colour)
-	b.box(Vector3(0, neck + 0.1, -0.15), Vector3(0.32, 0.34, 0.07), colour.darkened(0.1))
-	for x in [-0.16, 0.16]:
-		b.box(Vector3(x, neck + 0.12, -0.02), Vector3(0.05, 0.28, 0.22), colour)
+	var at := func(y: float, z: float) -> Vector3: return Vector3(0, neck + y, z)
+	b.loft([[at.call(0.235, -0.012), 0.156, 0.165], [at.call(0.295, -0.025), 0.112, 0.125], [at.call(0.34, -0.055), 0.03, 0.04]], 12, colour)
+	b.loft([[at.call(-0.055, -0.035), 0.19, 0.15], [at.call(0.03, -0.035), 0.152, 0.146], [at.call(0.13, -0.022), 0.158, 0.16],
+		[at.call(0.236, -0.012), 0.156, 0.165]], 12, colour.darkened(0.08), 0.45, false)
 
 static func _weapon(b: Builder, id: String) -> void:
 	var def := DB.item(id)
