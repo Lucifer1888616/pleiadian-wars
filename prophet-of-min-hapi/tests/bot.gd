@@ -24,10 +24,19 @@ func inputs(w, p: Dictionary) -> Dictionary:
 			return out
 	# Fight whatever is close on this storey.
 	var foe = null
+	var warded: bool = w.pylons.any(func(k): return k.kind == "projector" and k.hp > 0)
 	for e in w._targets():
-		if e.x > w.cam - 4 and e.x < w.cam + 324 and absf(e.y - p.y) < (60 if e == w.boss or e.type == "drone" else 30):
+		if e == w.boss and warded:
+			continue
+		# In the endless war, only deal with what is in the way.
+		if e != w.boss and w.mission.get("ceasefire", false) and absf(e.x - p.x) > 70:
+			continue
+		if e.x > w.cam - 4 and e.x < w.cam + 324 and absf(e.y - p.y) < (60 if e == w.boss or w.is_flyer(e.type) else 30):
 			if foe == null or absf(e.x - p.x) < absf(foe.x - p.x):
 				foe = e
+	if p.lull >= 2.4 and tick % 4 == 0:
+		out["jump"] = true
+		return out
 	var low_shot := false
 	var high_shot := false
 	for b in w.bullets:
@@ -49,11 +58,11 @@ func inputs(w, p: Dictionary) -> Dictionary:
 		elif w.boss != null and foe == w.boss and d < 40:
 			out["left" if dir == "right" else "right"] = true
 		var low_target: bool = foe != w.boss and (foe.type in ["hatchling", "crawler"] or foe.get("shield", false) and foe.get("stun", 0.0) <= 0.0)
-		if (low_target and (not empty)) or (high_shot and p.grounded) or (foe.type == "drone" and foe.y > p.y - 22):
+		if (low_target and (not empty)) or (high_shot and p.grounded) or (w.is_flyer(foe.type) and foe.y > p.y - 22):
 			out["down"] = true
 		if tick % 8 < 4:
 			out["fire"] = true
-		if foe.type == "drone" and foe.y < p.y - 36 and p.grounded and tick % 30 == 0:
+		if w.is_flyer(foe.type) and foe.y < p.y - 36 and p.grounded and tick % 30 == 0:
 			out["jump"] = true
 		if foe == w.boss and foe.y - foe.h * 0.2 < p.y - 34 and p.grounded and tick % 24 == 0:
 			out["jump"] = true
@@ -114,6 +123,10 @@ func _goal(w, p: Dictionary) -> Dictionary:
 	for other in w.players:
 		if other.down:
 			return {"x": other.x, "y": other.y, "use": true}
+	if w.phase == "boss":
+		for k in w.pylons:
+			if k.kind == "projector" and k.hp > 0:
+				return {"x": k.x, "y": k.y, "smash": true}
 	if w.phase != "advance":
 		return {"x": w.arena_x() + 150.0, "y": World.GROUND}
 	var list: Array = []
@@ -121,7 +134,7 @@ func _goal(w, p: Dictionary) -> Dictionary:
 		if not t.on:
 			list.append({"x": t.x, "y": t.y, "use": true, "who": t.who})
 	for k in w.pylons:
-		if k.hp > 0:
+		if k.hp > 0 and k.kind != "projector":
 			list.append({"x": k.x, "y": k.y, "smash": true})
 	for c in w.captives:
 		if not c.freed:

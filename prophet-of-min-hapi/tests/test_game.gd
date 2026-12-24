@@ -41,13 +41,15 @@ func _init() -> void:
 	_act_two_rules()
 	_act_three_rules()
 	_act_four_rules()
-	for id in range(1, 21):
+	_act_five_rules()
+	for id in range(1, 26):
 		_playthrough(id, [mission(id).character], true)
 	_playthrough(1, ["moshe", "jacob", "sean"], true)
 	_playthrough(10, ["moshe", "jacob", "sean"], true)
 	_playthrough(14, ["moshe", "jacob", "sean"], true)
 	_playthrough(19, ["jacob", "sean"], true)
-	for id in range(1, 21):
+	_playthrough(25, ["moshe", "jacob", "sean"], true)
+	for id in range(1, 26):
 		_playthrough(id, [mission(id).character], false)
 	print("failures: ", failures)
 	quit(1 if failures > 0 else 0)
@@ -222,6 +224,56 @@ func _act_four_rules() -> void:
 	p.inv = 0.0
 	run(w, 1.5)
 	check(not p.down and p.hero == "sean", "the partner steps in")
+
+
+func _act_five_rules() -> void:
+	var w = lab(["moshe"], {"pylons": [[90, 0, "suppress"]]})
+	var p = w.players[0]
+	p.energy = 90.0
+	run(w, 0.05, {"special": true})
+	check(p.resonance <= 0.0, "an obelisk suppresses the special")
+	for i in 8:
+		run(w, 0.05, {"fire": true})
+		run(w, 0.5)
+	check(w.pylons[0].hp <= 0, "shots break an obelisk")
+
+	w = lab(["moshe"], {"lulls": [[0, 300, 0]]})
+	p = w.players[0]
+	run(w, 3.0)
+	var x: float = p.x
+	run(w, 0.5, {"right": true})
+	check(p.lull >= 2.5 and absf(p.x - x) < 1.0, "comfort holds you still")
+	run(w, 0.05, {"jump": true})
+	run(w, 1.0, {"right": true})
+	check(p.x > x + 20.0, "jumping wakes you")
+
+	w = lab(["jacob"], {"ceasefire": true, "require": {"terminals": 1}, "terminals": [[900, 0]]})
+	var a = w.spawn_enemy("pleiad", 250.0, World.GROUND, 1)
+	var b = w.spawn_enemy("legionnaire", 320.0, World.GROUND, -1)
+	w.players[0].camo = true
+	run(w, 8.0)
+	check(a.dead or b.dead, "the two armies fight each other")
+	a = w.spawn_enemy("pleiad", 250.0, World.GROUND, 1)
+	w.terminals[0].on = true
+	run(w, 0.1)
+	check(w.truce and a.peace and w._targets().is_empty(), "the beacons bring a ceasefire")
+
+	w = lab(["moshe"], {"pylons": [[1100, 0, "projector"]]})
+	w.mission.boss = {"kind": "impostor", "name": "X", "short": "X", "hp": 10}
+	w._start_boss()
+	run(w, 0.1)
+	w._damage_target(w.boss, 5, null)
+	check(w.boss.hp == 10, "projectors shield the impostor")
+	w.pylons[0].hp = 0
+	run(w, 0.1)
+	w._damage_target(w.boss, 5, null)
+	check(w.boss.hp == 5, "and without them it can be hurt")
+
+	w = lab(["moshe"])
+	w.mission.boss = {"kind": "warmaster", "name": "X", "short": "X", "hp": 10}
+	w._start_boss()
+	w._damage_target(w.boss, 20, null)
+	check(not w.boss.dead and w.boss.hp == 5, "the warmaster rises once")
 
 
 ## god keeps the bot alive to prove the mission can be finished at all.

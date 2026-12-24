@@ -55,7 +55,20 @@ const BOSSES := {
 	"interrogator": {"w": 28.0, "h": 64.0, "speed": 44.0, "attacks": ["blink", "flames", "fan", "volley", "charge"]},
 	"counterfeit": {"w": 22.0, "h": 46.0, "speed": 80.0, "shields": true,
 		"attacks": ["volley", "leap", "blink", "charge", "volley", "lob"]},
+	"archon": {"w": 30.0, "h": 68.0, "speed": 32.0, "attacks": ["flames", "lob", "fan", "quake"]},
+	"impostor": {"w": 44.0, "h": 70.0, "speed": 0.0, "flies": true, "attacks": ["aimed", "rain", "aimed", "bombs"]},
+	"seraph": {"w": 48.0, "h": 56.0, "speed": 0.0, "flies": true, "shields": true, "brood": "cherub",
+		"attacks": ["rain", "aimed", "brood", "bombs"]},
+	"warmaster": {"w": 34.0, "h": 72.0, "speed": 42.0, "lives": 2,
+		"attacks": ["volley", "charge", "quake", "lob", "leap"]},
+	"destroyer": {"w": 56.0, "h": 74.0, "speed": 26.0, "brood": "crawler", "faces": true, "attacks": ["volley"]},
 }
+
+## The Sixfold Destroyer changes its law as it weakens: one face per sixth.
+const FACES := [
+	["AUTHORITY", ["volley", "low"]], ["HIERARCHY", ["brood", "volley"]], ["CONQUEST", ["charge", "quake"]],
+	["ASSIMILATION", ["blink", "fan"]], ["SACRIFICE", ["flames", "lob"]], ["PERPETUITY", ["rain", "bombs", "fan"]],
+]
 
 ## range: how far they notice you. cool: seconds between attacks.
 const ENEMIES := {
@@ -74,5 +87,8 @@ const ENEMIES := {
 	"crawler": {"sheet": "crawler", "hp": 2, "speed": 70.0, "range": 190.0, "cool": 1.0, "aim": 0.3, "score": 150},
 	"enforcer": {"sheet": "enforcer", "hp": 6, "speed": 24.0, "range": 175.0, "cool": 2.3, "aim": 0.7, "score": 350},
 	"echo": {"sheet": "moshe", "hp": 3, "speed": 0.0, "range": 0.0, "cool": 9.0, "aim": 0.5, "score": 300},
+	"priest": {"sheet": "priest", "hp": 3, "speed": 34.0, "range": 180.0, "cool": 1.9, "aim": 0.6, "score": 250},
+	"pleiad": {"sheet": "pleiad", "hp": 2, "speed": 36.0, "range": 165.0, "cool": 1.9, "aim": 0.55, "score": 100},
+	"cherub": {"sheet": "cherub", "hp": 2, "speed": 48.0, "range": 190.0, "cool": 2.2, "aim": 0.5, "score": 200},
 	"drone": {"sheet": "drone", "hp": 1, "speed": 40.0, "range": 180.0, "cool": 2.4, "aim": 0.5, "score": 150},
 }

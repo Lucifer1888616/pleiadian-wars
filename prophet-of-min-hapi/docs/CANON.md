@@ -39,6 +39,7 @@ None of the following appears in the three volumes.
 | Project PERPETUUM | Brief; loosely echoes the books' Perpetuity Program |
 | NEKHAR-6 | Brief; "derived from the sovereign architecture of Samael" |
 | Mission and boss names, including Zha'Kareth, Dra'Khor, Varkon Rex, Khyrr'Zeth, TITAN-12 | Brief |
+| Act V: the artificial Egypt, the Emerald Impostor, the False Seraph, the recursive battlefield, the Eternal Warmaster and the Sixfold Destroyer | Written for the game around the Terran Enclosure and the Six Faces. The Destroyer's six phases are named for the Faces |
 | Act IV: AION-7's lines and altered memory as staged here, TITAN-12, the Mnemonic Engine, the capture of the prophet and the Counterfeit Prophet | Written for the game |
 | Act III stages, the Pale Architect's lines and remorse as staged here, Khyrr'Zeth's speech | Written for the game. The books' Mantid director Xyrrh'Ka does not appear |
 | Act II places and foes: the syndicate's ledgers, the Phobos prison, the foundry engines, the Cathedral of Six Faces | Written for the game around canon locations and the Six Faces |

@@ -1,0 +1,254 @@
+{
+ "title": "THE INFINITE BATTLEFIELD",
+ "place": "A RECURSIVE WAR",
+ "theme": "battlefield",
+ "character": "jacob",
+ "length": 2720,
+ "ceasefire": true,
+ "ledges": [
+  [
+   220,
+   560
+  ],
+  [
+   700,
+   1060
+  ],
+  [
+   1200,
+   1540
+  ],
+  [
+   1680,
+   2040
+  ],
+  [
+   2416,
+   2504
+  ],
+  [
+   2616,
+   2704
+  ]
+ ],
+ "doors": [
+  {
+   "x": 130,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "rifle"
+  },
+  {
+   "x": 620,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 880,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 1120,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 1360,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1600,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 1860,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2100,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 2360,
+   "floor": 0,
+   "type": "rifle"
+  }
+ ],
+ "crates": [
+  [
+   420,
+   0
+  ],
+  [
+   760,
+   0
+  ],
+  [
+   960,
+   0
+  ],
+  [
+   1440,
+   0
+  ],
+  [
+   1700,
+   0
+  ],
+  [
+   1940,
+   0
+  ]
+ ],
+ "terminals": [
+  [
+   900,
+   1
+  ],
+  [
+   1460,
+   1
+  ],
+  [
+   1980,
+   1
+  ]
+ ],
+ "terminal_name": "CEASEFIRE BEACON LIT",
+ "terminal_short": "BEACONS",
+ "require": {
+  "terminals": 3
+ },
+ "gate_text": "CONFRONT THE WARMASTER",
+ "enemies": [
+  [
+   460,
+   0,
+   "pleiad"
+  ],
+  [
+   1040,
+   0,
+   "pleiad"
+  ],
+  [
+   1520,
+   0,
+   "pleiad"
+  ],
+  [
+   2200,
+   0,
+   "pleiad"
+  ],
+  [
+   560,
+   0,
+   "legionnaire"
+  ],
+  [
+   1160,
+   0,
+   "legionnaire"
+  ],
+  [
+   1640,
+   0,
+   "legionnaire"
+  ],
+  [
+   2300,
+   0,
+   "legionnaire"
+  ],
+  [
+   800,
+   1,
+   "pleiad"
+  ],
+  [
+   1760,
+   1,
+   "pleiad"
+  ],
+  [
+   960,
+   1,
+   "legionnaire"
+  ],
+  [
+   1920,
+   1,
+   "legionnaire"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 4,
+   "type": "pleiad",
+   "count": 99,
+   "every": 5
+  },
+  {
+   "door": 6,
+   "type": "legionnaire",
+   "count": 99,
+   "every": 5
+  }
+ ],
+ "checkpoints": [
+  760,
+  1500,
+  2240
+ ],
+ "boss": {
+  "kind": "warmaster",
+  "name": "THE ETERNAL WARMASTER",
+  "short": "WARMASTER",
+  "hp": 70
+ },
+ "optional": [
+  "LIGHT THE BEACONS WITH 25 OR FEWER FALLEN",
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "Pleiadian and Martian, dying and rising to die again. Neither side remembers it has done this."
+  ],
+  [
+   "jacob",
+   "Who do I fight?"
+  ],
+  [
+   "minhapi",
+   "The war. Light the three beacons, and spare whom you can."
+  ]
+ ],
+ "outro": [
+  [
+   "warmaster",
+   "Without the next battle... what am I?"
+  ],
+  [
+   "jacob",
+   "Find out. You have time that does not start over."
+  ],
+  [
+   "minhapi",
+   "The machinery is quiet. They will wake once, and only once."
+  ]
+ ],
+ "id": 24,
+ "music": "war"
+}

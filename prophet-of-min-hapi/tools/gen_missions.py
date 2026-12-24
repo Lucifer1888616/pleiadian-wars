@@ -638,6 +638,155 @@ M[20] = dict(
         ["aion", "I have found NEKHAR-6's inward road. It passes through the worlds it built."],
     ])
 
+M[21] = dict(
+    title="THE TERRAN ENCLOSURE", place="AN ARTIFICIAL ANCIENT EGYPT", theme="egypt", character="moshe",
+    length=2880,
+    ledges=[[220, 560], [700, 1060], [1200, 1560], [1700, 2060], [2180, 2460], [2576, 2664], [2776, 2864]],
+    doors=doors((140, 0, "plain"), (320, 1, "ammo"), (640, 0, "rifle"), (900, 1, "health"), (1140, 0, "plain"),
+                (1400, 1, "dual"), (1640, 0, "health"), (1880, 1, "hidden"), (2120, 0, "ammo"),
+                (2520, 0, "health")),
+    crates=[[440, 0], [1000, 0], [1500, 0], [1980, 0], [2620, 0]],
+    pylons=[[780, 0, "suppress"], [1360, 1, "suppress"], [2260, 0, "suppress"]],
+    pylon_short="OBELISKS",
+    captives=[[500, 1], [980, 1], [1480, 0], [2000, 1], [2400, 1]], captive_name="VILLAGER",
+    captive_short="VILLAGERS",
+    require={"pylons": 3, "captives": 4}, gate_text="FACE THE WARDEN",
+    enemies=E("priest", 0, 420, 900, 1340, 1820, 2340) + E("priest", 1, 860, 1420, 1960)
+            + E("legionnaire", 0, 560, 1100, 1700, 2180) + E("acolyte", 0, 720, 1580) + E("drone", 0, 1220, 2080),
+    spawners=[{"door": 4, "type": "priest", "count": 2, "every": 6}],
+    checkpoints=[800, 1500, 2200],
+    boss={"kind": "archon", "name": "TERRAN ARCHONIC WARDEN", "short": "WARDEN", "hp": 82},
+    optional=["FREE ALL FIVE VILLAGERS", "FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["minhapi", "They have built an Egypt where every god speaks with one voice, and the voice says: stay small."],
+        ["moshe", "They borrow the temples I love."],
+        ["minhapi", "Break the obelisks that press upon the people. While one stands near, your resonance will not rise."],
+    ],
+    outro=[
+        ["moshe", "A scribe asked which god he must serve now."],
+        ["minhapi", "And if he had chosen none?"],
+        ["moshe", "Then he would still walk out."],
+        ["minhapi", "Good. There is one thing more. Something in another temple is using my name."],
+    ])
+
+M[22] = dict(
+    title="THE TEMPLE OF THE FALSE GODDESS", place="A COUNTERFEIT MANIFESTATION", theme="false_temple",
+    character="moshe", length=2720,
+    ledges=[[220, 560], [700, 1060], [1200, 1540], [1680, 2040], [2416, 2504], [2616, 2704]],
+    doors=doors((130, 0, "plain"), (320, 1, "ammo"), (620, 0, "false"), (880, 1, "health"), (1120, 0, "rifle"),
+                (1360, 1, "false"), (1600, 0, "health"), (1860, 1, "hidden"), (2100, 0, "dual"),
+                (2360, 0, "ammo")),
+    crates=[[420, 0], [960, 0], [1440, 0], [1940, 0]],
+    terminals=[[500, 1], [960, 1], [1500, 1], [1980, 1]], terminal_name="PROJECTOR RELAY EXPOSED",
+    terminal_short="RELAYS",
+    pylons=[[2460, 0, "projector"], [2562, 0, "projector"], [2660, 1, "projector"]],
+    require={"terminals": 4}, gate_text="EXPOSE THE IMPOSTOR",
+    hazards=[H("laser", 0, 780, 1.0, 1.8), H("laser", 0, 1760, 1.0, 1.8, 0.9)],
+    enemies=E("usher", 0, 440, 940, 1400, 1900, 2240) + E("usher", 1, 420, 1300, 1760)
+            + E("priest", 0, 700, 1560) + E("cherub", 0, 1080, 2040) + E("acolyte", 0, 1240),
+    checkpoints=[780, 1520, 2240],
+    boss={"kind": "impostor", "name": "THE EMERALD IMPOSTOR", "short": "IMPOSTOR", "hp": 66},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["impostor", "My prophet. Kneel, and be spared every further choice."],
+        ["moshe", "She has never once asked that of me."],
+        ["minhapi", "Count the arms, Moshe. Then count what it asks. Expose its relays and break its projectors."],
+    ],
+    outro=[
+        ["moshe", "It had six arms, and every one was reaching to take."],
+        ["minhapi", "Some who prayed to it were comforted. Do not mock them."],
+        ["moshe", "I will stay until each has heard the difference."],
+    ])
+
+M[23] = dict(
+    title="THE HEAVEN OF OBEDIENCE", place="AN ARTIFICIAL PARADISE", theme="paradise", character="sean",
+    length=2880,
+    ledges=[[220, 560], [700, 1060], [1200, 1560], [1700, 2060], [2180, 2460], [2576, 2664], [2776, 2864]],
+    doors=doors((140, 0, "plain"), (320, 1, "ammo"), (640, 0, "health"), (900, 1, "plain"), (1140, 0, "ammo"),
+                (1400, 1, "health"), (1640, 0, "plain"), (1880, 1, "hidden"), (2120, 0, "ammo"),
+                (2520, 0, "health")),
+    crates=[[440, 0], [1000, 0], [1500, 0], [1980, 0], [2620, 0]],
+    lulls=[[360, 620, 0], [800, 1000, 1], [1180, 1380, 0], [1760, 1980, 0], [2220, 2420, 0]],
+    terminals=[[980, 1], [1520, 1], [2320, 1]], terminal_name="CONCEALED MECHANISM REVEALED",
+    terminal_short="MECHANISMS",
+    require={"terminals": 3}, gate_text="ANSWER THE SERAPH",
+    enemies=E("cherub", 0, 700, 1460, 2100) + E("usher", 0, 720, 1300, 2100)
+            + E("usher", 1, 860, 1400, 1960) + E("priest", 0, 1600),
+    checkpoints=[800, 1500, 2200],
+    boss={"kind": "seraph", "name": "THE FALSE SERAPH", "short": "SERAPH", "hp": 50},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["seraph", "Here no one hungers and no one is uncertain. You look so tired, little master. Stay."],
+        ["sean", "A comfortable room with the door painted over."],
+        ["minhapi", "Do not despise their rest. Show them the door, and let them judge it."],
+    ],
+    outro=[
+        ["sean", "Half of them have left. Half say they will stay, now that they can see the walls."],
+        ["minhapi", "Leave the walls visible and the door unlocked. That is all we may do."],
+    ])
+
+M[24] = dict(
+    title="THE INFINITE BATTLEFIELD", place="A RECURSIVE WAR", theme="battlefield", character="jacob",
+    length=2720, ceasefire=True,
+    ledges=[[220, 560], [700, 1060], [1200, 1540], [1680, 2040], [2416, 2504], [2616, 2704]],
+    doors=doors((130, 0, "plain"), (320, 1, "rifle"), (620, 0, "health"), (880, 1, "ammo"), (1120, 0, "plain"),
+                (1360, 1, "health"), (1600, 0, "plain"), (1860, 1, "hidden"), (2100, 0, "health"),
+                (2360, 0, "rifle")),
+    crates=[[420, 0], [760, 0], [960, 0], [1440, 0], [1700, 0], [1940, 0]],
+    terminals=[[900, 1], [1460, 1], [1980, 1]], terminal_name="CEASEFIRE BEACON LIT", terminal_short="BEACONS",
+    require={"terminals": 3}, gate_text="CONFRONT THE WARMASTER",
+    enemies=E("pleiad", 0, 460, 1040, 1520, 2200) + E("legionnaire", 0, 560, 1160, 1640, 2300)
+            + E("pleiad", 1, 800, 1760) + E("legionnaire", 1, 960, 1920),
+    spawners=[{"door": 4, "type": "pleiad", "count": 99, "every": 5},
+              {"door": 6, "type": "legionnaire", "count": 99, "every": 5}],
+    checkpoints=[760, 1500, 2240],
+    boss={"kind": "warmaster", "name": "THE ETERNAL WARMASTER", "short": "WARMASTER", "hp": 70},
+    optional=["LIGHT THE BEACONS WITH 25 OR FEWER FALLEN", "FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["minhapi", "Pleiadian and Martian, dying and rising to die again. Neither side remembers it has done this."],
+        ["jacob", "Who do I fight?"],
+        ["minhapi", "The war. Light the three beacons, and spare whom you can."],
+    ],
+    outro=[
+        ["warmaster", "Without the next battle... what am I?"],
+        ["jacob", "Find out. You have time that does not start over."],
+        ["minhapi", "The machinery is quiet. They will wake once, and only once."],
+    ])
+
+M[25] = dict(
+    title="THE SIEGE OF THE SEVEN ARMS", place="TEMPLE OF THE SEVEN ARMS", theme="siege", character="moshe",
+    length=2880,
+    ledges=[[250, 700], [860, 1330], [1480, 2020], [2150, 2460], [2576, 2664], [2776, 2864]],
+    doors=doors((180, 0, "plain"), (320, 1, "ammo"), (540, 0, "rifle"), (640, 1, "plain"), (980, 0, "health"),
+                (1060, 1, "dual"), (1400, 0, "ammo"), (1700, 1, "health"), (1960, 1, "hidden"), (2120, 0, "rifle"),
+                (2400, 0, "health")),
+    crates=[[430, 0], [1120, 0], [1640, 0], [1850, 0], [2280, 0], [2600, 0]],
+    captives=[[660, 0], [1300, 1], [1900, 0], [2360, 1]],
+    terminals=[[1220, 1], [1980, 0], [2420, 1]], require={"terminals": 3},
+    hazards=[H("vent", 0, 760, 1.0, 2.0), H("vent", 0, 1540, 1.0, 2.0, 1.0)],
+    enemies=E("trooper", 0, 460, 1100, 1760, 2300) + E("sentry", 0, 700, 1380, 2000) + E("mantid", 1, 500, 1200, 1840)
+            + E("guard", 0, 900, 1600) + E("crawler", 0, 1040, 2200) + E("drone", 0, 580, 1500, 2460),
+    spawners=[{"door": 6, "type": "acolyte", "count": 3, "every": 4}],
+    checkpoints=[820, 1560, 2300],
+    defense=[["legionnaire", "sentry", "legionnaire", "crawler", "crawler"],
+             ["acolyte", "trooper", "drone", "priest", "acolyte", "drone"],
+             ["enforcer", "mantid", "vessel", "drone", "trooper", "mantid"],
+             ["enforcer", "usher", "enforcer", "cherub", "acolyte", "cherub"]],
+    boss={"kind": "destroyer", "name": "THE SIXFOLD DESTROYER", "short": "DESTROYER", "hp": 96},
+    optional=["SAVE ALL FOUR ATTENDANTS", "FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["minhapi", "It has found my house. Every road you opened, it now marches back along."],
+        ["jacob", "Then it meets the shield at the door."],
+        ["sean", "Three wards. I can hold the current open behind them."],
+        ["moshe", "We were commissioned in this place. We stand in it together."],
+    ],
+    outro=[
+        ["minhapi", "My house is scorched, and no one in it has been made to kneel."],
+        ["sean", "It spoke all six of its laws before it fell."],
+        ["moshe", "It has nothing left to say but the last one. Perpetuity."],
+        ["minhapi", "Then rest, and afterwards receive what I have kept for you."],
+    ])
+
 CAMPAIGN = [
     ("THE CALL OF THE PROPHET", ["THE PROPHET'S COMMISSION", "KNIGHT OF THE EMERALD SANCTUARY",
      "MASTER OF THE HIDDEN CURRENT", "THE THREE DISCIPLES", "OPERATION SEVENFOLD"]),
@@ -657,7 +806,7 @@ CAMPAIGN = [
 def main():
     os.makedirs(f"{ROOT}/missions", exist_ok=True)
     for n, m in M.items():
-        m.update(id=n, music="chase" if n == 10 else ["mission", "mars", "void", "machine"][(n - 1) // 5])
+        m.update(id=n, music="chase" if n == 10 else ["mission", "mars", "void", "machine", "war"][(n - 1) // 5])
         with open(f"{ROOT}/missions/m{n:02d}.json", "w") as f:
             json.dump(m, f, indent=1)
     camp, n = [], 1

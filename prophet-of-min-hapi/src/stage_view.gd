@@ -138,8 +138,17 @@ static func draw_world(c: CanvasItem, w, shake: float) -> void:
 			c.draw_rect(Rect2(k.x - 7 + ox, k.y - 4 + oy, 14, 4), Color("6d246d"))
 			continue
 		var tint := Color(2, 2, 2) if k.flash > 0.4 else Color.WHITE
-		c.draw_texture(A.tex("sprites/pylon"), Vector2(k.x - 10 + ox, k.y - 43 + oy).round(), tint)
-		c.draw_rect(Rect2(k.x - 8 + ox, k.y - 48 + oy, 16 * k.hp / 8.0, 2), A.RED)
+		c.draw_texture(A.tex("sprites/pylon" if k.kind == "jacob" else "sprites/" + k.kind), Vector2(k.x - 10 + ox, k.y - 43 + oy).round(), tint)
+		c.draw_rect(Rect2(k.x - 8 + ox, k.y - 48 + oy, 16.0 * k.hp / k.max, 2), A.RED)
+
+	for l in w.lulls:
+		var ly: float = w.floor_y(l[2]) + oy
+		var x0 := float(l[0]) + ox
+		var wide := float(l[1]) - float(l[0])
+		c.draw_rect(Rect2(x0, ly - 60, wide, 60), Color(1.0, 0.92, 0.5, 0.16 + 0.05 * sin(w.time * 2.0)))
+		for k in int(wide / 14.0):
+			var rise: float = fmod(w.time * 9.0 + k * 17.0, 56.0)
+			c.draw_rect(Rect2(x0 + k * 14 + 5, ly - 3 - rise, 2, 2), Color(1.0, 0.98, 0.7, 0.8))
 
 	var term := A.tex("sprites/terminal")
 	for t in w.terminals:
@@ -196,10 +205,10 @@ static func draw_world(c: CanvasItem, w, shake: float) -> void:
 			continue
 		var pos := Vector2(e.x + ox, e.y + oy)
 		var mod := Color(0.6, 0.9, 1.0) if e.stun > 0.0 else Color.WHITE
-		if e.type == "drone":
+		if e.type == "drone" or e.type == "cherub":
 			if not e.dead:
 				c.draw_set_transform(pos.round(), 0.0, Vector2(e.face, 1))
-				c.draw_texture_rect_region(A.tex("sprites/drone"), Rect2(-12, -14, 24, 20),
+				c.draw_texture_rect_region(A.tex("sprites/" + e.type), Rect2(-12, -14, 24, 20),
 					Rect2((int(w.time * 8) % 2) * 24, 0, 24, 20), mod)
 				c.draw_set_transform(Vector2.ZERO)
 			continue
@@ -336,6 +345,8 @@ static func _draw_hero(c: CanvasItem, w, p: Dictionary, pos: Vector2) -> void:
 		for k in [2, 1]:
 			frame(c, p.hero, "melee1", pos - Vector2(p.face * k * 11, 0), p.face, Color(0.4, 1, 0.8, 0.25))
 	frame(c, p.hero, hero_anim(p, w.time), pos, p.face, mod)
+	if p.lull >= 2.5:
+		A.text(c, pos + Vector2(0, -62), "JUMP!", A.GOLD, 1)
 	if p.shield:
 		c.draw_arc(pos + Vector2(p.face * 6, -22), 19, -1.2 if p.face > 0 else PI - 1.2,
 			1.2 if p.face > 0 else PI + 1.2, 16, Color(0.3, 1, 0.8, 0.9), 2.0)

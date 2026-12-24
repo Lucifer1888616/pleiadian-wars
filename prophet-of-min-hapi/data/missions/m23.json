@@ -1,0 +1,251 @@
+{
+ "title": "THE HEAVEN OF OBEDIENCE",
+ "place": "AN ARTIFICIAL PARADISE",
+ "theme": "paradise",
+ "character": "sean",
+ "length": 2880,
+ "ledges": [
+  [
+   220,
+   560
+  ],
+  [
+   700,
+   1060
+  ],
+  [
+   1200,
+   1560
+  ],
+  [
+   1700,
+   2060
+  ],
+  [
+   2180,
+   2460
+  ],
+  [
+   2576,
+   2664
+  ],
+  [
+   2776,
+   2864
+  ]
+ ],
+ "doors": [
+  {
+   "x": 140,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 640,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 900,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 1140,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 1400,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1640,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 1880,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2120,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 2520,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   440,
+   0
+  ],
+  [
+   1000,
+   0
+  ],
+  [
+   1500,
+   0
+  ],
+  [
+   1980,
+   0
+  ],
+  [
+   2620,
+   0
+  ]
+ ],
+ "lulls": [
+  [
+   360,
+   620,
+   0
+  ],
+  [
+   800,
+   1000,
+   1
+  ],
+  [
+   1180,
+   1380,
+   0
+  ],
+  [
+   1760,
+   1980,
+   0
+  ],
+  [
+   2220,
+   2420,
+   0
+  ]
+ ],
+ "terminals": [
+  [
+   980,
+   1
+  ],
+  [
+   1520,
+   1
+  ],
+  [
+   2320,
+   1
+  ]
+ ],
+ "terminal_name": "CONCEALED MECHANISM REVEALED",
+ "terminal_short": "MECHANISMS",
+ "require": {
+  "terminals": 3
+ },
+ "gate_text": "ANSWER THE SERAPH",
+ "enemies": [
+  [
+   700,
+   0,
+   "cherub"
+  ],
+  [
+   1460,
+   0,
+   "cherub"
+  ],
+  [
+   2100,
+   0,
+   "cherub"
+  ],
+  [
+   720,
+   0,
+   "usher"
+  ],
+  [
+   1300,
+   0,
+   "usher"
+  ],
+  [
+   2100,
+   0,
+   "usher"
+  ],
+  [
+   860,
+   1,
+   "usher"
+  ],
+  [
+   1400,
+   1,
+   "usher"
+  ],
+  [
+   1960,
+   1,
+   "usher"
+  ],
+  [
+   1600,
+   0,
+   "priest"
+  ]
+ ],
+ "checkpoints": [
+  800,
+  1500,
+  2200
+ ],
+ "boss": {
+  "kind": "seraph",
+  "name": "THE FALSE SERAPH",
+  "short": "SERAPH",
+  "hp": 50
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "seraph",
+   "Here no one hungers and no one is uncertain. You look so tired, little master. Stay."
+  ],
+  [
+   "sean",
+   "A comfortable room with the door painted over."
+  ],
+  [
+   "minhapi",
+   "Do not despise their rest. Show them the door, and let them judge it."
+  ]
+ ],
+ "outro": [
+  [
+   "sean",
+   "Half of them have left. Half say they will stay, now that they can see the walls."
+  ],
+  [
+   "minhapi",
+   "Leave the walls visible and the door unlocked. That is all we may do."
+  ]
+ ],
+ "id": 23,
+ "music": "war"
+}

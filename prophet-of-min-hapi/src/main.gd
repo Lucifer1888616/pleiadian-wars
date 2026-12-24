@@ -485,16 +485,17 @@ func _draw_lines() -> void:
 	if who == "minhapi":
 		_goddess(Vector2(88, 6))
 	else:
-		var idx: int = {"moshe": 0, "jacob": 1, "sean": 2, "commander": 3, "zhakareth": 4, "pale": 5, "khyrr": 6, "aion": 7, "interrogator": 8, "counterfeit": 9}[who]
-		draw_rect(Rect2(110, 40, 100, 116), A.RED if who in ["commander", "zhakareth", "khyrr", "interrogator", "counterfeit"] else A.JADE)
+		var idx: int = {"moshe": 0, "jacob": 1, "sean": 2, "commander": 3, "zhakareth": 4, "pale": 5, "khyrr": 6, "aion": 7, "interrogator": 8, "counterfeit": 9, "impostor": 10, "seraph": 11, "warmaster": 12}[who]
+		draw_rect(Rect2(110, 40, 100, 116), A.RED if who in ["commander", "zhakareth", "khyrr", "interrogator", "counterfeit", "impostor", "seraph", "warmaster"] else A.JADE)
 		draw_texture_rect_region(A.tex("ui/portraits"), Rect2(112, 42, 96, 112), Rect2(idx * 48, 0, 48, 56))
 	draw_rect(Rect2(4, 160, 312, 60), Color(0, 0, 0, 0.88))
 	draw_rect(Rect2(4, 160, 312, 60), A.GOLD, false, 1.0)
 	var names := {"minhapi": "MIN-HAPI", "moshe": "MOSHE REED", "jacob": "SIR JACOB", "sean": "MASTER SEAN",
 		"commander": "IMPERIAL COMMANDER", "zhakareth": "HIGH INQUISITOR ZHA'KARETH",
 		"pale": "THE PALE ARCHITECT", "khyrr": "ARCHITECT KHYRR'ZETH",
-		"aion": "AION-7", "interrogator": "SOVEREIGN INTERROGATOR", "counterfeit": "THE COUNTERFEIT PROPHET"}
-	A.text(self, Vector2(12, 165), names[who], A.RED if who in ["commander", "zhakareth", "khyrr", "interrogator", "counterfeit"] else A.JADE)
+		"aion": "AION-7", "interrogator": "SOVEREIGN INTERROGATOR", "counterfeit": "THE COUNTERFEIT PROPHET",
+		"impostor": "THE EMERALD IMPOSTOR", "seraph": "THE FALSE SERAPH", "warmaster": "THE ETERNAL WARMASTER"}
+	A.text(self, Vector2(12, 165), names[who], A.RED if who in ["commander", "zhakareth", "khyrr", "interrogator", "counterfeit", "impostor", "seraph", "warmaster"] else A.JADE)
 	var shown := 0
 	var wrapped := A.wrap(lines[line][1], 49)
 	for i in wrapped.size():
@@ -551,6 +552,8 @@ static func optional_done(m: Dictionary, w) -> Array:
 	for o in m.optional:
 		if o.contains("CONTINUE"):
 			out.append(w.stats.continues == 0)
+		elif o.contains("FALLEN"):
+			out.append(w.stats.get("fallen", w.stats.kills) <= 25)
 		elif o.contains("CACHE"):
 			var hidden: int = w.doors.filter(func(d): return d.type == "hidden").size()
 			out.append(w.stats.secrets >= hidden)
@@ -568,7 +571,8 @@ func _draw_act_end() -> void:
 	A.text(self, Vector2(160, 196), ["THE SEVENFOLD RESISTANCE IS FORMED.",
 		"THE STOLEN TECHNOLOGIES COME HOME.",
 		"THE ROAD TO NEKHAR-6 IS KNOWN.",
-		"THE PROPHET IS UNBOUND."][mini(act, 3)], A.JADE, 1)
+		"THE PROPHET IS UNBOUND.",
+		"THE ARTIFICIAL WORLDS ARE OPENING."][mini(act, 4)], A.JADE, 1)
 	var next := "THE NEXT ACT IS PLANNED."
 	if _built(mission_id + 1):
 		next = "NEXT: %s" % campaign[act + 1].act

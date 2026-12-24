@@ -1,0 +1,353 @@
+{
+ "title": "THE SIEGE OF THE SEVEN ARMS",
+ "place": "TEMPLE OF THE SEVEN ARMS",
+ "theme": "siege",
+ "character": "moshe",
+ "length": 2880,
+ "ledges": [
+  [
+   250,
+   700
+  ],
+  [
+   860,
+   1330
+  ],
+  [
+   1480,
+   2020
+  ],
+  [
+   2150,
+   2460
+  ],
+  [
+   2576,
+   2664
+  ],
+  [
+   2776,
+   2864
+  ]
+ ],
+ "doors": [
+  {
+   "x": 180,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 540,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 640,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 980,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1060,
+   "floor": 1,
+   "type": "dual"
+  },
+  {
+   "x": 1400,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 1700,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1960,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2120,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 2400,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   430,
+   0
+  ],
+  [
+   1120,
+   0
+  ],
+  [
+   1640,
+   0
+  ],
+  [
+   1850,
+   0
+  ],
+  [
+   2280,
+   0
+  ],
+  [
+   2600,
+   0
+  ]
+ ],
+ "captives": [
+  [
+   660,
+   0
+  ],
+  [
+   1300,
+   1
+  ],
+  [
+   1900,
+   0
+  ],
+  [
+   2360,
+   1
+  ]
+ ],
+ "terminals": [
+  [
+   1220,
+   1
+  ],
+  [
+   1980,
+   0
+  ],
+  [
+   2420,
+   1
+  ]
+ ],
+ "require": {
+  "terminals": 3
+ },
+ "hazards": [
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 760,
+   "on": 1.0,
+   "off": 2.0,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 1540,
+   "on": 1.0,
+   "off": 2.0,
+   "phase": 1.0,
+   "link": -1
+  }
+ ],
+ "enemies": [
+  [
+   460,
+   0,
+   "trooper"
+  ],
+  [
+   1100,
+   0,
+   "trooper"
+  ],
+  [
+   1760,
+   0,
+   "trooper"
+  ],
+  [
+   2300,
+   0,
+   "trooper"
+  ],
+  [
+   700,
+   0,
+   "sentry"
+  ],
+  [
+   1380,
+   0,
+   "sentry"
+  ],
+  [
+   2000,
+   0,
+   "sentry"
+  ],
+  [
+   500,
+   1,
+   "mantid"
+  ],
+  [
+   1200,
+   1,
+   "mantid"
+  ],
+  [
+   1840,
+   1,
+   "mantid"
+  ],
+  [
+   900,
+   0,
+   "guard"
+  ],
+  [
+   1600,
+   0,
+   "guard"
+  ],
+  [
+   1040,
+   0,
+   "crawler"
+  ],
+  [
+   2200,
+   0,
+   "crawler"
+  ],
+  [
+   580,
+   0,
+   "drone"
+  ],
+  [
+   1500,
+   0,
+   "drone"
+  ],
+  [
+   2460,
+   0,
+   "drone"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 6,
+   "type": "acolyte",
+   "count": 3,
+   "every": 4
+  }
+ ],
+ "checkpoints": [
+  820,
+  1560,
+  2300
+ ],
+ "defense": [
+  [
+   "legionnaire",
+   "sentry",
+   "legionnaire",
+   "crawler",
+   "crawler"
+  ],
+  [
+   "acolyte",
+   "trooper",
+   "drone",
+   "priest",
+   "acolyte",
+   "drone"
+  ],
+  [
+   "enforcer",
+   "mantid",
+   "vessel",
+   "drone",
+   "trooper",
+   "mantid"
+  ],
+  [
+   "enforcer",
+   "usher",
+   "enforcer",
+   "cherub",
+   "acolyte",
+   "cherub"
+  ]
+ ],
+ "boss": {
+  "kind": "destroyer",
+  "name": "THE SIXFOLD DESTROYER",
+  "short": "DESTROYER",
+  "hp": 96
+ },
+ "optional": [
+  "SAVE ALL FOUR ATTENDANTS",
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "It has found my house. Every road you opened, it now marches back along."
+  ],
+  [
+   "jacob",
+   "Then it meets the shield at the door."
+  ],
+  [
+   "sean",
+   "Three wards. I can hold the current open behind them."
+  ],
+  [
+   "moshe",
+   "We were commissioned in this place. We stand in it together."
+  ]
+ ],
+ "outro": [
+  [
+   "minhapi",
+   "My house is scorched, and no one in it has been made to kneel."
+  ],
+  [
+   "sean",
+   "It spoke all six of its laws before it fell."
+  ],
+  [
+   "moshe",
+   "It has nothing left to say but the last one. Perpetuity."
+  ],
+  [
+   "minhapi",
+   "Then rest, and afterwards receive what I have kept for you."
+  ]
+ ],
+ "id": 25,
+ "music": "war"
+}

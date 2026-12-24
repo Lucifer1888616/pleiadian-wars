@@ -202,6 +202,18 @@ def act_four():
     ], drums="khkhshkhkhkhshss", echo=0.15))
 
 
+def act_five():
+    """Act V: a broad, urgent anthem in C minor."""
+    write("war", song(116, 16, [
+        ("bass", 0.42, "C2:4 C2:2 C2:2 G2:4 C2:4 G#1:4 G#1:2 G#1:2 Eb2:4 G#1:4 "
+                       "F1:4 F1:2 F1:2 C2:4 F1:4 G1:4 G1:2 G1:2 D2:4 B1:4"),
+        ("brass", 0.28, "C4:6 D4:2 Eb4:8 G4:6 F4:2 Eb4:8 F4:6 G4:2 G#4:4 C5:4 B4:8 D5:8 "
+                        "C5:6 Bb4:2 G4:8 G#4:6 G4:2 Eb4:8 F4:4 G#4:4 C5:4 Eb5:4 D5:8 B4:8"),
+        ("harp", 0.12, "C5:2 G4:2 Eb4:2 G4:2"),
+        ("pad", 0.14, "C3+G3:32 G#2+Eb3:32 F2+C3:32 G2+D3:32"),
+    ], drums="k.s.k.ss", echo=0.25))
+
+
 def sweep(f0, f1, dur, index=2.0, ratio=1.0, decay=10.0):
     t = np.arange(int(dur * SR)) / SR
     f = f0 * (f1 / f0) ** (t / dur)
@@ -244,4 +256,5 @@ if __name__ == "__main__":
     act_two()
     act_three()
     act_four()
+    act_five()
     print("audio written to", os.path.normpath(OUT))

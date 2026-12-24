@@ -1,0 +1,298 @@
+{
+ "title": "THE TERRAN ENCLOSURE",
+ "place": "AN ARTIFICIAL ANCIENT EGYPT",
+ "theme": "egypt",
+ "character": "moshe",
+ "length": 2880,
+ "ledges": [
+  [
+   220,
+   560
+  ],
+  [
+   700,
+   1060
+  ],
+  [
+   1200,
+   1560
+  ],
+  [
+   1700,
+   2060
+  ],
+  [
+   2180,
+   2460
+  ],
+  [
+   2576,
+   2664
+  ],
+  [
+   2776,
+   2864
+  ]
+ ],
+ "doors": [
+  {
+   "x": 140,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 640,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 900,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1140,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 1400,
+   "floor": 1,
+   "type": "dual"
+  },
+  {
+   "x": 1640,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1880,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2120,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 2520,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   440,
+   0
+  ],
+  [
+   1000,
+   0
+  ],
+  [
+   1500,
+   0
+  ],
+  [
+   1980,
+   0
+  ],
+  [
+   2620,
+   0
+  ]
+ ],
+ "pylons": [
+  [
+   780,
+   0,
+   "suppress"
+  ],
+  [
+   1360,
+   1,
+   "suppress"
+  ],
+  [
+   2260,
+   0,
+   "suppress"
+  ]
+ ],
+ "pylon_short": "OBELISKS",
+ "captives": [
+  [
+   500,
+   1
+  ],
+  [
+   980,
+   1
+  ],
+  [
+   1480,
+   0
+  ],
+  [
+   2000,
+   1
+  ],
+  [
+   2400,
+   1
+  ]
+ ],
+ "captive_name": "VILLAGER",
+ "captive_short": "VILLAGERS",
+ "require": {
+  "pylons": 3,
+  "captives": 4
+ },
+ "gate_text": "FACE THE WARDEN",
+ "enemies": [
+  [
+   420,
+   0,
+   "priest"
+  ],
+  [
+   900,
+   0,
+   "priest"
+  ],
+  [
+   1340,
+   0,
+   "priest"
+  ],
+  [
+   1820,
+   0,
+   "priest"
+  ],
+  [
+   2340,
+   0,
+   "priest"
+  ],
+  [
+   860,
+   1,
+   "priest"
+  ],
+  [
+   1420,
+   1,
+   "priest"
+  ],
+  [
+   1960,
+   1,
+   "priest"
+  ],
+  [
+   560,
+   0,
+   "legionnaire"
+  ],
+  [
+   1100,
+   0,
+   "legionnaire"
+  ],
+  [
+   1700,
+   0,
+   "legionnaire"
+  ],
+  [
+   2180,
+   0,
+   "legionnaire"
+  ],
+  [
+   720,
+   0,
+   "acolyte"
+  ],
+  [
+   1580,
+   0,
+   "acolyte"
+  ],
+  [
+   1220,
+   0,
+   "drone"
+  ],
+  [
+   2080,
+   0,
+   "drone"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 4,
+   "type": "priest",
+   "count": 2,
+   "every": 6
+  }
+ ],
+ "checkpoints": [
+  800,
+  1500,
+  2200
+ ],
+ "boss": {
+  "kind": "archon",
+  "name": "TERRAN ARCHONIC WARDEN",
+  "short": "WARDEN",
+  "hp": 82
+ },
+ "optional": [
+  "FREE ALL FIVE VILLAGERS",
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "They have built an Egypt where every god speaks with one voice, and the voice says: stay small."
+  ],
+  [
+   "moshe",
+   "They borrow the temples I love."
+  ],
+  [
+   "minhapi",
+   "Break the obelisks that press upon the people. While one stands near, your resonance will not rise."
+  ]
+ ],
+ "outro": [
+  [
+   "moshe",
+   "A scribe asked which god he must serve now."
+  ],
+  [
+   "minhapi",
+   "And if he had chosen none?"
+  ],
+  [
+   "moshe",
+   "Then he would still walk out."
+  ],
+  [
+   "minhapi",
+   "Good. There is one thing more. Something in another temple is using my name."
+  ]
+ ],
+ "id": 21,
+ "music": "war"
+}
