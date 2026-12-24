@@ -47,6 +47,10 @@ the Open Current come from the books; how they appear here does not.
 The faction stories in `tools/stories.py`, their people, choices and keepsakes,
 are all new.
 
+Added with the Saturnian Depths (Saturnian machines are from the books; these
+particulars are not): the great wheel, Tally and its ledger, the Regulator and
+the governors.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

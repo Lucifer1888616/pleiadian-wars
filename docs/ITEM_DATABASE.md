@@ -4,8 +4,8 @@
 
 | Item | Slot | Numbers | Requires | How to get it |
 | --- | --- | --- | --- | --- |
-| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by Architect sentinel; dropped by The Warden of the Last Gate; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Warden of the Last Gate; quest: Bread for the Shrines; quest: Hold the Road to Ironvale; quest: Rivermint for the Library; quest: An Order of Iron; quest: Thin the Legion; quest: Wolves in the Pinewood; quest: What Stirs in the Sand; quest: Draughts for the Sick; quest: Lay the Dead Down; quest: Engines Without Orders; quest: Standing Order: Trolls; quest: A Meal on the Road; quest: Lamps Along the Road; quest: What the Charter Says; quest: A Gap on the Shelf; quest: Three Wagons; quest: Their Own Colours; quest: The Names Under the Stones; quest: The Low Water; quest: The Healer's Reading; quest: Three Teachers; quest: The Drawing; quest: Is Anyone There; quest: The Scribe's Doubt; starting kit |
-| Ash arrows |  |  |  | made (fletching 3); made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; dropped by Architect sentinel; sold: Tilda's stall; sold: Open Current stores; sold: The Guardians' stores; sold: The Wardens' armoury |
+| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by Architect sentinel; dropped by The Warden of the Last Gate; dropped by Clockwork drone; dropped by Gear hound; dropped by Saturnian automaton; dropped by The Regulator; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Warden of the Last Gate; quest: Bread for the Shrines; quest: Hold the Road to Ironvale; quest: Rivermint for the Library; quest: An Order of Iron; quest: Thin the Legion; quest: Wolves in the Pinewood; quest: What Stirs in the Sand; quest: Draughts for the Sick; quest: Lay the Dead Down; quest: Engines Without Orders; quest: Standing Order: Trolls; quest: A Meal on the Road; quest: The Regulator; quest: Lamps Along the Road; quest: What the Charter Says; quest: A Gap on the Shelf; quest: Three Wagons; quest: Their Own Colours; quest: The Names Under the Stones; quest: The Low Water; quest: The Healer's Reading; quest: Three Teachers; quest: The Drawing; quest: Is Anyone There; quest: The Scribe's Doubt; starting kit |
+| Ash arrows |  |  |  | made (fletching 3); made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; dropped by Architect sentinel; dropped by Clockwork drone; sold: Tilda's stall; sold: Open Current stores; sold: The Guardians' stores; sold: The Wardens' armoury |
 | Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; dropped by Unremembered wraith; sold: Tilda's stall; sold: Library stores; sold: Open Current stores; sold: The Order's vestry; sold: Stores of the Radiant Path |
 | Bronze pickaxe |  |  |  | sold: Tilda's stall; starting kit |
 | Bronze hatchet |  |  |  | sold: Tilda's stall; starting kit |
@@ -95,7 +95,7 @@
 | Silversteel sabatons | feet | defence 6 | Defense 30 | made (smithing 30) |
 | Silversteel shield | shield | defence 19 | Defense 30 | made (smithing 30); sold: The Guardians' stores |
 | Mithralite ore |  |  |  | gathered from mithralite vein |
-| Mithralite bar |  |  |  | made (smithing 40); dropped by Rime troll |
+| Mithralite bar |  |  |  | made (smithing 40); dropped by Rime troll; dropped by Gear hound; dropped by Saturnian automaton |
 | Mithralite dagger | weapon | power 15, accuracy 26, speed 3 | Attack 40 | made (smithing 40) |
 | Mithralite shortsword | weapon | power 20, accuracy 29, speed 4 | Attack 40 | made (smithing 40) |
 | Mithralite longsword | weapon | power 26, accuracy 29, speed 4 | Attack 40 | made (smithing 40) |
@@ -254,7 +254,7 @@
 | Hammer of the Radiant Guardian | weapon | power 66, accuracy 70, speed 6 | Attack 60 | quest: The Six Faces of Dominion |
 | Bow of the Seven Stars | weapon | power 55, accuracy 90, speed 5 | Archery 75 | quest: The Obsidian High Priest |
 | Obsidian Dominion | weapon | power 28, accuracy 30, speed 6 | Attack 15 | dropped by The Black Knight of the Marches |
-| Spear of the Forgotten Architect | weapon | power 48, accuracy 80, speed 4 | Attack 65 | **not yet obtainable** |
+| Spear of the Forgotten Architect | weapon | power 48, accuracy 80, speed 4 | Attack 65 | quest: The Regulator |
 | Scepter of Divine Regeneration | weapon | power 45, accuracy 70, speed 5 | Sorcery 60 | **not yet obtainable** |
 | Emerald Knight helm | head | defence 14 | Defense 30 | sold: Emerald Crown armoury; quest: The Oath of the Watch |
 | Emerald Knight cuirass | body | defence 31 | Defense 30 | sold: Emerald Crown armoury |
@@ -277,9 +277,9 @@
 | Mantid Chitin helm | head | defence 16 | Defense 40 | dropped by Architect sentinel; dropped by The Warden of the Last Gate; sold: What the Architects left; quest: The Warden of the Last Gate |
 | Mantid Chitin cuirass | body | defence 35 | Defense 40 | dropped by Architect sentinel; sold: What the Architects left; quest: What the Machines Remember |
 | Mantid Chitin greaves | legs | defence 24 | Defense 40 | dropped by Architect sentinel; dropped by The Warden of the Last Gate; sold: What the Architects left; quest: The Warden of the Last Gate |
-| Saturnian Clockwork helm | head | defence 24 | Defense 65 | sold: The Wardens' armoury |
-| Saturnian Clockwork cuirass | body | defence 53 | Defense 65 | sold: The Wardens' armoury |
-| Saturnian Clockwork greaves | legs | defence 36 | Defense 65 | sold: The Wardens' armoury |
+| Saturnian Clockwork helm | head | defence 24 | Defense 65 | dropped by Saturnian automaton; sold: The Wardens' armoury; quest: The Tally of Hours |
+| Saturnian Clockwork cuirass | body | defence 53 | Defense 65 | dropped by Saturnian automaton; dropped by The Regulator; sold: The Wardens' armoury |
+| Saturnian Clockwork greaves | legs | defence 36 | Defense 65 | dropped by Saturnian automaton; sold: The Wardens' armoury; quest: The Regulator |
 | Sevenfold Divine helm | head | defence 40 | Defense 90 | **not yet obtainable** |
 | Sevenfold Divine cuirass | body | defence 88 | Defense 90 | **not yet obtainable** |
 | Sevenfold Divine greaves | legs | defence 60 | Defense 90 | **not yet obtainable** |
@@ -337,7 +337,7 @@
 | Raw river trout |  |  |  | gathered from river pool |
 | Cooked river trout |  | heal 7 |  | made (cooking 1); dropped by Siege raider; quest: The Ones Behind |
 | Raw sturgeon |  |  |  | gathered from deep river pool |
-| Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by The Warden of the Last Gate; sold: Tilda's stall; sold: Open Current stores; sold: The Knights' stores; sold: The Guardians' stores; sold: The Wardens' armoury; quest: The Road Into White |
+| Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by The Warden of the Last Gate; dropped by Clockwork drone; dropped by Gear hound; dropped by Saturnian automaton; dropped by The Regulator; sold: Tilda's stall; sold: Open Current stores; sold: The Knights' stores; sold: The Guardians' stores; sold: The Wardens' armoury; quest: The Road Into White; quest: Below the Snow |
 | Charred remains |  |  |  | **not yet obtainable** |
 | Barley bread |  | heal 4 |  | made (cooking 1); sold: Tilda's stall; sold: Out of the pack; quest: What Was Seen; starting kit |
 | Barley |  |  |  | gathered from barley |
@@ -349,7 +349,7 @@
 | Flax |  |  |  | gathered from flax |
 | Linen |  |  |  | made (tailoring 1) |
 | Old relic |  |  |  | gathered from buried stones; dropped by Giant scarab |
-| Resonance crystal |  |  |  | gathered from resonance crystal; dropped by Giant scarab; dropped by Architect sentinel; sold: What the Architects left |
+| Resonance crystal |  |  |  | gathered from resonance crystal; dropped by Giant scarab; dropped by Architect sentinel; dropped by Clockwork drone; sold: What the Architects left |
 | Glyph rubbing |  |  |  | made (construction 1); gathered from carved inscription |
 | Old bones |  |  |  | dropped by Goblin; dropped by Dire wolf; dropped by Restless skeleton; dropped by Rime troll; dropped by Cow; dropped by Sheep; dropped by Chicken |
 | Lamp of Wisdom | neck | accuracy 5, defence 3 |  | quest: The Arm of Wisdom: The Lamp |

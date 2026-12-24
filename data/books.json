@@ -115,6 +115,14 @@
   ],
   "vision": true
  },
+ "tally_of_hours": {
+  "title": "The Tally of Hours",
+  "author": "Kept by the counting-engine at the foot of the shaft",
+  "pages": [
+   "Hour one. The wardens set me to count the turns of the great wheel, so that the sky above should keep its time.\n\nHour nine million. The last warden went up to see about a noise. I have left the entry open.",
+   "Hour eleven million and more. The Regulator was told to keep the wheel turning. It was not told what the wheel was for. When the harvest stopped it turned faster, having nothing to measure itself against.\n\nI counted. It was all I was told to do. I am no longer certain that is an excuse."
+  ]
+ },
  "cube_ledger": {
   "title": "Ledger of Extraction",
   "author": "Found in the Black Temple. Read it as a warning",

@@ -7,7 +7,7 @@ const GIVE_UP := 200000  # ticks, about 33 hours of play
 const FOOD := "cooked_trout"
 const STORY := ["stranger", "broken_shrine", "seven_armed", "summons", "journey", "pilgrimage", "unsayable",
 	"emerald_king", "sapphire_throne", "watch_oath", "covenant", "prison", "gods_born", "beneath_abbey", "arm_wisdom", "arm_sovereignty", "arm_compassion", "arm_discernment", "arm_courage",
-	"arm_regeneration", "arm_liberation", "black_banner", "captives", "six_faces", "ironvale", "high_priest", "pale_road", "pale_memory", "pale_warden"]
+	"arm_regeneration", "arm_liberation", "black_banner", "captives", "six_faces", "ironvale", "high_priest", "pale_road", "pale_memory", "pale_warden", "depths_descent", "depths_hours", "depths_regulator"]
 
 const REED := ["r_doubt", "r_interpret", "r_flood", "r_prince", "r_student", "r_shrines", "r_covenant"]
 
@@ -36,7 +36,7 @@ func _init() -> void:
 		if step.begins_with("tale_"):
 			# The bot does not grind contracts: it is handed the standing.
 			p.faction[DB.table("quests")[step].faction] = maxi(p.faction.get(DB.table("quests")[step].faction, 0), 150)
-		if step.begins_with("tale_") or step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
+		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
 			arm(step)
 		else:
 			call(step)

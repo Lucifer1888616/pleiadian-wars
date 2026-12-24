@@ -9,10 +9,10 @@
 | 3 Emerald Sanctuary and the three principal characters | Done |
 | 4 Greenriver, Aurelheim, Nefershal | Started: compact regions on one walkable continent |
 | 5 Equipment, combat, gathering, crafting, devotion | Working; content above the early tiers is thin |
-| 6 Opening story and factions | Acts I to III and the start of IV, 12 of 13 factions (the thirteenth is the enemy) |
-| 7 Marches, Pale Wilderness, Saturnian Depths | Marches and Pale Wilderness built; Saturnian Depths not started |
+| 6 Opening story and factions | Acts I to III and openings of IV and V, 12 of 13 factions (the thirteenth is the enemy) |
+| 7 Marches, Pale Wilderness, Saturnian Depths | Marches, Pale Wilderness and Saturnian Depths built |
 | 8 Multiplayer and security | Core works; social features not started |
-| 9 Endgame, bosses, dimensional travel | 4 of 11 bosses, plus a siege captain |
+| 9 Endgame, bosses, dimensional travel | 5 of 11 bosses, plus a siege captain |
 | 10 Optimise and polish | Ongoing |
 
 ## The first vertical slice
@@ -20,7 +20,7 @@
 All requested parts exist and are covered by tests or the scripted playthrough:
 character creation, Greenriver, the Sanctuary, Reed, both kings, the statue,
 inventory and equipment, visible armour, combat, mining, woodcutting, fishing,
-smithing, merchant and bank, twenty-nine connected quests, plus seven in the Prophet's campaign, a small dungeon, a boss, save
+smithing, merchant and bank, thirty-two connected quests, plus seven in the Prophet's campaign, a small dungeon, a boss, save
 and load.
 
 ## Missing from the brief
@@ -29,7 +29,7 @@ and load.
   commanders, personal storylines, and longer faction storylines than the two chapters each has.
 - Longer questlines for the seven arms: each is one short quest today.
 - A longer Prophet's Road: it is seven quests. Visions are few.
-- The rest of Act IV, and Acts V–VIII. In Act III, *The Six Faces of Dominion* is six monuments, not the
+- The rest of Acts IV and V, and Acts VI–VIII. In Act III, *The Six Faces of Dominion* is six monuments, not the
   six Guardians as bosses.
 - Species-specific animations and backgrounds.
 - Monsters: trolls, giants, spirits, corrupted knights, serpents, crocodilians,

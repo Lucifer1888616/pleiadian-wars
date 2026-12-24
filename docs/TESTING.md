@@ -12,7 +12,7 @@ then builds for Linux, Windows and macOS.
 godot --headless --path . -s res://tools/playtest.gd -- 1
 ```
 
-A scripted newcomer plays all twenty-nine main quests from a fresh character; the number is
+A scripted newcomer plays all thirty-two main quests from a fresh character; the number is
 the random seed. Add `reed` to play *The Prophet's Road* instead. Set `DEATHS=1` to list where it died. Run it on several seeds
 after any balance change.
 
@@ -45,6 +45,7 @@ tiles at once, which a person will not always manage. Both pack 12 fish.
 | Siege captain Vrask | 46% | 100% |
 | Obsidian High Priest | 33% | 100% |
 | Warden of the Last Gate | 20% | 100% |
+| The Regulator | 15% | 100% |
 
 Measured from three characters at the levels the story leaves them. Ordinary
 creatures are meant to be won every time, at a cost of up to about three fish.

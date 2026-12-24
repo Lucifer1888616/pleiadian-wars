@@ -847,6 +847,205 @@
    ]
   }
  },
+ "clock_drone": {
+  "name": "Clockwork drone",
+  "look": "drone",
+  "level": 38,
+  "hp": 52,
+  "attack": 40,
+  "defence": 26,
+  "max_hit": 8,
+  "style": "archery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 80,
+    "max": 200
+   },
+   {
+    "item": "arrows",
+    "chance": 0.6,
+    "min": 20,
+    "max": 50
+   },
+   {
+    "item": "resonance_crystal",
+    "chance": 0.3,
+    "min": 1,
+    "max": 3
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 40,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#b8924a",
+   "cloth": "#5a6478"
+  },
+  "weak": "crush"
+ },
+ "gear_hound": {
+  "name": "Gear hound",
+  "look": "gearhound",
+  "level": 42,
+  "hp": 62,
+  "attack": 42,
+  "defence": 24,
+  "max_hit": 9,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 90,
+    "max": 220
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.4,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "mithralite_bar",
+    "chance": 0.08,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 45,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#7a8090",
+   "cloth": "#c89838"
+  },
+  "weak": "stab"
+ },
+ "saturnian_automaton": {
+  "name": "Saturnian automaton",
+  "look": "automaton",
+  "level": 46,
+  "hp": 84,
+  "attack": 43,
+  "defence": 34,
+  "max_hit": 10,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 120,
+    "max": 300
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "mithralite_bar",
+    "chance": 0.15,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "saturnian_head",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "saturnian_legs",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "saturnian_body",
+    "chance": 0.02,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 50,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#5a6478",
+   "cloth": "#d8a83a"
+  },
+  "weak": "crush"
+ },
+ "regulator": {
+  "name": "The Regulator",
+  "look": "automaton",
+  "level": 56,
+  "hp": 200,
+  "attack": 43,
+  "defence": 30,
+  "max_hit": 9,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 2000,
+    "max": 3500
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 1,
+    "min": 4,
+    "max": 6
+   },
+   {
+    "item": "saturnian_body",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 4,
+  "respawn": 160,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c8a048",
+   "cloth": "#8a2a20"
+  },
+  "scale": 1.9,
+  "boss": true,
+  "weak": "crush",
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 13
+  },
+  "wards": {
+   "every": 15,
+   "styles": [
+    "archery",
+    "sorcery",
+    "melee"
+   ]
+  }
+ },
  "cow": {
   "name": "Cow",
   "look": "cow",
@@ -1502,5 +1701,20 @@
   "hp": 1,
   "trim": "#d8a83a",
   "staff": "#d8a83a"
+ },
+ "tally": {
+  "name": "Tally, the counting-engine",
+  "look": "machine",
+  "hostile": false,
+  "colors": {
+   "skin": "#a8844a",
+   "cloth": "#4a4038",
+   "hair": "#4a3426",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
  }
 }

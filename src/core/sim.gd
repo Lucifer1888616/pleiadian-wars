@@ -309,15 +309,16 @@ func tick() -> void:
 ## A word on the way into country well above the walker's strength.
 func _warn_of_danger(p: PlayerState) -> void:
 	var map: GameMap = maps[p.map_id]
-	var region := map.area_at(p.pos)
+	var region := map.area_at(p.pos) if map.def.has("areas") else p.map_id
 	if region == p.region:
 		return
 	p.region = region
-	if region == "":
+	var place: Dictionary = map.def.areas.get(region, {}) if map.def.has("areas") else map.def
+	if place.is_empty():
 		return
-	var level := int(map.def.areas[region].get("level", 0))
+	var level := int(place.get("level", 0))
 	if p.combat_level() < level:
-		p.message("%s is dangerous. Things here are fought by people of combat level %d and more." % [map.def.areas[region].name, level])
+		p.message("%s is dangerous. Things here are fought by people of combat level %d and more." % [place.name, level])
 
 func _tick_player(p: PlayerState) -> void:
 	_warn_of_danger(p)

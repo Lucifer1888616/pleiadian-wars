@@ -489,6 +489,26 @@ M["marches"]["level"] = 20
 folk(a, "dame_ysara", [(36, 30)]); folk(n_, "warden_hapu", [(46, 30)])
 folk(s, "sister_neru", [(20, 30)]); folk(s, "aster", [(36, 30)]); folk(pw, "unit_seven", [(28, 14)])
 
+# ------------------------------------------------------- the Saturnian Depths
+for n in (1, 2, 3):
+    task(f"governor_{n}", "Stopped governor", "anvil", "#d8a83a", "Wind", "The weights drop, the arms spread, and somewhere far off a wheel steadies.")
+dp = area("depths", "The Saturnian Depths", [56, 72], [28, 66], ["#4a4642", "#423f3c", "#524d46"], "#8a7648", "#5a4a32", "#14100c", "cog_pillar", "#7a6a48", 191, 70, level=38)
+dp["paths"] = [[27, 6, 3, 63], [10, 40, 36, 3]]
+dp["walls"] = [[1, 55, 25, 1], [31, 55, 24, 1], [1, 30, 25, 1], [31, 30, 24, 1], [1, 14, 25, 1], [31, 14, 24, 1]]
+build(dp, "great_gear", [(6, 58), (46, 58), (6, 17), (46, 17)]); build(dp, "pipe_stack", [(x, y) for x in (24, 32) for y in (10, 22, 34, 48, 60)])
+build(dp, "clockface", [(26, 2)])
+put(dp, "bank", [(20, 62)]); put(dp, "range", [(36, 62)]); put(dp, "spring", [(22, 66)]); put(dp, "prayer_altar", [(34, 66)])
+put(dp, "lectern_tally_of_hours", [(33, 58)])
+put(dp, "governor_1", [(5, 49)]); put(dp, "governor_2", [(50, 35)]); put(dp, "governor_3", [(8, 24)])
+put(dp, "mithralite_rock", [(48, 68), (52, 66), (6, 66)])
+folk(dp, "tally", [(24, 58)])
+folk(dp, "clock_drone", [(9, 46), (14, 36), (19, 48), (8, 33), (17, 44), (21, 34), (13, 50)])
+folk(dp, "gear_hound", [(37, 36), (44, 48), (49, 45), (40, 51), (46, 33), (36, 47)])
+folk(dp, "saturnian_automaton", [(12, 22), (20, 19), (36, 20), (45, 25), (18, 26), (40, 27)])
+folk(dp, "regulator", [(28, 6)])
+road("pale", "shaft_down", "Shaft into the Depths", "depths", [28, 68], open_to("pale_warden"), 32, 11)
+road("depths", "shaft_up", "Shaft up to the snow", "pale", [31, 12], {}, 28, 70)
+
 # ------------------------------------------------- the Prophet's own campaign
 task("seer_stone", "Standing stone", "obelisk", "#8fa090", "Sit at", "You sit until the stone is warm, or you are cold. It is hard to say which.")
 h = area("hermitage", "The Hermitage above Greenriver", [36, 36], [18, 29], ["#7a8a62", "#72805a", "#83946a"], "#a89a7a", "#4a5040", "#b8c8e0", "pine", "#38603e", 167, 60)
@@ -551,6 +571,17 @@ foe("gate_warden", "The Warden of the Last Gate", "sentinel", 46, 190, 38, 25, 9
     aggro=4, respawn=150, colors={"skin": "#e8ecd8", "cloth": "#3f8a9a"}, scale=1.75, boss=True, weak="crush",
     slam={"every": 11, "delay": 3, "damage": 13}, wards={"every": 16, "styles": ["sorcery", "melee", "archery"]})
 
+foe("clock_drone", "Clockwork drone", "drone", 38, 52, 40, 26, 8, "archery", [coins(1, 80, 200), drop("arrows", 0.6, 20, 50), drop("resonance_crystal", 0.3, 1, 3), drop("cooked_sturgeon", 0.3)],
+    aggro=3, respawn=40, colors={"skin": "#b8924a", "cloth": "#5a6478"}, weak="crush")
+foe("gear_hound", "Gear hound", "gearhound", 42, 62, 42, 24, 9, "melee", [coins(1, 90, 220), drop("cooked_sturgeon", 0.4), drop("mithralite_bar", 0.08)],
+    aggro=3, respawn=45, colors={"skin": "#7a8090", "cloth": "#c89838"}, weak="stab")
+foe("saturnian_automaton", "Saturnian automaton", "automaton", 46, 84, 43, 34, 10, "melee", [coins(1, 120, 300), drop("cooked_sturgeon", 0.5), drop("mithralite_bar", 0.15),
+    drop("saturnian_head", 0.03), drop("saturnian_legs", 0.03), drop("saturnian_body", 0.02)],
+    aggro=3, respawn=50, colors={"skin": "#5a6478", "cloth": "#d8a83a"}, weak="crush")
+foe("regulator", "The Regulator", "automaton", 56, 200, 43, 30, 9, "melee", [coins(1, 2000, 3500), drop("cooked_sturgeon", 1, 4, 6), drop("saturnian_body", 0.5)],
+    aggro=4, respawn=160, colors={"skin": "#c8a048", "cloth": "#8a2a20"}, scale=1.9, boss=True, weak="crush",
+    slam={"every": 10, "delay": 3, "damage": 13}, wards={"every": 15, "styles": ["archery", "sorcery", "melee"]})
+
 foe("cow", "Cow", "cow", 2, 8, 1, 1, 1, "melee", [drop("raw_beef", 1), drop("hide", 1), drop("bone", 1)], colors={"skin": "#8a5a3a"})
 foe("sheep", "Sheep", "sheep", 1, 7, 1, 1, 1, "melee", [drop("wool", 1), drop("bone", 1)], colors={"skin": "#ece6d8"})
 foe("chicken", "Chicken", "chicken", 1, 3, 1, 1, 1, "melee", [drop("raw_fowl", 1), drop("feather", 1, 5, 15), drop("bone", 1)], colors={"skin": "#f4f0e6"})
@@ -599,6 +630,8 @@ person("warden_hapu", "Hapu, Sapphire Guardian", skin="#b88058", cloth="#173a8a"
 person("sister_neru", "Sister Neru of the Seven-Armed Order", skin="#a87850", cloth="#1f8a5e", hair="#141018", hood="#e9e4cf", trim="#d8b13c", robe=True)
 person("aster", "Aster of the Radiant Path", look="pleiadian", skin="#e8c8a8", cloth="#dfe6f4", hair="#e8d890", eyes="#59b8ff", trim="#59b8ff", robe=True)
 person("unit_seven", "Unit Seven, last of the Saturnian Wardens", look="machine", skin="#5a6478", cloth="#3a3f4a", trim="#d8a83a", staff="#d8a83a")
+
+person("tally", "Tally, the counting-engine", look="machine", skin="#a8844a", cloth="#4a4038")
 
 # ------------------------------------------------------------------- shops
 SHOPS = {
@@ -998,6 +1031,37 @@ contract("saturnian_wardens", "unit_seven", "Standing Order: Trolls", "DIRECTIVE
 contract("nameless_wanderers", "nameless_wanderer", "A Meal on the Road", "There are more of us than you see. We are mostly hungry.",
   supply("nameless_wanderer", {"cooked_trout": 5}, "5 cooked trout to the nameless wanderer", "No names, no thanks. Sit and eat one yourself."), {"cooking": 250}, 60)
 
+quest("depths_descent", "Below the Snow", "unit_seven",
+  "DIRECTIVE: report faults. The floor is humming. It has not hummed since the other wardens left. With the gate's keeper stopped, the shaft will open. Go down.",
+  "I'll go down.",
+  [speak("Climb down the shaft in the Pale Wilderness and find who still works below.", "tally",
+        "A visitor. I have written it down. Forgive me; I write everything down. The wheel is running fast and the small ones have gone wrong.", "What can I do?"),
+   kill("Break 6 clockwork drones in the western gallery.", "clock_drone", 6, "tally", "West, beyond the first wall. A mace does well.",
+        "Six. The western gallery is quiet for the first time since hour ten million.", "What's next?")],
+  dict(xp={"defense": 8000, "vitality": 6000, "construction": 3000}, items={"cooked_sturgeon": 6}, rep={"saturnian_wardens": 60}), requires="pale_warden")
+quest("depths_hours", "The Tally of Hours", "tally",
+  "Before you break anything further, read what I have counted. Then wind the three governors. They were how the wheel knew to slow.",
+  "I'll read it.",
+  [study("Read 'The Tally of Hours', beside Tally.", ["tally_of_hours"], "tally", "The lectern at my side.",
+        "You have read the last entry. I would like you to say something about it, but not yet.", "Later, then."),
+   visit("Wind the three stopped governors: west, east and north-west.", ["governor_1", "governor_2", "governor_3"], "tally",
+        "They are far apart. So were the wardens.", "I can hear it. It is slower. Not slow enough.", "What else?"),
+   kill("Break 4 gear hounds in the eastern gallery.", "gear_hound", 4, "tally", "East, beyond the first wall. They are quick; stab between the teeth.",
+        "You asked me nothing about the last entry. Thank you. I was not ready either.", "When you are.")],
+  dict(xp={"attack": 9000, "strength": 9000, "dimensional_studies": 4000}, items={"saturnian_head": 1}, rep={"saturnian_wardens": 80, "pale_architects": 40}), requires="depths_descent")
+quest("depths_regulator", "The Regulator", "tally",
+  "It is at the head of the deep hall and it will not be argued with. It was given one instruction. It wards against one way of fighting, then another. Watch the floor.",
+  "I'll stop it.",
+  [kill("Break 4 Saturnian automatons that guard the upper hall.", "saturnian_automaton", 4, "tally", "North of the second wall. Their plate is thick.",
+        "The hall is open. Carry food. There is none down there but what you bring.", "I'm ready."),
+   kill("Defeat the Regulator beneath the great clock face.", "regulator", 1, "tally", "Through the last wall. When the floor lights, leave it.",
+        "The wheel is coasting. No one is telling it anything. What should it be told?", "Let me think."),
+   choose("Tell Tally what the great wheel should do.", "tally", "I will write it down, and it will be so.",
+        ("Stop.", "stop", "Then the sky above will hold one hour for ever. Some will call that peace. I have written it.", {"pale_architects": 60}),
+        ("Turn slowly, and be watched.", "slow", "Watched by whom? ...By me. Very well. I will need someone to talk to.", {"saturnian_wardens": 60}),
+        ("That is for those who live under it.", "them", "Then I must go up and ask them. I have never been up. I have written that down.", {"covenant": 60}))],
+  dict(xp={"attack": 14000, "defense": 14000, "vitality": 10000, "devotion": 5000}, items={"architect_spear": 1, "saturnian_legs": 1, "copper_coin": 6000}, rep={"saturnian_wardens": 200}), requires="depths_hours")
+
 tell(globals())
 
 def early_quest(*args, **kw):
@@ -1095,9 +1159,12 @@ HELLO = {
  "dame_ysara": "Stand straight. There, you see, you can.", "warden_hapu": "The river, the grain, the gate. In that order.",
  "sister_neru": "Wash your hands, then tell me what hurts.", "aster": "Light is not a place you arrive at.",
  "unit_seven": "IDENTIFY. ...No. There is no one left to tell. Hello.",
+ "tally": "Hour noted. Visitor noted. Sit, if you have joints for it.",
 }
 marked = lambda q, v: {"mark": [q, v]}
 TOPICS = {
+ "tally": [("Are you a person?", "I have written that question down four thousand times. The answers differ. I take that as a sign of something."),
+           ("What is above you?", "Snow, a gate, a mantid who says they are sorry, and, I am told, a goddess. I have only counted the first.")],
  "tzira": [("Did you make this world?", "I laid some of its stones, to another's drawing. Who made the drawer I never asked. The ground you walk on was made. The walking was not."),
            ("Why did you stay?", "The others left when the harvest failed. I found I could not leave people I had only ever counted."),
            ("What do you make of the Lady?", "She is not in our drawings. That does not tell you what she is. It tells you the drawings were small.")],

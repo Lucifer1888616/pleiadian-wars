@@ -584,6 +584,14 @@
   "kind": "station",
   "book": "architect_note"
  },
+ "lectern_tally_of_hours": {
+  "name": "The Tally of Hours",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "tally_of_hours"
+ },
  "lectern_cube_ledger": {
   "name": "Ledger of Extraction",
   "model": "lectern",
@@ -786,6 +794,61 @@
   "kind": "station",
   "task": true,
   "done": "Frost runs off the last stone. Something in it is still counting."
+ },
+ "governor_1": {
+  "name": "Stopped governor",
+  "model": "anvil",
+  "color": "#d8a83a",
+  "action": "Wind",
+  "kind": "station",
+  "task": true,
+  "done": "The weights drop, the arms spread, and somewhere far off a wheel steadies."
+ },
+ "governor_2": {
+  "name": "Stopped governor",
+  "model": "anvil",
+  "color": "#d8a83a",
+  "action": "Wind",
+  "kind": "station",
+  "task": true,
+  "done": "The weights drop, the arms spread, and somewhere far off a wheel steadies."
+ },
+ "governor_3": {
+  "name": "Stopped governor",
+  "model": "anvil",
+  "color": "#d8a83a",
+  "action": "Wind",
+  "kind": "station",
+  "task": true,
+  "done": "The weights drop, the arms spread, and somewhere far off a wheel steadies."
+ },
+ "shaft_down": {
+  "name": "Shaft into the Depths",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "depths",
+  "arrive": [
+   28,
+   68
+  ],
+  "require": {
+   "quest": "pale_warden"
+  }
+ },
+ "shaft_up": {
+  "name": "Shaft up to the snow",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   177,
+   154
+  ],
+  "require": {}
  },
  "seer_stone": {
   "name": "Standing stone",

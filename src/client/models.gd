@@ -307,6 +307,12 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 			return _wraith(Color(colors.get("skin", "#dbe4ee")), Color(colors.get("cloth", "#8c9ab0")))
 		"troll":
 			return _troll(Color(colors.get("skin", "#93a8b8")), Color(colors.get("cloth", "#4c4a52")))
+		"drone":
+			return _drone(Color(colors.get("skin", "#b8924a")), Color(colors.get("cloth", "#5a6478")))
+		"gearhound":
+			return _gearhound(Color(colors.get("skin", "#7a8090")), Color(colors.get("cloth", "#c89838")))
+		"automaton":
+			return _automaton(Color(colors.get("skin", "#5a6478")), Color(colors.get("cloth", "#d8a83a")))
 		"sentinel":
 			return _sentinel(Color(colors.get("skin", "#cfd8b0")), Color(colors.get("cloth", "#6fae8a")))
 	var root := Node3D.new()
@@ -1067,6 +1073,141 @@ static func _sentinel(shell: Color, light: Color) -> Node3D:
 		for x in [-1, 1]:
 			b.tube([[Vector3(x * 0.08, 0.84, -0.02), 0.012, 0.035], [Vector3(x * 0.2, 1.04, -0.12), 0.002, 0.004]], 6, light)
 			b.tube([[Vector3(x * 0.16, 0.5, -0.14), 0.015, 0.06], [Vector3(x * 0.34, 0.78, -0.3), 0.003, 0.006]], 6, shell.darkened(0.15)))
+	return root
+
+## A toothed wheel about `axis`, centred on `at`.
+static func _gear(b: Builder, at: Vector3, radius: float, thick: float, teeth: int, color: Color, axis: Vector3 = Vector3.BACK, spokes: bool = true) -> void:
+	var u := axis.cross(Vector3.UP if absf(axis.y) < 0.9 else Vector3.RIGHT).normalized()
+	var v := axis.cross(u).normalized()
+	var half := axis * thick / 2.0
+	var point := func(a: float, r: float) -> Vector3: return at + (u * cos(a) + v * sin(a)) * r
+	var steps := teeth * 2
+	for i in steps:
+		var a0 := TAU * i / steps
+		var a1 := TAU * (i + 1) / steps
+		var r := radius if i % 2 == 0 else radius * 0.86
+		var inner := radius * 0.64 if spokes else 0.0
+		var o0: Vector3 = point.call(a0, r)
+		var o1: Vector3 = point.call(a1, r)
+		var i0: Vector3 = point.call(a0, inner)
+		var i1: Vector3 = point.call(a1, inner)
+		var mid: Vector3 = (o0 + o1 + i0 + i1) / 4.0
+		b.quad(i0 + half, o0 + half, o1 + half, i1 + half, color, mid)
+		b.quad(i0 - half, o0 - half, o1 - half, i1 - half, color.darkened(0.2), mid)
+		b.quad(o0 - half, o1 - half, o1 + half, o0 + half, color.darkened(0.1), mid)
+		if spokes:
+			b.quad(i0 - half, i1 - half, i1 + half, i0 + half, color.darkened(0.3), at + (mid - at) * 1.6)
+	if spokes:
+		for i in 5:
+			b.rod(at, point.call(TAU * i / 5.0, radius * 0.68), radius * 0.075, radius * 0.06, 5, color.darkened(0.06))
+		b.rod(at - half * 1.5, at + half * 1.5, radius * 0.18, radius * 0.18, 10, color.lightened(0.12))
+
+## A hovering ball of brass in two turning rings, with one red eye.
+static func _drone(brass: Color, steel: Color) -> Node3D:
+	var root := Node3D.new()
+	_part(root, Vector3(0, 1.05, 0), "torso", func(b: Builder):
+		b.fixed = "metal"
+		b.blob(Vector3.ZERO, Vector3(0.21, 0.2, 0.21), brass, 12, 0.0)
+		b.blob(Vector3(0, 0, 0.19), Vector3(0.085, 0.085, 0.045), steel.darkened(0.3), 12, 0.0)
+		b.blob(Vector3(0, 0, 0.23), Vector3(0.045, 0.045, 0.02), Color("#ff5a3a"), 10, 0.0)
+		for ring in [[Vector3.UP, 0.33], [Vector3(1, 0.35, 0).normalized(), 0.29]]:
+			var axis: Vector3 = ring[0]
+			var u := axis.cross(Vector3.BACK).normalized()
+			var v := axis.cross(u).normalized()
+			var last: Vector3 = u * ring[1]
+			for i in range(1, 19):
+				var next: Vector3 = (u * cos(TAU * i / 18.0) + v * sin(TAU * i / 18.0)) * ring[1]
+				b.rod(last, next, 0.022, 0.022, 5, steel)
+				last = next
+		for x in [-1, 1]:
+			b.tube([[Vector3(x * 0.16, -0.1, 0.05), 0.03, 0.03], [Vector3(x * 0.24, -0.3, 0.12), 0.014, 0.014], [Vector3(x * 0.17, -0.42, 0.2), 0.002, 0.002]], 7, steel)
+		b.rod(Vector3(0, 0.19, 0), Vector3(0, 0.34, 0), 0.02, 0.008, 6, brass)
+		b.blob(Vector3(0, 0.36, 0), Vector3.ONE * 0.03, Color("#ff5a3a"), 7, 0.0))
+	return root
+
+## Four legs, a chest of wheels, and a jaw like a trap.
+static func _gearhound(steel: Color, brass: Color) -> Node3D:
+	var root := Node3D.new()
+	root.set_meta("beast", true)
+	var torso := _part(root, Vector3(0, 0.56, 0), "torso", func(b: Builder):
+		b.fixed = "metal"
+		b.tube([[Vector3(0, 0.03, -0.42), 0.07, 0.08], [Vector3(0, 0.04, -0.3), 0.16, 0.17], [Vector3(0, 0.0, -0.1), 0.08, 0.09],
+			[Vector3(0, 0.02, 0.14), 0.19, 0.22], [Vector3(0, 0.07, 0.34), 0.13, 0.15]], 10, steel, steel.darkened(0.35))
+		for x in [-0.2, 0.2]:
+			_gear(b, Vector3(x, 0.02, 0.14), 0.14, 0.035, 10, brass, Vector3(signf(x), 0, 0))
+		for i in 6:
+			b.tube([[Vector3(0, 0.19, -0.3 + i * 0.11), 0.016, 0.03], [Vector3(0, 0.31 - absf(i - 3.0) * 0.015, -0.36 + i * 0.11), 0.002, 0.002]], 6, brass)
+		b.tube([[Vector3(0, 0.06, -0.42), 0.03, 0.03], [Vector3(0, 0.2, -0.6), 0.02, 0.02], [Vector3(0, 0.36, -0.64), 0.004, 0.004]], 7, brass))
+	_part(torso, Vector3(0, 0.1, 0.36), "head", func(b: Builder):
+		b.fixed = "metal"
+		b.rod(Vector3(0, -0.03, -0.04), Vector3(0, 0.09, 0.1), 0.08, 0.065, 9, brass.darkened(0.2))
+		b.tube([[Vector3(0, 0.12, 0.07), 0.1, 0.085], [Vector3(0, 0.13, 0.22), 0.085, 0.065], [Vector3(0, 0.1, 0.4), 0.04, 0.032]], 9, steel)
+		b.tube([[Vector3(0, 0.04, 0.12), 0.075, 0.03], [Vector3(0, -0.01, 0.37), 0.035, 0.018]], 8, steel.darkened(0.2))
+		for i in 4:
+			for x in [-1, 1]:
+				var z := 0.2 + i * 0.055
+				b.rod(Vector3(x * (0.065 - i * 0.008), 0.09, z), Vector3(x * (0.062 - i * 0.008), 0.045, z), 0.013, 0.001, 4, Color("#e8e4d4"))
+		for x in [-0.06, 0.06]:
+			b.blob(Vector3(x, 0.175, 0.2), Vector3(0.022, 0.018, 0.018), Color("#ff5a3a"), 8, 0.0)
+			b.tube([[Vector3(x, 0.19, 0.08), 0.014, 0.035], [Vector3(x * 2.0, 0.33, 0.0), 0.002, 0.003]], 6, brass))
+	for leg in [["leg_l", -0.17, 0.2, false], ["leg_r", 0.17, 0.2, false], ["arm_l", -0.15, -0.3, true], ["arm_r", 0.15, -0.3, true]]:
+		var rear: bool = leg[3]
+		var upper := _part(root, Vector3(leg[1], 0.52, leg[2]), leg[0], func(b: Builder):
+			b.fixed = "metal"
+			b.blob(Vector3.ZERO, Vector3.ONE * 0.065, brass, 9, 0.0)
+			b.rod(Vector3.ZERO, Vector3(0, -0.24, -0.09 if rear else 0.02), 0.045, 0.028, 7, steel))
+		_part(upper, Vector3(0, -0.24, -0.09 if rear else 0.02), "knee", func(b: Builder):
+			b.fixed = "metal"
+			b.blob(Vector3.ZERO, Vector3.ONE * 0.042, brass, 8, 0.0)
+			var foot := Vector3(0, -0.25, 0.07 if rear else -0.02)
+			b.rod(Vector3.ZERO, foot, 0.028, 0.022, 7, steel.darkened(0.15))
+			for t in [-0.03, 0.0, 0.03]:
+				b.tube([[foot, 0.016, 0.016], [foot + Vector3(t * 1.6, -0.025, 0.09), 0.002, 0.002]], 5, brass))
+	return root
+
+## A walking boiler: heavy, riveted, with a wheel turning in its chest.
+static func _automaton(iron: Color, brass: Color) -> Node3D:
+	var root := Node3D.new()
+	for side in [-1, 1]:
+		var leg := _part(root, Vector3(side * 0.17, 0.72, 0), "leg_l" if side < 0 else "leg_r", func(b: Builder):
+			b.fixed = "metal"
+			b.blob(Vector3.ZERO, Vector3.ONE * 0.09, brass, 9, 0.0)
+			b.tube([[Vector3(0, -0.03, 0), 0.085, 0.09], [Vector3(0, -0.32, 0), 0.07, 0.075]], 9, iron))
+		_part(leg, Vector3(0, -0.35, 0), "knee", func(b: Builder):
+			b.fixed = "metal"
+			_gear(b, Vector3(side * 0.04, 0, 0), 0.09, 0.05, 9, brass, Vector3(side, 0, 0))
+			b.tube([[Vector3(0, -0.04, 0), 0.075, 0.08], [Vector3(0, -0.29, 0), 0.11, 0.115]], 9, iron.darkened(0.08))
+			b.tube([[Vector3(0, -0.31, 0.02), 0.13, 0.16], [Vector3(0, -0.37, 0.03), 0.14, 0.18]], 9, brass.darkened(0.2)))
+		var arm := _part(root, Vector3(side * 0.45, 1.34, 0), "arm_l" if side < 0 else "arm_r", func(b: Builder):
+			b.fixed = "metal"
+			b.blob(Vector3(0, 0.02, 0), Vector3(0.15, 0.14, 0.15), brass, 11, 0.0)
+			b.rod(Vector3(0, -0.02, 0), Vector3(side * 0.05, -0.34, 0), 0.06, 0.055, 8, iron))
+		_part(arm, Vector3(side * 0.05, -0.34, 0), "elbow", func(b: Builder):
+			b.fixed = "metal"
+			b.blob(Vector3.ZERO, Vector3.ONE * 0.07, brass, 9, 0.0)
+			b.tube([[Vector3(0, -0.03, 0), 0.07, 0.075], [Vector3(0, -0.3, 0.02), 0.11, 0.115]], 9, iron)
+			b.tube([[Vector3(0, -0.3, 0.02), 0.12, 0.125], [Vector3(0, -0.34, 0.02), 0.12, 0.125]], 9, brass)
+			for t in [[-0.06, 0.04], [0.06, 0.04], [0.0, -0.06]]:
+				b.tube([[Vector3(t[0], -0.35, 0.02 + t[1]), 0.035, 0.035], [Vector3(t[0] * 0.8, -0.49, 0.02 + t[1] * 0.8), 0.02, 0.02]], 6, iron.darkened(0.2)))
+	_part(root, Vector3(0, 0.72, 0), "torso", func(b: Builder):
+		b.fixed = "metal"
+		b.tube([[Vector3(0, -0.04, 0), 0.2, 0.15], [Vector3(0, 0.1, 0), 0.19, 0.15]], 12, brass.darkened(0.25))
+		b.tube([[Vector3(0, 0.1, 0), 0.24, 0.2], [Vector3(0, 0.34, 0.02), 0.36, 0.27], [Vector3(0, 0.58, 0), 0.36, 0.25], [Vector3(0, 0.72, -0.02), 0.2, 0.15]], 14, iron, iron.darkened(0.2))
+		for y in [0.18, 0.62]:
+			for i in 16:
+				var a := TAU * i / 16.0
+				var r := 0.29 if y < 0.4 else 0.33
+				b.blob(Vector3(sin(a) * r, y, cos(a) * r * 0.76), Vector3.ONE * 0.022, brass, 5, 0.0)
+		# the chest is open on the works
+		b.blob(Vector3(0, 0.39, 0.23), Vector3(0.17, 0.17, 0.05), Color("#1a1410"), 14, 0.0)
+		_gear(b, Vector3(-0.03, 0.4, 0.29), 0.12, 0.025, 12, brass)
+		_gear(b, Vector3(0.09, 0.31, 0.29), 0.065, 0.02, 9, brass.lightened(0.15))
+		for x in [-0.17, 0.17]:
+			b.rod(Vector3(x, 0.55, -0.22), Vector3(x * 1.2, 0.98, -0.3), 0.055, 0.045, 9, iron.darkened(0.15))
+			b.tube([[Vector3(x * 1.2, 0.97, -0.3), 0.065, 0.065], [Vector3(x * 1.2, 1.02, -0.305), 0.065, 0.065]], 9, brass)
+		b.tube([[Vector3(0, 0.7, 0), 0.1, 0.09], [Vector3(0, 0.84, 0.02), 0.14, 0.13], [Vector3(0, 0.95, 0.0), 0.08, 0.08]], 12, brass)
+		b.box(Vector3(0, 0.83, 0.145), Vector3(0.17, 0.035, 0.02), Color("#ff7a3a"))
+		_gear(b, Vector3(0, 0.99, 0), 0.11, 0.03, 10, iron.lightened(0.15), Vector3.UP, false))
 	return root
 
 ## The Lady: green, gold-eyed, in white linen, with exactly seven arms.
@@ -1840,6 +1981,46 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 				for x in [-0.25, 0.25]:
 					b.rod(at + Vector3(x - 0.05, y - 0.07, 0.16), at + Vector3(x + 0.05, y + 0.07, 0.16), 0.018, 0.018, 4, Color("#b89a68"))
 				b.tex = "plank"
+		"great_gear":
+			# a wheel as tall as a house, half sunk in its pit, meshed with a smaller
+			_masonry(b, at + Vector3(0, 0.12, 0), Vector3(3.0, 0.24, 1.6), Color("#5a5048"), 0.24)
+			b.tex = "metal"
+			_gear(b, at + Vector3(-0.3, 1.35, 0), 1.35, 0.3, 18, Color("#a8803c"))
+			_gear(b, at + Vector3(0.95, 0.62, 0.3), 0.6, 0.2, 10, Color("#6a7080"))
+			for x in [-1.35, 0.75]:
+				b.rod(at + Vector3(x, 0.2, -0.4), at + Vector3(-0.3, 1.35, -0.25), 0.09, 0.07, 7, Color("#4a4e58"))
+		"pipe_stack":
+			b.tex = "metal"
+			var iron := Color("#5a5e68")
+			for p in [[0.0, 0.0, 2.7, 0.17], [-0.28, 0.14, 1.9, 0.1], [0.25, 0.2, 1.3, 0.09]]:
+				var base := at + Vector3(p[0], 0, p[1])
+				b.rod(base, base + Vector3(0, p[2], 0), p[3], p[3], 10, iron)
+				for y in [0.3, p[2] * 0.65, p[2] - 0.08]:
+					b.rod(base + Vector3(0, y, 0), base + Vector3(0, y + 0.09, 0), p[3] + 0.035, p[3] + 0.035, 10, Color("#b8924a"))
+			b.rod(at + Vector3(-0.28, 1.9, 0.14), at + Vector3(0.0, 2.1, 0.0), 0.08, 0.08, 8, iron.darkened(0.15))
+			_gear(b, at + Vector3(0.0, 1.0, 0.22), 0.16, 0.04, 8, Color("#a8382a"))
+		"clockface":
+			# the great face the deep hall is built about
+			_masonry(b, at + Vector3(0, 0.25, 0), Vector3(5.0, 0.5, 0.7), Color("#4a423a"), 0.25)
+			b.tex = "metal"
+			var brass := Color("#b8924a")
+			var mid := at + Vector3(0, 2.75, 0)
+			b.rod(mid + Vector3(0, 0, -0.14), mid + Vector3(0, 0, 0.02), 2.2, 2.2, 36, Color("#2a2420"))
+			var last := mid + Vector3(2.25, 0, 0.06)
+			for i in range(1, 37):
+				var a := TAU * i / 36.0
+				var next := mid + Vector3(cos(a) * 2.25, sin(a) * 2.25, 0.06)
+				b.rod(last, next, 0.13, 0.13, 6, brass)
+				last = next
+			for i in 12:
+				var a := TAU * i / 12.0
+				var out := Vector3(cos(a), sin(a), 0)
+				b.rod(mid + out * 1.65 + Vector3(0, 0, 0.07), mid + out * (2.05 if i % 3 == 0 else 1.92) + Vector3(0, 0, 0.07), 0.06 if i % 3 == 0 else 0.035, 0.035, 4, Color("#e8d8a8"))
+			b.rod(mid + Vector3(0, 0, 0.1), mid + Vector3(1.1, 0.75, 0.1), 0.08, 0.02, 4, Color("#d8382a"))
+			b.rod(mid + Vector3(0, 0, 0.13), mid + Vector3(-0.3, 1.75, 0.13), 0.055, 0.012, 4, Color("#e8d8a8"))
+			_gear(b, mid + Vector3(0, 0, 0.14), 0.3, 0.08, 10, brass)
+			for x in [-2.35, 2.35]:
+				b.rod(at + Vector3(x, 0.4, 0), at + Vector3(x, 3.4, 0), 0.14, 0.11, 8, Color("#4a4e58"))
 		"last_gate":
 			# two piers, an arch of pale stone, and a field that is still lit
 			var pale := Color("#d4dae2")
@@ -2101,6 +2282,14 @@ static func prop(b: Builder, model: String, at: Vector3, color: Color, rng: Rand
 			_fir(b, at, s, turn, color, trunk)
 		"oak":
 			_broadleaf(b, at, s, turn, color, trunk)
+		"cog_pillar":
+			b.smooth = false
+			b.tex = "metal"
+			b.frustum(at, 0.22 * s, 0.18 * s, 0.14, 10, color.darkened(0.3))
+			b.frustum(at + Vector3(0, 0.14, 0), 0.12 * s, 0.12 * s, 1.25 * s, 10, color.darkened(0.15))
+			for i in 3:
+				_gear(b, at + Vector3(0, (0.4 + i * 0.36) * s, 0), (0.42 - i * 0.07) * s, 0.07, 12, color.lightened(0.08 * i), Vector3.UP, false)
+			b.frustum(at + Vector3(0, 1.39 * s, 0), 0.16 * s, 0.05 * s, 0.14 * s, 10, Color("#d8a83a"))
 		"snow_pine":
 			_fir(b, at, s, turn, color, trunk)
 			b.tex = "snow"
@@ -2239,6 +2428,9 @@ static func decoration(b: Builder, kind: String, at: Vector3, rng: RandomNumberG
 				var off := Vector3(rng.randf_range(-0.18, 0.18), 0, rng.randf_range(-0.18, 0.18))
 				var lean := Vector3(rng.randf_range(-0.08, 0.08), rng.randf_range(0.14, 0.34), rng.randf_range(-0.08, 0.08))
 				b.rod(at + off, at + off + lean, 0.05, 0.002, 5, Color("#bfe8f8"))
+		"cog":
+			b.tex = "metal"
+			_gear(b, at + Vector3(0, 0.02, 0), rng.randf_range(0.08, 0.2), 0.035, 9, Color("#9a7a42").darkened(rng.randf() * 0.3), Vector3.UP, rng.randf() < 0.6)
 		"pebbles":
 			b.tex = "rock"
 			for i in 3:

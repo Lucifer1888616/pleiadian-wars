@@ -327,6 +327,32 @@
 - Step 1: Bring 5 cooked trout to the nameless wanderer.
 - Reward: Cooking 250 xp; Copper coin x60; Nameless Wanderers +40
 
+## Below the Snow
+
+- Given by: Unit Seven, last of the Saturnian Wardens
+- After: The Warden of the Last Gate
+- Step 1: Climb down the shaft in the Pale Wilderness and find who still works below.
+- Step 2: Break 6 clockwork drones in the western gallery.
+- Reward: Defense 8000 xp; Vitality 6000 xp; Construction 3000 xp; Cooked sturgeon x6; Saturnian Wardens +60
+
+## The Tally of Hours
+
+- Given by: Tally, the counting-engine
+- After: Below the Snow
+- Step 1: Read 'The Tally of Hours', beside Tally.
+- Step 2: Wind the three stopped governors: west, east and north-west.
+- Step 3: Break 4 gear hounds in the eastern gallery.
+- Reward: Attack 9000 xp; Strength 9000 xp; Dimensional Studies 4000 xp; Saturnian Clockwork helm x1; Saturnian Wardens +80; Pale Architects +40
+
+## The Regulator
+
+- Given by: Tally, the counting-engine
+- After: The Tally of Hours
+- Step 1: Break 4 Saturnian automatons that guard the upper hall.
+- Step 2: Defeat the Regulator beneath the great clock face.
+- Step 3: Tell Tally what the great wheel should do.
+- Reward: Attack 14000 xp; Defense 14000 xp; Vitality 10000 xp; Devotion 5000 xp; Spear of the Forgotten Architect x1; Saturnian Clockwork greaves x1; Copper coin x6000; Saturnian Wardens +200
+
 ## Lamps Along the Road
 
 - Given by: Keeper Ysolde

@@ -9942,6 +9942,23 @@
      }
     ]
    },
+   "offer_depths_descent": {
+    "text": "DIRECTIVE: report faults. The floor is humming. It has not hummed since the other wardens left. With the gate's keeper stopped, the shaft will open. Go down.",
+    "options": [
+     {
+      "text": "I'll go down.",
+      "do": [
+       [
+        "start_quest",
+        "depths_descent"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "tale_saturnian_wardens_1_0": {
     "text": "It was the wire. ...It was also them. There is no one at the other end. Now I know.",
     "options": [
@@ -10112,6 +10129,22 @@
     "text": "IDENTIFY. ...No. There is no one left to tell. Hello.",
     "options": [
      {
+      "text": "About: Below the Snow",
+      "goto": "offer_depths_descent",
+      "if": {
+       "all": [
+        {
+         "quest": "depths_descent",
+         "stage": "new"
+        },
+        {
+         "quest": "pale_warden",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
       "text": "Report: Standing Order: Trolls",
       "goto": "contract_saturnian_wardens_0",
       "if": {
@@ -10280,6 +10313,486 @@
         "unit_seven"
        ]
       ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "tally": {
+  "entry": [
+   {
+    "if": {
+     "quest": "depths_descent",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "depths_descent_0"
+   },
+   {
+    "if": {
+     "quest": "depths_descent",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "depths_descent_1"
+   },
+   {
+    "if": {
+     "quest": "depths_descent",
+     "stage": 1
+    },
+    "node": "depths_descent_1_wait"
+   },
+   {
+    "if": {
+     "quest": "depths_hours",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "depths_hours_0"
+   },
+   {
+    "if": {
+     "quest": "depths_hours",
+     "stage": 0
+    },
+    "node": "depths_hours_0_wait"
+   },
+   {
+    "if": {
+     "quest": "depths_hours",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "depths_hours_1"
+   },
+   {
+    "if": {
+     "quest": "depths_hours",
+     "stage": 1
+    },
+    "node": "depths_hours_1_wait"
+   },
+   {
+    "if": {
+     "quest": "depths_hours",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "depths_hours_2"
+   },
+   {
+    "if": {
+     "quest": "depths_hours",
+     "stage": 2
+    },
+    "node": "depths_hours_2_wait"
+   },
+   {
+    "if": {
+     "quest": "depths_regulator",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "depths_regulator_0"
+   },
+   {
+    "if": {
+     "quest": "depths_regulator",
+     "stage": 0
+    },
+    "node": "depths_regulator_0_wait"
+   },
+   {
+    "if": {
+     "quest": "depths_regulator",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "depths_regulator_1"
+   },
+   {
+    "if": {
+     "quest": "depths_regulator",
+     "stage": 1
+    },
+    "node": "depths_regulator_1_wait"
+   },
+   {
+    "if": {
+     "quest": "depths_regulator",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "depths_regulator_2"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "depths_descent_0": {
+    "text": "A visitor. I have written it down. Forgive me; I write everything down. The wheel is running fast and the small ones have gone wrong.",
+    "options": [
+     {
+      "text": "What can I do?",
+      "do": [
+       [
+        "advance",
+        "depths_descent"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "depths_descent_1": {
+    "text": "Six. The western gallery is quiet for the first time since hour ten million.",
+    "options": [
+     {
+      "text": "What's next?",
+      "do": [
+       [
+        "advance",
+        "depths_descent"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "depths_descent_1_wait": {
+    "text": "West, beyond the first wall. A mace does well.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "depths_hours_0": {
+    "text": "You have read the last entry. I would like you to say something about it, but not yet.",
+    "options": [
+     {
+      "text": "Later, then.",
+      "do": [
+       [
+        "advance",
+        "depths_hours"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "depths_hours_0_wait": {
+    "text": "The lectern at my side.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "depths_hours_1": {
+    "text": "I can hear it. It is slower. Not slow enough.",
+    "options": [
+     {
+      "text": "What else?",
+      "do": [
+       [
+        "advance",
+        "depths_hours"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "depths_hours_1_wait": {
+    "text": "They are far apart. So were the wardens.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "depths_hours_2": {
+    "text": "You asked me nothing about the last entry. Thank you. I was not ready either.",
+    "options": [
+     {
+      "text": "When you are.",
+      "do": [
+       [
+        "advance",
+        "depths_hours"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "depths_hours_2_wait": {
+    "text": "East, beyond the first wall. They are quick; stab between the teeth.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_depths_hours": {
+    "text": "Before you break anything further, read what I have counted. Then wind the three governors. They were how the wheel knew to slow.",
+    "options": [
+     {
+      "text": "I'll read it.",
+      "do": [
+       [
+        "start_quest",
+        "depths_hours"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "depths_regulator_0": {
+    "text": "The hall is open. Carry food. There is none down there but what you bring.",
+    "options": [
+     {
+      "text": "I'm ready.",
+      "do": [
+       [
+        "advance",
+        "depths_regulator"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "depths_regulator_0_wait": {
+    "text": "North of the second wall. Their plate is thick.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "depths_regulator_1": {
+    "text": "The wheel is coasting. No one is telling it anything. What should it be told?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "depths_regulator"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "depths_regulator_1_wait": {
+    "text": "Through the last wall. When the floor lights, leave it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "depths_regulator_2_stop": {
+    "text": "Then the sky above will hold one hour for ever. Some will call that peace. I have written it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "depths_regulator_2_slow": {
+    "text": "Watched by whom? ...By me. Very well. I will need someone to talk to.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "depths_regulator_2_them": {
+    "text": "Then I must go up and ask them. I have never been up. I have written that down.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "depths_regulator_2": {
+    "text": "I will write it down, and it will be so.",
+    "options": [
+     {
+      "text": "Stop.",
+      "goto": "depths_regulator_2_stop",
+      "do": [
+       [
+        "mark",
+        "depths_regulator",
+        "stop"
+       ],
+       [
+        "rep",
+        "pale_architects",
+        60
+       ],
+       [
+        "advance",
+        "depths_regulator"
+       ]
+      ]
+     },
+     {
+      "text": "Turn slowly, and be watched.",
+      "goto": "depths_regulator_2_slow",
+      "do": [
+       [
+        "mark",
+        "depths_regulator",
+        "slow"
+       ],
+       [
+        "rep",
+        "saturnian_wardens",
+        60
+       ],
+       [
+        "advance",
+        "depths_regulator"
+       ]
+      ]
+     },
+     {
+      "text": "That is for those who live under it.",
+      "goto": "depths_regulator_2_them",
+      "do": [
+       [
+        "mark",
+        "depths_regulator",
+        "them"
+       ],
+       [
+        "rep",
+        "covenant",
+        60
+       ],
+       [
+        "advance",
+        "depths_regulator"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_depths_regulator": {
+    "text": "It is at the head of the deep hall and it will not be argued with. It was given one instruction. It wards against one way of fighting, then another. Watch the floor.",
+    "options": [
+     {
+      "text": "I'll stop it.",
+      "do": [
+       [
+        "start_quest",
+        "depths_regulator"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "I have written that question down four thousand times. The answers differ. I take that as a sign of something.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Snow, a gate, a mantid who says they are sorry, and, I am told, a goddess. I have only counted the first.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Hour noted. Visitor noted. Sit, if you have joints for it.",
+    "options": [
+     {
+      "text": "About: The Tally of Hours",
+      "goto": "offer_depths_hours",
+      "if": {
+       "all": [
+        {
+         "quest": "depths_hours",
+         "stage": "new"
+        },
+        {
+         "quest": "depths_descent",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Regulator",
+      "goto": "offer_depths_regulator",
+      "if": {
+       "all": [
+        {
+         "quest": "depths_regulator",
+         "stage": "new"
+        },
+        {
+         "quest": "depths_hours",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Are you a person?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What is above you?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."

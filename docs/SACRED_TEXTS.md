@@ -199,6 +199,18 @@ They are not coming to obey me.
   
 Whether this is a thing that will be, or a thing I hope for, I cannot say. I will leave the gate open and find out.
 
+## The Tally of Hours
+
+*Kept by the counting-engine at the foot of the shaft*
+
+Hour one. The wardens set me to count the turns of the great wheel, so that the sky above should keep its time.  
+  
+Hour nine million. The last warden went up to see about a noise. I have left the entry open.
+
+Hour eleven million and more. The Regulator was told to keep the wheel turning. It was not told what the wheel was for. When the harvest stopped it turned faster, having nothing to measure itself against.  
+  
+I counted. It was all I was told to do. I am no longer certain that is an excuse.
+
 ## Ledger of Extraction
 
 *Found in the Black Temple. Read it as a warning*

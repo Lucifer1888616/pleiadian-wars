@@ -1890,6 +1890,185 @@
   "optional": true,
   "faction": "nameless_wanderers"
  },
+ "depths_descent": {
+  "name": "Below the Snow",
+  "giver": "unit_seven",
+  "requires": "pale_warden",
+  "offer": "DIRECTIVE: report faults. The floor is humming. It has not hummed since the other wardens left. With the gate's keeper stopped, the shaft will open. Go down.",
+  "accept": "I'll go down.",
+  "stages": [
+   {
+    "journal": "Climb down the shaft in the Pale Wilderness and find who still works below.",
+    "to": "tally",
+    "done": "A visitor. I have written it down. Forgive me; I write everything down. The wheel is running fast and the small ones have gone wrong.",
+    "reply": "What can I do?",
+    "working": "A visitor. I have written it down. Forgive me; I write everything down. The wheel is running fast and the small ones have gone wrong.",
+    "give": {}
+   },
+   {
+    "journal": "Break 6 clockwork drones in the western gallery.",
+    "kill": {
+     "npc": "clock_drone",
+     "count": 6
+    },
+    "to": "tally",
+    "working": "West, beyond the first wall. A mace does well.",
+    "done": "Six. The western gallery is quiet for the first time since hour ten million.",
+    "reply": "What's next?"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 8000,
+    "vitality": 6000,
+    "construction": 3000
+   },
+   "items": {
+    "cooked_sturgeon": 6
+   },
+   "rep": {
+    "saturnian_wardens": 60
+   }
+  },
+  "campaign": "main"
+ },
+ "depths_hours": {
+  "name": "The Tally of Hours",
+  "giver": "tally",
+  "requires": "depths_descent",
+  "offer": "Before you break anything further, read what I have counted. Then wind the three governors. They were how the wheel knew to slow.",
+  "accept": "I'll read it.",
+  "stages": [
+   {
+    "journal": "Read 'The Tally of Hours', beside Tally.",
+    "read": [
+     "tally_of_hours"
+    ],
+    "to": "tally",
+    "working": "The lectern at my side.",
+    "done": "You have read the last entry. I would like you to say something about it, but not yet.",
+    "reply": "Later, then."
+   },
+   {
+    "journal": "Wind the three stopped governors: west, east and north-west.",
+    "visit": [
+     "governor_1",
+     "governor_2",
+     "governor_3"
+    ],
+    "to": "tally",
+    "working": "They are far apart. So were the wardens.",
+    "done": "I can hear it. It is slower. Not slow enough.",
+    "reply": "What else?"
+   },
+   {
+    "journal": "Break 4 gear hounds in the eastern gallery.",
+    "kill": {
+     "npc": "gear_hound",
+     "count": 4
+    },
+    "to": "tally",
+    "working": "East, beyond the first wall. They are quick; stab between the teeth.",
+    "done": "You asked me nothing about the last entry. Thank you. I was not ready either.",
+    "reply": "When you are."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 9000,
+    "strength": 9000,
+    "dimensional_studies": 4000
+   },
+   "items": {
+    "saturnian_head": 1
+   },
+   "rep": {
+    "saturnian_wardens": 80,
+    "pale_architects": 40
+   }
+  },
+  "campaign": "main"
+ },
+ "depths_regulator": {
+  "name": "The Regulator",
+  "giver": "tally",
+  "requires": "depths_hours",
+  "offer": "It is at the head of the deep hall and it will not be argued with. It was given one instruction. It wards against one way of fighting, then another. Watch the floor.",
+  "accept": "I'll stop it.",
+  "stages": [
+   {
+    "journal": "Break 4 Saturnian automatons that guard the upper hall.",
+    "kill": {
+     "npc": "saturnian_automaton",
+     "count": 4
+    },
+    "to": "tally",
+    "working": "North of the second wall. Their plate is thick.",
+    "done": "The hall is open. Carry food. There is none down there but what you bring.",
+    "reply": "I'm ready."
+   },
+   {
+    "journal": "Defeat the Regulator beneath the great clock face.",
+    "kill": {
+     "npc": "regulator",
+     "count": 1
+    },
+    "to": "tally",
+    "working": "Through the last wall. When the floor lights, leave it.",
+    "done": "The wheel is coasting. No one is telling it anything. What should it be told?",
+    "reply": "Let me think."
+   },
+   {
+    "journal": "Tell Tally what the great wheel should do.",
+    "to": "tally",
+    "done": "I will write it down, and it will be so.",
+    "working": "I will write it down, and it will be so.",
+    "choices": [
+     {
+      "reply": "Stop.",
+      "value": "stop",
+      "answer": "Then the sky above will hold one hour for ever. Some will call that peace. I have written it.",
+      "rep": {
+       "pale_architects": 60
+      }
+     },
+     {
+      "reply": "Turn slowly, and be watched.",
+      "value": "slow",
+      "answer": "Watched by whom? ...By me. Very well. I will need someone to talk to.",
+      "rep": {
+       "saturnian_wardens": 60
+      }
+     },
+     {
+      "reply": "That is for those who live under it.",
+      "value": "them",
+      "answer": "Then I must go up and ask them. I have never been up. I have written that down.",
+      "rep": {
+       "covenant": 60
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 14000,
+    "defense": 14000,
+    "vitality": 10000,
+    "devotion": 5000
+   },
+   "items": {
+    "architect_spear": 1,
+    "saturnian_legs": 1,
+    "copper_coin": 6000
+   },
+   "rep": {
+    "saturnian_wardens": 200
+   }
+  },
+  "campaign": "main"
+ },
  "tale_covenant_1": {
   "name": "Lamps Along the Road",
   "giver": "keeper_ysolde",

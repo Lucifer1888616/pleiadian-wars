@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13: The Saturnian Depths
+
+- A clockwork underworld beneath the Pale Wilderness, opened once the Warden of
+  the Last Gate has fallen: galleries, a deep hall and a great clock face.
+- Clockwork drones, gear hounds, Saturnian automatons and the Regulator.
+- Act V: three quests with Unit Seven and Tally, a new book, and the Spear of
+  the Forgotten Architect. Protocol 16.
+
 ## 0.12: Difficulty
 
 - The Black Knight can now be beaten by someone who has not learned to step off
