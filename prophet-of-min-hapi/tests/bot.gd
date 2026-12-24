@@ -43,8 +43,8 @@ func inputs(w, p: Dictionary) -> Dictionary:
 			out[dir] = true
 		elif w.boss != null and foe == w.boss and d < 40:
 			out["left" if dir == "right" else "right"] = true
-		var low_target: bool = foe != w.boss and foe.get("shield", false) and foe.get("stun", 0.0) <= 0.0
-		if (low_target and not empty) or (high_shot and p.grounded) or (foe.type == "drone" and foe.y > p.y - 22):
+		var low_target: bool = foe != w.boss and (foe.type == "hatchling" or foe.get("shield", false) and foe.get("stun", 0.0) <= 0.0)
+		if (low_target and (not empty)) or (high_shot and p.grounded) or (foe.type == "drone" and foe.y > p.y - 22):
 			out["down"] = true
 		if tick % 8 < 4:
 			out["fire"] = true

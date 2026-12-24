@@ -48,13 +48,16 @@ special `;` technique, player 3 T F G H with R Y U 5. Pads are assigned in order
 | --- | --- |
 | Act I, Missions 1–5: The Call of the Prophet | Playable |
 | Act II, Missions 6–10: Shadows of Mars | Playable |
+| Act III, Missions 11–15: The Architects of Captivity | Playable |
 | Moshe, Jacob, Sean | Playable |
 | Local co-op for 2–3 | Playable |
-| Missions 11–30 (Acts III–VI) | Listed in Mission Select as *planned* |
+| Missions 16–30 (Acts IV–VI) | Listed in Mission Select as *planned* |
 | Online co-op | Not started |
 
 Each mission has its own boss and backdrop. Act II adds timed security beams
 and flame vents (some cut by a console), turrets, and a forced-scrolling escape.
+Act III adds darkness, counterfeit doors that are traps, a path that loops until
+its anchors are broken, and small foes you can only hit crouching.
 
 Simplifications to revisit: every stage is built on a ground floor and an upper
 walk, music is shared within an act, and all bosses share one set of attack

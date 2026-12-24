@@ -87,7 +87,10 @@ static func draw_world(c: CanvasItem, w, shake: float) -> void:
 			fr = 2 if d.open > 0.25 else 1
 		c.draw_texture_rect_region(door_tex, Rect2(pos, Vector2(32, 48)), Rect2(fr * 32, 0, 32, 48))
 		if not d.used and d.type != "plain":
-			var icon: int = {"ammo": 0, "rifle": 1, "dual": 2, "health": 3, "hidden": 4}.get(d.type, 0)
+			# A counterfeit door advertises healing; a prophet sees it flicker.
+			var icon: int = {"ammo": 0, "rifle": 1, "dual": 2, "health": 3, "hidden": 4, "false": 3}.get(d.type, 0)
+			if d.type == "false" and int(w.time * 9) % 7 == 0 and w.players.any(func(p): return p.hero == "moshe" and absf(p.x - d.x) < 90):
+				A.text(c, pos + Vector2(16, -26), "FALSE", A.RED, 1)
 			c.draw_rect(Rect2(pos.x + 8, pos.y - 17, 16, 16), Color(0, 0, 0, 0.65))
 			c.draw_texture_rect_region(A.tex("sprites/pickups"), Rect2(pos.x + 8, pos.y - 17, 16, 16), Rect2(icon * 16, 0, 16, 16))
 		for p in w.players:
@@ -129,7 +132,13 @@ static func draw_world(c: CanvasItem, w, shake: float) -> void:
 				A.text(c, Vector2(t.x + ox, t.y - 42 + oy), "HOLD UP", A.GOLD, 1)
 
 	var cap := A.tex("sprites/captive")
+	var vats: bool = w.mission.get("captive_sprite", "") == "vat"
 	for k in w.captives:
+		if vats:
+			var vf := 2 if k.freed else int(w.time * 2.0) % 2
+			c.draw_texture_rect_region(A.tex("sprites/vat"), Rect2(k.x - 14 + ox, k.y - 47 + oy, 28, 48),
+				Rect2(vf * 28, 0, 28, 48))
+			continue
 		if k.freed and k.t > 2.0:
 			continue
 		var f := 2 if k.freed else int(w.time * 2.0) % 2
@@ -237,10 +246,47 @@ static func draw_world(c: CanvasItem, w, shake: float) -> void:
 				for dir in [-1, 1]:
 					c.draw_rect(Rect2(pos.x + dir * q * 70 - 4, pos.y - 10 * (1.0 - q), 8, 10 * (1.0 - q)), A.GOLD)
 
+	if w.mission.get("dark", false):
+		_darkness(c, w, ox, oy)
+
 	# floor in front of everything that stands on it
 	var gx: float = ox - floorf(ox / 32.0) * 32.0 - 32.0
 	for k in 12:
 		c.draw_texture(floor_tex, Vector2(gx + k * 32, World.GROUND + oy))
+
+
+## Sixteen-bit darkness: 8px cells shaded in steps by distance to a light.
+static func _darkness(c: CanvasItem, w, ox: float, oy: float) -> void:
+	var lights: Array = []
+	for p in w.players:
+		var reach := 150.0 if p.resonance > 0.0 else 78.0
+		lights.append(Vector3(p.x + ox + p.face * 18, p.y - 22 + oy, reach))
+	for b in w.bullets:
+		lights.append(Vector3(b.x + ox, b.y + oy, 30.0))
+	for t in w.terminals:
+		if t.on:
+			lights.append(Vector3(t.x + ox, t.y - 20 + oy, 60.0))
+	for f in w.fx:
+		if f.kind == "boom" or f.kind == "wave":
+			lights.append(Vector3(f.x + ox, f.y + oy, 190.0 if f.kind == "wave" else 55.0))
+	if w.boss != null:
+		lights.append(Vector3(w.boss.x + ox, w.boss.y - 34 + oy, 66.0))
+	for gy in range(0, 27):
+		for gx in range(0, 40):
+			var at := Vector2(gx * 8 + 4, gy * 8 + 4)
+			var best := 9.0
+			for l in lights:
+				best = minf(best, Vector2(at.x - l.x, at.y - l.y).length() / l.z)
+			var a := 0.9 if best > 1.0 else (0.66 if best > 0.82 else (0.36 if best > 0.62 else 0.0))
+			if a > 0.0:
+				c.draw_rect(Rect2(gx * 8, gy * 8, 8, 8), Color(0.0, 0.0, 0.05, a))
+	# Eyes and telegraphs stay visible so the dark is tense, not unfair.
+	for e in w.enemies:
+		if not e.dead:
+			var head := Vector2(e.x + ox + e.face * 3, e.y + oy - e.h + (7 if e.h > 25 else 8))
+			c.draw_rect(Rect2(head.round(), Vector2(2, 1)), A.RED)
+			if e.aim > 0.0 and e.aim < 0.3:
+				A.text(c, head + Vector2(-3, -16), "!", A.RED, 1)
 
 
 static func _draw_hero(c: CanvasItem, w, p: Dictionary, pos: Vector2) -> void:

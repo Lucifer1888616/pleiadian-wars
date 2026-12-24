@@ -180,6 +180,16 @@ def act_two():
     ], drums="k.hks.h.kkh.s.hs", echo=0.15))
 
 
+def act_three():
+    """Act III: a cold, sparse theme in a whole-tone haze."""
+    write("void", song(108, 16, [
+        ("bass", 0.4, "C2:6 C2:2 F#2:4 E2:4 C2:6 C2:2 Bb1:4 D2:4 G#1:6 G#1:2 D2:4 C2:4 F#1:6 G#1:2 Bb1:4 B1:4"),
+        ("bell", 0.2, "-:16 C5:4 E5:4 F#5:8 -:16 Bb4:4 D5:4 E5:8 -:8 G#5:8 F#5:4 E5:4 C5:8 -:8 E5:6 D5:2 B4:8 F#5:16"),
+        ("harp", 0.14, "C4:2 D4:2 E4:2 F#4:2 G#4:2 Bb4:2 G#4:2 E4:2"),
+        ("pad", 0.16, "C3+F#3:32 Bb2+E3:32 G#2+D3:32 F#2+C3:16 B2+F3:16"),
+    ], drums="k...h.s...k.h.s.", echo=0.4))
+
+
 def sweep(f0, f1, dur, index=2.0, ratio=1.0, decay=10.0):
     t = np.arange(int(dur * SR)) / SR
     f = f0 * (f1 / f0) ** (t / dur)
@@ -220,4 +230,5 @@ if __name__ == "__main__":
     music()
     effects()
     act_two()
+    act_three()
     print("audio written to", os.path.normpath(OUT))

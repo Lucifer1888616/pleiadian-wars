@@ -40,6 +40,13 @@ const BOSSES := {
 		"attacks": ["blink", "fan", "flames", "rain", "volley"]},
 	"gunship": {"w": 72.0, "h": 34.0, "speed": 0.0, "flies": true,
 		"attacks": ["aimed", "bombs", "aimed", "rain"]},
+	"sentinel": {"w": 56.0, "h": 56.0, "speed": 34.0, "attacks": ["charge", "fan", "brood", "charge"]},
+	"prototype": {"w": 26.0, "h": 60.0, "speed": 76.0, "attacks": ["volley", "leap", "charge", "blink"]},
+	"guardian": {"w": 44.0, "h": 72.0, "speed": 22.0, "shields": true,
+		"attacks": ["low", "rain", "quake", "fan"]},
+	"shepherd": {"w": 28.0, "h": 66.0, "speed": 30.0, "attacks": ["flames", "blink", "rain", "brood", "fan"]},
+	"architect": {"w": 30.0, "h": 68.0, "speed": 48.0, "shields": true,
+		"attacks": ["blink", "fan", "flames", "bombs", "volley", "brood"]},
 }
 
 ## range: how far they notice you. cool: seconds between attacks.
@@ -52,5 +59,8 @@ const ENEMIES := {
 	"guard": {"sheet": "guard", "hp": 4, "speed": 38.0, "range": 160.0, "cool": 1.7, "aim": 0.5, "score": 250},
 	"inquisitor": {"sheet": "inquisitor", "hp": 4, "speed": 28.0, "range": 185.0, "cool": 2.6, "aim": 0.7, "score": 350},
 	"turret": {"sheet": "turret", "hp": 3, "speed": 0.0, "range": 160.0, "cool": 2.6, "aim": 0.8, "score": 250},
+	"hatchling": {"sheet": "hatchling", "hp": 1, "speed": 78.0, "range": 190.0, "cool": 0.9, "aim": 0.25, "score": 120},
+	"vessel": {"sheet": "vessel", "hp": 5, "speed": 40.0, "range": 160.0, "cool": 1.4, "aim": 0.45, "score": 300},
+	"usher": {"sheet": "usher", "hp": 3, "speed": 36.0, "range": 175.0, "cool": 1.8, "aim": 0.55, "score": 250},
 	"drone": {"sheet": "drone", "hp": 1, "speed": 40.0, "range": 180.0, "cool": 2.4, "aim": 0.5, "score": 150},
 }

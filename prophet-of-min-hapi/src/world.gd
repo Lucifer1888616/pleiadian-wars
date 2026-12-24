@@ -29,6 +29,8 @@ var pickups: Array = []
 var spawners: Array = []
 var hazards: Array = []
 var scroll := 0.0             # forced scrolling, pixels per second
+var loops: Array = []         # stretches that repeat until enough consoles are on
+var looped := 0
 var pending: Array = []        # enemies not yet on screen
 var boss = null
 var cam := 0.0
@@ -65,6 +67,7 @@ func setup(data: Dictionary, heroes: Array, seed_value := 1) -> void:
 	for c in data.get("pickups", []):
 		pickups.append({"x": float(c[0]), "y": floor_y(c[1]), "kind": c[2]})
 	scroll = float(data.get("scroll", 0.0))
+	loops = data.get("loops", [])
 	for h in data.get("hazards", []):
 		hazards.append({"x": float(h.x), "y": floor_y(h.floor), "type": h.type, "on": float(h.get("on", 1.2)),
 			"off": float(h.get("off", 1.8)), "phase": float(h.get("phase", 0.0)), "link": int(h.get("link", -1)),
@@ -142,6 +145,7 @@ func step(inputs: Array, dt: float) -> void:
 	_step_bullets(dt)
 	_step_hazards(dt)
 	_step_objectives(dt)
+	_step_loops()
 	_step_phase(dt)
 	for f in fx:
 		f.t += dt
@@ -328,6 +332,9 @@ func _enter_door(p: Dictionary, i: int) -> void:
 	p.x = d.x
 	p.shield = false
 	sfx("door")
+	if d.type == "false":
+		_spring_trap(p, i)
+		return
 	if d.used:
 		return
 	d.used = true
@@ -354,6 +361,19 @@ func _enter_door(p: Dictionary, i: int) -> void:
 			d.used = false
 			return
 	sfx("pickup")
+
+
+## A counterfeit refuge throws the disciple back out and releases its keeper.
+func _spring_trap(p: Dictionary, i: int) -> void:
+	var d: Dictionary = doors[i]
+	p.door = -1
+	d.open = 0.6
+	if not d.used:
+		d.used = true
+		spawn_enemy("usher", d.x, d.y, -p.face).alert = true
+	p.inv = 0.0
+	_hurt_player(p, 1, d.x + p.face * 8.0)
+	emit("msg", "A COUNTERFEIT REFUGE")
 
 
 func _attack(p: Dictionary) -> void:
@@ -510,6 +530,8 @@ func spawn_enemy(type: String, x: float, y: float, face := -1) -> Dictionary:
 		"other_floor": 0.0, "w": 18.0, "h": 40.0, "shield": type == "trooper", "siege": false, "burst": 0.0}
 	if type == "turret":
 		e.h = 30.0
+	if type == "hatchling":
+		e.h = 20.0
 	if type == "drone":
 		e.y = y - 30.0
 		e.base = e.y
@@ -618,7 +640,7 @@ func _step_enemy(e: Dictionary, dt: float) -> void:
 		e.alert = true
 		e.face = 1 if target.x > e.x else -1
 		var d: float = absf(target.x - e.x)
-		if e.type == "acolyte" or e.type == "mantid" and e.cool > 0.6:
+		if is_brawler(e.type) or e.type == "mantid" and e.cool > 0.6:
 			if d > 20:
 				e.vx = e.face * s.speed
 			elif e.cool <= 0.0:
@@ -660,6 +682,10 @@ func _step_enemy(e: Dictionary, dt: float) -> void:
 	_physics(e, dt)
 
 
+func is_brawler(type: String) -> bool:
+	return type in ["acolyte", "hatchling", "vessel"]
+
+
 func _enemy_strike(e: Dictionary, s: Dictionary) -> void:
 	e.cool = s.cool * rng.randf_range(0.85, 1.25)
 	if e.siege and absf(e.x - altar_x()) <= 24:
@@ -667,7 +693,7 @@ func _enemy_strike(e: Dictionary, s: Dictionary) -> void:
 		e.shoot_t = 0.25
 		sfx("hit")
 		return
-	if e.type == "acolyte" or e.type == "mantid" and _seen(e, 30.0) != null:
+	if is_brawler(e.type) or e.type == "mantid" and _seen(e, 30.0) != null:
 		e.shoot_t = 0.3
 		sfx("melee")
 		for p in players:
@@ -910,6 +936,30 @@ func _step_objectives(dt: float) -> void:
 				sfx("pickup")
 				pickups.remove_at(i)
 				break
+
+
+## Recursive paths: cross "at" too early and everyone is back at "to".
+func _step_loops() -> void:
+	if phase != "advance":
+		return
+	for l in loops:
+		if terminals_on() >= int(l.until) or not alive_players().any(func(p): return p.x >= float(l.at)):
+			continue
+		var back: float = float(l.at) - float(l.to)
+		looped += 1
+		for p in players:
+			p.x = maxf(8.0, p.x - back)
+			p.door = -1
+			p.inv = maxf(p.inv, 1.0)
+		cam = maxf(0.0, cam - back)
+		bullets.clear()
+		enemies.clear()
+		hazards = hazards.filter(func(h): return h.age < 0.0)
+		_fill_pending(float(l.to) + 200.0)
+		sfx("special")
+		emit("shake", 0.4)
+		emit("msg", "YOU HAVE LIVED THIS BEFORE")
+		return
 
 
 func rescued() -> int:
@@ -1171,6 +1221,11 @@ func _boss_begin(b: Dictionary, p: Dictionary, rage: bool) -> void:
 				_bullet(b.x + (k - 1) * 26.0, b.y, (k - 1) * 14.0, 20.0, false, 1, "heavy", b)
 				bullets[-1].g = 130.0 + k * 25.0
 			sfx("enemy_shot")
+		"brood":
+			if enemies.filter(func(e): return not e.dead).size() < 3:
+				for x in [b.x - 30.0, b.x + 30.0]:
+					spawn_enemy("hatchling", clampf(x, arena_x() + 10.0, length - 10.0), GROUND).alert = true
+				sfx("door")
 		"flames":
 			# Sacred-fire traps open under the disciples; the glow gives warning.
 			for q in alive_players():
@@ -1248,7 +1303,7 @@ func _continue() -> void:
 	cam = clampf(checkpoint - 80.0, 0.0, length - VIEW_W)
 	# Supplies return so a retry never starts starved.
 	for d in doors:
-		if d.type != "hidden":
+		if d.type != "hidden" and d.type != "false":
 			d.used = false
 	for s in spawners:
 		s.t = 1.5

@@ -39,11 +39,13 @@ func run(w, seconds: float, held := {}) -> void:
 func _init() -> void:
 	_rules()
 	_act_two_rules()
-	for id in range(1, 11):
+	_act_three_rules()
+	for id in range(1, 16):
 		_playthrough(id, [mission(id).character], true)
 	_playthrough(1, ["moshe", "jacob", "sean"], true)
 	_playthrough(10, ["moshe", "jacob", "sean"], true)
-	for id in range(1, 11):
+	_playthrough(14, ["moshe", "jacob", "sean"], true)
+	for id in range(1, 16):
 		_playthrough(id, [mission(id).character], false)
 	print("failures: ", failures)
 	quit(1 if failures > 0 else 0)
@@ -155,6 +157,31 @@ func _act_two_rules() -> void:
 	w.players[0].energy = 100.0
 	run(w, 0.05, {"special": true})
 	check(t.dead, "Open Current breaks turrets")
+
+
+func _act_three_rules() -> void:
+	var w = lab(["moshe"], {"doors": [{"x": 40, "floor": 0, "type": "false"}]})
+	var p = w.players[0]
+	run(w, 0.1, {"up": true})
+	check(p.door == -1 and p.hp == p.max_hp - 1 and w.enemies.size() == 1, "a false door is a trap")
+
+	w = lab(["moshe"], {"loops": [{"at": 200, "to": 60, "until": 1}], "terminals": [[900, 0]]})
+	p = w.players[0]
+	run(w, 3.0, {"right": true})
+	check(w.looped >= 1 and p.x < 200.0, "the path repeats while the anchor holds")
+	w.terminals[0].on = true
+	run(w, 3.0, {"right": true})
+	check(p.x > 200.0, "breaking the anchor opens the path")
+
+	w = lab(["moshe"])
+	var h = w.spawn_enemy("hatchling", 110.0, World.GROUND, -1)
+	h.stun = 9.0
+	w._bullet(60, World.GROUND - 27, 270.0, 0.0, true, 1, "bolt", w.players[0])
+	run(w, 0.5)
+	check(not h.dead, "a standing shot passes over a hatchling")
+	w._bullet(60, World.GROUND - 15, 270.0, 0.0, true, 1, "bolt", w.players[0])
+	run(w, 0.5)
+	check(h.dead, "a crouching shot hits it")
 
 
 ## god keeps the bot alive to prove the mission can be finished at all.

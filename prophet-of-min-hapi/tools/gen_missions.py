@@ -339,6 +339,156 @@ M[10] = dict(
         ["minhapi", "Then you will seek the Architects. But not tonight."],
     ])
 
+M[11] = dict(
+    title="THE SUNLESS WORLD", place="MANTID RESEARCH COLONY", theme="sunless", character="moshe", dark=True,
+    length=2720,
+    ledges=[[220, 560], [700, 1040], [1180, 1520], [1660, 2000], [2120, 2300], [2416, 2504], [2616, 2704]],
+    doors=doors((140, 0, "plain"), (320, 1, "ammo"), (620, 0, "rifle"), (880, 1, "health"), (1100, 0, "plain"),
+                (1340, 1, "dual"), (1580, 0, "health"), (1820, 1, "hidden"), (2040, 0, "ammo"),
+                (2360, 0, "health")),
+    crates=[[420, 0], [960, 0], [1400, 0], [1900, 0], [2480, 0]],
+    relics=[[500, 1], [1440, 1], [1940, 1]], relic_name="ARCHITECT'S MARK", relic_short="MARKS",
+    terminals=[[1000, 1], [2240, 1]], terminal_name="BEACON LIT", terminal_short="BEACONS",
+    require={"relics": 3, "terminals": 2}, gate_text="FIND THE ARCHITECTS",
+    enemies=E("mantid", 0, 460, 900, 1240, 1760, 2180) + E("mantid", 1, 780, 1300, 1720)
+            + E("hatchling", 0, 660, 1140, 1460, 2000, 2300) + E("drone", 0, 1060, 1640) + E("legionnaire", 0, 2100),
+    spawners=[{"door": 4, "type": "hatchling", "count": 3, "every": 3}],
+    checkpoints=[760, 1500, 2160],
+    boss={"kind": "sentinel", "name": "CHITINOUS SENTINEL", "short": "SENTINEL", "hp": 66},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["minhapi", "No sun rises on that world. Its makers saw no need: they could light what they wished you to see."],
+        ["moshe", "Then we carry our own light, and look where they did not intend."],
+        ["sean", "Two beacons and three marks. The Architects sign their work."],
+    ],
+    outro=[
+        ["pale", "You found my mark among them. I will not deny it. I helped to design these enclosures."],
+        ["jacob", "Why warn us now?"],
+        ["pale", "Because I once told myself that observation harms no one. Come. See what was observed."],
+    ])
+
+M[12] = dict(
+    title="THE LABORATORY OF BORROWED BODIES", place="INCARNATION LABORATORIES", theme="laboratory",
+    character="jacob", length=2720,
+    ledges=[[200, 620], [760, 1180], [1320, 1740], [1880, 2280], [2416, 2504], [2616, 2704]],
+    doors=doors((130, 0, "plain"), (280, 1, "rifle"), (560, 0, "health"), (840, 1, "plain"), (1100, 0, "rifle"),
+                (1400, 1, "health"), (1660, 0, "ammo"), (1960, 1, "hidden"), (2200, 0, "rifle"),
+                (2360, 0, "health")),
+    crates=[[460, 0], [980, 0], [1540, 1], [1820, 0]],
+    captives=[[380, 0], [520, 1], [900, 0], [1060, 1], [1480, 0], [1620, 1], [2080, 0]],
+    captive_sprite="vat", captive_name="SUBJECT", captive_short="SUBJECTS",
+    require={"captives": 6}, gate_text="DESTROY THE PROTOTYPE",
+    hazards=[H("laser", 0, 700, 1.0, 1.8), H("laser", 0, 1260, 1.0, 1.8, 0.9), H("laser", 0, 1760, 1.0, 1.8)],
+    enemies=E("vessel", 0, 640, 1200, 1700, 2240) + E("vessel", 1, 960, 1700) + E("guard", 0, 420, 1020, 1560, 2140)
+            + E("guard", 1, 460, 2060) + E("turret", 0, 840, 1900) + E("drone", 0, 1360),
+    spawners=[{"door": 3, "type": "vessel", "count": 1, "every": 4}],
+    checkpoints=[760, 1420, 2100],
+    boss={"kind": "prototype", "name": "INCARNATION PROTOTYPE IX", "short": "PROTOTYPE", "hp": 68},
+    optional=["SAVE ALL SEVEN SUBJECTS", "FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["pale", "Here bodies are grown to order, and a history is poured into each one."],
+        ["minhapi", "Sir Jacob, do not ask whether they are real. They suffer. Open the vessels."],
+        ["jacob", "I was not going to ask."],
+    ],
+    outro=[
+        ["jacob", "One of them asked me its name."],
+        ["minhapi", "And you said?"],
+        ["jacob", "That it had time to choose one."],
+    ])
+
+M[13] = dict(
+    title="THE FALSE EMERALD REALM", place="A COUNTERFEIT SANCTUARY", theme="false_realm", character="moshe",
+    length=2720,
+    ledges=[[250, 700], [860, 1330], [1480, 2020], [2416, 2504], [2616, 2704]],
+    doors=doors((180, 0, "plain"), (320, 1, "ammo"), (540, 0, "false"), (640, 1, "health"), (790, 0, "rifle"),
+                (980, 0, "false"), (1060, 1, "ammo"), (1270, 1, "false"), (1400, 0, "health"), (1560, 0, "dual"),
+                (1700, 1, "false"), (1960, 1, "hidden"), (2120, 0, "false"), (2300, 0, "health")),
+    crates=[[430, 0], [1120, 0], [1640, 0], [2040, 0], [2460, 0]],
+    terminals=[[600, 1], [1220, 1], [1600, 0], [1900, 1]], terminal_name="CONTROL MECHANISM SILENCED",
+    terminal_short="MECHANISMS",
+    require={"terminals": 4}, gate_text="UNMASK THE GUARDIAN",
+    enemies=E("usher", 0, 380, 880, 1320, 1780, 2200) + E("usher", 1, 520, 1160, 1840)
+            + E("acolyte", 0, 720, 1480, 2060) + E("drone", 0, 1000, 1700, 2340) + E("vessel", 0, 1180)
+            + E("turret", 1, 1540),
+    spawners=[{"door": 4, "type": "usher", "count": 2, "every": 6}],
+    checkpoints=[840, 1440, 2140],
+    boss={"kind": "guardian", "name": "COUNTERFEIT DIVINE GUARDIAN", "short": "GUARDIAN", "hp": 84},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["minhapi", "They have built my court. The water, the gardens, the seven stars. I did not make it."],
+        ["sean", "A copy good enough to comfort is good enough to hold someone."],
+        ["minhapi", "Trust no refuge merely because it wears my colours. Test what it does with your freedom."],
+    ],
+    outro=[
+        ["moshe", "Its stars stopped when the mechanisms did."],
+        ["pale", "The people thought they were praying. They were being measured."],
+        ["minhapi", "Where devotion cannot leave, do not call it mine."],
+    ])
+
+M[14] = dict(
+    title="THE FOREST OF REPEATING LIVES", place="A RECURSIVE WORLD", theme="forest", character="sean",
+    length=2880,
+    ledges=[[220, 560], [700, 1060], [1200, 1560], [1700, 2060], [2180, 2460], [2576, 2664], [2776, 2864]],
+    doors=doors((140, 0, "plain"), (330, 1, "ammo"), (640, 0, "health"), (860, 1, "plain"), (1120, 0, "ammo"),
+                (1360, 1, "health"), (1620, 0, "plain"), (1880, 1, "hidden"), (2120, 0, "ammo"),
+                (2520, 0, "health")),
+    crates=[[440, 0], [980, 0], [1460, 0], [1960, 0], [2620, 0]],
+    captives=[[500, 1], [960, 1], [1500, 0], [2000, 1], [2400, 1]], captive_name="DREAMER",
+    captive_short="DREAMERS",
+    terminals=[[780, 1], [1520, 1], [2300, 1]], terminal_name="ANCHOR BROKEN", terminal_short="ANCHORS",
+    require={"terminals": 3, "captives": 4}, gate_text="WAKE THE SHEPHERD",
+    loops=[{"at": 1180, "to": 300, "until": 1}, {"at": 1900, "to": 1100, "until": 2},
+           {"at": 2500, "to": 1800, "until": 3}],
+    enemies=E("acolyte", 0, 420, 900, 1340, 1820, 2340) + E("usher", 1, 520, 1000, 1400, 1960)
+            + E("hatchling", 0, 700, 1080, 1700, 2180) + E("mantid", 0, 1240, 2060) + E("drone", 0, 860, 1580),
+    checkpoints=[1300, 2040],
+    boss={"kind": "shepherd", "name": "THE DREAM SHEPHERD", "short": "SHEPHERD", "hp": 62},
+    optional=["WAKE ALL FIVE DREAMERS", "FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["pale", "Each path in that forest returns to its beginning. The inhabitants call each return a new life."],
+        ["sean", "So something holds the ends together."],
+        ["pale", "Three anchors. Break one, and the path lengthens."],
+    ],
+    outro=[
+        ["sean", "Some are walking on. Some have chosen to stay among the trees."],
+        ["minhapi", "Can they leave tomorrow, if they choose?"],
+        ["sean", "Yes."],
+        ["minhapi", "Then you have done what was asked."],
+    ])
+
+M[15] = dict(
+    title="THE PALE CITADEL", place="SEAT OF THE RENEGADE ARCHITECTS", theme="citadel", character="moshe",
+    length=2880,
+    ledges=[[180, 480], [580, 1000], [1120, 1420], [1560, 2060], [2180, 2440], [2576, 2664], [2776, 2864]],
+    doors=doors((130, 0, "plain"), (260, 1, "dual"), (540, 0, "false"), (720, 1, "health"), (900, 0, "rifle"),
+                (1200, 1, "ammo"), (1480, 0, "health"), (1720, 1, "false"), (1900, 0, "hidden"),
+                (2100, 0, "ammo"), (2300, 1, "rifle"), (2500, 0, "health")),
+    crates=[[400, 0], [800, 0], [1340, 0], [1660, 1], [2260, 0], [2620, 0]],
+    captives=[[440, 1], [960, 1], [2000, 1]], captive_sprite="vat", captive_name="SUBJECT", captive_short="SUBJECTS",
+    relics=[[860, 1], [1360, 1], [2400, 1]], relic_name="COORDINATE SHARD", relic_short="SHARDS",
+    require={"relics": 3}, gate_text="CONFRONT KHYRR'ZETH",
+    hazards=[H("laser", 0, 860, 1.0, 1.6), H("vent", 0, 1280, 1.0, 1.8), H("laser", 0, 1760, 1.0, 1.6, 0.8),
+             H("vent", 0, 2180, 1.0, 1.8, 0.5)],
+    enemies=E("mantid", 0, 380, 1040, 1640, 2240) + E("mantid", 1, 840, 1920) + E("vessel", 0, 740, 1520, 2360)
+            + E("usher", 1, 640, 1260) + E("guard", 0, 1180, 2060) + E("turret", 1, 1900)
+            + E("hatchling", 0, 560, 1400, 1960),
+    spawners=[{"door": 6, "type": "hatchling", "count": 3, "every": 3}],
+    checkpoints=[780, 1540, 2300],
+    boss={"kind": "architect", "name": "ARCHITECT KHYRR'ZETH", "short": "ARCHITECT", "hp": 90},
+    optional=["SAVE ALL THREE SUBJECTS", "FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["khyrr", "My colleague has brought you to apologise for us. How touching."],
+        ["pale", "I brought them to end it."],
+        ["khyrr", "A mind without an administrator is noise. We gave them coherence."],
+        ["moshe", "You gave them one choice and called it order. Where is NEKHAR-6?"],
+    ],
+    outro=[
+        ["khyrr", "Take the coordinates. Saturn. You will find that the machine no longer needs us."],
+        ["pale", "I will remain, and help those who wake. It will not repay what I did."],
+        ["moshe", "No. Begin anyway."],
+        ["minhapi", "The road runs to Saturn, my three."],
+    ])
+
 CAMPAIGN = [
     ("THE CALL OF THE PROPHET", ["THE PROPHET'S COMMISSION", "KNIGHT OF THE EMERALD SANCTUARY",
      "MASTER OF THE HIDDEN CURRENT", "THE THREE DISCIPLES", "OPERATION SEVENFOLD"]),
@@ -358,7 +508,7 @@ CAMPAIGN = [
 def main():
     os.makedirs(f"{ROOT}/missions", exist_ok=True)
     for n, m in M.items():
-        m.update(id=n, music="chase" if n == 10 else ("mars" if n > 5 else "mission"))
+        m.update(id=n, music="chase" if n == 10 else ("void" if n > 10 else ("mars" if n > 5 else "mission")))
         with open(f"{ROOT}/missions/m{n:02d}.json", "w") as f:
             json.dump(m, f, indent=1)
     camp, n = [], 1

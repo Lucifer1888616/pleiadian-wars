@@ -1,0 +1,282 @@
+{
+ "title": "THE FALSE EMERALD REALM",
+ "place": "A COUNTERFEIT SANCTUARY",
+ "theme": "false_realm",
+ "character": "moshe",
+ "length": 2720,
+ "ledges": [
+  [
+   250,
+   700
+  ],
+  [
+   860,
+   1330
+  ],
+  [
+   1480,
+   2020
+  ],
+  [
+   2416,
+   2504
+  ],
+  [
+   2616,
+   2704
+  ]
+ ],
+ "doors": [
+  {
+   "x": 180,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 540,
+   "floor": 0,
+   "type": "false"
+  },
+  {
+   "x": 640,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 790,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 980,
+   "floor": 0,
+   "type": "false"
+  },
+  {
+   "x": 1060,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 1270,
+   "floor": 1,
+   "type": "false"
+  },
+  {
+   "x": 1400,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1560,
+   "floor": 0,
+   "type": "dual"
+  },
+  {
+   "x": 1700,
+   "floor": 1,
+   "type": "false"
+  },
+  {
+   "x": 1960,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2120,
+   "floor": 0,
+   "type": "false"
+  },
+  {
+   "x": 2300,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   430,
+   0
+  ],
+  [
+   1120,
+   0
+  ],
+  [
+   1640,
+   0
+  ],
+  [
+   2040,
+   0
+  ],
+  [
+   2460,
+   0
+  ]
+ ],
+ "terminals": [
+  [
+   600,
+   1
+  ],
+  [
+   1220,
+   1
+  ],
+  [
+   1600,
+   0
+  ],
+  [
+   1900,
+   1
+  ]
+ ],
+ "terminal_name": "CONTROL MECHANISM SILENCED",
+ "terminal_short": "MECHANISMS",
+ "require": {
+  "terminals": 4
+ },
+ "gate_text": "UNMASK THE GUARDIAN",
+ "enemies": [
+  [
+   380,
+   0,
+   "usher"
+  ],
+  [
+   880,
+   0,
+   "usher"
+  ],
+  [
+   1320,
+   0,
+   "usher"
+  ],
+  [
+   1780,
+   0,
+   "usher"
+  ],
+  [
+   2200,
+   0,
+   "usher"
+  ],
+  [
+   520,
+   1,
+   "usher"
+  ],
+  [
+   1160,
+   1,
+   "usher"
+  ],
+  [
+   1840,
+   1,
+   "usher"
+  ],
+  [
+   720,
+   0,
+   "acolyte"
+  ],
+  [
+   1480,
+   0,
+   "acolyte"
+  ],
+  [
+   2060,
+   0,
+   "acolyte"
+  ],
+  [
+   1000,
+   0,
+   "drone"
+  ],
+  [
+   1700,
+   0,
+   "drone"
+  ],
+  [
+   2340,
+   0,
+   "drone"
+  ],
+  [
+   1180,
+   0,
+   "vessel"
+  ],
+  [
+   1540,
+   1,
+   "turret"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 4,
+   "type": "usher",
+   "count": 2,
+   "every": 6
+  }
+ ],
+ "checkpoints": [
+  840,
+  1440,
+  2140
+ ],
+ "boss": {
+  "kind": "guardian",
+  "name": "COUNTERFEIT DIVINE GUARDIAN",
+  "short": "GUARDIAN",
+  "hp": 84
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "They have built my court. The water, the gardens, the seven stars. I did not make it."
+  ],
+  [
+   "sean",
+   "A copy good enough to comfort is good enough to hold someone."
+  ],
+  [
+   "minhapi",
+   "Trust no refuge merely because it wears my colours. Test what it does with your freedom."
+  ]
+ ],
+ "outro": [
+  [
+   "moshe",
+   "Its stars stopped when the mechanisms did."
+  ],
+  [
+   "pale",
+   "The people thought they were praying. They were being measured."
+  ],
+  [
+   "minhapi",
+   "Where devotion cannot leave, do not call it mine."
+  ]
+ ],
+ "id": 13,
+ "music": "void"
+}

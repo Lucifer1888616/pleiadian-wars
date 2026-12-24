@@ -470,14 +470,15 @@ func _draw_lines() -> void:
 	if who == "minhapi":
 		_goddess(Vector2(88, 6))
 	else:
-		var idx: int = {"moshe": 0, "jacob": 1, "sean": 2, "commander": 3, "zhakareth": 4}[who]
-		draw_rect(Rect2(110, 40, 100, 116), A.RED if who in ["commander", "zhakareth"] else A.JADE)
+		var idx: int = {"moshe": 0, "jacob": 1, "sean": 2, "commander": 3, "zhakareth": 4, "pale": 5, "khyrr": 6}[who]
+		draw_rect(Rect2(110, 40, 100, 116), A.RED if who in ["commander", "zhakareth", "khyrr"] else A.JADE)
 		draw_texture_rect_region(A.tex("ui/portraits"), Rect2(112, 42, 96, 112), Rect2(idx * 48, 0, 48, 56))
 	draw_rect(Rect2(4, 160, 312, 60), Color(0, 0, 0, 0.88))
 	draw_rect(Rect2(4, 160, 312, 60), A.GOLD, false, 1.0)
 	var names := {"minhapi": "MIN-HAPI", "moshe": "MOSHE REED", "jacob": "SIR JACOB", "sean": "MASTER SEAN",
-		"commander": "IMPERIAL COMMANDER", "zhakareth": "HIGH INQUISITOR ZHA'KARETH"}
-	A.text(self, Vector2(12, 165), names[who], A.RED if who in ["commander", "zhakareth"] else A.JADE)
+		"commander": "IMPERIAL COMMANDER", "zhakareth": "HIGH INQUISITOR ZHA'KARETH",
+		"pale": "THE PALE ARCHITECT", "khyrr": "ARCHITECT KHYRR'ZETH"}
+	A.text(self, Vector2(12, 165), names[who], A.RED if who in ["commander", "zhakareth", "khyrr"] else A.JADE)
 	var shown := 0
 	var wrapped := A.wrap(lines[line][1], 49)
 	for i in wrapped.size():
@@ -549,7 +550,8 @@ func _draw_act_end() -> void:
 	A.text(self, Vector2(160, 8), "ACT %s COMPLETE" % ["I", "II", "III", "IV", "V", "VI"][act], A.GOLD, 1, 2)
 	draw_rect(Rect2(0, 192, 320, 32), Color(0, 0, 0, 0.8))
 	A.text(self, Vector2(160, 196), ["THE SEVENFOLD RESISTANCE IS FORMED.",
-		"THE STOLEN TECHNOLOGIES COME HOME."][mini(act, 1)], A.JADE, 1)
+		"THE STOLEN TECHNOLOGIES COME HOME.",
+		"THE ROAD TO NEKHAR-6 IS KNOWN."][mini(act, 2)], A.JADE, 1)
 	var next := "THE NEXT ACT IS PLANNED."
 	if _built(mission_id + 1):
 		next = "NEXT: %s" % campaign[act + 1].act
