@@ -1,0 +1,303 @@
+{
+ "title": "THE ORION CONNECTION",
+ "place": "BLACK MARKET OF THE FLOATING CITY",
+ "theme": "orion",
+ "character": "sean",
+ "length": 2720,
+ "ledges": [
+  [
+   160,
+   420
+  ],
+  [
+   520,
+   760
+  ],
+  [
+   860,
+   1100
+  ],
+  [
+   1200,
+   1440
+  ],
+  [
+   1540,
+   1900
+  ],
+  [
+   2000,
+   2240
+  ],
+  [
+   2416,
+   2504
+  ],
+  [
+   2616,
+   2704
+  ]
+ ],
+ "doors": [
+  {
+   "x": 120,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 240,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 480,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 640,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 820,
+   "floor": 0,
+   "type": "dual"
+  },
+  {
+   "x": 980,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1140,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 1320,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 1500,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 1700,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 1940,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 2120,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 2320,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   360,
+   0
+  ],
+  [
+   700,
+   1
+  ],
+  [
+   1040,
+   0
+  ],
+  [
+   1380,
+   0
+  ],
+  [
+   1780,
+   0
+  ],
+  [
+   2180,
+   0
+  ],
+  [
+   2460,
+   0
+  ]
+ ],
+ "relics": [
+  [
+   340,
+   1
+  ],
+  [
+   920,
+   1
+  ],
+  [
+   1600,
+   0
+  ],
+  [
+   2200,
+   1
+  ]
+ ],
+ "relic_name": "TRANSACTION RECORD",
+ "relic_short": "RECORDS",
+ "require": {
+  "relics": 4
+ },
+ "gate_text": "CORNER VARKON REX",
+ "enemies": [
+  [
+   420,
+   0,
+   "mercenary"
+  ],
+  [
+   720,
+   0,
+   "mercenary"
+  ],
+  [
+   1080,
+   0,
+   "mercenary"
+  ],
+  [
+   1460,
+   0,
+   "mercenary"
+  ],
+  [
+   1840,
+   0,
+   "mercenary"
+  ],
+  [
+   2240,
+   0,
+   "mercenary"
+  ],
+  [
+   600,
+   1,
+   "mercenary"
+  ],
+  [
+   1020,
+   1,
+   "mercenary"
+  ],
+  [
+   1640,
+   1,
+   "mercenary"
+  ],
+  [
+   2080,
+   1,
+   "mercenary"
+  ],
+  [
+   560,
+   0,
+   "drone"
+  ],
+  [
+   1220,
+   0,
+   "drone"
+  ],
+  [
+   1960,
+   0,
+   "drone"
+  ],
+  [
+   900,
+   0,
+   "acolyte"
+  ],
+  [
+   2060,
+   0,
+   "acolyte"
+  ],
+  [
+   1280,
+   0,
+   "turret"
+  ],
+  [
+   1700,
+   0,
+   "turret"
+  ],
+  [
+   1860,
+   1,
+   "turret"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 6,
+   "type": "mercenary",
+   "count": 2,
+   "every": 5
+  }
+ ],
+ "checkpoints": [
+  760,
+  1460,
+  2160
+ ],
+ "boss": {
+  "kind": "varkon",
+  "name": "MERCENARY COMMANDER VARKON REX",
+  "short": "VARKON REX",
+  "hp": 46
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "Someone sells the priesthood its engines. In Orion every sale is written down, even the shameful ones."
+  ],
+  [
+   "sean",
+   "A syndicate keeps four ledgers. I will borrow them more carefully than they kept them."
+  ],
+  [
+   "moshe",
+   "Take only what names the captors. We are not here to collect debts."
+  ]
+ ],
+ "outro": [
+  [
+   "sean",
+   "Every shipment ends at Mars. Prisoners too: they are sent to Phobos first."
+  ],
+  [
+   "minhapi",
+   "Then before you break a machine, go to the people waiting beside it."
+  ]
+ ],
+ "id": 6,
+ "music": "mars"
+}

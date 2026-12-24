@@ -28,6 +28,7 @@ Ready-made Linux, Windows and macOS builds are attached to each run of the
 - **Up** at a door hides you. The icon above a door shows its supplies.
 - **Up + Jump** leaps to the upper walk; **Down + Jump** drops.
 - Crouch under high shots. Crates stop low ones.
+- Beams and flames flicker before they fire. Wait, then cross.
 - Hold **Up** at a ward terminal, or beside a fallen ally.
 - **Up + Fire** uses the heavy weapon.
 
@@ -45,14 +46,19 @@ special `;` technique, player 3 T F G H with R Y U 5. Pads are assigned in order
 
 | | State |
 | --- | --- |
-| Act I, Missions 1–5, each with its own look and boss | Playable |
+| Act I, Missions 1–5: The Call of the Prophet | Playable |
+| Act II, Missions 6–10: Shadows of Mars | Playable |
 | Moshe, Jacob, Sean | Playable |
 | Local co-op for 2–3 | Playable |
-| Missions 6–30 (Acts II–VI) | Listed in Mission Select as *planned* |
+| Missions 11–30 (Acts III–VI) | Listed in Mission Select as *planned* |
 | Online co-op | Not started |
 
-Simplifications to revisit: all five stages share one layout style (a ground
-floor and an upper walk), and share the mission and boss music. The optional
+Each mission has its own boss and backdrop. Act II adds timed security beams
+and flame vents (some cut by a console), turrets, and a forced-scrolling escape.
+
+Simplifications to revisit: every stage is built on a ground floor and an upper
+walk, music is shared within an act, and all bosses share one set of attack
+building blocks. The optional
 objectives are recorded on the results screen only. Balance has been checked by
 an automated player, not yet by people.
 

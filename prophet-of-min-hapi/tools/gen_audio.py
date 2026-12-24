@@ -162,6 +162,24 @@ def music():
     ], echo=0.3))
 
 
+def act_two():
+    """Act II: a martial Phrygian march and the pursuit theme."""
+    write("mars", song(124, 16, [
+        ("bass", 0.44, "E2:4 E2:2 F2:2 E2:4 G2:2 F2:2 E2:4 E2:2 F2:2 A2:4 G2:2 F2:2 "
+                       "C2:4 C2:2 D2:2 C2:4 E2:2 D2:2 B1:4 B1:2 C2:2 D2:4 F2:4"),
+        ("brass", 0.26, "-:32 E4:6 F4:2 G#4:4 F4:4 E4:8 -:8 B4:6 C5:2 B4:4 A4:4 G#4:4 F4:4 E4:8 "
+                        "G4:4 C5:4 B4:4 G4:4 A4:6 F4:2 D4:8 F4:4 E4:4 F4:4 G#4:4 E4:16"),
+        ("harp", 0.12, "E4:1 F4:1 E4:1 B3:1"),
+        ("pad", 0.12, "E3+B3:32 C3+G3:16 B2+F3:16"),
+    ], drums="k..ks.k.k.k.s.ss", echo=0.2))
+    write("chase", song(164, 8, [
+        ("bass", 0.45, "A1:2 A2:2 A1:2 A2:2 G1:2 G2:2 G1:2 G2:2 F1:2 F2:2 F1:2 F2:2 E1:2 E2:2 G#1:2 G#2:2"),
+        ("lead", 0.24, "A4:3 C5:3 E5:2 D5:4 B4:4 C5:3 A4:3 F4:2 E4:4 G#4:4 "
+                       "A4:3 E5:3 A5:2 G5:4 D5:4 F5:3 E5:3 C5:2 B4:8"),
+        ("harp", 0.14, "A4:1 E5:1 C5:1 E5:1"),
+    ], drums="k.hks.h.kkh.s.hs", echo=0.15))
+
+
 def sweep(f0, f1, dur, index=2.0, ratio=1.0, decay=10.0):
     t = np.arange(int(dur * SR)) / SR
     f = f0 * (f1 / f0) ** (t / dur)
@@ -201,4 +219,5 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     music()
     effects()
+    act_two()
     print("audio written to", os.path.normpath(OUT))

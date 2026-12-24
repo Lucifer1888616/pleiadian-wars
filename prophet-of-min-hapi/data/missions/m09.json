@@ -1,0 +1,336 @@
+{
+ "title": "THE CATHEDRAL OF SIX FACES",
+ "place": "TEMPLE OF THE BLACK CUBE",
+ "theme": "cathedral",
+ "character": "moshe",
+ "length": 2880,
+ "ledges": [
+  [
+   180,
+   480
+  ],
+  [
+   580,
+   1000
+  ],
+  [
+   1120,
+   1420
+  ],
+  [
+   1560,
+   2060
+  ],
+  [
+   2180,
+   2440
+  ],
+  [
+   2576,
+   2664
+  ],
+  [
+   2776,
+   2864
+  ]
+ ],
+ "doors": [
+  {
+   "x": 130,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 260,
+   "floor": 1,
+   "type": "dual"
+  },
+  {
+   "x": 540,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 720,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 900,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 1200,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 1480,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1720,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 1900,
+   "floor": 0,
+   "type": "hidden"
+  },
+  {
+   "x": 2100,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 2300,
+   "floor": 1,
+   "type": "rifle"
+  },
+  {
+   "x": 2500,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   400,
+   0
+  ],
+  [
+   800,
+   0
+  ],
+  [
+   1340,
+   0
+  ],
+  [
+   1660,
+   1
+  ],
+  [
+   2260,
+   0
+  ],
+  [
+   2620,
+   0
+  ]
+ ],
+ "relics": [
+  [
+   440,
+   1
+  ],
+  [
+   960,
+   1
+  ],
+  [
+   1360,
+   1
+  ],
+  [
+   2000,
+   1
+  ],
+  [
+   2400,
+   1
+  ]
+ ],
+ "relic_name": "SACRED ENGINE",
+ "relic_short": "ENGINES",
+ "require": {
+  "relics": 5
+ },
+ "gate_text": "ENTER THE SANCTUM",
+ "hazards": [
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 860,
+   "on": 1.2,
+   "off": 1.6,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 1280,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 1760,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 1.2,
+   "link": -1
+  },
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 2180,
+   "on": 1.2,
+   "off": 1.6,
+   "phase": 0.7,
+   "link": -1
+  }
+ ],
+ "enemies": [
+  [
+   640,
+   0,
+   "inquisitor"
+  ],
+  [
+   1180,
+   0,
+   "inquisitor"
+  ],
+  [
+   1820,
+   0,
+   "inquisitor"
+  ],
+  [
+   2340,
+   0,
+   "inquisitor"
+  ],
+  [
+   840,
+   1,
+   "inquisitor"
+  ],
+  [
+   1900,
+   1,
+   "inquisitor"
+  ],
+  [
+   380,
+   0,
+   "acolyte"
+  ],
+  [
+   980,
+   0,
+   "acolyte"
+  ],
+  [
+   1560,
+   0,
+   "acolyte"
+  ],
+  [
+   2060,
+   0,
+   "acolyte"
+  ],
+  [
+   1260,
+   1,
+   "acolyte"
+  ],
+  [
+   2260,
+   1,
+   "acolyte"
+  ],
+  [
+   500,
+   0,
+   "legionnaire"
+  ],
+  [
+   1400,
+   0,
+   "legionnaire"
+  ],
+  [
+   2420,
+   0,
+   "legionnaire"
+  ],
+  [
+   1040,
+   0,
+   "trooper"
+  ],
+  [
+   2240,
+   0,
+   "trooper"
+  ],
+  [
+   1960,
+   1,
+   "turret"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 6,
+   "type": "acolyte",
+   "count": 3,
+   "every": 4
+  }
+ ],
+ "checkpoints": [
+  780,
+  1540,
+  2300
+ ],
+ "boss": {
+  "kind": "zhakareth",
+  "name": "HIGH INQUISITOR ZHA'KARETH",
+  "short": "INQUISITOR",
+  "hp": 84
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "Six faces watch you there: Authority, Hierarchy, Conquest, Assimilation, Sacrifice, Perpetuity."
+  ],
+  [
+   "zhakareth",
+   "Come, little prophet. Every mind that enters is already appointed its place."
+  ],
+  [
+   "moshe",
+   "Then I will leave mine empty. Recover the five engines."
+  ]
+ ],
+ "outro": [
+  [
+   "zhakareth",
+   "Without the Covenant... who will preserve them?"
+  ],
+  [
+   "moshe",
+   "They will preserve one another. Imperfectly, and freely."
+  ],
+  [
+   "minhapi",
+   "The engines are with you. Now come home, quickly. The sky of Mars is closing."
+  ]
+ ],
+ "id": 9,
+ "music": "mars"
+}

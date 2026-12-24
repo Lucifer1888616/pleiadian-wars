@@ -38,10 +38,12 @@ func run(w, seconds: float, held := {}) -> void:
 
 func _init() -> void:
 	_rules()
-	for id in range(1, 6):
+	_act_two_rules()
+	for id in range(1, 11):
 		_playthrough(id, [mission(id).character], true)
 	_playthrough(1, ["moshe", "jacob", "sean"], true)
-	for id in range(1, 6):
+	_playthrough(10, ["moshe", "jacob", "sean"], true)
+	for id in range(1, 11):
 		_playthrough(id, [mission(id).character], false)
 	print("failures: ", failures)
 	quit(1 if failures > 0 else 0)
@@ -129,6 +131,30 @@ func _rules() -> void:
 	w._hurt_player(w.players[0], 99, 0.0)
 	run(w, 2.5)
 	check(not w.players[0].down and w.stats.continues == 1, "continue from checkpoint")
+
+
+func _act_two_rules() -> void:
+	var beam := {"x": 40, "floor": 0, "type": "laser", "on": 1.0, "off": 1.0, "link": 0}
+	var w = lab(["moshe"], {"hazards": [beam], "terminals": [[900, 0]]})
+	var p = w.players[0]
+	run(w, 0.4)
+	check(p.hp == p.max_hp, "a dormant beam is harmless")
+	run(w, 1.0)
+	check(p.hp == p.max_hp - 1, "a live beam hurts once")
+	w.terminals[0].on = true
+	check(w.hazard_state(w.hazards[0]) == "off", "a console cuts the beam's power")
+
+	w = lab(["moshe"], {"scroll": 40.0, "doors": [{"x": 60, "floor": 0, "type": "plain"}]})
+	run(w, 0.1, {"up": true})
+	run(w, 8.0)
+	check(w.cam > 150.0, "forced scrolling advances by itself")
+	check(w.players[0].door == -1 and w.players[0].x >= w.cam, "a hidden player is carried along")
+
+	w = lab(["sean"])
+	var t = w.spawn_enemy("turret", 150.0, World.GROUND, -1)
+	w.players[0].energy = 100.0
+	run(w, 0.05, {"special": true})
+	check(t.dead, "Open Current breaks turrets")
 
 
 ## god keeps the bot alive to prove the mission can be finished at all.

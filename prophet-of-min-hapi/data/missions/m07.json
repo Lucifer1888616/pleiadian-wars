@@ -1,0 +1,330 @@
+{
+ "title": "PRISONERS OF PHOBOS",
+ "place": "MARTIAN PRISON COMPLEX",
+ "theme": "prison",
+ "character": "moshe",
+ "length": 2720,
+ "ledges": [
+  [
+   200,
+   640
+  ],
+  [
+   760,
+   1180
+  ],
+  [
+   1300,
+   1720
+  ],
+  [
+   1840,
+   2280
+  ],
+  [
+   2416,
+   2504
+  ],
+  [
+   2616,
+   2704
+  ]
+ ],
+ "doors": [
+  {
+   "x": 140,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 300,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 560,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 860,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 1120,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1400,
+   "floor": 1,
+   "type": "dual"
+  },
+  {
+   "x": 1620,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 1960,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2160,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 2360,
+   "floor": 0,
+   "type": "rifle"
+  }
+ ],
+ "crates": [
+  [
+   480,
+   0
+  ],
+  [
+   940,
+   1
+  ],
+  [
+   1260,
+   0
+  ],
+  [
+   1780,
+   0
+  ],
+  [
+   2440,
+   0
+  ]
+ ],
+ "captives": [
+  [
+   420,
+   1
+  ],
+  [
+   900,
+   0
+  ],
+  [
+   1040,
+   1
+  ],
+  [
+   1500,
+   1
+  ],
+  [
+   2060,
+   0
+  ],
+  [
+   2200,
+   1
+  ]
+ ],
+ "captive_name": "PRISONER",
+ "captive_short": "PRISONERS",
+ "terminals": [
+  [
+   1160,
+   1
+  ],
+  [
+   2240,
+   1
+  ]
+ ],
+ "terminal_name": "CELL LOCKS OPENED",
+ "terminal_short": "LOCKS",
+ "require": {
+  "terminals": 2,
+  "captives": 4
+ },
+ "gate_text": "FACE THE WARDEN",
+ "hazards": [
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 700,
+   "on": 1.2,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 1340,
+   "on": 1.2,
+   "off": 1.8,
+   "phase": 1.0,
+   "link": -1
+  },
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 1900,
+   "on": 1.2,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": 1
+  },
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 2120,
+   "on": 1.2,
+   "off": 1.8,
+   "phase": 0.6,
+   "link": 1
+  },
+  {
+   "type": "laser",
+   "floor": 1,
+   "x": 1000,
+   "on": 1.2,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": 0
+  }
+ ],
+ "enemies": [
+  [
+   380,
+   0,
+   "guard"
+  ],
+  [
+   800,
+   0,
+   "guard"
+  ],
+  [
+   1200,
+   0,
+   "guard"
+  ],
+  [
+   1560,
+   0,
+   "guard"
+  ],
+  [
+   2000,
+   0,
+   "guard"
+  ],
+  [
+   2300,
+   0,
+   "guard"
+  ],
+  [
+   560,
+   1,
+   "guard"
+  ],
+  [
+   1100,
+   1,
+   "guard"
+  ],
+  [
+   1640,
+   1,
+   "guard"
+  ],
+  [
+   2000,
+   1,
+   "guard"
+  ],
+  [
+   1040,
+   0,
+   "turret"
+  ],
+  [
+   1740,
+   0,
+   "turret"
+  ],
+  [
+   620,
+   0,
+   "legionnaire"
+  ],
+  [
+   1460,
+   0,
+   "legionnaire"
+  ],
+  [
+   2080,
+   0,
+   "trooper"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 4,
+   "type": "guard",
+   "count": 2,
+   "every": 6
+  }
+ ],
+ "checkpoints": [
+  740,
+  1460,
+  2180
+ ],
+ "boss": {
+  "kind": "warden",
+  "name": "WARDEN DRA'KHOR",
+  "short": "WARDEN",
+  "hp": 70
+ },
+ "optional": [
+  "FREE ALL SIX PRISONERS",
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "On Phobos they hold those who refused: resistance operatives, and Martians who would not kneel."
+  ],
+  [
+   "jacob",
+   "Martians too? Good. My shield does not ask where a prisoner was born."
+  ],
+  [
+   "moshe",
+   "The red beams cycle. Wait for them, or cut their power at the lock consoles."
+  ]
+ ],
+ "outro": [
+  [
+   "moshe",
+   "They are free. A young Legionnaire asked whether he may leave as well."
+  ],
+  [
+   "minhapi",
+   "What did you tell him?"
+  ],
+  [
+   "moshe",
+   "That the door was open, and the choosing was his."
+  ]
+ ],
+ "id": 7,
+ "music": "mars"
+}

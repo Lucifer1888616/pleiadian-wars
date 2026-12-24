@@ -72,6 +72,11 @@ func inputs(w, p: Dictionary) -> Dictionary:
 			out["down"] = true
 			out["jump"] = true
 			return out
+	# Wait out a beam or flame directly ahead.
+	for h in w.hazards:
+		var ahead: float = (h.x - p.x) * (1.0 if gx > p.x else -1.0)
+		if absf(h.y - p.y) < 8 and ahead > 9 and ahead < 24 and w.hazard_state(h) != "off":
+			return out
 	if low_shot and p.grounded:
 		out["jump"] = true
 	if high_shot and p.grounded:

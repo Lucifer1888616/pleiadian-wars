@@ -27,6 +27,8 @@ var terminals: Array = []
 var relics: Array = []
 var pickups: Array = []
 var spawners: Array = []
+var hazards: Array = []
+var scroll := 0.0             # forced scrolling, pixels per second
 var pending: Array = []        # enemies not yet on screen
 var boss = null
 var cam := 0.0
@@ -62,6 +64,11 @@ func setup(data: Dictionary, heroes: Array, seed_value := 1) -> void:
 		relics.append({"x": float(c[0]), "y": floor_y(c[1]), "taken": false})
 	for c in data.get("pickups", []):
 		pickups.append({"x": float(c[0]), "y": floor_y(c[1]), "kind": c[2]})
+	scroll = float(data.get("scroll", 0.0))
+	for h in data.get("hazards", []):
+		hazards.append({"x": float(h.x), "y": floor_y(h.floor), "type": h.type, "on": float(h.get("on", 1.2)),
+			"off": float(h.get("off", 1.8)), "phase": float(h.get("phase", 0.0)), "link": int(h.get("link", -1)),
+			"age": -1.0})
 	for s in data.get("spawners", []):
 		spawners.append({"door": int(s.door), "type": s.type, "count": int(s.count), "every": float(s.every), "t": 1.0})
 	_fill_pending(0.0)
@@ -133,6 +140,7 @@ func step(inputs: Array, dt: float) -> void:
 	if boss != null:
 		_step_boss(dt)
 	_step_bullets(dt)
+	_step_hazards(dt)
 	_step_objectives(dt)
 	_step_phase(dt)
 	for f in fx:
@@ -167,7 +175,8 @@ func _step_player(p: Dictionary, held: Dictionary, pressed: Dictionary, dt: floa
 				p.energy -= 25.0
 				p.hp += 1
 				sfx("pickup")
-		if p.door_t > 0.25 and (pressed.down or pressed.up or pressed.jump or pressed.fire):
+		var left_behind: bool = scroll > 0.0 and doors[p.door].x < cam + 10.0
+		if left_behind or p.door_t > 0.25 and (pressed.down or pressed.up or pressed.jump or pressed.fire):
 			doors[p.door].open = 0.3
 			p.door = -1
 			p.inv = maxf(p.inv, 0.35)
@@ -446,7 +455,7 @@ func _special(p: Dictionary) -> void:
 			fx.append({"kind": "wave", "x": p.x, "y": p.y - 20, "t": 0.0, "life": 0.6})
 			for e in enemies:
 				if not e.dead and e.x > cam - 16 and e.x < cam + VIEW_W + 16:
-					if e.type == "drone":
+					if e.type == "drone" or e.type == "turret":
 						_damage_target(e, 99, p)
 					else:
 						e.stun = 4.5
@@ -484,7 +493,12 @@ func _step_camera(dt: float) -> void:
 	elif not _gate_open():
 		hi = minf(hi, arena_x() - 8.0)
 	target = clampf(target, lo, hi)
-	cam = move_toward(cam, target, (260.0 if phase != "advance" else 190.0) * dt)
+	var next: float = move_toward(cam, target, (260.0 if phase != "advance" else 190.0) * dt)
+	if scroll > 0.0 and phase == "advance":
+		# The pursuit never waits and never goes back.
+		next = minf(length - VIEW_W, maxf(next, cam + (scroll * dt if time > 3.0 else 0.0)))
+		enemies = enemies.filter(func(e): return e.x > next - 40.0)
+	cam = next
 
 
 # ----------------------------------------------------------------- enemies ---
@@ -493,7 +507,9 @@ func spawn_enemy(type: String, x: float, y: float, face := -1) -> Dictionary:
 	var e := {"type": type, "x": x, "y": y, "vx": 0.0, "vy": 0.0, "face": face, "home": x, "hp": s.hp,
 		"grounded": true, "drop": 0.0, "cool": rng.randf_range(0.6, 1.4), "aim": 0.0, "low": false,
 		"stun": 0.0, "hit_cd": 0.0, "shoot_t": 0.0, "walk": 0.0, "dead": false, "t": 0.0, "alert": false,
-		"other_floor": 0.0, "w": 18.0, "h": 40.0, "shield": type == "trooper", "siege": false}
+		"other_floor": 0.0, "w": 18.0, "h": 40.0, "shield": type == "trooper", "siege": false, "burst": 0.0}
+	if type == "turret":
+		e.h = 30.0
 	if type == "drone":
 		e.y = y - 30.0
 		e.base = e.y
@@ -558,6 +574,13 @@ func _step_enemy(e: Dictionary, dt: float) -> void:
 		return
 	e.cool -= dt
 	e.vx = 0.0
+	if e.burst > 0.0:
+		e.burst -= dt
+		if e.burst <= 0.0:
+			e.low = not e.low
+			e.shoot_t = 0.25
+			_bullet(e.x + e.face * 16, e.y - (15.0 if e.low else 30.0), e.face * 125.0, 0.0, false, 1, "heavy", e)
+			sfx("enemy_shot")
 
 	if e.type == "drone":
 		var p = _seen(e, s.range, true)
@@ -615,7 +638,7 @@ func _step_enemy(e: Dictionary, dt: float) -> void:
 
 	# Follow a player to the other storey after a while.
 	var far = _seen(e, 120.0, true)
-	if e.alert and far != null and absf(far.y - e.y) > 40 and far.grounded and e.grounded:
+	if e.type != "turret" and e.alert and far != null and absf(far.y - e.y) > 40 and far.grounded and e.grounded:
 		e.other_floor += dt
 		if e.other_floor > 2.4:
 			e.other_floor = 0.0
@@ -652,8 +675,10 @@ func _enemy_strike(e: Dictionary, s: Dictionary) -> void:
 				_hurt_player(p, 1, e.x)
 		return
 	e.shoot_t = 0.25
-	var y: float = e.y - (15.0 if e.low else 30.0)
+	var y: float = e.y - (15.0 if e.low else (24.0 if e.type == "turret" else 30.0))
 	var heavy: bool = e.type == "trooper"
+	if e.type == "inquisitor":
+		e.burst = 0.55
 	_bullet(e.x + e.face * 16, y, e.face * (165.0 if heavy else 135.0), 0.0, false,
 		2 if heavy else 1, "heavy" if heavy else "enemy", e)
 	sfx("enemy_shot")
@@ -706,7 +731,7 @@ func _damage_target(e: Dictionary, dmg: int, p, melee := false) -> void:
 		stats.score += Data.ENEMIES[e.type].score
 		if p != null and p is Dictionary and p.has("energy"):
 			p.energy = minf(100.0, p.energy + 8.0)
-		if e.type == "drone":
+		if e.type == "drone" or e.type == "turret":
 			fx.append({"kind": "boom", "x": e.x, "y": e.y, "t": 0.0, "life": 0.45})
 			sfx("boom")
 		var roll := rng.randf()
@@ -806,6 +831,32 @@ func _hurt_player(p: Dictionary, dmg: int, from_x: float) -> void:
 		p.revive = 0.0
 		p.grounded = true
 		p.y = UPPER if p.y <= UPPER + 1 and platform_at(p.x, UPPER) else GROUND
+
+
+# ----------------------------------------------------------------- hazards ---
+## "off", "warn" (about to fire) or "on".
+func hazard_state(h: Dictionary) -> String:
+	if h.link >= 0 and h.link < terminals.size() and terminals[h.link].on:
+		return "off"
+	if h.age >= 0.0:           # conjured by a boss: warns once, fires once
+		return "warn" if h.age < 0.8 else "on"
+	var t: float = fmod(time + h.phase, h.on + h.off)
+	if t >= h.off:
+		return "on"
+	return "warn" if t >= h.off - 0.5 else "off"
+
+
+func _step_hazards(dt: float) -> void:
+	for h in hazards:
+		if h.age >= 0.0:
+			h.age += dt
+		if hazard_state(h) != "on":
+			continue
+		for p in players:
+			var half: float = 9.0 if h.type == "vent" else 6.0
+			if absf(p.x - h.x) < half and p.y > h.y - 40.0 and p.y - 36.0 < h.y:
+				_hurt_player(p, 1, p.x)
+	hazards = hazards.filter(func(h): return h.age < 1.6)
 
 
 # -------------------------------------------------------------- objectives ---
@@ -994,16 +1045,14 @@ func _start_boss() -> void:
 		"hp": hp, "max_hp": hp, "grounded": true, "drop": 0.0, "dead": false, "t": 0.0, "cool": 2.0,
 		"aim": 0.0, "attack": "", "shots": 0, "shot_t": 0.0, "stun": 0.0, "hit_cd": 0.0, "flash": 0.0,
 		"blink": 0.0, "shield": false, "shield_cd": 6.0, "walk": 0.0, "charge": 0.0, "summoned": false,
-		"w": 26.0, "h": 60.0, "type": "boss", "shoot_t": 0.0}
-	match b.kind:
-		"walker":
-			boss.w = 56.0
-			boss.h = 68.0
-		"construct":
-			boss.w = 40.0
-			boss.h = 40.0
-			boss.y = 170.0
-			boss.grounded = false
+		"w": 26.0, "h": 60.0, "type": "boss", "shoot_t": 0.0, "flies": false}
+	var spec: Dictionary = Data.BOSSES[b.kind]
+	boss.w = spec.w
+	boss.h = spec.h
+	if spec.get("flies", false):
+		boss.flies = true
+		boss.y = 170.0
+		boss.grounded = false
 	emit("msg", b.name)
 	emit("music", "boss")
 
@@ -1033,15 +1082,17 @@ func _step_boss(dt: float) -> void:
 	var lo := arena_x() + 20.0
 	var hi := length - 20.0
 	var rage: bool = b.hp <= b.max_hp / 2
-	if b.kind == "construct":
+	var spec: Dictionary = Data.BOSSES[b.kind]
+	if spec.get("shields", false) and b.stun <= 0.0:
+		b.shield_cd -= dt
+		if b.shield_cd <= 0.0:
+			b.shield = not b.shield
+			b.shield_cd = 2.5 if b.shield else 6.0
+	if b.flies:
 		b.walk += dt * (1.6 if rage else 1.1)
 		if b.stun <= 0.0:
 			b.x = arena_x() + 160.0 + sin(b.walk * 0.6) * 125.0
-			b.y = 168.0 + sin(b.walk * 1.7) * 34.0
-			b.shield_cd -= dt
-			if b.shield_cd <= 0.0:
-				b.shield = not b.shield
-				b.shield_cd = 2.5 if b.shield else 6.0
+			b.y = 170.0 + sin(b.walk * 1.7) * 34.0
 	if b.stun > 0.0:
 		b.stun -= dt
 		b.aim = 0.0
@@ -1050,14 +1101,14 @@ func _step_boss(dt: float) -> void:
 		return
 	var p = _nearest(b.x)
 	if p == null:
-		if b.kind != "construct":
+		if not b.flies:
 			_physics(b, dt)
 		return
 	if b.charge <= 0.0 and b.shots <= 0:
 		b.face = 1 if p.x > b.x else -1
 	# Grounded bosses hurt on contact; the floating construct only with its weapons.
 	for q in players:
-		if b.kind != "construct" and absf(q.x - b.x) < b.w * 0.5 + 6 and q.y > b.y - b.h and q.y - 36 < b.y:
+		if not b.flies and absf(q.x - b.x) < b.w * 0.5 + 6 and q.y > b.y - b.h and q.y - 36 < b.y:
 			_hurt_player(q, 1, b.x)
 
 	if b.kind == "commander" and rage and not b.summoned:
@@ -1079,9 +1130,9 @@ func _step_boss(dt: float) -> void:
 			_boss_begin(b, p, rage)
 	else:
 		b.cool -= dt
-		if b.kind != "construct":
+		if not b.flies:
 			var d: float = p.x - b.x
-			var speed: float = {"commander": 46.0, "siege": 26.0, "hunter": 66.0, "walker": 20.0}[b.kind]
+			var speed: float = spec.speed
 			if absf(d) > 120:
 				b.x += signf(d) * speed * dt
 				b.walk += dt * speed / 11.0
@@ -1090,15 +1141,11 @@ func _step_boss(dt: float) -> void:
 				b.walk += dt * speed / 11.0
 			b.x = clampf(b.x, lo, hi)
 		if b.cool <= 0.0:
-			var choices: Array = {"commander": ["volley", "volley", "lob", "leap"],
-				"siege": ["volley", "quake", "charge", "lob"],
-				"hunter": ["blink", "fan", "charge", "blink"],
-				"walker": ["low", "lob", "volley", "low"],
-				"construct": ["rain", "aimed", "aimed", "rain"]}[b.kind]
+			var choices: Array = spec.attacks
 			b.attack = choices[rng.randi() % choices.size()]
 			b.aim = 0.45 if rage else 0.65
 			sfx("blip")
-	if b.kind != "construct":
+	if not b.flies:
 		_physics(b, dt)
 		b.drop = maxf(0.0, b.drop - dt)
 
@@ -1119,6 +1166,18 @@ func _boss_begin(b: Dictionary, p: Dictionary, rage: bool) -> void:
 				_bullet(b.x, sy, (p.x - b.x) / t, (p.y - 6 - sy - 0.5 * 420.0 * t * t) / t, false, 1, "heavy", b)
 				bullets[-1].g = 420.0
 			sfx("enemy_shot")
+		"bombs":
+			for k in (5 if rage else 3):
+				_bullet(b.x + (k - 1) * 26.0, b.y, (k - 1) * 14.0, 20.0, false, 1, "heavy", b)
+				bullets[-1].g = 130.0 + k * 25.0
+			sfx("enemy_shot")
+		"flames":
+			# Sacred-fire traps open under the disciples; the glow gives warning.
+			for q in alive_players():
+				for off in ([-34.0, 0.0, 34.0] if rage else [0.0]):
+					hazards.append({"x": q.x + off, "y": GROUND if q.y > UPPER + 1 else UPPER, "type": "vent",
+						"on": 0.8, "off": 0.8, "phase": 0.0, "link": -1, "age": 0.0})
+			sfx("blip")
 		"leap":
 			if b.grounded:
 				if b.y > UPPER + 1 and platform_at(b.x, UPPER):
@@ -1175,6 +1234,7 @@ func _continue() -> void:
 	wipe_time = 0.0
 	bullets.clear()
 	enemies.clear()
+	hazards = hazards.filter(func(h): return h.age < 0.0)
 	boss = null
 	var was := phase
 	phase = "advance"

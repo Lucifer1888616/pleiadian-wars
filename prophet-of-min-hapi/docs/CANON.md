@@ -35,6 +35,7 @@ None of the following appears in the three volumes.
 | Project PERPETUUM | Brief; loosely echoes the books' Perpetuity Program |
 | NEKHAR-6 | Brief; "derived from the sovereign architecture of Samael" |
 | Mission and boss names, including Zha'Kareth, Dra'Khor, Varkon Rex, Khyrr'Zeth, TITAN-12 | Brief |
+| Act II places and foes: the syndicate's ledgers, the Phobos prison, the foundry engines, the Cathedral of Six Faces | Written for the game around canon locations and the Six Faces |
 | All dialogue and level layouts in this game | Written for the game |
 
 ## Interpretive rules

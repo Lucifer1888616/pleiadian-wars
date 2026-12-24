@@ -25,11 +25,32 @@ const HEROES := {
 	},
 }
 
+## Bosses. w/h: hit box. flies: hovers and sweeps. attacks: chosen at random.
+const BOSSES := {
+	"commander": {"w": 26.0, "h": 60.0, "speed": 46.0, "attacks": ["volley", "volley", "lob", "leap"]},
+	"siege": {"w": 26.0, "h": 60.0, "speed": 26.0, "attacks": ["volley", "quake", "charge", "lob"]},
+	"hunter": {"w": 26.0, "h": 60.0, "speed": 66.0, "attacks": ["blink", "fan", "charge", "blink"]},
+	"walker": {"w": 56.0, "h": 68.0, "speed": 20.0, "attacks": ["low", "lob", "volley", "low"]},
+	"construct": {"w": 40.0, "h": 40.0, "speed": 0.0, "flies": true, "shields": true,
+		"attacks": ["rain", "aimed", "aimed", "rain"]},
+	"varkon": {"w": 26.0, "h": 60.0, "speed": 60.0, "attacks": ["volley", "leap", "lob", "volley"]},
+	"warden": {"w": 28.0, "h": 60.0, "speed": 34.0, "attacks": ["charge", "quake", "volley", "flames"]},
+	"forge": {"w": 52.0, "h": 70.0, "speed": 16.0, "attacks": ["flames", "lob", "low", "quake"]},
+	"zhakareth": {"w": 28.0, "h": 62.0, "speed": 30.0, "shields": true,
+		"attacks": ["blink", "fan", "flames", "rain", "volley"]},
+	"gunship": {"w": 72.0, "h": 34.0, "speed": 0.0, "flies": true,
+		"attacks": ["aimed", "bombs", "aimed", "rain"]},
+}
+
 ## range: how far they notice you. cool: seconds between attacks.
 const ENEMIES := {
 	"legionnaire": {"sheet": "legionnaire", "hp": 2, "speed": 34.0, "range": 165.0, "cool": 1.9, "aim": 0.55, "score": 100},
 	"acolyte": {"sheet": "acolyte", "hp": 2, "speed": 72.0, "range": 150.0, "cool": 1.2, "aim": 0.3, "score": 150},
 	"trooper": {"sheet": "trooper", "hp": 5, "speed": 24.0, "range": 175.0, "cool": 2.2, "aim": 0.7, "score": 300},
 	"mantid": {"sheet": "mantid", "hp": 3, "speed": 56.0, "range": 160.0, "cool": 1.6, "aim": 0.4, "score": 200},
+	"mercenary": {"sheet": "mercenary", "hp": 3, "speed": 50.0, "range": 170.0, "cool": 1.8, "aim": 0.45, "score": 200},
+	"guard": {"sheet": "guard", "hp": 4, "speed": 38.0, "range": 160.0, "cool": 1.7, "aim": 0.5, "score": 250},
+	"inquisitor": {"sheet": "inquisitor", "hp": 4, "speed": 28.0, "range": 185.0, "cool": 2.6, "aim": 0.7, "score": 350},
+	"turret": {"sheet": "turret", "hp": 3, "speed": 0.0, "range": 160.0, "cool": 2.6, "aim": 0.8, "score": 250},
 	"drone": {"sheet": "drone", "hp": 1, "speed": 40.0, "range": 180.0, "cool": 2.4, "aim": 0.5, "score": 150},
 }

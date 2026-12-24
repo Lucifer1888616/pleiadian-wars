@@ -252,19 +252,24 @@ func _update_screen(hit: Dictionary, dt: float) -> void:
 		"results":
 			if hit.has("ok") and t > 1.0:
 				audio.sfx("select")
-				if _built(mission_id + 1):
-					mission_id += 1
-					if mode == "story":
-						_choose_disciples()
-					else:
-						_goto("missions")
-				elif mission_id == 5:
+				if mission_id % 5 == 0:
 					_goto("act_end")
 				else:
-					_goto("menu")
+					_next_mission()
 		"act_end":
 			if hit.has("ok") and t > 0.5:
-				_goto("menu")
+				_next_mission()
+
+
+func _next_mission() -> void:
+	if not _built(mission_id + 1):
+		_goto("menu")
+		return
+	mission_id += 1
+	if mode == "story":
+		_choose_disciples()
+	else:
+		_goto("missions")
 
 
 ## Story missions star their canonical disciple; co-op and arcade let you choose.
@@ -398,7 +403,7 @@ func _draw_help() -> void:
 		"UP AT A DOOR: HIDE. ICONS MARK SUPPLIES.",
 		"UP + JUMP: LEAP TO THE UPPER WALK.",
 		"DOWN + JUMP: DROP BELOW.",
-		"CROUCH UNDER HIGH SHOTS, BEHIND CRATES.",
+		"CROUCH UNDER HIGH SHOTS. WAIT OUT BEAMS.",
 		"HOLD UP AT A WARD, OR BESIDE A FALLEN ALLY.",
 		"UP + FIRE: HEAVY WEAPON.",
 		"P2: ARROWS  , FIRE  . JUMP  / SPECIAL",
@@ -465,14 +470,14 @@ func _draw_lines() -> void:
 	if who == "minhapi":
 		_goddess(Vector2(88, 6))
 	else:
-		var idx: int = {"moshe": 0, "jacob": 1, "sean": 2, "commander": 3}[who]
-		draw_rect(Rect2(110, 40, 100, 116), A.RED if who == "commander" else A.JADE)
+		var idx: int = {"moshe": 0, "jacob": 1, "sean": 2, "commander": 3, "zhakareth": 4}[who]
+		draw_rect(Rect2(110, 40, 100, 116), A.RED if who in ["commander", "zhakareth"] else A.JADE)
 		draw_texture_rect_region(A.tex("ui/portraits"), Rect2(112, 42, 96, 112), Rect2(idx * 48, 0, 48, 56))
 	draw_rect(Rect2(4, 160, 312, 60), Color(0, 0, 0, 0.88))
 	draw_rect(Rect2(4, 160, 312, 60), A.GOLD, false, 1.0)
 	var names := {"minhapi": "MIN-HAPI", "moshe": "MOSHE REED", "jacob": "SIR JACOB", "sean": "MASTER SEAN",
-		"commander": "IMPERIAL COMMANDER"}
-	A.text(self, Vector2(12, 165), names[who], A.JADE if who != "commander" else A.RED)
+		"commander": "IMPERIAL COMMANDER", "zhakareth": "HIGH INQUISITOR ZHA'KARETH"}
+	A.text(self, Vector2(12, 165), names[who], A.RED if who in ["commander", "zhakareth"] else A.JADE)
 	var shown := 0
 	var wrapped := A.wrap(lines[line][1], 49)
 	for i in wrapped.size():
@@ -540,7 +545,12 @@ static func optional_done(m: Dictionary, w) -> Array:
 func _draw_act_end() -> void:
 	_backdrop()
 	_goddess(Vector2(88, 24))
-	A.text(self, Vector2(160, 8), "ACT I COMPLETE", A.GOLD, 1, 2)
+	var act := (mission_id - 1) / 5
+	A.text(self, Vector2(160, 8), "ACT %s COMPLETE" % ["I", "II", "III", "IV", "V", "VI"][act], A.GOLD, 1, 2)
 	draw_rect(Rect2(0, 192, 320, 32), Color(0, 0, 0, 0.8))
-	A.text(self, Vector2(160, 196), "THE SEVENFOLD RESISTANCE IS FORMED.", A.JADE, 1)
-	A.text(self, Vector2(160, 210), "ACT II: SHADOWS OF MARS IS PLANNED.", A.DIM, 1)
+	A.text(self, Vector2(160, 196), ["THE SEVENFOLD RESISTANCE IS FORMED.",
+		"THE STOLEN TECHNOLOGIES COME HOME."][mini(act, 1)], A.JADE, 1)
+	var next := "THE NEXT ACT IS PLANNED."
+	if _built(mission_id + 1):
+		next = "NEXT: %s" % campaign[act + 1].act
+	A.text(self, Vector2(160, 210), next, A.DIM, 1)

@@ -90,12 +90,17 @@ func _run() -> void:
 		main.world.step([{}], 1.0 / 60.0)
 	await shot("09_m1_boss_resonance")
 
-	for id in [2, 3, 4, 5]:
-		b = stage(id, ["jacob"] if id == 2 else (["sean"] if id == 3 else ["moshe"]))
-		play(b, func(w): return w.cam > 500 and w.enemies.size() > 1)
-		await shot("1%d_m%d" % [id, id])
-		play(b, func(w): return w.phase == "boss" and w.time > 0 and w.boss.t > 2.5)
-		await shot("2%d_m%d_boss" % [id, id])
+	for id in range(2, 11):
+		b = stage(id, [main.missions[id].character])
+		play(b, func(w): return w.cam > (800 if id > 5 else 500) and w.enemies.size() > 1)
+		await shot("m%02d_a" % id)
+		play(b, func(w): return w.phase == "boss" and w.boss.t > 2.5)
+		await shot("m%02d_boss" % id)
+	main.mission_id = 9
+	main._start_mission()
+	main.line = 1
+	main.typed = 999
+	await shot("zha")
 
 	b = stage(1, ["moshe", "jacob", "sean"])
 	play(b, func(w): return w.cam > 700)

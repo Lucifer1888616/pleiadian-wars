@@ -188,6 +188,157 @@ M[5] = dict(
         ["minhapi", "Then go, my three. Let the waters find a way."],
     ])
 
+def H(kind, floor, x, on=1.2, off=1.8, phase=0.0, link=-1):
+    return {"type": kind, "floor": floor, "x": x, "on": on, "off": off, "phase": phase, "link": link}
+
+
+M[6] = dict(
+    title="THE ORION CONNECTION", place="BLACK MARKET OF THE FLOATING CITY", theme="orion", character="sean",
+    length=2720,
+    ledges=[[160, 420], [520, 760], [860, 1100], [1200, 1440], [1540, 1900], [2000, 2240], [2416, 2504], [2616, 2704]],
+    doors=doors((120, 0, "plain"), (240, 1, "ammo"), (480, 0, "plain"), (640, 1, "plain"), (820, 0, "dual"),
+                (980, 1, "health"), (1140, 0, "plain"), (1320, 1, "hidden"), (1500, 0, "ammo"),
+                (1700, 1, "plain"), (1940, 0, "rifle"), (2120, 1, "ammo"), (2320, 0, "health")),
+    crates=[[360, 0], [700, 1], [1040, 0], [1380, 0], [1780, 0], [2180, 0], [2460, 0]],
+    relics=[[340, 1], [920, 1], [1600, 0], [2200, 1]], relic_name="TRANSACTION RECORD", relic_short="RECORDS",
+    require={"relics": 4}, gate_text="CORNER VARKON REX",
+    enemies=E("mercenary", 0, 420, 720, 1080, 1460, 1840, 2240) + E("mercenary", 1, 600, 1020, 1640, 2080)
+            + E("drone", 0, 560, 1220, 1960) + E("acolyte", 0, 900, 2060) + E("turret", 0, 1280, 1700)
+            + E("turret", 1, 1860),
+    spawners=[{"door": 6, "type": "mercenary", "count": 2, "every": 5}],
+    checkpoints=[760, 1460, 2160],
+    boss={"kind": "varkon", "name": "MERCENARY COMMANDER VARKON REX", "short": "VARKON REX", "hp": 46},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["minhapi", "Someone sells the priesthood its engines. In Orion every sale is written down, even the shameful ones."],
+        ["sean", "A syndicate keeps four ledgers. I will borrow them more carefully than they kept them."],
+        ["moshe", "Take only what names the captors. We are not here to collect debts."],
+    ],
+    outro=[
+        ["sean", "Every shipment ends at Mars. Prisoners too: they are sent to Phobos first."],
+        ["minhapi", "Then before you break a machine, go to the people waiting beside it."],
+    ])
+
+M[7] = dict(
+    title="PRISONERS OF PHOBOS", place="MARTIAN PRISON COMPLEX", theme="prison", character="moshe",
+    length=2720,
+    ledges=[[200, 640], [760, 1180], [1300, 1720], [1840, 2280], [2416, 2504], [2616, 2704]],
+    doors=doors((140, 0, "plain"), (300, 1, "ammo"), (560, 0, "rifle"), (860, 1, "plain"), (1120, 0, "health"),
+                (1400, 1, "dual"), (1620, 0, "ammo"), (1960, 1, "hidden"), (2160, 0, "health"),
+                (2360, 0, "rifle")),
+    crates=[[480, 0], [940, 1], [1260, 0], [1780, 0], [2440, 0]],
+    captives=[[420, 1], [900, 0], [1040, 1], [1500, 1], [2060, 0], [2200, 1]],
+    captive_name="PRISONER", captive_short="PRISONERS",
+    terminals=[[1160, 1], [2240, 1]], terminal_name="CELL LOCKS OPENED", terminal_short="LOCKS",
+    require={"terminals": 2, "captives": 4}, gate_text="FACE THE WARDEN",
+    hazards=[H("laser", 0, 700), H("laser", 0, 1340, phase=1.0), H("laser", 0, 1900, link=1),
+             H("laser", 0, 2120, phase=0.6, link=1), H("laser", 1, 1000, link=0)],
+    enemies=E("guard", 0, 380, 800, 1200, 1560, 2000, 2300) + E("guard", 1, 560, 1100, 1640, 2000)
+            + E("turret", 0, 1040, 1740) + E("legionnaire", 0, 620, 1460) + E("trooper", 0, 2080),
+    spawners=[{"door": 4, "type": "guard", "count": 2, "every": 6}],
+    checkpoints=[740, 1460, 2180],
+    boss={"kind": "warden", "name": "WARDEN DRA'KHOR", "short": "WARDEN", "hp": 70},
+    optional=["FREE ALL SIX PRISONERS", "FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["minhapi", "On Phobos they hold those who refused: resistance operatives, and Martians who would not kneel."],
+        ["jacob", "Martians too? Good. My shield does not ask where a prisoner was born."],
+        ["moshe", "The red beams cycle. Wait for them, or cut their power at the lock consoles."],
+    ],
+    outro=[
+        ["moshe", "They are free. A young Legionnaire asked whether he may leave as well."],
+        ["minhapi", "What did you tell him?"],
+        ["moshe", "That the door was open, and the choosing was his."],
+    ])
+
+M[8] = dict(
+    title="THE CRIMSON FOUNDRY", place="BENEATH OLYMPUS MONS", theme="foundry", character="jacob",
+    length=2720,
+    ledges=[[260, 540], [680, 960], [1100, 1380], [1520, 1800], [1940, 2220], [2416, 2504], [2616, 2704]],
+    doors=doors((150, 0, "plain"), (380, 1, "rifle"), (600, 0, "health"), (820, 1, "plain"), (1020, 0, "rifle"),
+                (1240, 1, "health"), (1460, 0, "ammo"), (1660, 1, "hidden"), (1880, 0, "rifle"),
+                (2080, 1, "plain"), (2320, 0, "health")),
+    crates=[[300, 0], [760, 0], [1180, 0], [1580, 1], [2000, 0], [2460, 0]],
+    terminals=[[900, 1], [1300, 1], [1760, 1], [2180, 1]], terminal_name="VESSEL ENGINE HALTED",
+    terminal_short="ENGINES",
+    require={"terminals": 4}, gate_text="BREAK THE FORGE GUARD",
+    hazards=[H("vent", 0, 460, 1.0, 1.8), H("vent", 0, 700, 1.0, 1.8, 0.9), H("vent", 0, 940, 1.0, 1.8),
+             H("vent", 0, 1340, 1.0, 1.6), H("vent", 0, 1380, 1.0, 1.6, 0.8), H("vent", 1, 1580, 1.0, 2.0),
+             H("vent", 0, 1980, 1.2, 1.6), H("vent", 0, 2140, 1.2, 1.6, 1.4)],
+    enemies=E("trooper", 0, 520, 1100, 1700, 2260) + E("legionnaire", 0, 340, 820, 1500, 1840, 2080)
+            + E("legionnaire", 1, 460, 1180, 2040) + E("drone", 0, 640, 1260, 1620, 2200)
+            + E("guard", 1, 880, 1720) + E("turret", 0, 1440, 2360),
+    spawners=[{"door": 4, "type": "drone", "count": 2, "every": 5}],
+    checkpoints=[780, 1480, 2160],
+    boss={"kind": "forge", "name": "OBSIDIAN FORGE GUARDIAN", "short": "GUARDIAN", "hp": 90},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["minhapi", "Here they forge bodies and pour borrowed lives into them. Silence the four engines."],
+        ["jacob", "Silence them, or smash them?"],
+        ["minhapi", "Silence. Some vessels are not yet empty."],
+    ],
+    outro=[
+        ["jacob", "The engines are still. The sleepers are breathing, and no one is telling them who they are."],
+        ["sean", "The designs were taken to the Cathedral. Ours were among them."],
+    ])
+
+M[9] = dict(
+    title="THE CATHEDRAL OF SIX FACES", place="TEMPLE OF THE BLACK CUBE", theme="cathedral", character="moshe",
+    length=2880,
+    ledges=[[180, 480], [580, 1000], [1120, 1420], [1560, 2060], [2180, 2440], [2576, 2664], [2776, 2864]],
+    doors=doors((130, 0, "plain"), (260, 1, "dual"), (540, 0, "plain"), (720, 1, "health"), (900, 0, "rifle"),
+                (1200, 1, "ammo"), (1480, 0, "health"), (1720, 1, "plain"), (1900, 0, "hidden"),
+                (2100, 0, "ammo"), (2300, 1, "rifle"), (2500, 0, "health")),
+    crates=[[400, 0], [800, 0], [1340, 0], [1660, 1], [2260, 0], [2620, 0]],
+    relics=[[440, 1], [960, 1], [1360, 1], [2000, 1], [2400, 1]], relic_name="SACRED ENGINE", relic_short="ENGINES",
+    require={"relics": 5}, gate_text="ENTER THE SANCTUM",
+    hazards=[H("laser", 0, 860, 1.2, 1.6), H("vent", 0, 1280, 1.0, 1.8), H("vent", 0, 1760, 1.0, 1.8, 1.2),
+             H("laser", 0, 2180, 1.2, 1.6, 0.7)],
+    enemies=E("inquisitor", 0, 640, 1180, 1820, 2340) + E("inquisitor", 1, 840, 1900)
+            + E("acolyte", 0, 380, 980, 1560, 2060) + E("acolyte", 1, 1260, 2260)
+            + E("legionnaire", 0, 500, 1400, 2420) + E("trooper", 0, 1040, 2240) + E("turret", 1, 1960),
+    spawners=[{"door": 6, "type": "acolyte", "count": 3, "every": 4}],
+    checkpoints=[780, 1540, 2300],
+    boss={"kind": "zhakareth", "name": "HIGH INQUISITOR ZHA'KARETH", "short": "INQUISITOR", "hp": 84},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["minhapi", "Six faces watch you there: Authority, Hierarchy, Conquest, Assimilation, Sacrifice, Perpetuity."],
+        ["zhakareth", "Come, little prophet. Every mind that enters is already appointed its place."],
+        ["moshe", "Then I will leave mine empty. Recover the five engines."],
+    ],
+    outro=[
+        ["zhakareth", "Without the Covenant... who will preserve them?"],
+        ["moshe", "They will preserve one another. Imperfectly, and freely."],
+        ["minhapi", "The engines are with you. Now come home, quickly. The sky of Mars is closing."],
+    ])
+
+M[10] = dict(
+    title="ESCAPE FROM THE RED PLANET", place="MARTIAN ORBITAL RING", theme="ring", character="moshe",
+    length=3200, scroll=30.0,
+    ledges=[[240, 520], [640, 940], [1080, 1360], [1500, 1800], [1940, 2240], [2380, 2680], [2896, 2984], [3096, 3184]],
+    doors=doors((160, 0, "plain"), (360, 1, "rifle"), (720, 0, "health"), (1200, 1, "ammo"), (1640, 0, "dual"),
+                (2080, 1, "health"), (2300, 0, "hidden"), (2560, 0, "rifle"), (2780, 0, "health")),
+    crates=[[440, 0], [860, 0], [1260, 0], [1700, 1], [2140, 0], [2500, 0]],
+    pickups=[[700, 1, "ammo"], [1100, 0, "ankh"], [1760, 1, "energy"], [2460, 1, "ammo"]],
+    gate_text="REACH THE EXTRACTION VESSEL",
+    hazards=[H("vent", 0, 1000, 0.8, 1.8), H("laser", 0, 1900, 0.8, 1.8, 1.0), H("vent", 0, 2720, 0.8, 1.8, 0.5)],
+    enemies=E("legionnaire", 0, 420, 820, 1320, 1760, 2200, 2640) + E("legionnaire", 1, 600, 1180, 1680, 2440)
+            + E("drone", 0, 560, 940, 1440, 2020, 2400, 2840) + E("trooper", 0, 1560, 2580)
+            + E("mercenary", 1, 880, 2020),
+    checkpoints=[900, 1700, 2500],
+    boss={"kind": "gunship", "name": "IMPERIAL PURSUIT GUNSHIP", "short": "GUNSHIP", "hp": 76},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["sean", "The ring is sealing itself section by section. It will not wait for us, and it will not go back."],
+        ["jacob", "Engines are on my back. Keep moving."],
+        ["moshe", "Forward, all of us. No one is left behind."],
+    ],
+    outro=[
+        ["moshe", "Extraction complete. The technologies are home."],
+        ["minhapi", "And the three who carried them. Rest tonight beside the water."],
+        ["sean", "The designs bear a Mantid signature. Whoever drew these is not on Mars."],
+        ["minhapi", "Then you will seek the Architects. But not tonight."],
+    ])
+
 CAMPAIGN = [
     ("THE CALL OF THE PROPHET", ["THE PROPHET'S COMMISSION", "KNIGHT OF THE EMERALD SANCTUARY",
      "MASTER OF THE HIDDEN CURRENT", "THE THREE DISCIPLES", "OPERATION SEVENFOLD"]),
@@ -207,7 +358,7 @@ CAMPAIGN = [
 def main():
     os.makedirs(f"{ROOT}/missions", exist_ok=True)
     for n, m in M.items():
-        m.update(id=n, music="mission")
+        m.update(id=n, music="chase" if n == 10 else ("mars" if n > 5 else "mission"))
         with open(f"{ROOT}/missions/m{n:02d}.json", "w") as f:
             json.dump(m, f, indent=1)
     camp, n = [], 1

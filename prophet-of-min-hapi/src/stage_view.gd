@@ -94,6 +94,30 @@ static func draw_world(c: CanvasItem, w, shake: float) -> void:
 			if p.door == i:
 				A.text(c, pos + Vector2(16, 14 + p.index * 8), "P%d" % (p.index + 1), PCOL[p.index], 1)
 
+	for h in w.hazards:
+		var state: String = w.hazard_state(h)
+		var hx: float = h.x + ox
+		var hy: float = h.y + oy
+		if h.type == "laser":
+			c.draw_rect(Rect2(hx - 4, hy - 46, 8, 3), Color("6d6d92"))
+			c.draw_rect(Rect2(hx - 4, hy - 2, 8, 2), Color("6d6d92"))
+			if state == "on":
+				c.draw_rect(Rect2(hx - 2, hy - 43, 4, 41), Color(1, 0.15, 0.3, 0.55))
+				c.draw_rect(Rect2(hx - 0.5, hy - 43, 1, 41), Color.WHITE)
+			elif state == "warn" and int(w.time * 16) % 2 == 0:
+				c.draw_rect(Rect2(hx - 0.5, hy - 43, 1, 41), Color(1, 0.3, 0.3, 0.8))
+		else:
+			c.draw_rect(Rect2(hx - 10, hy - 2, 20, 2), Color("492424"))
+			if state == "on":
+				for k in 5:
+					var height: float = 22.0 + 16.0 * absf(sin(w.time * 17.0 + k * 1.9))
+					c.draw_rect(Rect2(hx - 10 + k * 4, hy - height, 4, height), Color("ff6d00") if k % 2 == 0 else Color("ffb600"))
+					c.draw_rect(Rect2(hx - 9 + k * 4, hy - height * 0.45, 2, height * 0.45), Color("ffffb6"))
+			elif state == "warn":
+				for k in 4:
+					var rise: float = fmod(w.time * 30.0 + k * 5.0, 14.0)
+					c.draw_rect(Rect2(hx - 8 + k * 5, hy - 3 - rise, 2, 2), Color("ffb600"))
+
 	var term := A.tex("sprites/terminal")
 	for t in w.terminals:
 		c.draw_texture_rect_region(term, Rect2(t.x - 12 + ox, t.y - 31 + oy, 24, 32), Rect2(24 if t.on else 0, 0, 24, 32))
@@ -140,6 +164,15 @@ static func draw_world(c: CanvasItem, w, shake: float) -> void:
 				c.draw_texture_rect_region(A.tex("sprites/drone"), Rect2(-12, -14, 24, 20),
 					Rect2((int(w.time * 8) % 2) * 24, 0, 24, 20), mod)
 				c.draw_set_transform(Vector2.ZERO)
+			continue
+		if e.type == "turret":
+			if not e.dead:
+				c.draw_set_transform(pos.round(), 0.0, Vector2(e.face, 1))
+				c.draw_texture_rect_region(A.tex("sprites/turret"), Rect2(-14, -31, 28, 32),
+					Rect2(28 if e.aim > 0.0 or e.shoot_t > 0.0 else 0, 0, 28, 32), mod)
+				c.draw_set_transform(Vector2.ZERO)
+				if e.aim > 0.0 and e.aim < 0.35:
+					A.text(c, pos + Vector2(0, -44), "!", A.RED, 1)
 			continue
 		var anim := "idle0"
 		if e.dead:
@@ -268,7 +301,7 @@ static func _draw_boss(c: CanvasItem, w, pos: Vector2) -> void:
 		anim = "shoot1"
 	elif b.aim > 0.0 or b.shots > 0:
 		anim = "shoot0"
-	elif b.kind != "construct" and absf(b.x - b.get("last_x", b.x)) > 0.1:
+	elif not b.flies and absf(b.x - b.get("last_x", b.x)) > 0.1:
 		anim = "walk%d" % (int(b.walk) % 2)
 	b.last_x = b.x
 	var mod := Color.WHITE
@@ -279,7 +312,7 @@ static func _draw_boss(c: CanvasItem, w, pos: Vector2) -> void:
 	if b.dead:
 		mod.a = 1.0 - clampf(b.t - 1.4, 0.0, 1.0)
 	var i := BOSS_ANIMS.find(anim)
-	var feet := pos + (Vector2(0, 14) if b.kind == "construct" else Vector2.ZERO)
+	var feet := pos + (Vector2(0, 14) if b.flies else Vector2.ZERO)
 	c.draw_set_transform(feet.round(), 0.0, Vector2(b.face, 1))
 	c.draw_texture_rect_region(A.tex("sprites/boss_" + b.kind), Rect2(-48, -84, 96, 88), Rect2(i * 96, 0, 96, 88), mod)
 	c.draw_set_transform(Vector2.ZERO)

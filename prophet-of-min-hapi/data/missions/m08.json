@@ -1,0 +1,369 @@
+{
+ "title": "THE CRIMSON FOUNDRY",
+ "place": "BENEATH OLYMPUS MONS",
+ "theme": "foundry",
+ "character": "jacob",
+ "length": 2720,
+ "ledges": [
+  [
+   260,
+   540
+  ],
+  [
+   680,
+   960
+  ],
+  [
+   1100,
+   1380
+  ],
+  [
+   1520,
+   1800
+  ],
+  [
+   1940,
+   2220
+  ],
+  [
+   2416,
+   2504
+  ],
+  [
+   2616,
+   2704
+  ]
+ ],
+ "doors": [
+  {
+   "x": 150,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 380,
+   "floor": 1,
+   "type": "rifle"
+  },
+  {
+   "x": 600,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 820,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 1020,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 1240,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1460,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 1660,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 1880,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 2080,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 2320,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   300,
+   0
+  ],
+  [
+   760,
+   0
+  ],
+  [
+   1180,
+   0
+  ],
+  [
+   1580,
+   1
+  ],
+  [
+   2000,
+   0
+  ],
+  [
+   2460,
+   0
+  ]
+ ],
+ "terminals": [
+  [
+   900,
+   1
+  ],
+  [
+   1300,
+   1
+  ],
+  [
+   1760,
+   1
+  ],
+  [
+   2180,
+   1
+  ]
+ ],
+ "terminal_name": "VESSEL ENGINE HALTED",
+ "terminal_short": "ENGINES",
+ "require": {
+  "terminals": 4
+ },
+ "gate_text": "BREAK THE FORGE GUARD",
+ "hazards": [
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 460,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 700,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.9,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 940,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 1340,
+   "on": 1.0,
+   "off": 1.6,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 1380,
+   "on": 1.0,
+   "off": 1.6,
+   "phase": 0.8,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 1,
+   "x": 1580,
+   "on": 1.0,
+   "off": 2.0,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 1980,
+   "on": 1.2,
+   "off": 1.6,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 2140,
+   "on": 1.2,
+   "off": 1.6,
+   "phase": 1.4,
+   "link": -1
+  }
+ ],
+ "enemies": [
+  [
+   520,
+   0,
+   "trooper"
+  ],
+  [
+   1100,
+   0,
+   "trooper"
+  ],
+  [
+   1700,
+   0,
+   "trooper"
+  ],
+  [
+   2260,
+   0,
+   "trooper"
+  ],
+  [
+   340,
+   0,
+   "legionnaire"
+  ],
+  [
+   820,
+   0,
+   "legionnaire"
+  ],
+  [
+   1500,
+   0,
+   "legionnaire"
+  ],
+  [
+   1840,
+   0,
+   "legionnaire"
+  ],
+  [
+   2080,
+   0,
+   "legionnaire"
+  ],
+  [
+   460,
+   1,
+   "legionnaire"
+  ],
+  [
+   1180,
+   1,
+   "legionnaire"
+  ],
+  [
+   2040,
+   1,
+   "legionnaire"
+  ],
+  [
+   640,
+   0,
+   "drone"
+  ],
+  [
+   1260,
+   0,
+   "drone"
+  ],
+  [
+   1620,
+   0,
+   "drone"
+  ],
+  [
+   2200,
+   0,
+   "drone"
+  ],
+  [
+   880,
+   1,
+   "guard"
+  ],
+  [
+   1720,
+   1,
+   "guard"
+  ],
+  [
+   1440,
+   0,
+   "turret"
+  ],
+  [
+   2360,
+   0,
+   "turret"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 4,
+   "type": "drone",
+   "count": 2,
+   "every": 5
+  }
+ ],
+ "checkpoints": [
+  780,
+  1480,
+  2160
+ ],
+ "boss": {
+  "kind": "forge",
+  "name": "OBSIDIAN FORGE GUARDIAN",
+  "short": "GUARDIAN",
+  "hp": 90
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "Here they forge bodies and pour borrowed lives into them. Silence the four engines."
+  ],
+  [
+   "jacob",
+   "Silence them, or smash them?"
+  ],
+  [
+   "minhapi",
+   "Silence. Some vessels are not yet empty."
+  ]
+ ],
+ "outro": [
+  [
+   "jacob",
+   "The engines are still. The sleepers are breathing, and no one is telling them who they are."
+  ],
+  [
+   "sean",
+   "The designs were taken to the Cathedral. Ours were among them."
+  ]
+ ],
+ "id": 8,
+ "music": "mars"
+}

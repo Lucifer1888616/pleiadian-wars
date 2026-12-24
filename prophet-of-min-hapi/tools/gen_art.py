@@ -342,6 +342,19 @@ STYLES = {
 }
 
 
+STYLES.update({
+    "mercenary": dict(suit=md((109, 109, 73)), legs=md((73, 73, 73)), boot=md((73, 36, 0)), gauntlet=md((219, 146, 36)),
+                      trim=md((0, 219, 219)), skin=md((146, 109, 182)), headgear="visor", helm=md((73, 73, 73)),
+                      glow=md((0, 255, 219)), weapon="rifle", melee="blade", cloak=md((109, 73, 36))),
+    "guard": dict(suit=md((146, 73, 36)), legs=md((73, 36, 36)), boot=md((36, 36, 36)), gauntlet=STEEL,
+                  trim=md((219, 219, 219)), skin=md((109, 146, 73)), headgear="visor", helm=STEEL, bulk=1.0,
+                  pauldron=md((73, 73, 73)), glow=md((109, 219, 255)), weapon="pistol", melee="staff"),
+    "inquisitor": dict(suit=md((36, 0, 36)), legs=md((36, 0, 0)), boot=md((36, 36, 36)), gauntlet=md((146, 0, 36)),
+                       trim=GOLD, skin=md((109, 146, 73)), headgear="hood", helm=md((109, 0, 36)),
+                       glow=md((255, 219, 0)), melee="staff", cloak=md((73, 0, 0)), tabard=md((36, 36, 36))),
+})
+
+
 def sheets():
     for key, st in STYLES.items():
         sheet = new(FW * len(ANIMS), FH)
@@ -454,6 +467,91 @@ def construct_frames():
     return out
 
 
+def six_faces(f, a, behind):
+    """A hovering crown of six masks."""
+    if not behind:
+        return
+    d = ImageDraw.Draw(f)
+    bob = 1 if a in ("idle1", "walk1") else 0
+    d.ellipse([22, 2 + bob, 80, 54 + bob], outline=md((182, 146, 36)), width=2)
+    for k in range(6):
+        ang = math.radians(k * 60 - 90)
+        x, y = 51 + math.cos(ang) * 30, 29 + bob + math.sin(ang) * 25
+        d.polygon([(x - 5, y - 5), (x + 5, y - 5), (x + 4, y + 3), (x, y + 6), (x - 4, y + 3)],
+                  fill=md((73, 0, 36)), outline=GOLD)
+        d.point([(x - 2, y - 1), (x + 2, y - 1)], fill=md((255, 219, 0)))
+
+
+def forge_frames():
+    out = []
+    for a in BOSS_ANIMS:
+        f = new(BW, BH)
+        d = ImageDraw.Draw(f)
+        drop = 16 if a == "dead0" else (1 if a == "idle1" else 0)
+        step = {"walk0": 4, "walk1": -4}.get(a, 0)
+        stone = md((73, 36, 73))
+        hot = md((255, 255, 182)) if a in ("hurt", "shoot1") else md((255, 109, 0))
+        if a == "dead0":
+            hot = md((73, 36, 36))
+        for x in (26, 58):
+            capsule(d, (x + 6, 56 + drop), (x + 6 + step, 80), 7, shade(stone, 0.8))
+            d.rectangle([x - 3 + step, 78, x + 17 + step, 84], fill=shade(stone, 0.6))
+        d.polygon([(18, 24 + drop), (34, 12 + drop), (64, 12 + drop), (80, 24 + drop), (70, 60 + drop),
+                   (28, 60 + drop)], fill=stone)
+        d.line([(19, 25 + drop), (35, 14 + drop), (63, 14 + drop)], fill=shade(stone, 1.6), width=2)
+        d.rectangle([34, 34 + drop, 64, 52 + drop], fill=INK)
+        d.rectangle([36, 36 + drop, 62, 50 + drop], fill=hot)
+        for x in range(40, 62, 6):
+            d.line([(x, 34 + drop), (x, 52 + drop)], fill=INK, width=2)
+        d.rectangle([40, 2 + drop, 60, 14 + drop], fill=shade(stone, 0.9))
+        d.rectangle([48, 6 + drop, 60, 9 + drop], fill=hot)
+        arm = 8 if a in ("shoot0", "shoot1") else 0
+        for x, dy in ((14, 0), (84, -arm)):
+            capsule(d, (x, 26 + drop), (x + (4 if x > 40 else -4), 52 + drop + dy), 7, stone)
+            d.ellipse([x - 8, 50 + drop + dy, x + 10, 66 + drop + dy], fill=shade(stone, 1.2))
+            d.line([(x - 4, 60 + drop + dy), (x + 6, 60 + drop + dy)], fill=hot, width=2)
+        out.append(outline(f))
+    return out
+
+
+def gunship_frames():
+    out = []
+    for i, a in enumerate(BOSS_ANIMS):
+        f = new(BW, BH)
+        d = ImageDraw.Draw(f)
+        y = 56 + (1 if a in ("idle1", "walk1") else 0) + (14 if a == "dead0" else 0)
+        hull = md((146, 36, 36))
+        d.polygon([(4, y - 6), (30, y - 20), (66, y - 20), (92, y - 2), (70, y + 10), (24, y + 10)], fill=hull)
+        d.line([(5, y - 6), (31, y - 19), (65, y - 19), (90, y - 3)], fill=shade(hull, 1.6), width=2)
+        d.polygon([(56, y - 18), (68, y - 18), (84, y - 5), (60, y - 5)],
+                  fill=md((255, 255, 255)) if a == "hurt" else md((255, 182, 36)))
+        d.polygon([(18, y - 8), (44, y - 8), (30, y - 34), (20, y - 32)], fill=shade(hull, 0.7))
+        d.rectangle([22, y + 8, 40, y + 16], fill=STEEL)
+        d.rectangle([52, y + 8, 82, y + 13], fill=STEEL)
+        d.rectangle([4, y - 4, 14, y + 4], fill=shade(STEEL, 0.7))
+        if a != "dead0":
+            flare = 8 + (i % 2) * 6
+            d.polygon([(4, y - 3), (4 - flare, y), (4, y + 3)], fill=md((0, 219, 255)))
+        for x in range(28, 56, 8):
+            d.rectangle([x, y - 2, x + 3, y + 1], fill=GOLD)
+        out.append(outline(f))
+    return out
+
+
+def turret():
+    sheet = new(56, 32)
+    for i, hot in enumerate((False, True)):
+        f = new(28, 32)
+        d = ImageDraw.Draw(f)
+        d.polygon([(6, 31), (9, 18), (19, 18), (22, 31)], fill=md((73, 73, 109)))
+        d.ellipse([5, 4, 21, 20], fill=md((146, 36, 36)))
+        d.arc([7, 6, 19, 18], 170, 280, fill=md((255, 146, 109)))
+        d.rectangle([16, 9, 26, 13], fill=STEEL)
+        d.ellipse([10, 9, 15, 14], fill=md((255, 255, 109)) if hot else INK)
+        sheet.paste(outline(f), (28 * i, 0))
+    sheet.save(f"{ROOT}/sprites/turret.png")
+
+
 def bosses():
     cmd = dict(STYLES["trooper"], suit=md((36, 36, 36)), pauldron=md((182, 0, 36)), trim=GOLD,
                helm=md((36, 36, 36)), glow=md((255, 36, 36)), bulk=1.2)
@@ -461,7 +559,15 @@ def bosses():
                  trim=md((255, 146, 0)), glow=md((255, 146, 0)), bulk=2.4, weapon="rifle")
     hunter = dict(STYLES["mantid"], suit=md((36, 73, 73)), legs=md((36, 73, 36)), glow=md((255, 73, 219)),
                   cloak=md((73, 36, 109)), bulk=0.4)
-    table = {"commander": scaled_boss(cmd, commander_extra), "siege": scaled_boss(siege, None),
+    varkon = dict(STYLES["mercenary"], suit=md((73, 36, 109)), pauldron=GOLD, helm=md((182, 146, 36)), bulk=0.9,
+                  cloak=md((0, 109, 109)))
+    warden = dict(STYLES["guard"], suit=md((73, 73, 73)), pauldron=md((182, 73, 0)), helm=md((36, 36, 36)),
+                  glow=md((255, 36, 36)), bulk=2.2, melee="staff", weapon="rifle")
+    zha = dict(STYLES["inquisitor"], suit=md((36, 36, 36)), pauldron=md((146, 0, 36)), helm=md((36, 36, 36)),
+               glow=md((255, 36, 36)), bulk=0.8)
+    table = {"varkon": scaled_boss(varkon, None), "warden": scaled_boss(warden, None),
+             "zhakareth": scaled_boss(zha, six_faces), "forge": forge_frames(), "gunship": gunship_frames(),
+             "commander": scaled_boss(cmd, commander_extra), "siege": scaled_boss(siege, None),
              "hunter": scaled_boss(hunter, None, 1.45), "walker": walker_frames(), "construct": construct_frames()}
     for key, frames in table.items():
         sheet = new(BW * len(frames), BH)
@@ -657,6 +763,16 @@ THEMES = {
                     trim=TURQ, door=md((73, 73, 109)), floor=md((109, 146, 182))),
     "frontier": dict(sky=[(0, 36, 109), (73, 109, 219), (219, 182, 255)], wall=md((109, 146, 182)),
                      trim=md((219, 219, 255)), door=md((73, 36, 146)), floor=md((182, 182, 219))),
+    "orion": dict(sky=[(36, 0, 73), (109, 0, 109), (255, 73, 146)], wall=md((73, 73, 109)),
+                  trim=md((0, 255, 219)), door=md((146, 36, 146)), floor=md((109, 73, 146))),
+    "prison": dict(sky=[(36, 0, 0), (73, 36, 36), (146, 73, 36)], wall=md((109, 109, 109)),
+                   trim=md((219, 146, 36)), door=md((109, 36, 0)), floor=md((146, 109, 109))),
+    "foundry": dict(sky=[(36, 0, 0), (146, 36, 0), (255, 182, 36)], wall=md((109, 73, 73)),
+                    trim=md((255, 109, 0)), door=md((73, 73, 73)), floor=md((146, 73, 36))),
+    "cathedral": dict(sky=[(0, 0, 0), (36, 0, 36), (109, 0, 36)], wall=md((73, 36, 73)),
+                      trim=md((182, 36, 36)), door=md((36, 36, 36)), floor=md((73, 73, 109))),
+    "ring": dict(sky=[(0, 0, 0), (36, 0, 36), (73, 0, 0)], wall=md((146, 109, 109)),
+                 trim=md((255, 182, 73)), door=md((109, 36, 36)), floor=md((146, 146, 146))),
 }
 
 
@@ -734,6 +850,54 @@ def far_layer(theme):
             x, y = rnd.randrange(270, 500), rnd.randrange(120, 220)
             d.ellipse([x, y, x + rnd.randrange(6, 34), y + rnd.randrange(2, 9)], fill=md((0, 146, 109)))
         d.arc([20, 30, 200, 90], 0, 360, fill=md((109, 109, 146)), width=4)
+    elif theme == "orion":                        # floating city and neon signs
+        x = 0
+        while x < W:
+            ww, hh = rnd.randrange(18, 44), rnd.randrange(50, 130)
+            d.rectangle([x, 200 - hh, x + ww, H], fill=md((36, 0, 73)))
+            neon = md(rnd.choice([(0, 255, 219), (255, 36, 182), (255, 219, 36)]))
+            d.rectangle([x + 3, 204 - hh, x + 6, 204 - hh + rnd.randrange(14, 40)], fill=neon)
+            for y in range(210 - hh, 200, 7):
+                for wx in range(x + 10, x + ww - 2, 6):
+                    if rnd.random() < 0.3:
+                        d.point([(wx, y), (wx + 1, y)], fill=md((219, 219, 255)))
+            x += ww + rnd.randrange(2, 12)
+    elif theme in ("prison", "ring"):             # Mars seen from above
+        cy = 260 if theme == "prison" else 330
+        d.ellipse([-60, cy - 120, 572, cy + 500], fill=md((146, 36, 0)))
+        d.arc([-60, cy - 120, 572, cy + 500], 180, 360, fill=md((255, 146, 73)), width=3)
+        for _ in range(60):
+            x, y = rnd.randrange(W), rnd.randrange(cy - 80, 224) if cy - 80 < 224 else 210
+            d.ellipse([x, y, x + rnd.randrange(8, 40), y + rnd.randrange(2, 8)], outline=md((109, 36, 0)))
+        if theme == "prison":
+            d.ellipse([380, 24, 430, 62], fill=md((146, 109, 73)))       # a small moon
+            d.ellipse([394, 34, 408, 44], fill=md((109, 73, 36)))
+        else:
+            d.arc([-120, 30, 640, 190], 200, 340, fill=md((219, 182, 146)), width=6)
+            for x in range(30, W, 90):
+                d.rectangle([x, 64, x + 22, 70], fill=md((109, 109, 109)))
+                d.point((x + 2, 67), fill=md((255, 36, 36)))
+    elif theme == "foundry":
+        for x in range(0, W, 64):
+            d.rectangle([x + 10, 60, x + 30, H], fill=md((36, 0, 0)))
+            d.rectangle([x + 6, 56, x + 34, 64], fill=md((73, 36, 36)))
+            for k in range(8):                    # smoke
+                d.ellipse([x + 12 + k * 3, 46 - k * 6, x + 26 + k * 5, 58 - k * 6], fill=md((73, 36, 36)))
+        for y in range(186, H, 3):
+            for _ in range(30):
+                x = rnd.randrange(W)
+                d.line([(x, y), (x + rnd.randrange(3, 16), y)], fill=md((255, rnd.choice([109, 182, 219]), 0)))
+    elif theme == "cathedral":
+        for x in (80, 250, 420):                  # the Cube and its six faces
+            d.polygon([(x - 30, 60), (x, 44), (x + 30, 60), (x + 30, 96), (x, 112), (x - 30, 96)],
+                      fill=md((0, 0, 0)), outline=md((182, 36, 36)))
+            d.line([(x - 30, 60), (x, 76), (x + 30, 60)], fill=md((109, 0, 36)))
+            d.line([(x, 76), (x, 112)], fill=md((109, 0, 36)))
+            d.point((x, 76), fill=md((255, 219, 0)))
+        for x in range(0, W, 34):
+            hh = rnd.randrange(30, 74)
+            d.polygon([(x, H), (x + 4, 200 - hh), (x + 12, 180 - hh), (x + 20, 200 - hh), (x + 24, H)],
+                      fill=md((36, 0, 36)))
     else:
         d.ellipse([360, 16, 430, 86], fill=md((255, 219, 182)))
         d.arc([330, 36, 460, 70], 340, 200, fill=md((219, 146, 109)), width=3)
@@ -769,7 +933,21 @@ def wall_layer(theme):
         for x in (84, 212):
             clear = Image.new("L", (W, H), 0)
             cd = ImageDraw.Draw(clear)
-            if theme in ("station", "archives"):
+            if theme in ("prison", "ring"):
+                top = y0 + (14 if theme == "prison" else 6)
+                left = 24 if theme == "prison" else 38
+                cd.rectangle([x - left, top, x + left, y1 - 6], fill=255)
+                d.rectangle([x - left - 3, top - 3, x + left + 3, y1 - 3], outline=th["trim"], width=2)
+            elif theme == "cathedral":
+                pts = [(x - 18, y1), (x - 18, y0 + 18), (x, y0 - 2), (x + 18, y0 + 18), (x + 18, y1)]
+                cd.polygon(pts, fill=255)
+                d.line(pts + [pts[0]], fill=th["trim"], width=3)
+            elif theme in ("foundry", "orion"):
+                pts = [(x - 24, y0 + 14), (x - 12, y0), (x + 12, y0), (x + 24, y0 + 14), (x + 24, y1 - 10),
+                       (x + 12, y1), (x - 12, y1), (x - 24, y1 - 10)]
+                cd.polygon(pts, fill=255)
+                d.line(pts + [pts[0]], fill=th["trim"], width=3)
+            elif theme in ("station", "archives"):
                 cd.rounded_rectangle([x - 24, y0, x + 24, y1], radius=10, fill=255)
                 d.rounded_rectangle([x - 27, y0 - 3, x + 27, y1 + 3], radius=12, outline=th["trim"], width=2)
             else:
@@ -778,6 +956,9 @@ def wall_layer(theme):
                 d.arc([x - 27, y0 - 3, x + 27, y0 + 43], 180, 360, fill=th["trim"], width=3)
                 d.rectangle([x - 27, y1, x + 27, y1 + 3], fill=th["trim"])
             img.paste((0, 0, 0, 0), (0, 0), clear)
+            if theme == "prison":
+                for bx in range(x - 18, x + 24, 9):
+                    d.line([(bx, y0 + 14), (bx, y1 - 6)], fill=md((73, 73, 73)), width=2)
     for x in (20, 148):                          # pillars
         for y0 in (0, 96):
             for i in range(16):
@@ -1038,12 +1219,15 @@ def bust(style, bg):
 
 
 def portraits():
-    sheet = new(48 * 4, 56)
+    sheet = new(48 * 5, 56)
     cmd = dict(STYLES["trooper"], suit=md((36, 36, 36)), pauldron=md((182, 0, 36)), trim=GOLD,
                helm=md((36, 36, 36)), glow=md((255, 36, 36)))
     for i, (st, bg) in enumerate(((STYLES["moshe"], md((0, 73, 73))), (STYLES["jacob"], md((0, 36, 73))),
                                   (STYLES["sean"], md((36, 0, 73))), (cmd, md((73, 0, 0))))):
         sheet.paste(bust(st, bg), (48 * i, 0))
+    zha = dict(STYLES["inquisitor"], headgear="visor", helm=md((73, 0, 36)), glow=md((255, 219, 0)),
+               pauldron=md((146, 0, 36)))
+    sheet.paste(bust(zha, md((36, 0, 36))), (48 * 4, 0))
     sheet.save(f"{ROOT}/ui/portraits.png")
 
 
@@ -1120,6 +1304,7 @@ def main():
         os.makedirs(f"{ROOT}/{sub}", exist_ok=True)
     sheets()
     bosses()
+    turret()
     props()
     for t in THEMES:
         far_layer(t)
