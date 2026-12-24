@@ -1,0 +1,16 @@
+# Characters
+
+| Character | Role | Look | Manner |
+| --- | --- | --- | --- |
+| Moshe Reed | Prophet and seer of Min-Hapi; spiritual teacher of both kings | Short brown hair, brown eyes, emerald and ivory robes, hood, amulet, staff | Partial in what he sees, and says so. Never a ruler, never infallible |
+| Sir Jacob | King of Aurelheim, the Emerald Crown | Emerald plate, gold crown, cape, shield, longsword | Courage with restraint; law before the king |
+| Master Sean | King of Nefershal, the Sapphire Crown | Sapphire and gold, decorated crown, cape, khopesh | Wants evidence before he commits; an ally, not a subordinate |
+| Elder Maren | Speaks for Greenriver | Grey hair | Practical; remembers an old song |
+| Anwe | The stranger who seeks the shrine | Travelling hood | Gentle; a pilgrim |
+| Bram | Smith | Leather gloves | Plain |
+| Tilda | Merchant | Red hair | Sharp |
+| Captain Aldric | Emerald armoury | Emerald Knight harness | Arms those who stand for the Crown |
+| Scholar Nefret | Sapphire library | Ivory robes | Careful |
+| Keeper Ysolde | Keeper of mastery capes | Ivory and emerald | Ceremonial |
+
+Planned: a story campaign in which Moshe Reed is playable.

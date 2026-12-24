@@ -1,102 +1,58 @@
 {
- "kaelen": {
+ "elder_maren": {
   "entry": [
    {
     "if": {
-     "quest": "broken_vessel",
-     "stage": "new"
-    },
-    "node": "offer"
-   },
-   {
-    "if": {
-     "quest": "broken_vessel",
+     "quest": "stranger",
      "stage": 0,
-     "ready": false
+     "ready": true
     },
-    "node": "working"
+    "node": "stranger_0"
    },
    {
     "if": {
-     "quest": "broken_vessel",
+     "quest": "stranger",
      "stage": 0
     },
-    "node": "report"
+    "node": "stranger_0_wait"
    },
    {
     "if": {
-     "quest": "broken_vessel",
-     "stage": 1
+     "quest": "seven_armed",
+     "stage": 1,
+     "ready": true
     },
-    "node": "report"
+    "node": "seven_armed_1"
    },
    {
-    "node": "after"
+    "if": {
+     "quest": "summons",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "summons_0"
+   },
+   {
+    "if": {
+     "quest": "summons",
+     "stage": 0
+    },
+    "node": "summons_0_wait"
+   },
+   {
+    "node": "hello"
    }
   ],
   "nodes": {
-   "offer": {
-    "text": "You arrive as the war begins, cadet. Tell me: what is a blade for?",
+   "stranger_0": {
+    "text": "Quieter already. The stranger waits by the old stones to the north. Speak with her.",
     "options": [
      {
-      "text": "To defeat the enemy.",
-      "goto": "victory"
-     },
-     {
-      "text": "To protect those who cannot protect themselves.",
-      "goto": "protect"
-     },
-     {
-      "text": "I don't know yet.",
-      "goto": "unknown"
-     }
-    ]
-   },
-   "victory": {
-    "text": "Defeating an opponent and accomplishing a defensive purpose are not the same thing. Learn the difference.",
-    "options": [
-     {
-      "text": "Teach me.",
-      "goto": "task"
-     },
-     {
-      "text": "Another time."
-     }
-    ]
-   },
-   "protect": {
-    "text": "A good answer. Good answers are easy before anyone is shooting.",
-    "options": [
-     {
-      "text": "Then test me.",
-      "goto": "task"
-     },
-     {
-      "text": "Another time."
-     }
-    ]
-   },
-   "unknown": {
-    "text": "That is the most useful thing a new cadet has said to me all season.",
-    "options": [
-     {
-      "text": "Where do I begin?",
-      "goto": "task"
-     },
-     {
-      "text": "Another time."
-     }
-    ]
-   },
-   "task": {
-    "text": "Three training drones patrol south of here. Disable them, and remember to eat when you are hurt. The quartermaster sells what you lack.",
-    "options": [
-     {
-      "text": "I will.",
+      "text": "I'll find her.",
       "do": [
        [
-        "start_quest",
-        "broken_vessel"
+        "advance",
+        "stranger"
        ]
       ]
      },
@@ -105,803 +61,1013 @@
      }
     ]
    },
-   "working": {
-    "text": "The drones are still flying. Attention to what is happening, not what you expect.",
+   "stranger_0_wait": {
+    "text": "The goblins are across the river, south of the bridge road.",
     "options": [
      {
       "text": "Farewell."
      }
     ]
    },
-   "report": {
-    "text": "You returned, and you remain yourself. The gate to Mars will answer you now. Take this shield.",
+   "offer_stranger": {
+    "text": "Goblins have grown bold since the lights appeared over the hills. And a stranger came with them, asking after shrines. Will you help us?",
     "options": [
      {
-      "text": "Thank you, master.",
+      "text": "I'll help Greenriver.",
+      "do": [
+       [
+        "start_quest",
+        "stranger"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "seven_armed_1": {
+    "text": "Seven arms... my grandmother sang of her. We stopped singing when the lords of the black stone came.",
+    "options": [
+     {
+      "text": "Then let us remember.",
       "do": [
        [
         "advance",
-        "broken_vessel"
-       ],
-       [
-        "advance",
-        "broken_vessel"
+        "seven_armed"
        ]
       ]
-     }
-    ]
-   },
-   "after": {
-    "text": "Unity without assimilation. Carry it with you.",
-    "options": [
-     {
-      "text": "What are harmonic shields?",
-      "goto": "shields"
      },
      {
-      "text": "Farewell."
+      "text": "Not yet."
      }
     ]
    },
-   "shields": {
-    "text": "Open your Shields tab. Each harmonic field blunts one style and drains your resonance. Contemplation restores it.",
+   "summons_0": {
+    "text": "The road is open. Go west to the Sanctuary. And eat something first.",
     "options": [
      {
-      "text": "Farewell."
-     }
-    ]
-   }
-  }
- },
- "seraya": {
-  "entry": [
-   {
-    "if": {
-     "quest": "prisoner",
-     "stage": 1
-    },
-    "node": "report"
-   },
-   {
-    "if": {
-     "quest": "forbidden_equation",
-     "stage": 0,
-     "ready": true
-    },
-    "node": "eq_done"
-   },
-   {
-    "if": {
-     "all": [
-      {
-       "quest": "forbidden_equation",
-       "stage": "new"
-      },
-      {
-       "quest": "pale_question",
-       "stage": "done"
-      }
-     ]
-    },
-    "node": "eq_offer"
-   },
-   {
-    "node": "hello"
-   }
-  ],
-  "nodes": {
-   "hello": {
-    "text": "Every artificial world has a seam. I intend to find the one in ours.",
-    "options": [
-     {
-      "text": "Tell me about the Black Cube.",
-      "goto": "cube"
-     },
-     {
-      "text": "How does combat work?",
-      "goto": "styles"
-     },
-     {
-      "text": "Farewell."
-     }
-    ]
-   },
-   "cube": {
-    "text": "Khar'Zul: nine kilometres to an edge, and older than the empire that worships it. Its priests call Samael eternal. I call that a hypothesis.",
-    "options": [
-     {
-      "text": "Farewell."
-     }
-    ]
-   },
-   "styles": {
-    "text": "Blades overwhelm photonic users. Photonics interrupt disciplines. Disciplines unravel blade fighters. Choose your weapon to suit your opponent.",
-    "options": [
-     {
-      "text": "Farewell."
-     }
-    ]
-   },
-   "report": {
-    "text": "A cipher, given freely by a legionnaire? Then loyalty on Mars is conditioned like everything else, and it can change.",
-    "options": [
-     {
-      "text": "He took a great risk.",
+      "text": "I'll go west.",
       "do": [
        [
         "advance",
-        "prisoner"
+        "summons"
        ]
       ]
+     },
+     {
+      "text": "Not yet."
      }
     ]
    },
-   "eq_offer": {
-    "text": "You have seen that our creators had creators. My equation says the chain has a measurable seam. Help me test it?",
+   "summons_0_wait": {
+    "text": "They camp south of the fields. Take food.",
     "options": [
      {
-      "text": "What do you need?",
-      "goto": "eq_task"
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_summons": {
+    "text": "A rider came at dawn. The Prophet of the Sanctuary has dreamed of you. But black-robed scouts watch the south road.",
+    "options": [
+     {
+      "text": "I'll clear the road.",
+      "do": [
+       [
+        "start_quest",
+        "summons"
+       ]
+      ]
      },
      {
-      "text": "Another question first.",
+      "text": "Not now."
+     }
+    ]
+   },
+   "offer_journey": {
+    "text": "Take the west road. Ask for Moshe Reed, and do not expect him to have all the answers. He says so himself.",
+    "options": [
+     {
+      "text": "I'm on my way.",
+      "do": [
+       [
+        "start_quest",
+        "journey"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Oaks and ore to the west and north-west, trout in the river, fields to the south. The strongbox keeps what you leave in it.",
+    "options": [
+     {
+      "text": "Something else.",
       "goto": "hello"
-     }
-    ]
-   },
-   "eq_task": {
-    "text": "Two Predecessor circuits, from Imperial caches on Mars, and two fragments from the Citadel.",
-    "options": [
-     {
-      "text": "I'll gather them.",
-      "do": [
-       [
-        "start_quest",
-        "forbidden_equation"
-       ]
-      ]
      },
      {
-      "text": "Later."
+      "text": "Farewell."
      }
     ]
    },
-   "eq_done": {
-    "text": "Circuits and fragments. Stand back; if I am right, this will be very quiet.",
-    "options": [
-     {
-      "text": "Run the test.",
-      "do": [
-       [
-        "advance",
-        "forbidden_equation"
-       ]
-      ]
-     },
-     {
-      "text": "Not yet."
-     }
-    ]
-   }
-  }
- },
- "quartermaster": {
-  "entry": [
-   {
-    "if": {
-     "quest": "fleet_stores",
-     "stage": 0,
-     "ready": true
-    },
-    "node": "fish"
-   },
-   {
-    "if": {
-     "quest": "fleet_stores",
-     "stage": 1,
-     "ready": true
-    },
-    "node": "bars"
-   },
-   {
-    "node": "hello"
-   }
-  ],
-  "nodes": {
    "hello": {
-    "text": "Fleet stores. Everything has a price, even in a commonwealth.",
+    "text": "Greenriver is small, and it is ours.",
     "options": [
      {
-      "text": "Show me your stock.",
-      "do": [
-       [
-        "shop",
-        "quartermaster"
-       ]
-      ]
-     },
-     {
-      "text": "Does the fleet need anything?",
-      "goto": "need",
+      "text": "About: The Stranger at Greenriver",
+      "goto": "offer_stranger",
       "if": {
-       "quest": "fleet_stores",
-       "stage": "new"
+       "all": [
+        {
+         "quest": "stranger",
+         "stage": "new"
+        }
+       ]
       }
      },
      {
-      "text": "Nothing today."
-     }
-    ]
-   },
-   "need": {
-    "text": "Food first. Five grilled glimmerfin. Net them at the pool and use a field stove.",
-    "options": [
-     {
-      "text": "I'll cook for the fleet.",
-      "do": [
-       [
-        "start_quest",
-        "fleet_stores"
+      "text": "About: The Prophet's Summons",
+      "goto": "offer_summons",
+      "if": {
+       "all": [
+        {
+         "quest": "summons",
+         "stage": "new"
+        },
+        {
+         "quest": "seven_armed",
+         "stage": "done"
+        }
        ]
-      ]
+      }
      },
      {
-      "text": "Not today."
-     }
-    ]
-   },
-   "fish": {
-    "text": "Is that fish I smell? Five, grilled and not charred.",
-    "options": [
-     {
-      "text": "All yours.",
-      "do": [
-       [
-        "advance",
-        "fleet_stores"
+      "text": "About: Journey to the Emerald Sanctuary",
+      "goto": "offer_journey",
+      "if": {
+       "all": [
+        {
+         "quest": "journey",
+         "stage": "new"
+        },
+        {
+         "quest": "summons",
+         "stage": "done"
+        }
        ]
-      ]
+      }
      },
      {
-      "text": "Show me your stock.",
-      "do": [
-       [
-        "shop",
-        "quartermaster"
-       ]
-      ]
+      "text": "Where can I find things here?",
+      "goto": "topic_0"
      },
      {
-      "text": "Not yet."
-     }
-    ]
-   },
-   "bars": {
-    "text": "Three alloy bars. The armourers will name a dent after you.",
-    "options": [
-     {
-      "text": "Here are the bars.",
-      "do": [
-       [
-        "advance",
-        "fleet_stores"
-       ]
-      ]
-     },
-     {
-      "text": "Show me your stock.",
-      "do": [
-       [
-        "shop",
-        "quartermaster"
-       ]
-      ]
-     },
-     {
-      "text": "Not yet."
+      "text": "Farewell."
      }
     ]
    }
   }
  },
- "drazek": {
+ "pilgrim_anwe": {
   "entry": [
    {
     "if": {
-     "quest": "prisoner",
-     "stage": "new"
+     "quest": "stranger",
+     "stage": 1,
+     "ready": true
     },
-    "node": "offer"
+    "node": "stranger_1"
    },
    {
     "if": {
-     "quest": "prisoner",
-     "stage": 0,
-     "has": {
-      "cipher": 1
-     }
-    },
-    "node": "deliver"
-   },
-   {
-    "if": {
-     "quest": "prisoner",
-     "stage": 0
-    },
-    "node": "working"
-   },
-   {
-    "if": {
-     "quest": "prisoner",
-     "stage": 1
-    },
-    "node": "go"
-   },
-   {
-    "if": {
-     "all": [
-      {
-       "quest": "prisoner",
-       "stage": "done"
-      },
-      {
-       "quest": "six_faces",
-       "stage": "new"
-      }
-     ]
-    },
-    "node": "face_offer"
-   },
-   {
-    "if": {
-     "quest": "six_faces",
+     "quest": "broken_shrine",
      "stage": 0,
      "ready": true
     },
-    "node": "face_report"
+    "node": "broken_shrine_0"
    },
    {
     "if": {
-     "quest": "six_faces",
+     "quest": "broken_shrine",
      "stage": 0
     },
-    "node": "face_working"
+    "node": "broken_shrine_0_wait"
    },
    {
     "if": {
-     "quest": "six_faces",
-     "stage": 1
-    },
-    "node": "face_report"
-   },
-   {
-    "node": "after"
-   }
-  ],
-  "nodes": {
-   "offer": {
-    "text": "Lower your weapon, Pleiadian. I carried the Six Faces for twelve years. I am done carrying them.",
-    "options": [
-     {
-      "text": "Why should I trust you?",
-      "goto": "trust"
-     },
-     {
-      "text": "Not interested."
-     }
-    ]
-   },
-   "trust": {
-    "text": "You should not, yet. A sealed cache here holds an Imperial cipher. Bring it and you will read for yourself what they do to their own.",
-    "options": [
-     {
-      "text": "I will fetch it.",
-      "do": [
-       [
-        "start_quest",
-        "prisoner"
-       ]
-      ]
-     },
-     {
-      "text": "I need to think."
-     }
-    ]
-   },
-   "working": {
-    "text": "The sealed caches lie in the eastern ruins. Pick one open. Some hold only circuits; keep trying.",
-    "options": [
-     {
-      "text": "Farewell."
-     }
-    ]
-   },
-   "deliver": {
-    "text": "That is the one. My claws shake when I read it. Take it to your scientist.",
-    "options": [
-     {
-      "text": "Keep your head down.",
-      "do": [
-       [
-        "advance",
-        "prisoner"
-       ]
-      ]
-     }
-    ]
-   },
-   "go": {
-    "text": "Why are you still here? Seraya, on Valorian.",
-    "options": [
-     {
-      "text": "Farewell."
-     }
-    ]
-   },
-   "after": {
-    "text": "There are others in the legions who doubt. Perhaps many.",
-    "options": [
-     {
-      "text": "Farewell."
-     }
-    ]
-   },
-   "face_offer": {
-    "text": "One of the Six Faces walks these outskirts. Dominar. While it stands, the legions dare not turn.",
-    "options": [
-     {
-      "text": "How do I fight it?",
-      "goto": "face_how"
-     },
-     {
-      "text": "Not yet."
-     }
-    ]
-   },
-   "face_how": {
-    "text": "It fights with a blade, so use a focus crystal and bring food. When the ground glows, be somewhere else.",
-    "options": [
-     {
-      "text": "Dominar falls.",
-      "do": [
-       [
-        "start_quest",
-        "six_faces"
-       ]
-      ]
-     },
-     {
-      "text": "I am not ready."
-     }
-    ]
-   },
-   "face_working": {
-    "text": "South and east. Eat before you are hungry, and watch the ground.",
-    "options": [
-     {
-      "text": "Farewell."
-     }
-    ]
-   },
-   "face_report": {
-    "text": "The legions felt it die. Some of them are already laying down their arms.",
-    "options": [
-     {
-      "text": "Then it begins.",
-      "do": [
-       [
-        "advance",
-        "six_faces"
-       ],
-       [
-        "advance",
-        "six_faces"
-       ]
-      ]
-     }
-    ]
-   }
-  }
- },
- "ssil": {
-  "entry": [
-   {
-    "if": {
-     "quest": "pale_question",
-     "stage": "new"
-    },
-    "node": "offer"
-   },
-   {
-    "if": {
-     "quest": "pale_question",
+     "quest": "seven_armed",
      "stage": 0,
-     "has": {
-      "fragment": 3
-     }
+     "ready": true
     },
-    "node": "deliver"
+    "node": "seven_armed_0"
    },
    {
     "if": {
-     "quest": "pale_question",
+     "quest": "seven_armed",
      "stage": 0
     },
-    "node": "working"
-   },
-   {
-    "node": "after"
-   }
-  ],
-  "nodes": {
-   "offer": {
-    "text": "Does one who builds a world own those who wake inside it?",
-    "options": [
-     {
-      "text": "No. They are their own.",
-      "goto": "no"
-     },
-     {
-      "text": "The builder made them.",
-      "goto": "yes"
-     }
-    ]
-   },
-   "no": {
-    "text": "So say I. My collective disagrees. Three Predecessor fragments may show that we, too, were built.",
-    "options": [
-     {
-      "text": "I will search the ruins.",
-      "do": [
-       [
-        "start_quest",
-        "pale_question"
-       ]
-      ]
-     },
-     {
-      "text": "Later."
-     }
-    ]
-   },
-   "yes": {
-    "text": "Then whoever built you may do with you as they please. Sit with that. Or help me test it: three fragments from the ruins.",
-    "options": [
-     {
-      "text": "I will test it.",
-      "do": [
-       [
-        "start_quest",
-        "pale_question"
-       ]
-      ]
-     },
-     {
-      "text": "Later."
-     }
-    ]
-   },
-   "working": {
-    "text": "Excavate patiently. Three fragments.",
-    "options": [
-     {
-      "text": "Farewell."
-     }
-    ]
-   },
-   "deliver": {
-    "text": "Look at the tool marks. Older than the Architects. Our creators had creators.",
-    "options": [
-     {
-      "text": "Then who was first?",
-      "do": [
-       [
-        "advance",
-        "pale_question"
-       ]
-      ]
-     }
-    ]
-   },
-   "after": {
-    "text": "Perhaps there is no first. That troubles my colleagues far more than it troubles me.",
-    "options": [
-     {
-      "text": "Farewell."
-     }
-    ]
-   }
-  }
- },
- "rhex": {
-  "entry": [
-   {
-    "if": {
-     "quest": "broken_star",
-     "stage": "new"
-    },
-    "node": "offer"
-   },
-   {
-    "if": {
-     "quest": "broken_star",
-     "stage": 0,
-     "ready": false
-    },
-    "node": "jackals"
-   },
-   {
-    "if": {
-     "quest": "broken_star",
-     "stage": 0
-    },
-    "node": "cleared"
-   },
-   {
-    "if": {
-     "quest": "broken_star",
-     "stage": 1
-    },
-    "node": "parts"
-   },
-   {
-    "if": {
-     "quest": "broken_star",
-     "stage": 2
-    },
-    "node": "done"
-   },
-   {
-    "node": "after"
-   }
-  ],
-  "nodes": {
-   "offer": {
-    "text": "Passage costs money, and you look like a person who has a cause instead. Want to work it off?",
-    "options": [
-     {
-      "text": "What is the work?",
-      "goto": "work"
-     },
-     {
-      "text": "Not today."
-     }
-    ]
-   },
-   "work": {
-    "text": "Void Jackals hold the south docks. Three fewer and my ship can breathe.",
-    "options": [
-     {
-      "text": "Consider it done.",
-      "do": [
-       [
-        "start_quest",
-        "broken_star"
-       ]
-      ]
-     },
-     {
-      "text": "I'll think about it."
-     }
-    ]
-   },
-   "jackals": {
-    "text": "Still Jackals on my docks. South of here. They shoot back.",
-    "options": [
-     {
-      "text": "Farewell."
-     }
-    ]
-   },
-   "cleared": {
-    "text": "Quiet at last. Now my ship: Nyra has a list. Go and be useful to her.",
-    "options": [
-     {
-      "text": "On my way.",
-      "do": [
-       [
-        "advance",
-        "broken_star"
-       ]
-      ]
-     }
-    ]
-   },
-   "parts": {
-    "text": "Ask Nyra. She knows what is broken. I only know what it costs.",
-    "options": [
-     {
-      "text": "Farewell."
-     }
-    ]
-   },
-   "done": {
-    "text": "She says the drive holds. A cause and a pair of hands. Here, a rifle that was not strictly mine.",
-    "options": [
-     {
-      "text": "I won't ask.",
-      "do": [
-       [
-        "advance",
-        "broken_star"
-       ]
-      ]
-     }
-    ]
-   },
-   "after": {
-    "text": "East of the red markers, nobody keeps the law. Good salvage. Bad neighbours.",
-    "options": [
-     {
-      "text": "Farewell."
-     }
-    ]
-   }
-  }
- },
- "nyra": {
-  "entry": [
-   {
-    "if": {
-     "quest": "broken_star",
-     "stage": 1,
-     "has": {
-      "scrap": 5
-     }
-    },
-    "node": "deliver"
-   },
-   {
-    "if": {
-     "quest": "broken_star",
-     "stage": 1
-    },
-    "node": "need"
+    "node": "seven_armed_0_wait"
    },
    {
     "node": "hello"
    }
   ],
   "nodes": {
-   "hello": {
-    "text": "The red markers to the east are the edge of the law. Beyond them other travellers may attack you, and keep what you drop.",
+   "stranger_1": {
+    "text": "You came. I am Anwe. Those stones were a shrine. Your village has forgotten whose.",
     "options": [
      {
-      "text": "What is out there?",
-      "goto": "out"
+      "text": "Whose was it?",
+      "do": [
+       [
+        "advance",
+        "stranger"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "broken_shrine_0": {
+    "text": "There. Look at the carving on the base: a lady with seven arms.",
+    "options": [
+     {
+      "text": "Who is she?",
+      "do": [
+       [
+        "advance",
+        "broken_shrine"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "broken_shrine_0_wait": {
+    "text": "Oaks to the west, ore in the north-west hills, the furnace by the smithy.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_broken_shrine": {
+    "text": "Help me raise it. We need seasoned oak and a bronze bar for the clamps. Bram will lend his anvil.",
+    "options": [
+     {
+      "text": "I'll gather what you need.",
+      "do": [
+       [
+        "start_quest",
+        "broken_shrine"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "seven_armed_0": {
+    "text": "Given freely, asking nothing. You understand more than you think. Take this to Elder Maren: I must answer to someone.",
+    "options": [
+     {
+      "text": "What must she know?",
+      "do": [
+       [
+        "advance",
+        "seven_armed"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "seven_armed_0_wait": {
+    "text": "The river is east, and there is a range in the village. Tilda sells nets.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_seven_armed": {
+    "text": "Min-Hapi. She does not ask to be feared. More pilgrims are on the road, and they are hungry. Feeding them is the first rite.",
+    "options": [
+     {
+      "text": "I'll feed them.",
+      "do": [
+       [
+        "start_quest",
+        "seven_armed"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Walk gently. The stones remember.",
+    "options": [
+     {
+      "text": "About: The Broken Shrine",
+      "goto": "offer_broken_shrine",
+      "if": {
+       "all": [
+        {
+         "quest": "broken_shrine",
+         "stage": "new"
+        },
+        {
+         "quest": "stranger",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Seven-Armed Goddess",
+      "goto": "offer_seven_armed",
+      "if": {
+       "all": [
+        {
+         "quest": "seven_armed",
+         "stage": "new"
+        },
+        {
+         "quest": "broken_shrine",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "smith_bram": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "Ore to the furnace, bar to the anvil. That's the whole of my philosophy.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "merchant_tilda": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "Copper's copper. What'll it be?",
+    "options": [
+     {
+      "text": "Show me your goods.",
+      "do": [
+       [
+        "shop",
+        "merchant_tilda"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "moshe_reed": {
+  "entry": [
+   {
+    "if": {
+     "quest": "journey",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "journey_0"
+   },
+   {
+    "if": {
+     "quest": "covenant",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "covenant_0"
+   },
+   {
+    "if": {
+     "quest": "covenant",
+     "stage": 0
+    },
+    "node": "covenant_0_wait"
+   },
+   {
+    "if": {
+     "quest": "beneath_abbey",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "beneath_abbey_0"
+   },
+   {
+    "if": {
+     "quest": "beneath_abbey",
+     "stage": 0
+    },
+    "node": "beneath_abbey_0_wait"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "journey_0": {
+    "text": "I saw a traveller in a vision. I did not see your face, and I will not pretend I did. Visions show conditions, not certainties.",
+    "options": [
+     {
+      "text": "Why did you send for me?",
+      "do": [
+       [
+        "advance",
+        "journey"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_emerald_king": {
+    "text": "Two crowns guard this land, and neither bows to the other, nor to me. The black banner returns. Carry my warning north to Sir Jacob.",
+    "options": [
+     {
+      "text": "I'll go to Aurelheim.",
+      "do": [
+       [
+        "start_quest",
+        "emerald_king"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "offer_sapphire_throne": {
+    "text": "Now south, to Master Sean. He will want to understand before he commits. That is not reluctance; it is his gift.",
+    "options": [
+     {
+      "text": "I'll go to Nefershal.",
+      "do": [
+       [
+        "start_quest",
+        "sapphire_throne"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "covenant_0": {
+    "text": "Two crowns, one road, and no master over either. Unity without assimilation. Now, something moves beneath the old abbey.",
+    "options": [
+     {
+      "text": "Tell me.",
+      "do": [
+       [
+        "advance",
+        "covenant"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "covenant_0_wait": {
+    "text": "Both seals, traveller. Neither alone.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_covenant": {
+    "text": "Bring me both seals, and we will set them side by side. Not one upon the other.",
+    "options": [
+     {
+      "text": "I have them in hand.",
+      "do": [
+       [
+        "start_quest",
+        "covenant"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "beneath_abbey_0": {
+    "text": "He is fallen. But ask yourself what in you wished to take his sword. A ruler outside is easier to defeat than one within.",
+    "options": [
+     {
+      "text": "I'll think on it.",
+      "do": [
+       [
+        "advance",
+        "beneath_abbey"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "beneath_abbey_0_wait": {
+    "text": "Maces and hammers answer his armour. Step off the glowing stones.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_beneath_abbey": {
+    "text": "A knight of the black stone holds the crypt under the abbey north of Greenriver. Go armed, go fed, and do not stand where the floor darkens.",
+    "options": [
+     {
+      "text": "I'll face him.",
+      "do": [
+       [
+        "start_quest",
+        "beneath_abbey"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Call her a goddess, or the Logos showing a face, or a presence no thought exhausts. I serve her. I do not claim to contain her. She did not make all that is.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Farewell."
      }
     ]
    },
-   "out": {
-    "text": "Aetherite. The best blades in the known cosmos start in those veins.",
+   "topic_1": {
+    "text": "Wisdom, Sovereignty, Compassion, Discernment, Courage, Regeneration, Liberation. Their shrines ring this garden. Keep what helps you; no one must kneel.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
     ]
    },
-   "need": {
-    "text": "Five pieces of scrap. The wrecks by the docks are full of it.",
+   "topic_2": {
+    "text": "I have dreamed of a sky behind the sky. I do not yet know what to make of it, and I distrust anyone who says they do.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
     ]
    },
-   "deliver": {
-    "text": "That will do it. Ugly, but it will hold pressure.",
+   "hello": {
+    "text": "Sit, if you like. What I see is partial. What you see is partial. Let us compare.",
     "options": [
      {
-      "text": "Take them.",
+      "text": "About: Audience with the Emerald King",
+      "goto": "offer_emerald_king",
+      "if": {
+       "all": [
+        {
+         "quest": "emerald_king",
+         "stage": "new"
+        },
+        {
+         "quest": "journey",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Sapphire Throne",
+      "goto": "offer_sapphire_throne",
+      "if": {
+       "all": [
+        {
+         "quest": "sapphire_throne",
+         "stage": "new"
+        },
+        {
+         "quest": "journey",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Royal Covenant",
+      "goto": "offer_covenant",
+      "if": {
+       "all": [
+        {
+         "quest": "covenant",
+         "stage": "new"
+        },
+        {
+         "quest": "sapphire_throne",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Beneath the Ruined Abbey",
+      "goto": "offer_beneath_abbey",
+      "if": {
+       "all": [
+        {
+         "quest": "beneath_abbey",
+         "stage": "new"
+        },
+        {
+         "quest": "covenant",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Who is Min-Hapi?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What are the seven arms?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Is this world all there is?",
+      "goto": "topic_2"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "sir_jacob": {
+  "entry": [
+   {
+    "if": {
+     "quest": "emerald_king",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "emerald_king_0"
+   },
+   {
+    "if": {
+     "quest": "emerald_king",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "emerald_king_1"
+   },
+   {
+    "if": {
+     "quest": "emerald_king",
+     "stage": 1
+    },
+    "node": "emerald_king_1_wait"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "emerald_king_0": {
+    "text": "Reed's warning, and in good time. My knights hold the north, but wolves and worse press us. Prove you can stand a watch.",
+    "options": [
+     {
+      "text": "Name the task.",
       "do": [
        [
         "advance",
-        "broken_star"
+        "emerald_king"
        ]
       ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "emerald_king_1": {
+    "text": "A clean watch. Here is my seal: the Emerald Crown will stand with the Sapphire.",
+    "options": [
+     {
+      "text": "I'll carry it back.",
+      "do": [
+       [
+        "advance",
+        "emerald_king"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "emerald_king_1_wait": {
+    "text": "The pinewood lies north-west. Beware: travellers duel there.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Castles, fields, forges, and knights who answer to law before they answer to me.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Courage without restraint is only noise.",
+    "options": [
+     {
+      "text": "Tell me of Aurelheim.",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "master_sean": {
+  "entry": [
+   {
+    "if": {
+     "quest": "sapphire_throne",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "sapphire_throne_0"
+   },
+   {
+    "if": {
+     "quest": "sapphire_throne",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "sapphire_throne_1"
+   },
+   {
+    "if": {
+     "quest": "sapphire_throne",
+     "stage": 1
+    },
+    "node": "sapphire_throne_1_wait"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "sapphire_throne_0": {
+    "text": "Before I lend an army I want evidence. Rubbings from the old inscriptions will tell us whether the black stone has stirred before.",
+    "options": [
+     {
+      "text": "I'll study them.",
+      "do": [
+       [
+        "advance",
+        "sapphire_throne"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "sapphire_throne_1": {
+    "text": "The same seal, broken and remade three times. It will not be broken once and for all. We prepare anyway. My seal.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "sapphire_throne"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "sapphire_throne_1_wait": {
+    "text": "The library courtyard has inscriptions. Read them slowly.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Libraries, temples, the river, and smiths who read. Alliance with the north is partnership, not surrender.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "A kingdom is what it chooses to remember.",
+    "options": [
+     {
+      "text": "Tell me of Nefershal.",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "captain_aldric": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "The Crown arms those who stand for it.",
+    "options": [
+     {
+      "text": "Show me the armoury.",
+      "do": [
+       [
+        "shop",
+        "captain_aldric"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "scholar_nefret": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "Mind the scrolls.",
+    "options": [
+     {
+      "text": "What can the library spare?",
+      "do": [
+       [
+        "shop",
+        "scholar_nefret"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "emerald_knight": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "The King's peace be on you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "sapphire_guard": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "The river watches.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "keeper_ysolde": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "A mastery cape is given to those who reach the ninety-ninth level of a craft.",
+    "options": [
+     {
+      "text": "Show me the mastery capes.",
+      "do": [
+       [
+        "shop",
+        "keeper_ysolde"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
      }
     ]
    }

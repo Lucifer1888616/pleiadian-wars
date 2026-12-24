@@ -1,358 +1,535 @@
 {
- "training_drone": {
-  "name": "Training drone",
-  "look": "drone",
-  "level": 2,
-  "hp": 8,
-  "attack": 1,
+ "goblin": {
+  "name": "Goblin",
+  "look": "goblin",
+  "level": 3,
+  "hp": 9,
+  "attack": 2,
   "defence": 1,
-  "max_hit": 1,
-  "style": "photonic",
+  "max_hit": 2,
+  "style": "melee",
   "drops": [
    {
-    "item": "stellar_mark",
+    "item": "copper_coin",
     "chance": 1,
     "min": 3,
-    "max": 12
+    "max": 14
    },
    {
-    "item": "energy_cell",
-    "chance": 0.3,
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "bronze_dagger",
+    "chance": 0.06,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "arrows",
+    "chance": 0.2,
+    "min": 4,
+    "max": 10
+   }
+  ],
+  "aggro": 0,
+  "respawn": 25,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#6fa04a",
+   "cloth": "#6a4a30"
+  }
+ },
+ "cultist_scout": {
+  "name": "Obsidian scout",
+  "look": "cultist",
+  "level": 7,
+  "hp": 16,
+  "attack": 6,
+  "defence": 4,
+  "max_hit": 2,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 8,
+    "max": 25
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.4,
     "min": 3,
     "max": 8
    },
    {
-    "item": "scrap",
-    "chance": 0.3,
+    "item": "iron_dagger",
+    "chance": 0.05,
     "min": 1,
     "max": 1
    }
   ],
   "aggro": 0,
   "respawn": 25,
-  "wander": 4,
+  "wander": 3,
   "hostile": true,
-  "range": 5,
+  "range": 1,
   "colors": {
-   "skin": "#c9d6e8",
-   "cloth": "#4f9dff"
+   "skin": "#8a7a6a",
+   "cloth": "#2a1c26"
   }
  },
- "legionnaire": {
-  "name": "Obsidian legionnaire",
-  "look": "kharzathi",
+ "dire_wolf": {
+  "name": "Dire wolf",
+  "look": "wolf",
   "level": 14,
-  "hp": 28,
-  "attack": 14,
-  "defence": 12,
+  "hp": 30,
+  "attack": 13,
+  "defence": 10,
   "max_hit": 4,
-  "style": "blade",
+  "style": "melee",
   "drops": [
    {
-    "item": "stellar_mark",
+    "item": "hide",
     "chance": 1,
-    "min": 15,
-    "max": 60
+    "min": 1,
+    "max": 1
    },
    {
-    "item": "legion_sigil",
+    "item": "bone",
+    "chance": 0.6,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "raw_venison",
     "chance": 0.4,
     "min": 1,
     "max": 1
-   },
-   {
-    "item": "legion_helm",
-    "chance": 0.03,
-    "min": 1,
-    "max": 1
-   },
-   {
-    "item": "plasma_blade",
-    "chance": 0.03,
-    "min": 1,
-    "max": 1
-   },
-   {
-    "item": "resonance_shard",
-    "chance": 0.25,
-    "min": 4,
-    "max": 12
    }
   ],
   "aggro": 3,
   "respawn": 25,
-  "wander": 4,
+  "wander": 3,
   "hostile": true,
   "range": 1,
   "colors": {
-   "skin": "#5c7a4a",
-   "cloth": "#241c28"
+   "skin": "#6a6a72"
   }
  },
- "legion_gunner": {
-  "name": "Legion carbineer",
-  "look": "kharzathi",
-  "level": 18,
-  "hp": 32,
-  "attack": 18,
-  "defence": 14,
-  "max_hit": 5,
-  "style": "photonic",
+ "scarab": {
+  "name": "Giant scarab",
+  "look": "scarab",
+  "level": 16,
+  "hp": 26,
+  "attack": 14,
+  "defence": 24,
+  "max_hit": 4,
+  "style": "melee",
   "drops": [
    {
-    "item": "stellar_mark",
-    "chance": 1,
-    "min": 20,
-    "max": 70
+    "item": "copper_coin",
+    "chance": 0.8,
+    "min": 10,
+    "max": 40
    },
    {
-    "item": "energy_cell",
-    "chance": 0.6,
-    "min": 8,
-    "max": 20
+    "item": "resonance_crystal",
+    "chance": 0.25,
+    "min": 1,
+    "max": 1
    },
    {
-    "item": "legion_sigil",
-    "chance": 0.4,
+    "item": "relic",
+    "chance": 0.08,
     "min": 1,
     "max": 1
    }
   ],
-  "aggro": 4,
+  "aggro": 3,
   "respawn": 25,
-  "wander": 4,
+  "wander": 3,
   "hostile": true,
-  "range": 5,
+  "range": 1,
   "colors": {
-   "skin": "#8a5a3c",
-   "cloth": "#3a1418"
-  }
+   "skin": "#1f6a6a"
+  },
+  "weak": "crush"
  },
- "warden": {
-  "name": "Archonic warden",
-  "look": "mantid",
-  "level": 30,
-  "hp": 60,
-  "attack": 30,
-  "defence": 26,
-  "max_hit": 8,
-  "style": "disciplines",
+ "skeleton": {
+  "name": "Restless skeleton",
+  "look": "skeleton",
+  "level": 12,
+  "hp": 22,
+  "attack": 11,
+  "defence": 8,
+  "max_hit": 3,
+  "style": "melee",
   "drops": [
    {
-    "item": "stellar_mark",
+    "item": "copper_coin",
     "chance": 1,
-    "min": 40,
-    "max": 140
+    "min": 5,
+    "max": 30
    },
    {
-    "item": "fragment",
-    "chance": 0.5,
+    "item": "bone",
+    "chance": 1,
     "min": 1,
     "max": 1
    },
    {
-    "item": "mantid_chitin",
-    "chance": 0.35,
+    "item": "iron_mace",
+    "chance": 0.04,
     "min": 1,
     "max": 1
    },
    {
-    "item": "resonance_shard",
-    "chance": 0.5,
-    "min": 8,
-    "max": 20
+    "item": "arrows",
+    "chance": 0.3,
+    "min": 6,
+    "max": 16
    }
   ],
   "aggro": 3,
   "respawn": 40,
   "wander": 3,
   "hostile": true,
-  "range": 5,
+  "range": 1,
   "colors": {
-   "skin": "#d9d2b4",
-   "cloth": "#6b5aa6"
-  }
- },
- "kaelen": {
-  "name": "Kaelen Astravar",
-  "look": "pleiadian",
-  "hostile": false,
-  "colors": {
-   "skin": "#f1d3bd",
-   "cloth": "#e9e4ff",
-   "hair": "#d8dde8"
+   "skin": "#e0d8c0",
+   "cloth": "#4a4440"
   },
-  "wander": 0,
-  "level": 0,
-  "hp": 1
+  "weak": "crush"
  },
- "seraya": {
-  "name": "Seraya Elanthir",
-  "look": "pleiadian",
-  "hostile": false,
-  "colors": {
-   "skin": "#f3d8c4",
-   "cloth": "#4d6fd1",
-   "hair": "#f2d98a"
-  },
-  "wander": 0,
-  "level": 0,
-  "hp": 1
- },
- "quartermaster": {
-  "name": "Quartermaster Ilen",
-  "look": "pleiadian",
-  "hostile": false,
-  "colors": {
-   "skin": "#eac7ad",
-   "cloth": "#3f8f86",
-   "hair": "#c9ced8"
-  },
-  "wander": 0,
-  "level": 0,
-  "hp": 1
- },
- "drazek": {
-  "name": "Drazek Thal",
-  "look": "kharzathi",
-  "hostile": false,
-  "colors": {
-   "skin": "#6f8f55",
-   "cloth": "#7a6a4a",
-   "hair": "#e8e4d0"
-  },
-  "wander": 0,
-  "level": 0,
-  "hp": 1
- },
- "ssil": {
-  "name": "Ssil'Veyra",
-  "look": "mantid",
-  "hostile": false,
-  "colors": {
-   "skin": "#efe9d2",
-   "cloth": "#2f7f7a",
-   "hair": "#e8e4d0"
-  },
-  "wander": 0,
-  "level": 0,
-  "hp": 1
- },
- "void_jackal": {
-  "name": "Void Jackal",
-  "look": "pleiadian",
-  "level": 12,
-  "hp": 24,
-  "attack": 12,
-  "defence": 10,
-  "max_hit": 3,
-  "style": "photonic",
+ "obsidian_cultist": {
+  "name": "Obsidian cultist",
+  "look": "cultist",
+  "level": 18,
+  "hp": 32,
+  "attack": 17,
+  "defence": 12,
+  "max_hit": 4,
+  "style": "sorcery",
   "drops": [
    {
-    "item": "stellar_mark",
+    "item": "copper_coin",
     "chance": 1,
     "min": 20,
-    "max": 80
+    "max": 60
    },
    {
-    "item": "energy_cell",
-    "chance": 0.5,
+    "item": "sigil_stone",
+    "chance": 0.7,
     "min": 6,
-    "max": 18
+    "max": 20
    },
    {
-    "item": "scrap",
-    "chance": 0.6,
+    "item": "obsidian_legion_head",
+    "chance": 0.03,
     "min": 1,
     "max": 1
    }
   ],
   "aggro": 3,
-  "respawn": 30,
+  "respawn": 45,
   "wander": 3,
   "hostile": true,
   "range": 5,
   "colors": {
-   "skin": "#8d7fa8",
-   "cloth": "#2b2340",
-   "hair": "#d04a8a"
-  }
- },
- "rhex": {
-  "name": "Rhex Talon",
-  "look": "pleiadian",
-  "hostile": false,
-  "colors": {
-   "skin": "#d9ab8c",
-   "cloth": "#6b4a32",
-   "hair": "#2e2a30"
+   "skin": "#7a6a60",
+   "cloth": "#3a1020"
   },
-  "wander": 0,
-  "level": 0,
-  "hp": 1
+  "weak": "slash"
  },
- "nyra": {
-  "name": "Nyra Kestrel",
-  "look": "pleiadian",
-  "hostile": false,
-  "colors": {
-   "skin": "#cfd8ee",
-   "cloth": "#2f6f7f",
-   "hair": "#8fb8ff"
-  },
-  "wander": 0,
-  "level": 0,
-  "hp": 1
- },
- "dominar": {
-  "name": "Dominar, Face of Conquest",
-  "look": "kharzathi",
-  "level": 38,
-  "hp": 130,
-  "attack": 30,
-  "defence": 22,
+ "black_knight": {
+  "name": "The Black Knight of the Marches",
+  "look": "knight",
+  "level": 28,
+  "hp": 95,
+  "attack": 24,
+  "defence": 20,
   "max_hit": 6,
-  "style": "blade",
+  "style": "melee",
   "drops": [
    {
-    "item": "stellar_mark",
+    "item": "knight_crest",
     "chance": 1,
-    "min": 300,
-    "max": 700
-   },
-   {
-    "item": "aetherite",
-    "chance": 0.25,
     "min": 1,
     "max": 1
    },
    {
-    "item": "resonance_shard",
+    "item": "obsidian_dominion",
     "chance": 1,
-    "min": 30,
-    "max": 60
+    "min": 1,
+    "max": 1
    },
    {
-    "item": "ration",
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 200,
+    "max": 400
+   },
+   {
+    "item": "cooked_sturgeon",
     "chance": 1,
     "min": 2,
     "max": 4
    }
   ],
   "aggro": 4,
-  "respawn": 100,
-  "wander": 0,
+  "respawn": 120,
+  "wander": 3,
   "hostile": true,
   "range": 1,
-  "scale": 1.8,
-  "slam": {
-   "every": 9,
-   "delay": 3,
-   "damage": 12
-  },
   "colors": {
-   "skin": "#7a3a2a",
-   "cloth": "#3a0e12"
+   "skin": "#2a2028",
+   "cloth": "#1a1218"
+  },
+  "scale": 1.55,
+  "boss": true,
+  "weak": "crush",
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 11
+  },
+  "wears": {
+   "head": "obsidian_legion_head",
+   "body": "obsidian_legion_body",
+   "legs": "obsidian_legion_legs",
+   "weapon": "obsidian_dominion",
+   "cape": "sapphire_cape"
   }
+ },
+ "elder_maren": {
+  "name": "Elder Maren",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#6a7a4a",
+   "hair": "#c8c4bc",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "pilgrim_anwe": {
+  "name": "Anwe, a stranger",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#8a7a5a",
+   "hair": "#2a1c14",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "hood": "#8a7a5a"
+ },
+ "smith_bram": {
+  "name": "Bram the smith",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#b88a68",
+   "cloth": "#4a3a30",
+   "hair": "#4a3426",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "hands": "leather_gloves"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "merchant_tilda": {
+  "name": "Tilda the merchant",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#8a3a4a",
+   "hair": "#c87a38",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "moshe_reed": {
+  "name": "Moshe Reed, Prophet of Min-Hapi",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d0a078",
+   "cloth": "#1f8a5e",
+   "hair": "#5a3a22",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "neck": "seven_amulet"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "hood": "#146a46",
+  "trim": "#f0e8d0",
+  "staff": "#d8b13c",
+  "robe": true
+ },
+ "sir_jacob": {
+  "name": "Sir Jacob, King of the Emerald Crown",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#1f9a62",
+   "hair": "#6a4426",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "body": "emerald_knight_body",
+   "legs": "emerald_knight_legs",
+   "hands": "silversteel_hands",
+   "feet": "silversteel_feet",
+   "cape": "emerald_cape",
+   "shield": "silversteel_shield",
+   "weapon": "emerald_judgment"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "crown": "#f2c84a"
+ },
+ "master_sean": {
+  "name": "Master Sean, King of the Sapphire Crown",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#c89870",
+   "cloth": "#2257b8",
+   "hair": "#141018",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "body": "sapphire_guard_body",
+   "legs": "sapphire_guard_legs",
+   "hands": "river_ring",
+   "cape": "sapphire_cape",
+   "weapon": "sapphire_wisdom"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "crown": "#3f7fe8",
+  "trim": "#e0b83a"
+ },
+ "captain_aldric": {
+  "name": "Captain Aldric",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#1f7a52",
+   "hair": "#4a3426",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "head": "emerald_knight_head",
+   "body": "emerald_knight_body",
+   "legs": "emerald_knight_legs",
+   "weapon": "steel_longsword",
+   "shield": "steel_shield"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "scholar_nefret": {
+  "name": "Scholar Nefret",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#b88058",
+   "cloth": "#e9e0c8",
+   "hair": "#141018",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "trim": "#2257b8",
+  "robe": true
+ },
+ "emerald_knight": {
+  "name": "Emerald Knight",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#6a5a48",
+   "hair": "#4a3426",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "head": "emerald_knight_head",
+   "body": "emerald_knight_body",
+   "legs": "emerald_knight_legs",
+   "weapon": "steel_halberd"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "sapphire_guard": {
+  "name": "Sapphire Guardian",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#b88058",
+   "cloth": "#6a5a48",
+   "hair": "#4a3426",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "head": "sapphire_guard_head",
+   "body": "sapphire_guard_body",
+   "legs": "sapphire_guard_legs",
+   "weapon": "steel_spear"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "keeper_ysolde": {
+  "name": "Keeper Ysolde",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#e9e4cf",
+   "hair": "#e8e4d0",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "trim": "#1f9a62",
+  "robe": true
  }
 }

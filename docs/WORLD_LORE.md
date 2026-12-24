@@ -1,0 +1,26 @@
+# World lore
+
+Amenthara is an artificial realm made by a faction of Mantid Architects. Its
+peoples built their own cultures over many generations, not knowing there was a
+sky behind their sky. The realm was later bound into the extraction systems of
+the Black Cube. After Samael fell it came partly loose from its administrators.
+Some of those who ran it have not given up.
+
+The people read old machinery as miracle, relic or monster. They are not simply
+wrong: the story keeps open that some things in Amenthara exceed anything the
+Architects understood.
+
+## Regions in the game
+
+| Region | Character |
+| --- | --- |
+| Greenriver Village | A river village that has forgotten whose shrine lies to its north |
+| The Emerald Sanctuary | Neutral ground: the great statue, the seven shrines, the prophet |
+| Aurelheim | Northern kingdom of castle stone and pine; the Emerald Crown |
+| Nefershal | Southern river kingdom of pylons, palms and libraries; the Sapphire Crown |
+| Beneath the Ruined Abbey | A crypt held by a knight of the black stone |
+
+## Regions not yet built
+
+The Obsidian Marches, the Pale Wilderness, the Saturnian Depths and the
+Celestial Frontier.

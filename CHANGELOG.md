@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.2: Kingdoms of Min-Hapi
+
+The science-fiction world is replaced by a medieval one in the same universe.
+
+- Five new regions, nine quests, thirty skills, 342 items, Min-Hapi and her statue.
+- Six species and character creation; ten equipment slots.
+- Melee, archery and sorcery; devotion powers; factions; tools for gathering.
+- Lower experience curve; tools and quest items are kept on death.
+- Mods, server rules, protocol 4, save conversion from 0.1.
+
+Removed: the Valorian, Mars, Citadel and Orion regions and their quests. The last
+science-fiction version is commit `9adb1c2`.
+
+## 0.1
+
+Science-fiction version: four regions and seven quests.

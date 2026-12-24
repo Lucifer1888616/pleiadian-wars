@@ -1,267 +1,4560 @@
 {
- "stellar_mark": {
-  "name": "Stellar mark",
+ "copper_coin": {
+  "name": "Copper coin",
   "icon": "coin",
-  "color": "#f2d160",
+  "color": "#c8884a",
   "value": 1,
   "stack": true
  },
- "dawn_blade": {
-  "name": "Dawn blade",
-  "icon": "blade",
-  "color": "#bfe3ff",
-  "value": 15,
+ "arrows": {
+  "name": "Ash arrows",
+  "icon": "arrow",
+  "color": "#c9b48a",
+  "value": 2,
+  "stack": true
+ },
+ "sigil_stone": {
+  "name": "Sigil stone",
+  "icon": "shard",
+  "color": "#9df2d0",
+  "value": 3,
+  "stack": true
+ },
+ "pickaxe": {
+  "name": "Bronze pickaxe",
+  "icon": "pickaxe",
+  "color": "#c08a50",
+  "value": 12,
+  "tool": true
+ },
+ "hatchet": {
+  "name": "Bronze hatchet",
+  "icon": "axe",
+  "color": "#c08a50",
+  "value": 12,
+  "tool": true
+ },
+ "fishing_net": {
+  "name": "Fishing net",
+  "icon": "net",
+  "color": "#b9a77c",
+  "value": 6,
+  "tool": true
+ },
+ "bronze_ore": {
+  "name": "Bronze ore",
+  "icon": "ore",
+  "color": "#b9824a",
+  "value": 7
+ },
+ "bronze_bar": {
+  "name": "Bronze bar",
+  "icon": "bar",
+  "color": "#b9824a",
+  "value": 14
+ },
+ "bronze_dagger": {
+  "name": "Bronze dagger",
+  "icon": "dagger",
+  "color": "#b9824a",
+  "value": 18,
   "slot": "weapon",
-  "style": "blade",
+  "style": "melee",
+  "family": "dagger",
   "power": 4,
   "accuracy": 8,
+  "speed": 3,
+  "damage": "stab",
+  "two_handed": false,
   "req": {
-   "bladecraft": 1
+   "attack": 1
   }
  },
- "alloy_blade": {
-  "name": "Alloy blade",
+ "bronze_shortsword": {
+  "name": "Bronze shortsword",
   "icon": "blade",
-  "color": "#a9b4c2",
-  "value": 120,
+  "color": "#b9824a",
+  "value": 18,
   "slot": "weapon",
-  "style": "blade",
-  "power": 10,
-  "accuracy": 14,
+  "style": "melee",
+  "family": "shortsword",
+  "power": 5,
+  "accuracy": 9,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
   "req": {
-   "bladecraft": 10
+   "attack": 1
   }
  },
- "crystal_blade": {
-  "name": "Crystalline blade",
+ "bronze_longsword": {
+  "name": "Bronze longsword",
   "icon": "blade",
-  "color": "#7fd8ff",
-  "value": 450,
+  "color": "#b9824a",
+  "value": 28,
   "slot": "weapon",
-  "style": "blade",
-  "power": 17,
-  "accuracy": 21,
+  "style": "melee",
+  "family": "longsword",
+  "power": 6,
+  "accuracy": 9,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
   "req": {
-   "bladecraft": 20
+   "attack": 1
   }
  },
- "guardian_blade": {
-  "name": "Guardian blade",
+ "bronze_bastard": {
+  "name": "Bronze bastard sword",
   "icon": "blade",
-  "color": "#c4a8ff",
-  "value": 900,
+  "color": "#b9824a",
+  "value": 28,
   "slot": "weapon",
-  "style": "blade",
-  "power": 22,
-  "accuracy": 26,
+  "style": "melee",
+  "family": "bastard",
+  "power": 7,
+  "accuracy": 9,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": false,
   "req": {
-   "bladecraft": 30
+   "attack": 1
   }
  },
- "plasma_blade": {
-  "name": "Kharzathi plasma blade",
+ "bronze_greatsword": {
+  "name": "Bronze greatsword",
   "icon": "blade",
-  "color": "#ff4a3d",
-  "value": 800,
+  "color": "#b9824a",
+  "value": 38,
   "slot": "weapon",
-  "style": "blade",
-  "power": 20,
-  "accuracy": 24,
+  "style": "melee",
+  "family": "greatsword",
+  "power": 9,
+  "accuracy": 8,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
   "req": {
-   "bladecraft": 25
+   "attack": 1
   }
  },
- "photon_pistol": {
-  "name": "Photonic projector",
-  "icon": "pistol",
-  "color": "#e8f4ff",
-  "value": 90,
+ "bronze_battleaxe": {
+  "name": "Bronze battleaxe",
+  "icon": "axe",
+  "color": "#b9824a",
+  "value": 38,
   "slot": "weapon",
-  "style": "photonic",
+  "style": "melee",
+  "family": "battleaxe",
+  "power": 8,
+  "accuracy": 7,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 1
+  }
+ },
+ "bronze_warhammer": {
+  "name": "Bronze warhammer",
+  "icon": "hammer",
+  "color": "#b9824a",
+  "value": 38,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "warhammer",
+  "power": 9,
+  "accuracy": 7,
+  "speed": 6,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {
+   "attack": 1
+  }
+ },
+ "bronze_mace": {
+  "name": "Bronze mace",
+  "icon": "hammer",
+  "color": "#b9824a",
+  "value": 28,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "mace",
+  "power": 5,
+  "accuracy": 9,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": false,
+  "req": {
+   "attack": 1
+  }
+ },
+ "bronze_spear": {
+  "name": "Bronze spear",
+  "icon": "spear",
+  "color": "#b9824a",
+  "value": 28,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "spear",
   "power": 6,
   "accuracy": 10,
-  "range": 6,
-  "ammo": "energy_cell",
-  "req": {}
- },
- "pulse_rifle": {
-  "name": "Photonic pulse rifle",
-  "icon": "pistol",
-  "color": "#8fc7ff",
-  "value": 700,
-  "slot": "weapon",
-  "style": "photonic",
-  "power": 16,
-  "accuracy": 22,
-  "range": 7,
-  "ammo": "energy_cell",
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
   "req": {
-   "photonics": 20
+   "attack": 1
   }
  },
- "focus_crystal": {
-  "name": "Focus crystal",
-  "icon": "focus",
-  "color": "#9df2d0",
-  "value": 90,
+ "bronze_halberd": {
+  "name": "Bronze halberd",
+  "icon": "spear",
+  "color": "#b9824a",
+  "value": 38,
   "slot": "weapon",
-  "style": "disciplines",
+  "style": "melee",
+  "family": "halberd",
+  "power": 9,
+  "accuracy": 9,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 1
+  }
+ },
+ "bronze_glaive": {
+  "name": "Bronze glaive",
+  "icon": "spear",
+  "color": "#b9824a",
+  "value": 38,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "glaive",
   "power": 7,
-  "accuracy": 10,
-  "range": 6,
-  "ammo": "resonance_shard",
-  "req": {}
- },
- "energy_cell": {
-  "name": "Energy cell",
-  "icon": "cell",
-  "color": "#6fe0ff",
-  "value": 2,
-  "stack": true
- },
- "resonance_shard": {
-  "name": "Resonance shard",
-  "icon": "shard",
-  "color": "#9df2d0",
-  "value": 2,
-  "stack": true
- },
- "cadet_tunic": {
-  "name": "Cadet tunic",
-  "icon": "body",
-  "color": "#dfe8f5",
-  "value": 20,
-  "slot": "body",
-  "defence": 4,
+  "accuracy": 9,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
   "req": {
-   "guard": 1
+   "attack": 1
   }
  },
- "cadet_greaves": {
-  "name": "Cadet greaves",
-  "icon": "legs",
-  "color": "#c3cfe2",
-  "value": 15,
-  "slot": "legs",
+ "bronze_scimitar": {
+  "name": "Bronze scimitar",
+  "icon": "curve",
+  "color": "#b9824a",
+  "value": 28,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "scimitar",
+  "power": 6,
+  "accuracy": 10,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 1
+  }
+ },
+ "bronze_khopesh": {
+  "name": "Bronze khopesh",
+  "icon": "curve",
+  "color": "#b9824a",
+  "value": 28,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "khopesh",
+  "power": 6,
+  "accuracy": 9,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 1
+  }
+ },
+ "bronze_head": {
+  "name": "Bronze helm",
+  "icon": "helm",
+  "color": "#b9824a",
+  "value": 28,
+  "slot": "head",
+  "kind": "plate",
   "defence": 3,
   "req": {
-   "guard": 1
+   "defense": 1
   }
  },
- "alloy_helm": {
-  "name": "Alloy helm",
-  "icon": "helm",
-  "color": "#a9b4c2",
-  "value": 80,
-  "slot": "head",
+ "bronze_body": {
+  "name": "Bronze platebody",
+  "icon": "body",
+  "color": "#b9824a",
+  "value": 58,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 7,
+  "req": {
+   "defense": 1
+  }
+ },
+ "bronze_legs": {
+  "name": "Bronze platelegs",
+  "icon": "legs",
+  "color": "#b9824a",
+  "value": 38,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 4,
+  "req": {
+   "defense": 1
+  }
+ },
+ "bronze_hands": {
+  "name": "Bronze gauntlets",
+  "icon": "gloves",
+  "color": "#b9824a",
+  "value": 18,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 2,
+  "req": {
+   "defense": 1
+  }
+ },
+ "bronze_feet": {
+  "name": "Bronze sabatons",
+  "icon": "boots",
+  "color": "#b9824a",
+  "value": 18,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 2,
+  "req": {
+   "defense": 1
+  }
+ },
+ "bronze_shield": {
+  "name": "Bronze shield",
+  "icon": "shield",
+  "color": "#b9824a",
+  "value": 38,
+  "slot": "shield",
+  "kind": "plate",
   "defence": 5,
   "req": {
-   "guard": 10
+   "defense": 1
   }
  },
- "alloy_plate": {
-  "name": "Alloy cuirass",
-  "icon": "body",
-  "color": "#a9b4c2",
-  "value": 220,
-  "slot": "body",
-  "defence": 12,
+ "iron_ore": {
+  "name": "Iron ore",
+  "icon": "ore",
+  "color": "#8a8f96",
+  "value": 10
+ },
+ "iron_bar": {
+  "name": "Iron bar",
+  "icon": "bar",
+  "color": "#8a8f96",
+  "value": 21
+ },
+ "iron_dagger": {
+  "name": "Iron dagger",
+  "icon": "dagger",
+  "color": "#8a8f96",
+  "value": 25,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "dagger",
+  "power": 6,
+  "accuracy": 12,
+  "speed": 3,
+  "damage": "stab",
+  "two_handed": false,
   "req": {
-   "guard": 10
+   "attack": 10
   }
  },
- "alloy_legs": {
-  "name": "Alloy greaves",
-  "icon": "legs",
-  "color": "#a9b4c2",
-  "value": 160,
-  "slot": "legs",
-  "defence": 8,
+ "iron_shortsword": {
+  "name": "Iron shortsword",
+  "icon": "blade",
+  "color": "#8a8f96",
+  "value": 25,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "shortsword",
+  "power": 8,
+  "accuracy": 13,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
   "req": {
-   "guard": 10
+   "attack": 10
   }
  },
- "harmonic_shield": {
-  "name": "Harmonic shield",
-  "icon": "shield",
-  "color": "#66a8ff",
-  "value": 260,
-  "slot": "shield",
-  "defence": 9,
+ "iron_longsword": {
+  "name": "Iron longsword",
+  "icon": "blade",
+  "color": "#8a8f96",
+  "value": 42,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "longsword",
+  "power": 10,
+  "accuracy": 13,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
   "req": {
-   "guard": 5
+   "attack": 10
   }
  },
- "legion_helm": {
-  "name": "Obsidian legion helm",
+ "iron_bastard": {
+  "name": "Iron bastard sword",
+  "icon": "blade",
+  "color": "#8a8f96",
+  "value": 42,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "bastard",
+  "power": 12,
+  "accuracy": 12,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 10
+  }
+ },
+ "iron_greatsword": {
+  "name": "Iron greatsword",
+  "icon": "blade",
+  "color": "#8a8f96",
+  "value": 59,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "greatsword",
+  "power": 15,
+  "accuracy": 12,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 10
+  }
+ },
+ "iron_battleaxe": {
+  "name": "Iron battleaxe",
+  "icon": "axe",
+  "color": "#8a8f96",
+  "value": 59,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "battleaxe",
+  "power": 14,
+  "accuracy": 10,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 10
+  }
+ },
+ "iron_warhammer": {
+  "name": "Iron warhammer",
+  "icon": "hammer",
+  "color": "#8a8f96",
+  "value": 59,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "warhammer",
+  "power": 15,
+  "accuracy": 10,
+  "speed": 6,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {
+   "attack": 10
+  }
+ },
+ "iron_mace": {
+  "name": "Iron mace",
+  "icon": "hammer",
+  "color": "#8a8f96",
+  "value": 42,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "mace",
+  "power": 9,
+  "accuracy": 12,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": false,
+  "req": {
+   "attack": 10
+  }
+ },
+ "iron_spear": {
+  "name": "Iron spear",
+  "icon": "spear",
+  "color": "#8a8f96",
+  "value": 42,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "spear",
+  "power": 10,
+  "accuracy": 14,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 10
+  }
+ },
+ "iron_halberd": {
+  "name": "Iron halberd",
+  "icon": "spear",
+  "color": "#8a8f96",
+  "value": 59,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "halberd",
+  "power": 15,
+  "accuracy": 12,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 10
+  }
+ },
+ "iron_glaive": {
+  "name": "Iron glaive",
+  "icon": "spear",
+  "color": "#8a8f96",
+  "value": 59,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "glaive",
+  "power": 13,
+  "accuracy": 12,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 10
+  }
+ },
+ "iron_scimitar": {
+  "name": "Iron scimitar",
+  "icon": "curve",
+  "color": "#8a8f96",
+  "value": 42,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "scimitar",
+  "power": 10,
+  "accuracy": 14,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 10
+  }
+ },
+ "iron_khopesh": {
+  "name": "Iron khopesh",
+  "icon": "curve",
+  "color": "#8a8f96",
+  "value": 42,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "khopesh",
+  "power": 10,
+  "accuracy": 13,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 10
+  }
+ },
+ "iron_head": {
+  "name": "Iron helm",
   "icon": "helm",
-  "color": "#2a2330",
-  "value": 300,
+  "color": "#8a8f96",
+  "value": 42,
   "slot": "head",
-  "defence": 9,
+  "kind": "plate",
+  "defence": 6,
   "req": {
-   "guard": 20
+   "defense": 10
   }
  },
- "legion_plate": {
-  "name": "Obsidian legion plate",
+ "iron_body": {
+  "name": "Iron platebody",
   "icon": "body",
-  "color": "#2a2330",
-  "value": 700,
+  "color": "#8a8f96",
+  "value": 93,
   "slot": "body",
+  "kind": "plate",
+  "defence": 13,
+  "req": {
+   "defense": 10
+  }
+ },
+ "iron_legs": {
+  "name": "Iron platelegs",
+  "icon": "legs",
+  "color": "#8a8f96",
+  "value": 59,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 9,
+  "req": {
+   "defense": 10
+  }
+ },
+ "iron_hands": {
+  "name": "Iron gauntlets",
+  "icon": "gloves",
+  "color": "#8a8f96",
+  "value": 25,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 3,
+  "req": {
+   "defense": 10
+  }
+ },
+ "iron_feet": {
+  "name": "Iron sabatons",
+  "icon": "boots",
+  "color": "#8a8f96",
+  "value": 25,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 3,
+  "req": {
+   "defense": 10
+  }
+ },
+ "iron_shield": {
+  "name": "Iron shield",
+  "icon": "shield",
+  "color": "#8a8f96",
+  "value": 59,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 10,
+  "req": {
+   "defense": 10
+  }
+ },
+ "steel_ore": {
+  "name": "Steel ore",
+  "icon": "ore",
+  "color": "#b8c0c8",
+  "value": 17
+ },
+ "steel_bar": {
+  "name": "Steel bar",
+  "icon": "bar",
+  "color": "#b8c0c8",
+  "value": 34
+ },
+ "steel_dagger": {
+  "name": "Steel dagger",
+  "icon": "dagger",
+  "color": "#b8c0c8",
+  "value": 38,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "dagger",
+  "power": 9,
+  "accuracy": 16,
+  "speed": 3,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_shortsword": {
+  "name": "Steel shortsword",
+  "icon": "blade",
+  "color": "#b8c0c8",
+  "value": 38,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "shortsword",
+  "power": 11,
+  "accuracy": 18,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_longsword": {
+  "name": "Steel longsword",
+  "icon": "blade",
+  "color": "#b8c0c8",
+  "value": 68,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "longsword",
+  "power": 15,
+  "accuracy": 18,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_bastard": {
+  "name": "Steel bastard sword",
+  "icon": "blade",
+  "color": "#b8c0c8",
+  "value": 68,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "bastard",
+  "power": 18,
+  "accuracy": 17,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_greatsword": {
+  "name": "Steel greatsword",
+  "icon": "blade",
+  "color": "#b8c0c8",
+  "value": 98,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "greatsword",
+  "power": 23,
+  "accuracy": 16,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_battleaxe": {
+  "name": "Steel battleaxe",
+  "icon": "axe",
+  "color": "#b8c0c8",
+  "value": 98,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "battleaxe",
+  "power": 21,
+  "accuracy": 14,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_warhammer": {
+  "name": "Steel warhammer",
+  "icon": "hammer",
+  "color": "#b8c0c8",
+  "value": 98,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "warhammer",
+  "power": 23,
+  "accuracy": 14,
+  "speed": 6,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_mace": {
+  "name": "Steel mace",
+  "icon": "hammer",
+  "color": "#b8c0c8",
+  "value": 68,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "mace",
+  "power": 14,
+  "accuracy": 17,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": false,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_spear": {
+  "name": "Steel spear",
+  "icon": "spear",
+  "color": "#b8c0c8",
+  "value": 68,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "spear",
+  "power": 14,
+  "accuracy": 20,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_halberd": {
+  "name": "Steel halberd",
+  "icon": "spear",
+  "color": "#b8c0c8",
+  "value": 98,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "halberd",
+  "power": 22,
+  "accuracy": 17,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_glaive": {
+  "name": "Steel glaive",
+  "icon": "spear",
+  "color": "#b8c0c8",
+  "value": 98,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "glaive",
+  "power": 19,
+  "accuracy": 17,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_scimitar": {
+  "name": "Steel scimitar",
+  "icon": "curve",
+  "color": "#b8c0c8",
+  "value": 68,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "scimitar",
+  "power": 14,
+  "accuracy": 20,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_khopesh": {
+  "name": "Steel khopesh",
+  "icon": "curve",
+  "color": "#b8c0c8",
+  "value": 68,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "khopesh",
+  "power": 16,
+  "accuracy": 18,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 20
+  }
+ },
+ "steel_head": {
+  "name": "Steel helm",
+  "icon": "helm",
+  "color": "#b8c0c8",
+  "value": 68,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 9,
+  "req": {
+   "defense": 20
+  }
+ },
+ "steel_body": {
+  "name": "Steel platebody",
+  "icon": "body",
+  "color": "#b8c0c8",
+  "value": 158,
+  "slot": "body",
+  "kind": "plate",
   "defence": 20,
   "req": {
-   "guard": 20
+   "defense": 20
   }
  },
- "alloy_ore": {
-  "name": "Alloy ore",
+ "steel_legs": {
+  "name": "Steel platelegs",
+  "icon": "legs",
+  "color": "#b8c0c8",
+  "value": 98,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 14,
+  "req": {
+   "defense": 20
+  }
+ },
+ "steel_hands": {
+  "name": "Steel gauntlets",
+  "icon": "gloves",
+  "color": "#b8c0c8",
+  "value": 38,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 4,
+  "req": {
+   "defense": 20
+  }
+ },
+ "steel_feet": {
+  "name": "Steel sabatons",
+  "icon": "boots",
+  "color": "#b8c0c8",
+  "value": 38,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 4,
+  "req": {
+   "defense": 20
+  }
+ },
+ "steel_shield": {
+  "name": "Steel shield",
+  "icon": "shield",
+  "color": "#b8c0c8",
+  "value": 98,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 14,
+  "req": {
+   "defense": 20
+  }
+ },
+ "silversteel_ore": {
+  "name": "Silversteel ore",
   "icon": "ore",
-  "color": "#8d99a8",
-  "value": 8
+  "color": "#dfe6ee",
+  "value": 28
  },
- "resonance_crystal": {
-  "name": "Resonance crystal",
-  "icon": "shard",
-  "color": "#7fd8ff",
-  "value": 18
- },
- "obsidian_ore": {
-  "name": "Obsidian ore",
-  "icon": "ore",
-  "color": "#3a2f45",
-  "value": 30
- },
- "alloy_bar": {
-  "name": "Alloy bar",
+ "silversteel_bar": {
+  "name": "Silversteel bar",
   "icon": "bar",
-  "color": "#a9b4c2",
-  "value": 30
+  "color": "#dfe6ee",
+  "value": 57
  },
- "circuit": {
-  "name": "Predecessor circuit",
-  "icon": "cell",
-  "color": "#e3b341",
-  "value": 25
+ "silversteel_dagger": {
+  "name": "Silversteel dagger",
+  "icon": "dagger",
+  "color": "#dfe6ee",
+  "value": 61,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "dagger",
+  "power": 11,
+  "accuracy": 21,
+  "speed": 3,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 30
+  }
  },
- "scrap": {
-  "name": "Salvaged scrap",
+ "silversteel_shortsword": {
+  "name": "Silversteel shortsword",
+  "icon": "blade",
+  "color": "#dfe6ee",
+  "value": 61,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "shortsword",
+  "power": 15,
+  "accuracy": 23,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 30
+  }
+ },
+ "silversteel_longsword": {
+  "name": "Silversteel longsword",
+  "icon": "blade",
+  "color": "#dfe6ee",
+  "value": 114,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "longsword",
+  "power": 20,
+  "accuracy": 23,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 30
+  }
+ },
+ "silversteel_bastard": {
+  "name": "Silversteel bastard sword",
+  "icon": "blade",
+  "color": "#dfe6ee",
+  "value": 114,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "bastard",
+  "power": 24,
+  "accuracy": 22,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 30
+  }
+ },
+ "silversteel_greatsword": {
+  "name": "Silversteel greatsword",
+  "icon": "blade",
+  "color": "#dfe6ee",
+  "value": 167,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "greatsword",
+  "power": 31,
+  "accuracy": 21,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 30
+  }
+ },
+ "silversteel_battleaxe": {
+  "name": "Silversteel battleaxe",
+  "icon": "axe",
+  "color": "#dfe6ee",
+  "value": 167,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "battleaxe",
+  "power": 29,
+  "accuracy": 18,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 30
+  }
+ },
+ "silversteel_warhammer": {
+  "name": "Silversteel warhammer",
+  "icon": "hammer",
+  "color": "#dfe6ee",
+  "value": 167,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "warhammer",
+  "power": 31,
+  "accuracy": 17,
+  "speed": 6,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {
+   "attack": 30
+  }
+ },
+ "silversteel_mace": {
+  "name": "Silversteel mace",
+  "icon": "hammer",
+  "color": "#dfe6ee",
+  "value": 114,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "mace",
+  "power": 18,
+  "accuracy": 22,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": false,
+  "req": {
+   "attack": 30
+  }
+ },
+ "silversteel_spear": {
+  "name": "Silversteel spear",
+  "icon": "spear",
+  "color": "#dfe6ee",
+  "value": 114,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "spear",
+  "power": 19,
+  "accuracy": 25,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 30
+  }
+ },
+ "silversteel_halberd": {
+  "name": "Silversteel halberd",
+  "icon": "spear",
+  "color": "#dfe6ee",
+  "value": 167,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "halberd",
+  "power": 29,
+  "accuracy": 22,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 30
+  }
+ },
+ "silversteel_glaive": {
+  "name": "Silversteel glaive",
+  "icon": "spear",
+  "color": "#dfe6ee",
+  "value": 167,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "glaive",
+  "power": 26,
+  "accuracy": 22,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 30
+  }
+ },
+ "silversteel_scimitar": {
+  "name": "Silversteel scimitar",
+  "icon": "curve",
+  "color": "#dfe6ee",
+  "value": 114,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "scimitar",
+  "power": 19,
+  "accuracy": 25,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 30
+  }
+ },
+ "silversteel_khopesh": {
+  "name": "Silversteel khopesh",
+  "icon": "curve",
+  "color": "#dfe6ee",
+  "value": 114,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "khopesh",
+  "power": 21,
+  "accuracy": 23,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 30
+  }
+ },
+ "silversteel_head": {
+  "name": "Silversteel helm",
+  "icon": "helm",
+  "color": "#dfe6ee",
+  "value": 114,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 12,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_body": {
+  "name": "Silversteel platebody",
+  "icon": "body",
+  "color": "#dfe6ee",
+  "value": 273,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 26,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_legs": {
+  "name": "Silversteel platelegs",
+  "icon": "legs",
+  "color": "#dfe6ee",
+  "value": 167,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 18,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_hands": {
+  "name": "Silversteel gauntlets",
+  "icon": "gloves",
+  "color": "#dfe6ee",
+  "value": 61,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 6,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_feet": {
+  "name": "Silversteel sabatons",
+  "icon": "boots",
+  "color": "#dfe6ee",
+  "value": 61,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 6,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_shield": {
+  "name": "Silversteel shield",
+  "icon": "shield",
+  "color": "#dfe6ee",
+  "value": 167,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 19,
+  "req": {
+   "defense": 30
+  }
+ },
+ "mithralite_ore": {
+  "name": "Mithralite ore",
   "icon": "ore",
-  "color": "#b06a45",
+  "color": "#7f9ff0",
+  "value": 48
+ },
+ "mithralite_bar": {
+  "name": "Mithralite bar",
+  "icon": "bar",
+  "color": "#7f9ff0",
+  "value": 97
+ },
+ "mithralite_dagger": {
+  "name": "Mithralite dagger",
+  "icon": "dagger",
+  "color": "#7f9ff0",
+  "value": 101,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "dagger",
+  "power": 15,
+  "accuracy": 26,
+  "speed": 3,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_shortsword": {
+  "name": "Mithralite shortsword",
+  "icon": "blade",
+  "color": "#7f9ff0",
+  "value": 101,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "shortsword",
+  "power": 20,
+  "accuracy": 29,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_longsword": {
+  "name": "Mithralite longsword",
+  "icon": "blade",
+  "color": "#7f9ff0",
+  "value": 194,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "longsword",
+  "power": 26,
+  "accuracy": 29,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_bastard": {
+  "name": "Mithralite bastard sword",
+  "icon": "blade",
+  "color": "#7f9ff0",
+  "value": 194,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "bastard",
+  "power": 31,
+  "accuracy": 28,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_greatsword": {
+  "name": "Mithralite greatsword",
+  "icon": "blade",
+  "color": "#7f9ff0",
+  "value": 287,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "greatsword",
+  "power": 41,
+  "accuracy": 26,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_battleaxe": {
+  "name": "Mithralite battleaxe",
+  "icon": "axe",
+  "color": "#7f9ff0",
+  "value": 287,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "battleaxe",
+  "power": 37,
+  "accuracy": 23,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_warhammer": {
+  "name": "Mithralite warhammer",
+  "icon": "hammer",
+  "color": "#7f9ff0",
+  "value": 287,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "warhammer",
+  "power": 41,
+  "accuracy": 22,
+  "speed": 6,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_mace": {
+  "name": "Mithralite mace",
+  "icon": "hammer",
+  "color": "#7f9ff0",
+  "value": 194,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "mace",
+  "power": 23,
+  "accuracy": 28,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": false,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_spear": {
+  "name": "Mithralite spear",
+  "icon": "spear",
+  "color": "#7f9ff0",
+  "value": 194,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "spear",
+  "power": 25,
+  "accuracy": 32,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_halberd": {
+  "name": "Mithralite halberd",
+  "icon": "spear",
+  "color": "#7f9ff0",
+  "value": 287,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "halberd",
+  "power": 39,
+  "accuracy": 28,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_glaive": {
+  "name": "Mithralite glaive",
+  "icon": "spear",
+  "color": "#7f9ff0",
+  "value": 287,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "glaive",
+  "power": 33,
+  "accuracy": 28,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_scimitar": {
+  "name": "Mithralite scimitar",
+  "icon": "curve",
+  "color": "#7f9ff0",
+  "value": 194,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "scimitar",
+  "power": 25,
+  "accuracy": 32,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_khopesh": {
+  "name": "Mithralite khopesh",
+  "icon": "curve",
+  "color": "#7f9ff0",
+  "value": 194,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "khopesh",
+  "power": 27,
+  "accuracy": 29,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 40
+  }
+ },
+ "mithralite_head": {
+  "name": "Mithralite helm",
+  "icon": "helm",
+  "color": "#7f9ff0",
+  "value": 194,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 15,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_body": {
+  "name": "Mithralite platebody",
+  "icon": "body",
+  "color": "#7f9ff0",
+  "value": 473,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 33,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_legs": {
+  "name": "Mithralite platelegs",
+  "icon": "legs",
+  "color": "#7f9ff0",
+  "value": 287,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 22,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_hands": {
+  "name": "Mithralite gauntlets",
+  "icon": "gloves",
+  "color": "#7f9ff0",
+  "value": 101,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 8,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_feet": {
+  "name": "Mithralite sabatons",
+  "icon": "boots",
+  "color": "#7f9ff0",
+  "value": 101,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 8,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_shield": {
+  "name": "Mithralite shield",
+  "icon": "shield",
+  "color": "#7f9ff0",
+  "value": 287,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 24,
+  "req": {
+   "defense": 40
+  }
+ },
+ "adamantine_ore": {
+  "name": "Adamantine ore",
+  "icon": "ore",
+  "color": "#5d8a70",
+  "value": 84
+ },
+ "adamantine_bar": {
+  "name": "Adamantine bar",
+  "icon": "bar",
+  "color": "#5d8a70",
+  "value": 168
+ },
+ "adamantine_dagger": {
+  "name": "Adamantine dagger",
+  "icon": "dagger",
+  "color": "#5d8a70",
+  "value": 172,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "dagger",
+  "power": 18,
+  "accuracy": 32,
+  "speed": 3,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_shortsword": {
+  "name": "Adamantine shortsword",
+  "icon": "blade",
+  "color": "#5d8a70",
+  "value": 172,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "shortsword",
+  "power": 24,
+  "accuracy": 35,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_longsword": {
+  "name": "Adamantine longsword",
+  "icon": "blade",
+  "color": "#5d8a70",
+  "value": 336,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "longsword",
+  "power": 32,
+  "accuracy": 35,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_bastard": {
+  "name": "Adamantine bastard sword",
+  "icon": "blade",
+  "color": "#5d8a70",
+  "value": 336,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "bastard",
+  "power": 38,
+  "accuracy": 33,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_greatsword": {
+  "name": "Adamantine greatsword",
+  "icon": "blade",
+  "color": "#5d8a70",
+  "value": 500,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "greatsword",
+  "power": 51,
+  "accuracy": 32,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_battleaxe": {
+  "name": "Adamantine battleaxe",
+  "icon": "axe",
+  "color": "#5d8a70",
+  "value": 500,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "battleaxe",
+  "power": 46,
+  "accuracy": 28,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_warhammer": {
+  "name": "Adamantine warhammer",
+  "icon": "hammer",
+  "color": "#5d8a70",
+  "value": 500,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "warhammer",
+  "power": 51,
+  "accuracy": 26,
+  "speed": 6,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_mace": {
+  "name": "Adamantine mace",
+  "icon": "hammer",
+  "color": "#5d8a70",
+  "value": 336,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "mace",
+  "power": 29,
+  "accuracy": 33,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": false,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_spear": {
+  "name": "Adamantine spear",
+  "icon": "spear",
+  "color": "#5d8a70",
+  "value": 336,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "spear",
+  "power": 30,
+  "accuracy": 38,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_halberd": {
+  "name": "Adamantine halberd",
+  "icon": "spear",
+  "color": "#5d8a70",
+  "value": 500,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "halberd",
+  "power": 47,
+  "accuracy": 33,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_glaive": {
+  "name": "Adamantine glaive",
+  "icon": "spear",
+  "color": "#5d8a70",
+  "value": 500,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "glaive",
+  "power": 41,
+  "accuracy": 33,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_scimitar": {
+  "name": "Adamantine scimitar",
+  "icon": "curve",
+  "color": "#5d8a70",
+  "value": 336,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "scimitar",
+  "power": 30,
+  "accuracy": 38,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_khopesh": {
+  "name": "Adamantine khopesh",
+  "icon": "curve",
+  "color": "#5d8a70",
+  "value": 336,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "khopesh",
+  "power": 34,
+  "accuracy": 35,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 50
+  }
+ },
+ "adamantine_head": {
+  "name": "Adamantine helm",
+  "icon": "helm",
+  "color": "#5d8a70",
+  "value": 336,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 19,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_body": {
+  "name": "Adamantine platebody",
+  "icon": "body",
+  "color": "#5d8a70",
+  "value": 828,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 42,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_legs": {
+  "name": "Adamantine platelegs",
+  "icon": "legs",
+  "color": "#5d8a70",
+  "value": 500,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 28,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_hands": {
+  "name": "Adamantine gauntlets",
+  "icon": "gloves",
+  "color": "#5d8a70",
+  "value": 172,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 10,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_feet": {
+  "name": "Adamantine sabatons",
+  "icon": "boots",
+  "color": "#5d8a70",
+  "value": 172,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 10,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_shield": {
+  "name": "Adamantine shield",
+  "icon": "shield",
+  "color": "#5d8a70",
+  "value": 500,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 30,
+  "req": {
+   "defense": 50
+  }
+ },
+ "emeraldsteel_ore": {
+  "name": "Emeraldsteel ore",
+  "icon": "ore",
+  "color": "#2fbf7a",
+  "value": 145
+ },
+ "emeraldsteel_bar": {
+  "name": "Emeraldsteel bar",
+  "icon": "bar",
+  "color": "#2fbf7a",
+  "value": 291
+ },
+ "emeraldsteel_dagger": {
+  "name": "Emeraldsteel dagger",
+  "icon": "dagger",
+  "color": "#2fbf7a",
+  "value": 295,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "dagger",
+  "power": 22,
+  "accuracy": 38,
+  "speed": 3,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_shortsword": {
+  "name": "Emeraldsteel shortsword",
+  "icon": "blade",
+  "color": "#2fbf7a",
+  "value": 295,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "shortsword",
+  "power": 29,
+  "accuracy": 42,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_longsword": {
+  "name": "Emeraldsteel longsword",
+  "icon": "blade",
+  "color": "#2fbf7a",
+  "value": 582,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "longsword",
+  "power": 39,
+  "accuracy": 42,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_bastard": {
+  "name": "Emeraldsteel bastard sword",
+  "icon": "blade",
+  "color": "#2fbf7a",
+  "value": 582,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "bastard",
+  "power": 47,
+  "accuracy": 40,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_greatsword": {
+  "name": "Emeraldsteel greatsword",
+  "icon": "blade",
+  "color": "#2fbf7a",
+  "value": 869,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "greatsword",
+  "power": 62,
+  "accuracy": 38,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_battleaxe": {
+  "name": "Emeraldsteel battleaxe",
+  "icon": "axe",
+  "color": "#2fbf7a",
+  "value": 869,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "battleaxe",
+  "power": 56,
+  "accuracy": 34,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_warhammer": {
+  "name": "Emeraldsteel warhammer",
+  "icon": "hammer",
+  "color": "#2fbf7a",
+  "value": 869,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "warhammer",
+  "power": 62,
+  "accuracy": 32,
+  "speed": 6,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_mace": {
+  "name": "Emeraldsteel mace",
+  "icon": "hammer",
+  "color": "#2fbf7a",
+  "value": 582,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "mace",
+  "power": 35,
+  "accuracy": 40,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": false,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_spear": {
+  "name": "Emeraldsteel spear",
+  "icon": "spear",
+  "color": "#2fbf7a",
+  "value": 582,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "spear",
+  "power": 37,
+  "accuracy": 46,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_halberd": {
+  "name": "Emeraldsteel halberd",
+  "icon": "spear",
+  "color": "#2fbf7a",
+  "value": 869,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "halberd",
+  "power": 58,
+  "accuracy": 40,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_glaive": {
+  "name": "Emeraldsteel glaive",
+  "icon": "spear",
+  "color": "#2fbf7a",
+  "value": 869,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "glaive",
+  "power": 50,
+  "accuracy": 40,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_scimitar": {
+  "name": "Emeraldsteel scimitar",
+  "icon": "curve",
+  "color": "#2fbf7a",
+  "value": 582,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "scimitar",
+  "power": 37,
+  "accuracy": 46,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_khopesh": {
+  "name": "Emeraldsteel khopesh",
+  "icon": "curve",
+  "color": "#2fbf7a",
+  "value": 582,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "khopesh",
+  "power": 41,
+  "accuracy": 42,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 60
+  }
+ },
+ "emeraldsteel_head": {
+  "name": "Emeraldsteel helm",
+  "icon": "helm",
+  "color": "#2fbf7a",
+  "value": 582,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 23,
+  "req": {
+   "defense": 60
+  }
+ },
+ "emeraldsteel_body": {
+  "name": "Emeraldsteel platebody",
+  "icon": "body",
+  "color": "#2fbf7a",
+  "value": 1443,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 51,
+  "req": {
+   "defense": 60
+  }
+ },
+ "emeraldsteel_legs": {
+  "name": "Emeraldsteel platelegs",
+  "icon": "legs",
+  "color": "#2fbf7a",
+  "value": 869,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 34,
+  "req": {
+   "defense": 60
+  }
+ },
+ "emeraldsteel_hands": {
+  "name": "Emeraldsteel gauntlets",
+  "icon": "gloves",
+  "color": "#2fbf7a",
+  "value": 295,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 12,
+  "req": {
+   "defense": 60
+  }
+ },
+ "emeraldsteel_feet": {
+  "name": "Emeraldsteel sabatons",
+  "icon": "boots",
+  "color": "#2fbf7a",
+  "value": 295,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 12,
+  "req": {
+   "defense": 60
+  }
+ },
+ "emeraldsteel_shield": {
+  "name": "Emeraldsteel shield",
+  "icon": "shield",
+  "color": "#2fbf7a",
+  "value": 869,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 37,
+  "req": {
+   "defense": 60
+  }
+ },
+ "sapphiresteel_ore": {
+  "name": "Sapphiresteel ore",
+  "icon": "ore",
+  "color": "#2f6fd8",
+  "value": 253
+ },
+ "sapphiresteel_bar": {
+  "name": "Sapphiresteel bar",
+  "icon": "bar",
+  "color": "#2f6fd8",
+  "value": 506
+ },
+ "sapphiresteel_dagger": {
+  "name": "Sapphiresteel dagger",
+  "icon": "dagger",
+  "color": "#2f6fd8",
+  "value": 510,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "dagger",
+  "power": 26,
+  "accuracy": 44,
+  "speed": 3,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_shortsword": {
+  "name": "Sapphiresteel shortsword",
+  "icon": "blade",
+  "color": "#2f6fd8",
+  "value": 510,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "shortsword",
+  "power": 35,
+  "accuracy": 49,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_longsword": {
+  "name": "Sapphiresteel longsword",
+  "icon": "blade",
+  "color": "#2f6fd8",
+  "value": 1012,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "longsword",
+  "power": 46,
+  "accuracy": 49,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_bastard": {
+  "name": "Sapphiresteel bastard sword",
+  "icon": "blade",
+  "color": "#2f6fd8",
+  "value": 1012,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "bastard",
+  "power": 55,
+  "accuracy": 47,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_greatsword": {
+  "name": "Sapphiresteel greatsword",
+  "icon": "blade",
+  "color": "#2f6fd8",
+  "value": 1514,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "greatsword",
+  "power": 73,
+  "accuracy": 44,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_battleaxe": {
+  "name": "Sapphiresteel battleaxe",
+  "icon": "axe",
+  "color": "#2f6fd8",
+  "value": 1514,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "battleaxe",
+  "power": 66,
+  "accuracy": 39,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_warhammer": {
+  "name": "Sapphiresteel warhammer",
+  "icon": "hammer",
+  "color": "#2f6fd8",
+  "value": 1514,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "warhammer",
+  "power": 73,
+  "accuracy": 37,
+  "speed": 6,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_mace": {
+  "name": "Sapphiresteel mace",
+  "icon": "hammer",
+  "color": "#2f6fd8",
+  "value": 1012,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "mace",
+  "power": 41,
+  "accuracy": 47,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": false,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_spear": {
+  "name": "Sapphiresteel spear",
+  "icon": "spear",
+  "color": "#2f6fd8",
+  "value": 1012,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "spear",
+  "power": 44,
+  "accuracy": 54,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_halberd": {
+  "name": "Sapphiresteel halberd",
+  "icon": "spear",
+  "color": "#2f6fd8",
+  "value": 1514,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "halberd",
+  "power": 69,
+  "accuracy": 47,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_glaive": {
+  "name": "Sapphiresteel glaive",
+  "icon": "spear",
+  "color": "#2f6fd8",
+  "value": 1514,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "glaive",
+  "power": 59,
+  "accuracy": 47,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_scimitar": {
+  "name": "Sapphiresteel scimitar",
+  "icon": "curve",
+  "color": "#2f6fd8",
+  "value": 1012,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "scimitar",
+  "power": 44,
+  "accuracy": 54,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_khopesh": {
+  "name": "Sapphiresteel khopesh",
+  "icon": "curve",
+  "color": "#2f6fd8",
+  "value": 1012,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "khopesh",
+  "power": 48,
+  "accuracy": 49,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 70
+  }
+ },
+ "sapphiresteel_head": {
+  "name": "Sapphiresteel helm",
+  "icon": "helm",
+  "color": "#2f6fd8",
+  "value": 1012,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 27,
+  "req": {
+   "defense": 70
+  }
+ },
+ "sapphiresteel_body": {
+  "name": "Sapphiresteel platebody",
+  "icon": "body",
+  "color": "#2f6fd8",
+  "value": 2518,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 59,
+  "req": {
+   "defense": 70
+  }
+ },
+ "sapphiresteel_legs": {
+  "name": "Sapphiresteel platelegs",
+  "icon": "legs",
+  "color": "#2f6fd8",
+  "value": 1514,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 40,
+  "req": {
+   "defense": 70
+  }
+ },
+ "sapphiresteel_hands": {
+  "name": "Sapphiresteel gauntlets",
+  "icon": "gloves",
+  "color": "#2f6fd8",
+  "value": 510,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 14,
+  "req": {
+   "defense": 70
+  }
+ },
+ "sapphiresteel_feet": {
+  "name": "Sapphiresteel sabatons",
+  "icon": "boots",
+  "color": "#2f6fd8",
+  "value": 510,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 14,
+  "req": {
+   "defense": 70
+  }
+ },
+ "sapphiresteel_shield": {
+  "name": "Sapphiresteel shield",
+  "icon": "shield",
+  "color": "#2f6fd8",
+  "value": 1514,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 43,
+  "req": {
+   "defense": 70
+  }
+ },
+ "celestial_ore": {
+  "name": "Celestial ore",
+  "icon": "ore",
+  "color": "#e8e2ff",
+  "value": 441
+ },
+ "celestial_bar": {
+  "name": "Celestial bar",
+  "icon": "bar",
+  "color": "#e8e2ff",
+  "value": 883
+ },
+ "celestial_dagger": {
+  "name": "Celestial dagger",
+  "icon": "dagger",
+  "color": "#e8e2ff",
+  "value": 887,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "dagger",
+  "power": 30,
+  "accuracy": 51,
+  "speed": 3,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_shortsword": {
+  "name": "Celestial shortsword",
+  "icon": "blade",
+  "color": "#e8e2ff",
+  "value": 887,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "shortsword",
+  "power": 41,
+  "accuracy": 57,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_longsword": {
+  "name": "Celestial longsword",
+  "icon": "blade",
+  "color": "#e8e2ff",
+  "value": 1766,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "longsword",
+  "power": 54,
+  "accuracy": 57,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_bastard": {
+  "name": "Celestial bastard sword",
+  "icon": "blade",
+  "color": "#e8e2ff",
+  "value": 1766,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "bastard",
+  "power": 65,
+  "accuracy": 54,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_greatsword": {
+  "name": "Celestial greatsword",
+  "icon": "blade",
+  "color": "#e8e2ff",
+  "value": 2645,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "greatsword",
+  "power": 86,
+  "accuracy": 51,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_battleaxe": {
+  "name": "Celestial battleaxe",
+  "icon": "axe",
+  "color": "#e8e2ff",
+  "value": 2645,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "battleaxe",
+  "power": 78,
+  "accuracy": 46,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_warhammer": {
+  "name": "Celestial warhammer",
+  "icon": "hammer",
+  "color": "#e8e2ff",
+  "value": 2645,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "warhammer",
+  "power": 86,
+  "accuracy": 43,
+  "speed": 6,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_mace": {
+  "name": "Celestial mace",
+  "icon": "hammer",
+  "color": "#e8e2ff",
+  "value": 1766,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "mace",
+  "power": 49,
+  "accuracy": 54,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": false,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_spear": {
+  "name": "Celestial spear",
+  "icon": "spear",
+  "color": "#e8e2ff",
+  "value": 1766,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "spear",
+  "power": 51,
+  "accuracy": 63,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_halberd": {
+  "name": "Celestial halberd",
+  "icon": "spear",
+  "color": "#e8e2ff",
+  "value": 2645,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "halberd",
+  "power": 81,
+  "accuracy": 54,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_glaive": {
+  "name": "Celestial glaive",
+  "icon": "spear",
+  "color": "#e8e2ff",
+  "value": 2645,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "glaive",
+  "power": 70,
+  "accuracy": 54,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_scimitar": {
+  "name": "Celestial scimitar",
+  "icon": "curve",
+  "color": "#e8e2ff",
+  "value": 1766,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "scimitar",
+  "power": 51,
+  "accuracy": 63,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_khopesh": {
+  "name": "Celestial khopesh",
+  "icon": "curve",
+  "color": "#e8e2ff",
+  "value": 1766,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "khopesh",
+  "power": 57,
+  "accuracy": 57,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 80
+  }
+ },
+ "celestial_head": {
+  "name": "Celestial helm",
+  "icon": "helm",
+  "color": "#e8e2ff",
+  "value": 1766,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 32,
+  "req": {
+   "defense": 80
+  }
+ },
+ "celestial_body": {
+  "name": "Celestial platebody",
+  "icon": "body",
+  "color": "#e8e2ff",
+  "value": 4403,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 70,
+  "req": {
+   "defense": 80
+  }
+ },
+ "celestial_legs": {
+  "name": "Celestial platelegs",
+  "icon": "legs",
+  "color": "#e8e2ff",
+  "value": 2645,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 48,
+  "req": {
+   "defense": 80
+  }
+ },
+ "celestial_hands": {
+  "name": "Celestial gauntlets",
+  "icon": "gloves",
+  "color": "#e8e2ff",
+  "value": 887,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 16,
+  "req": {
+   "defense": 80
+  }
+ },
+ "celestial_feet": {
+  "name": "Celestial sabatons",
+  "icon": "boots",
+  "color": "#e8e2ff",
+  "value": 887,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 16,
+  "req": {
+   "defense": 80
+  }
+ },
+ "celestial_shield": {
+  "name": "Celestial shield",
+  "icon": "shield",
+  "color": "#e8e2ff",
+  "value": 2645,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 51,
+  "req": {
+   "defense": 80
+  }
+ },
+ "resonance_ore": {
+  "name": "Divine Resonance ore",
+  "icon": "ore",
+  "color": "#7fe8ff",
+  "value": 771
+ },
+ "resonance_bar": {
+  "name": "Divine Resonance bar",
+  "icon": "bar",
+  "color": "#7fe8ff",
+  "value": 1543
+ },
+ "resonance_dagger": {
+  "name": "Divine Resonance dagger",
+  "icon": "dagger",
+  "color": "#7fe8ff",
+  "value": 1547,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "dagger",
+  "power": 35,
+  "accuracy": 59,
+  "speed": 3,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_shortsword": {
+  "name": "Divine Resonance shortsword",
+  "icon": "blade",
+  "color": "#7fe8ff",
+  "value": 1547,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "shortsword",
+  "power": 47,
+  "accuracy": 66,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_longsword": {
+  "name": "Divine Resonance longsword",
+  "icon": "blade",
+  "color": "#7fe8ff",
+  "value": 3086,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "longsword",
+  "power": 63,
+  "accuracy": 66,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_bastard": {
+  "name": "Divine Resonance bastard sword",
+  "icon": "blade",
+  "color": "#7fe8ff",
+  "value": 3086,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "bastard",
+  "power": 75,
+  "accuracy": 63,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_greatsword": {
+  "name": "Divine Resonance greatsword",
+  "icon": "blade",
+  "color": "#7fe8ff",
+  "value": 4625,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "greatsword",
+  "power": 100,
+  "accuracy": 59,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_battleaxe": {
+  "name": "Divine Resonance battleaxe",
+  "icon": "axe",
+  "color": "#7fe8ff",
+  "value": 4625,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "battleaxe",
+  "power": 91,
+  "accuracy": 53,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_warhammer": {
+  "name": "Divine Resonance warhammer",
+  "icon": "hammer",
+  "color": "#7fe8ff",
+  "value": 4625,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "warhammer",
+  "power": 100,
+  "accuracy": 50,
+  "speed": 6,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_mace": {
+  "name": "Divine Resonance mace",
+  "icon": "hammer",
+  "color": "#7fe8ff",
+  "value": 3086,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "mace",
+  "power": 57,
+  "accuracy": 63,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": false,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_spear": {
+  "name": "Divine Resonance spear",
+  "icon": "spear",
+  "color": "#7fe8ff",
+  "value": 3086,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "spear",
+  "power": 60,
+  "accuracy": 73,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_halberd": {
+  "name": "Divine Resonance halberd",
+  "icon": "spear",
+  "color": "#7fe8ff",
+  "value": 4625,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "halberd",
+  "power": 94,
+  "accuracy": 63,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_glaive": {
+  "name": "Divine Resonance glaive",
+  "icon": "spear",
+  "color": "#7fe8ff",
+  "value": 4625,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "glaive",
+  "power": 82,
+  "accuracy": 63,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_scimitar": {
+  "name": "Divine Resonance scimitar",
+  "icon": "curve",
+  "color": "#7fe8ff",
+  "value": 3086,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "scimitar",
+  "power": 60,
+  "accuracy": 73,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_khopesh": {
+  "name": "Divine Resonance khopesh",
+  "icon": "curve",
+  "color": "#7fe8ff",
+  "value": 3086,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "khopesh",
+  "power": 66,
+  "accuracy": 66,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 90
+  }
+ },
+ "resonance_head": {
+  "name": "Divine Resonance helm",
+  "icon": "helm",
+  "color": "#7fe8ff",
+  "value": 3086,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 37,
+  "req": {
+   "defense": 90
+  }
+ },
+ "resonance_body": {
+  "name": "Divine Resonance platebody",
+  "icon": "body",
+  "color": "#7fe8ff",
+  "value": 7703,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 81,
+  "req": {
+   "defense": 90
+  }
+ },
+ "resonance_legs": {
+  "name": "Divine Resonance platelegs",
+  "icon": "legs",
+  "color": "#7fe8ff",
+  "value": 4625,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 56,
+  "req": {
+   "defense": 90
+  }
+ },
+ "resonance_hands": {
+  "name": "Divine Resonance gauntlets",
+  "icon": "gloves",
+  "color": "#7fe8ff",
+  "value": 1547,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 18,
+  "req": {
+   "defense": 90
+  }
+ },
+ "resonance_feet": {
+  "name": "Divine Resonance sabatons",
+  "icon": "boots",
+  "color": "#7fe8ff",
+  "value": 1547,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 18,
+  "req": {
+   "defense": 90
+  }
+ },
+ "resonance_shield": {
+  "name": "Divine Resonance shield",
+  "icon": "shield",
+  "color": "#7fe8ff",
+  "value": 4625,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 59,
+  "req": {
+   "defense": 90
+  }
+ },
+ "sevenfold_ore": {
+  "name": "Sevenfold Sacred ore",
+  "icon": "ore",
+  "color": "#ffe27a",
+  "value": 1348
+ },
+ "sevenfold_bar": {
+  "name": "Sevenfold Sacred bar",
+  "icon": "bar",
+  "color": "#ffe27a",
+  "value": 2697
+ },
+ "sevenfold_dagger": {
+  "name": "Sevenfold Sacred dagger",
+  "icon": "dagger",
+  "color": "#ffe27a",
+  "value": 2701,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "dagger",
+  "power": 41,
+  "accuracy": 68,
+  "speed": 3,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_shortsword": {
+  "name": "Sevenfold Sacred shortsword",
+  "icon": "blade",
+  "color": "#ffe27a",
+  "value": 2701,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "shortsword",
+  "power": 55,
+  "accuracy": 76,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_longsword": {
+  "name": "Sevenfold Sacred longsword",
+  "icon": "blade",
+  "color": "#ffe27a",
+  "value": 5394,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "longsword",
+  "power": 73,
+  "accuracy": 76,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_bastard": {
+  "name": "Sevenfold Sacred bastard sword",
+  "icon": "blade",
+  "color": "#ffe27a",
+  "value": 5394,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "bastard",
+  "power": 87,
+  "accuracy": 72,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_greatsword": {
+  "name": "Sevenfold Sacred greatsword",
+  "icon": "blade",
+  "color": "#ffe27a",
+  "value": 8087,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "greatsword",
+  "power": 116,
+  "accuracy": 68,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_battleaxe": {
+  "name": "Sevenfold Sacred battleaxe",
+  "icon": "axe",
+  "color": "#ffe27a",
+  "value": 8087,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "battleaxe",
+  "power": 105,
+  "accuracy": 61,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_warhammer": {
+  "name": "Sevenfold Sacred warhammer",
+  "icon": "hammer",
+  "color": "#ffe27a",
+  "value": 8087,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "warhammer",
+  "power": 116,
+  "accuracy": 57,
+  "speed": 6,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_mace": {
+  "name": "Sevenfold Sacred mace",
+  "icon": "hammer",
+  "color": "#ffe27a",
+  "value": 5394,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "mace",
+  "power": 66,
+  "accuracy": 72,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": false,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_spear": {
+  "name": "Sevenfold Sacred spear",
+  "icon": "spear",
+  "color": "#ffe27a",
+  "value": 5394,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "spear",
+  "power": 69,
+  "accuracy": 84,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_halberd": {
+  "name": "Sevenfold Sacred halberd",
+  "icon": "spear",
+  "color": "#ffe27a",
+  "value": 8087,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "halberd",
+  "power": 109,
+  "accuracy": 72,
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_glaive": {
+  "name": "Sevenfold Sacred glaive",
+  "icon": "spear",
+  "color": "#ffe27a",
+  "value": 8087,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "glaive",
+  "power": 95,
+  "accuracy": 72,
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": true,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_scimitar": {
+  "name": "Sevenfold Sacred scimitar",
+  "icon": "curve",
+  "color": "#ffe27a",
+  "value": 5394,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "scimitar",
+  "power": 69,
+  "accuracy": 84,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_khopesh": {
+  "name": "Sevenfold Sacred khopesh",
+  "icon": "curve",
+  "color": "#ffe27a",
+  "value": 5394,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "khopesh",
+  "power": 77,
+  "accuracy": 76,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 99
+  }
+ },
+ "sevenfold_head": {
+  "name": "Sevenfold Sacred helm",
+  "icon": "helm",
+  "color": "#ffe27a",
+  "value": 5394,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 44,
+  "req": {
+   "defense": 99
+  }
+ },
+ "sevenfold_body": {
+  "name": "Sevenfold Sacred platebody",
+  "icon": "body",
+  "color": "#ffe27a",
+  "value": 13473,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 97,
+  "req": {
+   "defense": 99
+  }
+ },
+ "sevenfold_legs": {
+  "name": "Sevenfold Sacred platelegs",
+  "icon": "legs",
+  "color": "#ffe27a",
+  "value": 8087,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 66,
+  "req": {
+   "defense": 99
+  }
+ },
+ "sevenfold_hands": {
+  "name": "Sevenfold Sacred gauntlets",
+  "icon": "gloves",
+  "color": "#ffe27a",
+  "value": 2701,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 22,
+  "req": {
+   "defense": 99
+  }
+ },
+ "sevenfold_feet": {
+  "name": "Sevenfold Sacred sabatons",
+  "icon": "boots",
+  "color": "#ffe27a",
+  "value": 2701,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 22,
+  "req": {
+   "defense": 99
+  }
+ },
+ "sevenfold_shield": {
+  "name": "Sevenfold Sacred shield",
+  "icon": "shield",
+  "color": "#ffe27a",
+  "value": 8087,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 70,
+  "req": {
+   "defense": 99
+  }
+ },
+ "ash_shortbow": {
+  "name": "Ash shortbow",
+  "icon": "bow",
+  "color": "#a8855a",
+  "value": 38,
+  "slot": "weapon",
+  "style": "archery",
+  "family": "shortbow",
+  "power": 5,
+  "accuracy": 11,
+  "speed": 3,
+  "damage": "pierce",
+  "two_handed": true,
+  "range": 5,
+  "ammo": "arrows",
+  "req": {
+   "archery": 1
+  }
+ },
+ "yew_longbow": {
+  "name": "Yew longbow",
+  "icon": "bow",
+  "color": "#8a5a32",
+  "value": 190,
+  "slot": "weapon",
+  "style": "archery",
+  "family": "longbow",
+  "power": 17,
+  "accuracy": 23,
+  "speed": 5,
+  "damage": "pierce",
+  "two_handed": true,
+  "range": 7,
+  "ammo": "arrows",
+  "req": {
+   "archery": 20
+  }
+ },
+ "crossbow": {
+  "name": "Watch crossbow",
+  "icon": "bow",
+  "color": "#6b5a48",
+  "value": 270,
+  "slot": "weapon",
+  "style": "archery",
+  "family": "crossbow",
+  "power": 24,
+  "accuracy": 30,
+  "speed": 5,
+  "damage": "pierce",
+  "two_handed": false,
+  "range": 7,
+  "ammo": "arrows",
+  "req": {
+   "archery": 30
+  }
+ },
+ "ash_quarterstaff": {
+  "name": "Ash quarterstaff",
+  "icon": "staff",
+  "color": "#a8855a",
+  "value": 20,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "quarterstaff",
+  "power": 5,
+  "accuracy": 8,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {}
+ },
+ "pilgrim_scepter": {
+  "name": "Pilgrim's sceptre",
+  "icon": "staff",
+  "color": "#9df2d0",
+  "value": 40,
+  "slot": "weapon",
+  "style": "sorcery",
+  "family": "scepter",
+  "power": 6,
+  "accuracy": 10,
+  "speed": 5,
+  "damage": "sorcery",
+  "two_handed": false,
+  "range": 6,
+  "ammo": "sigil_stone",
+  "req": {}
+ },
+ "emerald_judgment": {
+  "name": "Emerald Judgment",
+  "icon": "blade",
+  "color": "#35d18a",
+  "value": 9000,
+  "style": "melee",
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "slot": "weapon",
+  "family": "longsword",
+  "power": 64,
+  "accuracy": 99,
+  "req": {
+   "attack": 80
+  },
+  "legendary": true
+ },
+ "sapphire_wisdom": {
+  "name": "Sapphire Wisdom",
+  "icon": "curve",
+  "color": "#3f7fe8",
+  "value": 9000,
+  "style": "melee",
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "slot": "weapon",
+  "family": "khopesh",
+  "power": 62,
+  "accuracy": 99,
+  "req": {
+   "attack": 80
+  },
+  "legendary": true
+ },
+ "staff_seven_mysteries": {
+  "name": "Staff of the Seven Mysteries",
+  "icon": "staff",
+  "color": "#7fe8b0",
+  "value": 9000,
+  "style": "sorcery",
+  "speed": 5,
+  "damage": "sorcery",
+  "two_handed": false,
+  "range": 7,
+  "ammo": "sigil_stone",
+  "slot": "weapon",
+  "family": "scepter",
+  "power": 60,
+  "accuracy": 99,
+  "req": {
+   "sorcery": 80
+  },
+  "legendary": true
+ },
+ "blade_open_path": {
+  "name": "Blade of the Open Path",
+  "icon": "blade",
+  "color": "#dff6ff",
+  "value": 9000,
+  "style": "melee",
+  "speed": 5,
+  "damage": "slash",
+  "two_handed": false,
+  "slot": "weapon",
+  "family": "bastard",
+  "power": 40,
+  "accuracy": 66,
+  "req": {
+   "attack": 40
+  },
+  "legendary": true
+ },
+ "river_khopesh": {
+  "name": "Khopesh of the Sacred River",
+  "icon": "curve",
+  "color": "#40c0c8",
+  "value": 9000,
+  "style": "melee",
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "slot": "weapon",
+  "family": "khopesh",
+  "power": 34,
+  "accuracy": 50,
+  "req": {
+   "attack": 35
+  },
+  "legendary": true
+ },
+ "radiant_hammer": {
+  "name": "Hammer of the Radiant Guardian",
+  "icon": "hammer",
+  "color": "#ffe9a0",
+  "value": 9000,
+  "style": "melee",
+  "speed": 6,
+  "damage": "crush",
+  "two_handed": true,
+  "slot": "weapon",
+  "family": "warhammer",
+  "power": 66,
+  "accuracy": 70,
+  "req": {
+   "attack": 60
+  },
+  "legendary": true
+ },
+ "bow_seven_stars": {
+  "name": "Bow of the Seven Stars",
+  "icon": "bow",
+  "color": "#cfe0ff",
+  "value": 9000,
+  "style": "archery",
+  "speed": 5,
+  "damage": "pierce",
+  "two_handed": true,
+  "range": 8,
+  "ammo": "arrows",
+  "slot": "weapon",
+  "family": "longbow",
+  "power": 55,
+  "accuracy": 90,
+  "req": {
+   "archery": 75
+  },
+  "legendary": true
+ },
+ "obsidian_dominion": {
+  "name": "Obsidian Dominion",
+  "icon": "blade",
+  "color": "#4a2440",
+  "value": 9000,
+  "style": "melee",
+  "speed": 6,
+  "damage": "slash",
+  "two_handed": true,
+  "slot": "weapon",
+  "family": "greatsword",
+  "power": 28,
+  "accuracy": 30,
+  "req": {
+   "attack": 15
+  },
+  "legendary": true
+ },
+ "architect_spear": {
+  "name": "Spear of the Forgotten Architect",
+  "icon": "spear",
+  "color": "#d8d0b0",
+  "value": 9000,
+  "style": "melee",
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "slot": "weapon",
+  "family": "spear",
+  "power": 48,
+  "accuracy": 80,
+  "req": {
+   "attack": 65
+  },
+  "legendary": true
+ },
+ "regeneration_scepter": {
+  "name": "Scepter of Divine Regeneration",
+  "icon": "staff",
+  "color": "#8dffb0",
+  "value": 9000,
+  "style": "sorcery",
+  "speed": 5,
+  "damage": "sorcery",
+  "two_handed": false,
+  "range": 7,
+  "ammo": "sigil_stone",
+  "slot": "weapon",
+  "family": "scepter",
+  "power": 45,
+  "accuracy": 70,
+  "req": {
+   "sorcery": 60
+  },
+  "legendary": true
+ },
+ "emerald_knight_head": {
+  "name": "Emerald Knight helm",
+  "icon": "helm",
+  "color": "#1f9a62",
+  "value": 420,
+  "slot": "head",
+  "kind": "plate",
+  "trim": "#d8b13c",
+  "defence": 14,
+  "req": {
+   "defense": 30
+  }
+ },
+ "emerald_knight_body": {
+  "name": "Emerald Knight cuirass",
+  "icon": "body",
+  "color": "#1f9a62",
+  "value": 924,
+  "slot": "body",
+  "kind": "plate",
+  "trim": "#d8b13c",
+  "defence": 31,
+  "req": {
+   "defense": 30
+  }
+ },
+ "emerald_knight_legs": {
+  "name": "Emerald Knight greaves",
+  "icon": "legs",
+  "color": "#1f9a62",
+  "value": 630,
+  "slot": "legs",
+  "kind": "plate",
+  "trim": "#d8b13c",
+  "defence": 21,
+  "req": {
+   "defense": 30
+  }
+ },
+ "sapphire_guard_head": {
+  "name": "Sapphire Royal Guard helm",
+  "icon": "helm",
+  "color": "#2257b8",
+  "value": 420,
+  "slot": "head",
+  "kind": "plate",
+  "trim": "#e0b83a",
+  "defence": 14,
+  "req": {
+   "defense": 30
+  }
+ },
+ "sapphire_guard_body": {
+  "name": "Sapphire Royal Guard cuirass",
+  "icon": "body",
+  "color": "#2257b8",
+  "value": 924,
+  "slot": "body",
+  "kind": "plate",
+  "trim": "#e0b83a",
+  "defence": 31,
+  "req": {
+   "defense": 30
+  }
+ },
+ "sapphire_guard_legs": {
+  "name": "Sapphire Royal Guard greaves",
+  "icon": "legs",
+  "color": "#2257b8",
+  "value": 630,
+  "slot": "legs",
+  "kind": "plate",
+  "trim": "#e0b83a",
+  "defence": 21,
+  "req": {
+   "defense": 30
+  }
+ },
+ "temple_guardian_head": {
+  "name": "Temple Guardian helm",
+  "icon": "helm",
+  "color": "#e9e4cf",
+  "value": 540,
+  "slot": "head",
+  "kind": "plate",
+  "trim": "#1f9a62",
+  "defence": 18,
+  "req": {
+   "defense": 45
+  },
+  "devotion_bonus": 4
+ },
+ "temple_guardian_body": {
+  "name": "Temple Guardian cuirass",
+  "icon": "body",
+  "color": "#e9e4cf",
+  "value": 1188,
+  "slot": "body",
+  "kind": "plate",
+  "trim": "#1f9a62",
+  "defence": 40,
+  "req": {
+   "defense": 45
+  },
+  "devotion_bonus": 4
+ },
+ "temple_guardian_legs": {
+  "name": "Temple Guardian greaves",
+  "icon": "legs",
+  "color": "#e9e4cf",
+  "value": 810,
+  "slot": "legs",
+  "kind": "plate",
+  "trim": "#1f9a62",
+  "defence": 27,
+  "req": {
+   "defense": 45
+  },
+  "devotion_bonus": 4
+ },
+ "prophetic_head": {
+  "name": "Prophetic hood",
+  "icon": "helm",
+  "color": "#1f8a5e",
+  "value": 180,
+  "slot": "head",
+  "kind": "cloth",
+  "trim": "#f0e8d0",
+  "defence": 6,
+  "req": {
+   "defense": 20
+  },
+  "devotion_bonus": 4
+ },
+ "prophetic_body": {
+  "name": "Prophetic vestments",
+  "icon": "body",
+  "color": "#1f8a5e",
+  "value": 396,
+  "slot": "body",
+  "kind": "cloth",
+  "trim": "#f0e8d0",
+  "defence": 13,
+  "req": {
+   "defense": 20
+  },
+  "devotion_bonus": 4
+ },
+ "prophetic_legs": {
+  "name": "Prophetic robe skirt",
+  "icon": "legs",
+  "color": "#1f8a5e",
+  "value": 270,
+  "slot": "legs",
+  "kind": "cloth",
+  "trim": "#f0e8d0",
+  "defence": 9,
+  "req": {
+   "defense": 20
+  },
+  "devotion_bonus": 4
+ },
+ "radiant_path_head": {
+  "name": "Radiant Path helm",
+  "icon": "helm",
+  "color": "#eef2fa",
+  "value": 660,
+  "slot": "head",
+  "kind": "plate",
+  "trim": "#59b8ff",
+  "defence": 22,
+  "req": {
+   "defense": 55
+  }
+ },
+ "radiant_path_body": {
+  "name": "Radiant Path cuirass",
+  "icon": "body",
+  "color": "#eef2fa",
+  "value": 1452,
+  "slot": "body",
+  "kind": "plate",
+  "trim": "#59b8ff",
+  "defence": 48,
+  "req": {
+   "defense": 55
+  }
+ },
+ "radiant_path_legs": {
+  "name": "Radiant Path greaves",
+  "icon": "legs",
+  "color": "#eef2fa",
+  "value": 990,
+  "slot": "legs",
+  "kind": "plate",
+  "trim": "#59b8ff",
+  "defence": 33,
+  "req": {
+   "defense": 55
+  }
+ },
+ "obsidian_legion_head": {
+  "name": "Obsidian Legion helm",
+  "icon": "helm",
+  "color": "#1d171f",
+  "value": 360,
+  "slot": "head",
+  "kind": "plate",
+  "trim": "#c8283a",
+  "defence": 12,
+  "req": {
+   "defense": 25
+  }
+ },
+ "obsidian_legion_body": {
+  "name": "Obsidian Legion cuirass",
+  "icon": "body",
+  "color": "#1d171f",
+  "value": 792,
+  "slot": "body",
+  "kind": "plate",
+  "trim": "#c8283a",
+  "defence": 26,
+  "req": {
+   "defense": 25
+  }
+ },
+ "obsidian_legion_legs": {
+  "name": "Obsidian Legion greaves",
+  "icon": "legs",
+  "color": "#1d171f",
+  "value": 540,
+  "slot": "legs",
+  "kind": "plate",
+  "trim": "#c8283a",
+  "defence": 18,
+  "req": {
+   "defense": 25
+  }
+ },
+ "mantid_chitin_head": {
+  "name": "Mantid Chitin helm",
+  "icon": "helm",
+  "color": "#cfd8b0",
+  "value": 480,
+  "slot": "head",
+  "kind": "plate",
+  "trim": "#6fae8a",
+  "defence": 16,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mantid_chitin_body": {
+  "name": "Mantid Chitin cuirass",
+  "icon": "body",
+  "color": "#cfd8b0",
+  "value": 1056,
+  "slot": "body",
+  "kind": "plate",
+  "trim": "#6fae8a",
+  "defence": 35,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mantid_chitin_legs": {
+  "name": "Mantid Chitin greaves",
+  "icon": "legs",
+  "color": "#cfd8b0",
+  "value": 720,
+  "slot": "legs",
+  "kind": "plate",
+  "trim": "#6fae8a",
+  "defence": 24,
+  "req": {
+   "defense": 40
+  }
+ },
+ "saturnian_head": {
+  "name": "Saturnian Clockwork helm",
+  "icon": "helm",
+  "color": "#3a3f4a",
+  "value": 720,
+  "slot": "head",
+  "kind": "plate",
+  "trim": "#d8a83a",
+  "defence": 24,
+  "req": {
+   "defense": 65
+  }
+ },
+ "saturnian_body": {
+  "name": "Saturnian Clockwork cuirass",
+  "icon": "body",
+  "color": "#3a3f4a",
+  "value": 1584,
+  "slot": "body",
+  "kind": "plate",
+  "trim": "#d8a83a",
+  "defence": 53,
+  "req": {
+   "defense": 65
+  }
+ },
+ "saturnian_legs": {
+  "name": "Saturnian Clockwork greaves",
+  "icon": "legs",
+  "color": "#3a3f4a",
+  "value": 1080,
+  "slot": "legs",
+  "kind": "plate",
+  "trim": "#d8a83a",
+  "defence": 36,
+  "req": {
+   "defense": 65
+  }
+ },
+ "sevenfold_divine_head": {
+  "name": "Sevenfold Divine helm",
+  "icon": "helm",
+  "color": "#1fae74",
+  "value": 1200,
+  "slot": "head",
+  "kind": "plate",
+  "trim": "#ffe27a",
+  "defence": 40,
+  "req": {
+   "defense": 90
+  },
+  "devotion_bonus": 4
+ },
+ "sevenfold_divine_body": {
+  "name": "Sevenfold Divine cuirass",
+  "icon": "body",
+  "color": "#1fae74",
+  "value": 2640,
+  "slot": "body",
+  "kind": "plate",
+  "trim": "#ffe27a",
+  "defence": 88,
+  "req": {
+   "defense": 90
+  },
+  "devotion_bonus": 4
+ },
+ "sevenfold_divine_legs": {
+  "name": "Sevenfold Divine greaves",
+  "icon": "legs",
+  "color": "#1fae74",
+  "value": 1800,
+  "slot": "legs",
+  "kind": "plate",
+  "trim": "#ffe27a",
+  "defence": 60,
+  "req": {
+   "defense": 90
+  },
+  "devotion_bonus": 4
+ },
+ "traveller_tunic": {
+  "name": "Traveller's tunic",
+  "icon": "body",
+  "color": "#8a6a48",
+  "value": 8,
+  "slot": "body",
+  "kind": "cloth",
+  "defence": 2,
+  "req": {}
+ },
+ "traveller_hose": {
+  "name": "Traveller's hose",
+  "icon": "legs",
+  "color": "#5a4a38",
+  "value": 6,
+  "slot": "legs",
+  "kind": "cloth",
+  "defence": 1,
+  "req": {}
+ },
+ "leather_gloves": {
+  "name": "Leather gloves",
+  "icon": "gloves",
+  "color": "#8a5a32",
+  "value": 14,
+  "slot": "hands",
+  "kind": "cloth",
+  "defence": 1,
+  "req": {}
+ },
+ "leather_boots": {
+  "name": "Leather boots",
+  "icon": "boots",
+  "color": "#6b4428",
+  "value": 14,
+  "slot": "feet",
+  "kind": "cloth",
+  "defence": 1,
+  "req": {}
+ },
+ "wool_cape": {
+  "name": "Green wool cape",
+  "icon": "cape",
+  "color": "#2f7a52",
+  "value": 30,
+  "slot": "cape",
+  "defence": 2,
+  "req": {}
+ },
+ "emerald_cape": {
+  "name": "Cape of the Emerald Crown",
+  "icon": "cape",
+  "color": "#14955c",
+  "value": 400,
+  "slot": "cape",
+  "defence": 5,
+  "req": {}
+ },
+ "sapphire_cape": {
+  "name": "Cape of the Sapphire Crown",
+  "icon": "cape",
+  "color": "#2257c8",
+  "value": 400,
+  "slot": "cape",
+  "defence": 5,
+  "req": {}
+ },
+ "seven_amulet": {
+  "name": "Amulet of the Seven Arms",
+  "icon": "amulet",
+  "color": "#f2c84a",
+  "value": 300,
+  "slot": "neck",
+  "defence": 2,
+  "accuracy": 4,
+  "devotion_bonus": 3,
+  "req": {}
+ },
+ "copper_ring": {
+  "name": "Copper ring",
+  "icon": "ring",
+  "color": "#c8884a",
+  "value": 25,
+  "slot": "ring",
+  "defence": 1,
+  "req": {}
+ },
+ "river_ring": {
+  "name": "Ring of the Sacred River",
+  "icon": "ring",
+  "color": "#40c0c8",
+  "value": 500,
+  "slot": "ring",
+  "power": 2,
+  "accuracy": 3,
+  "req": {}
+ },
+ "cape_attack": {
+  "name": "Attack mastery cape",
+  "icon": "cape",
+  "color": "#503c5a",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "attack": 99
+  },
+  "mastery": "attack"
+ },
+ "cape_strength": {
+  "name": "Strength mastery cape",
+  "icon": "cape",
+  "color": "#859d79",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "strength": 99
+  },
+  "mastery": "strength"
+ },
+ "cape_defense": {
+  "name": "Defense mastery cape",
+  "icon": "cape",
+  "color": "#ba4a98",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "defense": 99
+  },
+  "mastery": "defense"
+ },
+ "cape_vitality": {
+  "name": "Vitality mastery cape",
+  "icon": "cape",
+  "color": "#efabb7",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "vitality": 99
+  },
+  "mastery": "vitality"
+ },
+ "cape_archery": {
+  "name": "Archery mastery cape",
+  "icon": "cape",
+  "color": "#7a58d6",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "archery": 99
+  },
+  "mastery": "archery"
+ },
+ "cape_sorcery": {
+  "name": "Sorcery mastery cape",
+  "icon": "cape",
+  "color": "#afb9f5",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "sorcery": 99
+  },
+  "mastery": "sorcery"
+ },
+ "cape_devotion": {
+  "name": "Devotion mastery cape",
+  "icon": "cape",
+  "color": "#e46674",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "devotion": 99
+  },
+  "mastery": "devotion"
+ },
+ "cape_resonance": {
+  "name": "Resonance mastery cape",
+  "icon": "cape",
+  "color": "#6fc793",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "resonance": 99
+  },
+  "mastery": "resonance"
+ },
+ "cape_mining": {
+  "name": "Mining mastery cape",
+  "icon": "cape",
+  "color": "#a474b2",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "mining": 99
+  },
+  "mastery": "mining"
+ },
+ "cape_woodcutting": {
+  "name": "Woodcutting mastery cape",
+  "icon": "cape",
+  "color": "#d9d5d1",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "woodcutting": 99
+  },
+  "mastery": "woodcutting"
+ },
+ "cape_fishing": {
+  "name": "Fishing mastery cape",
+  "icon": "cape",
+  "color": "#6482f0",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "fishing": 99
+  },
+  "mastery": "fishing"
+ },
+ "cape_hunting": {
+  "name": "Hunting mastery cape",
+  "icon": "cape",
+  "color": "#99e36f",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "hunting": 99
+  },
+  "mastery": "hunting"
+ },
+ "cape_farming": {
+  "name": "Farming mastery cape",
+  "icon": "cape",
+  "color": "#ce908e",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "farming": 99
+  },
+  "mastery": "farming"
+ },
+ "cape_herbalism": {
+  "name": "Herbalism mastery cape",
+  "icon": "cape",
+  "color": "#593dad",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "herbalism": 99
+  },
+  "mastery": "herbalism"
+ },
+ "cape_archaeology": {
+  "name": "Archaeology mastery cape",
+  "icon": "cape",
+  "color": "#8e9ecc",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "archaeology": 99
+  },
+  "mastery": "archaeology"
+ },
+ "cape_smithing": {
+  "name": "Smithing mastery cape",
+  "icon": "cape",
+  "color": "#c34beb",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "smithing": 99
+  },
+  "mastery": "smithing"
+ },
+ "cape_crafting": {
+  "name": "Crafting mastery cape",
+  "icon": "cape",
+  "color": "#f8ac6a",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "crafting": 99
+  },
+  "mastery": "crafting"
+ },
+ "cape_cooking": {
+  "name": "Cooking mastery cape",
+  "icon": "cape",
+  "color": "#835989",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "cooking": 99
+  },
+  "mastery": "cooking"
+ },
+ "cape_alchemy": {
+  "name": "Alchemy mastery cape",
+  "icon": "cape",
+  "color": "#b8baa8",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "alchemy": 99
+  },
+  "mastery": "alchemy"
+ },
+ "cape_fletching": {
+  "name": "Fletching mastery cape",
+  "icon": "cape",
+  "color": "#ed67c7",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "fletching": 99
+  },
+  "mastery": "fletching"
+ },
+ "cape_enchanting": {
+  "name": "Enchanting mastery cape",
+  "icon": "cape",
+  "color": "#78c8e6",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "enchanting": 99
+  },
+  "mastery": "enchanting"
+ },
+ "cape_construction": {
+  "name": "Construction mastery cape",
+  "icon": "cape",
+  "color": "#ad7565",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "construction": 99
+  },
+  "mastery": "construction"
+ },
+ "cape_tailoring": {
+  "name": "Tailoring mastery cape",
+  "icon": "cape",
+  "color": "#e2d684",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "tailoring": 99
+  },
+  "mastery": "tailoring"
+ },
+ "cape_agility": {
+  "name": "Agility mastery cape",
+  "icon": "cape",
+  "color": "#6d83a3",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "agility": 99
+  },
+  "mastery": "agility"
+ },
+ "cape_stealth": {
+  "name": "Stealth mastery cape",
+  "icon": "cape",
+  "color": "#a2e4c2",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "stealth": 99
+  },
+  "mastery": "stealth"
+ },
+ "cape_navigation": {
+  "name": "Navigation mastery cape",
+  "icon": "cape",
+  "color": "#d791e1",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "navigation": 99
+  },
+  "mastery": "navigation"
+ },
+ "cape_contemplation": {
+  "name": "Contemplation mastery cape",
+  "icon": "cape",
+  "color": "#623e60",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "contemplation": 99
+  },
+  "mastery": "contemplation"
+ },
+ "cape_discernment": {
+  "name": "Discernment mastery cape",
+  "icon": "cape",
+  "color": "#979f7f",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "discernment": 99
+  },
+  "mastery": "discernment"
+ },
+ "cape_beast_lore": {
+  "name": "Beast Lore mastery cape",
+  "icon": "cape",
+  "color": "#cc4c9e",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "beast_lore": 99
+  },
+  "mastery": "beast_lore"
+ },
+ "cape_dimensional_studies": {
+  "name": "Dimensional Studies mastery cape",
+  "icon": "cape",
+  "color": "#57adbd",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "dimensional_studies": 99
+  },
+  "mastery": "dimensional_studies"
+ },
+ "oak_log": {
+  "name": "Oak logs",
+  "icon": "log",
+  "color": "#9a7444",
   "value": 6
  },
- "raw_fin": {
-  "name": "Raw glimmerfin",
+ "yew_log": {
+  "name": "Yew logs",
+  "icon": "log",
+  "color": "#7a4a2a",
+  "value": 30
+ },
+ "raw_trout": {
+  "name": "Raw river trout",
   "icon": "fish",
   "color": "#8fb8c8",
   "value": 6
  },
- "cooked_fin": {
-  "name": "Grilled glimmerfin",
+ "cooked_trout": {
+  "name": "Cooked river trout",
   "icon": "fish",
   "color": "#d99a5b",
   "value": 12,
-  "heal": 6
+  "heal": 7
+ },
+ "raw_sturgeon": {
+  "name": "Raw sturgeon",
+  "icon": "fish",
+  "color": "#7f93a8",
+  "value": 30
+ },
+ "cooked_sturgeon": {
+  "name": "Cooked sturgeon",
+  "icon": "fish",
+  "color": "#c9784a",
+  "value": 55,
+  "heal": 15
  },
  "burnt_food": {
   "name": "Charred remains",
@@ -269,130 +4562,105 @@
   "color": "#3b332e",
   "value": 0
  },
- "sylvan_fruit": {
-  "name": "Sylvan fruit",
+ "bread": {
+  "name": "Barley bread",
   "icon": "food",
-  "color": "#c86fd0",
-  "value": 5,
-  "heal": 3
+  "color": "#d8b071",
+  "value": 8,
+  "heal": 4
  },
- "ration": {
-  "name": "Fleet ration",
-  "icon": "food",
-  "color": "#cbb07a",
-  "value": 20,
-  "heal": 10
+ "barley": {
+  "name": "Barley",
+  "icon": "herb",
+  "color": "#e0c868",
+  "value": 3
  },
- "fragment": {
-  "name": "Predecessor fragment",
-  "icon": "shard",
-  "color": "#e9e2c8",
-  "value": 15
+ "river_herb": {
+  "name": "Rivermint",
+  "icon": "herb",
+  "color": "#5fbf78",
+  "value": 7
  },
- "cipher": {
-  "name": "Imperial cipher",
-  "icon": "cell",
-  "color": "#ff6a4d",
+ "healing_draught": {
+  "name": "Healing draught",
+  "icon": "potion",
+  "color": "#e0506a",
   "value": 40,
-  "quest": true
+  "heal": 12
  },
- "legion_sigil": {
-  "name": "Legion sigil",
-  "icon": "coin",
-  "color": "#c0392b",
+ "hide": {
+  "name": "Deer hide",
+  "icon": "hide",
+  "color": "#b08a60",
   "value": 10
  },
- "mantid_chitin": {
-  "name": "Shed chitin",
-  "icon": "ore",
-  "color": "#d8d0b0",
-  "value": 22
- },
- "aetherite": {
-  "name": "Aetherite",
-  "icon": "shard",
-  "color": "#ff7ad9",
-  "value": 220
- },
- "aether_blade": {
-  "name": "Aetherite blade",
-  "icon": "blade",
-  "color": "#ff7ad9",
-  "value": 2600,
-  "slot": "weapon",
-  "style": "blade",
-  "power": 30,
-  "accuracy": 36,
-  "req": {
-   "bladecraft": 40
-  }
- },
- "conquest_ward": {
-  "name": "Ward of Conquest",
-  "icon": "shield",
-  "color": "#ff5a3c",
-  "value": 1800,
-  "slot": "shield",
-  "defence": 18,
-  "req": {
-   "guard": 15
-  }
- },
- "emberroot": {
-  "name": "Emberroot",
+ "raw_venison": {
+  "name": "Raw venison",
   "icon": "food",
-  "color": "#e8743a",
-  "value": 14,
-  "heal": 5
+  "color": "#a8404a",
+  "value": 8
  },
- "raw_skyray": {
-  "name": "Raw skyray",
-  "icon": "fish",
-  "color": "#7f93d8",
-  "value": 22
- },
- "cooked_skyray": {
-  "name": "Seared skyray",
-  "icon": "fish",
-  "color": "#c9784a",
-  "value": 45,
-  "heal": 14
- },
- "feast": {
-  "name": "Commonwealth feast",
+ "venison": {
+  "name": "Roast venison",
   "icon": "food",
-  "color": "#f0c25a",
-  "value": 90,
-  "heal": 20
+  "color": "#8a4a30",
+  "value": 16,
+  "heal": 9
+ },
+ "flax": {
+  "name": "Flax",
+  "icon": "herb",
+  "color": "#b8c8e8",
+  "value": 3
+ },
+ "linen": {
+  "name": "Linen",
+  "icon": "hide",
+  "color": "#efe8d8",
+  "value": 9
  },
  "relic": {
-  "name": "Sealed relic",
+  "name": "Old relic",
   "icon": "coin",
   "color": "#b9f0e0",
-  "value": 140
+  "value": 90
  },
- "chitin_mantle": {
-  "name": "Chitin mantle",
-  "icon": "body",
-  "color": "#d8d0b0",
-  "value": 900,
-  "slot": "body",
-  "defence": 16,
-  "req": {
-   "guard": 15
-  }
+ "resonance_crystal": {
+  "name": "Resonance crystal",
+  "icon": "shard",
+  "color": "#7fd8ff",
+  "value": 18
  },
- "obsidian_blade": {
-  "name": "Obsidian blade",
-  "icon": "blade",
-  "color": "#7a5a9a",
-  "value": 1400,
-  "slot": "weapon",
-  "style": "blade",
-  "power": 26,
-  "accuracy": 30,
-  "req": {
-   "bladecraft": 35
-  }
+ "glyph_rubbing": {
+  "name": "Glyph rubbing",
+  "icon": "scroll",
+  "color": "#e8d8b0",
+  "value": 12
+ },
+ "bone": {
+  "name": "Old bones",
+  "icon": "bone",
+  "color": "#e0d8c0",
+  "value": 2
+ },
+ "emerald_seal": {
+  "name": "Emerald royal seal",
+  "icon": "scroll",
+  "color": "#35d18a",
+  "value": 1,
+  "quest": true
+ },
+ "sapphire_seal": {
+  "name": "Sapphire royal seal",
+  "icon": "scroll",
+  "color": "#3f7fe8",
+  "value": 1,
+  "quest": true
+ },
+ "knight_crest": {
+  "name": "Black Knight's crest",
+  "icon": "amulet",
+  "color": "#c8283a",
+  "value": 120
  }
 }

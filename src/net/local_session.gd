@@ -16,7 +16,11 @@ func start(continue_game: bool) -> void:
 	if continue_game and save.is_empty() and FileAccess.file_exists(save_path):
 		# Unreadable: keep it aside so autosave can't destroy it.
 		DirAccess.rename_absolute(save_path, save_path + ".damaged")
-	sim.add_player(ME, "Cadet", save)
+	elif not save.is_empty() and int(save.get("version", 1)) < PlayerState.SAVE_VERSION:
+		# Keep the old game before converting it.
+		DirAccess.copy_absolute(save_path, save_path + ".v1")
+	sim.offline = true
+	sim.add_player(ME, str(save.get("name", "Traveller")), save)
 	_publish()
 
 func send(cmd: Dictionary) -> void:
@@ -38,7 +42,9 @@ func _publish() -> void:
 
 func save_game() -> void:
 	if sim.players.has(ME):
-		Store.write(save_path, sim.save_of(ME))
+		var data := sim.save_of(ME)
+		data.name = sim.players[ME].name
+		Store.write(save_path, data)
 
 func _exit_tree() -> void:
 	save_game()

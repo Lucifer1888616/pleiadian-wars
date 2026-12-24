@@ -1,16 +1,119 @@
 {
- "quartermaster": {
-  "name": "Fleet quartermaster",
+ "merchant_tilda": {
+  "name": "Tilda's stall",
   "stock": [
-   "dawn_blade",
-   "photon_pistol",
-   "focus_crystal",
-   "energy_cell",
-   "resonance_shard",
-   "cadet_tunic",
-   "cadet_greaves",
-   "cooked_fin",
-   "ration"
+   "pickaxe",
+   "hatchet",
+   "fishing_net",
+   "bread",
+   "arrows",
+   "sigil_stone",
+   "bronze_shortsword",
+   "bronze_shield",
+   "ash_shortbow",
+   "pilgrim_scepter",
+   "ash_quarterstaff",
+   "traveller_tunic",
+   "traveller_hose",
+   "leather_gloves",
+   "leather_boots"
+  ]
+ },
+ "captain_aldric": {
+  "name": "Emerald Crown armoury",
+  "stock": [
+   "iron_longsword",
+   "iron_mace",
+   "iron_shield",
+   "iron_head",
+   "iron_body",
+   "iron_legs",
+   "steel_longsword",
+   {
+    "item": "emerald_knight_head",
+    "faction": "emerald_crown",
+    "rep": 100
+   },
+   {
+    "item": "emerald_knight_body",
+    "faction": "emerald_crown",
+    "rep": 100
+   },
+   {
+    "item": "emerald_knight_legs",
+    "faction": "emerald_crown",
+    "rep": 100
+   },
+   {
+    "item": "emerald_cape",
+    "faction": "emerald_crown",
+    "rep": 60
+   }
+  ]
+ },
+ "scholar_nefret": {
+  "name": "Library stores",
+  "stock": [
+   "sigil_stone",
+   "healing_draught",
+   "pilgrim_scepter",
+   "iron_khopesh",
+   "steel_khopesh",
+   {
+    "item": "sapphire_guard_head",
+    "faction": "sapphire_crown",
+    "rep": 100
+   },
+   {
+    "item": "sapphire_guard_body",
+    "faction": "sapphire_crown",
+    "rep": 100
+   },
+   {
+    "item": "sapphire_guard_legs",
+    "faction": "sapphire_crown",
+    "rep": 100
+   },
+   {
+    "item": "sapphire_cape",
+    "faction": "sapphire_crown",
+    "rep": 60
+   }
+  ]
+ },
+ "keeper_ysolde": {
+  "name": "Mastery capes",
+  "stock": [
+   "cape_attack",
+   "cape_strength",
+   "cape_defense",
+   "cape_vitality",
+   "cape_archery",
+   "cape_sorcery",
+   "cape_devotion",
+   "cape_resonance",
+   "cape_mining",
+   "cape_woodcutting",
+   "cape_fishing",
+   "cape_hunting",
+   "cape_farming",
+   "cape_herbalism",
+   "cape_archaeology",
+   "cape_smithing",
+   "cape_crafting",
+   "cape_cooking",
+   "cape_alchemy",
+   "cape_fletching",
+   "cape_enchanting",
+   "cape_construction",
+   "cape_tailoring",
+   "cape_agility",
+   "cape_stealth",
+   "cape_navigation",
+   "cape_contemplation",
+   "cape_discernment",
+   "cape_beast_lore",
+   "cape_dimensional_studies"
   ]
  }
 }

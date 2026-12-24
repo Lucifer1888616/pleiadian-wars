@@ -89,14 +89,14 @@ func _run() -> void:
 	check(await wait(func(): return b.seen.any(func(e): return e.t == "msg" and "wishes to trade" in e.text)), "trade request delivered")
 	b.session.send({"t": "interact", "kind": "player", "id": a.last.you.id})
 	check(await wait(func(): return a.last.you.ui.type == "trade" and b.last.you.ui.type == "trade"), "trade window opens")
-	a.session.send({"t": "trade", "op": "offer", "slot": slot_of(a, "stellar_mark"), "qty": 75})
-	check(await wait(func(): return b.last.you.ui.get("theirs", {}).get("stellar_mark", 0) == 75), "offer visible to the other side")
+	a.session.send({"t": "trade", "op": "offer", "slot": slot_of(a, "copper_coin"), "qty": 75})
+	check(await wait(func(): return b.last.you.ui.get("theirs", {}).get("copper_coin", 0) == 75), "offer visible to the other side")
 	for stage in [1, 2]:
 		a.session.send({"t": "trade", "op": "accept", "stage": stage})
 		b.session.send({"t": "trade", "op": "accept", "stage": stage})
 		if stage == 1:
 			check(await wait(func(): return a.last.you.ui.get("stage") == 2 and b.last.you.ui.get("stage") == 2), "confirm screen")
-	check(await wait(func(): return total(a, "stellar_mark") == 25 and total(b, "stellar_mark") == 175), "trade completes")
+	check(await wait(func(): return total(a, "copper_coin") == 25 and total(b, "copper_coin") == 175), "trade completes")
 
 	drop(b)
 	check(await wait(func(): return a.last.players.size() == 1), "logout removes the player")
@@ -105,7 +105,7 @@ func _run() -> void:
 	drop(bad)
 	var again := make("E", "Bravo", "secret-b")
 	check(await wait(func(): return not again.last.is_empty()), "logs back in")
-	check(not again.last.is_empty() and total(again, "stellar_mark") == 175, "character was saved on the server")
+	check(not again.last.is_empty() and total(again, "copper_coin") == 175, "character was saved on the server")
 	drop(again)
 	drop(a)
 	print("network failures: %d" % failures)

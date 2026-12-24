@@ -1,0 +1,18 @@
+# The Pleiadian Wars: Kingdoms of Min-Hapi
+
+Godot 4.7, GDScript, Compatibility renderer.
+
+- Content lives in `tools/build_data.py`. Run `python3 tools/build_data.py`
+  after editing it; never edit `data/*.json` by hand.
+- Only `src/core/sim.gd` changes game state. Treat every command field as
+  untrusted.
+- All art and audio is generated in code. Do not add third-party assets without
+  a row in `docs/ASSET_LICENSES.md`.
+- Keep book canon and new canon apart (`docs/CANON_REGISTRY.md`). Story text is
+  CC BY-SA 4.0; code is AGPL.
+- Min-Hapi has exactly seven arms and is not a creator of all.
+- Before committing: `tools/test.sh`; after balance changes also
+  `tools/playtest.gd` on several seeds.
+- Bump `Net.PROTOCOL` when the wire format or content tables change, and
+  `PlayerState.SAVE_VERSION` (with a migration) when saves change.
+- Do not call a feature done until it has been run.

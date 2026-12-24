@@ -27,6 +27,7 @@ func start() -> Error:
 	err = peer.host.dtls_server_setup(TLSOptions.server(key, cert))
 	if err != OK:
 		return err
+	_load_rules()
 	multiplayer.multiplayer_peer = peer
 	multiplayer.server_relay = false
 	multiplayer.peer_connected.connect(_on_connected)
@@ -35,6 +36,13 @@ func start() -> Error:
 	Engine.max_fps = 30
 	print("Server listening on UDP %d (max %d players). Saves: %s" % [port, max_players, ProjectSettings.globalize_path(save_dir)])
 	return OK
+
+## Optional save_dir/rules.json: {"pvp": false, "xp_rate": 2.0}
+func _load_rules() -> void:
+	var rules := Store.read(save_dir + "/rules.json")
+	sim.pvp_enabled = bool(rules.get("pvp", true))
+	sim.xp_rate = clampf(float(rules.get("xp_rate", 1.0)), 0.1, 50.0)
+	print("Rules: player combat %s, experience x%.1f" % ["on" if sim.pvp_enabled else "off", sim.xp_rate])
 
 func _on_connected(id: int) -> void:
 	sessions[id] = {"name": "", "budget": COMMANDS_PER_TICK, "age": 0.0, "tried": false}
@@ -120,7 +128,11 @@ func login(id: int, protocol: Variant, player_name: Variant, password: Variant) 
 	sessions[id].key = key
 	sessions[id].name = account.name
 	sessions[id].account = account
-	sim.add_player(id, account.name, account.save)
+	var save: Dictionary = account.save
+	if not save.is_empty() and int(save.get("version", 1)) < PlayerState.SAVE_VERSION:
+		# Keep the old character file before converting it.
+		Store.write(_account_path(key) + ".v1", account)
+	sim.add_player(id, account.name, save)
 	net.s_login.rpc_id(id, true, "")
 	_send_snapshot(id)
 	print("login: %s from %s (%d online)" % [account.name, link.get_remote_address(), sim.players.size()])

@@ -3,26 +3,42 @@ extends RefCounted
 ## Everything the server knows about one character.
 
 const INV_SIZE := 28
-const EQUIP_SLOTS := ["head", "body", "legs", "weapon", "shield"]
+const EQUIP_SLOTS := ["head", "neck", "cape", "body", "weapon", "shield", "legs", "hands", "feet", "ring"]
+const SAVE_VERSION := 2
+const SPECIES := {
+	"human": "Amentharan Human", "pleiadian": "Pleiadian", "amphibinoid": "Amphibinoid Reptilian",
+	"mantid": "Mantid", "machine": "Awakened Machine", "emerald_kin": "Emerald Kin",
+}
+## Old sci-fi skills and the medieval ones their experience moves into.
+const OLD_SKILLS := {
+	"bladecraft": ["attack", "strength"], "photonics": ["archery"], "disciplines": ["sorcery"], "guard": ["defense"],
+	"vitality": ["vitality"], "mining": ["mining"], "cultivation": ["farming"], "salvaging": ["archaeology"],
+	"aquaculture": ["fishing"], "forging": ["smithing"], "cookery": ["cooking"], "engineering": ["crafting"],
+	"navigation": ["navigation"], "contemplation": ["contemplation"], "archaeology": ["archaeology"], "infiltration": ["stealth"],
+}
 const MAX_STACK := 1_000_000_000
-const STANCES := ["accurate", "balanced", "defensive"]
+const STANCES := ["accurate", "aggressive", "defensive", "balanced"]
 const LOOKS := {
-	"hair": ["#e8e4d0", "#f2d98a", "#d9dee8", "#9a6a3c", "#2e2a30", "#8fb8ff"],
-	"skin": ["#f1d3bd", "#f7e2d2", "#d9ab8c", "#a9745a", "#cfd8ee"],
-	"tunic": ["#dfe8f5", "#5f86d8", "#3f8f86", "#8d6ac4", "#c46a6a", "#4a4f66"],
+	"hair": ["#4a3426", "#c87a38", "#e8d090", "#141018", "#c8c4bc", "#7a2418"],
+	"skin": ["#d8ad88", "#f0d0b8", "#b07850", "#7a4e34", "#e8c0a0"],
+	"tunic": ["#8a6a48", "#2f7a52", "#2f5fa8", "#8a3a4a", "#6a5a8a", "#4a4a52"],
 }
 
 var id: int
 var name: String
-var map_id := "valorian"
-var pos := Vector2i(24, 22)
+var map_id := "greenriver"
+var pos := Vector2i(28, 30)
+var species := "human"
+var created := false
+var xp_rate := 1.0
+var faction := {}  # id -> reputation
 var steps: Array = []  # tiles walked this tick, for smooth drawing
 var xp := {}
 var hp := 10
-var resonance := 11
+var devotion := 11
 var run := false
 var energy := 100
-var protect := ""
+var active := ""  # devotion ward or aura
 var inv: Array = []
 var equip := {}
 var bank := {}
@@ -48,12 +64,12 @@ static func create(player_id: int, player_name: String) -> PlayerState:
 	p.id = player_id
 	p.name = player_name
 	p.inv.resize(INV_SIZE)
-	for s in Skills.NAMES:
+	for s in Skills.names():
 		p.xp[s] = 0
 	p.xp.vitality = Skills.xp_for_level(10)
-	p.equip = {"weapon": "dawn_blade", "body": "cadet_tunic", "legs": "cadet_greaves"}
-	for entry in [["photon_pistol", 1], ["energy_cell", 80], ["focus_crystal", 1], ["resonance_shard", 80],
-			["cooked_fin", 1], ["cooked_fin", 1], ["cooked_fin", 1], ["cooked_fin", 1], ["stellar_mark", 100]]:
+	p.equip = {"weapon": "bronze_shortsword", "body": "traveller_tunic", "legs": "traveller_hose"}
+	for entry in [["hatchet", 1], ["pickaxe", 1], ["fishing_net", 1], ["bread", 1], ["bread", 1], ["bread", 1], ["bread", 1],
+			["bread", 1], ["copper_coin", 100]]:
 		p.add_item(entry[0], entry[1])
 	p.hp = p.level("vitality")
 	return p
@@ -61,12 +77,12 @@ static func create(player_id: int, player_name: String) -> PlayerState:
 func level(skill: String) -> int:
 	return Skills.level_for_xp(xp.get(skill, 0))
 
-func max_resonance() -> int:
-	return 10 + level("contemplation")
+func max_devotion() -> int:
+	return 10 + level("devotion") + equipment_bonus("devotion_bonus")
 
 func combat_level() -> int:
-	var offence := maxi(level("bladecraft"), maxi(level("photonics"), level("disciplines")))
-	return int((offence * 1.3 + level("guard") + level("vitality")) / 3.0)
+	var offence := maxi((level("attack") + level("strength")) / 2, maxi(level("archery"), level("sorcery")))
+	return int((offence * 1.3 + level("defense") + level("vitality") + level("devotion") * 0.25) / 3.25) + 1
 
 func message(text: String) -> void:
 	events.append({"t": "msg", "text": text})
@@ -74,6 +90,7 @@ func message(text: String) -> void:
 func gain(skill: String, amount: int) -> void:
 	if amount <= 0:
 		return
+	amount = maxi(1, int(amount * xp_rate))
 	var before := level(skill)
 	xp[skill] = mini(xp[skill] + amount, Skills.MAX_XP)
 	events.append({"t": "xp", "skill": skill, "amount": amount})
@@ -144,20 +161,41 @@ func equipment_bonus(key: String) -> int:
 # ---- persistence ----
 
 func to_save() -> Dictionary:
-	return {"map": map_id, "x": pos.x, "y": pos.y, "xp": xp.duplicate(), "hp": hp,
-		"resonance": resonance, "run": run, "energy": energy, "inv": inv.duplicate(true),
-		"equip": equip.duplicate(), "look": look.duplicate(), "stance": stance, "retaliate": retaliate, "bank": bank.duplicate(), "quests": quests.duplicate(true)}
+	return {"version": SAVE_VERSION, "map": map_id, "x": pos.x, "y": pos.y, "xp": xp.duplicate(), "hp": hp,
+		"devotion": devotion, "run": run, "energy": energy, "inv": inv.duplicate(true), "species": species,
+		"created": created, "faction": faction.duplicate(), "equip": equip.duplicate(), "look": look.duplicate(),
+		"stance": stance, "retaliate": retaliate, "bank": bank.duplicate(), "quests": quests.duplicate(true)}
+
+## Turns a version 1 (science-fiction) save into this one: experience carries
+## over to the matching skills; items and quests of that world do not exist here.
+static func migrate(d: Dictionary) -> Dictionary:
+	if int(d.get("version", 1)) >= SAVE_VERSION:
+		return d
+	var out := d.duplicate(true)
+	var moved := {}
+	var old: Dictionary = d.get("xp", {})
+	for skill in old:
+		for target in OLD_SKILLS.get(skill, []):
+			moved[target] = maxi(moved.get(target, 0), int(old[skill]))
+	out.xp = moved
+	out.erase("map")
+	out.quests = {}
+	out.look = {}
+	out.version = SAVE_VERSION
+	return out
 
 ## Restores a save, dropping anything the current data no longer knows.
-func load_save(d: Dictionary) -> void:
+func load_save(saved_game: Dictionary) -> void:
+	var d := migrate(saved_game)
 	var items := DB.table("items")
 	if DB.table("maps").has(d.get("map", "")):
 		map_id = d.map
-		pos = Vector2i(int(d.get("x", 24)), int(d.get("y", 22)))
-	for s in Skills.NAMES:
+		pos = Vector2i(int(d.get("x", 28)), int(d.get("y", 30)))
+	for s in Skills.names():
 		xp[s] = clampi(int(d.get("xp", {}).get(s, xp[s])), 0, Skills.MAX_XP)
+	species = d.get("species", "human") if SPECIES.has(d.get("species", "human")) else "human"
+	created = bool(d.get("created", false))
 	hp = clampi(int(d.get("hp", 10)), 1, level("vitality"))
-	resonance = clampi(int(d.get("resonance", 11)), 0, max_resonance())
 	run = bool(d.get("run", false))
 	energy = clampi(int(d.get("energy", 100)), 0, 100)
 	var saved: Array = d.get("inv", [])
@@ -170,10 +208,15 @@ func load_save(d: Dictionary) -> void:
 		var item: String = d.equip[slot]
 		if items.has(item) and items[item].get("slot", "") == slot:
 			equip[slot] = item
+	devotion = clampi(int(d.get("devotion", 11)), 0, max_devotion())
 	for part in LOOKS:
 		look[part] = clampi(int(d.get("look", {}).get(part, 0)), 0, LOOKS[part].size() - 1)
 	stance = d.get("stance", "accurate") if d.get("stance", "accurate") in STANCES else "accurate"
 	retaliate = bool(d.get("retaliate", true))
+	faction = {}
+	for f in d.get("faction", {}):
+		if DB.table("factions").has(f):
+			faction[f] = maxi(int(d.faction[f]), 0)
 	bank = {}
 	for item in d.get("bank", {}):
 		if items.has(item) and int(d.bank[item]) > 0:
@@ -182,4 +225,6 @@ func load_save(d: Dictionary) -> void:
 	for q in d.get("quests", {}):
 		if DB.table("quests").has(q):
 			var s: Dictionary = d.quests[q]
-			quests[q] = {"stage": int(s.get("stage", 0)), "kills": int(s.get("kills", 0)), "done": bool(s.get("done", false))}
+			var stages: int = DB.table("quests")[q].stages.size()
+			quests[q] = {"stage": clampi(int(s.get("stage", 0)), 0, stages - 1), "kills": int(s.get("kills", 0)), "done": bool(s.get("done", false))}
+

@@ -1,0 +1,37 @@
+# Multiplayer
+
+`Sim` (`src/core/sim.gd`) is the only code that changes the world. Offline play
+runs one in-process; the dedicated server runs one for everyone. Clients send
+commands and draw snapshots.
+
+- Transport: ENet over UDP with DTLS. The certificate is self-signed and not
+  verified by clients.
+- Protocol version 4. Snapshots are zstd-compressed, one per player per tick.
+- Every command field is treated as untrusted; a test sends thousands of junk ones.
+- Accounts: name and password, salted iterated HMAC-SHA256, 10 attempts per
+  address per minute.
+- Characters are versioned. Version 1 (science-fiction) saves are copied to
+  `.v1` and converted: experience moves to the matching skill; items, bank and
+  quests of the old world are not carried over.
+
+## Server files (in the save folder)
+
+| File | Purpose |
+| --- | --- |
+| `rules.json` | `{"pvp": false, "xp_rate": 2.0}`, read at start |
+| `banned.json` | `{"names": [], "addresses": []}`, read at each login |
+
+## LAN and direct connection
+
+Players enter the server's address and UDP port. There is no server browser.
+
+## Mods
+
+A mod is `user://mods/<name>/data/<table>.json` (or `res://mods/...`). Entries
+add to or replace the base table by id. The server and every player need the
+same mods.
+
+## Not built
+
+Guilds, friends list, private messages, auction house, group quests and co-op
+dungeons, faction warfare.

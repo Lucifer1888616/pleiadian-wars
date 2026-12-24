@@ -10,6 +10,10 @@ const DEATH_PILE_LIFE := 1500  # 15 minutes
 const PVP_COMBAT := 16  # about ten seconds
 const PVP_LEVEL_RANGE := 10
 const ENGAGED := 8  # ticks a creature's claim on a player lasts without a swing
+const START_MAP := "greenriver"
+const COIN := "copper_coin"
+const MELEE := "melee"
+const STUDY_EVERY := 3
 
 var tick_count := 0
 var maps := {}
@@ -20,6 +24,10 @@ var depleted := {}  # "map:object" -> tick it returns
 var hazards: Array = []  # {map, tiles, at, damage, source}
 var trades := {}  # player id -> shared trade Dictionary
 var rng := RandomNumberGenerator.new()
+## Server rules.
+var pvp_enabled := true
+var xp_rate := 1.0
+var offline := false
 var _next_id := 1
 ## Set when items moved between characters, so the server saves them together.
 var needs_save := false
@@ -47,6 +55,7 @@ func _next() -> int:
 
 func add_player(id: int, player_name: String, save: Dictionary = {}) -> PlayerState:
 	var p := PlayerState.create(id, player_name)
+	p.xp_rate = xp_rate
 	if not save.is_empty():
 		p.load_save(save)
 	else:
@@ -126,8 +135,10 @@ func command(id: int, c: Dictionary) -> void:
 			var part := _str(c, "part")
 			if PlayerState.LOOKS.has(part):
 				p.look[part] = posmod(_int(c, "index", 0), PlayerState.LOOKS[part].size())
-		"protect":
-			_set_protect(p, _str(c, "style"))
+		"ability":
+			_use_ability(p, _str(c, "id"))
+		"create":
+			_create(p, c)
 		"item":
 			_item_action(p, _int(c, "slot"), _str(c, "action"))
 		"drop_all":
@@ -173,6 +184,22 @@ func command(id: int, c: Dictionary) -> void:
 					other.events.append({"t": "chat", "from": p.name, "text": text})
 		"close":
 			_interrupt(p)
+
+## Species, appearance and (offline only) name, chosen once.
+func _create(p: PlayerState, c: Dictionary) -> void:
+	if p.created:
+		return
+	var species := _str(c, "species")
+	if not PlayerState.SPECIES.has(species):
+		return
+	p.species = species
+	for part in PlayerState.LOOKS:
+		p.look[part] = posmod(_int(c, part, 0), PlayerState.LOOKS[part].size())
+	var chosen := _str(c, "name").strip_edges()
+	if offline and chosen.length() >= 2:
+		p.name = chosen.left(12)
+	p.created = true
+	p.message("Welcome to Greenriver, %s." % p.name)
 
 func _interrupt(p: PlayerState) -> void:
 	p.action = {}
@@ -221,18 +248,13 @@ func _tick_player(p: PlayerState) -> void:
 	p.eat_cooldown = maxi(p.eat_cooldown - 1, 0)
 	p.chat_cooldown = maxi(p.chat_cooldown - 1, 0)
 	p.pvp_timer = maxi(p.pvp_timer - 1, 0)
-	if tick_count % 20 == 0 and p.hp < p.level("vitality"):
+	if tick_count % (5 if p.active == "light_of_regeneration" else 20) == 0 and p.hp < p.level("vitality"):
 		p.hp += 1
-	if p.protect != "" and tick_count % 2 == 0:
-		p.resonance -= 1
-		if p.resonance <= 0:
-			p.resonance = 0
-			p.protect = ""
-			p.message("Your resonance is exhausted. Meditate at a shrine.")
+	_drain(p)
 	if not p.action.is_empty():
 		_act(p)
 	# Navigators recover their breath faster.
-	if p.steps.is_empty() and tick_count % maxi(1, 3 - p.level("navigation") / 15) == 0:
+	if p.steps.is_empty() and tick_count % maxi(1, 3 - p.level("agility") / 15) == 0:
 		p.energy = mini(p.energy + 1, 100)
 
 func _walk(p: PlayerState) -> void:
@@ -277,7 +299,7 @@ func _approach(p: PlayerState, target: Vector2i, reach: int) -> bool:
 func _weapon(p: PlayerState) -> Dictionary:
 	if p.equip.has("weapon"):
 		return DB.item(p.equip.weapon)
-	return {"style": "blade", "power": 0, "accuracy": 0}
+	return {"style": MELEE, "power": 0, "accuracy": 0, "speed": 4, "damage": "crush"}
 
 func _act(p: PlayerState) -> void:
 	var a := p.action
@@ -329,7 +351,7 @@ func _act(p: PlayerState) -> void:
 # ------------------------------------------------------------------- combat
 
 static func triangle(attacker: String, defender: String) -> float:
-	var beats := {"blade": "photonic", "photonic": "disciplines", "disciplines": "blade"}
+	var beats := {"melee": "archery", "archery": "sorcery", "sorcery": "melee"}
 	if beats.get(attacker) == defender:
 		return 1.2
 	if beats.get(defender) == attacker:
@@ -343,40 +365,61 @@ func _roll_hit(att_level: int, accuracy: int, def_level: int, defence: int, max_
 		return 0
 	return rng.randi_range(1, maxi(1, int(round(max_hit * mult))))
 
-const SKILL_OF := {"blade": "bladecraft", "photonic": "photonics", "disciplines": "disciplines"}
+const SKILL_OF := {"melee": "attack", "archery": "archery", "sorcery": "sorcery"}
 
 ## Uses up ammunition and starts the cooldown; false if there is none left.
 func _swing(p: PlayerState) -> bool:
-	var ammo: String = _weapon(p).get("ammo", "")
+	var weapon := _weapon(p)
+	var ammo: String = weapon.get("ammo", "")
 	if ammo != "" and p.remove_item(ammo, 1) == 0:
 		p.message("You have no %s left." % DB.item(ammo).name.to_lower())
 		p.action = {}
 		return false
-	p.cooldown = 4
+	p.cooldown = int(weapon.get("speed", 4))
 	return true
 
-func _damage(p: PlayerState, def_level: int, defence: int, def_style: String) -> int:
+## Melee accuracy comes from Attack and its force from Strength.
+func _damage(p: PlayerState, def_level: int, defence: int, def_style: String, weak: String = "") -> int:
 	var weapon := _weapon(p)
 	var skill: String = SKILL_OF[weapon.style]
-	var max_hit := 1 + int((p.level(skill) + 7) * (int(weapon.get("power", 0)) + 8) / 64.0)
-	var accuracy := int(weapon.get("accuracy", 0)) + (8 if p.stance == "accurate" else 0)
-	return _roll_hit(p.level(skill), accuracy, def_level, defence, max_hit, triangle(weapon.style, def_style))
+	var force := p.level("strength") if weapon.style == MELEE else p.level(skill)
+	var mult := triangle(weapon.style, def_style)
+	if weak != "" and weapon.get("damage", "") == weak:
+		mult *= 1.25
+	if p.active == "radiance":
+		mult *= 1.1
+	var max_hit := 1 + int((force + 7) * (p.equipment_bonus("power") + 8) / 64.0)
+	var accuracy := p.equipment_bonus("accuracy") + (8 if p.stance == "accurate" else 0)
+	return _roll_hit(p.level(skill), accuracy, def_level, defence, max_hit, mult)
 
-## The stance decides whether experience goes to the weapon skill, Guard or both.
+## The stance decides which skills the experience goes to.
 func _combat_xp(p: PlayerState, dmg: int) -> void:
-	var skill: String = SKILL_OF[_weapon(p).style]
-	match p.stance:
-		"accurate":
-			p.gain(skill, dmg * 16)
-		"balanced":
-			p.gain(skill, dmg * 8)
-			p.gain("guard", dmg * 8)
-		"defensive":
-			p.gain("guard", dmg * 16)
+	var style: String = _weapon(p).style
+	if style == MELEE:
+		match p.stance:
+			"accurate":
+				p.gain("attack", dmg * 16)
+			"aggressive":
+				p.gain("strength", dmg * 16)
+			"defensive":
+				p.gain("defense", dmg * 16)
+			"balanced":
+				for skill in ["attack", "strength", "defense"]:
+					p.gain(skill, dmg * 6)
+	elif p.stance == "defensive":
+		p.gain(SKILL_OF[style], dmg * 8)
+		p.gain("defense", dmg * 8)
+	else:
+		p.gain(SKILL_OF[style], dmg * 16)
 	p.gain("vitality", dmg * 5)
 
 static func _guard_level(p: PlayerState) -> int:
-	return p.level("guard") + (6 if p.stance == "defensive" else 0)
+	return p.level("defense") + (6 if p.stance == "defensive" else 0)
+
+## How much of a blow of `style` gets through an active ward.
+static func _warded(p: PlayerState, style: String, share: float) -> float:
+	var ability: Dictionary = DB.table("abilities").get(p.active, {})
+	return share if ability.get("style", "") == style else 1.0
 
 ## One creature at a time: true if something other than `n` is fighting `p`.
 func _engaged_elsewhere(p: PlayerState, n: Dictionary) -> bool:
@@ -398,7 +441,7 @@ func _attack_npc(p: PlayerState, n: Dictionary) -> void:
 	if not _approach(p, n.pos, int(weapon.get("range", 1))) or p.cooldown > 0 or not _swing(p):
 		return
 	var def: Dictionary = DB.table("npcs")[n.type]
-	var dmg := mini(_damage(p, int(def.defence), 0, def.style), n.hp)
+	var dmg := mini(_damage(p, int(def.defence), int(def.get("armour", 0)), def.style, def.get("weak", "")), n.hp)
 	n.hp -= dmg
 	_hit_event(p.map_id, n.pos, dmg, p.pos, weapon.style)
 	_combat_xp(p, dmg)
@@ -415,6 +458,8 @@ func in_pvp(p: PlayerState) -> bool:
 
 ## Why `p` may not attack `other`, or "" if they may.
 func pvp_refusal(p: PlayerState, other: PlayerState) -> String:
+	if not pvp_enabled:
+		return "This server does not allow player combat."
 	if not in_pvp(p) or not in_pvp(other):
 		return "You can only fight other players in the contested zone."
 	if absi(p.combat_level() - other.combat_level()) > PVP_LEVEL_RANGE:
@@ -434,8 +479,7 @@ func _attack_player(p: PlayerState, other: PlayerState) -> void:
 	if p.cooldown > 0 or not _swing(p):
 		return
 	var dmg := _damage(p, _guard_level(other), other.equipment_bonus("defence"), _weapon(other).style)
-	if other.protect == weapon.style:
-		dmg = int(dmg * 0.5)
+	dmg = int(dmg * _warded(other, weapon.style, 0.5))
 	dmg = mini(dmg, other.hp)
 	other.hp -= dmg
 	_hit_event(p.map_id, other.pos, dmg, p.pos, weapon.style)
@@ -532,12 +576,11 @@ func _tick_npc(n: Dictionary) -> void:
 	var guard_style: String = _weapon(target).style
 	var dmg := _roll_hit(int(def.attack), 0, _guard_level(target), target.equipment_bonus("defence"),
 		int(def.max_hit), triangle(def.style, guard_style))
-	if target.protect == def.style:
-		dmg = int(dmg * 0.3)
+	dmg = int(dmg * _warded(target, def.style, 0.3))
 	dmg = mini(dmg, target.hp)
 	target.hp -= dmg
 	_hit_event(n.map, target.pos, dmg, n.pos, def.style)
-	target.gain("guard", dmg * 8)
+	target.gain("defense", dmg * 4)
 	# Fight back if idle.
 	if target.retaliate and target.action.is_empty() and target.ui.type == "":
 		target.action = {"kind": "npc", "id": n.id, "verb": "attack", "wait": 0}
@@ -569,7 +612,7 @@ func _resolve_hazards() -> void:
 				if p.map_id == h.map and p.pos in h.tiles:
 					var dmg := mini(h.damage, p.hp)
 					p.hp -= dmg
-					_hit_event(h.map, p.pos, dmg, npcs[h.source].pos, "blade")
+					_hit_event(h.map, p.pos, dmg, npcs[h.source].pos, MELEE)
 					if p.hp <= 0:
 						_die(p)
 
@@ -584,8 +627,12 @@ func _npc_step(n: Dictionary, to: Vector2i) -> void:
 func _die(p: PlayerState, killer: PlayerState = null) -> void:
 	_interrupt(p)
 	var carried: Array = []
+	var tools: Array = []  # a craft is never lost with a life
 	for slot in p.inv:
-		if slot != null:
+		# Quest items can't be had twice, so they stay too.
+		if slot != null and (DB.item(slot[0]).get("tool", false) or DB.item(slot[0]).get("quest", false)):
+			tools.append(slot[0])
+		elif slot != null:
 			if DB.stackable(slot[0]):
 				carried.append([slot[0], slot[1]])
 			else:
@@ -595,6 +642,8 @@ func _die(p: PlayerState, killer: PlayerState = null) -> void:
 	carried.sort_custom(func(a, b): return int(DB.item(a[0]).value) > int(DB.item(b[0]).value))
 	p.inv.fill(null)
 	p.equip = {}
+	for tool in tools:
+		p.add_item(tool, 1)
 	for i in carried.size():
 		var item: String = carried[i][0]
 		var qty: int = carried[i][1]
@@ -609,14 +658,14 @@ func _die(p: PlayerState, killer: PlayerState = null) -> void:
 	for n in npcs.values():
 		if n.target == p.id:
 			n.target = 0
-	p.protect = ""
+	p.active = ""
 	p.pvp_timer = 0
-	p.map_id = "valorian"
-	p.pos = maps.valorian.spawn
+	p.map_id = "sanctuary" if p.quests.get("journey", {}).get("done", false) else START_MAP
+	p.pos = maps[p.map_id].spawn
 	p.steps = []
 	p.hp = p.level("vitality")
-	p.resonance = p.max_resonance()
-	p.message("You wake in a continuity chamber. " + ("Your dropped items wait for 15 minutes."
+	p.devotion = p.max_devotion()
+	p.message("You wake among the pilgrims, mended. " + ("Your dropped items wait for 15 minutes."
 		if killer == null else "The victor claims what you dropped."))
 
 func _drop(map_id: String, at: Vector2i, item: String, qty: int, owner: String, life: int, death: bool) -> void:
@@ -635,33 +684,52 @@ func _sees(p: PlayerState, g: Dictionary) -> bool:
 
 func _use_object(p: PlayerState, obj: Dictionary) -> void:
 	var def: Dictionary = DB.table("objects")[obj.type]
-	var reach := 1
-	if not _approach(p, obj.pos, reach):
+	if not _approach(p, obj.pos, 1):
 		return
 	if def.kind == "resource":
 		_gather(p, obj, def)
 		return
-	match obj.type:
-		"bank":
-			p.ui = {"type": "bank"}
-		"forge", "stove", "workbench":
-			p.ui = {"type": "craft", "station": obj.type}
-		"shrine":
-			if p.action.wait == 0:
-				p.message("You settle into contemplation.")
-			p.action.wait += 1
-			if p.action.wait % 3 == 0:
-				p.gain("contemplation", 14)
-				p.resonance = mini(p.resonance + 3, p.max_resonance())
-			return
-		_:
-			_use_gate(p, def)
+	if def.kind == "practice":
+		_practise(p, def.skill, int(def.level), int(def.xp))
+		return
+	if DB.table("recipes").has(obj.type):
+		p.ui = {"type": "craft", "station": obj.type}
+	elif def.has("dest"):
+		_use_gate(p, def)
+	elif def.has("principle"):
+		if p.action.wait == 0:
+			p.message("You meditate on %s." % def.principle)
+		_practise(p, "contemplation", 1, 16)
+		return
+	elif obj.type == "bank":
+		p.ui = {"type": "bank"}
+	elif obj.type == "prayer_altar":
+		if p.action.wait == 0:
+			p.message("You kneel, or simply stand, before the Lady.")
+		_practise(p, "devotion", 1, 18)
+		if p.action.wait % STUDY_EVERY == 0:
+			p.devotion = mini(p.devotion + 4, p.max_devotion())
+		return
+	elif obj.type == "spring":
+		p.hp = p.level("vitality")
+		p.energy = 100
+		p.message("The water restores you.")
 	p.action = {}
 
+## Steady training beside a beam, a den, a rift or a shrine.
+func _practise(p: PlayerState, skill: String, level: int, xp: int) -> void:
+	if p.level(skill) < level:
+		p.message("You need %s level %d for that." % [Skills.title(skill), level])
+		p.action = {}
+		return
+	p.action.wait += 1
+	if p.action.wait % STUDY_EVERY == 0:
+		p.gain(skill, xp)
+
 func _use_gate(p: PlayerState, def: Dictionary) -> void:
-	var need: Dictionary = def.require
+	var need: Dictionary = def.get("require", {})
 	if need.has("quest") and not p.quests.get(need.quest, {}).get("done", false):
-		p.message("The gate is sealed. Complete %s first." % DB.table("quests")[need.quest].name)
+		p.message("The road is watched. Complete %s first." % DB.table("quests")[need.quest].name)
 		return
 	if need.has("skill") and p.level(need.skill[0]) < int(need.skill[1]):
 		p.message("You need %s level %d to use this gate." % [Skills.title(need.skill[0]), int(need.skill[1])])
@@ -670,12 +738,11 @@ func _use_gate(p: PlayerState, def: Dictionary) -> void:
 	p.pos = Vector2i(int(def.arrive[0]), int(def.arrive[1]))
 	p.steps = []
 	p.path.clear()
-	p.protect = ""
 	for n in npcs.values():
 		if n.target == p.id:
 			n.target = 0
 	p.gain("navigation", 60)
-	p.message("You step through to %s." % maps[p.map_id].def.name)
+	p.message("You arrive at %s." % maps[p.map_id].def.name)
 
 func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
 	var key := "%s:%d" % [p.map_id, obj.id]
@@ -686,6 +753,11 @@ func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
 		p.message("You need %s level %d for that." % [Skills.title(def.skill), int(def.level)])
 		p.action = {}
 		return
+	var tool: String = def.get("tool", "")
+	if tool != "" and p.count(tool) == 0:
+		p.message("You need a %s for that." % DB.item(tool).name.to_lower())
+		p.action = {}
+		return
 	if p.room_for(def.gives) == 0:
 		p.message("Your inventory is full.")
 		p.action = {}
@@ -693,29 +765,19 @@ func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
 	p.action.wait += 1
 	if p.action.wait % 3 != 0:
 		return
-	var chance := minf(0.95, float(def.chance) + (p.level(def.skill) - int(def.level)) * 0.01)
+	var blessing := 0.15 if p.active == "blessing_of_abundance" else 0.0
+	var chance := minf(0.95, float(def.chance) + (p.level(def.skill) - int(def.level)) * 0.01 + blessing)
 	if rng.randf() >= chance:
 		return
 	var span: Array = def.get("amount", [1, 1])
 	var got := p.add_item(def.gives, rng.randi_range(int(span[0]), int(span[1])))
 	p.gain(def.skill, int(def.xp))
 	p.message("You get: %s%s." % [DB.item(def.gives).name, " x%d" % got if got > 1 else ""])
-	_quest_find(p, def)
+	if def.has("bonus"):
+		p.add_item(def.bonus, 1)
 	if int(def.respawn) > 0:
 		depleted[key] = tick_count + int(def.respawn)
 		p.action = {}
-
-## Some resources also hold an item a quest is looking for.
-func _quest_find(p: PlayerState, def: Dictionary) -> void:
-	var find: Dictionary = def.get("quest_find", {})
-	if find.is_empty() or str(quest_stage(p, find.quest)) != str(int(find.stage)):
-		return
-	if p.count(find.item) > 0 or p.bank.has(find.item) or rng.randf() >= float(find.chance):
-		return
-	if p.add_item(find.item, 1) == 1:
-		p.message("You also find: %s." % DB.item(find.item).name)
-	else:
-		p.message("You spot something important, but your inventory is full.")
 
 func _craft(p: PlayerState) -> void:
 	var a := p.action
@@ -753,17 +815,50 @@ func _craft(p: PlayerState) -> void:
 
 # -------------------------------------------------- items, shields, bank, shop
 
-func _set_protect(p: PlayerState, style: String) -> void:
-	var levels := {"blade": 1, "photonic": 5, "disciplines": 10}
-	if style == "" or p.protect == style:
-		p.protect = ""
-	elif levels.has(style):
-		if p.level("contemplation") < levels[style]:
-			p.message("You need Contemplation level %d for that shield." % levels[style])
-		elif p.resonance <= 0:
-			p.message("Your resonance is exhausted.")
+## Devotion powers: wards and auras toggle; the rest act at once.
+func _use_ability(p: PlayerState, id: String) -> void:
+	var abilities := DB.table("abilities")
+	if id == "" or p.active == id:
+		p.active = ""
+		return
+	if not abilities.has(id):
+		return
+	var a: Dictionary = abilities[id]
+	if p.level("devotion") < int(a.level):
+		p.message("You need Devotion level %d for %s." % [int(a.level), a.name])
+		return
+	if a.kind != "instant":
+		if p.devotion <= 0:
+			p.message("Your devotion is spent. Pray at an altar, or rest a while.")
 		else:
-			p.protect = style
+			p.active = id
+		return
+	if p.devotion < int(a.cost):
+		p.message("You need %d devotion for %s." % [int(a.cost), a.name])
+		return
+	p.devotion -= int(a.cost)
+	if id == "compassionate_restoration":
+		p.hp = mini(p.hp + p.level("vitality") / 4, p.level("vitality"))
+	elif id == "sevenfold_liberation":
+		p.hp = p.level("vitality")
+		p.energy = 100
+	p.message("%s answers." % a.name)
+	p.gain("devotion", int(a.cost) * 6)
+
+## Devotion is spent while a power is held and returns on its own otherwise.
+## Running out ends the power and costs nothing more.
+func _drain(p: PlayerState) -> void:
+	if p.active != "":
+		var every := 2 if DB.table("abilities").get(p.active, {}).get("kind") == "ward" else 4
+		if tick_count % every == 0:
+			p.devotion -= 1
+			p.gain("devotion", 2)
+			if p.devotion <= 0:
+				p.devotion = 0
+				p.active = ""
+				p.message("Your devotion is spent for now. It will return.")
+	elif tick_count % 12 == 0 and p.devotion < p.max_devotion():
+		p.devotion += 1
 
 func _item_action(p: PlayerState, slot: int, verb: String) -> void:
 	if slot < 0 or slot >= p.INV_SIZE or p.inv[slot] == null or trades.has(p.id):
@@ -778,9 +873,22 @@ func _item_action(p: PlayerState, slot: int, verb: String) -> void:
 				if p.level(skill) < int(def.req[skill]):
 					p.message("You need %s level %d to equip that." % [Skills.title(skill), int(def.req[skill])])
 					return
+			# A two-handed weapon and a shield cannot be held together.
+			var clash := ""
+			if def.get("two_handed", false):
+				clash = "shield"
+			elif def.slot == "shield" and p.equip.has("weapon") and DB.item(p.equip.weapon).get("two_handed", false):
+				clash = "weapon"
 			var previous: String = p.equip.get(def.slot, "")
+			if clash != "" and p.equip.has(clash) and previous != "" and p.free_slots() == 0:
+				p.message("Your inventory is full.")
+				return
 			p.inv[slot] = null if previous == "" else [previous, 1]
 			p.equip[def.slot] = item
+			if clash != "" and p.equip.has(clash):
+				p.add_item(p.equip[clash], 1)
+				p.equip.erase(clash)
+			p.devotion = mini(p.devotion, p.max_devotion())
 		"eat":
 			if def.has("heal") and p.eat_cooldown == 0:
 				p.eat_cooldown = 3
@@ -790,8 +898,7 @@ func _item_action(p: PlayerState, slot: int, verb: String) -> void:
 				p.message("You eat the %s." % def.name.to_lower())
 		"drop":
 			if def.get("quest", false):
-				p.inv[slot] = null
-				p.message("You discard it. You can obtain another.")
+				p.message("That belongs to your story. Keep it, or bank it.")
 				return
 			_drop(p.map_id, p.pos, item, p.inv[slot][1], p.name, LOOT_LIFE, false)
 			p.inv[slot] = null
@@ -828,6 +935,20 @@ static func buy_price(item: String) -> int:
 static func sell_price(item: String) -> int:
 	return int(DB.item(item).value * 0.4)
 
+## "" if sold to this player, "-" if the shop doesn't stock it, else why not.
+static func shop_refusal(p: PlayerState, shop: String, item: String) -> String:
+	for entry in DB.table("shops")[shop].stock:
+		var id: String = entry.item if entry is Dictionary else entry
+		if id != item:
+			continue
+		if entry is Dictionary and p.faction.get(entry.faction, 0) < int(entry.rep):
+			return "You need %d standing with the %s." % [int(entry.rep), DB.table("factions")[entry.faction].name]
+		var mastery: String = DB.item(item).get("mastery", "")
+		if mastery != "" and p.level(mastery) < Skills.MAX_LEVEL:
+			return "Only a master of %s may wear that." % Skills.title(mastery)
+		return ""
+	return "-"
+
 func _shop(p: PlayerState, c: Dictionary) -> void:
 	if p.ui.type != "shop":
 		return
@@ -835,19 +956,22 @@ func _shop(p: PlayerState, c: Dictionary) -> void:
 	match _str(c, "op"):
 		"buy":
 			var item := _str(c, "item")
-			if not item in DB.table("shops")[p.ui.shop].stock:
+			var why := shop_refusal(p, p.ui.shop, item)
+			if why != "":
+				if why != "-":
+					p.message(why)
 				return
 			var price := buy_price(item)
-			qty = mini(qty, p.count("stellar_mark") / price)
+			qty = mini(qty, p.count(COIN) / price)
 			if qty <= 0:
 				p.message("You can't afford that.")
 				return
 			var held := p.inv.duplicate(true)
-			p.remove_item("stellar_mark", qty * price)
+			p.remove_item(COIN, qty * price)
 			var got := p.add_item(item, qty)
 			if got < qty:
 				p.inv = held
-				p.remove_item("stellar_mark", got * price)
+				p.remove_item(COIN, got * price)
 				if p.add_item(item, got) < got or got == 0:
 					p.inv = held
 					p.message("Your inventory is full.")
@@ -856,13 +980,13 @@ func _shop(p: PlayerState, c: Dictionary) -> void:
 			if slot < 0 or slot >= p.INV_SIZE or p.inv[slot] == null:
 				return
 			var item: String = p.inv[slot][0]
-			if item == "stellar_mark" or DB.item(item).get("quest", false) or sell_price(item) <= 0:
-				p.message("The quartermaster won't buy that.")
+			if item == COIN or DB.item(item).get("quest", false) or sell_price(item) <= 0:
+				p.message("Nobody will buy that.")
 				return
 			qty = mini(qty, p.count(item))
 			var held := p.inv.duplicate(true)
 			p.remove_item(item, qty)
-			if p.add_item("stellar_mark", qty * sell_price(item)) < qty * sell_price(item):
+			if p.add_item(COIN, qty * sell_price(item)) < qty * sell_price(item):
 				p.inv = held
 				p.message("Your inventory is full.")
 
@@ -875,6 +999,10 @@ static func quest_stage(p: PlayerState, quest: String):
 		return "done"
 	return p.quests[quest].stage
 
+## What can be handed in: the bag, plus the bank for quest items.
+static func _held(p: PlayerState, item: String) -> int:
+	return p.count(item) + (int(p.bank.get(item, 0)) if DB.item(item).get("quest", false) else 0)
+
 func stage_ready(p: PlayerState, quest: String) -> bool:
 	var state: Dictionary = p.quests.get(quest, {})
 	if state.is_empty() or state.done:
@@ -883,7 +1011,7 @@ func stage_ready(p: PlayerState, quest: String) -> bool:
 	if stage.has("kill") and state.kills < int(stage.kill.count):
 		return false
 	for item in stage.get("bring", {}):
-		if p.count(item) < int(stage.bring[item]):
+		if _held(p, item) < int(stage.bring[item]):
 			return false
 	return true
 
@@ -954,7 +1082,11 @@ func _advance(p: PlayerState, quest: String) -> void:
 			p.message("You no longer have everything that was asked for.")
 		return
 	for item in stage.get("bring", {}):
-		p.remove_item(item, int(stage.bring[item]))
+		var taken := p.remove_item(item, int(stage.bring[item]))
+		if taken < int(stage.bring[item]) and p.bank.has(item):
+			p.bank[item] -= int(stage.bring[item]) - taken
+			if p.bank[item] <= 0:
+				p.bank.erase(item)
 	if state.stage + 1 < def.stages.size():
 		state.stage += 1
 		state.kills = 0
@@ -964,6 +1096,9 @@ func _advance(p: PlayerState, quest: String) -> void:
 	p.message("Quest complete: %s!" % def.name)
 	for skill in def.reward.xp:
 		p.gain(skill, int(def.reward.xp[skill]))
+	for f in def.reward.get("rep", {}):
+		p.faction[f] = p.faction.get(f, 0) + int(def.reward.rep[f])
+		p.message("Your standing with the %s rises." % DB.table("factions")[f].name)
 	for item in def.reward.items:
 		var qty := int(def.reward.items[item])
 		var got := p.add_item(item, qty)
@@ -1080,7 +1215,7 @@ func snapshot(id: int) -> Dictionary:
 		if other.map_id == p.map_id:
 			s.players.append({"id": other.id, "name": other.name, "pos": other.pos, "steps": other.steps,
 				"hp": other.hp, "max_hp": other.level("vitality"), "equip": other.equip,
-				"protect": other.protect, "doing": _doing(other), "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
+				"active": other.active, "species": other.species, "doing": _doing(other), "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
 	for n in npcs.values():
 		if n.map == p.map_id and n.alive:
 			s.npcs.append({"id": n.id, "type": n.type, "pos": n.pos, "steps": n.steps, "hp": n.hp})
@@ -1112,8 +1247,9 @@ func snapshot(id: int) -> Dictionary:
 		var them: int = t.b if t.a == id else t.a
 		ui.merge({"with": players[them].name, "stage": t.stage, "mine": t.offer[id].duplicate(),
 			"theirs": t.offer[them].duplicate(), "ok": t.ok[id], "their_ok": t.ok[them]})
-	s.you = {"id": id, "hp": p.hp, "resonance": p.resonance, "max_resonance": p.max_resonance(),
-		"run": p.run, "energy": p.energy, "protect": p.protect, "xp": p.xp.duplicate(),
+	s.you = {"id": id, "hp": p.hp, "devotion": p.devotion, "max_devotion": p.max_devotion(), "species": p.species, "created": p.created,
+		"name": p.name, "faction": p.faction.duplicate(),
+		"run": p.run, "energy": p.energy, "active": p.active, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
 		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
 		"look": p.look.duplicate(), "pvp": in_pvp(p)}

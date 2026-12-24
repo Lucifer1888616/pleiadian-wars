@@ -1,178 +1,335 @@
 {
- "broken_vessel": {
-  "name": "The Broken Vessel",
+ "stranger": {
+  "name": "The Stranger at Greenriver",
+  "giver": "elder_maren",
+  "requires": "",
+  "offer": "Goblins have grown bold since the lights appeared over the hills. And a stranger came with them, asking after shrines. Will you help us?",
+  "accept": "I'll help Greenriver.",
   "stages": [
    {
-    "journal": "Kaelen Astravar wants proof that you can defend others. Disable 3 training drones south of the academy.",
+    "journal": "Drive off 3 goblins across the eastern river.",
     "kill": {
-     "npc": "training_drone",
+     "npc": "goblin",
      "count": 3
-    }
+    },
+    "to": "elder_maren",
+    "working": "The goblins are across the river, south of the bridge road.",
+    "done": "Quieter already. The stranger waits by the old stones to the north. Speak with her.",
+    "reply": "I'll find her."
    },
    {
-    "journal": "The drones are down. Return to Kaelen.",
-    "talk": "kaelen"
+    "journal": "Find the stranger by the fallen stones, north of the village.",
+    "to": "pilgrim_anwe",
+    "done": "You came. I am Anwe. Those stones were a shrine. Your village has forgotten whose.",
+    "reply": "Whose was it?",
+    "working": "You came. I am Anwe. Those stones were a shrine. Your village has forgotten whose.",
+    "give": {}
    }
   ],
   "reward": {
    "xp": {
-    "bladecraft": 300,
-    "guard": 300,
-    "vitality": 5000
+    "attack": 250,
+    "strength": 250,
+    "vitality": 2500
    },
    "items": {
-    "stellar_mark": 150,
-    "harmonic_shield": 1
+    "copper_coin": 120,
+    "bronze_head": 1
+   },
+   "rep": {
+    "free_merchants": 40
    }
   }
  },
- "prisoner": {
-  "name": "The Prisoner from Mars",
+ "broken_shrine": {
+  "name": "The Broken Shrine",
+  "giver": "pilgrim_anwe",
+  "requires": "stranger",
+  "offer": "Help me raise it. We need seasoned oak and a bronze bar for the clamps. Bram will lend his anvil.",
+  "accept": "I'll gather what you need.",
   "stages": [
    {
-    "journal": "Drazek Thal, a legionnaire who has left the Empire, needs an Imperial cipher from a sealed cache on Mars.",
+    "journal": "Bring Anwe 3 oak logs and 1 bronze bar. Chop oaks to the west; mine bronze ore and smelt it at the furnace.",
     "bring": {
-     "cipher": 1
-    }
-   },
-   {
-    "journal": "Take Drazek's word to Seraya on Valorian.",
-    "talk": "seraya"
+     "oak_log": 3,
+     "bronze_bar": 1
+    },
+    "to": "pilgrim_anwe",
+    "working": "Oaks to the west, ore in the north-west hills, the furnace by the smithy.",
+    "done": "There. Look at the carving on the base: a lady with seven arms.",
+    "reply": "Who is she?"
    }
   ],
   "reward": {
    "xp": {
-    "infiltration": 600,
-    "navigation": 250
+    "woodcutting": 400,
+    "mining": 400,
+    "smithing": 500,
+    "construction": 300
    },
    "items": {
-    "stellar_mark": 400
+    "bronze_body": 1
+   },
+   "rep": {
+    "covenant": 50
    }
   }
  },
- "pale_question": {
-  "name": "The Pale Question",
+ "seven_armed": {
+  "name": "The Seven-Armed Goddess",
+  "giver": "pilgrim_anwe",
+  "requires": "broken_shrine",
+  "offer": "Min-Hapi. She does not ask to be feared. More pilgrims are on the road, and they are hungry. Feeding them is the first rite.",
+  "accept": "I'll feed them.",
   "stages": [
    {
-    "journal": "Ssil'Veyra asks for 3 Predecessor fragments from the ruins of the Pale Citadel.",
+    "journal": "Net 3 river trout, cook them at a range, and bring them to Anwe.",
     "bring": {
-     "fragment": 3
-    }
+     "cooked_trout": 3
+    },
+    "to": "pilgrim_anwe",
+    "working": "The river is east, and there is a range in the village. Tilda sells nets.",
+    "done": "Given freely, asking nothing. You understand more than you think. Take this to Elder Maren: I must answer to someone.",
+    "reply": "What must she know?"
+   },
+   {
+    "journal": "Tell Elder Maren what you have learned.",
+    "to": "elder_maren",
+    "done": "Seven arms... my grandmother sang of her. We stopped singing when the lords of the black stone came.",
+    "reply": "Then let us remember.",
+    "working": "Seven arms... my grandmother sang of her. We stopped singing when the lords of the black stone came.",
+    "give": {}
    }
   ],
   "reward": {
    "xp": {
-    "archaeology": 900,
-    "contemplation": 500
+    "fishing": 400,
+    "cooking": 400,
+    "devotion": 600
    },
    "items": {
-    "guardian_blade": 1
+    "leather_boots": 1,
+    "leather_gloves": 1
+   },
+   "rep": {
+    "covenant": 50
    }
   }
  },
- "broken_star": {
-  "name": "Passage on the Broken Star",
+ "summons": {
+  "name": "The Prophet's Summons",
+  "giver": "elder_maren",
+  "requires": "seven_armed",
+  "offer": "A rider came at dawn. The Prophet of the Sanctuary has dreamed of you. But black-robed scouts watch the south road.",
+  "accept": "I'll clear the road.",
   "stages": [
    {
-    "journal": "Rhex Talon wants the Void Jackals off the docks of the City of a Thousand Species. Defeat 3 of them.",
+    "journal": "Defeat 3 Obsidian scouts south of the village.",
     "kill": {
-     "npc": "void_jackal",
+     "npc": "cultist_scout",
      "count": 3
-    }
-   },
-   {
-    "journal": "Nyra Kestrel needs 5 pieces of salvaged scrap to patch the Broken Star.",
-    "bring": {
-     "scrap": 5
-    }
-   },
-   {
-    "journal": "The ship is patched. Tell Rhex.",
-    "talk": "rhex"
+    },
+    "to": "elder_maren",
+    "working": "They camp south of the fields. Take food.",
+    "done": "The road is open. Go west to the Sanctuary. And eat something first.",
+    "reply": "I'll go west."
    }
   ],
   "reward": {
    "xp": {
-    "navigation": 900,
-    "salvaging": 600
+    "attack": 500,
+    "defense": 500,
+    "strength": 500,
+    "vitality": 2500
    },
    "items": {
-    "pulse_rifle": 1,
-    "energy_cell": 200
+    "iron_shortsword": 1,
+    "seven_amulet": 1
+   },
+   "rep": {
+    "covenant": 60
    }
   }
  },
- "fleet_stores": {
-  "name": "Fleet Stores",
+ "journey": {
+  "name": "Journey to the Emerald Sanctuary",
+  "giver": "elder_maren",
+  "requires": "summons",
+  "offer": "Take the west road. Ask for Moshe Reed, and do not expect him to have all the answers. He says so himself.",
+  "accept": "I'm on my way.",
   "stages": [
    {
-    "journal": "Quartermaster Ilen is short of food for the fleet. Bring 5 grilled glimmerfin.",
-    "bring": {
-     "cooked_fin": 5
-    }
-   },
-   {
-    "journal": "Now the armourers need metal. Bring Ilen 3 alloy bars.",
-    "bring": {
-     "alloy_bar": 3
-    }
+    "journal": "Travel west to the Emerald Sanctuary and speak with Moshe Reed.",
+    "to": "moshe_reed",
+    "done": "I saw a traveller in a vision. I did not see your face, and I will not pretend I did. Visions show conditions, not certainties.",
+    "reply": "Why did you send for me?",
+    "working": "I saw a traveller in a vision. I did not see your face, and I will not pretend I did. Visions show conditions, not certainties.",
+    "give": {}
    }
   ],
   "reward": {
    "xp": {
-    "cookery": 500,
-    "forging": 700
+    "navigation": 500,
+    "contemplation": 300
    },
    "items": {
-    "stellar_mark": 600,
-    "alloy_plate": 1
+    "wool_cape": 1
+   },
+   "rep": {
+    "covenant": 60
    }
   }
  },
- "forbidden_equation": {
-  "name": "The Forbidden Equation",
+ "emerald_king": {
+  "name": "Audience with the Emerald King",
+  "giver": "moshe_reed",
+  "requires": "journey",
+  "offer": "Two crowns guard this land, and neither bows to the other, nor to me. The black banner returns. Carry my warning north to Sir Jacob.",
+  "accept": "I'll go to Aurelheim.",
   "stages": [
    {
-    "journal": "Seraya's equation needs a physical check. Bring 2 Predecessor circuits and 2 fragments.",
-    "bring": {
-     "circuit": 2,
-     "fragment": 2
-    }
-   }
-  ],
-  "reward": {
-   "xp": {
-    "disciplines": 900,
-    "engineering": 900
+    "journal": "Take the north road to Aurelheim and speak with Sir Jacob.",
+    "to": "sir_jacob",
+    "done": "Reed's warning, and in good time. My knights hold the north, but wolves and worse press us. Prove you can stand a watch.",
+    "reply": "Name the task.",
+    "working": "Reed's warning, and in good time. My knights hold the north, but wolves and worse press us. Prove you can stand a watch.",
+    "give": {}
    },
-   "items": {
-    "resonance_shard": 300
-   }
-  }
- },
- "six_faces": {
-  "name": "The Face of Conquest",
-  "stages": [
    {
-    "journal": "Drazek says Dominar guards the far south-east of the Martian outskirts. Destroy it. Discipline techniques counter its blade, and you must step off the glowing ground.",
+    "journal": "Cull 4 dire wolves in the Northern Pinewood.",
     "kill": {
-     "npc": "dominar",
+     "npc": "dire_wolf",
+     "count": 4
+    },
+    "to": "sir_jacob",
+    "working": "The pinewood lies north-west. Beware: travellers duel there.",
+    "done": "A clean watch. Here is my seal: the Emerald Crown will stand with the Sapphire.",
+    "reply": "I'll carry it back."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 1800,
+    "attack": 900,
+    "strength": 900
+   },
+   "items": {
+    "emerald_seal": 1,
+    "steel_shield": 1
+   },
+   "rep": {
+    "emerald_crown": 120
+   }
+  }
+ },
+ "sapphire_throne": {
+  "name": "The Sapphire Throne",
+  "giver": "moshe_reed",
+  "requires": "journey",
+  "offer": "Now south, to Master Sean. He will want to understand before he commits. That is not reluctance; it is his gift.",
+  "accept": "I'll go to Nefershal.",
+  "stages": [
+   {
+    "journal": "Take the south road to Nefershal and speak with Master Sean.",
+    "to": "master_sean",
+    "done": "Before I lend an army I want evidence. Rubbings from the old inscriptions will tell us whether the black stone has stirred before.",
+    "reply": "I'll study them.",
+    "working": "Before I lend an army I want evidence. Rubbings from the old inscriptions will tell us whether the black stone has stirred before.",
+    "give": {}
+   },
+   {
+    "journal": "Bring Master Sean 3 glyph rubbings. Study carved inscriptions.",
+    "bring": {
+     "glyph_rubbing": 3
+    },
+    "to": "master_sean",
+    "working": "The library courtyard has inscriptions. Read them slowly.",
+    "done": "The same seal, broken and remade three times. It will not be broken once and for all. We prepare anyway. My seal.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "discernment": 1500,
+    "archaeology": 600,
+    "sorcery": 900
+   },
+   "items": {
+    "sapphire_seal": 1,
+    "river_khopesh": 1
+   },
+   "rep": {
+    "sapphire_crown": 120
+   }
+  }
+ },
+ "covenant": {
+  "name": "The Royal Covenant",
+  "giver": "moshe_reed",
+  "requires": "sapphire_throne",
+  "offer": "Bring me both seals, and we will set them side by side. Not one upon the other.",
+  "accept": "I have them in hand.",
+  "stages": [
+   {
+    "journal": "Bring Moshe Reed the Emerald and Sapphire seals.",
+    "bring": {
+     "emerald_seal": 1,
+     "sapphire_seal": 1
+    },
+    "to": "moshe_reed",
+    "working": "Both seals, traveller. Neither alone.",
+    "done": "Two crowns, one road, and no master over either. Unity without assimilation. Now, something moves beneath the old abbey.",
+    "reply": "Tell me."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "devotion": 1500,
+    "contemplation": 900,
+    "vitality": 2500
+   },
+   "items": {
+    "prophetic_head": 1,
+    "prophetic_body": 1
+   },
+   "rep": {
+    "covenant": 120,
+    "emerald_crown": 40,
+    "sapphire_crown": 40
+   }
+  }
+ },
+ "beneath_abbey": {
+  "name": "Beneath the Ruined Abbey",
+  "giver": "moshe_reed",
+  "requires": "covenant",
+  "offer": "A knight of the black stone holds the crypt under the abbey north of Greenriver. Go armed, go fed, and do not stand where the floor darkens.",
+  "accept": "I'll face him.",
+  "stages": [
+   {
+    "journal": "Defeat the Black Knight in the crypt beneath the abbey north of Greenriver.",
+    "kill": {
+     "npc": "black_knight",
      "count": 1
-    }
-   },
-   {
-    "journal": "Dominar has fallen. Tell Drazek.",
-    "talk": "drazek"
+    },
+    "to": "moshe_reed",
+    "working": "Maces and hammers answer his armour. Step off the glowing stones.",
+    "done": "He is fallen. But ask yourself what in you wished to take his sword. A ruler outside is easier to defeat than one within.",
+    "reply": "I'll think on it."
    }
   ],
   "reward": {
    "xp": {
-    "guard": 2500,
-    "vitality": 1500,
-    "navigation": 800
+    "attack": 4000,
+    "strength": 4000,
+    "defense": 4000,
+    "devotion": 2000
    },
    "items": {
-    "conquest_ward": 1
+    "blade_open_path": 1
+   },
+   "rep": {
+    "covenant": 200
    }
   }
  }

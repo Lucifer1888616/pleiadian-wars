@@ -1,0 +1,40 @@
+{
+ "Combat": [
+  "attack",
+  "strength",
+  "defense",
+  "vitality",
+  "archery",
+  "sorcery",
+  "devotion",
+  "resonance"
+ ],
+ "Gathering": [
+  "mining",
+  "woodcutting",
+  "fishing",
+  "hunting",
+  "farming",
+  "herbalism",
+  "archaeology"
+ ],
+ "Production": [
+  "smithing",
+  "crafting",
+  "cooking",
+  "alchemy",
+  "fletching",
+  "enchanting",
+  "construction",
+  "tailoring"
+ ],
+ "Exploration": [
+  "agility",
+  "stealth",
+  "navigation",
+  "contemplation",
+  "discernment",
+  "beast_lore",
+  "dimensional_studies"
+ ]
+}

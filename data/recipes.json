@@ -1,232 +1,2889 @@
 {
- "forge": [
+ "furnace": [
   {
-   "name": "Alloy bar",
-   "skill": "forging",
+   "name": "Bronze bar",
+   "skill": "smithing",
    "level": 1,
-   "xp": 15,
+   "xp": 12,
    "inputs": {
-    "alloy_ore": 2
+    "bronze_ore": 2
    },
-   "output": "alloy_bar",
+   "output": "bronze_bar",
    "qty": 1,
    "burn": false
   },
   {
-   "name": "Alloy blade",
-   "skill": "forging",
-   "level": 5,
-   "xp": 60,
+   "name": "Iron bar",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 26,
    "inputs": {
-    "alloy_bar": 2
+    "iron_ore": 2
    },
-   "output": "alloy_blade",
+   "output": "iron_bar",
    "qty": 1,
    "burn": false
   },
   {
-   "name": "Alloy helm",
-   "skill": "forging",
-   "level": 8,
-   "xp": 45,
-   "inputs": {
-    "alloy_bar": 1
-   },
-   "output": "alloy_helm",
-   "qty": 1,
-   "burn": false
-  },
-  {
-   "name": "Alloy greaves",
-   "skill": "forging",
-   "level": 12,
-   "xp": 90,
-   "inputs": {
-    "alloy_bar": 2
-   },
-   "output": "alloy_legs",
-   "qty": 1,
-   "burn": false
-  },
-  {
-   "name": "Alloy cuirass",
-   "skill": "forging",
-   "level": 16,
-   "xp": 140,
-   "inputs": {
-    "alloy_bar": 3
-   },
-   "output": "alloy_plate",
-   "qty": 1,
-   "burn": false
-  },
-  {
-   "name": "Crystalline blade",
-   "skill": "forging",
+   "name": "Steel bar",
+   "skill": "smithing",
    "level": 20,
-   "xp": 180,
+   "xp": 40,
    "inputs": {
-    "alloy_bar": 2,
-    "resonance_crystal": 2
+    "steel_ore": 2
    },
-   "output": "crystal_blade",
+   "output": "steel_bar",
    "qty": 1,
    "burn": false
   },
   {
-   "name": "Legion plate",
-   "skill": "forging",
+   "name": "Silversteel bar",
+   "skill": "smithing",
    "level": 30,
-   "xp": 260,
+   "xp": 54,
    "inputs": {
-    "obsidian_ore": 4,
-    "legion_sigil": 1
+    "silversteel_ore": 2
    },
-   "output": "legion_plate",
+   "output": "silversteel_bar",
    "qty": 1,
    "burn": false
   },
   {
-   "name": "Aetherite blade",
-   "skill": "forging",
+   "name": "Mithralite bar",
+   "skill": "smithing",
    "level": 40,
-   "xp": 400,
+   "xp": 68,
    "inputs": {
-    "aetherite": 3,
-    "alloy_bar": 2
+    "mithralite_ore": 2
    },
-   "output": "aether_blade",
+   "output": "mithralite_bar",
    "qty": 1,
    "burn": false
   },
   {
-   "name": "Obsidian blade",
-   "skill": "forging",
-   "level": 35,
-   "xp": 320,
+   "name": "Adamantine bar",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 82,
    "inputs": {
-    "obsidian_ore": 4,
-    "alloy_bar": 2
+    "adamantine_ore": 2
    },
-   "output": "obsidian_blade",
+   "output": "adamantine_bar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel bar",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 96,
+   "inputs": {
+    "emeraldsteel_ore": 2
+   },
+   "output": "emeraldsteel_bar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel bar",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 110,
+   "inputs": {
+    "sapphiresteel_ore": 2
+   },
+   "output": "sapphiresteel_bar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial bar",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 124,
+   "inputs": {
+    "celestial_ore": 2
+   },
+   "output": "celestial_bar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance bar",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 138,
+   "inputs": {
+    "resonance_ore": 2
+   },
+   "output": "resonance_bar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred bar",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 152,
+   "inputs": {
+    "sevenfold_ore": 2
+   },
+   "output": "sevenfold_bar",
    "qty": 1,
    "burn": false
   }
  ],
- "stove": [
+ "anvil": [
   {
-   "name": "Grilled glimmerfin",
-   "skill": "cookery",
+   "name": "Bronze dagger",
+   "skill": "smithing",
    "level": 1,
    "xp": 25,
    "inputs": {
-    "raw_fin": 1
+    "bronze_bar": 1
    },
-   "output": "cooked_fin",
+   "output": "bronze_dagger",
    "qty": 1,
-   "burn": true
+   "burn": false
   },
   {
-   "name": "Fleet ration",
-   "skill": "cookery",
+   "name": "Bronze shortsword",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 25,
+   "inputs": {
+    "bronze_bar": 1
+   },
+   "output": "bronze_shortsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze longsword",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 50,
+   "inputs": {
+    "bronze_bar": 2
+   },
+   "output": "bronze_longsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze bastard sword",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 50,
+   "inputs": {
+    "bronze_bar": 2
+   },
+   "output": "bronze_bastard",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze greatsword",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 75,
+   "inputs": {
+    "bronze_bar": 3
+   },
+   "output": "bronze_greatsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze battleaxe",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 75,
+   "inputs": {
+    "bronze_bar": 3
+   },
+   "output": "bronze_battleaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze warhammer",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 75,
+   "inputs": {
+    "bronze_bar": 3
+   },
+   "output": "bronze_warhammer",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze mace",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 50,
+   "inputs": {
+    "bronze_bar": 2
+   },
+   "output": "bronze_mace",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze spear",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 50,
+   "inputs": {
+    "bronze_bar": 2
+   },
+   "output": "bronze_spear",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze halberd",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 75,
+   "inputs": {
+    "bronze_bar": 3
+   },
+   "output": "bronze_halberd",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze glaive",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 75,
+   "inputs": {
+    "bronze_bar": 3
+   },
+   "output": "bronze_glaive",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze scimitar",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 50,
+   "inputs": {
+    "bronze_bar": 2
+   },
+   "output": "bronze_scimitar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze khopesh",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 50,
+   "inputs": {
+    "bronze_bar": 2
+   },
+   "output": "bronze_khopesh",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze helm",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 50,
+   "inputs": {
+    "bronze_bar": 2
+   },
+   "output": "bronze_head",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze platebody",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 125,
+   "inputs": {
+    "bronze_bar": 5
+   },
+   "output": "bronze_body",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze platelegs",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 75,
+   "inputs": {
+    "bronze_bar": 3
+   },
+   "output": "bronze_legs",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze gauntlets",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 25,
+   "inputs": {
+    "bronze_bar": 1
+   },
+   "output": "bronze_hands",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze sabatons",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 25,
+   "inputs": {
+    "bronze_bar": 1
+   },
+   "output": "bronze_feet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze shield",
+   "skill": "smithing",
+   "level": 1,
+   "xp": 75,
+   "inputs": {
+    "bronze_bar": 3
+   },
+   "output": "bronze_shield",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron dagger",
+   "skill": "smithing",
    "level": 10,
-   "xp": 45,
+   "xp": 55,
    "inputs": {
-    "cooked_fin": 1,
-    "sylvan_fruit": 1
+    "iron_bar": 1
    },
-   "output": "ration",
+   "output": "iron_dagger",
    "qty": 1,
    "burn": false
   },
   {
-   "name": "Seared skyray",
-   "skill": "cookery",
-   "level": 20,
-   "xp": 90,
+   "name": "Iron shortsword",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 55,
    "inputs": {
-    "raw_skyray": 1
+    "iron_bar": 1
    },
-   "output": "cooked_skyray",
+   "output": "iron_shortsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron longsword",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 110,
+   "inputs": {
+    "iron_bar": 2
+   },
+   "output": "iron_longsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron bastard sword",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 110,
+   "inputs": {
+    "iron_bar": 2
+   },
+   "output": "iron_bastard",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron greatsword",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 165,
+   "inputs": {
+    "iron_bar": 3
+   },
+   "output": "iron_greatsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron battleaxe",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 165,
+   "inputs": {
+    "iron_bar": 3
+   },
+   "output": "iron_battleaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron warhammer",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 165,
+   "inputs": {
+    "iron_bar": 3
+   },
+   "output": "iron_warhammer",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron mace",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 110,
+   "inputs": {
+    "iron_bar": 2
+   },
+   "output": "iron_mace",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron spear",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 110,
+   "inputs": {
+    "iron_bar": 2
+   },
+   "output": "iron_spear",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron halberd",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 165,
+   "inputs": {
+    "iron_bar": 3
+   },
+   "output": "iron_halberd",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron glaive",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 165,
+   "inputs": {
+    "iron_bar": 3
+   },
+   "output": "iron_glaive",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron scimitar",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 110,
+   "inputs": {
+    "iron_bar": 2
+   },
+   "output": "iron_scimitar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron khopesh",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 110,
+   "inputs": {
+    "iron_bar": 2
+   },
+   "output": "iron_khopesh",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron helm",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 110,
+   "inputs": {
+    "iron_bar": 2
+   },
+   "output": "iron_head",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron platebody",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 275,
+   "inputs": {
+    "iron_bar": 5
+   },
+   "output": "iron_body",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron platelegs",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 165,
+   "inputs": {
+    "iron_bar": 3
+   },
+   "output": "iron_legs",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron gauntlets",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 55,
+   "inputs": {
+    "iron_bar": 1
+   },
+   "output": "iron_hands",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron sabatons",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 55,
+   "inputs": {
+    "iron_bar": 1
+   },
+   "output": "iron_feet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron shield",
+   "skill": "smithing",
+   "level": 10,
+   "xp": 165,
+   "inputs": {
+    "iron_bar": 3
+   },
+   "output": "iron_shield",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel dagger",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 85,
+   "inputs": {
+    "steel_bar": 1
+   },
+   "output": "steel_dagger",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel shortsword",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 85,
+   "inputs": {
+    "steel_bar": 1
+   },
+   "output": "steel_shortsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel longsword",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 170,
+   "inputs": {
+    "steel_bar": 2
+   },
+   "output": "steel_longsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel bastard sword",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 170,
+   "inputs": {
+    "steel_bar": 2
+   },
+   "output": "steel_bastard",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel greatsword",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 255,
+   "inputs": {
+    "steel_bar": 3
+   },
+   "output": "steel_greatsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel battleaxe",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 255,
+   "inputs": {
+    "steel_bar": 3
+   },
+   "output": "steel_battleaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel warhammer",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 255,
+   "inputs": {
+    "steel_bar": 3
+   },
+   "output": "steel_warhammer",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel mace",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 170,
+   "inputs": {
+    "steel_bar": 2
+   },
+   "output": "steel_mace",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel spear",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 170,
+   "inputs": {
+    "steel_bar": 2
+   },
+   "output": "steel_spear",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel halberd",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 255,
+   "inputs": {
+    "steel_bar": 3
+   },
+   "output": "steel_halberd",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel glaive",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 255,
+   "inputs": {
+    "steel_bar": 3
+   },
+   "output": "steel_glaive",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel scimitar",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 170,
+   "inputs": {
+    "steel_bar": 2
+   },
+   "output": "steel_scimitar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel khopesh",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 170,
+   "inputs": {
+    "steel_bar": 2
+   },
+   "output": "steel_khopesh",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel helm",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 170,
+   "inputs": {
+    "steel_bar": 2
+   },
+   "output": "steel_head",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel platebody",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 425,
+   "inputs": {
+    "steel_bar": 5
+   },
+   "output": "steel_body",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel platelegs",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 255,
+   "inputs": {
+    "steel_bar": 3
+   },
+   "output": "steel_legs",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel gauntlets",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 85,
+   "inputs": {
+    "steel_bar": 1
+   },
+   "output": "steel_hands",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel sabatons",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 85,
+   "inputs": {
+    "steel_bar": 1
+   },
+   "output": "steel_feet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel shield",
+   "skill": "smithing",
+   "level": 20,
+   "xp": 255,
+   "inputs": {
+    "steel_bar": 3
+   },
+   "output": "steel_shield",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel dagger",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 115,
+   "inputs": {
+    "silversteel_bar": 1
+   },
+   "output": "silversteel_dagger",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel shortsword",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 115,
+   "inputs": {
+    "silversteel_bar": 1
+   },
+   "output": "silversteel_shortsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel longsword",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 230,
+   "inputs": {
+    "silversteel_bar": 2
+   },
+   "output": "silversteel_longsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel bastard sword",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 230,
+   "inputs": {
+    "silversteel_bar": 2
+   },
+   "output": "silversteel_bastard",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel greatsword",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 345,
+   "inputs": {
+    "silversteel_bar": 3
+   },
+   "output": "silversteel_greatsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel battleaxe",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 345,
+   "inputs": {
+    "silversteel_bar": 3
+   },
+   "output": "silversteel_battleaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel warhammer",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 345,
+   "inputs": {
+    "silversteel_bar": 3
+   },
+   "output": "silversteel_warhammer",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel mace",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 230,
+   "inputs": {
+    "silversteel_bar": 2
+   },
+   "output": "silversteel_mace",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel spear",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 230,
+   "inputs": {
+    "silversteel_bar": 2
+   },
+   "output": "silversteel_spear",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel halberd",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 345,
+   "inputs": {
+    "silversteel_bar": 3
+   },
+   "output": "silversteel_halberd",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel glaive",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 345,
+   "inputs": {
+    "silversteel_bar": 3
+   },
+   "output": "silversteel_glaive",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel scimitar",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 230,
+   "inputs": {
+    "silversteel_bar": 2
+   },
+   "output": "silversteel_scimitar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel khopesh",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 230,
+   "inputs": {
+    "silversteel_bar": 2
+   },
+   "output": "silversteel_khopesh",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel helm",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 230,
+   "inputs": {
+    "silversteel_bar": 2
+   },
+   "output": "silversteel_head",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel platebody",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 575,
+   "inputs": {
+    "silversteel_bar": 5
+   },
+   "output": "silversteel_body",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel platelegs",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 345,
+   "inputs": {
+    "silversteel_bar": 3
+   },
+   "output": "silversteel_legs",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel gauntlets",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 115,
+   "inputs": {
+    "silversteel_bar": 1
+   },
+   "output": "silversteel_hands",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel sabatons",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 115,
+   "inputs": {
+    "silversteel_bar": 1
+   },
+   "output": "silversteel_feet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel shield",
+   "skill": "smithing",
+   "level": 30,
+   "xp": 345,
+   "inputs": {
+    "silversteel_bar": 3
+   },
+   "output": "silversteel_shield",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite dagger",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 145,
+   "inputs": {
+    "mithralite_bar": 1
+   },
+   "output": "mithralite_dagger",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite shortsword",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 145,
+   "inputs": {
+    "mithralite_bar": 1
+   },
+   "output": "mithralite_shortsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite longsword",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 290,
+   "inputs": {
+    "mithralite_bar": 2
+   },
+   "output": "mithralite_longsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite bastard sword",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 290,
+   "inputs": {
+    "mithralite_bar": 2
+   },
+   "output": "mithralite_bastard",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite greatsword",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 435,
+   "inputs": {
+    "mithralite_bar": 3
+   },
+   "output": "mithralite_greatsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite battleaxe",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 435,
+   "inputs": {
+    "mithralite_bar": 3
+   },
+   "output": "mithralite_battleaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite warhammer",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 435,
+   "inputs": {
+    "mithralite_bar": 3
+   },
+   "output": "mithralite_warhammer",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite mace",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 290,
+   "inputs": {
+    "mithralite_bar": 2
+   },
+   "output": "mithralite_mace",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite spear",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 290,
+   "inputs": {
+    "mithralite_bar": 2
+   },
+   "output": "mithralite_spear",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite halberd",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 435,
+   "inputs": {
+    "mithralite_bar": 3
+   },
+   "output": "mithralite_halberd",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite glaive",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 435,
+   "inputs": {
+    "mithralite_bar": 3
+   },
+   "output": "mithralite_glaive",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite scimitar",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 290,
+   "inputs": {
+    "mithralite_bar": 2
+   },
+   "output": "mithralite_scimitar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite khopesh",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 290,
+   "inputs": {
+    "mithralite_bar": 2
+   },
+   "output": "mithralite_khopesh",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite helm",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 290,
+   "inputs": {
+    "mithralite_bar": 2
+   },
+   "output": "mithralite_head",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite platebody",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 725,
+   "inputs": {
+    "mithralite_bar": 5
+   },
+   "output": "mithralite_body",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite platelegs",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 435,
+   "inputs": {
+    "mithralite_bar": 3
+   },
+   "output": "mithralite_legs",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite gauntlets",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 145,
+   "inputs": {
+    "mithralite_bar": 1
+   },
+   "output": "mithralite_hands",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite sabatons",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 145,
+   "inputs": {
+    "mithralite_bar": 1
+   },
+   "output": "mithralite_feet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite shield",
+   "skill": "smithing",
+   "level": 40,
+   "xp": 435,
+   "inputs": {
+    "mithralite_bar": 3
+   },
+   "output": "mithralite_shield",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine dagger",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 175,
+   "inputs": {
+    "adamantine_bar": 1
+   },
+   "output": "adamantine_dagger",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine shortsword",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 175,
+   "inputs": {
+    "adamantine_bar": 1
+   },
+   "output": "adamantine_shortsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine longsword",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 350,
+   "inputs": {
+    "adamantine_bar": 2
+   },
+   "output": "adamantine_longsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine bastard sword",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 350,
+   "inputs": {
+    "adamantine_bar": 2
+   },
+   "output": "adamantine_bastard",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine greatsword",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 525,
+   "inputs": {
+    "adamantine_bar": 3
+   },
+   "output": "adamantine_greatsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine battleaxe",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 525,
+   "inputs": {
+    "adamantine_bar": 3
+   },
+   "output": "adamantine_battleaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine warhammer",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 525,
+   "inputs": {
+    "adamantine_bar": 3
+   },
+   "output": "adamantine_warhammer",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine mace",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 350,
+   "inputs": {
+    "adamantine_bar": 2
+   },
+   "output": "adamantine_mace",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine spear",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 350,
+   "inputs": {
+    "adamantine_bar": 2
+   },
+   "output": "adamantine_spear",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine halberd",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 525,
+   "inputs": {
+    "adamantine_bar": 3
+   },
+   "output": "adamantine_halberd",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine glaive",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 525,
+   "inputs": {
+    "adamantine_bar": 3
+   },
+   "output": "adamantine_glaive",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine scimitar",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 350,
+   "inputs": {
+    "adamantine_bar": 2
+   },
+   "output": "adamantine_scimitar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine khopesh",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 350,
+   "inputs": {
+    "adamantine_bar": 2
+   },
+   "output": "adamantine_khopesh",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine helm",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 350,
+   "inputs": {
+    "adamantine_bar": 2
+   },
+   "output": "adamantine_head",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine platebody",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 875,
+   "inputs": {
+    "adamantine_bar": 5
+   },
+   "output": "adamantine_body",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine platelegs",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 525,
+   "inputs": {
+    "adamantine_bar": 3
+   },
+   "output": "adamantine_legs",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine gauntlets",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 175,
+   "inputs": {
+    "adamantine_bar": 1
+   },
+   "output": "adamantine_hands",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine sabatons",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 175,
+   "inputs": {
+    "adamantine_bar": 1
+   },
+   "output": "adamantine_feet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine shield",
+   "skill": "smithing",
+   "level": 50,
+   "xp": 525,
+   "inputs": {
+    "adamantine_bar": 3
+   },
+   "output": "adamantine_shield",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel dagger",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 205,
+   "inputs": {
+    "emeraldsteel_bar": 1
+   },
+   "output": "emeraldsteel_dagger",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel shortsword",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 205,
+   "inputs": {
+    "emeraldsteel_bar": 1
+   },
+   "output": "emeraldsteel_shortsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel longsword",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 410,
+   "inputs": {
+    "emeraldsteel_bar": 2
+   },
+   "output": "emeraldsteel_longsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel bastard sword",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 410,
+   "inputs": {
+    "emeraldsteel_bar": 2
+   },
+   "output": "emeraldsteel_bastard",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel greatsword",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 615,
+   "inputs": {
+    "emeraldsteel_bar": 3
+   },
+   "output": "emeraldsteel_greatsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel battleaxe",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 615,
+   "inputs": {
+    "emeraldsteel_bar": 3
+   },
+   "output": "emeraldsteel_battleaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel warhammer",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 615,
+   "inputs": {
+    "emeraldsteel_bar": 3
+   },
+   "output": "emeraldsteel_warhammer",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel mace",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 410,
+   "inputs": {
+    "emeraldsteel_bar": 2
+   },
+   "output": "emeraldsteel_mace",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel spear",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 410,
+   "inputs": {
+    "emeraldsteel_bar": 2
+   },
+   "output": "emeraldsteel_spear",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel halberd",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 615,
+   "inputs": {
+    "emeraldsteel_bar": 3
+   },
+   "output": "emeraldsteel_halberd",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel glaive",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 615,
+   "inputs": {
+    "emeraldsteel_bar": 3
+   },
+   "output": "emeraldsteel_glaive",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel scimitar",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 410,
+   "inputs": {
+    "emeraldsteel_bar": 2
+   },
+   "output": "emeraldsteel_scimitar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel khopesh",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 410,
+   "inputs": {
+    "emeraldsteel_bar": 2
+   },
+   "output": "emeraldsteel_khopesh",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel helm",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 410,
+   "inputs": {
+    "emeraldsteel_bar": 2
+   },
+   "output": "emeraldsteel_head",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel platebody",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 1025,
+   "inputs": {
+    "emeraldsteel_bar": 5
+   },
+   "output": "emeraldsteel_body",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel platelegs",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 615,
+   "inputs": {
+    "emeraldsteel_bar": 3
+   },
+   "output": "emeraldsteel_legs",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel gauntlets",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 205,
+   "inputs": {
+    "emeraldsteel_bar": 1
+   },
+   "output": "emeraldsteel_hands",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel sabatons",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 205,
+   "inputs": {
+    "emeraldsteel_bar": 1
+   },
+   "output": "emeraldsteel_feet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel shield",
+   "skill": "smithing",
+   "level": 60,
+   "xp": 615,
+   "inputs": {
+    "emeraldsteel_bar": 3
+   },
+   "output": "emeraldsteel_shield",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel dagger",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 235,
+   "inputs": {
+    "sapphiresteel_bar": 1
+   },
+   "output": "sapphiresteel_dagger",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel shortsword",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 235,
+   "inputs": {
+    "sapphiresteel_bar": 1
+   },
+   "output": "sapphiresteel_shortsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel longsword",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 470,
+   "inputs": {
+    "sapphiresteel_bar": 2
+   },
+   "output": "sapphiresteel_longsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel bastard sword",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 470,
+   "inputs": {
+    "sapphiresteel_bar": 2
+   },
+   "output": "sapphiresteel_bastard",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel greatsword",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 705,
+   "inputs": {
+    "sapphiresteel_bar": 3
+   },
+   "output": "sapphiresteel_greatsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel battleaxe",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 705,
+   "inputs": {
+    "sapphiresteel_bar": 3
+   },
+   "output": "sapphiresteel_battleaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel warhammer",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 705,
+   "inputs": {
+    "sapphiresteel_bar": 3
+   },
+   "output": "sapphiresteel_warhammer",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel mace",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 470,
+   "inputs": {
+    "sapphiresteel_bar": 2
+   },
+   "output": "sapphiresteel_mace",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel spear",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 470,
+   "inputs": {
+    "sapphiresteel_bar": 2
+   },
+   "output": "sapphiresteel_spear",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel halberd",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 705,
+   "inputs": {
+    "sapphiresteel_bar": 3
+   },
+   "output": "sapphiresteel_halberd",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel glaive",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 705,
+   "inputs": {
+    "sapphiresteel_bar": 3
+   },
+   "output": "sapphiresteel_glaive",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel scimitar",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 470,
+   "inputs": {
+    "sapphiresteel_bar": 2
+   },
+   "output": "sapphiresteel_scimitar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel khopesh",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 470,
+   "inputs": {
+    "sapphiresteel_bar": 2
+   },
+   "output": "sapphiresteel_khopesh",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel helm",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 470,
+   "inputs": {
+    "sapphiresteel_bar": 2
+   },
+   "output": "sapphiresteel_head",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel platebody",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 1175,
+   "inputs": {
+    "sapphiresteel_bar": 5
+   },
+   "output": "sapphiresteel_body",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel platelegs",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 705,
+   "inputs": {
+    "sapphiresteel_bar": 3
+   },
+   "output": "sapphiresteel_legs",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel gauntlets",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 235,
+   "inputs": {
+    "sapphiresteel_bar": 1
+   },
+   "output": "sapphiresteel_hands",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel sabatons",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 235,
+   "inputs": {
+    "sapphiresteel_bar": 1
+   },
+   "output": "sapphiresteel_feet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel shield",
+   "skill": "smithing",
+   "level": 70,
+   "xp": 705,
+   "inputs": {
+    "sapphiresteel_bar": 3
+   },
+   "output": "sapphiresteel_shield",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial dagger",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 265,
+   "inputs": {
+    "celestial_bar": 1
+   },
+   "output": "celestial_dagger",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial shortsword",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 265,
+   "inputs": {
+    "celestial_bar": 1
+   },
+   "output": "celestial_shortsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial longsword",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 530,
+   "inputs": {
+    "celestial_bar": 2
+   },
+   "output": "celestial_longsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial bastard sword",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 530,
+   "inputs": {
+    "celestial_bar": 2
+   },
+   "output": "celestial_bastard",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial greatsword",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 795,
+   "inputs": {
+    "celestial_bar": 3
+   },
+   "output": "celestial_greatsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial battleaxe",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 795,
+   "inputs": {
+    "celestial_bar": 3
+   },
+   "output": "celestial_battleaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial warhammer",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 795,
+   "inputs": {
+    "celestial_bar": 3
+   },
+   "output": "celestial_warhammer",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial mace",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 530,
+   "inputs": {
+    "celestial_bar": 2
+   },
+   "output": "celestial_mace",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial spear",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 530,
+   "inputs": {
+    "celestial_bar": 2
+   },
+   "output": "celestial_spear",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial halberd",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 795,
+   "inputs": {
+    "celestial_bar": 3
+   },
+   "output": "celestial_halberd",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial glaive",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 795,
+   "inputs": {
+    "celestial_bar": 3
+   },
+   "output": "celestial_glaive",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial scimitar",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 530,
+   "inputs": {
+    "celestial_bar": 2
+   },
+   "output": "celestial_scimitar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial khopesh",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 530,
+   "inputs": {
+    "celestial_bar": 2
+   },
+   "output": "celestial_khopesh",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial helm",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 530,
+   "inputs": {
+    "celestial_bar": 2
+   },
+   "output": "celestial_head",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial platebody",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 1325,
+   "inputs": {
+    "celestial_bar": 5
+   },
+   "output": "celestial_body",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial platelegs",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 795,
+   "inputs": {
+    "celestial_bar": 3
+   },
+   "output": "celestial_legs",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial gauntlets",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 265,
+   "inputs": {
+    "celestial_bar": 1
+   },
+   "output": "celestial_hands",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial sabatons",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 265,
+   "inputs": {
+    "celestial_bar": 1
+   },
+   "output": "celestial_feet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial shield",
+   "skill": "smithing",
+   "level": 80,
+   "xp": 795,
+   "inputs": {
+    "celestial_bar": 3
+   },
+   "output": "celestial_shield",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance dagger",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 295,
+   "inputs": {
+    "resonance_bar": 1
+   },
+   "output": "resonance_dagger",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance shortsword",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 295,
+   "inputs": {
+    "resonance_bar": 1
+   },
+   "output": "resonance_shortsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance longsword",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 590,
+   "inputs": {
+    "resonance_bar": 2
+   },
+   "output": "resonance_longsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance bastard sword",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 590,
+   "inputs": {
+    "resonance_bar": 2
+   },
+   "output": "resonance_bastard",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance greatsword",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 885,
+   "inputs": {
+    "resonance_bar": 3
+   },
+   "output": "resonance_greatsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance battleaxe",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 885,
+   "inputs": {
+    "resonance_bar": 3
+   },
+   "output": "resonance_battleaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance warhammer",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 885,
+   "inputs": {
+    "resonance_bar": 3
+   },
+   "output": "resonance_warhammer",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance mace",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 590,
+   "inputs": {
+    "resonance_bar": 2
+   },
+   "output": "resonance_mace",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance spear",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 590,
+   "inputs": {
+    "resonance_bar": 2
+   },
+   "output": "resonance_spear",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance halberd",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 885,
+   "inputs": {
+    "resonance_bar": 3
+   },
+   "output": "resonance_halberd",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance glaive",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 885,
+   "inputs": {
+    "resonance_bar": 3
+   },
+   "output": "resonance_glaive",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance scimitar",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 590,
+   "inputs": {
+    "resonance_bar": 2
+   },
+   "output": "resonance_scimitar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance khopesh",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 590,
+   "inputs": {
+    "resonance_bar": 2
+   },
+   "output": "resonance_khopesh",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance helm",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 590,
+   "inputs": {
+    "resonance_bar": 2
+   },
+   "output": "resonance_head",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance platebody",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 1475,
+   "inputs": {
+    "resonance_bar": 5
+   },
+   "output": "resonance_body",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance platelegs",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 885,
+   "inputs": {
+    "resonance_bar": 3
+   },
+   "output": "resonance_legs",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance gauntlets",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 295,
+   "inputs": {
+    "resonance_bar": 1
+   },
+   "output": "resonance_hands",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance sabatons",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 295,
+   "inputs": {
+    "resonance_bar": 1
+   },
+   "output": "resonance_feet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance shield",
+   "skill": "smithing",
+   "level": 90,
+   "xp": 885,
+   "inputs": {
+    "resonance_bar": 3
+   },
+   "output": "resonance_shield",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred dagger",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 325,
+   "inputs": {
+    "sevenfold_bar": 1
+   },
+   "output": "sevenfold_dagger",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred shortsword",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 325,
+   "inputs": {
+    "sevenfold_bar": 1
+   },
+   "output": "sevenfold_shortsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred longsword",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 650,
+   "inputs": {
+    "sevenfold_bar": 2
+   },
+   "output": "sevenfold_longsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred bastard sword",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 650,
+   "inputs": {
+    "sevenfold_bar": 2
+   },
+   "output": "sevenfold_bastard",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred greatsword",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 975,
+   "inputs": {
+    "sevenfold_bar": 3
+   },
+   "output": "sevenfold_greatsword",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred battleaxe",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 975,
+   "inputs": {
+    "sevenfold_bar": 3
+   },
+   "output": "sevenfold_battleaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred warhammer",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 975,
+   "inputs": {
+    "sevenfold_bar": 3
+   },
+   "output": "sevenfold_warhammer",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred mace",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 650,
+   "inputs": {
+    "sevenfold_bar": 2
+   },
+   "output": "sevenfold_mace",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred spear",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 650,
+   "inputs": {
+    "sevenfold_bar": 2
+   },
+   "output": "sevenfold_spear",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred halberd",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 975,
+   "inputs": {
+    "sevenfold_bar": 3
+   },
+   "output": "sevenfold_halberd",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred glaive",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 975,
+   "inputs": {
+    "sevenfold_bar": 3
+   },
+   "output": "sevenfold_glaive",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred scimitar",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 650,
+   "inputs": {
+    "sevenfold_bar": 2
+   },
+   "output": "sevenfold_scimitar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred khopesh",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 650,
+   "inputs": {
+    "sevenfold_bar": 2
+   },
+   "output": "sevenfold_khopesh",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred helm",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 650,
+   "inputs": {
+    "sevenfold_bar": 2
+   },
+   "output": "sevenfold_head",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred platebody",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 1625,
+   "inputs": {
+    "sevenfold_bar": 5
+   },
+   "output": "sevenfold_body",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred platelegs",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 975,
+   "inputs": {
+    "sevenfold_bar": 3
+   },
+   "output": "sevenfold_legs",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred gauntlets",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 325,
+   "inputs": {
+    "sevenfold_bar": 1
+   },
+   "output": "sevenfold_hands",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred sabatons",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 325,
+   "inputs": {
+    "sevenfold_bar": 1
+   },
+   "output": "sevenfold_feet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred shield",
+   "skill": "smithing",
+   "level": 99,
+   "xp": 975,
+   "inputs": {
+    "sevenfold_bar": 3
+   },
+   "output": "sevenfold_shield",
+   "qty": 1,
+   "burn": false
+  }
+ ],
+ "range": [
+  {
+   "name": "Cooked river trout",
+   "skill": "cooking",
+   "level": 1,
+   "xp": 30,
+   "inputs": {
+    "raw_trout": 1
+   },
+   "output": "cooked_trout",
    "qty": 1,
    "burn": true
   },
   {
-   "name": "Commonwealth feast",
-   "skill": "cookery",
-   "level": 30,
-   "xp": 160,
+   "name": "Barley bread",
+   "skill": "cooking",
+   "level": 1,
+   "xp": 20,
    "inputs": {
-    "cooked_skyray": 1,
-    "emberroot": 1
+    "barley": 2
    },
-   "output": "feast",
+   "output": "bread",
    "qty": 1,
    "burn": false
+  },
+  {
+   "name": "Roast venison",
+   "skill": "cooking",
+   "level": 10,
+   "xp": 55,
+   "inputs": {
+    "raw_venison": 1
+   },
+   "output": "venison",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Cooked sturgeon",
+   "skill": "cooking",
+   "level": 30,
+   "xp": 110,
+   "inputs": {
+    "raw_sturgeon": 1
+   },
+   "output": "cooked_sturgeon",
+   "qty": 1,
+   "burn": true
   }
  ],
  "workbench": [
   {
-   "name": "Energy cells x15",
-   "skill": "engineering",
+   "name": "Ash arrows x20",
+   "skill": "fletching",
    "level": 1,
-   "xp": 20,
+   "xp": 30,
    "inputs": {
-    "scrap": 1
+    "oak_log": 1
    },
-   "output": "energy_cell",
+   "output": "arrows",
+   "qty": 20,
+   "burn": false
+  },
+  {
+   "name": "Ash shortbow",
+   "skill": "fletching",
+   "level": 5,
+   "xp": 45,
+   "inputs": {
+    "oak_log": 2
+   },
+   "output": "ash_shortbow",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Yew longbow",
+   "skill": "fletching",
+   "level": 25,
+   "xp": 180,
+   "inputs": {
+    "yew_log": 3
+   },
+   "output": "yew_longbow",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Copper ring",
+   "skill": "crafting",
+   "level": 1,
+   "xp": 25,
+   "inputs": {
+    "bronze_bar": 1
+   },
+   "output": "copper_ring",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Leather gloves",
+   "skill": "crafting",
+   "level": 3,
+   "xp": 30,
+   "inputs": {
+    "hide": 1
+   },
+   "output": "leather_gloves",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Leather boots",
+   "skill": "crafting",
+   "level": 6,
+   "xp": 45,
+   "inputs": {
+    "hide": 2
+   },
+   "output": "leather_boots",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Ring of the Sacred River",
+   "skill": "crafting",
+   "level": 35,
+   "xp": 250,
+   "inputs": {
+    "silversteel_bar": 2,
+    "resonance_crystal": 2
+   },
+   "output": "river_ring",
+   "qty": 1,
+   "burn": false
+  }
+ ],
+ "loom": [
+  {
+   "name": "Linen",
+   "skill": "tailoring",
+   "level": 1,
+   "xp": 18,
+   "inputs": {
+    "flax": 2
+   },
+   "output": "linen",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Traveller's tunic",
+   "skill": "tailoring",
+   "level": 5,
+   "xp": 40,
+   "inputs": {
+    "linen": 3
+   },
+   "output": "traveller_tunic",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Green wool cape",
+   "skill": "tailoring",
+   "level": 10,
+   "xp": 70,
+   "inputs": {
+    "linen": 4,
+    "river_herb": 1
+   },
+   "output": "wool_cape",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Prophetic hood",
+   "skill": "tailoring",
+   "level": 20,
+   "xp": 120,
+   "inputs": {
+    "linen": 4,
+    "river_herb": 3
+   },
+   "output": "prophetic_head",
+   "qty": 1,
+   "burn": false
+  }
+ ],
+ "cauldron": [
+  {
+   "name": "Healing draught",
+   "skill": "alchemy",
+   "level": 1,
+   "xp": 35,
+   "inputs": {
+    "river_herb": 2
+   },
+   "output": "healing_draught",
+   "qty": 1,
+   "burn": false
+  }
+ ],
+ "altar": [
+  {
+   "name": "Sigil stones x15",
+   "skill": "enchanting",
+   "level": 1,
+   "xp": 30,
+   "inputs": {
+    "resonance_crystal": 1
+   },
+   "output": "sigil_stone",
    "qty": 15,
    "burn": false
   },
   {
-   "name": "Resonance shards x12",
-   "skill": "engineering",
-   "level": 5,
-   "xp": 35,
-   "inputs": {
-    "resonance_crystal": 1
-   },
-   "output": "resonance_shard",
-   "qty": 12,
-   "burn": false
-  },
-  {
-   "name": "Harmonic shield",
-   "skill": "engineering",
-   "level": 8,
-   "xp": 120,
-   "inputs": {
-    "alloy_bar": 1,
-    "circuit": 1,
-    "resonance_crystal": 1
-   },
-   "output": "harmonic_shield",
-   "qty": 1,
-   "burn": false
-  },
-  {
-   "name": "Pulse rifle",
-   "skill": "engineering",
+   "name": "Amulet of the Seven Arms",
+   "skill": "enchanting",
    "level": 20,
-   "xp": 220,
+   "xp": 150,
    "inputs": {
-    "alloy_bar": 3,
-    "circuit": 3
+    "copper_ring": 1,
+    "resonance_crystal": 3
    },
-   "output": "pulse_rifle",
+   "output": "seven_amulet",
    "qty": 1,
    "burn": false
-  },
+  }
+ ],
+ "site": [
   {
-   "name": "Chitin mantle",
-   "skill": "engineering",
-   "level": 25,
-   "xp": 260,
+   "name": "Raise a shrine stone",
+   "skill": "construction",
+   "level": 1,
+   "xp": 45,
    "inputs": {
-    "mantid_chitin": 4,
-    "circuit": 1
+    "oak_log": 2,
+    "bronze_bar": 1
    },
-   "output": "chitin_mantle",
+   "output": "glyph_rubbing",
    "qty": 1,
    "burn": false
   }

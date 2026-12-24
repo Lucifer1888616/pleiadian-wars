@@ -86,9 +86,20 @@ func load_map(map_id: String) -> void:
 			if edge:
 				b.frustum(Vector3(x + 0.5, -0.1, y + 0.5), 0.78, 0.3, rng.randf_range(0.8, 2.0), 5, Color(def.edge), rng.randf() * TAU)
 			elif map.walls.has(t):
+				# Castle stone: a course of blocks with merlons on top.
 				var at := Vector3(x + 0.5, 0, y + 0.5)
-				b.box(at + Vector3(0, 0.55, 0), Vector3(1.0, 1.1, 1.0), Color(def.edge))
-				b.box(at + Vector3(0, 1.17, 0), Vector3(0.6, 0.16, 0.6), Color(def.edge).lightened(0.2))
+				var stone := Color(def.edge).lightened(0.12)
+				b.box(at + Vector3(0, 0.6, 0), Vector3(1.0, 1.2, 1.0), stone)
+				b.box(at + Vector3(0, 0.4, 0), Vector3(1.03, 0.07, 1.03), stone.darkened(0.2))
+				if (x + y) % 2 == 0:
+					b.box(at + Vector3(0, 1.34, 0), Vector3(0.62, 0.28, 0.62), stone)
+	for s in map.structures:
+		if s.type == "minhapi_statue":
+			var statue := Models.statue()
+			statue.position = world_pos(s.pos) + Vector3(0, 0, 0.5)
+			_static.add_child(statue)
+		else:
+			Models.structure(b, s.type, world_pos(s.pos))
 	for p in map.props:
 		Models.prop(b, def.prop, world_pos(p), Color(def.prop_color), rng)
 	_static.add_child(b.node())
@@ -112,16 +123,18 @@ func apply(s: Dictionary) -> void:
 			_place_object(obj, spent)
 	var seen := {}
 	for p in s.players:
-		var look := "%s%s" % [p.equip, p.look]
-		var colors := {"cloth": PlayerState.LOOKS.tunic[p.look.tunic], "skin": PlayerState.LOOKS.skin[p.look.skin],
-			"hair": PlayerState.LOOKS.hair[p.look.hair]}
-		_mover("p%d" % p.id, p, "pleiadian", colors, p.equip, look, seen)
+		var skin: String = Models.SPECIES_SKIN[p.species][p.look.skin] if Models.SPECIES_SKIN.has(p.species) else PlayerState.LOOKS.skin[p.look.skin]
+		var colors := {"cloth": PlayerState.LOOKS.tunic[p.look.tunic], "skin": skin, "hair": PlayerState.LOOKS.hair[p.look.hair]}
+		_mover("p%d" % p.id, p, p.species, colors, p.equip, {}, "%s%s%s" % [p.species, p.equip, p.look], seen)
 	for n in s.npcs:
 		var def: Dictionary = DB.table("npcs")[n.type]
-		var equip := {}
-		if def.hostile and def.look == "kharzathi":
-			equip = {"weapon": "plasma_blade" if def.style == "blade" else "photon_pistol"}
-		_mover("n%d" % n.id, n, def.look, def.colors, equip, n.type, seen)
+		var equip: Dictionary = def.get("wears", {})
+		if equip.is_empty() and def.hostile and def.look in ["goblin", "cultist", "skeleton"]:
+			equip = {"weapon": "iron_shortsword" if def.style == "melee" else "pilgrim_scepter"}
+		var extra: Dictionary = def
+		if def.look == "cultist" and not def.has("hood"):
+			extra = {"hood": def.colors.cloth, "robe": true, "trim": "#c8283a"}
+		_mover("n%d" % n.id, n, def.look, def.colors, equip, extra, n.type, seen)
 		movers["n%d" % n.id].node.scale = Vector3.ONE * float(def.get("scale", 1.0))
 	for key in movers.keys():
 		if not seen.has(key):
@@ -153,7 +166,7 @@ func apply(s: Dictionary) -> void:
 		if event.t == "fall":
 			_burst(world_pos(Vector2i(event.x, event.y)) + Vector3(0, 0.6, 0), Color("#fff2b0"))
 		if event.t == "hit":
-			if event.style != "blade":
+			if event.style != "melee":
 				_shot(Vector2i(event.fx, event.fy), Vector2i(event.x, event.y), event.style)
 			var from := Vector2i(event.fx, event.fy)
 			for m in movers.values():
@@ -165,9 +178,10 @@ func apply(s: Dictionary) -> void:
 ## A bolt that flies from shooter to target within one tick.
 func _shot(from: Vector2i, to: Vector2i, style: String) -> void:
 	var b := Models.Builder.new()
-	var color := Color("#7fe8ff") if style == "photonic" else Color("#9dffb0")
-	if style == "photonic":
-		b.box(Vector3.ZERO, Vector3(0.07, 0.07, 0.36), color)
+	var color := Color("#d8c098") if style == "archery" else Color("#9dffb0")
+	if style == "archery":
+		b.box(Vector3.ZERO, Vector3(0.04, 0.04, 0.5), color)
+		b.box(Vector3(0, 0, 0.27), Vector3(0.08, 0.08, 0.08), Color("#8a8f96"))
 	else:
 		b.frustum(Vector3(0, -0.14, 0), 0.0, 0.13, 0.14, 4, color)
 		b.frustum(Vector3.ZERO, 0.13, 0.0, 0.14, 4, color)
@@ -206,12 +220,12 @@ func _show_hazards(list: Array) -> void:
 	_hazards = b.node()
 	add_child(_hazards)
 
-func _mover(key: String, data: Dictionary, look: String, colors: Dictionary, equip: Dictionary, stamp: String, seen: Dictionary) -> void:
+func _mover(key: String, data: Dictionary, look: String, colors: Dictionary, equip: Dictionary, extra: Dictionary, stamp: String, seen: Dictionary) -> void:
 	seen[key] = true
 	var m: Dictionary = movers.get(key, {})
 	var goal := world_pos(data.pos)
 	if m.is_empty() or m.look != stamp:
-		var node := Models.character(look, colors, equip)
+		var node := Models.character(look, colors, equip, extra)
 		node.position = goal if m.is_empty() else m.node.position
 		if not m.is_empty():
 			node.rotation.y = m.node.rotation.y

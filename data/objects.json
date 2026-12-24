@@ -1,316 +1,604 @@
 {
- "alloy_rock": {
-  "name": "Alloy vein",
+ "bronze_rock": {
+  "name": "Bronze vein",
   "model": "rock",
-  "color": "#8d99a8",
+  "color": "#b9824a",
   "skill": "mining",
   "level": 1,
   "xp": 22,
-  "gives": "alloy_ore",
+  "gives": "bronze_ore",
   "action": "Mine",
   "respawn": 8,
-  "chance": 0.55,
+  "chance": 0.7,
+  "tool": "pickaxe",
   "kind": "resource"
  },
- "crystal_cluster": {
-  "name": "Resonance crystal",
-  "model": "crystal",
-  "color": "#7fd8ff",
+ "iron_rock": {
+  "name": "Iron vein",
+  "model": "rock",
+  "color": "#8a8f96",
   "skill": "mining",
   "level": 10,
-  "xp": 45,
-  "gives": "resonance_crystal",
+  "xp": 46,
+  "gives": "iron_ore",
   "action": "Mine",
-  "respawn": 14,
-  "chance": 0.45,
+  "respawn": 11,
+  "chance": 0.6499999999999999,
+  "tool": "pickaxe",
   "kind": "resource"
  },
- "obsidian_rock": {
-  "name": "Obsidian vein",
+ "steel_rock": {
+  "name": "Steel vein",
   "model": "rock",
-  "color": "#3a2f45",
+  "color": "#b8c0c8",
   "skill": "mining",
   "level": 20,
-  "xp": 80,
-  "gives": "obsidian_ore",
+  "xp": 70,
+  "gives": "steel_ore",
   "action": "Mine",
-  "respawn": 22,
-  "chance": 0.4,
+  "respawn": 14,
+  "chance": 0.6,
+  "tool": "pickaxe",
   "kind": "resource"
  },
- "fishing_pool": {
-  "name": "Glimmering shoal",
+ "silversteel_rock": {
+  "name": "Silversteel vein",
+  "model": "rock",
+  "color": "#dfe6ee",
+  "skill": "mining",
+  "level": 30,
+  "xp": 94,
+  "gives": "silversteel_ore",
+  "action": "Mine",
+  "respawn": 17,
+  "chance": 0.5499999999999999,
+  "tool": "pickaxe",
+  "kind": "resource"
+ },
+ "mithralite_rock": {
+  "name": "Mithralite vein",
+  "model": "rock",
+  "color": "#7f9ff0",
+  "skill": "mining",
+  "level": 40,
+  "xp": 118,
+  "gives": "mithralite_ore",
+  "action": "Mine",
+  "respawn": 20,
+  "chance": 0.49999999999999994,
+  "tool": "pickaxe",
+  "kind": "resource"
+ },
+ "adamantine_rock": {
+  "name": "Adamantine vein",
+  "model": "rock",
+  "color": "#5d8a70",
+  "skill": "mining",
+  "level": 50,
+  "xp": 142,
+  "gives": "adamantine_ore",
+  "action": "Mine",
+  "respawn": 23,
+  "chance": 0.44999999999999996,
+  "tool": "pickaxe",
+  "kind": "resource"
+ },
+ "emeraldsteel_rock": {
+  "name": "Emeraldsteel vein",
+  "model": "rock",
+  "color": "#2fbf7a",
+  "skill": "mining",
+  "level": 60,
+  "xp": 166,
+  "gives": "emeraldsteel_ore",
+  "action": "Mine",
+  "respawn": 26,
+  "chance": 0.3999999999999999,
+  "tool": "pickaxe",
+  "kind": "resource"
+ },
+ "sapphiresteel_rock": {
+  "name": "Sapphiresteel vein",
+  "model": "rock",
+  "color": "#2f6fd8",
+  "skill": "mining",
+  "level": 70,
+  "xp": 190,
+  "gives": "sapphiresteel_ore",
+  "action": "Mine",
+  "respawn": 29,
+  "chance": 0.3499999999999999,
+  "tool": "pickaxe",
+  "kind": "resource"
+ },
+ "celestial_rock": {
+  "name": "Celestial vein",
+  "model": "rock",
+  "color": "#e8e2ff",
+  "skill": "mining",
+  "level": 80,
+  "xp": 214,
+  "gives": "celestial_ore",
+  "action": "Mine",
+  "respawn": 32,
+  "chance": 0.29999999999999993,
+  "tool": "pickaxe",
+  "kind": "resource"
+ },
+ "resonance_rock": {
+  "name": "Divine Resonance vein",
+  "model": "rock",
+  "color": "#7fe8ff",
+  "skill": "mining",
+  "level": 90,
+  "xp": 238,
+  "gives": "resonance_ore",
+  "action": "Mine",
+  "respawn": 35,
+  "chance": 0.25,
+  "tool": "pickaxe",
+  "kind": "resource"
+ },
+ "sevenfold_rock": {
+  "name": "Sevenfold Sacred vein",
+  "model": "rock",
+  "color": "#ffe27a",
+  "skill": "mining",
+  "level": 99,
+  "xp": 262,
+  "gives": "sevenfold_ore",
+  "action": "Mine",
+  "respawn": 38,
+  "chance": 0.25,
+  "tool": "pickaxe",
+  "kind": "resource"
+ },
+ "oak_tree": {
+  "name": "Oak",
+  "model": "oak",
+  "color": "#3f8a42",
+  "skill": "woodcutting",
+  "level": 1,
+  "xp": 25,
+  "gives": "oak_log",
+  "action": "Chop",
+  "respawn": 12,
+  "chance": 0.6,
+  "tool": "hatchet",
+  "kind": "resource"
+ },
+ "yew_tree": {
+  "name": "Old yew",
+  "model": "yew",
+  "color": "#2c5a3a",
+  "skill": "woodcutting",
+  "level": 20,
+  "xp": 90,
+  "gives": "yew_log",
+  "action": "Chop",
+  "respawn": 25,
+  "chance": 0.35,
+  "tool": "hatchet",
+  "kind": "resource"
+ },
+ "trout_water": {
+  "name": "River pool",
   "model": "pool",
   "color": "#bff3ff",
-  "skill": "aquaculture",
+  "skill": "fishing",
   "level": 1,
-  "xp": 20,
-  "gives": "raw_fin",
+  "xp": 24,
+  "gives": "raw_trout",
   "action": "Net",
   "respawn": 0,
   "chance": 0.45,
+  "tool": "fishing_net",
   "kind": "resource"
  },
- "sylvan_bush": {
-  "name": "Sylvan fruit plant",
-  "model": "bush",
-  "color": "#c86fd0",
-  "skill": "cultivation",
+ "sturgeon_water": {
+  "name": "Deep river pool",
+  "model": "pool",
+  "color": "#8fa6ff",
+  "skill": "fishing",
+  "level": 30,
+  "xp": 90,
+  "gives": "raw_sturgeon",
+  "action": "Net",
+  "respawn": 0,
+  "chance": 0.3,
+  "tool": "fishing_net",
+  "kind": "resource"
+ },
+ "game_trail": {
+  "name": "Game trail",
+  "model": "deer",
+  "color": "#a8805a",
+  "skill": "hunting",
+  "level": 1,
+  "xp": 30,
+  "gives": "raw_venison",
+  "action": "Track",
+  "respawn": 15,
+  "chance": 0.45,
+  "tool": "",
+  "kind": "resource",
+  "bonus": "hide"
+ },
+ "barley_field": {
+  "name": "Barley",
+  "model": "crop",
+  "color": "#e0c868",
+  "skill": "farming",
   "level": 1,
   "xp": 18,
-  "gives": "sylvan_fruit",
+  "gives": "barley",
   "action": "Harvest",
-  "respawn": 12,
-  "chance": 0.7,
+  "respawn": 9,
+  "chance": 0.8,
+  "tool": "",
   "kind": "resource"
  },
- "wreck": {
-  "name": "Downed fighter wreck",
-  "model": "wreck",
-  "color": "#b06a45",
-  "skill": "salvaging",
+ "flax_field": {
+  "name": "Flax",
+  "model": "crop",
+  "color": "#8fa6e8",
+  "skill": "farming",
+  "level": 5,
+  "xp": 24,
+  "gives": "flax",
+  "action": "Harvest",
+  "respawn": 9,
+  "chance": 0.75,
+  "tool": "",
+  "kind": "resource"
+ },
+ "herb_patch": {
+  "name": "Rivermint",
+  "model": "herb",
+  "color": "#5fbf78",
+  "skill": "herbalism",
   "level": 1,
   "xp": 24,
-  "gives": "scrap",
-  "action": "Salvage",
-  "respawn": 14,
-  "chance": 0.55,
+  "gives": "river_herb",
+  "action": "Pick",
+  "respawn": 12,
+  "chance": 0.6,
+  "tool": "",
   "kind": "resource"
  },
- "ruin": {
-  "name": "Predecessor ruin",
+ "old_ruin": {
+  "name": "Buried stones",
   "model": "ruin",
-  "color": "#e9e2c8",
+  "color": "#d8cfae",
   "skill": "archaeology",
   "level": 1,
   "xp": 28,
-  "gives": "fragment",
+  "gives": "relic",
   "action": "Excavate",
-  "respawn": 12,
-  "chance": 0.45,
+  "respawn": 20,
+  "chance": 0.3,
+  "tool": "",
   "kind": "resource"
  },
- "cache": {
-  "name": "Sealed Imperial cache",
-  "model": "chest",
-  "color": "#7a1f1f",
-  "skill": "infiltration",
+ "resonance_bloom": {
+  "name": "Resonance crystal",
+  "model": "crystal",
+  "color": "#7fd8ff",
+  "skill": "resonance",
   "level": 1,
   "xp": 35,
-  "gives": "circuit",
-  "action": "Pick",
+  "gives": "resonance_crystal",
+  "action": "Attune",
   "respawn": 18,
   "chance": 0.4,
-  "kind": "resource",
-  "quest_find": {
-   "quest": "prisoner",
-   "stage": 0,
-   "item": "cipher",
-   "chance": 0.4
-  }
- },
- "chitin_shed": {
-  "name": "Molting husk",
-  "model": "bush",
-  "color": "#d8d0b0",
-  "skill": "salvaging",
-  "level": 15,
-  "xp": 50,
-  "gives": "mantid_chitin",
-  "action": "Gather",
-  "respawn": 18,
-  "chance": 0.5,
+  "tool": "",
   "kind": "resource"
  },
- "forge": {
-  "name": "Crystalline forge",
-  "model": "forge",
+ "lore_stone": {
+  "name": "Carved inscription",
+  "model": "obelisk",
+  "color": "#c8b888",
+  "skill": "discernment",
+  "level": 1,
+  "xp": 26,
+  "gives": "glyph_rubbing",
+  "action": "Study",
+  "respawn": 14,
+  "chance": 0.45,
+  "tool": "",
+  "kind": "resource"
+ },
+ "locked_coffer": {
+  "name": "Forgotten coffer",
+  "model": "chest",
+  "color": "#6a4a28",
+  "skill": "stealth",
+  "level": 1,
+  "xp": 32,
+  "gives": "copper_coin",
+  "action": "Pick",
+  "respawn": 25,
+  "chance": 0.35,
+  "tool": "",
+  "kind": "resource",
+  "amount": [
+   8,
+   40
+  ]
+ },
+ "balance_beam": {
+  "name": "Balance beam",
+  "model": "beam",
+  "color": "#8a6a48",
+  "skill": "agility",
+  "level": 1,
+  "xp": 22,
+  "action": "Cross",
+  "kind": "practice"
+ },
+ "beast_den": {
+  "name": "Creature tracks",
+  "model": "den",
+  "color": "#7a6a5a",
+  "skill": "beast_lore",
+  "level": 1,
+  "xp": 22,
+  "action": "Observe",
+  "kind": "practice"
+ },
+ "veil_rift": {
+  "name": "Thinning of the veil",
+  "model": "rift",
+  "color": "#c49cff",
+  "skill": "dimensional_studies",
+  "level": 1,
+  "xp": 24,
+  "action": "Study",
+  "kind": "practice"
+ },
+ "furnace": {
+  "name": "Furnace",
+  "model": "furnace",
   "color": "#ff9a3c",
+  "action": "Smelt",
+  "kind": "station"
+ },
+ "anvil": {
+  "name": "Anvil",
+  "model": "anvil",
+  "color": "#59606c",
   "action": "Smith",
   "kind": "station"
  },
- "stove": {
-  "name": "Field stove",
-  "model": "stove",
+ "range": {
+  "name": "Cooking range",
+  "model": "range",
   "color": "#c96f4a",
   "action": "Cook",
   "kind": "station"
  },
  "workbench": {
-  "name": "Engineering bench",
+  "name": "Workbench",
   "model": "bench",
-  "color": "#6c7f99",
-  "action": "Assemble",
+  "color": "#8a6a48",
+  "action": "Craft",
   "kind": "station"
  },
- "shrine": {
-  "name": "Contemplation shrine",
-  "model": "shrine",
-  "color": "#bfa8ff",
-  "action": "Meditate",
+ "loom": {
+  "name": "Loom",
+  "model": "loom",
+  "color": "#b8986a",
+  "action": "Weave",
+  "kind": "station"
+ },
+ "cauldron": {
+  "name": "Cauldron",
+  "model": "cauldron",
+  "color": "#4a5a52",
+  "action": "Brew",
+  "kind": "station"
+ },
+ "altar": {
+  "name": "Enchanting altar",
+  "model": "altar",
+  "color": "#7fe8b0",
+  "action": "Enchant",
+  "kind": "station"
+ },
+ "site": {
+  "name": "Fallen shrine stones",
+  "model": "site",
+  "color": "#b8b0a0",
+  "action": "Build",
   "kind": "station"
  },
  "bank": {
-  "name": "Commonwealth vault",
+  "name": "Pilgrims' strongbox",
   "model": "vault",
-  "color": "#5fd0c0",
+  "color": "#d8b13c",
   "action": "Bank",
   "kind": "station"
  },
- "gate_mars": {
-  "name": "Gate to Mars",
-  "model": "gate",
-  "color": "#ff6a4d",
-  "action": "Enter",
+ "prayer_altar": {
+  "name": "Altar of Min-Hapi",
+  "model": "prayer",
+  "color": "#35d18a",
+  "action": "Pray",
+  "kind": "station"
+ },
+ "spring": {
+  "name": "Healing spring",
+  "model": "spring",
+  "color": "#7fe8d0",
+  "action": "Bathe",
+  "kind": "station"
+ },
+ "shrine_wisdom": {
+  "name": "Shrine of Wisdom",
+  "model": "shrine",
+  "color": "#8dffc0",
+  "action": "Meditate",
   "kind": "station",
-  "dest": "mars",
+  "principle": "Wisdom"
+ },
+ "shrine_sovereignty": {
+  "name": "Shrine of Sovereignty",
+  "model": "shrine",
+  "color": "#8dffc0",
+  "action": "Meditate",
+  "kind": "station",
+  "principle": "Sovereignty"
+ },
+ "shrine_compassion": {
+  "name": "Shrine of Compassion",
+  "model": "shrine",
+  "color": "#8dffc0",
+  "action": "Meditate",
+  "kind": "station",
+  "principle": "Compassion"
+ },
+ "shrine_discernment": {
+  "name": "Shrine of Discernment",
+  "model": "shrine",
+  "color": "#8dffc0",
+  "action": "Meditate",
+  "kind": "station",
+  "principle": "Discernment"
+ },
+ "shrine_courage": {
+  "name": "Shrine of Courage",
+  "model": "shrine",
+  "color": "#8dffc0",
+  "action": "Meditate",
+  "kind": "station",
+  "principle": "Courage"
+ },
+ "shrine_regeneration": {
+  "name": "Shrine of Regeneration",
+  "model": "shrine",
+  "color": "#8dffc0",
+  "action": "Meditate",
+  "kind": "station",
+  "principle": "Regeneration"
+ },
+ "shrine_liberation": {
+  "name": "Shrine of Liberation",
+  "model": "shrine",
+  "color": "#8dffc0",
+  "action": "Meditate",
+  "kind": "station",
+  "principle": "Liberation"
+ },
+ "road_sanctuary": {
+  "name": "Road to the Emerald Sanctuary",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "sanctuary",
   "arrive": [
-   40,
-   22
+   28,
+   50
   ],
   "require": {
-   "quest": "broken_vessel"
+   "quest": "summons"
   }
  },
- "gate_mantid": {
-  "name": "Gate to the Pale Citadel",
-  "model": "gate",
-  "color": "#e9e2c8",
-  "action": "Enter",
+ "road_greenriver": {
+  "name": "Road to Greenriver",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
   "kind": "station",
-  "dest": "mantid",
-  "arrive": [
-   7,
-   22
-  ],
-  "require": {
-   "skill": [
-    "navigation",
-    2
-   ]
-  }
- },
- "gate_home_mars": {
-  "name": "Gate to Valorian",
-  "model": "gate",
-  "color": "#7fd8ff",
-  "action": "Enter",
-  "kind": "station",
-  "dest": "valorian",
+  "dest": "greenriver",
   "arrive": [
    5,
-   22
+   29
   ],
   "require": {}
  },
- "gate_home_mantid": {
-  "name": "Gate to Valorian",
-  "model": "gate",
-  "color": "#7fd8ff",
-  "action": "Enter",
+ "road_aurelheim": {
+  "name": "North road to Aurelheim",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
   "kind": "station",
-  "dest": "valorian",
+  "dest": "aurelheim",
   "arrive": [
-   42,
-   22
-  ],
-  "require": {}
- },
- "aether_vein": {
-  "name": "Aetherite vein",
-  "model": "crystal",
-  "color": "#ff7ad9",
-  "skill": "mining",
-  "level": 30,
-  "xp": 160,
-  "gives": "aetherite",
-  "action": "Mine",
-  "respawn": 30,
-  "chance": 0.3,
-  "kind": "resource"
- },
- "gate_orion": {
-  "name": "Gate to Orion",
-  "model": "gate",
-  "color": "#c48cff",
-  "action": "Enter",
-  "kind": "station",
-  "dest": "orion",
-  "arrive": [
-   7,
-   22
+   5,
+   34
   ],
   "require": {
-   "quest": "broken_vessel"
+   "quest": "journey"
   }
  },
- "gate_home_orion": {
-  "name": "Gate to Valorian",
-  "model": "gate",
-  "color": "#7fd8ff",
-  "action": "Enter",
+ "road_nefershal": {
+  "name": "South road to Nefershal",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
   "kind": "station",
-  "dest": "valorian",
+  "dest": "nefershal",
   "arrive": [
-   23,
-   6
+   52,
+   34
+  ],
+  "require": {
+   "quest": "journey"
+  }
+ },
+ "road_from_aurelheim": {
+  "name": "Road to the Sanctuary",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "sanctuary",
+  "arrive": [
+   4,
+   34
   ],
   "require": {}
  },
- "emberroot_plant": {
-  "name": "Emberroot plant",
-  "model": "bush",
-  "color": "#e8743a",
-  "skill": "cultivation",
-  "level": 15,
-  "xp": 48,
-  "gives": "emberroot",
-  "action": "Harvest",
-  "respawn": 15,
-  "chance": 0.55,
-  "kind": "resource"
+ "road_from_nefershal": {
+  "name": "Road to the Sanctuary",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "sanctuary",
+  "arrive": [
+   51,
+   34
+  ],
+  "require": {}
  },
- "deep_shoal": {
-  "name": "Deep shoal",
-  "model": "pool",
-  "color": "#8fa6ff",
-  "skill": "aquaculture",
-  "level": 20,
-  "xp": 70,
-  "gives": "raw_skyray",
-  "action": "Net",
-  "respawn": 0,
-  "chance": 0.35,
-  "kind": "resource"
+ "abbey_stair": {
+  "name": "Stair beneath the ruined abbey",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "abbey",
+  "arrive": [
+   22,
+   50
+  ],
+  "require": {
+   "quest": "covenant"
+  }
  },
- "strongbox": {
-  "name": "Imperial strongbox",
-  "model": "chest",
-  "color": "#4a2f7a",
-  "skill": "infiltration",
-  "level": 20,
-  "xp": 110,
-  "gives": "stellar_mark",
-  "action": "Crack",
-  "respawn": 25,
-  "chance": 0.3,
-  "kind": "resource",
-  "amount": [
-   60,
-   180
-  ]
- },
- "deep_ruin": {
-  "name": "Buried sanctum",
-  "model": "ruin",
-  "color": "#b9f0e0",
-  "skill": "archaeology",
-  "level": 25,
-  "xp": 120,
-  "gives": "relic",
-  "action": "Excavate",
-  "respawn": 25,
-  "chance": 0.3,
-  "kind": "resource"
+ "abbey_exit": {
+  "name": "Stair to Greenriver",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "greenriver",
+  "arrive": [
+   28,
+   5
+  ],
+  "require": {}
  }
 }

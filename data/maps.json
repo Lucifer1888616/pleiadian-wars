@@ -1,810 +1,1493 @@
 {
- "valorian": {
-  "name": "Valorian, Asterope",
+ "greenriver": {
+  "name": "Greenriver Village",
   "size": [
-   48,
-   48
+   56,
+   56
   ],
   "spawn": [
-   24,
-   22
+   28,
+   30
   ],
   "ground": [
-   "#7fae8a",
-   "#77a684",
-   "#86b591"
+   "#5f9a45",
+   "#579040",
+   "#68a24c"
   ],
-  "path": "#cdd6e4",
-  "edge": "#8fa3c8",
-  "sky": "#8fb6e8",
-  "prop": "crystal_tree",
-  "prop_color": "#9fd8ff",
+  "path": "#a89068",
+  "edge": "#4a6a3a",
+  "sky": "#9cc4e8",
+  "prop": "pine",
+  "prop_color": "#2f6a3c",
+  "seed": 11,
+  "scatter": 150,
   "water": [
    [
-    30,
-    6,
-    10,
-    7
-   ]
-  ],
-  "walls": [
-   [
-    18,
-    16,
+    40,
+    1,
     4,
-    1
-   ],
-   [
-    26,
-    16,
-    5,
-    1
-   ],
-   [
-    18,
-    16,
-    1,
-    5
-   ],
-   [
-    30,
-    16,
-    1,
-    5
-   ],
-   [
-    18,
-    25,
-    1,
-    5
-   ],
-   [
-    30,
-    25,
-    1,
-    5
+    54
    ]
   ],
+  "walls": [],
   "paths": [
    [
-    4,
-    22,
-    40,
-    2
+    6,
+    28,
+    49,
+    3
    ],
    [
-    23,
-    12,
-    2,
-    28
-   ],
-   [
-    23,
-    4,
-    2,
-    8
+    27,
+    6,
+    3,
+    44
    ]
   ],
-  "scatter": 90,
-  "seed": 11,
+  "structures": [
+   [
+    "house",
+    19,
+    21
+   ],
+   [
+    "house",
+    33,
+    21
+   ],
+   [
+    "house",
+    19,
+    34
+   ],
+   [
+    "house",
+    33,
+    35
+   ],
+   [
+    "house",
+    14,
+    21
+   ],
+   [
+    "well",
+    31,
+    26
+   ],
+   [
+    "fence",
+    8,
+    42
+   ],
+   [
+    "fence",
+    9,
+    42
+   ],
+   [
+    "fence",
+    10,
+    42
+   ],
+   [
+    "fence",
+    11,
+    42
+   ],
+   [
+    "fence",
+    12,
+    42
+   ],
+   [
+    "fence",
+    13,
+    42
+   ],
+   [
+    "fence",
+    14,
+    42
+   ],
+   [
+    "fence",
+    15,
+    42
+   ],
+   [
+    "fence",
+    16,
+    42
+   ],
+   [
+    "fence",
+    17,
+    42
+   ],
+   [
+    "fence",
+    18,
+    42
+   ],
+   [
+    "fence",
+    19,
+    42
+   ]
+  ],
   "objects": [
    [
     "bank",
-    21,
-    18
+    24,
+    26
    ],
    [
-    "forge",
-    35,
-    27
+    "range",
+    23,
+    34
    ],
    [
-    "stove",
-    27,
-    28
+    "furnace",
+    32,
+    26
+   ],
+   [
+    "anvil",
+    34,
+    26
    ],
    [
     "workbench",
     35,
-    31
+    32
    ],
    [
-    "shrine",
-    12,
-    10
-   ],
-   [
-    "gate_mars",
-    3,
-    22
-   ],
-   [
-    "gate_mantid",
-    44,
-    22
-   ],
-   [
-    "alloy_rock",
-    38,
-    26
-   ],
-   [
-    "alloy_rock",
-    39,
-    28
-   ],
-   [
-    "alloy_rock",
-    40,
-    30
-   ],
-   [
-    "alloy_rock",
-    38,
-    33
-   ],
-   [
-    "alloy_rock",
-    41,
-    26
-   ],
-   [
-    "crystal_cluster",
-    42,
-    33
-   ],
-   [
-    "crystal_cluster",
-    40,
-    36
-   ],
-   [
-    "crystal_cluster",
-    37,
-    37
-   ],
-   [
-    "fishing_pool",
-    32,
-    13
-   ],
-   [
-    "fishing_pool",
-    35,
-    13
-   ],
-   [
-    "fishing_pool",
-    38,
-    13
-   ],
-   [
-    "sylvan_bush",
-    8,
-    8
-   ],
-   [
-    "sylvan_bush",
-    10,
-    7
-   ],
-   [
-    "sylvan_bush",
-    14,
-    7
-   ],
-   [
-    "sylvan_bush",
-    16,
-    10
-   ],
-   [
-    "sylvan_bush",
-    8,
-    12
-   ],
-   [
-    "gate_orion",
-    23,
-    4
-   ],
-   [
-    "emberroot_plant",
-    6,
-    6
-   ],
-   [
-    "emberroot_plant",
-    8,
-    5
-   ],
-   [
-    "emberroot_plant",
-    5,
-    10
-   ],
-   [
-    "deep_shoal",
-    33,
-    12
-   ],
-   [
-    "deep_shoal",
-    37,
-    12
-   ]
-  ],
-  "npcs": [
-   [
-    "kaelen",
-    24,
-    19
-   ],
-   [
-    "seraya",
-    27,
-    19
-   ],
-   [
-    "quartermaster",
+    "loom",
     21,
-    27
+    32
    ],
    [
-    "training_drone",
-    20,
-    35
+    "cauldron",
+    17,
+    32
    ],
    [
-    "training_drone",
-    24,
-    37
-   ],
-   [
-    "training_drone",
-    28,
-    35
-   ],
-   [
-    "training_drone",
-    22,
-    40
-   ],
-   [
-    "training_drone",
-    27,
-    41
-   ]
-  ]
- },
- "mars": {
-  "name": "Khar'Zulath outskirts, Mars",
-  "size": [
-   48,
-   48
-  ],
-  "spawn": [
-   40,
-   22
-  ],
-  "ground": [
-   "#8a4a36",
-   "#7f4231",
-   "#94523b"
-  ],
-  "path": "#5a3a35",
-  "edge": "#3a2420",
-  "sky": "#3b1c1a",
-  "prop": "spire",
-  "prop_color": "#35262c",
-  "water": [
-   [
-    6,
-    36,
-    9,
-    6
-   ]
-  ],
-  "walls": [
-   [
-    30,
-    10,
-    1,
-    9
-   ],
-   [
-    30,
-    27,
-    1,
-    9
-   ],
-   [
-    16,
+    "bronze_rock",
     8,
-    10,
-    1
-   ],
-   [
-    16,
-    38,
-    10,
-    1
-   ]
-  ],
-  "paths": [
-   [
-    4,
-    22,
-    40,
-    2
-   ]
-  ],
-  "scatter": 120,
-  "seed": 23,
-  "objects": [
-   [
-    "gate_home_mars",
-    43,
-    22
-   ],
-   [
-    "bank",
-    38,
-    18
-   ],
-   [
-    "obsidian_rock",
-    12,
     12
    ],
    [
-    "obsidian_rock",
-    14,
-    10
-   ],
-   [
-    "obsidian_rock",
+    "bronze_rock",
     10,
-    14
-   ],
-   [
-    "obsidian_rock",
-    11,
-    9
-   ],
-   [
-    "cache",
-    34,
-    12
-   ],
-   [
-    "cache",
-    36,
-    15
-   ],
-   [
-    "cache",
-    38,
     11
    ],
    [
-    "wreck",
-    34,
-    32
-   ],
-   [
-    "wreck",
-    36,
-    35
-   ],
-   [
-    "wreck",
-    33,
-    37
-   ],
-   [
-    "wreck",
-    36,
-    8
-   ],
-   [
-    "strongbox",
-    4,
-    26
-   ],
-   [
-    "strongbox",
-    5,
-    30
-   ]
-  ],
-  "npcs": [
-   [
-    "drazek",
-    36,
-    26
-   ],
-   [
-    "legionnaire",
-    24,
-    16
-   ],
-   [
-    "legionnaire",
-    22,
-    28
-   ],
-   [
-    "legionnaire",
-    18,
-    20
-   ],
-   [
-    "legionnaire",
-    14,
-    26
-   ],
-   [
-    "legionnaire",
-    20,
-    33
-   ],
-   [
-    "legion_gunner",
+    "bronze_rock",
     12,
-    20
+    13
    ],
    [
-    "legion_gunner",
-    14,
-    34
+    "bronze_rock",
+    9,
+    15
    ],
    [
-    "legion_gunner",
-    18,
-    12
+    "bronze_rock",
+    13,
+    10
    ],
    [
-    "dominar",
-    40,
-    41
-   ]
-  ]
- },
- "mantid": {
-  "name": "The Pale Citadel",
-  "size": [
-   48,
-   48
-  ],
-  "spawn": [
-   7,
-   22
-  ],
-  "ground": [
-   "#8c8a9e",
-   "#838196",
-   "#9592a6"
-  ],
-  "path": "#ddd7bd",
-  "edge": "#4b4766",
-  "sky": "#1d1b33",
-  "prop": "pod",
-  "prop_color": "#6fe0c0",
-  "water": [
-   [
-    34,
-    34,
-    8,
-    8
-   ]
-  ],
-  "walls": [
-   [
-    18,
+    "iron_rock",
     6,
-    1,
-    14
+    8
    ],
    [
-    18,
-    27,
-    1,
-    14
+    "iron_rock",
+    7,
+    6
    ],
    [
-    30,
-    14,
-    10,
-    1
-   ],
-   [
-    30,
-    31,
-    10,
-    1
-   ]
-  ],
-  "paths": [
-   [
-    4,
-    22,
-    30,
-    2
-   ]
-  ],
-  "scatter": 100,
-  "seed": 37,
-  "objects": [
-   [
-    "gate_home_mantid",
-    4,
-    22
-   ],
-   [
-    "shrine",
+    "oak_tree",
     12,
-    18
-   ],
-   [
-    "bank",
-    10,
-    27
-   ],
-   [
-    "ruin",
-    24,
-    10
-   ],
-   [
-    "ruin",
-    27,
-    12
-   ],
-   [
-    "ruin",
-    14,
-    34
-   ],
-   [
-    "ruin",
-    15,
-    38
-   ],
-   [
-    "ruin",
-    40,
     20
    ],
    [
-    "chitin_shed",
-    36,
-    8
-   ],
-   [
-    "chitin_shed",
-    39,
-    10
-   ],
-   [
-    "chitin_shed",
-    42,
-    8
-   ],
-   [
-    "deep_ruin",
-    42,
-    38
-   ],
-   [
-    "deep_ruin",
-    40,
-    42
-   ]
-  ],
-  "npcs": [
-   [
-    "ssil",
-    12,
-    22
-   ],
-   [
-    "warden",
-    27,
+    "oak_tree",
+    10,
     23
    ],
    [
-    "warden",
-    33,
+    "oak_tree",
+    8,
+    19
+   ],
+   [
+    "oak_tree",
+    14,
+    17
+   ],
+   [
+    "oak_tree",
+    11,
+    16
+   ],
+   [
+    "oak_tree",
+    7,
+    24
+   ],
+   [
+    "oak_tree",
+    16,
+    24
+   ],
+   [
+    "trout_water",
+    39,
     20
    ],
    [
-    "warden",
-    36,
-    26
+    "trout_water",
+    39,
+    23
    ],
    [
-    "warden",
-    38,
-    10
-   ],
-   [
-    "warden",
-    26,
+    "trout_water",
+    39,
     36
+   ],
+   [
+    "trout_water",
+    39,
+    40
+   ],
+   [
+    "game_trail",
+    50,
+    12
+   ],
+   [
+    "game_trail",
+    52,
+    16
+   ],
+   [
+    "game_trail",
+    48,
+    18
+   ],
+   [
+    "barley_field",
+    10,
+    44
+   ],
+   [
+    "barley_field",
+    12,
+    44
+   ],
+   [
+    "barley_field",
+    14,
+    44
+   ],
+   [
+    "barley_field",
+    16,
+    44
+   ],
+   [
+    "flax_field",
+    10,
+    46
+   ],
+   [
+    "flax_field",
+    12,
+    46
+   ],
+   [
+    "flax_field",
+    14,
+    46
+   ],
+   [
+    "flax_field",
+    16,
+    46
+   ],
+   [
+    "herb_patch",
+    36,
+    12
+   ],
+   [
+    "herb_patch",
+    37,
+    15
+   ],
+   [
+    "herb_patch",
+    35,
+    17
+   ],
+   [
+    "beast_den",
+    52,
+    22
+   ],
+   [
+    "balance_beam",
+    36,
+    44
+   ],
+   [
+    "site",
+    27,
+    9
+   ],
+   [
+    "road_sanctuary",
+    3,
+    29
+   ],
+   [
+    "abbey_stair",
+    28,
+    3
+   ]
+  ],
+  "npcs": [
+   [
+    "elder_maren",
+    26,
+    27
+   ],
+   [
+    "pilgrim_anwe",
+    30,
+    12
+   ],
+   [
+    "smith_bram",
+    33,
+    25
+   ],
+   [
+    "merchant_tilda",
+    24,
+    33
+   ],
+   [
+    "goblin",
+    46,
+    34
+   ],
+   [
+    "goblin",
+    50,
+    38
+   ],
+   [
+    "goblin",
+    47,
+    42
+   ],
+   [
+    "goblin",
+    52,
+    44
+   ],
+   [
+    "goblin",
+    49,
+    48
+   ],
+   [
+    "cultist_scout",
+    14,
+    50
+   ],
+   [
+    "cultist_scout",
+    20,
+    52
+   ],
+   [
+    "cultist_scout",
+    32,
+    52
    ]
   ]
  },
- "orion": {
-  "name": "City of a Thousand Species, Orion",
+ "sanctuary": {
+  "name": "The Emerald Sanctuary",
   "size": [
    56,
-   48
+   56
   ],
   "spawn": [
-   7,
-   22
+   28,
+   46
   ],
   "ground": [
-   "#6d6a80",
-   "#66637a",
-   "#747188"
+   "#6fae62",
+   "#66a45a",
+   "#78b86a"
   ],
-  "path": "#b9a9d6",
-  "edge": "#3a3052",
-  "sky": "#171226",
-  "prop": "spire",
-  "prop_color": "#4b3f66",
-  "water": [],
+  "path": "#d8d0b8",
+  "edge": "#2f7a52",
+  "sky": "#bfe6dc",
+  "prop": "oak",
+  "prop_color": "#3f9a55",
+  "seed": 23,
+  "scatter": 80,
+  "water": [
+   [
+    8,
+    26,
+    6,
+    5
+   ],
+   [
+    42,
+    26,
+    6,
+    5
+   ]
+  ],
   "walls": [
    [
-    16,
+    18,
     6,
-    1,
-    13
-   ],
-   [
-    16,
-    27,
-    1,
-    13
-   ],
-   [
-    6,
-    12,
-    8,
+    20,
     1
    ],
    [
+    18,
     6,
+    1,
+    12
+   ],
+   [
+    37,
+    6,
+    1,
+    12
+   ]
+  ],
+  "paths": [
+   [
+    27,
+    16,
+    3,
+    38
+   ],
+   [
+    2,
+    33,
+    52,
+    3
+   ]
+  ],
+  "structures": [
+   [
+    "minhapi_statue",
+    27,
+    9
+   ],
+   [
+    "column",
+    22,
+    10
+   ],
+   [
+    "column",
+    22,
+    14
+   ],
+   [
+    "column",
+    22,
+    18
+   ],
+   [
+    "column",
+    22,
+    22
+   ],
+   [
+    "column",
+    33,
+    10
+   ],
+   [
+    "column",
+    33,
+    14
+   ],
+   [
+    "column",
+    33,
+    18
+   ],
+   [
+    "column",
+    33,
+    22
+   ],
+   [
+    "banner_emerald",
+    24,
+    8
+   ],
+   [
+    "banner_emerald",
     32,
+    8
+   ],
+   [
+    "house",
+    40,
+    40
+   ],
+   [
+    "banner_emerald",
+    26,
+    44
+   ],
+   [
+    "banner_emerald",
+    30,
+    44
+   ]
+  ],
+  "objects": [
+   [
+    "prayer_altar",
+    28,
+    15
+   ],
+   [
+    "bank",
+    22,
+    38
+   ],
+   [
+    "altar",
+    34,
+    38
+   ],
+   [
+    "spring",
+    11,
+    25
+   ],
+   [
+    "shrine_wisdom",
+    14,
+    14
+   ],
+   [
+    "shrine_sovereignty",
+    14,
+    20
+   ],
+   [
+    "shrine_compassion",
+    16,
+    39
+   ],
+   [
+    "shrine_discernment",
+    42,
+    14
+   ],
+   [
+    "shrine_courage",
+    42,
+    20
+   ],
+   [
+    "shrine_regeneration",
+    40,
+    48
+   ],
+   [
+    "shrine_liberation",
+    16,
+    48
+   ],
+   [
+    "herb_patch",
+    46,
+    44
+   ],
+   [
+    "herb_patch",
+    48,
+    46
+   ],
+   [
+    "lore_stone",
+    20,
+    12
+   ],
+   [
+    "lore_stone",
+    35,
+    12
+   ],
+   [
+    "veil_rift",
+    50,
+    8
+   ],
+   [
+    "road_greenriver",
+    28,
+    53
+   ],
+   [
+    "road_aurelheim",
+    2,
+    34
+   ],
+   [
+    "road_nefershal",
+    53,
+    34
+   ]
+  ],
+  "npcs": [
+   [
+    "moshe_reed",
+    30,
+    17
+   ],
+   [
+    "keeper_ysolde",
+    25,
+    38
+   ]
+  ]
+ },
+ "aurelheim": {
+  "name": "Kingdom of Aurelheim",
+  "size": [
+   60,
+   60
+  ],
+  "spawn": [
+   8,
+   34
+  ],
+  "ground": [
+   "#6a8a5a",
+   "#627f52",
+   "#739462"
+  ],
+  "path": "#9a9a94",
+  "edge": "#8a96a8",
+  "sky": "#a8bcd8",
+  "prop": "pine",
+  "prop_color": "#2a5a48",
+  "seed": 37,
+  "scatter": 190,
+  "water": [],
+  "walls": [
+   [
+    30,
+    8,
+    22,
+    1
+   ],
+   [
+    30,
+    8,
+    1,
+    14
+   ],
+   [
+    51,
+    8,
+    1,
+    14
+   ],
+   [
+    30,
+    21,
+    9,
+    1
+   ],
+   [
+    42,
+    21,
+    10,
+    1
+   ]
+  ],
+  "paths": [
+   [
+    2,
+    33,
+    40,
+    3
+   ],
+   [
+    39,
+    14,
+    3,
+    22
+   ]
+  ],
+  "structures": [
+   [
+    "tower",
+    29,
+    7
+   ],
+   [
+    "tower",
+    51,
+    7
+   ],
+   [
+    "tower",
+    29,
+    21
+   ],
+   [
+    "tower",
+    51,
+    21
+   ],
+   [
+    "throne",
+    40,
+    10
+   ],
+   [
+    "banner_emerald",
+    37,
+    10
+   ],
+   [
+    "banner_emerald",
+    43,
+    10
+   ],
+   [
+    "banner_emerald",
+    37,
+    18
+   ],
+   [
+    "banner_emerald",
+    43,
+    18
+   ],
+   [
+    "house",
+    14,
+    40
+   ],
+   [
+    "house",
+    20,
+    40
+   ],
+   [
+    "house",
+    14,
+    27
+   ]
+  ],
+  "objects": [
+   [
+    "bank",
+    20,
+    30
+   ],
+   [
+    "furnace",
+    46,
+    40
+   ],
+   [
+    "anvil",
+    48,
+    40
+   ],
+   [
+    "range",
+    12,
+    30
+   ],
+   [
+    "iron_rock",
+    44,
+    46
+   ],
+   [
+    "iron_rock",
+    45,
+    47
+   ],
+   [
+    "steel_rock",
+    47,
+    46
+   ],
+   [
+    "steel_rock",
+    48,
+    47
+   ],
+   [
+    "silversteel_rock",
+    50,
+    46
+   ],
+   [
+    "silversteel_rock",
+    51,
+    47
+   ],
+   [
+    "mithralite_rock",
+    53,
+    46
+   ],
+   [
+    "mithralite_rock",
+    54,
+    47
+   ],
+   [
+    "adamantine_rock",
+    56,
+    46
+   ],
+   [
+    "adamantine_rock",
+    57,
+    47
+   ],
+   [
+    "emeraldsteel_rock",
+    44,
+    49
+   ],
+   [
+    "emeraldsteel_rock",
+    45,
+    50
+   ],
+   [
+    "sapphiresteel_rock",
+    47,
+    49
+   ],
+   [
+    "sapphiresteel_rock",
+    48,
+    50
+   ],
+   [
+    "celestial_rock",
+    50,
+    49
+   ],
+   [
+    "celestial_rock",
+    51,
+    50
+   ],
+   [
+    "resonance_rock",
+    53,
+    49
+   ],
+   [
+    "resonance_rock",
+    54,
+    50
+   ],
+   [
+    "sevenfold_rock",
+    56,
+    49
+   ],
+   [
+    "sevenfold_rock",
+    57,
+    50
+   ],
+   [
+    "yew_tree",
+    6,
+    46
+   ],
+   [
+    "yew_tree",
+    9,
+    49
+   ],
+   [
+    "yew_tree",
+    12,
+    46
+   ],
+   [
+    "resonance_bloom",
+    4,
+    24
+   ],
+   [
+    "resonance_bloom",
+    6,
+    22
+   ],
+   [
+    "locked_coffer",
+    49,
+    11
+   ],
+   [
+    "old_ruin",
+    22,
+    8
+   ],
+   [
+    "old_ruin",
+    18,
+    10
+   ],
+   [
+    "road_from_aurelheim",
+    2,
+    34
+   ]
+  ],
+  "npcs": [
+   [
+    "sir_jacob",
+    40,
+    12
+   ],
+   [
+    "captain_aldric",
+    36,
+    24
+   ],
+   [
+    "emerald_knight",
+    38,
+    19
+   ],
+   [
+    "emerald_knight",
+    42,
+    19
+   ],
+   [
+    "emerald_knight",
+    33,
+    30
+   ],
+   [
+    "dire_wolf",
+    10,
+    10
+   ],
+   [
+    "dire_wolf",
+    14,
+    6
+   ],
+   [
+    "dire_wolf",
+    8,
+    14
+   ],
+   [
+    "dire_wolf",
+    20,
+    14
+   ]
+  ],
+  "pvp": [
+   1,
+   1,
+   26,
+   16
+  ]
+ },
+ "nefershal": {
+  "name": "Kingdom of Nefershal",
+  "size": [
+   60,
+   60
+  ],
+  "spawn": [
+   50,
+   34
+  ],
+  "ground": [
+   "#d8bc78",
+   "#cfb26e",
+   "#e0c684"
+  ],
+  "path": "#b89a68",
+  "edge": "#a8804a",
+  "sky": "#f0d8a8",
+  "prop": "palm",
+  "prop_color": "#3f8a3a",
+  "seed": 53,
+  "scatter": 90,
+  "water": [
+   [
+    1,
+    42,
+    58,
+    5
+   ]
+  ],
+  "walls": [
+   [
+    8,
+    8,
+    22,
+    1
+   ],
+   [
+    8,
+    8,
+    1,
+    14
+   ],
+   [
+    29,
+    8,
+    1,
+    14
+   ],
+   [
+    8,
+    21,
+    9,
+    1
+   ],
+   [
+    22,
+    21,
     8,
     1
    ]
   ],
   "paths": [
    [
-    4,
-    22,
-    46,
-    2
+    14,
+    33,
+    44,
+    3
+   ],
+   [
+    18,
+    14,
+    3,
+    40
    ]
   ],
-  "scatter": 110,
-  "seed": 51,
-  "pvp": [
-   32,
-   1,
-   23,
-   46
-  ],
-  "objects": [
+  "structures": [
    [
-    "gate_home_orion",
-    4,
-    22
+    "pylon",
+    7,
+    21
    ],
    [
-    "bank",
-    12,
-    18
+    "pylon",
+    29,
+    21
    ],
    [
-    "wreck",
-    20,
-    34
+    "obelisk_tall",
+    16,
+    26
    ],
    [
-    "wreck",
+    "obelisk_tall",
     23,
-    36
+    26
    ],
    [
-    "wreck",
-    26,
-    33
-   ],
-   [
-    "wreck",
-    21,
-    39
-   ],
-   [
-    "wreck",
-    27,
-    38
-   ],
-   [
-    "wreck",
-    44,
+    "throne",
+    19,
     10
    ],
    [
-    "aether_vein",
-    48,
-    8
+    "banner_sapphire",
+    16,
+    10
    ],
    [
-    "aether_vein",
-    50,
+    "banner_sapphire",
+    22,
+    10
+   ],
+   [
+    "column",
+    13,
+    11
+   ],
+   [
+    "column",
+    13,
+    14
+   ],
+   [
+    "column",
+    13,
+    17
+   ],
+   [
+    "column",
+    25,
+    11
+   ],
+   [
+    "column",
+    25,
+    14
+   ],
+   [
+    "column",
+    25,
+    17
+   ],
+   [
+    "house",
+    36,
+    26
+   ],
+   [
+    "house",
+    43,
+    26
+   ]
+  ],
+  "objects": [
+   [
+    "bank",
+    34,
+    30
+   ],
+   [
+    "range",
+    38,
+    38
+   ],
+   [
+    "altar",
+    26,
     12
    ],
    [
-    "aether_vein",
-    46,
-    36
+    "sturgeon_water",
+    10,
+    41
    ],
    [
-    "aether_vein",
-    50,
-    32
+    "sturgeon_water",
+    26,
+    41
    ],
    [
-    "aether_vein",
+    "sturgeon_water",
+    34,
+    41
+   ],
+   [
+    "trout_water",
+    44,
+    41
+   ],
+   [
+    "trout_water",
+    48,
+    41
+   ],
+   [
+    "lore_stone",
+    11,
+    11
+   ],
+   [
+    "lore_stone",
+    11,
+    15
+   ],
+   [
+    "old_ruin",
+    48,
+    10
+   ],
+   [
+    "old_ruin",
     52,
-    22
+    14
+   ],
+   [
+    "old_ruin",
+    44,
+    8
+   ],
+   [
+    "resonance_bloom",
+    52,
+    52
+   ],
+   [
+    "resonance_bloom",
+    54,
+    50
+   ],
+   [
+    "road_from_nefershal",
+    56,
+    34
    ]
   ],
   "npcs": [
    [
-    "rhex",
-    10,
-    25
+    "master_sean",
+    19,
+    12
    ],
    [
-    "nyra",
-    13,
-    26
-   ],
-   [
-    "void_jackal",
-    22,
-    30
-   ],
-   [
-    "void_jackal",
-    27,
-    31
-   ],
-   [
-    "void_jackal",
+    "scholar_nefret",
     24,
-    41
+    17
    ],
    [
-    "void_jackal",
-    29,
-    37
+    "sapphire_guard",
+    17,
+    23
    ],
    [
-    "void_jackal",
+    "sapphire_guard",
+    22,
+    23
+   ],
+   [
+    "scarab",
     40,
-    14
+    12
    ],
    [
-    "void_jackal",
-    42,
-    30
+    "scarab",
+    44,
+    16
+   ],
+   [
+    "scarab",
+    50,
+    18
+   ],
+   [
+    "scarab",
+    38,
+    8
+   ]
+  ]
+ },
+ "abbey": {
+  "name": "Beneath the Ruined Abbey",
+  "size": [
+   44,
+   56
+  ],
+  "spawn": [
+   22,
+   50
+  ],
+  "ground": [
+   "#5a544e",
+   "#524c48",
+   "#625c54"
+  ],
+  "path": "#736a60",
+  "edge": "#2e2a30",
+  "sky": "#0e0c12",
+  "prop": "bones",
+  "prop_color": "#d8d0b8",
+  "seed": 71,
+  "scatter": 45,
+  "water": [],
+  "walls": [
+   [
+    10,
+    40,
+    11,
+    1
+   ],
+   [
+    24,
+    40,
+    11,
+    1
+   ],
+   [
+    10,
+    28,
+    11,
+    1
+   ],
+   [
+    24,
+    28,
+    11,
+    1
+   ],
+   [
+    8,
+    16,
+    13,
+    1
+   ],
+   [
+    24,
+    16,
+    13,
+    1
+   ],
+   [
+    8,
+    2,
+    1,
+    15
+   ],
+   [
+    36,
+    2,
+    1,
+    15
+   ]
+  ],
+  "paths": [
+   [
+    21,
+    8,
+    3,
+    45
+   ]
+  ],
+  "structures": [
+   [
+    "column",
+    17,
+    6
+   ],
+   [
+    "column",
+    17,
+    12
+   ],
+   [
+    "column",
+    17,
+    34
+   ],
+   [
+    "column",
+    17,
+    46
+   ],
+   [
+    "column",
+    27,
+    6
+   ],
+   [
+    "column",
+    27,
+    12
+   ],
+   [
+    "column",
+    27,
+    34
+   ],
+   [
+    "column",
+    27,
+    46
+   ]
+  ],
+  "objects": [
+   [
+    "old_ruin",
+    12,
+    34
+   ],
+   [
+    "old_ruin",
+    32,
+    34
+   ],
+   [
+    "locked_coffer",
+    33,
+    44
+   ],
+   [
+    "abbey_exit",
+    22,
+    53
+   ]
+  ],
+  "npcs": [
+   [
+    "skeleton",
+    16,
+    36
+   ],
+   [
+    "skeleton",
+    28,
+    36
+   ],
+   [
+    "skeleton",
+    18,
+    32
+   ],
+   [
+    "skeleton",
+    15,
+    22
+   ],
+   [
+    "skeleton",
+    29,
+    24
+   ],
+   [
+    "obsidian_cultist",
+    26,
+    20
+   ],
+   [
+    "obsidian_cultist",
+    17,
+    19
+   ],
+   [
+    "black_knight",
+    22,
+    7
    ]
   ]
  }

@@ -1,0 +1,55 @@
+{
+ "emerald_protection": {
+  "name": "Emerald Protection",
+  "level": 1,
+  "kind": "ward",
+  "style": "melee",
+  "text": "Blunts melee blows."
+ },
+ "compassionate_restoration": {
+  "name": "Compassionate Restoration",
+  "level": 5,
+  "kind": "instant",
+  "cost": 7,
+  "text": "Restores a quarter of your health."
+ },
+ "shield_of_sovereignty": {
+  "name": "Shield of Sovereignty",
+  "level": 8,
+  "kind": "ward",
+  "style": "archery",
+  "text": "Blunts arrows."
+ },
+ "sacred_discernment": {
+  "name": "Sacred Discernment",
+  "level": 14,
+  "kind": "ward",
+  "style": "sorcery",
+  "text": "Blunts sorcery."
+ },
+ "blessing_of_abundance": {
+  "name": "Blessing of Abundance",
+  "level": 20,
+  "kind": "aura",
+  "text": "Gathering succeeds more often."
+ },
+ "light_of_regeneration": {
+  "name": "Light of Regeneration",
+  "level": 30,
+  "kind": "aura",
+  "text": "Health returns quickly."
+ },
+ "radiance": {
+  "name": "Radiance of the Divine Lady",
+  "level": 45,
+  "kind": "aura",
+  "text": "Your blows strike harder."
+ },
+ "sevenfold_liberation": {
+  "name": "Sevenfold Liberation",
+  "level": 70,
+  "kind": "instant",
+  "cost": 40,
+  "text": "Restores all health and run energy."
+ }
+}

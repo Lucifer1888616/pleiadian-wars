@@ -7,10 +7,11 @@ const RATE := 11025
 const SETTINGS := "user://audio.json"
 ## Root note, scale steps and seconds per note for each region's loop.
 const THEMES := {
-	"valorian": [60, [0, 2, 4, 7, 9], 0.45, 3],
-	"mars": [45, [0, 1, 5, 7, 8], 0.55, 11],
-	"mantid": [57, [0, 2, 3, 7, 11], 0.7, 19],
-	"orion": [53, [0, 3, 5, 7, 10], 0.36, 29],
+	"greenriver": [62, [0, 2, 4, 7, 9], 0.42, 3],   # village: lute-like, major pentatonic
+	"sanctuary": [57, [0, 2, 4, 7, 11], 0.66, 17],  # temple: slow and open
+	"aurelheim": [55, [0, 2, 3, 7, 10], 0.46, 29],  # northern court
+	"nefershal": [52, [0, 1, 4, 7, 8], 0.52, 41],   # river kingdom: Kemetic-leaning mode
+	"abbey": [43, [0, 1, 5, 7, 8], 0.72, 53],       # dungeon
 }
 
 var music_on := true
@@ -88,14 +89,14 @@ static func _wav(samples: PackedFloat32Array, loop: bool = false) -> AudioStream
 	return w
 
 ## Adds a decaying tone, wrapping past the end so loops join cleanly.
-static func _tone(into: PackedFloat32Array, at: float, length: float, freq: float, volume: float, slide: float = 0.0) -> void:
+static func _tone(into: PackedFloat32Array, at: float, length: float, freq: float, volume: float, slide: float = 0.0, pluck: bool = false) -> void:
 	var start := int(at * RATE)
 	var count := int(length * RATE)
 	var phase := 0.0
 	for i in count:
 		var t := float(i) / count
 		phase += TAU * freq * (1.0 + slide * t) / RATE
-		var env := minf(1.0, i / (0.01 * RATE)) * (1.0 - t) * (1.0 - t)
+		var env := minf(1.0, i / (0.01 * RATE)) * (exp(-5.0 * t) if pluck else (1.0 - t) * (1.0 - t))
 		# A triangle wave: soft, and unmistakably old-fashioned.
 		into[(start + i) % into.size()] += asin(sin(phase)) * 0.6366 * env * volume
 
@@ -149,5 +150,6 @@ static func compose(region: String) -> AudioStreamWAV:
 			_tone(b, i * beat, beat * 8, hz.call(root + 2 - scale.size()), 0.2)
 		if rng.randf() < 0.75:
 			step = clampi(step + rng.randi_range(-2, 2), 2, scale.size() * 2)
-			_tone(b, i * beat, beat * (2.0 if rng.randf() < 0.3 else 1.2), hz.call(step), 0.35)
+			_tone(b, i * beat, beat * (2.0 if rng.randf() < 0.3 else 1.6), hz.call(step), 0.5, 0.0, true)
+			_tone(b, i * beat, beat * 1.2, hz.call(step) * 2.0, 0.1, 0.0, true)
 	return _wav(b, true)

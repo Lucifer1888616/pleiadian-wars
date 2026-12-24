@@ -25,9 +25,14 @@ func labels() -> Array:
 	var seen := {}
 	var out: Array = []
 	for obj in map.objects:
-		if not seen.has(obj.type):
-			seen[obj.type] = true
-			out.append([DB.table("objects")[obj.type].name, obj.pos, Color.WHITE])
+		var def: Dictionary = DB.table("objects")[obj.type]
+		var kind: String = "shrine" if def.has("principle") else obj.type
+		if not seen.has(kind):
+			seen[kind] = true
+			out.append(["Shrines of the Seven Arms" if kind == "shrine" else def.name, obj.pos, Color.WHITE])
+	for s in map.structures:
+		if s.type == "minhapi_statue":
+			out.append(["Statue of Min-Hapi", s.pos, Color("#8dffc0")])
 	for entry in map.def.npcs:
 		if not seen.has(entry[0]):
 			seen[entry[0]] = true
@@ -51,6 +56,9 @@ func _draw() -> void:
 			if map.in_pvp(t):
 				c = c.lerp(Color("#c0283a"), 0.5)
 			draw_rect(Rect2(Vector2(t) * SCALE, Vector2(SCALE, SCALE)), c)
+	for s in map.structures:
+		var at: Vector2i = s.pos
+		draw_rect(Rect2((Vector2(at) + Vector2(0.5, 0.5)) * SCALE - Vector2(3, 3), Vector2(6, 6)), Color("#2f9a6a") if s.type == "minhapi_statue" else Color("#7a5a44"))
 	for obj in map.objects:
 		draw_rect(Rect2(Vector2(obj.pos) * SCALE, Vector2(SCALE, SCALE)), Color(DB.table("objects")[obj.type].color))
 	var font := get_theme_default_font()

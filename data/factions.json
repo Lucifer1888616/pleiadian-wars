@@ -1,0 +1,102 @@
+{
+ "covenant": {
+  "name": "Covenant of Min-Hapi",
+  "ranks": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    50,
+    "Friend"
+   ],
+   [
+    150,
+    "Trusted"
+   ],
+   [
+    400,
+    "Sworn"
+   ],
+   [
+    900,
+    "Champion"
+   ]
+  ]
+ },
+ "emerald_crown": {
+  "name": "Emerald Crown",
+  "ranks": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    50,
+    "Friend"
+   ],
+   [
+    150,
+    "Trusted"
+   ],
+   [
+    400,
+    "Sworn"
+   ],
+   [
+    900,
+    "Champion"
+   ]
+  ]
+ },
+ "sapphire_crown": {
+  "name": "Sapphire Crown",
+  "ranks": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    50,
+    "Friend"
+   ],
+   [
+    150,
+    "Trusted"
+   ],
+   [
+    400,
+    "Sworn"
+   ],
+   [
+    900,
+    "Champion"
+   ]
+  ]
+ },
+ "free_merchants": {
+  "name": "Free Merchants of Amenthara",
+  "ranks": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    50,
+    "Friend"
+   ],
+   [
+    150,
+    "Trusted"
+   ],
+   [
+    400,
+    "Sworn"
+   ],
+   [
+    900,
+    "Champion"
+   ]
+  ]
+ }
+}

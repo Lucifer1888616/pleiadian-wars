@@ -7,6 +7,7 @@ var session: Node
 var menu: MainMenu
 var view: WorldView
 var hud: Hud
+var _offline := false
 var audio: GameAudio
 var camera: Camera3D
 var yaw := 0.0
@@ -61,10 +62,11 @@ func _build_game() -> void:
 	hud.view = view
 	hud.camera = camera
 	hud.audio = audio
+	hud.offline = _offline
 	add_child(hud)
 	hud.command.connect(func(cmd): session.send(cmd))
 	hud.quit_to_menu.connect(func(): _show_menu.call_deferred())
-	hud.log_line("Left-click to act. Right-click for options. Arrow keys or middle-drag turn the camera; wheel zooms.", Hud.GOLD)
+	hud.log_line("Left-click to act. Right-click for options. Arrow keys or middle-drag turn the camera; wheel zooms.", Color("#1f6a48"))
 	_snap_camera = true
 	if menu:
 		remove_child(menu)
@@ -72,6 +74,7 @@ func _build_game() -> void:
 		menu = null
 
 func _start_offline(continue_game: bool) -> void:
+	_offline = true
 	_build_game()
 	session = LocalSession.new()
 	add_child(session)
@@ -79,6 +82,7 @@ func _start_offline(continue_game: bool) -> void:
 	session.start(continue_game)
 
 func _start_online(address: String, port: int, player_name: String, password: String) -> void:
+	_offline = false
 	Store.write("user://client.json", {"address": address, "port": port, "name": player_name})
 	var remote := RemoteSession.new()
 	remote.net = net
@@ -108,7 +112,7 @@ func _on_snapshot(s: Dictionary) -> void:
 			"quest":
 				audio.play("quest")
 			"xp":
-				if event.skill not in ["bladecraft", "photonics", "disciplines", "guard", "vitality", "navigation"]:
+				if event.skill not in ["attack", "strength", "defense", "vitality", "archery", "sorcery", "devotion", "navigation"]:
 					audio.play("gain")
 	hud.apply(s)
 

@@ -45,6 +45,9 @@ func _draw() -> void:
 			if map.in_pvp(t):
 				c = c.lerp(Color("#c0283a"), 0.5)
 			draw_rect(Rect2(_screen(t) - half, half * 2), c)
+	for s in map.structures:
+		var at: Vector2i = s.pos
+		draw_rect(Rect2(_screen(at) - Vector2(3, 3), Vector2(6, 6)), Color("#2f9a6a") if s.type == "minhapi_statue" else Color("#7a5a44"))
 	for obj in map.objects:
 		var def: Dictionary = DB.table("objects")[obj.type]
 		draw_rect(Rect2(_screen(obj.pos) - Vector2(3, 3), Vector2(6, 6)), Color(def.color))

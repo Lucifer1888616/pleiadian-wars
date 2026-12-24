@@ -6,9 +6,12 @@ signal command(cmd: Dictionary)
 signal quit_to_menu
 
 const PANEL_W := 236
-const BROWN := Color("#4a3f31")
-const DARK := Color("#2b251d")
-const GOLD := Color("#ffd35a")
+const BROWN := Color("#4a2f1c")  # carved wood
+const DARK := Color("#2a1a10")
+const GOLD := Color("#f2c84a")
+const EMERALD := Color("#1f6a48")
+const PARCHMENT := Color("#e8d8b0")
+const INK := Color("#2a1a10")
 
 var minimap: Minimap
 var audio: GameAudio
@@ -30,6 +33,9 @@ var _dialogue: PanelContainer
 var _menu: PopupMenu
 var _menu_actions: Array = []
 var _tab_stamp := ""
+var offline := false
+var _creator: PanelContainer
+var _choice := {"species": "human", "hair": 0, "skin": 0, "tunic": 0, "name": ""}
 var _ui_stamp := ""
 var _hits: Array = []
 var _says: Array = []
@@ -48,13 +54,17 @@ static func style(color: Color, border: Color = Color("#8a7759"), width: int = 2
 static func make_theme() -> Theme:
 	var t := Theme.new()
 	t.default_font_size = 13
-	t.set_stylebox("panel", "PanelContainer", style(BROWN))
-	t.set_stylebox("normal", "Button", style(DARK, Color("#6e5f47"), 1))
-	t.set_stylebox("hover", "Button", style(Color("#3d3428"), GOLD, 1))
-	t.set_stylebox("pressed", "Button", style(Color("#6b2f22"), GOLD, 1))
-	t.set_stylebox("disabled", "Button", style(DARK.darkened(0.2), Color("#4a4035"), 1))
-	t.set_stylebox("normal", "LineEdit", style(DARK, Color("#6e5f47"), 1))
-	t.set_color("font_color", "Label", Color("#f3e7c9"))
+	var font := SystemFont.new()
+	font.font_names = PackedStringArray(["Palatino Linotype", "Book Antiqua", "Palatino", "DejaVu Serif", "serif"])
+	t.default_font = font
+	t.set_stylebox("panel", "PanelContainer", style(BROWN, Color("#a8843c"), 3))
+	t.set_stylebox("normal", "Button", style(DARK, Color("#7a5a2c"), 1))
+	t.set_stylebox("hover", "Button", style(Color("#4a2f1c"), GOLD, 1))
+	t.set_stylebox("pressed", "Button", style(EMERALD, GOLD, 1))
+	t.set_stylebox("disabled", "Button", style(DARK.darkened(0.2), Color("#4a3a2a"), 1))
+	t.set_stylebox("normal", "LineEdit", style(DARK, Color("#7a5a2c"), 1))
+	t.set_stylebox("panel", "TooltipPanel", style(DARK, GOLD, 1))
+	t.set_color("font_color", "Label", Color("#f6e9c8"))
 	return t
 
 func _ready() -> void:
@@ -84,7 +94,7 @@ func _ready() -> void:
 	var tabs := GridContainer.new()
 	tabs.columns = 3
 	col.add_child(tabs)
-	for entry in [["inventory", "Items"], ["equipment", "Worn"], ["skills", "Skills"], ["quests", "Quests"], ["combat", "Combat"], ["sound", "Audio"]]:
+	for entry in [["inventory", "Items"], ["equipment", "Worn"], ["skills", "Skills"], ["quests", "Quests"], ["combat", "Combat"], ["devotion", "Devotion"], ["sound", "Audio"]]:
 		var key: String = entry[0]
 		var b := _button(entry[1], func():
 			tab = key
@@ -101,6 +111,7 @@ func _ready() -> void:
 	scroll.add_child(_tab_box)
 
 	var chat_panel := PanelContainer.new()
+	chat_panel.add_theme_stylebox_override("panel", style(PARCHMENT, Color("#7a5a2c"), 4))
 	chat_panel.set_anchors_preset(PRESET_BOTTOM_LEFT)
 	chat_panel.offset_top = -164
 	chat_panel.offset_bottom = 0
@@ -109,6 +120,7 @@ func _ready() -> void:
 	var chat_col := VBoxContainer.new()
 	chat_panel.add_child(chat_col)
 	_log = RichTextLabel.new()
+	_log.add_theme_color_override("default_color", INK)
 	_log.size_flags_vertical = SIZE_EXPAND_FILL
 	_log.scroll_following = true
 	chat_col.add_child(_log)
@@ -123,6 +135,7 @@ func _ready() -> void:
 	chat_col.add_child(_chat)
 
 	_dialogue = PanelContainer.new()
+	_dialogue.add_theme_stylebox_override("panel", style(PARCHMENT, Color("#7a5a2c"), 4))
 	_dialogue.set_anchors_preset(PRESET_BOTTOM_LEFT)
 	_dialogue.offset_top = -250
 	_dialogue.offset_right = 600
@@ -137,6 +150,10 @@ func _ready() -> void:
 	_info.visible = false
 	add_child(_info)
 
+	_creator = PanelContainer.new()
+	_creator.visible = false
+	add_child(_creator)
+
 	_menu = PopupMenu.new()
 	_menu.id_pressed.connect(func(i): _menu_actions[i].call())
 	add_child(_menu)
@@ -146,6 +163,63 @@ func typing() -> bool:
 
 func focus_chat() -> void:
 	_chat.grab_focus()
+
+## Species, colours and (offline) a name, chosen once. The figure in the world
+## shows the choice as soon as you confirm.
+func _show_creator() -> void:
+	_clear(_creator)
+	var col := VBoxContainer.new()
+	_creator.add_child(col)
+	col.add_child(_label("Who walks into Greenriver?", GOLD))
+	var name_edit := LineEdit.new()
+	name_edit.placeholder_text = "Your name"
+	name_edit.max_length = 12
+	name_edit.text = _choice.name
+	name_edit.visible = offline
+	name_edit.text_changed.connect(func(t): _choice.name = t)
+	col.add_child(name_edit)
+	var grid := _grid(2)
+	col.add_child(grid)
+	for id in PlayerState.SPECIES:
+		var key: String = id
+		var b := _button(PlayerState.SPECIES[id], func():
+			_choice.species = key
+			_show_creator())
+		b.toggle_mode = true
+		b.button_pressed = _choice.species == key
+		b.custom_minimum_size.x = 190
+		grid.add_child(b)
+	for part in PlayerState.LOOKS:
+		var key: String = part
+		col.add_child(_button("%s: %d of %d" % [key.capitalize(), _choice[key] + 1, PlayerState.LOOKS[key].size()], func():
+			_choice[key] = (_choice[key] + 1) % PlayerState.LOOKS[key].size()
+			_show_creator()))
+	var preview := SubViewportContainer.new()
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(386, 170)
+	viewport.own_world_3d = true
+	viewport.transparent_bg = true
+	preview.add_child(viewport)
+	var skin: String = Models.SPECIES_SKIN[_choice.species][_choice.skin] if Models.SPECIES_SKIN.has(_choice.species) else PlayerState.LOOKS.skin[_choice.skin]
+	var figure := Models.character(_choice.species, {"skin": skin, "cloth": PlayerState.LOOKS.tunic[_choice.tunic], "hair": PlayerState.LOOKS.hair[_choice.hair]},
+		{"body": "traveller_tunic", "legs": "traveller_hose"})
+	figure.rotation.y = 0.35
+	viewport.add_child(figure)
+	var cam := Camera3D.new()
+	cam.fov = 30
+	cam.position = Vector3(0, 1.05, 3.6)
+	cam.rotation.x = -0.04
+	viewport.add_child(cam)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-35, 30, 0)
+	viewport.add_child(sun)
+	col.add_child(preview)
+	col.add_child(_button("Begin", func():
+		var c := _choice.duplicate()
+		c.t = "create"
+		command.emit(c)))
+	_creator.visible = true
+	_place.call_deferred(_creator)
 
 func info_open() -> bool:
 	return _info.visible
@@ -207,7 +281,7 @@ func open_menu(entries: Array) -> void:
 	_menu.position = Vector2i(get_viewport().get_screen_transform() * get_global_mouse_position())
 	_menu.popup()
 
-func log_line(text: String, color: Color = Color("#f3e7c9")) -> void:
+func log_line(text: String, color: Color = INK) -> void:
 	_log.push_color(color)
 	_log.add_text(("\n" if _log.get_parsed_text() != "" else "") + text)
 	_log.pop()
@@ -252,8 +326,8 @@ func apply(s: Dictionary) -> void:
 	for p in s.players:
 		if p.id == you.id:
 			me = p
-	_status.text = "HP %d/%d   Resonance %d/%d\nEnergy %d%%   Combat level %d\n%s" % [you.hp, me.get("max_hp", you.hp),
-		you.resonance, you.max_resonance, you.energy, you.level, view.map.def.name]
+	_status.text = "HP %d/%d   Devotion %d/%d\nEnergy %d%%   Combat level %d\n%s" % [you.hp, me.get("max_hp", you.hp),
+		you.devotion, you.max_devotion, you.energy, you.level, view.map.def.name]
 	_run.text = "Run: on" if you.run else "Run: off"
 	var pile: Dictionary = s.get("pile", {})
 	if not pile.is_empty():
@@ -266,7 +340,7 @@ func apply(s: Dictionary) -> void:
 			"chat":
 				if ignored.has(event.from.to_lower()):
 					continue
-				log_line("%s: %s" % [event.from, event.text], Color("#7fd8ff"))
+				log_line("%s: %s" % [event.from, event.text], Color("#0f4a8a"))
 				_says.append({"name": event.from, "text": event.text, "life": 4.0})
 			"xp":
 				_add_drop(event.skill, event.amount)
@@ -280,6 +354,10 @@ func apply(s: Dictionary) -> void:
 	minimap.queue_redraw()
 	_refresh_tab()
 	_refresh_windows()
+	if not you.created and not _creator.visible:
+		_show_creator()
+	elif you.created and _creator.visible:
+		_creator.visible = false
 
 func _add_drop(skill: String, amount: int) -> void:
 	for drop in _drops:
@@ -322,7 +400,7 @@ func _refresh_tab() -> void:
 		return
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
-		"quests": [you.quests, you.inv], "combat": [you.protect, you.stance, you.retaliate],
+		"quests": [you.quests, you.inv, you.faction], "combat": [you.stance, you.retaliate], "devotion": [you.active, you.xp.devotion],
 		"sound": [audio.music_on, audio.sound_on]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
@@ -351,16 +429,13 @@ func _refresh_tab() -> void:
 				grid.add_child(slot)
 		"equipment":
 			var bonus := {"power": 0, "accuracy": 0, "defence": 0}
-			var grid := _grid(1)
+			var grid := _grid(4)
 			_tab_box.add_child(grid)
 			for part in PlayerState.EQUIP_SLOTS:
 				var item: String = you.equip.get(part, "")
-				var row := HBoxContainer.new()
 				var slot := ItemSlot.new(item, 1, -1, part)
 				slot.picked.connect(func(_b): command.emit({"t": "unequip", "slot": part}))
-				row.add_child(slot)
-				row.add_child(_label(DB.item(item).name if item != "" else "-", Color("#f3e7c9"), 150))
-				grid.add_child(row)
+				grid.add_child(slot)
 				if item != "":
 					for key in bonus:
 						bonus[key] += int(DB.item(item).get(key, 0))
@@ -372,17 +447,32 @@ func _refresh_tab() -> void:
 				_tab_box.add_child(_button("Change %s" % key, func(): command.emit({"t": "look", "part": key, "index": next})))
 		"skills":
 			var total := 0
-			for skill in Skills.NAMES:
-				var xp: int = you.xp[skill]
-				var level := Skills.level_for_xp(xp)
-				total += level
-				var key: String = skill
-				var l := _button("%s  %d" % [Skills.title(skill), level], func(): show_guide(key))
-				l.alignment = HORIZONTAL_ALIGNMENT_LEFT
-				l.tooltip_text = "%d xp" % xp if level == 99 else "%d xp\nNext level at %d" % [xp, Skills.xp_for_level(level + 1)]
-				_tab_box.add_child(l)
+			var groups := DB.table("skills")
+			for group in groups:
+				_tab_box.add_child(_label(group, GOLD))
+				var grid := _grid(1)
+				_tab_box.add_child(grid)
+				for skill in groups[group]:
+					var xp: int = you.xp[skill]
+					var level := Skills.level_for_xp(xp)
+					total += level
+					var key: String = skill
+					var l := _button("%s  %d" % [Skills.title(skill), level], func(): show_guide(key))
+					l.alignment = HORIZONTAL_ALIGNMENT_LEFT
+					l.tooltip_text = "%d xp" % xp if level == 99 else "%d xp\nNext level at %d" % [xp, Skills.xp_for_level(level + 1)]
+					grid.add_child(l)
 			_tab_box.add_child(_label("Total level: %d" % total, GOLD))
 		"quests":
+			_tab_box.add_child(_label("Standing", GOLD))
+			var factions := DB.table("factions")
+			for f in factions:
+				var rep: int = you.faction.get(f, 0)
+				var rank := ""
+				for step in factions[f].ranks:
+					if rep >= int(step[0]):
+						rank = step[1]
+				_tab_box.add_child(_label("%s: %s (%d)" % [factions[f].name, rank, rep], Color("#d8ccae"), 200))
+			_tab_box.add_child(_label("Journal", GOLD))
 			for id in DB.table("quests"):
 				var q: Dictionary = DB.table("quests")[id]
 				var state: Dictionary = you.quests.get(id, {})
@@ -410,20 +500,27 @@ func _refresh_tab() -> void:
 			_tab_box.add_child(_button("Music: %s" % ("on" if audio.music_on else "off"), func(): audio.toggle_music()))
 			_tab_box.add_child(_button("Sounds: %s" % ("on" if audio.sound_on else "off"), func(): audio.toggle_sound()))
 		"combat":
-			_tab_box.add_child(_label("Stance", GOLD))
-			for entry in [["accurate", "Accurate: weapon xp"], ["balanced", "Balanced: both"], ["defensive", "Defensive: Guard xp"]]:
+			_tab_box.add_child(_label("Melee stance", GOLD))
+			for entry in [["accurate", "Accurate: Attack"], ["aggressive", "Aggressive: Strength"], ["defensive", "Defensive: Defense"], ["balanced", "Balanced: all three"]]:
 				var key: String = entry[0]
 				_tab_box.add_child(_button("%s%s" % ["> " if you.stance == key else "", entry[1]],
 					func(): command.emit({"t": "stance", "style": key})))
 			_tab_box.add_child(_button("Auto-retaliate: %s" % ("on" if you.retaliate else "off"),
 				func(): command.emit({"t": "retaliate", "on": not snapshot.you.retaliate})))
-			_tab_box.add_child(_label("Wards", GOLD))
-			for entry in [["blade", "Blade ward", 1], ["photonic", "Photonic ward", 5], ["disciplines", "Discipline ward", 10]]:
-				var key: String = entry[0]
-				var b := _button("%s%s (lv %d)" % ["> " if you.protect == key else "", entry[1], entry[2]],
-					func(): command.emit({"t": "protect", "style": key}))
+			_tab_box.add_child(_label("Melee beats archery, archery beats sorcery, sorcery beats melee.", Color("#d8ccae"), 200))
+		"devotion":
+			var level := Skills.level_for_xp(you.xp.devotion)
+			var abilities := DB.table("abilities")
+			for id in abilities:
+				var a: Dictionary = abilities[id]
+				var key: String = id
+				var b := _button("%s%s (%d)" % ["> " if you.active == id else "", a.name, a.level],
+					func(): command.emit({"t": "ability", "id": key}))
+				b.tooltip_text = a.text + (" Costs %d devotion." % a.cost if a.has("cost") else " Drains devotion while held.")
+				b.disabled = level < int(a.level)
+				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 				_tab_box.add_child(b)
-			_tab_box.add_child(_label("A ward blocks most damage of its style and drains resonance. Levels refer to Contemplation.", Color("#d8ccae"), 200))
+			_tab_box.add_child(_label("Devotion returns by itself, or faster at an altar. Spending it costs nothing else.", Color("#d8ccae"), 200))
 
 # ------------------------------------------------------------------ windows
 
@@ -442,8 +539,8 @@ func _refresh_windows() -> void:
 	if _dialogue.visible:
 		var col := VBoxContainer.new()
 		_dialogue.add_child(col)
-		col.add_child(_label(DB.table("npcs")[ui.npc].name, GOLD))
-		col.add_child(_label(ui.text, Color("#f3e7c9"), 570))
+		col.add_child(_label(DB.table("npcs")[ui.npc].name, Color("#1f6a48")))
+		col.add_child(_label(ui.text, INK, 570))
 		for i in ui.options.size():
 			col.add_child(_button(ui.options[i].text, func(): command.emit({"t": "dialogue", "choice": i})))
 	if not _window.visible:
@@ -458,7 +555,7 @@ func _refresh_windows() -> void:
 	head.add_child(_button("Close", func(): command.emit({"t": "close"})))
 	match ui.type:
 		"bank":
-			title.text = "Commonwealth vault"
+			title.text = "Pilgrims' strongbox"
 			var scroll := ScrollContainer.new()
 			scroll.custom_minimum_size = Vector2(440, 280)
 			col.add_child(scroll)
@@ -480,10 +577,13 @@ func _refresh_windows() -> void:
 		"shop":
 			var shop: Dictionary = DB.table("shops")[ui.shop]
 			title.text = shop.name
-			var grid := _grid(5)
-			col.add_child(grid)
-			for item in shop.stock:
-				var id: String = item
+			var scroll := ScrollContainer.new()
+			scroll.custom_minimum_size = Vector2(440, 280)
+			col.add_child(scroll)
+			var grid := _grid(7)
+			scroll.add_child(grid)
+			for entry in shop.stock:
+				var id: String = entry.item if entry is Dictionary else entry
 				var cell := VBoxContainer.new()
 				var slot := ItemSlot.new(id, 1)
 				var buy := func(qty: int) -> Callable:
@@ -500,15 +600,31 @@ func _refresh_windows() -> void:
 		"craft":
 			title.text = DB.table("objects")[ui.station].name
 			var list: Array = DB.table("recipes")[ui.station]
+			var have := {}
+			for held in snapshot.you.inv:
+				if held != null:
+					have[held[0]] = true
+			var scroll := ScrollContainer.new()
+			scroll.custom_minimum_size = Vector2(520, 260)
+			col.add_child(scroll)
+			var box := VBoxContainer.new()
+			box.size_flags_horizontal = SIZE_EXPAND_FILL
+			scroll.add_child(box)
+			var shown := 0
 			for i in list.size():
 				var r: Dictionary = list[i]
+				if not r.inputs.keys().any(func(item): return have.has(item)):
+					continue
+				shown += 1
 				var needs: Array = []
 				for item in r.inputs:
 					needs.append("%d %s" % [r.inputs[item], DB.item(item).name.to_lower()])
 				var b := _button("%s  (%s %d): %s" % [r.name, Skills.title(r.skill), r.level, ", ".join(needs)],
 					func(): command.emit({"t": "craft", "index": i}))
 				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-				col.add_child(b)
+				box.add_child(b)
+			if shown == 0:
+				box.add_child(_label("You carry nothing that can be worked here. Skill entries in the Skills tab list the recipes.", GOLD, 500))
 		"trade":
 			title.text = "Trading with %s" % ui.with
 			col.add_child(_label("Check both offers carefully." if ui.stage == 2 else "Click your items to offer them."))
@@ -579,8 +695,8 @@ func _draw() -> void:
 		if key.begins_with("p"):
 			max_hp = d.max_hp
 			var title := "%s (level %d)" % [d.name, d.level]
-			if d.protect != "":
-				title += " [%s ward]" % d.protect
+			if d.active != "":
+				title += " [%s]" % DB.table("abilities")[d.active].name
 			_text(at, title, Color.WHITE)
 			for say in _says:
 				if say.name == d.name:
