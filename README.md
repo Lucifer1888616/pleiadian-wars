@@ -24,6 +24,7 @@ under **System Settings > Privacy & Security**.
 | Arrow keys / middle-drag | Turn the camera |
 | Mouse wheel | Zoom |
 | Enter | Chat |
+| M, or the Map button | Map of the region; click it to walk |
 | Escape | Close a window |
 
 Start by talking to **Kaelen Astravar** north of where you arrive.
@@ -44,6 +45,9 @@ or losing connection during a fight counts as a defeat.
 
 **Dominar** waits in the far south-east of Mars, and Drazek sends you there. Bring
 a focus crystal and food, and step off the glowing tiles before they turn red.
+
+Click any skill in the **Skills** tab to see what each level unlocks and where to
+train it.
 
 The **Combat** tab sets your stance (which skill gains experience), auto-retaliate
 and wards. Appearance is under **Worn**. Music and sounds are under **Audio**.

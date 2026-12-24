@@ -224,5 +224,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ENTER:
 			hud.focus_chat()
+		elif event.keycode == KEY_M:
+			hud.toggle_map()
 		elif event.keycode == KEY_ESCAPE:
-			session.send({"t": "close"})
+			if hud.info_open():
+				hud.close_info()
+			else:
+				session.send({"t": "close"})

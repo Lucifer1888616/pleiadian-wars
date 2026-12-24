@@ -134,7 +134,7 @@ func _process(delta: float) -> void:
 			_send_snapshot(id)
 			sessions[id].budget = COMMANDS_PER_TICK
 		sim.clear_events()
-		if sim.tick_count % 50 == 0:
+		if sim.needs_save or sim.tick_count % 50 == 0:
 			save_all()
 
 func _send_snapshot(id: int) -> void:
@@ -145,13 +145,17 @@ func _save(id: int, data: Dictionary) -> void:
 	Store.write(_account_path(sessions[id].key), sessions[id].account)
 
 func save_all() -> void:
+	sim.needs_save = false
 	for id in sim.players:
 		_save(id, sim.save_of(id))
 
 func _logout(id: int) -> void:
 	if sim.players.has(id):
 		print("logout: %s" % sim.players[id].name)
-		_save(id, sim.remove_player(id))
+		var data := sim.remove_player(id)
+		_save(id, data)
+		# Everyone else too: items may have passed between them and the leaver.
+		save_all()
 
 func _exit_tree() -> void:
 	save_all()

@@ -256,5 +256,61 @@
    6
   ],
   "require": {}
+ },
+ "emberroot_plant": {
+  "name": "Emberroot plant",
+  "model": "bush",
+  "color": "#e8743a",
+  "skill": "cultivation",
+  "level": 15,
+  "xp": 48,
+  "gives": "emberroot",
+  "action": "Harvest",
+  "respawn": 15,
+  "chance": 0.55,
+  "kind": "resource"
+ },
+ "deep_shoal": {
+  "name": "Deep shoal",
+  "model": "pool",
+  "color": "#8fa6ff",
+  "skill": "aquaculture",
+  "level": 20,
+  "xp": 70,
+  "gives": "raw_skyray",
+  "action": "Net",
+  "respawn": 0,
+  "chance": 0.35,
+  "kind": "resource"
+ },
+ "strongbox": {
+  "name": "Imperial strongbox",
+  "model": "chest",
+  "color": "#4a2f7a",
+  "skill": "infiltration",
+  "level": 20,
+  "xp": 110,
+  "gives": "stellar_mark",
+  "action": "Crack",
+  "respawn": 25,
+  "chance": 0.3,
+  "kind": "resource",
+  "amount": [
+   60,
+   180
+  ]
+ },
+ "deep_ruin": {
+  "name": "Buried sanctum",
+  "model": "ruin",
+  "color": "#b9f0e0",
+  "skill": "archaeology",
+  "level": 25,
+  "xp": 120,
+  "gives": "relic",
+  "action": "Excavate",
+  "respawn": 25,
+  "chance": 0.3,
+  "kind": "resource"
  }
 }

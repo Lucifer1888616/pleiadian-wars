@@ -207,6 +207,31 @@
     "gate_orion",
     23,
     4
+   ],
+   [
+    "emberroot_plant",
+    6,
+    6
+   ],
+   [
+    "emberroot_plant",
+    8,
+    5
+   ],
+   [
+    "emberroot_plant",
+    5,
+    10
+   ],
+   [
+    "deep_shoal",
+    33,
+    12
+   ],
+   [
+    "deep_shoal",
+    37,
+    12
    ]
   ],
   "npcs": [
@@ -381,6 +406,16 @@
     "wreck",
     36,
     8
+   ],
+   [
+    "strongbox",
+    4,
+    26
+   ],
+   [
+    "strongbox",
+    5,
+    30
    ]
   ],
   "npcs": [
@@ -555,6 +590,16 @@
     "chitin_shed",
     42,
     8
+   ],
+   [
+    "deep_ruin",
+    42,
+    38
+   ],
+   [
+    "deep_ruin",
+    40,
+    42
    ]
   ],
   "npcs": [

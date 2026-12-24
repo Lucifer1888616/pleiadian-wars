@@ -57,7 +57,7 @@ func fight(sim: Sim, p: PlayerState, type: String) -> bool:
 		return not sim.npcs[id].alive)
 
 func _init() -> void:
-	for path in ["core/sim", "net/game_server", "net/remote_session", "net/local_session", "client/client", "client/hud", "client/menu", "client/world_view", "client/models", "client/audio", "client/minimap"]:
+	for path in ["core/sim", "net/game_server", "net/remote_session", "net/local_session", "client/client", "client/hud", "client/menu", "client/world_view", "client/models", "client/audio", "client/minimap", "client/region_map"]:
 		check(load("res://src/%s.gd" % path).can_instantiate(), "compiles: " + path)
 	_data()
 	_maps()
@@ -70,6 +70,7 @@ func _init() -> void:
 	_extras()
 	_quests_two()
 	_boss()
+	_guide()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
@@ -569,3 +570,36 @@ func _boss() -> void:
 		talk(sim, p, "drazek", ["Then it"])
 		check(p.quests.six_faces.done, "The Face of Conquest complete")
 	check(sim.hazards.is_empty() or sim.npcs[boss].alive, "slams end with the boss")
+
+func _guide() -> void:
+	for skill in Skills.NAMES:
+		check(not Guide.unlocks(skill).is_empty(), "guide covers " + skill)
+	for skill in ["cultivation", "aquaculture", "infiltration", "archaeology", "cookery"]:
+		check(Guide.unlocks(skill).back()[0] >= 15, skill + " has something to work toward")
+	# Every input a recipe asks for can actually be obtained somewhere.
+	var sources := {"stellar_mark": true, "burnt_food": true}
+	for o in DB.table("objects").values():
+		sources[o.get("gives", "")] = true
+		sources[o.get("quest_find", {}).get("item", "")] = true
+	for n in DB.table("npcs").values():
+		for d in n.get("drops", []):
+			sources[d.item] = true
+	for list in DB.table("recipes").values():
+		for r in list:
+			sources[r.output] = true
+	for list in DB.table("recipes").values():
+		for r in list:
+			for item in r.inputs:
+				check(sources.has(item), "obtainable: " + item)
+	var sim := Sim.new(41)
+	var a := sim.add_player(1, "Alpha")
+	var b := sim.add_player(2, "Bravo")
+	b.pos = a.pos + Vector2i(1, 0)
+	sim.command(1, {"t": "interact", "kind": "player", "id": 2})
+	run(sim, 3)
+	sim.command(2, {"t": "interact", "kind": "player", "id": 1})
+	run(sim, 3)
+	for stage in [1, 2]:
+		sim.command(1, {"t": "trade", "op": "accept", "stage": stage})
+		sim.command(2, {"t": "trade", "op": "accept", "stage": stage})
+	check(sim.needs_save, "a completed trade asks for an immediate save")

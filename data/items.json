@@ -337,5 +337,62 @@
   "req": {
    "guard": 15
   }
+ },
+ "emberroot": {
+  "name": "Emberroot",
+  "icon": "food",
+  "color": "#e8743a",
+  "value": 14,
+  "heal": 5
+ },
+ "raw_skyray": {
+  "name": "Raw skyray",
+  "icon": "fish",
+  "color": "#7f93d8",
+  "value": 22
+ },
+ "cooked_skyray": {
+  "name": "Seared skyray",
+  "icon": "fish",
+  "color": "#c9784a",
+  "value": 45,
+  "heal": 14
+ },
+ "feast": {
+  "name": "Commonwealth feast",
+  "icon": "food",
+  "color": "#f0c25a",
+  "value": 90,
+  "heal": 20
+ },
+ "relic": {
+  "name": "Sealed relic",
+  "icon": "coin",
+  "color": "#b9f0e0",
+  "value": 140
+ },
+ "chitin_mantle": {
+  "name": "Chitin mantle",
+  "icon": "body",
+  "color": "#d8d0b0",
+  "value": 900,
+  "slot": "body",
+  "defence": 16,
+  "req": {
+   "guard": 15
+  }
+ },
+ "obsidian_blade": {
+  "name": "Obsidian blade",
+  "icon": "blade",
+  "color": "#7a5a9a",
+  "value": 1400,
+  "slot": "weapon",
+  "style": "blade",
+  "power": 26,
+  "accuracy": 30,
+  "req": {
+   "bladecraft": 35
+  }
  }
 }

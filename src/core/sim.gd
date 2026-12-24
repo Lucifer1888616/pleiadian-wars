@@ -20,6 +20,8 @@ var hazards: Array = []  # {map, tiles, at, damage, source}
 var trades := {}  # player id -> shared trade Dictionary
 var rng := RandomNumberGenerator.new()
 var _next_id := 1
+## Set when items moved between characters, so the server saves them together.
+var needs_save := false
 
 func _init(seed_value: int = 0) -> void:
 	if seed_value:
@@ -221,7 +223,8 @@ func _tick_player(p: PlayerState) -> void:
 			p.message("Your resonance is exhausted. Meditate at a shrine.")
 	if not p.action.is_empty():
 		_act(p)
-	if p.steps.is_empty() and tick_count % 2 == 0:
+	# Navigators recover their breath faster.
+	if p.steps.is_empty() and tick_count % maxi(1, 3 - p.level("navigation") / 15) == 0:
 		p.energy = mini(p.energy + 1, 100)
 
 func _walk(p: PlayerState) -> void:
@@ -296,6 +299,7 @@ func _act(p: PlayerState) -> void:
 				p.action = {}
 			elif _approach(p, g.pos, 0):
 				var got := p.add_item(g.item, g.qty)
+				needs_save = needs_save or (got > 0 and g.owner != p.name)
 				g.qty -= got
 				if g.qty <= 0:
 					ground.erase(g.id)
@@ -661,9 +665,10 @@ func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
 	var chance := minf(0.95, float(def.chance) + (p.level(def.skill) - int(def.level)) * 0.01)
 	if rng.randf() >= chance:
 		return
-	p.add_item(def.gives, 1)
+	var span: Array = def.get("amount", [1, 1])
+	var got := p.add_item(def.gives, rng.randi_range(int(span[0]), int(span[1])))
 	p.gain(def.skill, int(def.xp))
-	p.message("You get: %s." % DB.item(def.gives).name)
+	p.message("You get: %s%s." % [DB.item(def.gives).name, " x%d" % got if got > 1 else ""])
 	_quest_find(p, def)
 	if int(def.respawn) > 0:
 		depleted[key] = tick_count + int(def.respawn)
@@ -1022,6 +1027,7 @@ func _complete_trade(t: Dictionary) -> void:
 		b.inv = held_b
 		_cancel_trade(t.a, "Trade failed: not enough inventory space.")
 		return
+	needs_save = true
 	_cancel_trade(t.a, "Trade complete.")
 
 # ----------------------------------------------------------------- snapshots

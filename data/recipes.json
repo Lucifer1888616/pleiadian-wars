@@ -98,6 +98,19 @@
    "output": "aether_blade",
    "qty": 1,
    "burn": false
+  },
+  {
+   "name": "Obsidian blade",
+   "skill": "forging",
+   "level": 35,
+   "xp": 320,
+   "inputs": {
+    "obsidian_ore": 4,
+    "alloy_bar": 2
+   },
+   "output": "obsidian_blade",
+   "qty": 1,
+   "burn": false
   }
  ],
  "stove": [
@@ -123,6 +136,31 @@
     "sylvan_fruit": 1
    },
    "output": "ration",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Seared skyray",
+   "skill": "cookery",
+   "level": 20,
+   "xp": 90,
+   "inputs": {
+    "raw_skyray": 1
+   },
+   "output": "cooked_skyray",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Commonwealth feast",
+   "skill": "cookery",
+   "level": 30,
+   "xp": 160,
+   "inputs": {
+    "cooked_skyray": 1,
+    "emberroot": 1
+   },
+   "output": "feast",
    "qty": 1,
    "burn": false
   }
@@ -176,6 +214,19 @@
     "circuit": 3
    },
    "output": "pulse_rifle",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Chitin mantle",
+   "skill": "engineering",
+   "level": 25,
+   "xp": 260,
+   "inputs": {
+    "mantid_chitin": 4,
+    "circuit": 1
+   },
+   "output": "chitin_mantle",
    "qty": 1,
    "burn": false
   }

@@ -24,6 +24,8 @@ var _run: Button
 var _log: RichTextLabel
 var _chat: LineEdit
 var _window: PanelContainer
+var _info: PanelContainer  # map and skill guide: local, the server never knows
+var _info_key := ""
 var _dialogue: PanelContainer
 var _menu: PopupMenu
 var _menu_actions: Array = []
@@ -76,6 +78,7 @@ func _ready() -> void:
 	_run = _button("Run", func(): command.emit({"t": "run", "on": not snapshot.you.run}))
 	_run.size_flags_horizontal = SIZE_EXPAND_FILL
 	row.add_child(_run)
+	row.add_child(_button("Map", toggle_map))
 	row.add_child(_button("Menu", func(): quit_to_menu.emit()))
 	var tabs := GridContainer.new()
 	tabs.columns = 3
@@ -129,6 +132,10 @@ func _ready() -> void:
 	_window.visible = false
 	add_child(_window)
 
+	_info = PanelContainer.new()
+	_info.visible = false
+	add_child(_info)
+
 	_menu = PopupMenu.new()
 	_menu.id_pressed.connect(func(i): _menu_actions[i].call())
 	add_child(_menu)
@@ -138,6 +145,52 @@ func typing() -> bool:
 
 func focus_chat() -> void:
 	_chat.grab_focus()
+
+func info_open() -> bool:
+	return _info.visible
+
+func close_info() -> void:
+	_info.visible = false
+	_info_key = ""
+
+## Opens a local window; asking for the one already showing closes it.
+func _open_info(key: String, title: String, body: Control) -> void:
+	if _info_key == key:
+		close_info()
+		body.free()
+		return
+	_info_key = key
+	_clear(_info)
+	var col := VBoxContainer.new()
+	_info.add_child(col)
+	var head := HBoxContainer.new()
+	col.add_child(head)
+	var label := _label(title, GOLD)
+	label.size_flags_horizontal = SIZE_EXPAND_FILL
+	head.add_child(label)
+	head.add_child(_button("Close", close_info))
+	col.add_child(body)
+	_info.visible = true
+	_place.call_deferred(_info)
+
+func toggle_map() -> void:
+	if snapshot.is_empty():
+		return
+	var at := minimap.centre
+	var region := RegionMap.new(view.map, at)
+	region.walk_to.connect(func(t): command.emit({"t": "walk", "x": t.x, "y": t.y}))
+	_open_info("map", view.map.def.name, region)
+
+func show_guide(skill: String) -> void:
+	var level := Skills.level_for_xp(snapshot.you.xp[skill])
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(440, 300)
+	var list := VBoxContainer.new()
+	scroll.add_child(list)
+	for entry in Guide.unlocks(skill):
+		var color := Color("#f3e7c9") if level >= entry[0] else Color("#9a8f7a")
+		list.add_child(_label("%2d   %s" % [entry[0], entry[1]], color, 420))
+	_open_info("skill:" + skill, "%s (level %d)" % [Skills.title(skill), level], scroll)
 
 ## entries: [[label, Callable], ...]
 func open_menu(entries: Array) -> void:
@@ -186,6 +239,9 @@ static func _clear(node: Node) -> void:
 # ------------------------------------------------------------------ updates
 
 func apply(s: Dictionary) -> void:
+	# The map is of one region, so it closes when you leave.
+	if _info_key == "map" and not snapshot.is_empty() and snapshot.map != s.map:
+		close_info()
 	snapshot = s
 	var you: Dictionary = s.you
 	var me: Dictionary = {}
@@ -307,8 +363,9 @@ func _refresh_tab() -> void:
 				var xp: int = you.xp[skill]
 				var level := Skills.level_for_xp(xp)
 				total += level
-				var l := _label("%s  %d" % [Skills.title(skill), level])
-				l.mouse_filter = MOUSE_FILTER_STOP
+				var key: String = skill
+				var l := _button("%s  %d" % [Skills.title(skill), level], func(): show_guide(key))
+				l.alignment = HORIZONTAL_ALIGNMENT_LEFT
 				l.tooltip_text = "%d xp" % xp if level == 99 else "%d xp\nNext level at %d" % [xp, Skills.xp_for_level(level + 1)]
 				_tab_box.add_child(l)
 			_tab_box.add_child(_label("Total level: %d" % total, GOLD))
@@ -468,11 +525,11 @@ func _refresh_windows() -> void:
 			buttons.add_child(accept)
 			buttons.add_child(_button("Decline", func(): command.emit({"t": "trade", "op": "decline"})))
 	_window.reset_size()
-	_place_window.call_deferred()
+	_place.call_deferred(_window)
 
-func _place_window() -> void:
-	_window.reset_size()
-	_window.position = ((Vector2(size.x - PANEL_W, size.y - 160) - _window.size) / 2.0).max(Vector2(4, 4))
+func _place(window: Control) -> void:
+	window.reset_size()
+	window.position = ((Vector2(size.x - PANEL_W, size.y - 160) - window.size) / 2.0).max(Vector2(4, 4))
 
 # ----------------------------------------------------------------- overhead
 
