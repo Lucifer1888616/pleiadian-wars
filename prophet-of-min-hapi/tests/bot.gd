@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: MIT
+## A scripted player that only presses buttons. Used by the tests and tools.
+extends RefCounted
+
+const World := preload("res://src/world.gd")
+
+var tick := 0
+var side := {}
+
+
+func inputs(w, p: Dictionary) -> Dictionary:
+	tick += 1
+	var out := {}
+	if p.down:
+		return out
+	if p.door >= 0:
+		if tick % 30 == 0:
+			out["down"] = true
+		return out
+	# Fight whatever is close on this storey.
+	var foe = null
+	for e in w._targets():
+		if e.x > w.cam - 4 and e.x < w.cam + 324 and absf(e.y - p.y) < (60 if e == w.boss or e.type == "drone" else 30):
+			if foe == null or absf(e.x - p.x) < absf(foe.x - p.x):
+				foe = e
+	var low_shot := false
+	var high_shot := false
+	for b in w.bullets:
+		if b.friendly or absf(b.x - p.x) > 46 or signf(p.x - b.x) != signf(b.vx):
+			continue
+		if b.y > p.y - 20 and b.y < p.y:
+			low_shot = true
+		elif b.y >= p.y - 40 and b.y <= p.y - 24:
+			high_shot = true
+	if p.energy >= 60 and (w.phase == "boss" or w.phase == "defense") and tick % 20 == 0:
+		out["special"] = true
+	if foe != null:
+		var dir := "right" if foe.x > p.x else "left"
+		var d: float = absf(foe.x - p.x)
+		var empty: bool = p.pistol <= 0 and p.rifle <= 0
+		var reach: float = 14.0 + foe.w * 0.5 if empty else 150.0
+		if p.face != (1 if dir == "right" else -1) or d > reach:
+			out[dir] = true
+		elif w.boss != null and foe == w.boss and d < 40:
+			out["left" if dir == "right" else "right"] = true
+		var low_target: bool = foe != w.boss and foe.get("shield", false) and foe.get("stun", 0.0) <= 0.0
+		if (low_target and not empty) or (high_shot and p.grounded) or (foe.type == "drone" and foe.y > p.y - 22):
+			out["down"] = true
+		if tick % 8 < 4:
+			out["fire"] = true
+		if foe.type == "drone" and foe.y < p.y - 36 and p.grounded and tick % 30 == 0:
+			out["jump"] = true
+		if foe == w.boss and foe.y - foe.h * 0.2 < p.y - 34 and p.grounded and tick % 24 == 0:
+			out["jump"] = true
+		if low_shot and p.grounded:
+			out["jump"] = true
+		return out
+	var goal := _goal(w, p)
+	var gx: float = goal.x
+	var gy: float = goal.y
+	if absf(gy - p.y) > 8 and p.grounded:
+		# Change storey at a spot where the upper walk exists.
+		var at := gx
+		if gy < p.y:
+			if absf(p.x - at) > 6:
+				out["right" if at > p.x else "left"] = true
+			elif tick % 4 == 0:
+				out["up"] = true
+				out["jump"] = true
+			return out
+		elif tick % 4 == 0:
+			out["down"] = true
+			out["jump"] = true
+			return out
+	if low_shot and p.grounded:
+		out["jump"] = true
+	if high_shot and p.grounded:
+		out["down"] = true
+		return out
+	if absf(gx - p.x) > 6:
+		out["right" if gx > p.x else "left"] = true
+	elif goal.get("use", false):
+		out["up"] = true
+	return out
+
+
+func _goal(w, p: Dictionary) -> Dictionary:
+	for other in w.players:
+		if other.down:
+			return {"x": other.x, "y": other.y, "use": true}
+	if w.phase != "advance":
+		return {"x": w.arena_x() + 150.0, "y": World.GROUND}
+	var list: Array = []
+	for t in w.terminals:
+		if not t.on:
+			list.append({"x": t.x, "y": t.y, "use": true})
+	for c in w.captives:
+		if not c.freed:
+			list.append({"x": c.x, "y": c.y})
+	for r in w.relics:
+		if not r.taken:
+			list.append({"x": r.x, "y": r.y})
+	if list.is_empty():
+		return {"x": w.length - 40.0, "y": World.GROUND}
+	list.sort_custom(func(a, b): return a.x < b.x)
+	return list[0]

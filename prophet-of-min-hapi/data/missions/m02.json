@@ -1,0 +1,300 @@
+{
+ "title": "KNIGHT OF THE EMERALD SANCTUARY",
+ "place": "OUTER TEMPLE DISTRICTS",
+ "theme": "districts",
+ "character": "jacob",
+ "length": 2400,
+ "ledges": [
+  [
+   220,
+   560
+  ],
+  [
+   700,
+   1080
+  ],
+  [
+   1240,
+   1760
+  ],
+  [
+   2096,
+   2184
+  ],
+  [
+   2296,
+   2384
+  ]
+ ],
+ "doors": [
+  {
+   "x": 150,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 300,
+   "floor": 1,
+   "type": "rifle"
+  },
+  {
+   "x": 520,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 760,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 940,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1010,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 1160,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 1500,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 1700,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 1860,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 2040,
+   "floor": 0,
+   "type": "rifle"
+  }
+ ],
+ "crates": [
+  [
+   400,
+   0
+  ],
+  [
+   620,
+   0
+  ],
+  [
+   880,
+   1
+  ],
+  [
+   1340,
+   0
+  ],
+  [
+   1440,
+   1
+  ],
+  [
+   1980,
+   0
+  ]
+ ],
+ "captives": [
+  [
+   480,
+   1
+  ],
+  [
+   820,
+   0
+  ],
+  [
+   1040,
+   1
+  ],
+  [
+   1600,
+   0
+  ],
+  [
+   1680,
+   1
+  ]
+ ],
+ "captive_name": "CITIZEN",
+ "captive_short": "CITIZENS",
+ "terminals": [
+  [
+   1100,
+   0
+  ],
+  [
+   1920,
+   0
+  ]
+ ],
+ "terminal_name": "DEFENSE GRID ONLINE",
+ "terminal_short": "GRIDS",
+ "require": {
+  "terminals": 2,
+  "captives": 4
+ },
+ "gate_text": "CONFRONT THE SIEGE CAPTAIN",
+ "enemies": [
+  [
+   330,
+   0,
+   "legionnaire"
+  ],
+  [
+   560,
+   0,
+   "legionnaire"
+  ],
+  [
+   720,
+   0,
+   "legionnaire"
+  ],
+  [
+   1200,
+   0,
+   "legionnaire"
+  ],
+  [
+   1400,
+   0,
+   "legionnaire"
+  ],
+  [
+   1780,
+   0,
+   "legionnaire"
+  ],
+  [
+   420,
+   1,
+   "legionnaire"
+  ],
+  [
+   900,
+   1,
+   "legionnaire"
+  ],
+  [
+   1560,
+   1,
+   "legionnaire"
+  ],
+  [
+   660,
+   0,
+   "trooper"
+  ],
+  [
+   1020,
+   0,
+   "trooper"
+  ],
+  [
+   1520,
+   0,
+   "trooper"
+  ],
+  [
+   1860,
+   0,
+   "trooper"
+  ],
+  [
+   1320,
+   1,
+   "trooper"
+  ],
+  [
+   960,
+   0,
+   "acolyte"
+  ],
+  [
+   1660,
+   0,
+   "acolyte"
+  ],
+  [
+   800,
+   0,
+   "drone"
+  ],
+  [
+   1360,
+   0,
+   "drone"
+  ],
+  [
+   2000,
+   0,
+   "drone"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 7,
+   "type": "legionnaire",
+   "count": 3,
+   "every": 4
+  }
+ ],
+ "checkpoints": [
+  640,
+  1240,
+  1900
+ ],
+ "boss": {
+  "kind": "siege",
+  "name": "OBSIDIAN SIEGE CAPTAIN",
+  "short": "CAPTAIN",
+  "hp": 60
+ },
+ "optional": [
+  "SAVE ALL FIVE CITIZENS",
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "Sir Jacob. The Martians have landed in the outer districts. My people are there."
+  ],
+  [
+   "jacob",
+   "Then that is where my shield belongs."
+  ],
+  [
+   "minhapi",
+   "Bring them out. Wake the defense grids. A sanctuary is its people before it is its stones."
+  ]
+ ],
+ "outro": [
+  [
+   "jacob",
+   "The districts are held. No one is left kneeling to the invader."
+  ],
+  [
+   "minhapi",
+   "Nor need they kneel to you, my knight. That you know it is why you carry my Ankh."
+  ]
+ ],
+ "id": 2,
+ "music": "mission"
+}

@@ -1,0 +1,386 @@
+{
+ "title": "THE PROPHET'S COMMISSION",
+ "place": "TEMPLE OF THE SEVEN ARMS",
+ "theme": "temple",
+ "character": "moshe",
+ "length": 2560,
+ "ledges": [
+  [
+   250,
+   700
+  ],
+  [
+   860,
+   1330
+  ],
+  [
+   1480,
+   2020
+  ],
+  [
+   2256,
+   2344
+  ],
+  [
+   2456,
+   2544
+  ]
+ ],
+ "doors": [
+  {
+   "x": 180,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 540,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 640,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 790,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 980,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 1060,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1270,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 1400,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 1560,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 1700,
+   "floor": 1,
+   "type": "dual"
+  },
+  {
+   "x": 1960,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2120,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 2200,
+   "floor": 0,
+   "type": "ammo"
+  }
+ ],
+ "crates": [
+  [
+   430,
+   0
+  ],
+  [
+   1120,
+   0
+  ],
+  [
+   1180,
+   1
+  ],
+  [
+   1640,
+   0
+  ],
+  [
+   1850,
+   0
+  ],
+  [
+   2280,
+   0
+  ],
+  [
+   2520,
+   0
+  ]
+ ],
+ "captives": [
+  [
+   660,
+   0
+  ],
+  [
+   1300,
+   1
+  ],
+  [
+   1900,
+   0
+  ]
+ ],
+ "terminals": [
+  [
+   1220,
+   1
+  ],
+  [
+   1980,
+   0
+  ]
+ ],
+ "require": {
+  "terminals": 2
+ },
+ "pickups": [
+  [
+   470,
+   1,
+   "ankh"
+  ],
+  [
+   900,
+   1,
+   "energy"
+  ],
+  [
+   1760,
+   0,
+   "ammo"
+  ]
+ ],
+ "enemies": [
+  [
+   360,
+   0,
+   "legionnaire"
+  ],
+  [
+   580,
+   0,
+   "legionnaire"
+  ],
+  [
+   880,
+   0,
+   "legionnaire"
+  ],
+  [
+   1180,
+   0,
+   "legionnaire"
+  ],
+  [
+   1520,
+   0,
+   "legionnaire"
+  ],
+  [
+   1760,
+   0,
+   "legionnaire"
+  ],
+  [
+   2060,
+   0,
+   "legionnaire"
+  ],
+  [
+   560,
+   1,
+   "legionnaire"
+  ],
+  [
+   1150,
+   1,
+   "legionnaire"
+  ],
+  [
+   1600,
+   1,
+   "legionnaire"
+  ],
+  [
+   1860,
+   1,
+   "legionnaire"
+  ],
+  [
+   740,
+   0,
+   "acolyte"
+  ],
+  [
+   1330,
+   0,
+   "acolyte"
+  ],
+  [
+   1900,
+   0,
+   "acolyte"
+  ],
+  [
+   1720,
+   1,
+   "acolyte"
+  ],
+  [
+   1460,
+   0,
+   "trooper"
+  ],
+  [
+   2140,
+   0,
+   "trooper"
+  ],
+  [
+   1040,
+   0,
+   "drone"
+  ],
+  [
+   1680,
+   0,
+   "drone"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 5,
+   "type": "legionnaire",
+   "count": 2,
+   "every": 5
+  },
+  {
+   "door": 9,
+   "type": "acolyte",
+   "count": 2,
+   "every": 4
+  }
+ ],
+ "checkpoints": [
+  820,
+  1440,
+  2060
+ ],
+ "defense": [
+  [
+   "legionnaire",
+   "legionnaire",
+   "legionnaire",
+   "legionnaire"
+  ],
+  [
+   "acolyte",
+   "legionnaire",
+   "acolyte",
+   "drone",
+   "legionnaire"
+  ],
+  [
+   "trooper",
+   "acolyte",
+   "legionnaire",
+   "drone",
+   "trooper"
+  ]
+ ],
+ "boss": {
+  "kind": "commander",
+  "name": "IMPERIAL INFILTRATION COMMANDER",
+  "short": "COMMANDER",
+  "hp": 46
+ },
+ "optional": [
+  "FREE ALL THREE TEMPLE ATTENDANTS",
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "Moshe. Come to the river of my court. Before I ask anything of you, hear what I have seen."
+  ],
+  [
+   "minhapi",
+   "The priests of the Black Cube, renegade Mantid Architects and the machines of Saturn have made a covenant."
+  ],
+  [
+   "minhapi",
+   "They call it Project PERPETUUM: worlds folded within worlds, where the living are born, made to forget, and set to war again."
+  ],
+  [
+   "minhapi",
+   "Its governor is NEKHAR-6, grown from the sovereign pattern of Samael. It does not merely rule. It cannot imagine that anyone should leave."
+  ],
+  [
+   "moshe",
+   "What would you have me do, O Min-Hapi?"
+  ],
+  [
+   "minhapi",
+   "Not rule. Not conquer. Open what has been closed. But first..."
+  ],
+  [
+   "commander",
+   "Sanctuary breach confirmed. Silence the prophet before the oath is spoken."
+  ],
+  [
+   "moshe",
+   "Attendants, take cover. I will raise the temple wards and hold the altar."
+  ]
+ ],
+ "outro": [
+  [
+   "commander",
+   "You defend... a goddess who will not even command you..."
+  ],
+  [
+   "moshe",
+   "That is why I defend her."
+  ],
+  [
+   "minhapi",
+   "Moshe Reed, you have guarded my house without seeking to own it. Kneel by the water."
+  ],
+  [
+   "minhapi",
+   "I name you my prophet and servant: an office to be carried, not a crown to be worn."
+  ],
+  [
+   "minhapi",
+   "Gather those who will come freely. Seven arms I have; let your resistance be a sevenfold current."
+  ],
+  [
+   "moshe",
+   "I accept. Not by compulsion, but in devotion."
+  ]
+ ],
+ "id": 1,
+ "music": "mission"
+}

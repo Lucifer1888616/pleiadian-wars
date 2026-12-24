@@ -1,0 +1,162 @@
+# SPDX-License-Identifier: MIT
+## Headless rule tests.  godot --headless --path . -s res://tests/test_game.gd
+extends SceneTree
+
+const World := preload("res://src/world.gd")
+const Heroes := preload("res://src/heroes.gd")
+const Bot := preload("res://tests/bot.gd")
+
+var failures := 0
+
+
+func check(ok: bool, what: String) -> void:
+	if not ok:
+		failures += 1
+		printerr("FAIL: ", what)
+
+
+func mission(id: int) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string("res://data/missions/m%02d.json" % id))
+
+
+## A tiny empty corridor for testing one rule at a time.
+func lab(heroes: Array, extra := {}) -> Object:
+	var data := {"length": 1200, "theme": "temple", "ledges": [[0, 600]], "require": {"terminals": 9},
+		"boss": {"kind": "commander", "name": "X", "short": "X", "hp": 10}}
+	data.merge(extra, true)
+	var w = World.new()
+	w.setup(data, heroes)
+	for p in w.players:
+		p.inv = 0.0
+	return w
+
+
+func run(w, seconds: float, held := {}) -> void:
+	for i in int(seconds * 60):
+		w.step([held, held, held], 1.0 / 60.0)
+
+
+func _init() -> void:
+	_rules()
+	for id in range(1, 6):
+		_playthrough(id, [mission(id).character], true)
+	_playthrough(1, ["moshe", "jacob", "sean"], true)
+	for id in range(1, 6):
+		_playthrough(id, [mission(id).character], false)
+	print("failures: ", failures)
+	quit(1 if failures > 0 else 0)
+
+
+func _rules() -> void:
+	# Doorways conceal and supply.
+	var w = lab(["moshe"], {"doors": [{"x": 40, "floor": 0, "type": "rifle"}]})
+	run(w, 0.1, {"up": true})
+	var p = w.players[0]
+	check(p.door == 0 and p.rifle == 40, "up enters a door and takes its supply")
+	w._hurt_player(p, 3, 100.0)
+	check(p.hp == p.max_hp, "hidden players cannot be hurt")
+	run(w, 0.5)
+	run(w, 0.1, {"down": true})
+	check(p.door == -1, "down leaves the door")
+
+	# Tactical jumps between storeys.
+	w = lab(["moshe"])
+	p = w.players[0]
+	run(w, 0.02, {"up": true, "jump": true})
+	run(w, 1.2)
+	check(p.y == World.UPPER and p.grounded, "up+jump reaches the upper walk (y=%s)" % p.y)
+	run(w, 0.02, {"down": true, "jump": true})
+	run(w, 1.0)
+	check(p.y == World.GROUND, "down+jump drops back (y=%s)" % p.y)
+
+	# Crouching passes under high shots; standing does not.
+	w = lab(["moshe"])
+	p = w.players[0]
+	w._bullet(p.x + 60, p.y - 30, -135.0, 0.0, false, 1, "enemy", {"x": p.x + 60})
+	run(w, 1.0, {"down": true})
+	check(p.hp == p.max_hp, "a crouch ducks a high shot")
+	w._bullet(p.x + 60, p.y - 30, -135.0, 0.0, false, 1, "enemy", {"x": p.x + 60})
+	run(w, 1.0)
+	check(p.hp == p.max_hp - 1, "standing takes a high shot")
+
+	# Ammunition is limited and the blade takes over.
+	w = lab(["moshe"])
+	p = w.players[0]
+	p.pistol = 2
+	for i in 4:
+		run(w, 0.05, {"fire": true})
+		run(w, 0.5)
+	check(p.pistol == 0 and w.stats.shots == 2, "two cells make two shots")
+
+	# A shield trooper needs a low shot from the front.
+	w = lab(["moshe"])
+	var e = w.spawn_enemy("trooper", 180.0, World.GROUND, -1)
+	e.cool = 99.0
+	w._bullet(150, World.GROUND - 27, 270.0, 0.0, true, 1, "bolt", w.players[0])
+	run(w, 0.3)
+	check(e.hp == 5, "the shield stops a standing shot")
+	e.x = 180.0
+	w._bullet(150, World.GROUND - 15, 270.0, 0.0, true, 1, "bolt", w.players[0])
+	run(w, 0.3)
+	check(e.hp == 4, "a crouching shot gets under the shield")
+
+	# The three specials.
+	w = lab(["moshe", "jacob", "sean"], {"doors": [{"x": 200, "floor": 0, "type": "hidden"}]})
+	for q in w.players:
+		q.energy = 100.0
+	e = w.spawn_enemy("trooper", 250.0, World.GROUND, -1)
+	run(w, 0.05, {"special": true})
+	check(w.players[0].resonance > 0, "Prophetic Resonance activates")
+	check(w.players[1].bastion > 0, "Bastion activates")
+	check(e.stun > 0 and not e.shield and w.doors[0].revealed, "Open Current stuns and reveals")
+
+	# Camouflage hides Sean.
+	w = lab(["sean"])
+	run(w, 0.05, {"tech": true})
+	check(w.players[0].camo and w._seen({"x": 100.0, "y": World.GROUND}, 200.0) == null, "camouflage")
+
+	# Co-op revival.
+	w = lab(["moshe", "jacob"])
+	w.players[1].x = w.players[0].x + 4
+	w._hurt_player(w.players[1], 99, 0.0)
+	check(w.players[1].down, "a player can be downed")
+	for i in 90:
+		w.step([{"up": true}, {}], 1.0 / 60.0)
+	check(not w.players[1].down and w.players[1].hp > 0, "an ally can revive them")
+
+	# Falling alone returns you to the checkpoint.
+	w = lab(["moshe"])
+	w._hurt_player(w.players[0], 99, 0.0)
+	run(w, 2.5)
+	check(not w.players[0].down and w.stats.continues == 1, "continue from checkpoint")
+
+
+## god keeps the bot alive to prove the mission can be finished at all.
+func _playthrough(id: int, heroes: Array, god: bool) -> void:
+	var w = World.new()
+	var m := mission(id)
+	w.setup(m, heroes, 3)
+	var bots: Array = []
+	for h in heroes:
+		bots.append(Bot.new())
+	var limit := 60 * 60 * 12
+	var frames := 0
+	while w.phase != "cleared" and frames < limit:
+		var held: Array = []
+		for i in heroes.size():
+			held.append(bots[i].inputs(w, w.players[i]))
+		if god:
+			for p in w.players:
+				if not p.down:
+					p.hp = p.max_hp
+			if w.phase == "defense":
+				w.altar_hp = 100.0
+		w.step(held, 1.0 / 60.0)
+		w.events.clear()
+		frames += 1
+	var p = w.players[0]
+	print("mission %d %s %s: %s in %ds, kills %d, hits taken %d, continues %d, phase %s, x %d y %d, %s" % [
+		id, "+".join(heroes), "god" if god else "mortal", "cleared" if w.phase == "cleared" else "NOT CLEARED",
+		frames / 60, w.stats.kills, w.stats.damage, w.stats.continues, w.phase, p.x, p.y, w.objective_text()])
+	if god:
+		check(w.phase == "cleared", "mission %d can be completed by %s" % [id, "+".join(heroes)])

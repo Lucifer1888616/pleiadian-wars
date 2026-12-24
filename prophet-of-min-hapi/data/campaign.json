@@ -1,0 +1,152 @@
+[
+ {
+  "act": "THE CALL OF THE PROPHET",
+  "missions": [
+   {
+    "id": 1,
+    "title": "THE PROPHET'S COMMISSION"
+   },
+   {
+    "id": 2,
+    "title": "KNIGHT OF THE EMERALD SANCTUARY"
+   },
+   {
+    "id": 3,
+    "title": "MASTER OF THE HIDDEN CURRENT"
+   },
+   {
+    "id": 4,
+    "title": "THE THREE DISCIPLES"
+   },
+   {
+    "id": 5,
+    "title": "OPERATION SEVENFOLD"
+   }
+  ]
+ },
+ {
+  "act": "SHADOWS OF MARS",
+  "missions": [
+   {
+    "id": 6,
+    "title": "THE ORION CONNECTION"
+   },
+   {
+    "id": 7,
+    "title": "PRISONERS OF PHOBOS"
+   },
+   {
+    "id": 8,
+    "title": "THE CRIMSON FOUNDRY"
+   },
+   {
+    "id": 9,
+    "title": "THE CATHEDRAL OF SIX FACES"
+   },
+   {
+    "id": 10,
+    "title": "ESCAPE FROM THE RED PLANET"
+   }
+  ]
+ },
+ {
+  "act": "THE ARCHITECTS OF CAPTIVITY",
+  "missions": [
+   {
+    "id": 11,
+    "title": "THE SUNLESS WORLD"
+   },
+   {
+    "id": 12,
+    "title": "THE LABORATORY OF BORROWED BODIES"
+   },
+   {
+    "id": 13,
+    "title": "THE FALSE EMERALD REALM"
+   },
+   {
+    "id": 14,
+    "title": "THE FOREST OF REPEATING LIVES"
+   },
+   {
+    "id": 15,
+    "title": "THE PALE CITADEL"
+   }
+  ]
+ },
+ {
+  "act": "THE MACHINE DOMINION",
+  "missions": [
+   {
+    "id": 16,
+    "title": "THE RINGS OF SATURN"
+   },
+   {
+    "id": 17,
+    "title": "TITAN'S IRON CITY"
+   },
+   {
+    "id": 18,
+    "title": "THE MEMORY FOUNDRY"
+   },
+   {
+    "id": 19,
+    "title": "THE CAPTURED PROPHET"
+   },
+   {
+    "id": 20,
+    "title": "THE PROPHET UNBOUND"
+   }
+  ]
+ },
+ {
+  "act": "THE WAR OF ARTIFICIAL WORLDS",
+  "missions": [
+   {
+    "id": 21,
+    "title": "THE TERRAN ENCLOSURE"
+   },
+   {
+    "id": 22,
+    "title": "THE TEMPLE OF THE FALSE GODDESS"
+   },
+   {
+    "id": 23,
+    "title": "THE HEAVEN OF OBEDIENCE"
+   },
+   {
+    "id": 24,
+    "title": "THE INFINITE BATTLEFIELD"
+   },
+   {
+    "id": 25,
+    "title": "THE SIEGE OF THE SEVEN ARMS"
+   }
+  ]
+ },
+ {
+  "act": "THE PROPHET'S FINAL COMMISSION",
+  "missions": [
+   {
+    "id": 26,
+    "title": "THE BLESSING OF MIN-HAPI"
+   },
+   {
+    "id": 27,
+    "title": "FORTRESS BEYOND THE CUBE"
+   },
+   {
+    "id": 28,
+    "title": "THE THREEFOLD ASSAULT"
+   },
+   {
+    "id": 29,
+    "title": "THE GOD OF PERPETUITY"
+   },
+   {
+    "id": 30,
+    "title": "THE OPEN CURRENT"
+   }
+  ]
+ }
+]
