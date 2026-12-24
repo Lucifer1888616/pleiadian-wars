@@ -332,5 +332,301 @@
     "covenant": 200
    }
   }
+ },
+ "pilgrimage": {
+  "name": "The Pilgrimage of Seven Arms",
+  "giver": "keeper_ysolde",
+  "requires": "journey",
+  "offer": "I have spoken with her. You need not believe that. Walk the seven shrines and sit at each, and see what you find.",
+  "accept": "I'll walk them.",
+  "stages": [
+   {
+    "journal": "Meditate at each of the seven shrines in the Sanctuary.",
+    "visit": [
+     "shrine_wisdom",
+     "shrine_sovereignty",
+     "shrine_compassion",
+     "shrine_discernment",
+     "shrine_courage",
+     "shrine_regeneration",
+     "shrine_liberation"
+    ],
+    "to": "keeper_ysolde",
+    "working": "Seven shrines ring the garden. Sit at each; hurry at none.",
+    "done": "You sat at all seven. Wear this, if you would guard what you found. Then go and pray at the altar.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "devotion": 1500,
+    "contemplation": 1200
+   },
+   "items": {
+    "temple_guardian_head": 1,
+    "temple_guardian_body": 1,
+    "temple_guardian_legs": 1
+   },
+   "rep": {
+    "covenant": 100
+   }
+  }
+ },
+ "unsayable": {
+  "name": "What Cannot Be Said",
+  "giver": "brother_ilan",
+  "requires": "journey",
+  "offer": "Ysolde will tell you the Lady is a someone. I will tell you I cannot say what she is. Read the record of our quarrel before you pick a side.",
+  "accept": "I'll read it.",
+  "stages": [
+   {
+    "journal": "Read the record of the two keepers on the lectern beside Brother Ilan.",
+    "read": [
+     "two_seers"
+    ],
+    "to": "brother_ilan",
+    "working": "The lectern is just there. Read all of it.",
+    "done": "You read it. So: when you say 'Min-Hapi', what do you mean?",
+    "reply": "Let me answer."
+   },
+   {
+    "journal": "Tell Brother Ilan what you mean by her name.",
+    "to": "brother_ilan",
+    "done": "There is no wrong answer here, and no last one.",
+    "working": "There is no wrong answer here, and no last one.",
+    "choices": [
+     {
+      "reply": "Someone I may love, and who may answer.",
+      "value": "theist",
+      "answer": "Then love well, and let her surprise you. Ysolde will be pleased.",
+      "rep": {
+       "covenant": 40
+      }
+     },
+     {
+      "reply": "What I cannot put into words.",
+      "value": "apophatic",
+      "answer": "Then you will find the words useful all the same. Sweep with me some morning.",
+      "rep": {
+       "covenant": 40
+      }
+     },
+     {
+      "reply": "Both. Neither settles it.",
+      "value": "both",
+      "answer": "A person may be real and still exceed your account of them. You are one.",
+      "rep": {
+       "covenant": 40
+      }
+     },
+     {
+      "reply": "I honour the custom, not the goddess.",
+      "value": "none",
+      "answer": "Said honestly. That is more than some who kneel. The bread is for you too.",
+      "rep": {
+       "free_merchants": 40
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 1800,
+    "discernment": 900
+   },
+   "items": {
+    "seven_amulet": 1
+   }
+  }
+ },
+ "gods_born": {
+  "name": "The Gods Who Were Born",
+  "giver": "master_sean",
+  "requires": "sapphire_throne",
+  "offer": "A preacher in my market says the Lady made all worlds from nothing, and that doubt is treason. I would rather answer him with evidence than with guards.",
+  "accept": "I'll look.",
+  "stages": [
+   {
+    "journal": "Read 'The Makers Who Were Made' (northern ruins of Aurelheim), 'Against Making a Throne of Emptiness' (Nefershal) and the Architect's note beyond the veil, entered from the rift in the Sanctuary.",
+    "read": [
+     "makers_made",
+     "empty_names",
+     "architect_note"
+    ],
+    "to": "master_sean",
+    "working": "Three texts. The third lies beyond the veil; study the rift in the Sanctuary until it will admit you.",
+    "done": "Makers with makers, and an Architect who tested the Lady and was tested. What do I tell my preacher's flock?",
+    "reply": "Here is my counsel."
+   },
+   {
+    "journal": "Counsel Master Sean.",
+    "to": "master_sean",
+    "done": "What shall the crown say?",
+    "working": "What shall the crown say?",
+    "choices": [
+     {
+      "reply": "A god need not be first to be worthy of devotion.",
+      "value": "regression",
+      "answer": "That takes nothing from anyone's prayer. I will have it read aloud, and let him reply.",
+      "rep": {
+       "sapphire_crown": 60
+      }
+     },
+     {
+      "reply": "Say nothing. Let them argue freely.",
+      "value": "silence",
+      "answer": "A crown that stays out of it. Harder than it sounds. So be it.",
+      "rep": {
+       "sapphire_crown": 60
+      }
+     },
+     {
+      "reply": "Show that we cannot know whether there is a first.",
+      "value": "open",
+      "answer": "An honest 'we do not know', from a throne. The scholars will faint.",
+      "rep": {
+       "sapphire_crown": 60
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "dimensional_studies": 2500,
+    "archaeology": 1500,
+    "discernment": 1500
+   },
+   "items": {
+    "copper_coin": 800
+   }
+  }
+ },
+ "watch_oath": {
+  "name": "The Oath of the Watch",
+  "giver": "sir_jacob",
+  "requires": "emerald_king",
+  "offer": "I mean to have every knight swear to Min-Hapi before taking a post. A sworn guard does not break. Hear my captain and my brother king, then tell me I am wrong.",
+  "accept": "I'll hear them.",
+  "stages": [
+   {
+    "journal": "Ask Captain Aldric what the knights would say.",
+    "to": "captain_aldric",
+    "done": "Half would swear gladly. Owain holds to his father's gods and is the best spear I have. Will I lose him, or will he lie?",
+    "reply": "I'll carry that.",
+    "working": "Half would swear gladly. Owain holds to his father's gods and is the best spear I have. Will I lose him, or will he lie?",
+    "give": {}
+   },
+   {
+    "journal": "Hear Master Sean's counsel.",
+    "to": "master_sean",
+    "done": "An oath extracted is a wall with a door in it. But your brother king has lost soldiers, and fear has reasons. Do not mock his.",
+    "reply": "Thank you.",
+    "working": "An oath extracted is a wall with a door in it. But your brother king has lost soldiers, and fear has reasons. Do not mock his.",
+    "give": {}
+   },
+   {
+    "journal": "Return to Sir Jacob with your counsel.",
+    "to": "sir_jacob",
+    "done": "Well. What should the Watch swear?",
+    "working": "Well. What should the Watch swear?",
+    "choices": [
+     {
+      "reply": "To protect the people. The Lady only if they wish.",
+      "value": "people",
+      "answer": "To the people. Owain can swear that with his whole heart. So can I.",
+      "rep": {
+       "emerald_crown": 80,
+       "covenant": 40
+      }
+     },
+     {
+      "reply": "Nothing. Judge them by how they stand watch.",
+      "value": "deeds",
+      "answer": "No oath at all. My father would have shouted. I will try it for a year.",
+      "rep": {
+       "emerald_crown": 80
+      }
+     },
+     {
+      "reply": "Require it. The kingdom must be one.",
+      "value": "compel",
+      "answer": "I will. And I hear how that sounds, from a man who fights the black stone.",
+      "rep": {
+       "emerald_crown": 120
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 2000,
+    "discernment": 800
+   },
+   "items": {
+    "emerald_knight_head": 1
+   }
+  }
+ },
+ "prison": {
+  "name": "A Prison Without Walls",
+  "giver": "moshe_reed",
+  "requires": "covenant",
+  "offer": "We brought a legionary out of the crypt road. No door is shut on him. He has not moved from where he was set down. I could order him to; that is the trouble.",
+  "accept": "I'll go to him.",
+  "stages": [
+   {
+    "journal": "Speak with Vesh, east of the statue court.",
+    "to": "vesh",
+    "done": "He speaks without looking up. 'State the order.'",
+    "working": "He speaks without looking up. 'State the order.'",
+    "choices": [
+     {
+      "reply": "Get up. You're free. That's an order.",
+      "value": "order",
+      "answer": "He stands at once, to perfect attention, and waits for the next one.",
+      "rep": {}
+     },
+     {
+      "reply": "Sit beside him and say nothing for a while.",
+      "value": "sit",
+      "answer": "Long after, he says: 'No one has given me one.' And, later: 'My legs hurt.' He shifts them.",
+      "rep": {
+       "covenant": 60
+      }
+     },
+     {
+      "reply": "What would you like to do?",
+      "value": "ask",
+      "answer": "'That is not a category.' He is silent. Then: 'There was water, where I was hatched. I would... like is the word?'",
+      "rep": {
+       "covenant": 60
+      }
+     }
+    ]
+   },
+   {
+    "journal": "Tell Moshe Reed what happened.",
+    "to": "moshe_reed",
+    "done": "The wall he lives in was built carefully, over years. It will not come down because we are kind once. Go on being there.",
+    "reply": "I will.",
+    "working": "The wall he lives in was built carefully, over years. It will not come down because we are kind once. Go on being there.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 2000,
+    "vitality": 1500
+   },
+   "items": {
+    "prophetic_legs": 1
+   },
+   "rep": {
+    "covenant": 80
+   }
+  }
  }
 }

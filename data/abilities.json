@@ -45,6 +45,21 @@
   "kind": "aura",
   "text": "Your blows strike harder."
  },
+ "harmonic_accord": {
+  "name": "Harmonic Accord",
+  "skill": "resonance",
+  "level": 10,
+  "kind": "aura",
+  "text": "You are harder to strike."
+ },
+ "unbound_step": {
+  "name": "Unbound Step",
+  "skill": "resonance",
+  "level": 20,
+  "kind": "instant",
+  "cost": 10,
+  "text": "Restores all run energy."
+ },
  "sevenfold_liberation": {
   "name": "Sevenfold Liberation",
   "level": 70,

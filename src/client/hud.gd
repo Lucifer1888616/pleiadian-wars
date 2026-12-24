@@ -259,6 +259,37 @@ func toggle_map() -> void:
 	region.walk_to.connect(func(t): command.emit({"t": "walk", "x": t.x, "y": t.y}))
 	_open_info("map", view.map.def.name, region)
 
+## A manuscript, a page at a time. Visions look unlike paper.
+func show_book(id: String, page: int = 0) -> void:
+	var book: Dictionary = DB.table("books")[id]
+	page = clampi(page, 0, book.pages.size() - 1)
+	var vision: bool = book.get("vision", false)
+	var sheet := PanelContainer.new()
+	sheet.add_theme_stylebox_override("panel", style(Color("#0f2a24") if vision else PARCHMENT, GOLD, 4))
+	var col := VBoxContainer.new()
+	sheet.add_child(col)
+	var ink := Color("#d8f4e4") if vision else INK
+	col.add_child(_label(book.author, Color(ink, 0.7), 430))
+	var text := _label(book.pages[page], ink, 430)
+	text.custom_minimum_size.y = 230
+	col.add_child(text)
+	var row := HBoxContainer.new()
+	col.add_child(row)
+	var back := _button("Previous page", func(): _turn(id, page - 1))
+	back.disabled = page == 0
+	row.add_child(back)
+	var count := _label("%d of %d" % [page + 1, book.pages.size()], ink)
+	count.size_flags_horizontal = SIZE_EXPAND_FILL
+	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	row.add_child(count)
+	var on := _button("Next page", func(): _turn(id, page + 1))
+	on.disabled = page == book.pages.size() - 1
+	row.add_child(on)
+	_open_info("book:%s:%d" % [id, page], book.title, sheet)
+
+func _turn(id: String, page: int) -> void:
+	show_book.call_deferred(id, page)
+
 func show_guide(skill: String) -> void:
 	var level := Skills.level_for_xp(snapshot.you.xp[skill])
 	var scroll := ScrollContainer.new()
@@ -329,6 +360,8 @@ func apply(s: Dictionary) -> void:
 	_status.text = "HP %d/%d   Devotion %d/%d\nEnergy %d%%   Combat level %d\n%s" % [you.hp, me.get("max_hp", you.hp),
 		you.devotion, you.max_devotion, you.energy, you.level, view.map.def.name]
 	_run.text = "Run: on" if you.run else "Run: off"
+	if s.get("festival", false):
+		_status.text += "\nFestival of the Rising River"
 	var pile: Dictionary = s.get("pile", {})
 	if not pile.is_empty():
 		_status.text += "\nDropped items: %d:%02d left (%s)" % [pile.seconds / 60, pile.seconds % 60,
@@ -400,7 +433,7 @@ func _refresh_tab() -> void:
 		return
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
-		"quests": [you.quests, you.inv, you.faction], "combat": [you.stance, you.retaliate], "devotion": [you.active, you.xp.devotion],
+		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks], "combat": [you.stance, you.retaliate], "devotion": [you.active, you.xp.devotion, you.xp.resonance],
 		"sound": [audio.music_on, audio.sound_on]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
@@ -472,6 +505,15 @@ func _refresh_tab() -> void:
 					if rep >= int(step[0]):
 						rank = step[1]
 				_tab_box.add_child(_label("%s: %s (%d)" % [factions[f].name, rank, rep], Color("#d8ccae"), 200))
+			if not you.lore.is_empty():
+				_tab_box.add_child(_label("Library", GOLD))
+				for id in you.lore:
+					var key: String = id
+					var b := _button(DB.table("books")[id].title, func(): show_book(key))
+					b.clip_text = true
+					b.custom_minimum_size.x = 200
+					b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+					_tab_box.add_child(b)
 			_tab_box.add_child(_label("Journal", GOLD))
 			for id in DB.table("quests"):
 				var q: Dictionary = DB.table("quests")[id]
@@ -494,6 +536,10 @@ func _refresh_tab() -> void:
 								if held != null and held[0] == item:
 									have += held[1]
 							text += "\n%s: %d/%d" % [DB.item(item).name, mini(have, stage.bring[item]), stage.bring[item]]
+						if stage.has("visit"):
+							text += "\nSat at %d of %d" % [stage.visit.filter(func(m): return you.marks.has(m)).size(), stage.visit.size()]
+						for book in stage.get("read", []):
+							text += "\n%s %s" % ["[x]" if you.lore.has(book) else "[ ]", DB.table("books")[book].title]
 				_tab_box.add_child(_label(q.name, color, 200))
 				_tab_box.add_child(_label(text, Color("#d8ccae"), 200))
 		"sound":
@@ -509,12 +555,12 @@ func _refresh_tab() -> void:
 				func(): command.emit({"t": "retaliate", "on": not snapshot.you.retaliate})))
 			_tab_box.add_child(_label("Melee beats archery, archery beats sorcery, sorcery beats melee.", Color("#d8ccae"), 200))
 		"devotion":
-			var level := Skills.level_for_xp(you.xp.devotion)
 			var abilities := DB.table("abilities")
 			for id in abilities:
 				var a: Dictionary = abilities[id]
 				var key: String = id
-				var b := _button("%s%s (%d)" % ["> " if you.active == id else "", a.name, a.level],
+				var level := Skills.level_for_xp(you.xp[a.get("skill", "devotion")])
+				var b := _button("%s%s (%d%s)" % ["> " if you.active == id else "", a.name, a.level, " res." if a.has("skill") else ""],
 					func(): command.emit({"t": "ability", "id": key}))
 				b.tooltip_text = a.text + (" Costs %d devotion." % a.cost if a.has("cost") else " Drains devotion while held.")
 				b.disabled = level < int(a.level)
@@ -527,6 +573,8 @@ func _refresh_tab() -> void:
 func _refresh_windows() -> void:
 	var ui: Dictionary = snapshot.you.ui
 	var stamp := var_to_str(ui)
+	if ui.type != "book" and _info_key.begins_with("book:") and _ui_stamp.contains("\"book\""):
+		close_info()  # walked away from the lectern
 	if ui.type == "shop" or ui.type == "craft":
 		stamp += var_to_str(snapshot.you.inv)
 	if stamp == _ui_stamp:
@@ -535,6 +583,8 @@ func _refresh_windows() -> void:
 	_clear(_window)
 	_clear(_dialogue)
 	_dialogue.visible = ui.type == "dialogue"
+	if ui.type == "book":
+		show_book.call_deferred(ui.book)
 	_window.visible = ui.type in ["bank", "shop", "craft", "trade"]
 	if _dialogue.visible:
 		var col := VBoxContainer.new()

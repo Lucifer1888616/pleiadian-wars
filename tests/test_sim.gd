@@ -62,7 +62,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -98,7 +98,7 @@ func _data() -> void:
 			check(o.skill in skills, "object skill " + o.skill)
 	for list in DB.table("recipes").values():
 		for r in list:
-			check(r.skill in skills and items.has(r.output), "recipe " + r.name)
+			check(r.skill in skills and (r.output == "" or items.has(r.output)), "recipe " + r.name)
 			obtainable[r.output] = true
 	for n in DB.table("npcs").values():
 		for d in n.get("drops", []):
@@ -595,3 +595,82 @@ func _wire() -> void:
 	check(Net.unpack(packed[0], packed[1]) == snap, "snapshot survives compression")
 	check(Net.unpack(packed[0], Net.MAX_SNAPSHOT + 1).is_empty() and Net.unpack(packed[0], -1).is_empty(), "absurd sizes refused")
 	check(p.pos == sim.maps.greenriver.spawn, "new characters start at the spawn")
+
+func _theology() -> void:
+	var sim := Sim.new(12)
+	var p := sim.add_player(1, "Seeker")
+	var books := DB.table("books")
+	for id in books:
+		check(not books[id].pages.is_empty() and books[id].title != "", "book " + id)
+		if not books[id].get("vision", false):
+			check(DB.table("objects").has("lectern_" + id), "lectern for " + id)
+	p.map_id = "sanctuary"
+	p.pos = sim.maps.sanctuary.spawn
+	p.quests.journey = {"stage": 0, "kills": 0, "done": true}
+
+	# Reading is remembered, and a quest can ask for it.
+	talk(sim, p, "brother_ilan", ["About: What Cannot", "I'll read"])
+	sim.command(1, {"t": "interact", "kind": "npc", "id": npc_id(sim, "brother_ilan"), "action": "talk"})
+	run(sim, 30, func(): return p.ui.type == "dialogue")
+	check(not p.ui.options.any(func(o): return o.text.begins_with("Let me answer")), "not before reading")
+	use(sim, p, "lectern_two_seers")
+	check(run(sim, 80, func(): return p.ui.type == "book"), "opens the manuscript")
+	check(p.lore.has("two_seers") and p.xp.discernment == 120, "read once")
+	talk(sim, p, "brother_ilan", ["Let me answer"])
+	var covenant: int = p.faction.get("covenant", 0)
+	talk(sim, p, "brother_ilan", ["What I cannot"])
+	check(p.quests.unsayable.done and p.marks.unsayable == "apophatic" and p.faction.covenant > covenant, "the choice is remembered")
+	talk(sim, p, "keeper_ysolde", ["I answered Ilan"])
+
+	# The pilgrimage: only shrines sat at after it is asked count.
+	p.marks.shrine_wisdom = "sat"
+	talk(sim, p, "keeper_ysolde", ["About: The Pilgrimage", "I'll walk"])
+	check(not p.marks.has("shrine_wisdom") and not sim.stage_ready(p, "pilgrimage"), "starts afresh")
+	for arm in ["wisdom", "sovereignty", "compassion", "discernment", "courage", "regeneration", "liberation"]:
+		use(sim, p, "shrine_" + arm)
+		check(run(sim, 200, func(): return p.marks.has("shrine_" + arm)), "sits at " + arm)
+	talk(sim, p, "keeper_ysolde", ["Thank you"])
+	check(p.quests.pilgrimage.done and p.count("temple_guardian_body") == 1, "pilgrim's reward")
+	use(sim, p, "prayer_altar")
+	check(run(sim, 120, func(): return p.ui.type == "book") and p.ui.book == "vision_rivers", "a vision at the altar, once")
+	sim.command(1, {"t": "close"})
+	use(sim, p, "prayer_altar")
+	run(sim, 60)
+	check(p.ui.type != "book", "then ordinary prayer")
+
+	# Offerings are voluntary, and count double at the festival.
+	p.add_item("bread", 2)
+	var offer := func() -> int:
+		var before: int = p.xp.devotion
+		use(sim, p, "offering_bowl")
+		run(sim, 100, func(): return p.ui.type == "craft")
+		sim.command(1, {"t": "craft", "index": 0})
+		var held := p.count("bread")
+		run(sim, 10, func(): return p.count("bread") < held)
+		sim.command(1, {"t": "close"})
+		return p.xp.devotion - before
+	sim.tick_count = 10
+	var plain: int = offer.call()
+	sim.tick_count = Sim.FESTIVAL_FROM + 10
+	check(sim.festival() and offer.call() == plain * 2 and plain > 0, "festival doubles offerings")
+
+	# Beyond the veil waits another face of her, who does not remember.
+	use(sim, p, "veil_door")
+	run(sim, 100)
+	check(p.map_id == "sanctuary", "the veil needs study")
+	set_level(p, ["dimensional_studies"], 5)
+	use(sim, p, "veil_door")
+	check(run(sim, 120, func(): return p.map_id == "veil"), "steps through")
+	talk(sim, p, "river_lady", ["Moshe Reed serves"])
+	check("do not know the name" in p.ui.text, "a manifestation is not the whole")
+
+	# A king's counsel can be disagreed with, and nothing is forced.
+	p.map_id = "aurelheim"
+	p.pos = sim.maps.aurelheim.spawn
+	p.quests.watch_oath = {"stage": 2, "kills": 0, "done": false}
+	talk(sim, p, "sir_jacob", ["Require it"])
+	check(p.quests.watch_oath.done and p.marks.watch_oath == "compel", "every counsel completes")
+
+	var save: Dictionary = JSON.parse_string(JSON.stringify(sim.remove_player(1)))
+	var again := Sim.new(1).add_player(2, "Seeker", save)
+	check(again.lore == p.lore and again.marks == p.marks, "reading and choices are saved")

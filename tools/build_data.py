@@ -5,7 +5,9 @@
 
 Tiered equipment and quest dialogue are generated here so they stay consistent.
 """
-import json, pathlib
+import json, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from lore import BOOKS
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data"
 
@@ -248,6 +250,13 @@ ARMS = ["Wisdom", "Sovereignty", "Compassion", "Discernment", "Courage", "Regene
 for arm in ARMS:
     station(f"shrine_{arm.lower()}", f"Shrine of {arm}", "shrine", "#8dffc0", "Meditate", principle=arm)
 
+station("offering_bowl", "Offering table", "offering", "#f2c84a", "Offer at")
+for bid, b in BOOKS.items():
+    if not b.get("vision"):
+        station(f"lectern_{bid}", b["title"], "lectern", "#e8d8b0", "Read", book=bid)
+recipe_offer = [("Offer barley bread", {"bread": 1}, 60), ("Offer rivermint", {"river_herb": 2}, 90), ("Offer an old relic", {"relic": 1}, 320)]
+recipes["offering_bowl"] = [dict(name=n, skill="devotion", level=1, xp=x, inputs=i, output="", qty=0, burn=False) for n, i, x in recipe_offer]
+
 # --------------------------------------------------------------------- maps
 M = {}
 def area(mid, name, size, spawn, ground, path, edge, sky, prop, prop_color, seed, scatter, **kw):
@@ -320,7 +329,7 @@ n_["walls"] = [[8, 8, 22, 1], [8, 8, 1, 14], [29, 8, 1, 14], [8, 21, 9, 1], [22,
 build(n_, "pylon", [(7, 21), (29, 21)]); build(n_, "obelisk_tall", [(16, 26), (23, 26)])
 build(n_, "throne", [(19, 10)]); build(n_, "banner_sapphire", [(16, 10), (22, 10)])
 build(n_, "column", [(x, y) for x in (13, 25) for y in (11, 14, 17)])
-build(n_, "house", [(36, 26), (43, 26)])
+build(n_, "house", [(43, 26), (49, 26)])
 put(n_, "bank", [(34, 30)]); put(n_, "range", [(38, 38)]); put(n_, "altar", [(26, 12)])
 put(n_, "sturgeon_water", [(10, 41), (26, 41), (34, 41)]); put(n_, "trout_water", [(44, 41), (48, 41)])
 put(n_, "lore_stone", [(11, 11), (11, 15)]); put(n_, "old_ruin", [(48, 10), (52, 14), (44, 8)]); put(n_, "resonance_bloom", [(52, 52), (54, 50)])
@@ -346,6 +355,32 @@ road("aurelheim", "road_from_aurelheim", "Road to the Sanctuary", "sanctuary", [
 road("nefershal", "road_from_nefershal", "Road to the Sanctuary", "sanctuary", [51, 34], {}, 56, 34)
 road("greenriver", "abbey_stair", "Stair beneath the ruined abbey", "abbey", [22, 50], open_to("covenant"), 28, 3)
 road("abbey", "abbey_exit", "Stair to Greenriver", "greenriver", [28, 5], {}, 22, 53)
+
+# Lecterns, temples and holy places
+put(g, "lectern_hymn_rivers", [(24, 10)])
+put(s, "lectern_seven_arms", [(31, 41)]); put(s, "lectern_two_seers", [(13, 11)]); put(s, "lectern_sovereign_rule", [(36, 45)])
+put(s, "offering_bowl", [(25, 15)])
+build(s, "monastery", [(9, 8)]); build(s, "statue_small", [(9, 13)])
+put(a, "lectern_kings_charter", [(36, 12)]); put(a, "lectern_makers_made", [(24, 12)])
+build(a, "statue_small", [(34, 11)])
+put(n_, "lectern_monad_vessel", [(12, 18)]); put(n_, "lectern_logos_treatise", [(26, 18)]); put(n_, "lectern_empty_names", [(52, 8)])
+build(n_, "temple", [(36, 19)]); build(n_, "statue_small", [(36, 22)]); put(n_, "prayer_altar", [(38, 22)]); put(n_, "offering_bowl", [(34, 22)])
+put(d, "lectern_black_catechism", [(30, 10)])
+
+# Beyond the veil: another place, where the Lady does not remember the prophet.
+v = area("veil", "Between the Rivers", [32, 32], [16, 27], ["#3a4a78", "#34426c", "#415486"], "#8fd0c0", "#1c1c44", "#0c0c24", "crystal_reed", "#9df2d0", 97, 40)
+v["water"] = [[1, 15, 30, 3]]
+v["paths"] = [[15, 6, 3, 23]]
+build(v, "column", [(x, y) for x in (11, 21) for y in (6, 10)])
+put(v, "lectern_architect_note", [(22, 8)]); put(v, "resonance_bloom", [(6, 8), (8, 5), (25, 24), (27, 22)])
+folk(v, "river_lady", [(16, 7)])
+station("veil_door", "Way between the rivers", "rift", "#c49cff", "Step through", dest="veil", arrive=[16, 25], require={"skill": ["dimensional_studies", 5]})
+s["objects"].append(["veil_door", 52, 8])
+road("veil", "veil_return", "Way back to the Sanctuary", "sanctuary", [50, 10], {}, 16, 29)
+
+# People who see the Lady differently, and one who cannot leave.
+folk(s, "brother_ilan", [(11, 11)]); folk(s, "vesh", [(41, 37)])
+folk(g, "nameless_wanderer", [(36, 24)])
 
 # --------------------------------------------------------------- creatures
 N = {}
@@ -384,6 +419,11 @@ person("emerald_knight", "Emerald Knight", wears={"head": "emerald_knight_head",
 person("sapphire_guard", "Sapphire Guardian", skin="#b88058", wears={"head": "sapphire_guard_head", "body": "sapphire_guard_body", "legs": "sapphire_guard_legs", "weapon": "steel_spear"})
 person("keeper_ysolde", "Keeper Ysolde", cloth="#e9e4cf", hair="#e8e4d0", trim="#1f9a62", robe=True)
 
+person("brother_ilan", "Brother Ilan", cloth="#b8b0a0", hair="#8a8478", hood="#8a8478", robe=True)
+person("vesh", "Vesh, once of the legion", look="amphibinoid", skin="#5c7a4a", cloth="#4a4440", eyes="#ffb020")
+person("nameless_wanderer", "A nameless wanderer", cloth="#4a4a52", hair="#2a2a30", hood="#3a3a42", staff="#8a8f96")
+person("river_lady", "The Lady between the rivers", look="minhapi", skin="#0f8a55")
+
 # ------------------------------------------------------------------- shops
 SHOPS = {
     "merchant_tilda": dict(name="Tilda's stall", stock=["pickaxe", "hatchet", "fishing_net", "bread", "arrows", "sigil_stone", "bronze_shortsword",
@@ -413,6 +453,8 @@ ABILITIES = {
     "blessing_of_abundance": dict(name="Blessing of Abundance", level=20, kind="aura", text="Gathering succeeds more often."),
     "light_of_regeneration": dict(name="Light of Regeneration", level=30, kind="aura", text="Health returns quickly."),
     "radiance": dict(name="Radiance of the Divine Lady", level=45, kind="aura", text="Your blows strike harder."),
+    "harmonic_accord": dict(name="Harmonic Accord", skill="resonance", level=10, kind="aura", text="You are harder to strike."),
+    "unbound_step": dict(name="Unbound Step", skill="resonance", level=20, kind="instant", cost=10, text="Restores all run energy."),
     "sevenfold_liberation": dict(name="Sevenfold Liberation", level=70, kind="instant", cost=40, text="Restores all health and run energy."),
 }
 
@@ -427,6 +469,13 @@ def bring(journal, items, to, working, done, reply):
     return dict(journal=journal, bring=items, to=to, working=working, done=done, reply=reply)
 def speak(journal, to, done, reply, give=None):
     return dict(journal=journal, to=to, done=done, reply=reply, working=done, give=give or {})
+def visit(journal, marks, to, working, done, reply):
+    return dict(journal=journal, visit=marks, to=to, working=working, done=done, reply=reply)
+def study(journal, books, to, working, done, reply):
+    return dict(journal=journal, read=books, to=to, working=working, done=done, reply=reply)
+def choose(journal, to, ask, *choices):
+    """choices: (reply, value, answer, {faction: standing})"""
+    return dict(journal=journal, to=to, done=ask, working=ask, choices=[dict(reply=r, value=v, answer=a, rep=p) for r, v, a, p in choices])
 
 quest("stranger", "The Stranger at Greenriver", "elder_maren",
   "Goblins have grown bold since the lights appeared over the hills. And a stranger came with them, asking after shrines. Will you help us?",
@@ -496,20 +545,96 @@ quest("beneath_abbey", "Beneath the Ruined Abbey", "moshe_reed",
         "He is fallen. But ask yourself what in you wished to take his sword. A ruler outside is easier to defeat than one within.", "I'll think on it.")],
   dict(xp={"attack": 4000, "strength": 4000, "defense": 4000, "devotion": 2000}, items={"blade_open_path": 1}, rep={"covenant": 200}), requires="covenant")
 
+quest("pilgrimage", "The Pilgrimage of Seven Arms", "keeper_ysolde",
+  "I have spoken with her. You need not believe that. Walk the seven shrines and sit at each, and see what you find.",
+  "I'll walk them.",
+  [visit("Meditate at each of the seven shrines in the Sanctuary.", [f"shrine_{a.lower()}" for a in ARMS], "keeper_ysolde",
+        "Seven shrines ring the garden. Sit at each; hurry at none.",
+        "You sat at all seven. Wear this, if you would guard what you found. Then go and pray at the altar.", "Thank you.")],
+  dict(xp={"devotion": 1500, "contemplation": 1200}, items={"temple_guardian_head": 1, "temple_guardian_body": 1, "temple_guardian_legs": 1}, rep={"covenant": 100}), requires="journey")
+quest("unsayable", "What Cannot Be Said", "brother_ilan",
+  "Ysolde will tell you the Lady is a someone. I will tell you I cannot say what she is. Read the record of our quarrel before you pick a side.",
+  "I'll read it.",
+  [study("Read the record of the two keepers on the lectern beside Brother Ilan.", ["two_seers"], "brother_ilan",
+        "The lectern is just there. Read all of it.", "You read it. So: when you say 'Min-Hapi', what do you mean?", "Let me answer."),
+   choose("Tell Brother Ilan what you mean by her name.", "brother_ilan", "There is no wrong answer here, and no last one.",
+        ("Someone I may love, and who may answer.", "theist", "Then love well, and let her surprise you. Ysolde will be pleased.", {"covenant": 40}),
+        ("What I cannot put into words.", "apophatic", "Then you will find the words useful all the same. Sweep with me some morning.", {"covenant": 40}),
+        ("Both. Neither settles it.", "both", "A person may be real and still exceed your account of them. You are one.", {"covenant": 40}),
+        ("I honour the custom, not the goddess.", "none", "Said honestly. That is more than some who kneel. The bread is for you too.", {"free_merchants": 40}))],
+  dict(xp={"contemplation": 1800, "discernment": 900}, items={"seven_amulet": 1}), requires="journey")
+quest("gods_born", "The Gods Who Were Born", "master_sean",
+  "A preacher in my market says the Lady made all worlds from nothing, and that doubt is treason. I would rather answer him with evidence than with guards.",
+  "I'll look.",
+  [study("Read 'The Makers Who Were Made' (northern ruins of Aurelheim), 'Against Making a Throne of Emptiness' (Nefershal) and the Architect's note beyond the veil, entered from the rift in the Sanctuary.",
+        ["makers_made", "empty_names", "architect_note"], "master_sean",
+        "Three texts. The third lies beyond the veil; study the rift in the Sanctuary until it will admit you.",
+        "Makers with makers, and an Architect who tested the Lady and was tested. What do I tell my preacher's flock?", "Here is my counsel."),
+   choose("Counsel Master Sean.", "master_sean", "What shall the crown say?",
+        ("A god need not be first to be worthy of devotion.", "regression", "That takes nothing from anyone's prayer. I will have it read aloud, and let him reply.", {"sapphire_crown": 60}),
+        ("Say nothing. Let them argue freely.", "silence", "A crown that stays out of it. Harder than it sounds. So be it.", {"sapphire_crown": 60}),
+        ("Show that we cannot know whether there is a first.", "open", "An honest 'we do not know', from a throne. The scholars will faint.", {"sapphire_crown": 60}))],
+  dict(xp={"dimensional_studies": 2500, "archaeology": 1500, "discernment": 1500}, items={"copper_coin": 800}), requires="sapphire_throne")
+quest("watch_oath", "The Oath of the Watch", "sir_jacob",
+  "I mean to have every knight swear to Min-Hapi before taking a post. A sworn guard does not break. Hear my captain and my brother king, then tell me I am wrong.",
+  "I'll hear them.",
+  [speak("Ask Captain Aldric what the knights would say.", "captain_aldric",
+        "Half would swear gladly. Owain holds to his father's gods and is the best spear I have. Will I lose him, or will he lie?", "I'll carry that."),
+   speak("Hear Master Sean's counsel.", "master_sean",
+        "An oath extracted is a wall with a door in it. But your brother king has lost soldiers, and fear has reasons. Do not mock his.", "Thank you."),
+   choose("Return to Sir Jacob with your counsel.", "sir_jacob", "Well. What should the Watch swear?",
+        ("To protect the people. The Lady only if they wish.", "people", "To the people. Owain can swear that with his whole heart. So can I.", {"emerald_crown": 80, "covenant": 40}),
+        ("Nothing. Judge them by how they stand watch.", "deeds", "No oath at all. My father would have shouted. I will try it for a year.", {"emerald_crown": 80}),
+        ("Require it. The kingdom must be one.", "compel", "I will. And I hear how that sounds, from a man who fights the black stone.", {"emerald_crown": 120}))],
+  dict(xp={"defense": 2000, "discernment": 800}, items={"emerald_knight_head": 1}), requires="emerald_king")
+quest("prison", "A Prison Without Walls", "moshe_reed",
+  "We brought a legionary out of the crypt road. No door is shut on him. He has not moved from where he was set down. I could order him to; that is the trouble.",
+  "I'll go to him.",
+  [choose("Speak with Vesh, east of the statue court.", "vesh", "He speaks without looking up. 'State the order.'",
+        ("Get up. You're free. That's an order.", "order", "He stands at once, to perfect attention, and waits for the next one.", {}),
+        ("Sit beside him and say nothing for a while.", "sit", "Long after, he says: 'No one has given me one.' And, later: 'My legs hurt.' He shifts them.", {"covenant": 60}),
+        ("What would you like to do?", "ask", "'That is not a category.' He is silent. Then: 'There was water, where I was hatched. I would... like is the word?'", {"covenant": 60})),
+   speak("Tell Moshe Reed what happened.", "moshe_reed",
+        "The wall he lives in was built carefully, over years. It will not come down because we are kind once. Go on being there.", "I will.")],
+  dict(xp={"contemplation": 2000, "vitality": 1500}, items={"prophetic_legs": 1}, rep={"covenant": 80}), requires="covenant")
+
 HELLO = {
  "elder_maren": "Greenriver is small, and it is ours.", "pilgrim_anwe": "Walk gently. The stones remember.",
  "smith_bram": "Ore to the furnace, bar to the anvil. That's the whole of my philosophy.", "merchant_tilda": "Copper's copper. What'll it be?",
  "moshe_reed": "Sit, if you like. What I see is partial. What you see is partial. Let us compare.",
  "sir_jacob": "Courage without restraint is only noise.", "master_sean": "A kingdom is what it chooses to remember.",
  "captain_aldric": "The Crown arms those who stand for it.", "scholar_nefret": "Mind the scrolls.",
- "emerald_knight": "The King's peace be on you.", "sapphire_guard": "The river watches.", "keeper_ysolde": "A mastery cape is given to those who reach the ninety-ninth level of a craft.",
+ "emerald_knight": "The King's peace be on you.", "sapphire_guard": "The river watches.", "keeper_ysolde": "She is near, or I am much mistaken. I do not think I am.",
+ "brother_ilan": "Mind the broom.", "vesh": "Awaiting instruction.", "nameless_wanderer": "No name today, thank you.",
+ "river_lady": "You have come a long way to stand in the water.",
 }
+marked = lambda q, v: {"mark": [q, v]}
 TOPICS = {
- "moshe_reed": [("Who is Min-Hapi?", "Call her a goddess, or the Logos showing a face, or a presence no thought exhausts. I serve her. I do not claim to contain her. She did not make all that is."),
+ "keeper_ysolde": [("Do you truly speak with her?", "I do, as I speak with you: partly, and sometimes wrongly. She has a mind of her own. I do not need her to be everything for her to be someone."),
+                   ("I answered Ilan that she cannot be said.", "And yet he talks of her all day. We have shared a roof for twenty years. Neither of us has to leave.", marked("unsayable", "apophatic"))],
+ "brother_ilan": [("Is she there at all?", "Something is honoured here. Whether 'there' and 'is' are the right words for it, I decline to say, and I decline to say it is nothing.")],
+ "nameless_wanderer": [("Do you follow the Lady?", "I follow the road. I have sat with her people and with those who have other gods, or none. The good ones share food."),
+                       ("What do you make of this world?", "Built, I'm told. So is a house. People are born in it just the same.")],
+ "vesh": [("Are you well?", "That is not a report I know how to give.", {"quest": "prison", "stage": "new"}),
+          ("How are your legs?", "Better. I walked to the pool. No one had told me to.", marked("prison", "sit")),
+          ("Did you find your water?", "A small one. It will do to begin with.", marked("prison", "ask")),
+          ("At ease, Vesh.", "He does not know what ease is, but he is trying to obey it. You see the difficulty.", marked("prison", "order"))],
+ "river_lady": [("Moshe Reed serves you.", "Does he? I do not know the name. Perhaps he serves me elsewhere, as I am there. I will not pretend to remember what another face of me has heard."),
+                ("Did you make this world?", "I did not. I came, or arose, or was called; which of those is true of me here I am still finding out. Who made the ones who made it, I do not know either."),
+                ("What are you?", "What has washed hands in this water. Past that, any word you give me will be some of it."),
+                ("What should I do?", "What would you do if I said nothing? Begin with that, and look at it closely.")],
+ "moshe_reed": [("The order worked on Vesh. Instantly.", "It did. That should frighten us more than if it had failed.", marked("prison", "order")),
+                ("Jacob will require the oath.", "He rules Aurelheim; I do not. I have told him it troubles me. A forced devotion is not one.", marked("watch_oath", "compel")),
+                ("What is the Monad–Logos Framework?", "A way of looking: centres of experience, and the order by which they meet. Both depend on conditions. It is a lamp, and you should be suspicious of anyone who worships the lamp, me included."),
+                ("Who is Min-Hapi?", "Call her a goddess, or the Logos showing a face, or a presence no thought exhausts. I serve her. I do not claim to contain her. She did not make all that is."),
                 ("What are the seven arms?", "Wisdom, Sovereignty, Compassion, Discernment, Courage, Regeneration, Liberation. Their shrines ring this garden. Keep what helps you; no one must kneel."),
                 ("Is this world all there is?", "I have dreamed of a sky behind the sky. I do not yet know what to make of it, and I distrust anyone who says they do.")],
- "sir_jacob": [("Tell me of Aurelheim.", "Castles, fields, forges, and knights who answer to law before they answer to me.")],
- "master_sean": [("Tell me of Nefershal.", "Libraries, temples, the river, and smiths who read. Alliance with the north is partnership, not surrender.")],
+ "sir_jacob": [("Why do you follow her?", "My daughter was sick and I prayed. She lived. Ilan would say I cannot know why. He may be right. I still owe."),
+               ("When is it right to fight?", "When someone stands behind you. The man in front of you was made what he is; strike to stop him, and stop when he stops."),
+               ("Tell me of Aurelheim.", "Castles, fields, forges, and knights who answer to law before they answer to me.")],
+ "master_sean": [("Why do you follow her?", "Because she has never once asked me to stop asking. I have not decided what she is. Devotion need not wait for that."),
+                 ("Can a kingdom be free?", "Freer. Then less free, if we stop attending. Overthrowing a tyrant is a day's work beside not becoming him."),
+                 ("Tell me of Nefershal.", "Libraries, temples, the river, and smiths who read. Alliance with the north is partnership, not surrender.")],
  "elder_maren": [("Where can I find things here?", "Oaks and ore to the west and north-west, trout in the river, fields to the south. The strongbox keeps what you leave in it.")],
 }
 
@@ -529,9 +654,18 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
                 continue
             here = {"quest": qid, "stage": i}
             do = [["advance", qid]]
-            nodes[f"{qid}_{i}"] = dict(text=st["done"], options=[o(st["reply"], do=do), o("Not yet.")])
+            if "choices" in st:
+                picks = []
+                for c in st["choices"]:
+                    node = f"{qid}_{i}_{c['value']}"
+                    nodes[node] = dict(text=c["answer"], options=[bye])
+                    acts = [["mark", qid, c["value"]]] + [["rep", f, a] for f, a in c["rep"].items()] + [["advance", qid]]
+                    picks.append(o(c["reply"], node, do=acts))
+                nodes[f"{qid}_{i}"] = dict(text=st["done"], options=picks + [o("Not yet.")])
+            else:
+                nodes[f"{qid}_{i}"] = dict(text=st["done"], options=[o(st["reply"], do=do), o("Not yet.")])
             entry.append({"if": dict(here, ready=True), "node": f"{qid}_{i}"})
-            if "kill" in st or "bring" in st:
+            if any(k in st for k in ("kill", "bring", "visit", "read")):
                 nodes[f"{qid}_{i}_wait"] = dict(text=st["working"], options=[bye])
                 entry.append({"if": here, "node": f"{qid}_{i}_wait"})
         if q["giver"] == npc:
@@ -539,9 +673,9 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
             nodes[f"offer_{qid}"] = dict(text=q["offer"], options=[o(q["accept"], do=[["start_quest", qid]]), o("Not now.")])
             offers.append(o(f"About: {q['name']}", f"offer_{qid}", {"all": conds}))
     options = list(offers)
-    for n, (ask, answer) in enumerate(TOPICS.get(npc, [])):
-        nodes[f"topic_{n}"] = dict(text=answer, options=[o("Something else.", "hello"), bye])
-        options.append(o(ask, f"topic_{n}"))
+    for n, topic in enumerate(TOPICS.get(npc, [])):
+        nodes[f"topic_{n}"] = dict(text=topic[1], options=[o("Something else.", "hello"), bye])
+        options.append(o(topic[0], f"topic_{n}", topic[2] if len(topic) > 2 else None))
     if npc in SHOPS:
         options.append(o(SHOP_LINE[npc], do=[["shop", npc]]))
     nodes["hello"] = dict(text=HELLO[npc], options=options + [bye])
@@ -552,7 +686,7 @@ def dump(name, data):
     (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")
 
 for name, data in [("skills", SKILLS), ("items", I), ("objects", O), ("recipes", recipes), ("maps", M), ("npcs", N),
-                   ("shops", SHOPS), ("factions", FACTIONS), ("abilities", ABILITIES), ("quests", Q), ("dialogues", D)]:
+                   ("shops", SHOPS), ("books", BOOKS), ("factions", FACTIONS), ("abilities", ABILITIES), ("quests", Q), ("dialogues", D)]:
     dump(name, data)
 print(f"{len(I)} items, {sum(map(len, recipes.values()))} recipes, {len(M)} regions, {len(Q)} quests, {len(ALL_SKILLS)} skills")
 
@@ -586,3 +720,8 @@ for k, q in Q.items():
     out.append("- Reward: " + "; ".join([f"{title(a)} {b} xp" for a, b in r["xp"].items()] + [f"{I[a]['name']} x{b}" for a, b in r["items"].items()]
                + [f"{FACTIONS[a]['name']} +{b}" for a, b in r.get("rep", {}).items()]) + "\n")
 (DOCS / "QUEST_DATABASE.md").write_text("\n".join(out))
+
+texts = [HEAD + "# Sacred texts\n\nThe books readable in the game. Edit `tools/lore.py`.\n"]
+for b in BOOKS.values():
+    texts.append(f"## {b['title']}\n\n*{b['author']}*\n\n" + "\n\n".join(page.replace("\n", "  \n") for page in b["pages"]) + "\n")
+(DOCS / "SACRED_TEXTS.md").write_text("\n".join(texts))

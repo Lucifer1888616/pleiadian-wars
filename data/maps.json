@@ -356,6 +356,11 @@
     "abbey_stair",
     28,
     3
+   ],
+   [
+    "lectern_hymn_rivers",
+    24,
+    10
    ]
   ],
   "npcs": [
@@ -418,6 +423,11 @@
     "cultist_scout",
     32,
     52
+   ],
+   [
+    "nameless_wanderer",
+    36,
+    24
    ]
   ]
  },
@@ -561,6 +571,16 @@
     "banner_emerald",
     30,
     44
+   ],
+   [
+    "monastery",
+    9,
+    8
+   ],
+   [
+    "statue_small",
+    9,
+    13
    ]
   ],
   "objects": [
@@ -658,6 +678,31 @@
     "road_nefershal",
     53,
     34
+   ],
+   [
+    "lectern_seven_arms",
+    31,
+    41
+   ],
+   [
+    "lectern_two_seers",
+    13,
+    11
+   ],
+   [
+    "lectern_sovereign_rule",
+    36,
+    45
+   ],
+   [
+    "offering_bowl",
+    25,
+    15
+   ],
+   [
+    "veil_door",
+    52,
+    8
    ]
   ],
   "npcs": [
@@ -670,6 +715,16 @@
     "keeper_ysolde",
     25,
     38
+   ],
+   [
+    "brother_ilan",
+    11,
+    11
+   ],
+   [
+    "vesh",
+    41,
+    37
    ]
   ]
  },
@@ -802,6 +857,11 @@
     "house",
     14,
     27
+   ],
+   [
+    "statue_small",
+    34,
+    11
    ]
   ],
   "objects": [
@@ -969,6 +1029,16 @@
     "road_from_aurelheim",
     2,
     34
+   ],
+   [
+    "lectern_kings_charter",
+    36,
+    12
+   ],
+   [
+    "lectern_makers_made",
+    24,
+    12
    ]
   ],
   "npcs": [
@@ -1169,13 +1239,23 @@
    ],
    [
     "house",
-    36,
+    43,
     26
    ],
    [
     "house",
-    43,
+    49,
     26
+   ],
+   [
+    "temple",
+    36,
+    19
+   ],
+   [
+    "statue_small",
+    36,
+    22
    ]
   ],
   "objects": [
@@ -1258,6 +1338,31 @@
     "road_from_nefershal",
     56,
     34
+   ],
+   [
+    "lectern_monad_vessel",
+    12,
+    18
+   ],
+   [
+    "lectern_logos_treatise",
+    26,
+    18
+   ],
+   [
+    "lectern_empty_names",
+    52,
+    8
+   ],
+   [
+    "prayer_altar",
+    38,
+    22
+   ],
+   [
+    "offering_bowl",
+    34,
+    22
    ]
   ],
   "npcs": [
@@ -1446,6 +1551,11 @@
     "abbey_exit",
     22,
     53
+   ],
+   [
+    "lectern_black_catechism",
+    30,
+    10
    ]
   ],
   "npcs": [
@@ -1487,6 +1597,107 @@
    [
     "black_knight",
     22,
+    7
+   ]
+  ]
+ },
+ "veil": {
+  "name": "Between the Rivers",
+  "size": [
+   32,
+   32
+  ],
+  "spawn": [
+   16,
+   27
+  ],
+  "ground": [
+   "#3a4a78",
+   "#34426c",
+   "#415486"
+  ],
+  "path": "#8fd0c0",
+  "edge": "#1c1c44",
+  "sky": "#0c0c24",
+  "prop": "crystal_reed",
+  "prop_color": "#9df2d0",
+  "seed": 97,
+  "scatter": 40,
+  "water": [
+   [
+    1,
+    15,
+    30,
+    3
+   ]
+  ],
+  "walls": [],
+  "paths": [
+   [
+    15,
+    6,
+    3,
+    23
+   ]
+  ],
+  "structures": [
+   [
+    "column",
+    11,
+    6
+   ],
+   [
+    "column",
+    11,
+    10
+   ],
+   [
+    "column",
+    21,
+    6
+   ],
+   [
+    "column",
+    21,
+    10
+   ]
+  ],
+  "objects": [
+   [
+    "lectern_architect_note",
+    22,
+    8
+   ],
+   [
+    "resonance_bloom",
+    6,
+    8
+   ],
+   [
+    "resonance_bloom",
+    8,
+    5
+   ],
+   [
+    "resonance_bloom",
+    25,
+    24
+   ],
+   [
+    "resonance_bloom",
+    27,
+    22
+   ],
+   [
+    "veil_return",
+    16,
+    29
+   ]
+  ],
+  "npcs": [
+   [
+    "river_lady",
+    16,
     7
    ]
   ]

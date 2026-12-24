@@ -561,6 +561,21 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 			b.frustum(Vector3.ZERO, 0.46, 0.4, 0.14, 7, stone.lightened(0.35))
 			b.frustum(Vector3(0, 0.14, 0), 0.16, 0.1, 0.7, 7, Color("#eae4d0"))
 			b.emblem(Vector3(0, 1.08, 0), 0.24, color)
+		"lectern":
+			b.frustum(Vector3.ZERO, 0.28, 0.22, 0.1, 6, stone)
+			b.box(Vector3(0, 0.42, 0), Vector3(0.14, 0.66, 0.14), wood)
+			b.box(Vector3(0, 0.8, 0), Vector3(0.6, 0.07, 0.42), wood.darkened(0.2))
+			for x in [-0.14, 0.14]:
+				b.box(Vector3(x, 0.855, 0), Vector3(0.26, 0.04, 0.34), color)
+				for i in 3:
+					b.box(Vector3(x, 0.878, -0.09 + i * 0.09), Vector3(0.19, 0.008, 0.025), Color("#4a3a2a"))
+		"offering":
+			b.box(Vector3(0, 0.45, 0), Vector3(0.9, 0.08, 0.55), wood)
+			for x in [-0.36, 0.36]:
+				b.box(Vector3(x, 0.21, 0), Vector3(0.1, 0.42, 0.4), wood.darkened(0.25))
+			b.box(Vector3(0, 0.5, 0), Vector3(0.94, 0.015, 0.3), Color("#1f8a5e"))
+			b.frustum(Vector3(-0.22, 0.5, 0), 0.1, 0.16, 0.08, 8, color)
+			b.frustum(Vector3(0.2, 0.5, 0.05), 0.09, 0.06, 0.12, 6, Color("#d8a060"))
 		"waypost":
 			for x in [-0.55, 0.55]:
 				b.box(Vector3(x, 0.75, 0), Vector3(0.18, 1.5, 0.18), wood)
@@ -636,6 +651,28 @@ static func structure(b: Builder, kind: String, at: Vector3) -> void:
 			else:
 				for i in 3:
 					b.box(at + Vector3(sin(i * 2.0) * 0.07, 1.4 + i * 0.22, 0.08), Vector3(0.36, 0.08, 0.02), Color("#f2c84a"))
+		"temple":
+			# A back wall, a colonnade and a lintel: open in front, so it can be seen into.
+			var sand := Color("#e4d4a8")
+			b.box(at + Vector3(0, 0.12, 0.5), Vector3(7.0, 0.24, 2.0), sand.darkened(0.15))
+			b.box(at + Vector3(0, 1.5, 0), Vector3(6.8, 2.8, 0.5), sand)
+			for i in 6:
+				var x := -3.0 + i * 1.2
+				b.frustum(at + Vector3(x, 0.24, 0.9), 0.22, 0.18, 2.3, 8, sand.lightened(0.1))
+				b.frustum(at + Vector3(x, 2.54, 0.9), 0.2, 0.32, 0.22, 8, Color("#2f9a6a"))
+			b.box(at + Vector3(0, 2.95, 0.6), Vector3(7.0, 0.3, 1.1), sand)
+			b.box(at + Vector3(0, 2.95, 1.17), Vector3(7.0, 0.1, 0.03), Color("#2257b8"))
+			b.emblem(at + Vector3(0, 3.55, 1.0), 0.42, Color("#f2c84a"))
+		"monastery":
+			var plaster := Color("#d8d0bc")
+			b.box(at + Vector3(0, 0.95, 0), Vector3(4.8, 1.9, 2.7), plaster)
+			b.frustum(at + Vector3(0, 1.9, 0), 3.5, 0.3, 1.1, 4, Color("#2a6a5a"), PI / 4.0, 0.6)
+			for x in [-1.6, 0.0, 1.6]:
+				b.box(at + Vector3(x, 0.62, 1.37), Vector3(0.62, 1.2, 0.05), Color("#2a2420"))
+				b.frustum(at + Vector3(x, 1.22, 1.36), 0.36, 0.0, 0.3, 4, Color("#2a2420"), 0.0, 0.1)
+			b.box(at + Vector3(2.0, 2.3, 0), Vector3(0.8, 1.6, 0.8), plaster.darkened(0.08))
+			b.frustum(at + Vector3(2.0, 3.1, 0), 0.7, 0.0, 0.8, 4, Color("#2a6a5a"), PI / 4.0)
+			b.emblem(at + Vector3(2.0, 2.6, 0.43), 0.24, Color("#f2c84a"))
 		"throne":
 			var gold := Color("#d8a83a")
 			b.box(at + Vector3(0, 0.1, 0), Vector3(1.5, 0.2, 1.3), stone)
@@ -691,6 +728,10 @@ static func prop(b: Builder, model: String, at: Vector3, color: Color, rng: Rand
 				var side := Vector3(-sin(a), 0, cos(a)) * 0.14 * s
 				b.tri(top + side, top - side, top + tip, color, top + Vector3(0, -1, 0))
 				b.tri(top + side, top + tip, top + Vector3(0, 0.12, 0), color.lightened(0.1), top + Vector3(0, -1, 0))
+		"crystal_reed":
+			for i in 4:
+				var off := Vector3(rng.randf_range(-0.3, 0.3), 0, rng.randf_range(-0.3, 0.3))
+				b.frustum(at + off, 0.05 * s, 0.0, rng.randf_range(0.5, 1.3) * s, 4, color.lightened(i * 0.08), turn)
 		"bones":
 			b.box(at + Vector3(0, 0.05, 0), Vector3(0.5 * s, 0.07, 0.08), color.darkened(0.15))
 			b.box(at + Vector3(0.1, 0.1, 0.12), Vector3(0.14 * s, 0.14 * s, 0.14 * s), color)

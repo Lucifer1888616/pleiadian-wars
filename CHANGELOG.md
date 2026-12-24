@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3: Min-Hapiism
+
+- Eleven readable manuscripts, a library, and one vision.
+- Five quests with remembered choices, including a pilgrimage.
+- Temple, monastery, small statues; Between the Rivers beyond the veil.
+- Offerings, the Festival of the Rising River, two resonance powers.
+- Temple Guardian armour obtainable. Protocol 5.
+
 ## 0.2: Kingdoms of Min-Hapi
 
 The science-fiction world is replaced by a medieval one in the same universe.

@@ -33,9 +33,32 @@ Invented while building the game, and open to change:
 - The abbey's position north of Greenriver.
 - Every line of dialogue and quest text.
 
-## Sources not available when this was written
+## Theological framework (added by the author, after the slice was begun)
+
+`MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and
+`ANATMANIC_DIVINE_REGRESSION.md` record it. Treat it as canon for this game.
+
+## Reconciliation with the books
+
+The framework agrees with the books on conditioned gods, no first creator, the
+Monad without an eternal self, emptiness without nihilism, and the refusal of
+permanent utopias. These points needed a decision:
+
+| Point | Books | Framework | Handling in the game |
+| --- | --- | --- | --- |
+| Ultimate mystery | The Unknowable Mystery is distinct from any particular deity (App. A) | Min-Hapi's ultimate nature cannot be exhausted | Her nature is beyond description; she is not equated with the Mystery |
+| The Cube's principles | Six: Authority, Hierarchy, Conquest, Assimilation, Sacrifice, Perpetuity | Seven descriptions; no Sacrifice, adds exploitation and forced obedience | The Cube's own catechism uses the six; comparisons use the descriptions |
+| Who developed the Framework | Its ideas are already taught by the Pleiadians (Way of the Logos) | Developed by Moshe Reed | Reed *articulates* it in Amenthara; whether he received, rediscovered or made it stays open |
+| "Seven principles" | Seven Principles of Sovereignty (App. F.2) | Seven principles of the arms | Kept as two different lists; the former is a manuscript of its own |
+| Nameless Wanderer | One particular ancient being | The brief lists a "Nameless Wanderers" faction | The game's wanderer is an unnamed traveller, not the being of the books |
+
+No direct contradiction was found in the passages checked. The three volumes were
+searched by term and read in the relevant chapters, **not** cover to cover, so
+this is not a full audit.
+
+## Sources still not available
 
 The Monad–Logos Framework (Volumes I–IV), *Anātmanic Divine Regression*, *The
-Commons of the Logos*, *The Middle Way of Moshe Reed* and the teachings of
-Min-Hapiism were not in the project. Nothing here claims to represent them.
-Review the theology and dialogue against them.
+Commons of the Logos*, *The Middle Way of Moshe Reed* and the other teachings of
+Min-Hapiism. The books in the game are new writing, not quotations from them.
+Review it against them.

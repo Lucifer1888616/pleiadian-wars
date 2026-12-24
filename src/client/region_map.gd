@@ -26,10 +26,10 @@ func labels() -> Array:
 	var out: Array = []
 	for obj in map.objects:
 		var def: Dictionary = DB.table("objects")[obj.type]
-		var kind: String = "shrine" if def.has("principle") else obj.type
+		var kind: String = "shrine" if def.has("principle") else ("book" if def.has("book") else obj.type)
 		if not seen.has(kind):
 			seen[kind] = true
-			out.append(["Shrines of the Seven Arms" if kind == "shrine" else def.name, obj.pos, Color.WHITE])
+			out.append([{"shrine": "Shrines of the Seven Arms", "book": "Manuscript"}.get(kind, def.name), obj.pos, Color.WHITE])
 	for s in map.structures:
 		if s.type == "minhapi_statue":
 			out.append(["Statue of Min-Hapi", s.pos, Color("#8dffc0")])

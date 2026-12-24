@@ -504,6 +504,14 @@
     "node": "beneath_abbey_0_wait"
    },
    {
+    "if": {
+     "quest": "prison",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "prison_1"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -643,8 +651,42 @@
      }
     ]
    },
+   "prison_1": {
+    "text": "The wall he lives in was built carefully, over years. It will not come down because we are kind once. Go on being there.",
+    "options": [
+     {
+      "text": "I will.",
+      "do": [
+       [
+        "advance",
+        "prison"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_prison": {
+    "text": "We brought a legionary out of the crypt road. No door is shut on him. He has not moved from where he was set down. I could order him to; that is the trouble.",
+    "options": [
+     {
+      "text": "I'll go to him.",
+      "do": [
+       [
+        "start_quest",
+        "prison"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
-    "text": "Call her a goddess, or the Logos showing a face, or a presence no thought exhausts. I serve her. I do not claim to contain her. She did not make all that is.",
+    "text": "It did. That should frighten us more than if it had failed.",
     "options": [
      {
       "text": "Something else.",
@@ -656,7 +698,7 @@
     ]
    },
    "topic_1": {
-    "text": "Wisdom, Sovereignty, Compassion, Discernment, Courage, Regeneration, Liberation. Their shrines ring this garden. Keep what helps you; no one must kneel.",
+    "text": "He rules Aurelheim; I do not. I have told him it troubles me. A forced devotion is not one.",
     "options": [
      {
       "text": "Something else.",
@@ -668,6 +710,42 @@
     ]
    },
    "topic_2": {
+    "text": "A way of looking: centres of experience, and the order by which they meet. Both depend on conditions. It is a lamp, and you should be suspicious of anyone who worships the lamp, me included.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_3": {
+    "text": "Call her a goddess, or the Logos showing a face, or a presence no thought exhausts. I serve her. I do not claim to contain her. She did not make all that is.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_4": {
+    "text": "Wisdom, Sovereignty, Compassion, Discernment, Courage, Regeneration, Liberation. Their shrines ring this garden. Keep what helps you; no one must kneel.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_5": {
     "text": "I have dreamed of a sky behind the sky. I do not yet know what to make of it, and I distrust anyone who says they do.",
     "options": [
      {
@@ -747,16 +825,56 @@
       }
      },
      {
+      "text": "About: A Prison Without Walls",
+      "goto": "offer_prison",
+      "if": {
+       "all": [
+        {
+         "quest": "prison",
+         "stage": "new"
+        },
+        {
+         "quest": "covenant",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "The order worked on Vesh. Instantly.",
+      "goto": "topic_0",
+      "if": {
+       "mark": [
+        "prison",
+        "order"
+       ]
+      }
+     },
+     {
+      "text": "Jacob will require the oath.",
+      "goto": "topic_1",
+      "if": {
+       "mark": [
+        "watch_oath",
+        "compel"
+       ]
+      }
+     },
+     {
+      "text": "What is the Monad\u2013Logos Framework?",
+      "goto": "topic_2"
+     },
+     {
       "text": "Who is Min-Hapi?",
-      "goto": "topic_0"
+      "goto": "topic_3"
      },
      {
       "text": "What are the seven arms?",
-      "goto": "topic_1"
+      "goto": "topic_4"
      },
      {
       "text": "Is this world all there is?",
-      "goto": "topic_2"
+      "goto": "topic_5"
      },
      {
       "text": "Farewell."
@@ -789,6 +907,14 @@
      "stage": 1
     },
     "node": "emerald_king_1_wait"
+   },
+   {
+    "if": {
+     "quest": "watch_oath",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "watch_oath_2"
    },
    {
     "node": "hello"
@@ -837,7 +963,145 @@
      }
     ]
    },
+   "watch_oath_2_people": {
+    "text": "To the people. Owain can swear that with his whole heart. So can I.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "watch_oath_2_deeds": {
+    "text": "No oath at all. My father would have shouted. I will try it for a year.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "watch_oath_2_compel": {
+    "text": "I will. And I hear how that sounds, from a man who fights the black stone.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "watch_oath_2": {
+    "text": "Well. What should the Watch swear?",
+    "options": [
+     {
+      "text": "To protect the people. The Lady only if they wish.",
+      "goto": "watch_oath_2_people",
+      "do": [
+       [
+        "mark",
+        "watch_oath",
+        "people"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        80
+       ],
+       [
+        "rep",
+        "covenant",
+        40
+       ],
+       [
+        "advance",
+        "watch_oath"
+       ]
+      ]
+     },
+     {
+      "text": "Nothing. Judge them by how they stand watch.",
+      "goto": "watch_oath_2_deeds",
+      "do": [
+       [
+        "mark",
+        "watch_oath",
+        "deeds"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        80
+       ],
+       [
+        "advance",
+        "watch_oath"
+       ]
+      ]
+     },
+     {
+      "text": "Require it. The kingdom must be one.",
+      "goto": "watch_oath_2_compel",
+      "do": [
+       [
+        "mark",
+        "watch_oath",
+        "compel"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        120
+       ],
+       [
+        "advance",
+        "watch_oath"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_watch_oath": {
+    "text": "I mean to have every knight swear to Min-Hapi before taking a post. A sworn guard does not break. Hear my captain and my brother king, then tell me I am wrong.",
+    "options": [
+     {
+      "text": "I'll hear them.",
+      "do": [
+       [
+        "start_quest",
+        "watch_oath"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
+    "text": "My daughter was sick and I prayed. She lived. Ilan would say I cannot know why. He may be right. I still owe.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "When someone stands behind you. The man in front of you was made what he is; strike to stop him, and stop when he stops.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_2": {
     "text": "Castles, fields, forges, and knights who answer to law before they answer to me.",
     "options": [
      {
@@ -853,8 +1117,32 @@
     "text": "Courage without restraint is only noise.",
     "options": [
      {
-      "text": "Tell me of Aurelheim.",
+      "text": "About: The Oath of the Watch",
+      "goto": "offer_watch_oath",
+      "if": {
+       "all": [
+        {
+         "quest": "watch_oath",
+         "stage": "new"
+        },
+        {
+         "quest": "emerald_king",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Why do you follow her?",
       "goto": "topic_0"
+     },
+     {
+      "text": "When is it right to fight?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Tell me of Aurelheim.",
+      "goto": "topic_2"
      },
      {
       "text": "Farewell."
@@ -887,6 +1175,37 @@
      "stage": 1
     },
     "node": "sapphire_throne_1_wait"
+   },
+   {
+    "if": {
+     "quest": "gods_born",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "gods_born_0"
+   },
+   {
+    "if": {
+     "quest": "gods_born",
+     "stage": 0
+    },
+    "node": "gods_born_0_wait"
+   },
+   {
+    "if": {
+     "quest": "gods_born",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "gods_born_1"
+   },
+   {
+    "if": {
+     "quest": "watch_oath",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "watch_oath_1"
    },
    {
     "node": "hello"
@@ -935,7 +1254,182 @@
      }
     ]
    },
+   "gods_born_0": {
+    "text": "Makers with makers, and an Architect who tested the Lady and was tested. What do I tell my preacher's flock?",
+    "options": [
+     {
+      "text": "Here is my counsel.",
+      "do": [
+       [
+        "advance",
+        "gods_born"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "gods_born_0_wait": {
+    "text": "Three texts. The third lies beyond the veil; study the rift in the Sanctuary until it will admit you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "gods_born_1_regression": {
+    "text": "That takes nothing from anyone's prayer. I will have it read aloud, and let him reply.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "gods_born_1_silence": {
+    "text": "A crown that stays out of it. Harder than it sounds. So be it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "gods_born_1_open": {
+    "text": "An honest 'we do not know', from a throne. The scholars will faint.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "gods_born_1": {
+    "text": "What shall the crown say?",
+    "options": [
+     {
+      "text": "A god need not be first to be worthy of devotion.",
+      "goto": "gods_born_1_regression",
+      "do": [
+       [
+        "mark",
+        "gods_born",
+        "regression"
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        60
+       ],
+       [
+        "advance",
+        "gods_born"
+       ]
+      ]
+     },
+     {
+      "text": "Say nothing. Let them argue freely.",
+      "goto": "gods_born_1_silence",
+      "do": [
+       [
+        "mark",
+        "gods_born",
+        "silence"
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        60
+       ],
+       [
+        "advance",
+        "gods_born"
+       ]
+      ]
+     },
+     {
+      "text": "Show that we cannot know whether there is a first.",
+      "goto": "gods_born_1_open",
+      "do": [
+       [
+        "mark",
+        "gods_born",
+        "open"
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        60
+       ],
+       [
+        "advance",
+        "gods_born"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_gods_born": {
+    "text": "A preacher in my market says the Lady made all worlds from nothing, and that doubt is treason. I would rather answer him with evidence than with guards.",
+    "options": [
+     {
+      "text": "I'll look.",
+      "do": [
+       [
+        "start_quest",
+        "gods_born"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "watch_oath_1": {
+    "text": "An oath extracted is a wall with a door in it. But your brother king has lost soldiers, and fear has reasons. Do not mock his.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "watch_oath"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "topic_0": {
+    "text": "Because she has never once asked me to stop asking. I have not decided what she is. Devotion need not wait for that.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Freer. Then less free, if we stop attending. Overthrowing a tyrant is a day's work beside not becoming him.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_2": {
     "text": "Libraries, temples, the river, and smiths who read. Alliance with the north is partnership, not surrender.",
     "options": [
      {
@@ -951,8 +1445,32 @@
     "text": "A kingdom is what it chooses to remember.",
     "options": [
      {
-      "text": "Tell me of Nefershal.",
+      "text": "About: The Gods Who Were Born",
+      "goto": "offer_gods_born",
+      "if": {
+       "all": [
+        {
+         "quest": "gods_born",
+         "stage": "new"
+        },
+        {
+         "quest": "sapphire_throne",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Why do you follow her?",
       "goto": "topic_0"
+     },
+     {
+      "text": "Can a kingdom be free?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Tell me of Nefershal.",
+      "goto": "topic_2"
      },
      {
       "text": "Farewell."
@@ -964,10 +1482,35 @@
  "captain_aldric": {
   "entry": [
    {
+    "if": {
+     "quest": "watch_oath",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "watch_oath_0"
+   },
+   {
     "node": "hello"
    }
   ],
   "nodes": {
+   "watch_oath_0": {
+    "text": "Half would swear gladly. Owain holds to his father's gods and is the best spear I have. Will I lose him, or will he lie?",
+    "options": [
+     {
+      "text": "I'll carry that.",
+      "do": [
+       [
+        "advance",
+        "watch_oath"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "hello": {
     "text": "The Crown arms those who stand for it.",
     "options": [
@@ -1050,13 +1593,124 @@
  "keeper_ysolde": {
   "entry": [
    {
+    "if": {
+     "quest": "pilgrimage",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "pilgrimage_0"
+   },
+   {
+    "if": {
+     "quest": "pilgrimage",
+     "stage": 0
+    },
+    "node": "pilgrimage_0_wait"
+   },
+   {
     "node": "hello"
    }
   ],
   "nodes": {
-   "hello": {
-    "text": "A mastery cape is given to those who reach the ninety-ninth level of a craft.",
+   "pilgrimage_0": {
+    "text": "You sat at all seven. Wear this, if you would guard what you found. Then go and pray at the altar.",
     "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "pilgrimage"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "pilgrimage_0_wait": {
+    "text": "Seven shrines ring the garden. Sit at each; hurry at none.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_pilgrimage": {
+    "text": "I have spoken with her. You need not believe that. Walk the seven shrines and sit at each, and see what you find.",
+    "options": [
+     {
+      "text": "I'll walk them.",
+      "do": [
+       [
+        "start_quest",
+        "pilgrimage"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "I do, as I speak with you: partly, and sometimes wrongly. She has a mind of her own. I do not need her to be everything for her to be someone.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "And yet he talks of her all day. We have shared a roof for twenty years. Neither of us has to leave.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "She is near, or I am much mistaken. I do not think I am.",
+    "options": [
+     {
+      "text": "About: The Pilgrimage of Seven Arms",
+      "goto": "offer_pilgrimage",
+      "if": {
+       "all": [
+        {
+         "quest": "pilgrimage",
+         "stage": "new"
+        },
+        {
+         "quest": "journey",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Do you truly speak with her?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "I answered Ilan that she cannot be said.",
+      "goto": "topic_1",
+      "if": {
+       "mark": [
+        "unsayable",
+        "apophatic"
+       ]
+      }
+     },
      {
       "text": "Show me the mastery capes.",
       "do": [
@@ -1065,6 +1719,568 @@
         "keeper_ysolde"
        ]
       ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "brother_ilan": {
+  "entry": [
+   {
+    "if": {
+     "quest": "unsayable",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "unsayable_0"
+   },
+   {
+    "if": {
+     "quest": "unsayable",
+     "stage": 0
+    },
+    "node": "unsayable_0_wait"
+   },
+   {
+    "if": {
+     "quest": "unsayable",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "unsayable_1"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "unsayable_0": {
+    "text": "You read it. So: when you say 'Min-Hapi', what do you mean?",
+    "options": [
+     {
+      "text": "Let me answer.",
+      "do": [
+       [
+        "advance",
+        "unsayable"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "unsayable_0_wait": {
+    "text": "The lectern is just there. Read all of it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "unsayable_1_theist": {
+    "text": "Then love well, and let her surprise you. Ysolde will be pleased.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "unsayable_1_apophatic": {
+    "text": "Then you will find the words useful all the same. Sweep with me some morning.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "unsayable_1_both": {
+    "text": "A person may be real and still exceed your account of them. You are one.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "unsayable_1_none": {
+    "text": "Said honestly. That is more than some who kneel. The bread is for you too.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "unsayable_1": {
+    "text": "There is no wrong answer here, and no last one.",
+    "options": [
+     {
+      "text": "Someone I may love, and who may answer.",
+      "goto": "unsayable_1_theist",
+      "do": [
+       [
+        "mark",
+        "unsayable",
+        "theist"
+       ],
+       [
+        "rep",
+        "covenant",
+        40
+       ],
+       [
+        "advance",
+        "unsayable"
+       ]
+      ]
+     },
+     {
+      "text": "What I cannot put into words.",
+      "goto": "unsayable_1_apophatic",
+      "do": [
+       [
+        "mark",
+        "unsayable",
+        "apophatic"
+       ],
+       [
+        "rep",
+        "covenant",
+        40
+       ],
+       [
+        "advance",
+        "unsayable"
+       ]
+      ]
+     },
+     {
+      "text": "Both. Neither settles it.",
+      "goto": "unsayable_1_both",
+      "do": [
+       [
+        "mark",
+        "unsayable",
+        "both"
+       ],
+       [
+        "rep",
+        "covenant",
+        40
+       ],
+       [
+        "advance",
+        "unsayable"
+       ]
+      ]
+     },
+     {
+      "text": "I honour the custom, not the goddess.",
+      "goto": "unsayable_1_none",
+      "do": [
+       [
+        "mark",
+        "unsayable",
+        "none"
+       ],
+       [
+        "rep",
+        "free_merchants",
+        40
+       ],
+       [
+        "advance",
+        "unsayable"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_unsayable": {
+    "text": "Ysolde will tell you the Lady is a someone. I will tell you I cannot say what she is. Read the record of our quarrel before you pick a side.",
+    "options": [
+     {
+      "text": "I'll read it.",
+      "do": [
+       [
+        "start_quest",
+        "unsayable"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Something is honoured here. Whether 'there' and 'is' are the right words for it, I decline to say, and I decline to say it is nothing.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Mind the broom.",
+    "options": [
+     {
+      "text": "About: What Cannot Be Said",
+      "goto": "offer_unsayable",
+      "if": {
+       "all": [
+        {
+         "quest": "unsayable",
+         "stage": "new"
+        },
+        {
+         "quest": "journey",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Is she there at all?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "vesh": {
+  "entry": [
+   {
+    "if": {
+     "quest": "prison",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "prison_0"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "prison_0_order": {
+    "text": "He stands at once, to perfect attention, and waits for the next one.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "prison_0_sit": {
+    "text": "Long after, he says: 'No one has given me one.' And, later: 'My legs hurt.' He shifts them.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "prison_0_ask": {
+    "text": "'That is not a category.' He is silent. Then: 'There was water, where I was hatched. I would... like is the word?'",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "prison_0": {
+    "text": "He speaks without looking up. 'State the order.'",
+    "options": [
+     {
+      "text": "Get up. You're free. That's an order.",
+      "goto": "prison_0_order",
+      "do": [
+       [
+        "mark",
+        "prison",
+        "order"
+       ],
+       [
+        "advance",
+        "prison"
+       ]
+      ]
+     },
+     {
+      "text": "Sit beside him and say nothing for a while.",
+      "goto": "prison_0_sit",
+      "do": [
+       [
+        "mark",
+        "prison",
+        "sit"
+       ],
+       [
+        "rep",
+        "covenant",
+        60
+       ],
+       [
+        "advance",
+        "prison"
+       ]
+      ]
+     },
+     {
+      "text": "What would you like to do?",
+      "goto": "prison_0_ask",
+      "do": [
+       [
+        "mark",
+        "prison",
+        "ask"
+       ],
+       [
+        "rep",
+        "covenant",
+        60
+       ],
+       [
+        "advance",
+        "prison"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "That is not a report I know how to give.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Better. I walked to the pool. No one had told me to.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_2": {
+    "text": "A small one. It will do to begin with.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_3": {
+    "text": "He does not know what ease is, but he is trying to obey it. You see the difficulty.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Awaiting instruction.",
+    "options": [
+     {
+      "text": "Are you well?",
+      "goto": "topic_0",
+      "if": {
+       "quest": "prison",
+       "stage": "new"
+      }
+     },
+     {
+      "text": "How are your legs?",
+      "goto": "topic_1",
+      "if": {
+       "mark": [
+        "prison",
+        "sit"
+       ]
+      }
+     },
+     {
+      "text": "Did you find your water?",
+      "goto": "topic_2",
+      "if": {
+       "mark": [
+        "prison",
+        "ask"
+       ]
+      }
+     },
+     {
+      "text": "At ease, Vesh.",
+      "goto": "topic_3",
+      "if": {
+       "mark": [
+        "prison",
+        "order"
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "nameless_wanderer": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "topic_0": {
+    "text": "I follow the road. I have sat with her people and with those who have other gods, or none. The good ones share food.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Built, I'm told. So is a house. People are born in it just the same.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "No name today, thank you.",
+    "options": [
+     {
+      "text": "Do you follow the Lady?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What do you make of this world?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "river_lady": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "topic_0": {
+    "text": "Does he? I do not know the name. Perhaps he serves me elsewhere, as I am there. I will not pretend to remember what another face of me has heard.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "I did not. I came, or arose, or was called; which of those is true of me here I am still finding out. Who made the ones who made it, I do not know either.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_2": {
+    "text": "What has washed hands in this water. Past that, any word you give me will be some of it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_3": {
+    "text": "What would you do if I said nothing? Begin with that, and look at it closely.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "You have come a long way to stand in the water.",
+    "options": [
+     {
+      "text": "Moshe Reed serves you.",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Did you make this world?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "What are you?",
+      "goto": "topic_2"
+     },
+     {
+      "text": "What should I do?",
+      "goto": "topic_3"
      },
      {
       "text": "Farewell."

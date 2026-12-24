@@ -50,6 +50,10 @@ players should not reuse passwords.
 - [Design](docs/GAME_DESIGN.md), [art](docs/ART_DIRECTION.md),
   [lore](docs/WORLD_LORE.md), [canon](docs/CANON_REGISTRY.md),
   [Min-Hapi](docs/MIN_HAPI_THEOLOGY.md),
+  [Monad–Logos](docs/MONAD_LOGOS_FRAMEWORK.md),
+  [divine regression](docs/ANATMANIC_DIVINE_REGRESSION.md),
+  [cosmology](docs/COSMOLOGY.md), [religion](docs/RELIGIOUS_SYSTEM.md),
+  [sacred texts](docs/SACRED_TEXTS.md),
   [characters](docs/CHARACTER_DATABASE.md),
   [factions](docs/KINGDOMS_AND_FACTIONS.md),
   [items](docs/ITEM_DATABASE.md), [quests](docs/QUEST_DATABASE.md)

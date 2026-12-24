@@ -4,7 +4,7 @@
 
 | Item | Slot | Numbers | Requires | How to get it |
 | --- | --- | --- | --- | --- |
-| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; quest: The Stranger at Greenriver; starting kit |
+| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; starting kit |
 | Ash arrows |  |  |  | made (fletching 1); dropped by Goblin; dropped by Restless skeleton; sold: Tilda's stall |
 | Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; sold: Tilda's stall; sold: Library stores |
 | Bronze pickaxe |  |  |  | sold: Tilda's stall; starting kit |
@@ -256,18 +256,18 @@
 | Obsidian Dominion | weapon | power 28, accuracy 30, speed 6 | Attack 15 | dropped by The Black Knight of the Marches |
 | Spear of the Forgotten Architect | weapon | power 48, accuracy 80, speed 4 | Attack 65 | **not yet obtainable** |
 | Scepter of Divine Regeneration | weapon | power 45, accuracy 70, speed 5 | Sorcery 60 | **not yet obtainable** |
-| Emerald Knight helm | head | defence 14 | Defense 30 | sold: Emerald Crown armoury |
+| Emerald Knight helm | head | defence 14 | Defense 30 | sold: Emerald Crown armoury; quest: The Oath of the Watch |
 | Emerald Knight cuirass | body | defence 31 | Defense 30 | sold: Emerald Crown armoury |
 | Emerald Knight greaves | legs | defence 21 | Defense 30 | sold: Emerald Crown armoury |
 | Sapphire Royal Guard helm | head | defence 14 | Defense 30 | sold: Library stores |
 | Sapphire Royal Guard cuirass | body | defence 31 | Defense 30 | sold: Library stores |
 | Sapphire Royal Guard greaves | legs | defence 21 | Defense 30 | sold: Library stores |
-| Temple Guardian helm | head | defence 18 | Defense 45 | **not yet obtainable** |
-| Temple Guardian cuirass | body | defence 40 | Defense 45 | **not yet obtainable** |
-| Temple Guardian greaves | legs | defence 27 | Defense 45 | **not yet obtainable** |
+| Temple Guardian helm | head | defence 18 | Defense 45 | quest: The Pilgrimage of Seven Arms |
+| Temple Guardian cuirass | body | defence 40 | Defense 45 | quest: The Pilgrimage of Seven Arms |
+| Temple Guardian greaves | legs | defence 27 | Defense 45 | quest: The Pilgrimage of Seven Arms |
 | Prophetic hood | head | defence 6 | Defense 20 | made (tailoring 20); quest: The Royal Covenant |
 | Prophetic vestments | body | defence 13 | Defense 20 | quest: The Royal Covenant |
-| Prophetic robe skirt | legs | defence 9 | Defense 20 | **not yet obtainable** |
+| Prophetic robe skirt | legs | defence 9 | Defense 20 | quest: A Prison Without Walls |
 | Radiant Path helm | head | defence 22 | Defense 55 | **not yet obtainable** |
 | Radiant Path cuirass | body | defence 48 | Defense 55 | **not yet obtainable** |
 | Radiant Path greaves | legs | defence 33 | Defense 55 | **not yet obtainable** |
@@ -290,7 +290,7 @@
 | Green wool cape | cape | defence 2 |  | made (tailoring 10); quest: Journey to the Emerald Sanctuary |
 | Cape of the Emerald Crown | cape | defence 5 |  | sold: Emerald Crown armoury |
 | Cape of the Sapphire Crown | cape | defence 5 |  | sold: Library stores |
-| Amulet of the Seven Arms | neck | accuracy 4, defence 2 |  | made (enchanting 20); quest: The Prophet's Summons |
+| Amulet of the Seven Arms | neck | accuracy 4, defence 2 |  | made (enchanting 20); quest: The Prophet's Summons; quest: What Cannot Be Said |
 | Copper ring | ring | defence 1 |  | made (crafting 1) |
 | Ring of the Sacred River | ring | power 2, accuracy 3 |  | made (crafting 35) |
 | Attack mastery cape | cape | defence 9 | Attack 99 | sold: Mastery capes |

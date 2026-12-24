@@ -13,4 +13,9 @@
 | Scholar Nefret | Sapphire library | Ivory robes | Careful |
 | Keeper Ysolde | Keeper of mastery capes | Ivory and emerald | Ceremonial |
 
+| Brother Ilan | Apophatic monk of the Sanctuary | Grey hood | Sweeps; will not say |
+| Vesh | A legionary who cannot leave an open door | Amphibinoid | Awaits orders |
+| A nameless wanderer | Follows no god in particular | Dark hood, plain staff | Easy |
+| The Lady between the rivers | Another manifestation of Min-Hapi | As Min-Hapi | Does not remember the prophet |
+
 Planned: a story campaign in which Moshe Reed is playable.

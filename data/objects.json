@@ -489,6 +489,101 @@
   "kind": "station",
   "principle": "Liberation"
  },
+ "offering_bowl": {
+  "name": "Offering table",
+  "model": "offering",
+  "color": "#f2c84a",
+  "action": "Offer at",
+  "kind": "station"
+ },
+ "lectern_hymn_rivers": {
+  "name": "Hymn of the Seven Rivers",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "hymn_rivers"
+ },
+ "lectern_seven_arms": {
+  "name": "The Book of the Seven Arms",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "seven_arms"
+ },
+ "lectern_two_seers": {
+  "name": "On the Lady Who Is Loved and the Lady Who Cannot Be Said",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "two_seers"
+ },
+ "lectern_monad_vessel": {
+  "name": "The Cup and the River",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "monad_vessel"
+ },
+ "lectern_logos_treatise": {
+  "name": "Of the Logos, Who Is Not a King",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "logos_treatise"
+ },
+ "lectern_empty_names": {
+  "name": "Against Making a Throne of Emptiness",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "empty_names"
+ },
+ "lectern_sovereign_rule": {
+  "name": "Seven Principles of Sovereignty",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "sovereign_rule"
+ },
+ "lectern_kings_charter": {
+  "name": "The Covenant of the Two Crowns",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "kings_charter"
+ },
+ "lectern_makers_made": {
+  "name": "The Makers Who Were Made",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "makers_made"
+ },
+ "lectern_black_catechism": {
+  "name": "Catechism of the Six Faces",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "black_catechism"
+ },
+ "lectern_architect_note": {
+  "name": "Marginal Note of an Architect",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "architect_note"
+ },
  "road_sanctuary": {
   "name": "Road to the Emerald Sanctuary",
   "model": "waypost",
@@ -598,6 +693,37 @@
   "arrive": [
    28,
    5
+  ],
+  "require": {}
+ },
+ "veil_door": {
+  "name": "Way between the rivers",
+  "model": "rift",
+  "color": "#c49cff",
+  "action": "Step through",
+  "kind": "station",
+  "dest": "veil",
+  "arrive": [
+   16,
+   25
+  ],
+  "require": {
+   "skill": [
+    "dimensional_studies",
+    5
+   ]
+  }
+ },
+ "veil_return": {
+  "name": "Way back to the Sanctuary",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "sanctuary",
+  "arrive": [
+   50,
+   10
   ],
   "require": {}
  }

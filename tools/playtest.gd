@@ -5,8 +5,8 @@ extends SceneTree
 
 const GIVE_UP := 200000  # ticks, about 33 hours of play
 const FOOD := "cooked_trout"
-const STORY := ["stranger", "broken_shrine", "seven_armed", "summons", "journey", "emerald_king",
-	"sapphire_throne", "covenant", "beneath_abbey"]
+const STORY := ["stranger", "broken_shrine", "seven_armed", "summons", "journey", "pilgrimage", "unsayable",
+	"emerald_king", "sapphire_throne", "watch_oath", "covenant", "prison", "gods_born", "beneath_abbey"]
 
 var sim: Sim
 var p: PlayerState
@@ -329,3 +329,47 @@ func beneath_abbey() -> void:
 	stock_food(20)
 	kill("black_knight", func(): return p.quests.beneath_abbey.kills >= 1)
 	talk("moshe_reed", ["I'll think"])
+
+func read_book(id: String) -> void:
+	var type := "lectern_" + id
+	for map in sim.maps:
+		if sim.maps[map].objects.any(func(o): return o.type == type):
+			travel(map)
+	until(func(): return p.lore.has(id), func(): use(type), 1500)
+	sim.command(1, {"t": "close"})
+
+func pilgrimage() -> void:
+	talk("keeper_ysolde", ["About: The Pilgrimage", "I'll walk"])
+	for arm in ["wisdom", "sovereignty", "compassion", "discernment", "courage", "regeneration", "liberation"]:
+		until(func(): return p.marks.has("shrine_" + arm), func(): use("shrine_" + arm), 1500)
+		sim.command(1, {"t": "walk", "x": p.pos.x, "y": p.pos.y})
+	talk("keeper_ysolde", ["Thank you"])
+	dress()
+
+func unsayable() -> void:
+	talk("brother_ilan", ["About: What Cannot", "I'll read"])
+	read_book("two_seers")
+	talk("brother_ilan", ["Let me answer"])
+	talk("brother_ilan", ["Both."])
+
+func watch_oath() -> void:
+	talk("sir_jacob", ["About: The Oath", "I'll hear"])
+	talk("captain_aldric", ["I'll carry"])
+	talk("master_sean", ["Thank"])
+	talk("sir_jacob", ["To protect"])
+
+func prison() -> void:
+	talk("moshe_reed", ["About: A Prison", "I'll go"])
+	talk("vesh", ["Sit beside"])
+	talk("moshe_reed", ["I will"])
+
+func gods_born() -> void:
+	talk("master_sean", ["About: The Gods", "I'll look"])
+	read_book("makers_made")
+	read_book("empty_names")
+	travel("sanctuary")
+	until(func(): return p.level("dimensional_studies") >= 5, func(): use("veil_rift"), 3000)
+	sim.command(1, {"t": "walk", "x": p.pos.x, "y": p.pos.y})
+	read_book("architect_note")
+	talk("master_sean", ["Here is"])
+	talk("master_sean", ["Show that"])

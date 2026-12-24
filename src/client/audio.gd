@@ -12,6 +12,7 @@ const THEMES := {
 	"aurelheim": [55, [0, 2, 3, 7, 10], 0.46, 29],  # northern court
 	"nefershal": [52, [0, 1, 4, 7, 8], 0.52, 41],   # river kingdom: Kemetic-leaning mode
 	"abbey": [43, [0, 1, 5, 7, 8], 0.72, 53],       # dungeon
+	"veil": [64, [0, 2, 6, 7, 11], 0.8, 67],        # between the rivers: still and strange
 }
 
 var music_on := true

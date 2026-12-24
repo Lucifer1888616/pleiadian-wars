@@ -32,6 +32,8 @@ var species := "human"
 var created := false
 var xp_rate := 1.0
 var faction := {}  # id -> reputation
+var lore := {}  # manuscripts read: id -> true
+var marks := {}  # choices made and shrines sat at: name -> value
 var steps: Array = []  # tiles walked this tick, for smooth drawing
 var xp := {}
 var hp := 10
@@ -163,7 +165,7 @@ func equipment_bonus(key: String) -> int:
 func to_save() -> Dictionary:
 	return {"version": SAVE_VERSION, "map": map_id, "x": pos.x, "y": pos.y, "xp": xp.duplicate(), "hp": hp,
 		"devotion": devotion, "run": run, "energy": energy, "inv": inv.duplicate(true), "species": species,
-		"created": created, "faction": faction.duplicate(), "equip": equip.duplicate(), "look": look.duplicate(),
+		"created": created, "faction": faction.duplicate(), "lore": lore.duplicate(), "marks": marks.duplicate(), "equip": equip.duplicate(), "look": look.duplicate(),
 		"stance": stance, "retaliate": retaliate, "bank": bank.duplicate(), "quests": quests.duplicate(true)}
 
 ## Turns a version 1 (science-fiction) save into this one: experience carries
@@ -217,6 +219,13 @@ func load_save(saved_game: Dictionary) -> void:
 	for f in d.get("faction", {}):
 		if DB.table("factions").has(f):
 			faction[f] = maxi(int(d.faction[f]), 0)
+	lore = {}
+	for book in d.get("lore", {}):
+		if DB.table("books").has(book):
+			lore[book] = true
+	marks = {}
+	for key in d.get("marks", {}):
+		marks[str(key)] = str(d.marks[key])
 	bank = {}
 	for item in d.get("bank", {}):
 		if items.has(item) and int(d.bank[item]) > 0:

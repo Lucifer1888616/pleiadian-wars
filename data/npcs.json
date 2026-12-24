@@ -531,5 +531,69 @@
   "hp": 1,
   "trim": "#1f9a62",
   "robe": true
+ },
+ "brother_ilan": {
+  "name": "Brother Ilan",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#b8b0a0",
+   "hair": "#8a8478",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "hood": "#8a8478",
+  "robe": true
+ },
+ "vesh": {
+  "name": "Vesh, once of the legion",
+  "look": "amphibinoid",
+  "hostile": false,
+  "colors": {
+   "skin": "#5c7a4a",
+   "cloth": "#4a4440",
+   "hair": "#4a3426",
+   "eyes": "#ffb020"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "nameless_wanderer": {
+  "name": "A nameless wanderer",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#4a4a52",
+   "hair": "#2a2a30",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "hood": "#3a3a42",
+  "staff": "#8a8f96"
+ },
+ "river_lady": {
+  "name": "The Lady between the rivers",
+  "look": "minhapi",
+  "hostile": false,
+  "colors": {
+   "skin": "#0f8a55",
+   "cloth": "#6a5a48",
+   "hair": "#4a3426",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
  }
 }

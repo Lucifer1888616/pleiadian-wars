@@ -98,6 +98,11 @@ func load_map(map_id: String) -> void:
 			var statue := Models.statue()
 			statue.position = world_pos(s.pos) + Vector3(0, 0, 0.5)
 			_static.add_child(statue)
+		elif s.type == "statue_small":
+			var small := Models.statue()
+			small.position = world_pos(s.pos)
+			small.scale = Vector3.ONE * 0.42
+			_static.add_child(small)
 		else:
 			Models.structure(b, s.type, world_pos(s.pos))
 	for p in map.props:

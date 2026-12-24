@@ -12,6 +12,10 @@ const PVP_LEVEL_RANGE := 10
 const ENGAGED := 8  # ticks a creature's claim on a player lasts without a swing
 const START_MAP := "greenriver"
 const COIN := "copper_coin"
+## The Festival of the Rising River comes round every half hour of play.
+const FESTIVAL_EVERY := 3000
+const FESTIVAL_FROM := 1500
+const FESTIVAL_TICKS := 500
 const MELEE := "melee"
 const STUDY_EVERY := 3
 
@@ -46,6 +50,10 @@ func _init(seed_value: int = 0) -> void:
 			var n := {"id": _next(), "type": entry[0], "map": map_id, "home": home, "pos": home,
 				"hp": int(def.hp), "alive": true, "respawn_at": 0, "target": 0, "cooldown": 0, "steps": []}
 			npcs[n.id] = n
+
+func festival() -> bool:
+	var at := tick_count % FESTIVAL_EVERY
+	return at >= FESTIVAL_FROM and at < FESTIVAL_FROM + FESTIVAL_TICKS
 
 func _next() -> int:
 	_next_id += 1
@@ -229,6 +237,11 @@ func _begin_interaction(p: PlayerState, kind: String, target: int, verb: String)
 
 func tick() -> void:
 	tick_count += 1
+	var at := tick_count % FESTIVAL_EVERY
+	if at == FESTIVAL_FROM or at == FESTIVAL_FROM + FESTIVAL_TICKS:
+		for p in players.values():
+			p.message("The Festival of the Rising River begins: offerings count double." if festival()
+				else "The Festival of the Rising River is over, until the water rises again.")
 	for key in depleted.keys():
 		if depleted[key] <= tick_count:
 			depleted.erase(key)
@@ -414,7 +427,7 @@ func _combat_xp(p: PlayerState, dmg: int) -> void:
 	p.gain("vitality", dmg * 5)
 
 static func _guard_level(p: PlayerState) -> int:
-	return p.level("defense") + (6 if p.stance == "defensive" else 0)
+	return p.level("defense") + (6 if p.stance == "defensive" else 0) + (8 if p.active == "harmonic_accord" else 0)
 
 ## How much of a blow of `style` gets through an active ward.
 static func _warded(p: PlayerState, style: String, share: float) -> float:
@@ -692,18 +705,29 @@ func _use_object(p: PlayerState, obj: Dictionary) -> void:
 	if def.kind == "practice":
 		_practise(p, def.skill, int(def.level), int(def.xp))
 		return
-	if DB.table("recipes").has(obj.type):
+	if def.has("book"):
+		_open_book(p, def.book)
+		p.ui = {"type": "book", "book": def.book}
+	elif DB.table("recipes").has(obj.type):
 		p.ui = {"type": "craft", "station": obj.type}
 	elif def.has("dest"):
 		_use_gate(p, def)
 	elif def.has("principle"):
 		if p.action.wait == 0:
 			p.message("You meditate on %s." % def.principle)
+		if p.action.wait >= STUDY_EVERY - 1:
+			p.marks[obj.type] = "sat"
 		_practise(p, "contemplation", 1, 16)
 		return
 	elif obj.type == "bank":
 		p.ui = {"type": "bank"}
 	elif obj.type == "prayer_altar":
+		# After the pilgrimage, something may be seen here, once.
+		if p.quests.get("pilgrimage", {}).get("done", false) and not p.lore.has("vision_rivers"):
+			_open_book(p, "vision_rivers")
+			p.ui = {"type": "book", "book": "vision_rivers"}
+			p.action = {}
+			return
 		if p.action.wait == 0:
 			p.message("You kneel, or simply stand, before the Lady.")
 		_practise(p, "devotion", 1, 18)
@@ -715,6 +739,12 @@ func _use_object(p: PlayerState, obj: Dictionary) -> void:
 		p.energy = 100
 		p.message("The water restores you.")
 	p.action = {}
+
+func _open_book(p: PlayerState, book: String) -> void:
+	if not p.lore.has(book):
+		p.lore[book] = true
+		p.gain("discernment", 120)
+		p.message("You read: %s." % DB.table("books")[book].title)
 
 ## Steady training beside a beam, a den, a rift or a shrine.
 func _practise(p: PlayerState, skill: String, level: int, xp: int) -> void:
@@ -799,6 +829,11 @@ func _craft(p: PlayerState) -> void:
 	var held := p.inv.duplicate(true)
 	for item in r.inputs:
 		p.remove_item(item, int(r.inputs[item]))
+	if r.output == "":
+		p.gain(r.skill, int(r.xp) * (2 if festival() else 1))
+		p.devotion = mini(p.devotion + 5, p.max_devotion())
+		p.message("You leave your offering. Nothing is asked in return.")
+		return
 	var burnt: bool = r.burn and rng.randf() < maxf(0.0, 0.35 - (p.level(r.skill) - int(r.level)) * 0.02)
 	var out: String = "burnt_food" if burnt else r.output
 	if p.room_for(out) < int(r.qty):
@@ -824,8 +859,9 @@ func _use_ability(p: PlayerState, id: String) -> void:
 	if not abilities.has(id):
 		return
 	var a: Dictionary = abilities[id]
-	if p.level("devotion") < int(a.level):
-		p.message("You need Devotion level %d for %s." % [int(a.level), a.name])
+	var skill: String = a.get("skill", "devotion")
+	if p.level(skill) < int(a.level):
+		p.message("You need %s level %d for %s." % [Skills.title(skill), int(a.level), a.name])
 		return
 	if a.kind != "instant":
 		if p.devotion <= 0:
@@ -841,6 +877,8 @@ func _use_ability(p: PlayerState, id: String) -> void:
 		p.hp = mini(p.hp + p.level("vitality") / 4, p.level("vitality"))
 	elif id == "sevenfold_liberation":
 		p.hp = p.level("vitality")
+		p.energy = 100
+	elif id == "unbound_step":
 		p.energy = 100
 	p.message("%s answers." % a.name)
 	p.gain("devotion", int(a.cost) * 6)
@@ -1010,6 +1048,12 @@ func stage_ready(p: PlayerState, quest: String) -> bool:
 	var stage: Dictionary = DB.table("quests")[quest].stages[state.stage]
 	if stage.has("kill") and state.kills < int(stage.kill.count):
 		return false
+	for mark in stage.get("visit", []):
+		if not p.marks.has(mark):
+			return false
+	for book in stage.get("read", []):
+		if not p.lore.has(book):
+			return false
 	for item in stage.get("bring", {}):
 		if _held(p, item) < int(stage.bring[item]):
 			return false
@@ -1029,6 +1073,8 @@ func _condition(p: PlayerState, c: Dictionary) -> bool:
 			return false
 		if c.has("ready") and stage_ready(p, c.quest) != c.ready:
 			return false
+	if c.has("mark") and p.marks.get(c.mark[0], "") != c.mark[1]:
+		return false
 	for item in c.get("has", {}):
 		if p.count(item) < int(c.has[item]):
 			return false
@@ -1060,9 +1106,18 @@ func _choose(p: PlayerState, choice: int) -> void:
 			"start_quest":
 				if not p.quests.has(act[1]):
 					p.quests[act[1]] = {"stage": 0, "kills": 0, "done": false}
+					# A pilgrimage is walked after it is asked for.
+					for stage in DB.table("quests")[act[1]].stages:
+						for mark in stage.get("visit", []):
+							p.marks.erase(mark)
 					p.message("Quest started: %s." % DB.table("quests")[act[1]].name)
 			"advance":
 				_advance(p, act[1])
+			"mark":
+				p.marks[act[1]] = act[2]
+			"rep":
+				p.faction[act[1]] = p.faction.get(act[1], 0) + int(act[2])
+				p.message("Your standing with the %s rises." % DB.table("factions")[act[1]].name)
 			"shop":
 				p.ui = {"type": "shop", "shop": act[1]}
 	if option.has("goto"):
@@ -1247,12 +1302,13 @@ func snapshot(id: int) -> Dictionary:
 		var them: int = t.b if t.a == id else t.a
 		ui.merge({"with": players[them].name, "stage": t.stage, "mine": t.offer[id].duplicate(),
 			"theirs": t.offer[them].duplicate(), "ok": t.ok[id], "their_ok": t.ok[them]})
+	s.festival = festival()
 	s.you = {"id": id, "hp": p.hp, "devotion": p.devotion, "max_devotion": p.max_devotion(), "species": p.species, "created": p.created,
 		"name": p.name, "faction": p.faction.duplicate(),
 		"run": p.run, "energy": p.energy, "active": p.active, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
 		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
-		"look": p.look.duplicate(), "pvp": in_pvp(p)}
+		"look": p.look.duplicate(), "pvp": in_pvp(p), "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
 	s.events = p.events.duplicate()
 	return s
 

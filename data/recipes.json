@@ -2887,5 +2887,43 @@
    "qty": 1,
    "burn": false
   }
+ ],
+ "offering_bowl": [
+  {
+   "name": "Offer barley bread",
+   "skill": "devotion",
+   "level": 1,
+   "xp": 60,
+   "inputs": {
+    "bread": 1
+   },
+   "output": "",
+   "qty": 0,
+   "burn": false
+  },
+  {
+   "name": "Offer rivermint",
+   "skill": "devotion",
+   "level": 1,
+   "xp": 90,
+   "inputs": {
+    "river_herb": 2
+   },
+   "output": "",
+   "qty": 0,
+   "burn": false
+  },
+  {
+   "name": "Offer an old relic",
+   "skill": "devotion",
+   "level": 1,
+   "xp": 320,
+   "inputs": {
+    "relic": 1
+   },
+   "output": "",
+   "qty": 0,
+   "burn": false
+  }
  ]
 }

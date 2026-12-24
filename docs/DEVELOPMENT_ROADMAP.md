@@ -20,7 +20,7 @@
 All requested parts exist and are covered by tests or the scripted playthrough:
 character creation, Greenriver, the Sanctuary, Reed, both kings, the statue,
 inventory and equipment, visible armour, combat, mining, woodcutting, fishing,
-smithing, merchant and bank, nine connected quests, a small dungeon, a boss, save
+smithing, merchant and bank, fourteen connected quests, a small dungeon, a boss, save
 and load.
 
 ## Missing from the brief
@@ -28,7 +28,7 @@ and load.
 - Aurelheim's and Nefershal's separate named locations; royal courts, advisers,
   commanders, personal storylines and faction progression beyond shop unlocks.
 - A questline, equipment and ability for each of the seven arms.
-- Moshe Reed campaign; prophetic visions.
+- Moshe Reed campaign; more than one vision.
 - Acts III–VIII.
 - Species-specific animations and backgrounds.
 - Monsters: trolls, giants, spirits, corrupted knights, serpents, crocodilians,
@@ -40,7 +40,7 @@ and load.
 
 ## Items you cannot yet obtain
 
-See `ITEM_DATABASE.md`: Temple Guardian, Radiant Path, Mantid Chitin, Saturnian
+See `ITEM_DATABASE.md`: Radiant Path, Mantid Chitin, Saturnian
 and Sevenfold Divine sets, and most legendary weapons.
 
 ## Suggested next steps

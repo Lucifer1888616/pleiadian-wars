@@ -68,3 +68,43 @@
 - After: The Royal Covenant
 - Step 1: Defeat the Black Knight in the crypt beneath the abbey north of Greenriver.
 - Reward: Attack 4000 xp; Strength 4000 xp; Defense 4000 xp; Devotion 2000 xp; Blade of the Open Path x1; Covenant of Min-Hapi +200
+
+## The Pilgrimage of Seven Arms
+
+- Given by: Keeper Ysolde
+- After: Journey to the Emerald Sanctuary
+- Step 1: Meditate at each of the seven shrines in the Sanctuary.
+- Reward: Devotion 1500 xp; Contemplation 1200 xp; Temple Guardian helm x1; Temple Guardian cuirass x1; Temple Guardian greaves x1; Covenant of Min-Hapi +100
+
+## What Cannot Be Said
+
+- Given by: Brother Ilan
+- After: Journey to the Emerald Sanctuary
+- Step 1: Read the record of the two keepers on the lectern beside Brother Ilan.
+- Step 2: Tell Brother Ilan what you mean by her name.
+- Reward: Contemplation 1800 xp; Discernment 900 xp; Amulet of the Seven Arms x1
+
+## The Gods Who Were Born
+
+- Given by: Master Sean, King of the Sapphire Crown
+- After: The Sapphire Throne
+- Step 1: Read 'The Makers Who Were Made' (northern ruins of Aurelheim), 'Against Making a Throne of Emptiness' (Nefershal) and the Architect's note beyond the veil, entered from the rift in the Sanctuary.
+- Step 2: Counsel Master Sean.
+- Reward: Dimensional Studies 2500 xp; Archaeology 1500 xp; Discernment 1500 xp; Copper coin x800
+
+## The Oath of the Watch
+
+- Given by: Sir Jacob, King of the Emerald Crown
+- After: Audience with the Emerald King
+- Step 1: Ask Captain Aldric what the knights would say.
+- Step 2: Hear Master Sean's counsel.
+- Step 3: Return to Sir Jacob with your counsel.
+- Reward: Defense 2000 xp; Discernment 800 xp; Emerald Knight helm x1
+
+## A Prison Without Walls
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Royal Covenant
+- Step 1: Speak with Vesh, east of the statue court.
+- Step 2: Tell Moshe Reed what happened.
+- Reward: Contemplation 2000 xp; Vitality 1500 xp; Prophetic robe skirt x1; Covenant of Min-Hapi +80

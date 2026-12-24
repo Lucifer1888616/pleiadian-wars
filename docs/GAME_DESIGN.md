@@ -45,5 +45,5 @@ Sacred (99), each with 13 weapons and 6 armour pieces.
 
 ## Balance, as measured by the scripted player
 
-The first eight quests take about 25 minutes. The ninth takes 45 to 75 more,
-mostly training. These are a bot's numbers, not a person's.
+The first thirteen quests take about 35 minutes. The last takes 45 more, mostly
+training. These are a bot's numbers, not a person's.

@@ -36,8 +36,8 @@ static func unlocks(skill: String) -> Array:
 	for item in DB.table("items").values():
 		if item.get("req", {}).has(skill):
 			out.append([int(item.req[skill]), "Equip: %s" % item.name])
-	if skill == "devotion":
-		for a in DB.table("abilities").values():
+	for a in DB.table("abilities").values():
+		if a.get("skill", "devotion") == skill:
 			out.append([int(a.level), "%s: %s" % [a.name, a.text]])
 	out.sort_custom(func(a, b): return a[0] < b[0] if a[0] != b[0] else a[1] < b[1])
 	return out

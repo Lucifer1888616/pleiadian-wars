@@ -6,7 +6,7 @@ commands and draw snapshots.
 
 - Transport: ENet over UDP with DTLS. The certificate is self-signed and not
   verified by clients.
-- Protocol version 4. Snapshots are zstd-compressed, one per player per tick.
+- Protocol version 5. Snapshots are zstd-compressed, one per player per tick.
 - Every command field is treated as untrusted; a test sends thousands of junk ones.
 - Accounts: name and password, salted iterated HMAC-SHA256, 10 attempts per
   address per minute.
