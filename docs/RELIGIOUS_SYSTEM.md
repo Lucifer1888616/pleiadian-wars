@@ -14,6 +14,25 @@ Everything here is optional for a character.
 | Devotion powers | Wards, auras and blessings |
 | Resonance powers | Harmonic Accord (10), Unbound Step (20) |
 
+## The seven arms
+
+Each has a shrine crowned with its symbol, a questline, a sacred item and a
+power. The first six need the pilgrimage (Discernment and Courage also need the
+Royal Covenant); Liberation needs the other six. Sacred items are kept on death
+and cannot be dropped, sold or traded.
+
+| Arm | Symbol | Asked by | Item | Power |
+| --- | --- | --- | --- | --- |
+| Wisdom | Lamp | Brother Ilan | Lamp of Wisdom (neck) | Lamp of Wisdom: a tenth more experience |
+| Sovereignty | Unbroken ring | The wanderer | Mantle of Sovereignty (cape) | Unbowed: creatures do not start fights with you |
+| Compassion | Open hand | Elder Maren | Hands of Compassion (hands) | Open Hand: heals you and those within three tiles |
+| Discernment | Eye | Scholar Nefret | Circlet of Discernment (head) | True Sight: the ground warns two ticks sooner |
+| Courage | Shield | Captain Aldric | Shield of Courage (shield) | Stand Between: stronger below half health |
+| Regeneration | Sprout | Elder Maren | Steps of Regeneration (feet) | Green Rising: health returns over time |
+| Liberation | Broken ring | Moshe Reed | Ring of Liberation (ring) | The Seventh Arm: return to the Sanctuary, not mid-fight |
+
+Powers spend or drain devotion and need no level, only the questline.
+
 ## Voices
 
 | Person | View |
@@ -34,5 +53,5 @@ afterwards.
 
 ## Not built
 
-Monastic orders, sung hymns, religious debates between players, shrine
-restoration beyond the first quest, and a questline for each of the seven arms.
+Monastic orders, sung hymns, religious debates between players, and shrine
+restoration beyond the first quest.

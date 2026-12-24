@@ -343,6 +343,13 @@
 | Resonance crystal |  |  |  | gathered from resonance crystal; dropped by Giant scarab |
 | Glyph rubbing |  |  |  | made (construction 1); gathered from carved inscription |
 | Old bones |  |  |  | dropped by Goblin; dropped by Dire wolf; dropped by Restless skeleton |
+| Lamp of Wisdom | neck | accuracy 5, defence 3 |  | quest: The Arm of Wisdom: The Lamp |
+| Mantle of Sovereignty | cape | defence 7 |  | quest: The Arm of Sovereignty: The Mantle |
+| Hands of Compassion | hands | defence 6 |  | quest: The Arm of Compassion: The Open Hand |
+| Circlet of Discernment | head | accuracy 6, defence 9 |  | quest: The Arm of Discernment: The Circlet |
+| Shield of Courage | shield | power 2, defence 20 |  | quest: The Arm of Courage: The Shield |
+| Steps of Regeneration | feet | defence 6 |  | quest: The Arm of Regeneration: The Steps |
+| Ring of Liberation | ring | power 3, accuracy 4 |  | quest: The Arm of Liberation: The Ring |
 | Emerald royal seal |  |  |  | quest: Audience with the Emerald King |
 | Sapphire royal seal |  |  |  | quest: The Sapphire Throne |
 | Black Knight's crest |  |  |  | dropped by The Black Knight of the Marches |

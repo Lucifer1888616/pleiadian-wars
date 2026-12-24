@@ -40,6 +40,51 @@
     "node": "summons_0_wait"
    },
    {
+    "if": {
+     "quest": "arm_compassion",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "arm_compassion_0"
+   },
+   {
+    "if": {
+     "quest": "arm_compassion",
+     "stage": 0
+    },
+    "node": "arm_compassion_0_wait"
+   },
+   {
+    "if": {
+     "quest": "arm_regeneration",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "arm_regeneration_0"
+   },
+   {
+    "if": {
+     "quest": "arm_regeneration",
+     "stage": 0
+    },
+    "node": "arm_regeneration_0_wait"
+   },
+   {
+    "if": {
+     "quest": "arm_regeneration",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "arm_regeneration_1"
+   },
+   {
+    "if": {
+     "quest": "arm_regeneration",
+     "stage": 1
+    },
+    "node": "arm_regeneration_1_wait"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -162,6 +207,115 @@
      }
     ]
    },
+   "arm_compassion_0": {
+    "text": "Packed. Now take it to him.",
+    "options": [
+     {
+      "text": "I will.",
+      "do": [
+       [
+        "advance",
+        "arm_compassion"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm_compassion_0_wait": {
+    "text": "Trout from the river, a draught from the cauldron. Rivermint grows to the north-east.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_arm_compassion": {
+    "text": "There is a soldier in the Sanctuary who does not know he may eat until told. Take him food, and do not make him owe you for it.",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "arm_compassion"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "arm_regeneration_0": {
+    "text": "Good seed. Now offer the first of it where she is honoured.",
+    "options": [
+     {
+      "text": "I will.",
+      "do": [
+       [
+        "advance",
+        "arm_regeneration"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm_regeneration_0_wait": {
+    "text": "The barley fields are south, rivermint north-east.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_regeneration_1": {
+    "text": "Something green, already. Not the field we had. Walk well on it.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "arm_regeneration"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm_regeneration_1_wait": {
+    "text": "In the Sanctuary. Think of a field after a flood.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_arm_regeneration": {
+    "text": "The fields by the old shrine have been sour since the black banner passed. Sow them back to life with me.",
+    "options": [
+     {
+      "text": "I'll help.",
+      "do": [
+       [
+        "start_quest",
+        "arm_regeneration"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "Oaks and ore to the west and north-west, trout in the river, fields to the south. The strongbox keeps what you leave in it.",
     "options": [
@@ -216,6 +370,38 @@
         },
         {
          "quest": "summons",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Arm of Compassion: The Open Hand",
+      "goto": "offer_arm_compassion",
+      "if": {
+       "all": [
+        {
+         "quest": "arm_compassion",
+         "stage": "new"
+        },
+        {
+         "quest": "pilgrimage",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Arm of Regeneration: The Steps",
+      "goto": "offer_arm_regeneration",
+      "if": {
+       "all": [
+        {
+         "quest": "arm_regeneration",
+         "stage": "new"
+        },
+        {
+         "quest": "pilgrimage",
          "stage": "done"
         }
        ]
@@ -512,6 +698,29 @@
     "node": "prison_1"
    },
    {
+    "if": {
+     "quest": "arm_liberation",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "arm_liberation_0"
+   },
+   {
+    "if": {
+     "quest": "arm_liberation",
+     "stage": 0
+    },
+    "node": "arm_liberation_0_wait"
+   },
+   {
+    "if": {
+     "quest": "arm_liberation",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "arm_liberation_1"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -685,6 +894,125 @@
      }
     ]
    },
+   "arm_liberation_0": {
+    "text": "What holds you?",
+    "options": [
+     {
+      "text": "I'll say.",
+      "do": [
+       [
+        "advance",
+        "arm_liberation"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm_liberation_0_wait": {
+    "text": "The last shrine. There is no hurry, which is difficult.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_liberation_1_certainty": {
+    "text": "Mine too. Some mornings. Take the ring; it will not cure that.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_liberation_1_keeping": {
+    "text": "Love it while it is here. Take the ring; it will not stay either.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_liberation_1_unseen": {
+    "text": "Then you are honest, and that is where the looking starts. Take the ring.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_liberation_1": {
+    "text": "Name it, if you can.",
+    "options": [
+     {
+      "text": "The wish to be right about her.",
+      "goto": "arm_liberation_1_certainty",
+      "do": [
+       [
+        "mark",
+        "arm_liberation",
+        "certainty"
+       ],
+       [
+        "advance",
+        "arm_liberation"
+       ]
+      ]
+     },
+     {
+      "text": "The wish to keep what will not stay.",
+      "goto": "arm_liberation_1_keeping",
+      "do": [
+       [
+        "mark",
+        "arm_liberation",
+        "keeping"
+       ],
+       [
+        "advance",
+        "arm_liberation"
+       ]
+      ]
+     },
+     {
+      "text": "I cannot see it yet.",
+      "goto": "arm_liberation_1_unseen",
+      "do": [
+       [
+        "mark",
+        "arm_liberation",
+        "unseen"
+       ],
+       [
+        "advance",
+        "arm_liberation"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_arm_liberation": {
+    "text": "Six arms are yours. The seventh is not a prize for holding six. Sit once more, and then tell me what you are still bound to.",
+    "options": [
+     {
+      "text": "I'll sit with it.",
+      "do": [
+       [
+        "start_quest",
+        "arm_liberation"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "It did. That should frighten us more than if it had failed.",
     "options": [
@@ -841,6 +1169,42 @@
       }
      },
      {
+      "text": "About: The Arm of Liberation: The Ring",
+      "goto": "offer_arm_liberation",
+      "if": {
+       "all": [
+        {
+         "quest": "arm_liberation",
+         "stage": "new"
+        },
+        {
+         "quest": "arm_wisdom",
+         "stage": "done"
+        },
+        {
+         "quest": "arm_sovereignty",
+         "stage": "done"
+        },
+        {
+         "quest": "arm_compassion",
+         "stage": "done"
+        },
+        {
+         "quest": "arm_discernment",
+         "stage": "done"
+        },
+        {
+         "quest": "arm_courage",
+         "stage": "done"
+        },
+        {
+         "quest": "arm_regeneration",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
       "text": "The order worked on Vesh. Instantly.",
       "goto": "topic_0",
       "if": {
@@ -915,6 +1279,14 @@
      "ready": true
     },
     "node": "watch_oath_2"
+   },
+   {
+    "if": {
+     "quest": "arm_courage",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "arm_courage_1"
    },
    {
     "node": "hello"
@@ -1074,6 +1446,23 @@
      },
      {
       "text": "Not now."
+     }
+    ]
+   },
+   "arm_courage_1": {
+    "text": "Aldric says you were afraid and went. That is the only kind I can use. Carry this.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "arm_courage"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
      }
     ]
    },
@@ -1490,6 +1879,21 @@
     "node": "watch_oath_0"
    },
    {
+    "if": {
+     "quest": "arm_courage",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "arm_courage_0"
+   },
+   {
+    "if": {
+     "quest": "arm_courage",
+     "stage": 0
+    },
+    "node": "arm_courage_0_wait"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -1511,9 +1915,71 @@
      }
     ]
    },
+   "arm_courage_0": {
+    "text": "Quiet down there. Were you afraid?",
+    "options": [
+     {
+      "text": "Yes.",
+      "do": [
+       [
+        "advance",
+        "arm_courage"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm_courage_0_wait": {
+    "text": "Crush them; blades slide off. Eat before you need to.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_arm_courage": {
+    "text": "The dead walk under the abbey and the villages above can hear them. Clear a way. I am not asking you to hate them.",
+    "options": [
+     {
+      "text": "I'll go down.",
+      "do": [
+       [
+        "start_quest",
+        "arm_courage"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "The Crown arms those who stand for it.",
     "options": [
+     {
+      "text": "About: The Arm of Courage: The Shield",
+      "goto": "offer_arm_courage",
+      "if": {
+       "all": [
+        {
+         "quest": "arm_courage",
+         "stage": "new"
+        },
+        {
+         "quest": "pilgrimage",
+         "stage": "done"
+        },
+        {
+         "quest": "covenant",
+         "stage": "done"
+        }
+       ]
+      }
+     },
      {
       "text": "Show me the armoury.",
       "do": [
@@ -1533,13 +1999,175 @@
  "scholar_nefret": {
   "entry": [
    {
+    "if": {
+     "quest": "arm_discernment",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "arm_discernment_0"
+   },
+   {
+    "if": {
+     "quest": "arm_discernment",
+     "stage": 0
+    },
+    "node": "arm_discernment_0_wait"
+   },
+   {
+    "if": {
+     "quest": "arm_discernment",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "arm_discernment_1"
+   },
+   {
     "node": "hello"
    }
   ],
   "nodes": {
+   "arm_discernment_0": {
+    "text": "Now you know the shape of it.",
+    "options": [
+     {
+      "text": "Show me the man's scroll.",
+      "do": [
+       [
+        "advance",
+        "arm_discernment"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm_discernment_0_wait": {
+    "text": "The Black Cube's own catechism. It is in the crypt. Read it as a warning.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_discernment_1_question": {
+    "text": "Yes. Whoever wrote it, she does not forbid being asked.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_discernment_1_first": {
+    "text": "Yes. She has never needed to be either.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_discernment_1_refuse": {
+    "text": "The honest answer, and enough. You need not prove a forgery to decline it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_discernment_1": {
+    "text": "It reads: 'I alone am first. Kneel and be saved. Who asks by what you know this is already mine.'",
+    "options": [
+     {
+      "text": "It is false: it forbids the question.",
+      "goto": "arm_discernment_1_question",
+      "do": [
+       [
+        "mark",
+        "arm_discernment",
+        "question"
+       ],
+       [
+        "advance",
+        "arm_discernment"
+       ]
+      ]
+     },
+     {
+      "text": "It is false: it claims to be first and alone.",
+      "goto": "arm_discernment_1_first",
+      "do": [
+       [
+        "mark",
+        "arm_discernment",
+        "first"
+       ],
+       [
+        "advance",
+        "arm_discernment"
+       ]
+      ]
+     },
+     {
+      "text": "I cannot know who wrote it, but I will not obey it.",
+      "goto": "arm_discernment_1_refuse",
+      "do": [
+       [
+        "mark",
+        "arm_discernment",
+        "refuse"
+       ],
+       [
+        "advance",
+        "arm_discernment"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_arm_discernment": {
+    "text": "A man in the market sells 'the Lady's own words', sealed, and says those who doubt them are lost. Learn how such voices sound, then judge.",
+    "options": [
+     {
+      "text": "I'll look into it.",
+      "do": [
+       [
+        "start_quest",
+        "arm_discernment"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Mind the scrolls.",
     "options": [
+     {
+      "text": "About: The Arm of Discernment: The Circlet",
+      "goto": "offer_arm_discernment",
+      "if": {
+       "all": [
+        {
+         "quest": "arm_discernment",
+         "stage": "new"
+        },
+        {
+         "quest": "pilgrimage",
+         "stage": "done"
+        },
+        {
+         "quest": "covenant",
+         "stage": "done"
+        }
+       ]
+      }
+     },
      {
       "text": "What can the library spare?",
       "do": [
@@ -1753,6 +2381,29 @@
     "node": "unsayable_1"
    },
    {
+    "if": {
+     "quest": "arm_wisdom",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "arm_wisdom_0"
+   },
+   {
+    "if": {
+     "quest": "arm_wisdom",
+     "stage": 0
+    },
+    "node": "arm_wisdom_0_wait"
+   },
+   {
+    "if": {
+     "quest": "arm_wisdom",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "arm_wisdom_1"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -1919,6 +2570,125 @@
      }
     ]
    },
+   "arm_wisdom_0": {
+    "text": "Three readings. Now what is a doctrine for?",
+    "options": [
+     {
+      "text": "I'll answer.",
+      "do": [
+       [
+        "advance",
+        "arm_wisdom"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm_wisdom_0_wait": {
+    "text": "The Sanctuary holds two of them; the logician's draft is in Nefershal.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_wisdom_1_raft": {
+    "text": "Then do not burn it before you reach the bank. Here is your lamp.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_wisdom_1_map": {
+    "text": "And to be redrawn when the river moves. Here is your lamp.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_wisdom_1_unsure": {
+    "text": "That one I believe at once. Here is your lamp.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_wisdom_1": {
+    "text": "What is it for?",
+    "options": [
+     {
+      "text": "A raft: to cross with, not to carry.",
+      "goto": "arm_wisdom_1_raft",
+      "do": [
+       [
+        "mark",
+        "arm_wisdom",
+        "raft"
+       ],
+       [
+        "advance",
+        "arm_wisdom"
+       ]
+      ]
+     },
+     {
+      "text": "A map: useful, and never the land.",
+      "goto": "arm_wisdom_1_map",
+      "do": [
+       [
+        "mark",
+        "arm_wisdom",
+        "map"
+       ],
+       [
+        "advance",
+        "arm_wisdom"
+       ]
+      ]
+     },
+     {
+      "text": "I am not sure yet.",
+      "goto": "arm_wisdom_1_unsure",
+      "do": [
+       [
+        "mark",
+        "arm_wisdom",
+        "unsure"
+       ],
+       [
+        "advance",
+        "arm_wisdom"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_arm_wisdom": {
+    "text": "Wisdom is not a shelf of answers. Read three who disagree, then tell me what you will do with a doctrine.",
+    "options": [
+     {
+      "text": "I'll read them.",
+      "do": [
+       [
+        "start_quest",
+        "arm_wisdom"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "Something is honoured here. Whether 'there' and 'is' are the right words for it, I decline to say, and I decline to say it is nothing.",
     "options": [
@@ -1951,6 +2721,22 @@
       }
      },
      {
+      "text": "About: The Arm of Wisdom: The Lamp",
+      "goto": "offer_arm_wisdom",
+      "if": {
+       "all": [
+        {
+         "quest": "arm_wisdom",
+         "stage": "new"
+        },
+        {
+         "quest": "pilgrimage",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
       "text": "Is she there at all?",
       "goto": "topic_0"
      },
@@ -1970,6 +2756,14 @@
      "ready": true
     },
     "node": "prison_0"
+   },
+   {
+    "if": {
+     "quest": "arm_compassion",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "arm_compassion_1"
    },
    {
     "node": "hello"
@@ -2055,6 +2849,60 @@
        [
         "advance",
         "prison"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm_compassion_1_leave": {
+    "text": "When you look back from the path, he is eating.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_compassion_1_share": {
+    "text": "He watches you chew, then copies you. Halfway through he stops copying.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_compassion_1": {
+    "text": "He looks at the food, and waits.",
+    "options": [
+     {
+      "text": "Leave it beside him and go.",
+      "goto": "arm_compassion_1_leave",
+      "do": [
+       [
+        "mark",
+        "arm_compassion",
+        "leave"
+       ],
+       [
+        "advance",
+        "arm_compassion"
+       ]
+      ]
+     },
+     {
+      "text": "Eat with him.",
+      "goto": "arm_compassion_1_share",
+      "do": [
+       [
+        "mark",
+        "arm_compassion",
+        "share"
+       ],
+       [
+        "advance",
+        "arm_compassion"
        ]
       ]
      },
@@ -2162,10 +3010,107 @@
  "nameless_wanderer": {
   "entry": [
    {
+    "if": {
+     "quest": "arm_sovereignty",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "arm_sovereignty_0"
+   },
+   {
+    "if": {
+     "quest": "arm_sovereignty",
+     "stage": 0
+    },
+    "node": "arm_sovereignty_0_wait"
+   },
+   {
+    "if": {
+     "quest": "arm_sovereignty",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "arm_sovereignty_1"
+   },
+   {
+    "if": {
+     "quest": "arm_sovereignty",
+     "stage": 1
+    },
+    "node": "arm_sovereignty_1_wait"
+   },
+   {
     "node": "hello"
    }
   ],
   "nodes": {
+   "arm_sovereignty_0": {
+    "text": "Fewer voices shouting. Now the quieter one.",
+    "options": [
+     {
+      "text": "Which one?",
+      "do": [
+       [
+        "advance",
+        "arm_sovereignty"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm_sovereignty_0_wait": {
+    "text": "South of the fields, still.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm_sovereignty_1": {
+    "text": "Did you find one? Most find several, and one of them sounds like themselves. Wear this.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "arm_sovereignty"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm_sovereignty_1_wait": {
+    "text": "In the Sanctuary garden. Sit until you hear who is giving you orders.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_arm_sovereignty": {
+    "text": "Black-robed scouts still tell the river folk whom to kneel to. Send some home. Then sit at her shrine and ask who tells you.",
+    "options": [
+     {
+      "text": "I'll do both.",
+      "do": [
+       [
+        "start_quest",
+        "arm_sovereignty"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "I follow the road. I have sat with her people and with those who have other gods, or none. The good ones share food.",
     "options": [
@@ -2193,6 +3138,22 @@
    "hello": {
     "text": "No name today, thank you.",
     "options": [
+     {
+      "text": "About: The Arm of Sovereignty: The Mantle",
+      "goto": "offer_arm_sovereignty",
+      "if": {
+       "all": [
+        {
+         "quest": "arm_sovereignty",
+         "stage": "new"
+        },
+        {
+         "quest": "pilgrimage",
+         "stage": "done"
+        }
+       ]
+      }
+     },
      {
       "text": "Do you follow the Lady?",
       "goto": "topic_0"

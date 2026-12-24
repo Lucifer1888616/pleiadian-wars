@@ -628,5 +628,377 @@
     "covenant": 80
    }
   }
+ },
+ "arm_wisdom": {
+  "name": "The Arm of Wisdom: The Lamp",
+  "giver": "brother_ilan",
+  "requires": [
+   "pilgrimage"
+  ],
+  "offer": "Wisdom is not a shelf of answers. Read three who disagree, then tell me what you will do with a doctrine.",
+  "accept": "I'll read them.",
+  "stages": [
+   {
+    "journal": "Read 'The Book of the Seven Arms' and 'Of the Logos, Who Is Not a King', and the 'Seven Principles of Sovereignty'.",
+    "read": [
+     "seven_arms",
+     "logos_treatise",
+     "sovereign_rule"
+    ],
+    "to": "brother_ilan",
+    "working": "The Sanctuary holds two of them; the logician's draft is in Nefershal.",
+    "done": "Three readings. Now what is a doctrine for?",
+    "reply": "I'll answer."
+   },
+   {
+    "journal": "Tell Brother Ilan what a doctrine is for.",
+    "to": "brother_ilan",
+    "done": "What is it for?",
+    "working": "What is it for?",
+    "choices": [
+     {
+      "reply": "A raft: to cross with, not to carry.",
+      "value": "raft",
+      "answer": "Then do not burn it before you reach the bank. Here is your lamp.",
+      "rep": {}
+     },
+     {
+      "reply": "A map: useful, and never the land.",
+      "value": "map",
+      "answer": "And to be redrawn when the river moves. Here is your lamp.",
+      "rep": {}
+     },
+     {
+      "reply": "I am not sure yet.",
+      "value": "unsure",
+      "answer": "That one I believe at once. Here is your lamp.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "discernment": 800,
+    "devotion": 1200
+   },
+   "items": {
+    "lamp_of_wisdom": 1
+   },
+   "rep": {
+    "covenant": 60
+   }
+  }
+ },
+ "arm_sovereignty": {
+  "name": "The Arm of Sovereignty: The Mantle",
+  "giver": "nameless_wanderer",
+  "requires": [
+   "pilgrimage"
+  ],
+  "offer": "Black-robed scouts still tell the river folk whom to kneel to. Send some home. Then sit at her shrine and ask who tells you.",
+  "accept": "I'll do both.",
+  "stages": [
+   {
+    "journal": "Turn back 5 Obsidian scouts south of Greenriver.",
+    "kill": {
+     "npc": "cultist_scout",
+     "count": 5
+    },
+    "to": "nameless_wanderer",
+    "working": "South of the fields, still.",
+    "done": "Fewer voices shouting. Now the quieter one.",
+    "reply": "Which one?"
+   },
+   {
+    "journal": "Meditate at the Shrine of Sovereignty.",
+    "visit": [
+     "shrine_sovereignty"
+    ],
+    "to": "nameless_wanderer",
+    "working": "In the Sanctuary garden. Sit until you hear who is giving you orders.",
+    "done": "Did you find one? Most find several, and one of them sounds like themselves. Wear this.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 1500,
+    "devotion": 1200
+   },
+   "items": {
+    "mantle_of_sovereignty": 1
+   },
+   "rep": {
+    "covenant": 60
+   }
+  }
+ },
+ "arm_compassion": {
+  "name": "The Arm of Compassion: The Open Hand",
+  "giver": "elder_maren",
+  "requires": [
+   "pilgrimage"
+  ],
+  "offer": "There is a soldier in the Sanctuary who does not know he may eat until told. Take him food, and do not make him owe you for it.",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Bring Elder Maren 4 cooked river trout and a healing draught for the road.",
+    "bring": {
+     "cooked_trout": 4,
+     "healing_draught": 1
+    },
+    "to": "elder_maren",
+    "working": "Trout from the river, a draught from the cauldron. Rivermint grows to the north-east.",
+    "done": "Packed. Now take it to him.",
+    "reply": "I will."
+   },
+   {
+    "journal": "Take the food to Vesh.",
+    "to": "vesh",
+    "done": "He looks at the food, and waits.",
+    "working": "He looks at the food, and waits.",
+    "choices": [
+     {
+      "reply": "Leave it beside him and go.",
+      "value": "leave",
+      "answer": "When you look back from the path, he is eating.",
+      "rep": {}
+     },
+     {
+      "reply": "Eat with him.",
+      "value": "share",
+      "answer": "He watches you chew, then copies you. Halfway through he stops copying.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "alchemy": 800,
+    "cooking": 800,
+    "devotion": 1200
+   },
+   "items": {
+    "hands_of_compassion": 1
+   },
+   "rep": {
+    "covenant": 60
+   }
+  }
+ },
+ "arm_discernment": {
+  "name": "The Arm of Discernment: The Circlet",
+  "giver": "scholar_nefret",
+  "requires": [
+   "pilgrimage",
+   "covenant"
+  ],
+  "offer": "A man in the market sells 'the Lady's own words', sealed, and says those who doubt them are lost. Learn how such voices sound, then judge.",
+  "accept": "I'll look into it.",
+  "stages": [
+   {
+    "journal": "Read the 'Catechism of the Six Faces' in the crypt under the abbey.",
+    "read": [
+     "black_catechism"
+    ],
+    "to": "scholar_nefret",
+    "working": "The Black Cube's own catechism. It is in the crypt. Read it as a warning.",
+    "done": "Now you know the shape of it.",
+    "reply": "Show me the man's scroll."
+   },
+   {
+    "journal": "Judge the sealed scroll for Scholar Nefret.",
+    "to": "scholar_nefret",
+    "done": "It reads: 'I alone am first. Kneel and be saved. Who asks by what you know this is already mine.'",
+    "working": "It reads: 'I alone am first. Kneel and be saved. Who asks by what you know this is already mine.'",
+    "choices": [
+     {
+      "reply": "It is false: it forbids the question.",
+      "value": "question",
+      "answer": "Yes. Whoever wrote it, she does not forbid being asked.",
+      "rep": {}
+     },
+     {
+      "reply": "It is false: it claims to be first and alone.",
+      "value": "first",
+      "answer": "Yes. She has never needed to be either.",
+      "rep": {}
+     },
+     {
+      "reply": "I cannot know who wrote it, but I will not obey it.",
+      "value": "refuse",
+      "answer": "The honest answer, and enough. You need not prove a forgery to decline it.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "discernment": 1500,
+    "devotion": 1200
+   },
+   "items": {
+    "circlet_of_discernment": 1
+   },
+   "rep": {
+    "covenant": 60
+   }
+  }
+ },
+ "arm_courage": {
+  "name": "The Arm of Courage: The Shield",
+  "giver": "captain_aldric",
+  "requires": [
+   "pilgrimage",
+   "covenant"
+  ],
+  "offer": "The dead walk under the abbey and the villages above can hear them. Clear a way. I am not asking you to hate them.",
+  "accept": "I'll go down.",
+  "stages": [
+   {
+    "journal": "Lay to rest 6 restless skeletons beneath the abbey.",
+    "kill": {
+     "npc": "skeleton",
+     "count": 6
+    },
+    "to": "captain_aldric",
+    "working": "Crush them; blades slide off. Eat before you need to.",
+    "done": "Quiet down there. Were you afraid?",
+    "reply": "Yes."
+   },
+   {
+    "journal": "Tell Sir Jacob what you did.",
+    "to": "sir_jacob",
+    "done": "Aldric says you were afraid and went. That is the only kind I can use. Carry this.",
+    "reply": "Thank you.",
+    "working": "Aldric says you were afraid and went. That is the only kind I can use. Carry this.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "vitality": 1500,
+    "devotion": 1200
+   },
+   "items": {
+    "shield_of_courage": 1
+   },
+   "rep": {
+    "covenant": 60
+   }
+  }
+ },
+ "arm_regeneration": {
+  "name": "The Arm of Regeneration: The Steps",
+  "giver": "elder_maren",
+  "requires": [
+   "pilgrimage"
+  ],
+  "offer": "The fields by the old shrine have been sour since the black banner passed. Sow them back to life with me.",
+  "accept": "I'll help.",
+  "stages": [
+   {
+    "journal": "Bring Elder Maren 8 barley and 4 rivermint.",
+    "bring": {
+     "barley": 8,
+     "river_herb": 4
+    },
+    "to": "elder_maren",
+    "working": "The barley fields are south, rivermint north-east.",
+    "done": "Good seed. Now offer the first of it where she is honoured.",
+    "reply": "I will."
+   },
+   {
+    "journal": "Meditate at the Shrine of Regeneration.",
+    "visit": [
+     "shrine_regeneration"
+    ],
+    "to": "elder_maren",
+    "working": "In the Sanctuary. Think of a field after a flood.",
+    "done": "Something green, already. Not the field we had. Walk well on it.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "farming": 900,
+    "herbalism": 900,
+    "devotion": 1200
+   },
+   "items": {
+    "steps_of_regeneration": 1
+   },
+   "rep": {
+    "covenant": 60
+   }
+  }
+ },
+ "arm_liberation": {
+  "name": "The Arm of Liberation: The Ring",
+  "giver": "moshe_reed",
+  "requires": [
+   "arm_wisdom",
+   "arm_sovereignty",
+   "arm_compassion",
+   "arm_discernment",
+   "arm_courage",
+   "arm_regeneration"
+  ],
+  "offer": "Six arms are yours. The seventh is not a prize for holding six. Sit once more, and then tell me what you are still bound to.",
+  "accept": "I'll sit with it.",
+  "stages": [
+   {
+    "journal": "Meditate at the Shrine of Liberation.",
+    "visit": [
+     "shrine_liberation"
+    ],
+    "to": "moshe_reed",
+    "working": "The last shrine. There is no hurry, which is difficult.",
+    "done": "What holds you?",
+    "reply": "I'll say."
+   },
+   {
+    "journal": "Tell Moshe Reed what still binds you.",
+    "to": "moshe_reed",
+    "done": "Name it, if you can.",
+    "working": "Name it, if you can.",
+    "choices": [
+     {
+      "reply": "The wish to be right about her.",
+      "value": "certainty",
+      "answer": "Mine too. Some mornings. Take the ring; it will not cure that.",
+      "rep": {}
+     },
+     {
+      "reply": "The wish to keep what will not stay.",
+      "value": "keeping",
+      "answer": "Love it while it is here. Take the ring; it will not stay either.",
+      "rep": {}
+     },
+     {
+      "reply": "I cannot see it yet.",
+      "value": "unseen",
+      "answer": "Then you are honest, and that is where the looking starts. Take the ring.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 3000,
+    "devotion": 1200
+   },
+   "items": {
+    "ring_of_liberation": 1
+   },
+   "rep": {
+    "covenant": 60
+   }
+  }
  }
 }

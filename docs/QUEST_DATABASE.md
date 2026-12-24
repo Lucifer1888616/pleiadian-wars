@@ -108,3 +108,59 @@
 - Step 1: Speak with Vesh, east of the statue court.
 - Step 2: Tell Moshe Reed what happened.
 - Reward: Contemplation 2000 xp; Vitality 1500 xp; Prophetic robe skirt x1; Covenant of Min-Hapi +80
+
+## The Arm of Wisdom: The Lamp
+
+- Given by: Brother Ilan
+- After: The Pilgrimage of Seven Arms
+- Step 1: Read 'The Book of the Seven Arms' and 'Of the Logos, Who Is Not a King', and the 'Seven Principles of Sovereignty'.
+- Step 2: Tell Brother Ilan what a doctrine is for.
+- Reward: Discernment 800 xp; Devotion 1200 xp; Lamp of Wisdom x1; Covenant of Min-Hapi +60
+
+## The Arm of Sovereignty: The Mantle
+
+- Given by: A nameless wanderer
+- After: The Pilgrimage of Seven Arms
+- Step 1: Turn back 5 Obsidian scouts south of Greenriver.
+- Step 2: Meditate at the Shrine of Sovereignty.
+- Reward: Defense 1500 xp; Devotion 1200 xp; Mantle of Sovereignty x1; Covenant of Min-Hapi +60
+
+## The Arm of Compassion: The Open Hand
+
+- Given by: Elder Maren
+- After: The Pilgrimage of Seven Arms
+- Step 1: Bring Elder Maren 4 cooked river trout and a healing draught for the road.
+- Step 2: Take the food to Vesh.
+- Reward: Alchemy 800 xp; Cooking 800 xp; Devotion 1200 xp; Hands of Compassion x1; Covenant of Min-Hapi +60
+
+## The Arm of Discernment: The Circlet
+
+- Given by: Scholar Nefret
+- After: The Pilgrimage of Seven Arms, The Royal Covenant
+- Step 1: Read the 'Catechism of the Six Faces' in the crypt under the abbey.
+- Step 2: Judge the sealed scroll for Scholar Nefret.
+- Reward: Discernment 1500 xp; Devotion 1200 xp; Circlet of Discernment x1; Covenant of Min-Hapi +60
+
+## The Arm of Courage: The Shield
+
+- Given by: Captain Aldric
+- After: The Pilgrimage of Seven Arms, The Royal Covenant
+- Step 1: Lay to rest 6 restless skeletons beneath the abbey.
+- Step 2: Tell Sir Jacob what you did.
+- Reward: Vitality 1500 xp; Devotion 1200 xp; Shield of Courage x1; Covenant of Min-Hapi +60
+
+## The Arm of Regeneration: The Steps
+
+- Given by: Elder Maren
+- After: The Pilgrimage of Seven Arms
+- Step 1: Bring Elder Maren 8 barley and 4 rivermint.
+- Step 2: Meditate at the Shrine of Regeneration.
+- Reward: Farming 900 xp; Herbalism 900 xp; Devotion 1200 xp; Steps of Regeneration x1; Covenant of Min-Hapi +60
+
+## The Arm of Liberation: The Ring
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Arm of Wisdom: The Lamp, The Arm of Sovereignty: The Mantle, The Arm of Compassion: The Open Hand, The Arm of Discernment: The Circlet, The Arm of Courage: The Shield, The Arm of Regeneration: The Steps
+- Step 1: Meditate at the Shrine of Liberation.
+- Step 2: Tell Moshe Reed what still binds you.
+- Reward: Contemplation 3000 xp; Devotion 1200 xp; Ring of Liberation x1; Covenant of Min-Hapi +60

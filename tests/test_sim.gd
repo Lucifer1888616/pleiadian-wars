@@ -62,7 +62,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -674,3 +674,111 @@ func _theology() -> void:
 	var save: Dictionary = JSON.parse_string(JSON.stringify(sim.remove_player(1)))
 	var again := Sim.new(1).add_player(2, "Seeker", save)
 	check(again.lore == p.lore and again.marks == p.marks, "reading and choices are saved")
+
+## Satisfies whatever the current stage asks for, then speaks to whoever ends it.
+func finish(sim: Sim, p: PlayerState, quest: String) -> void:
+	var def: Dictionary = DB.table("quests")[quest]
+	p.quests[quest] = {"stage": 0, "kills": 0, "done": false}
+	for i in def.stages.size():
+		var stage: Dictionary = def.stages[i]
+		if stage.has("kill"):
+			p.quests[quest].kills = int(stage.kill.count)
+		for item in stage.get("bring", {}):
+			p.add_item(item, int(stage.bring[item]))
+		for mark in stage.get("visit", []):
+			p.marks[mark] = "sat"
+		for book in stage.get("read", []):
+			p.lore[book] = true
+		var who: String = stage.to
+		for map_id in sim.maps:
+			if sim.maps[map_id].def.npcs.any(func(e): return e[0] == who):
+				p.map_id = map_id
+		for n in sim.npcs.values():
+			if n.type == who:
+				p.pos = sim.maps[p.map_id].find_path(sim.maps[p.map_id].spawn, func(t): return Sim._adjacent(t, n.pos), n.pos).back()
+		var reply: String = stage.choices[0].reply if stage.has("choices") else stage.reply
+		talk(sim, p, who, [reply])
+
+func _seven_arms() -> void:
+	var sim := Sim.new(14)
+	var p := sim.add_player(1, "Adept")
+	var arms := ["wisdom", "sovereignty", "compassion", "discernment", "courage", "regeneration", "liberation"]
+	var quests := DB.table("quests")
+	var slots := {}
+	set_level(p, ["devotion", "vitality"], 40)
+	for arm in arms:
+		var id: String = "arm_" + arm
+		var power := ""
+		for a in DB.table("abilities"):
+			if DB.table("abilities")[a].get("quest", "") == id:
+				power = a
+		sim.command(1, {"t": "ability", "id": power})
+		check(power != "" and p.active != power, arm + " power is locked at first")
+		p.inv.fill(null)
+		finish(sim, p, id)
+		var gift: String = quests[id].reward.items.keys()[0]
+		check(p.quests[id].done and p.count(gift) == 1, "questline of " + arm)
+		check(DB.item(gift).quest and DB.item(gift).has("slot"), "sacred item of " + arm)
+		slots[DB.item(gift).slot] = true
+		sim.command(1, {"t": "item", "slot": slot(p, gift), "action": "equip"})
+		check(p.equip.get(DB.item(gift).slot) == gift, "wears " + gift)
+	check(slots.size() == 7, "seven different places on the body")
+
+	# Each power does its own thing.
+	var use_power := func(id: String):
+		p.active = ""
+		p.devotion = p.max_devotion()
+		sim.command(1, {"t": "ability", "id": id})
+	use_power.call("lamp_of_wisdom")
+	var before: int = p.xp.mining
+	p.gain("mining", 100)
+	check(p.xp.mining - before == 110, "wisdom: learns faster")
+
+	use_power.call("unbowed")
+	p.map_id = "abbey"
+	p.pos = Vector2i(16, 35)
+	run(sim, 6)
+	check(sim.npcs.values().all(func(n): return n.target != 1), "sovereignty: nothing starts on you")
+	p.active = ""
+	check(run(sim, 6, func(): return sim.npcs.values().any(func(n): return n.target == 1)), "and does without it")
+
+	var friend := sim.add_player(2, "Friend")
+	p.map_id = "greenriver"
+	friend.map_id = "greenriver"
+	p.pos = sim.maps.greenriver.spawn
+	friend.pos = p.pos + Vector2i(2, 0)
+	for n in sim.npcs.values():
+		n.target = 0
+	p.hp = 5
+	friend.hp = 2
+	use_power.call("open_hand")
+	check(p.hp == 15 and friend.hp == 2 + friend.level("vitality") / 4, "compassion: heals those near")
+
+	var boss: Dictionary = sim.npcs[npc_id(sim, "black_knight")]
+	var warning := func(power: String) -> int:
+		sim.hazards.clear()
+		p.active = power
+		sim._slam(boss, DB.table("npcs").black_knight.slam, p)
+		return sim.hazards[0].at - sim.tick_count
+	check(warning.call("true_sight") == warning.call("") + 2, "discernment: earlier warning")
+	sim.hazards.clear()
+
+	p.active = "stand_between"
+	p.hp = p.level("vitality")
+	var calm := Sim._guard_level(p)
+	p.hp = 3
+	check(Sim._guard_level(p) == calm + 8, "courage: steadier when hurt")
+
+	p.hp = 3
+	use_power.call("green_rising")
+	run(sim, Sim.RENEWAL_TICKS)
+	check(p.hp >= 3 + Sim.RENEWAL_TICKS / 2, "regeneration: health returns over time")
+
+	p.map_id = "nefershal"
+	p.pos = sim.maps.nefershal.spawn
+	p.pvp_timer = 5
+	use_power.call("seventh_arm")
+	check(p.map_id == "nefershal" and p.devotion == p.max_devotion(), "no leaving mid-fight, and no cost")
+	p.pvp_timer = 0
+	use_power.call("seventh_arm")
+	check(p.map_id == "sanctuary", "liberation: home to the Sanctuary")

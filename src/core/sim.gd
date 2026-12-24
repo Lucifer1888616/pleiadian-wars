@@ -12,6 +12,7 @@ const PVP_LEVEL_RANGE := 10
 const ENGAGED := 8  # ticks a creature's claim on a player lasts without a swing
 const START_MAP := "greenriver"
 const COIN := "copper_coin"
+const RENEWAL_TICKS := 24
 ## The Festival of the Rising River comes round every half hour of play.
 const FESTIVAL_EVERY := 3000
 const FESTIVAL_FROM := 1500
@@ -264,6 +265,10 @@ func _tick_player(p: PlayerState) -> void:
 	if tick_count % (5 if p.active == "light_of_regeneration" else 20) == 0 and p.hp < p.level("vitality"):
 		p.hp += 1
 	_drain(p)
+	if p.renewal > 0:
+		p.renewal -= 1
+		if p.renewal % 2 == 0:
+			p.hp = mini(p.hp + 1 + p.level("vitality") / 30, p.level("vitality"))
 	if not p.action.is_empty():
 		_act(p)
 	# Navigators recover their breath faster.
@@ -401,6 +406,8 @@ func _damage(p: PlayerState, def_level: int, defence: int, def_style: String, we
 		mult *= 1.25
 	if p.active == "radiance":
 		mult *= 1.1
+	if _standing(p):
+		mult *= 1.15
 	var max_hit := 1 + int((force + 7) * (p.equipment_bonus("power") + 8) / 64.0)
 	var accuracy := p.equipment_bonus("accuracy") + (8 if p.stance == "accurate" else 0)
 	return _roll_hit(p.level(skill), accuracy, def_level, defence, max_hit, mult)
@@ -427,7 +434,10 @@ func _combat_xp(p: PlayerState, dmg: int) -> void:
 	p.gain("vitality", dmg * 5)
 
 static func _guard_level(p: PlayerState) -> int:
-	return p.level("defense") + (6 if p.stance == "defensive" else 0) + (8 if p.active == "harmonic_accord" else 0)
+	return p.level("defense") + (6 if p.stance == "defensive" else 0) + (8 if p.active == "harmonic_accord" else 0) + (8 if _standing(p) else 0)
+
+static func _standing(p: PlayerState) -> bool:
+	return p.active == "stand_between" and p.hp * 2 < p.level("vitality")
 
 ## How much of a blow of `style` gets through an active ward.
 static func _warded(p: PlayerState, style: String, share: float) -> float:
@@ -557,7 +567,7 @@ func _tick_npc(n: Dictionary) -> void:
 		n.hp = int(def.hp)
 	if target == null and int(def.aggro) > 0:
 		for p in players.values():
-			if p.map_id == n.map and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \
+			if p.map_id == n.map and p.active != "unbowed" and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \
 					and _distance(n.home, p.pos) <= 11 and map.line_of_sight(n.pos, p.pos):
 				n.target = p.id
 				target = p
@@ -611,8 +621,9 @@ func _slam(n: Dictionary, slam: Dictionary, target: PlayerState) -> void:
 		var t: Vector2i = target.pos + Vector2i(rng.randi_range(-2, 2), rng.randi_range(-2, 2))
 		if map.walkable(t) and not t in tiles:
 			tiles.append(t)
-	n.next_slam = tick_count + int(slam.every)
-	hazards.append({"map": n.map, "tiles": tiles, "at": tick_count + int(slam.delay), "damage": int(slam.damage), "source": n.id})
+	n.next_slam = tick_count + int(slam.every) + (2 if target.active == "true_sight" else 0)
+	var warning := int(slam.delay) + (2 if target.active == "true_sight" else 0)
+	hazards.append({"map": n.map, "tiles": tiles, "at": tick_count + warning, "damage": int(slam.damage), "source": n.id})
 	target.message("%s raises its weapon. Move!" % DB.table("npcs")[n.type].name)
 
 func _resolve_hazards() -> void:
@@ -672,6 +683,7 @@ func _die(p: PlayerState, killer: PlayerState = null) -> void:
 		if n.target == p.id:
 			n.target = 0
 	p.active = ""
+	p.renewal = 0
 	p.pvp_timer = 0
 	p.map_id = "sanctuary" if p.quests.get("journey", {}).get("done", false) else START_MAP
 	p.pos = maps[p.map_id].spawn
@@ -756,6 +768,15 @@ func _practise(p: PlayerState, skill: String, level: int, xp: int) -> void:
 	if p.action.wait % STUDY_EVERY == 0:
 		p.gain(skill, xp)
 
+func _move_to(p: PlayerState, map_id: String, at: Vector2i) -> void:
+	p.map_id = map_id
+	p.pos = at
+	p.steps = []
+	p.path.clear()
+	for n in npcs.values():
+		if n.target == p.id:
+			n.target = 0
+
 func _use_gate(p: PlayerState, def: Dictionary) -> void:
 	var need: Dictionary = def.get("require", {})
 	if need.has("quest") and not p.quests.get(need.quest, {}).get("done", false):
@@ -764,13 +785,7 @@ func _use_gate(p: PlayerState, def: Dictionary) -> void:
 	if need.has("skill") and p.level(need.skill[0]) < int(need.skill[1]):
 		p.message("You need %s level %d to use this gate." % [Skills.title(need.skill[0]), int(need.skill[1])])
 		return
-	p.map_id = def.dest
-	p.pos = Vector2i(int(def.arrive[0]), int(def.arrive[1]))
-	p.steps = []
-	p.path.clear()
-	for n in npcs.values():
-		if n.target == p.id:
-			n.target = 0
+	_move_to(p, def.dest, Vector2i(int(def.arrive[0]), int(def.arrive[1])))
 	p.gain("navigation", 60)
 	p.message("You arrive at %s." % maps[p.map_id].def.name)
 
@@ -859,6 +874,10 @@ func _use_ability(p: PlayerState, id: String) -> void:
 	if not abilities.has(id):
 		return
 	var a: Dictionary = abilities[id]
+	var needed: String = a.get("quest", "")
+	if needed != "" and not p.quests.get(needed, {}).get("done", false):
+		p.message("Complete %s first." % DB.table("quests")[needed].name)
+		return
 	var skill: String = a.get("skill", "devotion")
 	if p.level(skill) < int(a.level):
 		p.message("You need %s level %d for %s." % [Skills.title(skill), int(a.level), a.name])
@@ -880,6 +899,21 @@ func _use_ability(p: PlayerState, id: String) -> void:
 		p.energy = 100
 	elif id == "unbound_step":
 		p.energy = 100
+	elif id == "open_hand":
+		for other in players.values():
+			if other.map_id == p.map_id and _distance(other.pos, p.pos) <= 3:
+				other.hp = mini(other.hp + other.level("vitality") / 4, other.level("vitality"))
+				if other != p:
+					other.message("%s's open hand restores you." % p.name)
+	elif id == "green_rising":
+		p.renewal = RENEWAL_TICKS
+	elif id == "seventh_arm":
+		if p.pvp_timer > 0:
+			p.devotion += int(a.cost)
+			p.message("Not in the middle of a fight.")
+			return
+		_interrupt(p)
+		_move_to(p, "sanctuary", maps.sanctuary.spawn)
 	p.message("%s answers." % a.name)
 	p.gain("devotion", int(a.cost) * 6)
 

@@ -557,10 +557,10 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 			else:
 				b.frustum(Vector3(0, 0.73, 0), 0.0, 0.14, 0.18, 4, color.lightened(0.3))
 				b.frustum(Vector3(0, 0.91, 0), 0.14, 0.0, 0.22, 4, color.lightened(0.3))
-		"shrine":
+		"shrine_wisdom", "shrine_sovereignty", "shrine_compassion", "shrine_discernment", "shrine_courage", "shrine_regeneration", "shrine_liberation":
 			b.frustum(Vector3.ZERO, 0.46, 0.4, 0.14, 7, stone.lightened(0.35))
 			b.frustum(Vector3(0, 0.14, 0), 0.16, 0.1, 0.7, 7, Color("#eae4d0"))
-			b.emblem(Vector3(0, 1.08, 0), 0.24, color)
+			_symbol(b, model.trim_prefix("shrine_"), Vector3(0, 1.1, 0))
 		"lectern":
 			b.frustum(Vector3.ZERO, 0.28, 0.22, 0.1, 6, stone)
 			b.box(Vector3(0, 0.42, 0), Vector3(0.14, 0.66, 0.14), wood)
@@ -597,6 +597,44 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 			for i in 4:
 				b.box(Vector3(sin(i * 1.7) * 0.42, 0.5 + i * 0.22, cos(i * 1.7) * 0.42), Vector3(0.08, 0.08, 0.08), color.lightened(0.5))
 	return b.node()
+
+## Each arm's ceremonial symbol, crowning its shrine.
+static func _symbol(b: Builder, arm: String, at: Vector3) -> void:
+	var gold := Color("#f2c84a")
+	match arm:
+		"wisdom":  # a lamp
+			b.frustum(at + Vector3(0, -0.14, 0), 0.08, 0.2, 0.14, 7, gold)
+			b.frustum(at, 0.08, 0.0, 0.3, 5, Color("#ffd23a"))
+		"sovereignty":  # an unbroken ring around a standing point
+			for i in 10:
+				b.box(at + Vector3(sin(TAU * i / 10.0) * 0.24, cos(TAU * i / 10.0) * 0.24, 0), Vector3(0.1, 0.1, 0.07), Color("#8a5ad0"))
+			b.frustum(at + Vector3(0, -0.1, 0), 0.07, 0.0, 0.22, 4, gold)
+		"compassion":  # an open hand
+			var rose := Color("#f0a8b8")
+			b.box(at + Vector3(0, -0.04, 0), Vector3(0.26, 0.2, 0.07), rose)
+			for i in 4:
+				b.box(at + Vector3(-0.098 + i * 0.065, 0.14, 0), Vector3(0.05, 0.17, 0.06), rose)
+			b.box(at + Vector3(-0.19, 0.01, 0), Vector3(0.11, 0.06, 0.06), rose)
+		"discernment":  # an eye
+			b.box(at, Vector3(0.46, 0.04, 0.06), Color("#141021"))
+			b.frustum(at, 0.22, 0.0, 0.14, 4, Color("#f4f1e4"), 0.0, 0.3)
+			b.frustum(at + Vector3(0, -0.14, 0), 0.0, 0.22, 0.14, 4, Color("#f4f1e4"), 0.0, 0.3)
+			b.box(at + Vector3(0, 0, 0.06), Vector3(0.09, 0.11, 0.05), Color("#2a7fd8"))
+		"courage":  # a shield
+			b.box(at + Vector3(0, 0.05, 0), Vector3(0.36, 0.24, 0.07), Color("#c8442a"))
+			b.frustum(at + Vector3(0, -0.22, 0), 0.0, 0.25, 0.15, 4, Color("#c8442a"), PI / 4.0, 0.2)
+			b.emblem(at + Vector3(0, 0.05, 0.05), 0.09, gold)
+		"regeneration":  # a sprout
+			b.box(at + Vector3(0, -0.02, 0), Vector3(0.05, 0.4, 0.05), Color("#3f8a42"))
+			for x in [-0.12, 0.12]:
+				b.box(at + Vector3(x, 0.08 + x * 0.35, 0), Vector3(0.2, 0.09, 0.05), Color("#5fd07a"))
+			b.frustum(at + Vector3(0, 0.18, 0), 0.07, 0.0, 0.14, 5, Color("#8dffc0"))
+		"liberation":  # a ring with its lower arc broken open
+			for i in 12:
+				if i in [5, 6, 7]:
+					continue
+				b.box(at + Vector3(sin(TAU * i / 12.0) * 0.24, cos(TAU * i / 12.0) * 0.24, 0), Vector3(0.09, 0.09, 0.07), Color("#f4f4ff"))
+			b.frustum(at + Vector3(0, -0.34, 0), 0.0, 0.07, 0.12, 4, gold)
 
 # ------------------------------------------------------------- architecture
 

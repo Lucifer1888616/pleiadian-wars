@@ -435,7 +435,7 @@
  },
  "shrine_wisdom": {
   "name": "Shrine of Wisdom",
-  "model": "shrine",
+  "model": "shrine_wisdom",
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
@@ -443,7 +443,7 @@
  },
  "shrine_sovereignty": {
   "name": "Shrine of Sovereignty",
-  "model": "shrine",
+  "model": "shrine_sovereignty",
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
@@ -451,7 +451,7 @@
  },
  "shrine_compassion": {
   "name": "Shrine of Compassion",
-  "model": "shrine",
+  "model": "shrine_compassion",
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
@@ -459,7 +459,7 @@
  },
  "shrine_discernment": {
   "name": "Shrine of Discernment",
-  "model": "shrine",
+  "model": "shrine_discernment",
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
@@ -467,7 +467,7 @@
  },
  "shrine_courage": {
   "name": "Shrine of Courage",
-  "model": "shrine",
+  "model": "shrine_courage",
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
@@ -475,7 +475,7 @@
  },
  "shrine_regeneration": {
   "name": "Shrine of Regeneration",
-  "model": "shrine",
+  "model": "shrine_regeneration",
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
@@ -483,7 +483,7 @@
  },
  "shrine_liberation": {
   "name": "Shrine of Liberation",
-  "model": "shrine",
+  "model": "shrine_liberation",
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",

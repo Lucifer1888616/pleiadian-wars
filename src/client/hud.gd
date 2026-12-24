@@ -433,7 +433,7 @@ func _refresh_tab() -> void:
 		return
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
-		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks], "combat": [you.stance, you.retaliate], "devotion": [you.active, you.xp.devotion, you.xp.resonance],
+		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks], "combat": [you.stance, you.retaliate], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
 		"sound": [audio.music_on, audio.sound_on]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
@@ -560,10 +560,13 @@ func _refresh_tab() -> void:
 				var a: Dictionary = abilities[id]
 				var key: String = id
 				var level := Skills.level_for_xp(you.xp[a.get("skill", "devotion")])
-				var b := _button("%s%s (%d%s)" % ["> " if you.active == id else "", a.name, a.level, " res." if a.has("skill") else ""],
+				var b := _button("%s%s%s" % ["> " if you.active == id else "", a.name, "" if a.has("quest") else " (%d%s)" % [a.level, " res." if a.has("skill") else ""]],
 					func(): command.emit({"t": "ability", "id": key}))
 				b.tooltip_text = a.text + (" Costs %d devotion." % a.cost if a.has("cost") else " Drains devotion while held.")
-				b.disabled = level < int(a.level)
+				var locked: bool = a.has("quest") and not you.quests.get(a.quest, {}).get("done", false)
+				b.disabled = level < int(a.level) or locked
+				if locked:
+					b.tooltip_text = "%s\nComplete %s." % [a.text, DB.table("quests")[a.quest].name]
 				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 				_tab_box.add_child(b)
 			_tab_box.add_child(_label("Devotion returns by itself, or faster at an altar. Spending it costs nothing else.", Color("#d8ccae"), 200))

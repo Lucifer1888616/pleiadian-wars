@@ -4643,6 +4643,86 @@
   "color": "#e0d8c0",
   "value": 2
  },
+ "lamp_of_wisdom": {
+  "name": "Lamp of Wisdom",
+  "icon": "amulet",
+  "color": "#ffe9a0",
+  "value": 0,
+  "slot": "neck",
+  "req": {},
+  "quest": true,
+  "defence": 3,
+  "accuracy": 5,
+  "devotion_bonus": 2
+ },
+ "mantle_of_sovereignty": {
+  "name": "Mantle of Sovereignty",
+  "icon": "cape",
+  "color": "#6a3ab0",
+  "value": 0,
+  "slot": "cape",
+  "req": {},
+  "quest": true,
+  "defence": 7,
+  "devotion_bonus": 2
+ },
+ "hands_of_compassion": {
+  "name": "Hands of Compassion",
+  "icon": "gloves",
+  "color": "#f0b8c8",
+  "value": 0,
+  "slot": "hands",
+  "req": {},
+  "quest": true,
+  "defence": 6,
+  "devotion_bonus": 3
+ },
+ "circlet_of_discernment": {
+  "name": "Circlet of Discernment",
+  "icon": "helm",
+  "color": "#8fd8ff",
+  "value": 0,
+  "slot": "head",
+  "req": {},
+  "quest": true,
+  "defence": 9,
+  "accuracy": 6,
+  "devotion_bonus": 2
+ },
+ "shield_of_courage": {
+  "name": "Shield of Courage",
+  "icon": "shield",
+  "color": "#d85a3a",
+  "value": 0,
+  "slot": "shield",
+  "req": {},
+  "quest": true,
+  "defence": 20,
+  "power": 2
+ },
+ "steps_of_regeneration": {
+  "name": "Steps of Regeneration",
+  "icon": "boots",
+  "color": "#5fd07a",
+  "value": 0,
+  "slot": "feet",
+  "req": {},
+  "quest": true,
+  "defence": 6,
+  "devotion_bonus": 2
+ },
+ "ring_of_liberation": {
+  "name": "Ring of Liberation",
+  "icon": "ring",
+  "color": "#f4f4ff",
+  "value": 0,
+  "slot": "ring",
+  "req": {},
+  "quest": true,
+  "power": 3,
+  "accuracy": 4,
+  "devotion_bonus": 4
+ },
  "emerald_seal": {
   "name": "Emerald royal seal",
   "icon": "scroll",

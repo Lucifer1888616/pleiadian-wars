@@ -6,7 +6,8 @@ extends SceneTree
 const GIVE_UP := 200000  # ticks, about 33 hours of play
 const FOOD := "cooked_trout"
 const STORY := ["stranger", "broken_shrine", "seven_armed", "summons", "journey", "pilgrimage", "unsayable",
-	"emerald_king", "sapphire_throne", "watch_oath", "covenant", "prison", "gods_born", "beneath_abbey"]
+	"emerald_king", "sapphire_throne", "watch_oath", "covenant", "prison", "gods_born", "beneath_abbey", "arm_wisdom", "arm_sovereignty", "arm_compassion", "arm_discernment", "arm_courage",
+	"arm_regeneration", "arm_liberation"]
 
 var sim: Sim
 var p: PlayerState
@@ -23,7 +24,10 @@ func _init() -> void:
 		goal = step
 		var from := sim.tick_count
 		var died := deaths.size()
-		call(step)
+		if step.begins_with("arm_"):
+			arm(step)
+		else:
+			call(step)
 		var done: bool = p.quests.get(step, {}).get("done", false)
 		print("%-16s %s %6.1f min  deaths %d  combat %d  attack %d  hp %d  coins %d" % [step, "done " if done else "STUCK",
 			(sim.tick_count - from) * 0.6 / 60.0, deaths.size() - died, p.combat_level(), p.level("attack"), p.level("vitality"),
@@ -373,3 +377,51 @@ func gods_born() -> void:
 	read_book("architect_note")
 	talk("master_sean", ["Here is"])
 	talk("master_sean", ["Show that"])
+
+## Plays any questline from its own stages, so new ones need no new code.
+func arm(id: String) -> void:
+	var def: Dictionary = DB.table("quests")[id]
+	dress()
+	talk(def.giver, ["About: " + def.name, def.accept])
+	for i in def.stages.size():
+		var stage: Dictionary = def.stages[i]
+		for book in stage.get("read", []):
+			read_book(book)
+		for shrine in stage.get("visit", []):
+			travel("sanctuary")
+			until(func(): return p.marks.has(shrine), func(): use(shrine), 2000)
+			sim.command(1, {"t": "walk", "x": p.pos.x, "y": p.pos.y})
+		if stage.has("bring"):
+			make_room(stage.bring)
+		for item in stage.get("bring", {}):
+			fetch(item, int(stage.bring[item]))
+		if stage.has("kill"):
+			stock_food(16)
+			kill(stage.kill.npc, func(): return p.quests[id].kills >= int(stage.kill.count))
+		talk(stage.to, [stage.choices[0].reply if stage.has("choices") else stage.reply])
+	dress()
+
+func fetch(item: String, amount: int) -> void:
+	match item:
+		"cooked_trout":
+			stock_food(amount)
+		"healing_draught":
+			gather("greenriver", "herb_patch", "river_herb", 2)
+			craft("cauldron", "Healing draught", "healing_draught", amount)
+		"barley":
+			gather("greenriver", "barley_field", "barley", amount)
+		"river_herb":
+			gather("greenriver", "herb_patch", "river_herb", amount)
+
+func make_room(items: Dictionary) -> void:
+	var needed := 6
+	for item in items:
+		needed += int(items[item])
+	tidy()
+	if p.free_slots() < needed:
+		# Spare food goes to the bank as well.
+		until(func(): return p.ui.type == "bank", func(): use("bank"), 800)
+		for i in p.inv.size():
+			if p.inv[i] != null and p.inv[i][0] in [FOOD, "bread"]:
+				sim.command(1, {"t": "bank", "op": "deposit", "slot": i, "qty": 1})
+		sim.command(1, {"t": "close"})

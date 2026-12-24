@@ -185,6 +185,15 @@ item("relic", "Old relic", "coin", "#b9f0e0", 90)
 item("resonance_crystal", "Resonance crystal", "shard", "#7fd8ff", 18)
 item("glyph_rubbing", "Glyph rubbing", "scroll", "#e8d8b0", 12)
 item("bone", "Old bones", "bone", "#e0d8c0", 2)
+def relic(k, name, icon, color, slot, **stats):
+    item(k, name, icon, color, 0, slot=slot, req={}, quest=True, **stats)
+relic("lamp_of_wisdom", "Lamp of Wisdom", "amulet", "#ffe9a0", "neck", defence=3, accuracy=5, devotion_bonus=2)
+relic("mantle_of_sovereignty", "Mantle of Sovereignty", "cape", "#6a3ab0", "cape", defence=7, devotion_bonus=2)
+relic("hands_of_compassion", "Hands of Compassion", "gloves", "#f0b8c8", "hands", defence=6, devotion_bonus=3)
+relic("circlet_of_discernment", "Circlet of Discernment", "helm", "#8fd8ff", "head", defence=9, accuracy=6, devotion_bonus=2)
+relic("shield_of_courage", "Shield of Courage", "shield", "#d85a3a", "shield", defence=20, power=2)
+relic("steps_of_regeneration", "Steps of Regeneration", "boots", "#5fd07a", "feet", defence=6, devotion_bonus=2)
+relic("ring_of_liberation", "Ring of Liberation", "ring", "#f4f4ff", "ring", power=3, accuracy=4, devotion_bonus=4)
 item("emerald_seal", "Emerald royal seal", "scroll", "#35d18a", 1, quest=True)
 item("sapphire_seal", "Sapphire royal seal", "scroll", "#3f7fe8", 1, quest=True)
 item("knight_crest", "Black Knight's crest", "amulet", "#c8283a", 120)
@@ -248,7 +257,7 @@ station("prayer_altar", "Altar of Min-Hapi", "prayer", "#35d18a", "Pray")
 station("spring", "Healing spring", "spring", "#7fe8d0", "Bathe")
 ARMS = ["Wisdom", "Sovereignty", "Compassion", "Discernment", "Courage", "Regeneration", "Liberation"]
 for arm in ARMS:
-    station(f"shrine_{arm.lower()}", f"Shrine of {arm}", "shrine", "#8dffc0", "Meditate", principle=arm)
+    station(f"shrine_{arm.lower()}", f"Shrine of {arm}", f"shrine_{arm.lower()}", "#8dffc0", "Meditate", principle=arm)
 
 station("offering_bowl", "Offering table", "offering", "#f2c84a", "Offer at")
 for bid, b in BOOKS.items():
@@ -455,6 +464,13 @@ ABILITIES = {
     "radiance": dict(name="Radiance of the Divine Lady", level=45, kind="aura", text="Your blows strike harder."),
     "harmonic_accord": dict(name="Harmonic Accord", skill="resonance", level=10, kind="aura", text="You are harder to strike."),
     "unbound_step": dict(name="Unbound Step", skill="resonance", level=20, kind="instant", cost=10, text="Restores all run energy."),
+    "lamp_of_wisdom": dict(name="Lamp of Wisdom", level=1, quest="arm_wisdom", kind="aura", text="You learn a tenth faster."),
+    "unbowed": dict(name="Unbowed", level=1, quest="arm_sovereignty", kind="aura", text="Creatures will not start a fight with you."),
+    "open_hand": dict(name="Open Hand", level=1, quest="arm_compassion", kind="instant", cost=8, text="Heals you and everyone within three tiles."),
+    "true_sight": dict(name="True Sight", level=1, quest="arm_discernment", kind="aura", text="The ground warns you two ticks sooner."),
+    "stand_between": dict(name="Stand Between", level=1, quest="arm_courage", kind="aura", text="Below half health you hit harder and are harder to hit."),
+    "green_rising": dict(name="Green Rising", level=1, quest="arm_regeneration", kind="instant", cost=9, text="Restores health steadily for a while."),
+    "seventh_arm": dict(name="The Seventh Arm", level=1, quest="arm_liberation", kind="instant", cost=10, text="Carries you back to the Sanctuary."),
     "sevenfold_liberation": dict(name="Sevenfold Liberation", level=70, kind="instant", cost=40, text="Restores all health and run energy."),
 }
 
@@ -598,6 +614,78 @@ quest("prison", "A Prison Without Walls", "moshe_reed",
         "The wall he lives in was built carefully, over years. It will not come down because we are kind once. Go on being there.", "I will.")],
   dict(xp={"contemplation": 2000, "vitality": 1500}, items={"prophetic_legs": 1}, rep={"covenant": 80}), requires="covenant")
 
+def arm(name, title, giver, offer, accept, stages, gift, requires=("pilgrimage",), xp=None):
+    k = f"arm_{name}"
+    quest(k, title, giver, offer, accept, stages, dict(xp=dict(xp or {}, devotion=1200), items={gift: 1}, rep={"covenant": 60}), requires=list(requires))
+
+arm("wisdom", "The Arm of Wisdom: The Lamp", "brother_ilan",
+  "Wisdom is not a shelf of answers. Read three who disagree, then tell me what you will do with a doctrine.",
+  "I'll read them.",
+  [study("Read 'The Book of the Seven Arms' and 'Of the Logos, Who Is Not a King', and the 'Seven Principles of Sovereignty'.",
+        ["seven_arms", "logos_treatise", "sovereign_rule"], "brother_ilan",
+        "The Sanctuary holds two of them; the logician's draft is in Nefershal.", "Three readings. Now what is a doctrine for?", "I'll answer."),
+   choose("Tell Brother Ilan what a doctrine is for.", "brother_ilan", "What is it for?",
+        ("A raft: to cross with, not to carry.", "raft", "Then do not burn it before you reach the bank. Here is your lamp.", {}),
+        ("A map: useful, and never the land.", "map", "And to be redrawn when the river moves. Here is your lamp.", {}),
+        ("I am not sure yet.", "unsure", "That one I believe at once. Here is your lamp.", {}))],
+  "lamp_of_wisdom", xp={"discernment": 800})
+arm("sovereignty", "The Arm of Sovereignty: The Mantle", "nameless_wanderer",
+  "Black-robed scouts still tell the river folk whom to kneel to. Send some home. Then sit at her shrine and ask who tells you.",
+  "I'll do both.",
+  [kill("Turn back 5 Obsidian scouts south of Greenriver.", "cultist_scout", 5, "nameless_wanderer",
+        "South of the fields, still.", "Fewer voices shouting. Now the quieter one.", "Which one?"),
+   visit("Meditate at the Shrine of Sovereignty.", ["shrine_sovereignty"], "nameless_wanderer",
+        "In the Sanctuary garden. Sit until you hear who is giving you orders.",
+        "Did you find one? Most find several, and one of them sounds like themselves. Wear this.", "Thank you.")],
+  "mantle_of_sovereignty", xp={"defense": 1500})
+arm("compassion", "The Arm of Compassion: The Open Hand", "elder_maren",
+  "There is a soldier in the Sanctuary who does not know he may eat until told. Take him food, and do not make him owe you for it.",
+  "I'll take it.",
+  [bring("Bring Elder Maren 4 cooked river trout and a healing draught for the road.", {"cooked_trout": 4, "healing_draught": 1}, "elder_maren",
+        "Trout from the river, a draught from the cauldron. Rivermint grows to the north-east.", "Packed. Now take it to him.", "I will.", ),
+   choose("Take the food to Vesh.", "vesh", "He looks at the food, and waits.",
+        ("Leave it beside him and go.", "leave", "When you look back from the path, he is eating.", {}),
+        ("Eat with him.", "share", "He watches you chew, then copies you. Halfway through he stops copying.", {}))],
+  "hands_of_compassion", xp={"alchemy": 800, "cooking": 800})
+arm("discernment", "The Arm of Discernment: The Circlet", "scholar_nefret",
+  "A man in the market sells 'the Lady's own words', sealed, and says those who doubt them are lost. Learn how such voices sound, then judge.",
+  "I'll look into it.",
+  [study("Read the 'Catechism of the Six Faces' in the crypt under the abbey.", ["black_catechism"], "scholar_nefret",
+        "The Black Cube's own catechism. It is in the crypt. Read it as a warning.", "Now you know the shape of it.", "Show me the man's scroll."),
+   choose("Judge the sealed scroll for Scholar Nefret.", "scholar_nefret",
+        "It reads: 'I alone am first. Kneel and be saved. Who asks by what you know this is already mine.'",
+        ("It is false: it forbids the question.", "question", "Yes. Whoever wrote it, she does not forbid being asked.", {}),
+        ("It is false: it claims to be first and alone.", "first", "Yes. She has never needed to be either.", {}),
+        ("I cannot know who wrote it, but I will not obey it.", "refuse", "The honest answer, and enough. You need not prove a forgery to decline it.", {}))],
+  "circlet_of_discernment", requires=("pilgrimage", "covenant"), xp={"discernment": 1500})
+arm("courage", "The Arm of Courage: The Shield", "captain_aldric",
+  "The dead walk under the abbey and the villages above can hear them. Clear a way. I am not asking you to hate them.",
+  "I'll go down.",
+  [kill("Lay to rest 6 restless skeletons beneath the abbey.", "skeleton", 6, "captain_aldric",
+        "Crush them; blades slide off. Eat before you need to.", "Quiet down there. Were you afraid?", "Yes."),
+   speak("Tell Sir Jacob what you did.", "sir_jacob",
+        "Aldric says you were afraid and went. That is the only kind I can use. Carry this.", "Thank you.")],
+  "shield_of_courage", requires=("pilgrimage", "covenant"), xp={"vitality": 1500})
+arm("regeneration", "The Arm of Regeneration: The Steps", "elder_maren",
+  "The fields by the old shrine have been sour since the black banner passed. Sow them back to life with me.",
+  "I'll help.",
+  [bring("Bring Elder Maren 8 barley and 4 rivermint.", {"barley": 8, "river_herb": 4}, "elder_maren",
+        "The barley fields are south, rivermint north-east.", "Good seed. Now offer the first of it where she is honoured.", "I will."),
+   visit("Meditate at the Shrine of Regeneration.", ["shrine_regeneration"], "elder_maren",
+        "In the Sanctuary. Think of a field after a flood.", "Something green, already. Not the field we had. Walk well on it.", "Thank you.")],
+  "steps_of_regeneration", xp={"farming": 900, "herbalism": 900})
+SIX = ["arm_wisdom", "arm_sovereignty", "arm_compassion", "arm_discernment", "arm_courage", "arm_regeneration"]
+arm("liberation", "The Arm of Liberation: The Ring", "moshe_reed",
+  "Six arms are yours. The seventh is not a prize for holding six. Sit once more, and then tell me what you are still bound to.",
+  "I'll sit with it.",
+  [visit("Meditate at the Shrine of Liberation.", ["shrine_liberation"], "moshe_reed",
+        "The last shrine. There is no hurry, which is difficult.", "What holds you?", "I'll say."),
+   choose("Tell Moshe Reed what still binds you.", "moshe_reed", "Name it, if you can.",
+        ("The wish to be right about her.", "certainty", "Mine too. Some mornings. Take the ring; it will not cure that.", {}),
+        ("The wish to keep what will not stay.", "keeping", "Love it while it is here. Take the ring; it will not stay either.", {}),
+        ("I cannot see it yet.", "unseen", "Then you are honest, and that is where the looking starts. Take the ring.", {}))],
+  "ring_of_liberation", requires=SIX, xp={"contemplation": 3000})
+
 HELLO = {
  "elder_maren": "Greenriver is small, and it is ours.", "pilgrim_anwe": "Walk gently. The stones remember.",
  "smith_bram": "Ore to the furnace, bar to the anvil. That's the whole of my philosophy.", "merchant_tilda": "Copper's copper. What'll it be?",
@@ -638,6 +726,10 @@ TOPICS = {
  "elder_maren": [("Where can I find things here?", "Oaks and ore to the west and north-west, trout in the river, fields to the south. The strongbox keeps what you leave in it.")],
 }
 
+def needs(q):
+    r = q["requires"]
+    return r if isinstance(r, list) else ([r] if r else [])
+
 def o(text, goto=None, cond=None, do=None):
     r = {"text": text}
     if goto: r["goto"] = goto
@@ -669,7 +761,7 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
                 nodes[f"{qid}_{i}_wait"] = dict(text=st["working"], options=[bye])
                 entry.append({"if": here, "node": f"{qid}_{i}_wait"})
         if q["giver"] == npc:
-            conds = [{"quest": qid, "stage": "new"}] + ([{"quest": q["requires"], "stage": "done"}] if q["requires"] else [])
+            conds = [{"quest": qid, "stage": "new"}] + [{"quest": r, "stage": "done"} for r in needs(q)]
             nodes[f"offer_{qid}"] = dict(text=q["offer"], options=[o(q["accept"], do=[["start_quest", qid]]), o("Not now.")])
             offers.append(o(f"About: {q['name']}", f"offer_{qid}", {"all": conds}))
     options = list(offers)
@@ -714,7 +806,7 @@ for k, v in I.items():
 
 out = [HEAD + "# Quest database\n"]
 for k, q in Q.items():
-    out.append(f"## {q['name']}\n\n- Given by: {N[q['giver']]['name']}\n- After: {Q[q['requires']]['name'] if q['requires'] else 'nothing'}")
+    out.append(f"## {q['name']}\n\n- Given by: {N[q['giver']]['name']}\n- After: {', '.join(Q[r]['name'] for r in needs(q)) or 'nothing'}")
     out += [f"- Step {i + 1}: {st['journal']}" for i, st in enumerate(q["stages"])]
     r = q["reward"]
     out.append("- Reward: " + "; ".join([f"{title(a)} {b} xp" for a, b in r["xp"].items()] + [f"{I[a]['name']} x{b}" for a, b in r["items"].items()]

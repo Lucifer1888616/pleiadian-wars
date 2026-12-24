@@ -45,5 +45,5 @@ Sacred (99), each with 13 weapons and 6 armour pieces.
 
 ## Balance, as measured by the scripted player
 
-The first thirteen quests take about 35 minutes. The last takes 45 more, mostly
-training. These are a bot's numbers, not a person's.
+The story to the Black Knight takes about 80 minutes, 45 of them mostly
+training for him. The seven arms add about 20. These are a bot's numbers, not a person's.

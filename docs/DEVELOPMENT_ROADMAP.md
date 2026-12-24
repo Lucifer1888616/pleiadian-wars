@@ -20,14 +20,14 @@
 All requested parts exist and are covered by tests or the scripted playthrough:
 character creation, Greenriver, the Sanctuary, Reed, both kings, the statue,
 inventory and equipment, visible armour, combat, mining, woodcutting, fishing,
-smithing, merchant and bank, fourteen connected quests, a small dungeon, a boss, save
+smithing, merchant and bank, twenty-one connected quests, a small dungeon, a boss, save
 and load.
 
 ## Missing from the brief
 
 - Aurelheim's and Nefershal's separate named locations; royal courts, advisers,
   commanders, personal storylines and faction progression beyond shop unlocks.
-- A questline, equipment and ability for each of the seven arms.
+- Longer questlines for the seven arms: each is one short quest today.
 - Moshe Reed campaign; more than one vision.
 - Acts III–VIII.
 - Species-specific animations and backgrounds.
@@ -46,5 +46,4 @@ and Sevenfold Divine sets, and most legendary weapons.
 ## Suggested next steps
 
 1. A person plays the slice and reports what drags or confuses.
-2. The seven shrine questlines.
-3. Ironvale and the abbey's upper floors, then the Obsidian Marches.
+2. Ironvale and the abbey's upper floors, then the Obsidian Marches.

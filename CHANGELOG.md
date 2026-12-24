@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4: The seven arms
+
+- A questline, sacred item, shrine symbol and power for each of the seven arms.
+- Protocol 6.
+
 ## 0.3: Min-Hapiism
 
 - Eleven readable manuscripts, a library, and one vision.

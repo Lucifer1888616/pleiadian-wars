@@ -41,6 +41,7 @@ var devotion := 11
 var run := false
 var energy := 100
 var active := ""  # devotion ward or aura
+var renewal := 0  # ticks of Green Rising left
 var inv: Array = []
 var equip := {}
 var bank := {}
@@ -92,7 +93,7 @@ func message(text: String) -> void:
 func gain(skill: String, amount: int) -> void:
 	if amount <= 0:
 		return
-	amount = maxi(1, int(amount * xp_rate))
+	amount = maxi(1, int(amount * xp_rate * (1.1 if active == "lamp_of_wisdom" else 1.0)))
 	var before := level(skill)
 	xp[skill] = mini(xp[skill] + amount, Skills.MAX_XP)
 	events.append({"t": "xp", "skill": skill, "amount": amount})

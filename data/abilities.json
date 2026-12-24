@@ -60,6 +60,58 @@
   "cost": 10,
   "text": "Restores all run energy."
  },
+ "lamp_of_wisdom": {
+  "name": "Lamp of Wisdom",
+  "level": 1,
+  "quest": "arm_wisdom",
+  "kind": "aura",
+  "text": "You learn a tenth faster."
+ },
+ "unbowed": {
+  "name": "Unbowed",
+  "level": 1,
+  "quest": "arm_sovereignty",
+  "kind": "aura",
+  "text": "Creatures will not start a fight with you."
+ },
+ "open_hand": {
+  "name": "Open Hand",
+  "level": 1,
+  "quest": "arm_compassion",
+  "kind": "instant",
+  "cost": 8,
+  "text": "Heals you and everyone within three tiles."
+ },
+ "true_sight": {
+  "name": "True Sight",
+  "level": 1,
+  "quest": "arm_discernment",
+  "kind": "aura",
+  "text": "The ground warns you two ticks sooner."
+ },
+ "stand_between": {
+  "name": "Stand Between",
+  "level": 1,
+  "quest": "arm_courage",
+  "kind": "aura",
+  "text": "Below half health you hit harder and are harder to hit."
+ },
+ "green_rising": {
+  "name": "Green Rising",
+  "level": 1,
+  "quest": "arm_regeneration",
+  "kind": "instant",
+  "cost": 9,
+  "text": "Restores health steadily for a while."
+ },
+ "seventh_arm": {
+  "name": "The Seventh Arm",
+  "level": 1,
+  "quest": "arm_liberation",
+  "kind": "instant",
+  "cost": 10,
+  "text": "Carries you back to the Sanctuary."
+ },
  "sevenfold_liberation": {
   "name": "Sevenfold Liberation",
   "level": 70,
