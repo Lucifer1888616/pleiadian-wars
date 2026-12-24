@@ -1,0 +1,313 @@
+{
+ "title": "OPERATION SEVENFOLD",
+ "place": "PLEIADIAN FRONTIER INSTALLATION",
+ "theme": "frontier",
+ "character": "moshe",
+ "length": 2560,
+ "ledges": [
+  [
+   220,
+   640
+  ],
+  [
+   780,
+   1260
+  ],
+  [
+   1400,
+   1620
+  ],
+  [
+   1700,
+   2120
+  ],
+  [
+   2256,
+   2344
+  ],
+  [
+   2456,
+   2544
+  ]
+ ],
+ "doors": [
+  {
+   "x": 160,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 300,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 520,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 860,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1000,
+   "floor": 0,
+   "type": "dual"
+  },
+  {
+   "x": 1300,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 1500,
+   "floor": 1,
+   "type": "rifle"
+  },
+  {
+   "x": 1760,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 2060,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2200,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   420,
+   0
+  ],
+  [
+   720,
+   0
+  ],
+  [
+   940,
+   1
+  ],
+  [
+   1200,
+   0
+  ],
+  [
+   1660,
+   0
+  ],
+  [
+   1900,
+   1
+  ]
+ ],
+ "captives": [
+  [
+   600,
+   1
+  ],
+  [
+   1580,
+   1
+  ]
+ ],
+ "captive_name": "ENVOY",
+ "captive_short": "ENVOYS",
+ "relics": [
+  [
+   1180,
+   1
+  ],
+  [
+   1660,
+   0
+  ],
+  [
+   2000,
+   1
+  ]
+ ],
+ "relic_name": "INTELLIGENCE CORE",
+ "relic_short": "CORES",
+ "require": {
+  "relics": 3
+ },
+ "gate_text": "INTERCEPT THE CONSTRUCT",
+ "enemies": [
+  [
+   400,
+   0,
+   "drone"
+  ],
+  [
+   660,
+   0,
+   "drone"
+  ],
+  [
+   940,
+   0,
+   "drone"
+  ],
+  [
+   1120,
+   0,
+   "drone"
+  ],
+  [
+   1480,
+   0,
+   "drone"
+  ],
+  [
+   1860,
+   0,
+   "drone"
+  ],
+  [
+   2100,
+   0,
+   "drone"
+  ],
+  [
+   560,
+   0,
+   "legionnaire"
+  ],
+  [
+   1080,
+   0,
+   "legionnaire"
+  ],
+  [
+   1440,
+   0,
+   "legionnaire"
+  ],
+  [
+   1980,
+   0,
+   "legionnaire"
+  ],
+  [
+   480,
+   1,
+   "legionnaire"
+  ],
+  [
+   1100,
+   1,
+   "legionnaire"
+  ],
+  [
+   1800,
+   1,
+   "legionnaire"
+  ],
+  [
+   860,
+   0,
+   "mantid"
+  ],
+  [
+   1720,
+   0,
+   "mantid"
+  ],
+  [
+   1340,
+   0,
+   "trooper"
+  ],
+  [
+   2040,
+   0,
+   "trooper"
+  ],
+  [
+   920,
+   1,
+   "acolyte"
+  ],
+  [
+   2040,
+   1,
+   "acolyte"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 5,
+   "type": "drone",
+   "count": 3,
+   "every": 4
+  },
+  {
+   "door": 7,
+   "type": "legionnaire",
+   "count": 2,
+   "every": 5
+  }
+ ],
+ "checkpoints": [
+  740,
+  1360,
+  2080
+ ],
+ "boss": {
+  "kind": "construct",
+  "name": "SATURNIAN RECONNAISSANCE CONSTRUCT",
+  "short": "CONSTRUCT",
+  "hp": 48
+ },
+ "optional": [
+  "ESCORT BOTH ENVOYS TO SAFETY",
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "Speak with the Commonwealth as allies speak: openly, and asking no one to worship."
+  ],
+  [
+   "moshe",
+   "We will offer what we know and ask for what they know of PERPETUUM."
+  ],
+  [
+   "sean",
+   "Saturnian scouts are already inside their relay. Three intelligence cores are exposed."
+  ],
+  [
+   "jacob",
+   "Then we reach them first."
+  ]
+ ],
+ "outro": [
+  [
+   "moshe",
+   "The cores agree: the incarnation machinery is supplied through Orion, and built beneath Mars."
+  ],
+  [
+   "jacob",
+   "And the Commonwealth?"
+  ],
+  [
+   "moshe",
+   "They will stand with us. The Sevenfold Resistance begins today."
+  ],
+  [
+   "minhapi",
+   "Then go, my three. Let the waters find a way."
+  ]
+ ],
+ "id": 5,
+ "music": "mission"
+}

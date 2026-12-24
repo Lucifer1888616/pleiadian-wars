@@ -1,0 +1,315 @@
+{
+ "title": "THE THREE DISCIPLES",
+ "place": "EMERALD REALM ORBITAL STATION",
+ "theme": "station",
+ "character": "moshe",
+ "length": 2560,
+ "ledges": [
+  [
+   240,
+   720
+  ],
+  [
+   880,
+   1400
+  ],
+  [
+   1540,
+   2100
+  ],
+  [
+   2256,
+   2344
+  ],
+  [
+   2456,
+   2544
+  ]
+ ],
+ "doors": [
+  {
+   "x": 170,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 340,
+   "floor": 1,
+   "type": "dual"
+  },
+  {
+   "x": 600,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 940,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 1100,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 1460,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1620,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 1780,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 2040,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2180,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 2224,
+   "floor": 0,
+   "type": "rifle"
+  }
+ ],
+ "crates": [
+  [
+   440,
+   0
+  ],
+  [
+   800,
+   0
+  ],
+  [
+   1040,
+   1
+  ],
+  [
+   1360,
+   0
+  ],
+  [
+   1900,
+   1
+  ],
+  [
+   2000,
+   0
+  ]
+ ],
+ "captives": [
+  [
+   700,
+   1
+  ],
+  [
+   1380,
+   0
+  ],
+  [
+   1980,
+   1
+  ]
+ ],
+ "captive_name": "TECHNICIAN",
+ "captive_short": "CREW",
+ "terminals": [
+  [
+   660,
+   1
+  ],
+  [
+   1320,
+   1
+  ],
+  [
+   2080,
+   0
+  ]
+ ],
+ "terminal_name": "VAULT LOCKED",
+ "terminal_short": "VAULTS",
+ "require": {
+  "terminals": 3
+ },
+ "gate_text": "HOLD THE DOCKING BAY",
+ "enemies": [
+  [
+   380,
+   0,
+   "legionnaire"
+  ],
+  [
+   620,
+   0,
+   "legionnaire"
+  ],
+  [
+   920,
+   0,
+   "legionnaire"
+  ],
+  [
+   1240,
+   0,
+   "legionnaire"
+  ],
+  [
+   1700,
+   0,
+   "legionnaire"
+  ],
+  [
+   2120,
+   0,
+   "legionnaire"
+  ],
+  [
+   560,
+   1,
+   "legionnaire"
+  ],
+  [
+   1200,
+   1,
+   "legionnaire"
+  ],
+  [
+   1860,
+   1,
+   "legionnaire"
+  ],
+  [
+   840,
+   0,
+   "trooper"
+  ],
+  [
+   1540,
+   0,
+   "trooper"
+  ],
+  [
+   1980,
+   0,
+   "trooper"
+  ],
+  [
+   1700,
+   1,
+   "trooper"
+  ],
+  [
+   1140,
+   0,
+   "acolyte"
+  ],
+  [
+   1820,
+   0,
+   "acolyte"
+  ],
+  [
+   1000,
+   1,
+   "acolyte"
+  ],
+  [
+   500,
+   0,
+   "drone"
+  ],
+  [
+   1060,
+   0,
+   "drone"
+  ],
+  [
+   1440,
+   0,
+   "drone"
+  ],
+  [
+   1620,
+   0,
+   "drone"
+  ],
+  [
+   2160,
+   0,
+   "drone"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 3,
+   "type": "legionnaire",
+   "count": 2,
+   "every": 5
+  },
+  {
+   "door": 7,
+   "type": "trooper",
+   "count": 2,
+   "every": 6
+  }
+ ],
+ "checkpoints": [
+  840,
+  1480,
+  2100
+ ],
+ "boss": {
+  "kind": "walker",
+  "name": "IMPERIAL ASSAULT WALKER",
+  "short": "WALKER",
+  "hp": 80
+ },
+ "optional": [
+  "SAVE THE STATION CREW",
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "The Empire has come for the resonance engines. What heals a memory can also rewrite one."
+  ],
+  [
+   "moshe",
+   "Jacob holds the line, Sean reads the locks, and I will go where they point."
+  ],
+  [
+   "jacob",
+   "Together, then."
+  ],
+  [
+   "sean",
+   "Seal all three vaults before their walker breaches the bay."
+  ]
+ ],
+ "outro": [
+  [
+   "sean",
+   "The engines are safe. The walker's memory names a Commonwealth frontier post."
+  ],
+  [
+   "moshe",
+   "Then it is time the Commonwealth heard from us."
+  ]
+ ],
+ "id": 4,
+ "music": "mission"
+}

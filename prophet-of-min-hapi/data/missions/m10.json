@@ -1,0 +1,318 @@
+{
+ "title": "ESCAPE FROM THE RED PLANET",
+ "place": "MARTIAN ORBITAL RING",
+ "theme": "ring",
+ "character": "moshe",
+ "length": 3200,
+ "scroll": 30.0,
+ "ledges": [
+  [
+   240,
+   520
+  ],
+  [
+   640,
+   940
+  ],
+  [
+   1080,
+   1360
+  ],
+  [
+   1500,
+   1800
+  ],
+  [
+   1940,
+   2240
+  ],
+  [
+   2380,
+   2680
+  ],
+  [
+   2896,
+   2984
+  ],
+  [
+   3096,
+   3184
+  ]
+ ],
+ "doors": [
+  {
+   "x": 160,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 360,
+   "floor": 1,
+   "type": "rifle"
+  },
+  {
+   "x": 720,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1200,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 1640,
+   "floor": 0,
+   "type": "dual"
+  },
+  {
+   "x": 2080,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 2300,
+   "floor": 0,
+   "type": "hidden"
+  },
+  {
+   "x": 2560,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 2780,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   440,
+   0
+  ],
+  [
+   860,
+   0
+  ],
+  [
+   1260,
+   0
+  ],
+  [
+   1700,
+   1
+  ],
+  [
+   2140,
+   0
+  ],
+  [
+   2500,
+   0
+  ]
+ ],
+ "pickups": [
+  [
+   700,
+   1,
+   "ammo"
+  ],
+  [
+   1100,
+   0,
+   "ankh"
+  ],
+  [
+   1760,
+   1,
+   "energy"
+  ],
+  [
+   2460,
+   1,
+   "ammo"
+  ]
+ ],
+ "gate_text": "REACH THE EXTRACTION VESSEL",
+ "hazards": [
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 1000,
+   "on": 0.8,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 1900,
+   "on": 0.8,
+   "off": 1.8,
+   "phase": 1.0,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 2720,
+   "on": 0.8,
+   "off": 1.8,
+   "phase": 0.5,
+   "link": -1
+  }
+ ],
+ "enemies": [
+  [
+   420,
+   0,
+   "legionnaire"
+  ],
+  [
+   820,
+   0,
+   "legionnaire"
+  ],
+  [
+   1320,
+   0,
+   "legionnaire"
+  ],
+  [
+   1760,
+   0,
+   "legionnaire"
+  ],
+  [
+   2200,
+   0,
+   "legionnaire"
+  ],
+  [
+   2640,
+   0,
+   "legionnaire"
+  ],
+  [
+   600,
+   1,
+   "legionnaire"
+  ],
+  [
+   1180,
+   1,
+   "legionnaire"
+  ],
+  [
+   1680,
+   1,
+   "legionnaire"
+  ],
+  [
+   2440,
+   1,
+   "legionnaire"
+  ],
+  [
+   560,
+   0,
+   "drone"
+  ],
+  [
+   940,
+   0,
+   "drone"
+  ],
+  [
+   1440,
+   0,
+   "drone"
+  ],
+  [
+   2020,
+   0,
+   "drone"
+  ],
+  [
+   2400,
+   0,
+   "drone"
+  ],
+  [
+   2840,
+   0,
+   "drone"
+  ],
+  [
+   1560,
+   0,
+   "trooper"
+  ],
+  [
+   2580,
+   0,
+   "trooper"
+  ],
+  [
+   880,
+   1,
+   "mercenary"
+  ],
+  [
+   2020,
+   1,
+   "mercenary"
+  ]
+ ],
+ "checkpoints": [
+  900,
+  1700,
+  2500
+ ],
+ "boss": {
+  "kind": "gunship",
+  "name": "IMPERIAL PURSUIT GUNSHIP",
+  "short": "GUNSHIP",
+  "hp": 76
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "sean",
+   "The ring is sealing itself section by section. It will not wait for us, and it will not go back."
+  ],
+  [
+   "jacob",
+   "Engines are on my back. Keep moving."
+  ],
+  [
+   "moshe",
+   "Forward, all of us. No one is left behind."
+  ]
+ ],
+ "outro": [
+  [
+   "moshe",
+   "Extraction complete. The technologies are home."
+  ],
+  [
+   "minhapi",
+   "And the three who carried them. Rest tonight beside the water."
+  ],
+  [
+   "sean",
+   "The designs bear a Mantid signature. Whoever drew these is not on Mars."
+  ],
+  [
+   "minhapi",
+   "Then you will seek the Architects. But not tonight."
+  ]
+ ],
+ "id": 10,
+ "music": "chase"
+}

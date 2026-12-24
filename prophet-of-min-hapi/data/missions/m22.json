@@ -1,0 +1,284 @@
+{
+ "title": "THE TEMPLE OF THE FALSE GODDESS",
+ "place": "A COUNTERFEIT MANIFESTATION",
+ "theme": "false_temple",
+ "character": "moshe",
+ "length": 2720,
+ "ledges": [
+  [
+   220,
+   560
+  ],
+  [
+   700,
+   1060
+  ],
+  [
+   1200,
+   1540
+  ],
+  [
+   1680,
+   2040
+  ],
+  [
+   2416,
+   2504
+  ],
+  [
+   2616,
+   2704
+  ]
+ ],
+ "doors": [
+  {
+   "x": 130,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 620,
+   "floor": 0,
+   "type": "false"
+  },
+  {
+   "x": 880,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1120,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 1360,
+   "floor": 1,
+   "type": "false"
+  },
+  {
+   "x": 1600,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1860,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2100,
+   "floor": 0,
+   "type": "dual"
+  },
+  {
+   "x": 2360,
+   "floor": 0,
+   "type": "ammo"
+  }
+ ],
+ "crates": [
+  [
+   420,
+   0
+  ],
+  [
+   960,
+   0
+  ],
+  [
+   1440,
+   0
+  ],
+  [
+   1940,
+   0
+  ]
+ ],
+ "terminals": [
+  [
+   500,
+   1
+  ],
+  [
+   960,
+   1
+  ],
+  [
+   1500,
+   1
+  ],
+  [
+   1980,
+   1
+  ]
+ ],
+ "terminal_name": "PROJECTOR RELAY EXPOSED",
+ "terminal_short": "RELAYS",
+ "pylons": [
+  [
+   2460,
+   0,
+   "projector"
+  ],
+  [
+   2562,
+   0,
+   "projector"
+  ],
+  [
+   2660,
+   1,
+   "projector"
+  ]
+ ],
+ "require": {
+  "terminals": 4
+ },
+ "gate_text": "EXPOSE THE IMPOSTOR",
+ "hazards": [
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 780,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 1760,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.9,
+   "link": -1
+  }
+ ],
+ "enemies": [
+  [
+   440,
+   0,
+   "usher"
+  ],
+  [
+   940,
+   0,
+   "usher"
+  ],
+  [
+   1400,
+   0,
+   "usher"
+  ],
+  [
+   1900,
+   0,
+   "usher"
+  ],
+  [
+   2240,
+   0,
+   "usher"
+  ],
+  [
+   420,
+   1,
+   "usher"
+  ],
+  [
+   1300,
+   1,
+   "usher"
+  ],
+  [
+   1760,
+   1,
+   "usher"
+  ],
+  [
+   700,
+   0,
+   "priest"
+  ],
+  [
+   1560,
+   0,
+   "priest"
+  ],
+  [
+   1080,
+   0,
+   "cherub"
+  ],
+  [
+   2040,
+   0,
+   "cherub"
+  ],
+  [
+   1240,
+   0,
+   "acolyte"
+  ]
+ ],
+ "checkpoints": [
+  780,
+  1520,
+  2240
+ ],
+ "boss": {
+  "kind": "impostor",
+  "name": "THE EMERALD IMPOSTOR",
+  "short": "IMPOSTOR",
+  "hp": 66
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "impostor",
+   "My prophet. Kneel, and be spared every further choice."
+  ],
+  [
+   "moshe",
+   "She has never once asked that of me."
+  ],
+  [
+   "minhapi",
+   "Count the arms, Moshe. Then count what it asks. Expose its relays and break its projectors."
+  ]
+ ],
+ "outro": [
+  [
+   "moshe",
+   "It had six arms, and every one was reaching to take."
+  ],
+  [
+   "minhapi",
+   "Some who prayed to it were comforted. Do not mock them."
+  ],
+  [
+   "moshe",
+   "I will stay until each has heard the difference."
+  ],
+  [
+   "sean",
+   "I have served you all this while, Lady, and I still cannot say what you are."
+  ],
+  [
+   "minhapi",
+   "Then do not say it, if that is where honesty leaves you. I ask no one for a definition."
+  ]
+ ],
+ "id": 22,
+ "music": "war"
+}

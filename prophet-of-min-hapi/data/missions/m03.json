@@ -1,0 +1,276 @@
+{
+ "title": "MASTER OF THE HIDDEN CURRENT",
+ "place": "SUBTERRANEAN SACRED ARCHIVES",
+ "theme": "archives",
+ "character": "sean",
+ "length": 2400,
+ "ledges": [
+  [
+   200,
+   640
+  ],
+  [
+   760,
+   1200
+  ],
+  [
+   1320,
+   1800
+  ],
+  [
+   1880,
+   2000
+  ],
+  [
+   2096,
+   2184
+  ],
+  [
+   2296,
+   2384
+  ]
+ ],
+ "doors": [
+  {
+   "x": 140,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 280,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 560,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 900,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 980,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 1180,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 1420,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1640,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 1760,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2040,
+   "floor": 0,
+   "type": "ammo"
+  }
+ ],
+ "crates": [
+  [
+   360,
+   0
+  ],
+  [
+   700,
+   0
+  ],
+  [
+   1100,
+   1
+  ],
+  [
+   1500,
+   0
+  ],
+  [
+   1960,
+   0
+  ]
+ ],
+ "relics": [
+  [
+   600,
+   1
+  ],
+  [
+   1140,
+   1
+  ],
+  [
+   1560,
+   0
+  ],
+  [
+   1940,
+   1
+  ]
+ ],
+ "relic_name": "SACRED RECORD",
+ "relic_short": "RECORDS",
+ "terminals": [
+  [
+   2000,
+   0
+  ]
+ ],
+ "terminal_name": "GATEWAY SEALED",
+ "terminal_short": "GATEWAY",
+ "require": {
+  "relics": 4,
+  "terminals": 1
+ },
+ "gate_text": "TRACE THE HUNTER",
+ "enemies": [
+  [
+   420,
+   0,
+   "mantid"
+  ],
+  [
+   760,
+   0,
+   "mantid"
+  ],
+  [
+   1240,
+   0,
+   "mantid"
+  ],
+  [
+   1700,
+   0,
+   "mantid"
+  ],
+  [
+   500,
+   1,
+   "mantid"
+  ],
+  [
+   1000,
+   1,
+   "mantid"
+  ],
+  [
+   1660,
+   1,
+   "mantid"
+  ],
+  [
+   620,
+   0,
+   "drone"
+  ],
+  [
+   880,
+   0,
+   "drone"
+  ],
+  [
+   1340,
+   0,
+   "drone"
+  ],
+  [
+   1500,
+   0,
+   "drone"
+  ],
+  [
+   1820,
+   0,
+   "drone"
+  ],
+  [
+   1060,
+   0,
+   "legionnaire"
+  ],
+  [
+   1900,
+   0,
+   "legionnaire"
+  ],
+  [
+   820,
+   1,
+   "legionnaire"
+  ],
+  [
+   1500,
+   1,
+   "legionnaire"
+  ],
+  [
+   1580,
+   0,
+   "trooper"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 5,
+   "type": "mantid",
+   "count": 2,
+   "every": 5
+  }
+ ],
+ "checkpoints": [
+  660,
+  1220,
+  1860
+ ],
+ "boss": {
+  "kind": "hunter",
+  "name": "MANTID DIMENSIONAL HUNTER",
+  "short": "HUNTER",
+  "hp": 40
+ },
+ "optional": [
+  "FIND BOTH SACRED CACHES",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "Master Sean. A door has opened beneath my archive that no one here has built."
+  ],
+  [
+   "sean",
+   "A door built from outside still has to agree with the walls it enters. I will find the disagreement."
+  ],
+  [
+   "minhapi",
+   "Recover what was taken, and close it. Do not burn what you can merely return."
+  ]
+ ],
+ "outro": [
+  [
+   "sean",
+   "Gateway sealed. The hunter carried coordinates: an orbital station of the Emerald Realm."
+  ],
+  [
+   "minhapi",
+   "Then three must go together. Knowledge alone will not hold that station."
+  ]
+ ],
+ "id": 3,
+ "music": "mission"
+}

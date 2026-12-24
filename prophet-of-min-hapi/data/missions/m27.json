@@ -1,0 +1,350 @@
+{
+ "title": "FORTRESS BEYOND THE CUBE",
+ "place": "THE CENTRAL DIMENSIONAL STRONGHOLD",
+ "theme": "cube",
+ "character": "moshe",
+ "blessed": true,
+ "length": 3360,
+ "ledges": [
+  [
+   220,
+   560
+  ],
+  [
+   700,
+   1040
+  ],
+  [
+   1180,
+   1520
+  ],
+  [
+   1660,
+   2000
+  ],
+  [
+   2140,
+   2480
+  ],
+  [
+   2620,
+   2940
+  ],
+  [
+   3056,
+   3144
+  ],
+  [
+   3256,
+   3344
+  ]
+ ],
+ "doors": [
+  {
+   "x": 130,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 620,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 880,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1100,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 1340,
+   "floor": 1,
+   "type": "dual"
+  },
+  {
+   "x": 1600,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1840,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2080,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 2320,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 2560,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 2840,
+   "floor": 0,
+   "type": "dual"
+  }
+ ],
+ "crates": [
+  [
+   420,
+   0
+  ],
+  [
+   960,
+   0
+  ],
+  [
+   1420,
+   0
+  ],
+  [
+   1940,
+   0
+  ],
+  [
+   2500,
+   0
+  ]
+ ],
+ "pylons": [
+  [
+   500,
+   1,
+   "core"
+  ],
+  [
+   980,
+   0,
+   "core"
+  ],
+  [
+   1440,
+   1,
+   "core"
+  ],
+  [
+   1960,
+   1,
+   "core"
+  ],
+  [
+   2380,
+   0,
+   "core"
+  ],
+  [
+   2880,
+   1,
+   "core"
+  ]
+ ],
+ "pylon_short": "CORES",
+ "require": {
+  "pylons": 6
+ },
+ "gate_text": "FACE THE HEXAGONAL GUARDIAN",
+ "hazards": [
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 760,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 1240,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 1720,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.9,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 2200,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.5,
+   "link": -1
+  },
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 2720,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.3,
+   "link": -1
+  }
+ ],
+ "enemies": [
+  [
+   660,
+   0,
+   "enforcer"
+  ],
+  [
+   1600,
+   0,
+   "enforcer"
+  ],
+  [
+   2600,
+   0,
+   "enforcer"
+  ],
+  [
+   440,
+   0,
+   "sentry"
+  ],
+  [
+   1140,
+   0,
+   "sentry"
+  ],
+  [
+   2060,
+   0,
+   "sentry"
+  ],
+  [
+   2900,
+   0,
+   "sentry"
+  ],
+  [
+   840,
+   1,
+   "sentry"
+  ],
+  [
+   2240,
+   1,
+   "sentry"
+  ],
+  [
+   900,
+   0,
+   "priest"
+  ],
+  [
+   1880,
+   0,
+   "priest"
+  ],
+  [
+   1360,
+   0,
+   "guard"
+  ],
+  [
+   2440,
+   0,
+   "guard"
+  ],
+  [
+   1300,
+   1,
+   "turret"
+  ],
+  [
+   2760,
+   1,
+   "turret"
+  ],
+  [
+   1040,
+   0,
+   "drone"
+  ],
+  [
+   2140,
+   0,
+   "drone"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 6,
+   "type": "crawler",
+   "count": 3,
+   "every": 4
+  }
+ ],
+ "checkpoints": [
+  860,
+  1640,
+  2420
+ ],
+ "boss": {
+  "kind": "hexagon",
+  "name": "THE HEXAGONAL GUARDIAN",
+  "short": "GUARDIAN",
+  "hp": 84
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "aion",
+   "Six cores sustain sovereignty within the fortress. One for each Face."
+  ],
+  [
+   "jacob",
+   "Then six things are about to stop."
+  ],
+  [
+   "aion",
+   "I recommend that order be unimportant. It was important to the builders."
+  ]
+ ],
+ "outro": [
+  [
+   "aion",
+   "No core asserts authority. The fortress is consulting itself and finding no one."
+  ],
+  [
+   "sean",
+   "Three control complexes are still issuing orders. They are far apart."
+  ],
+  [
+   "moshe",
+   "Then we part for an hour."
+  ]
+ ],
+ "id": 27,
+ "music": "finale"
+}

@@ -1,0 +1,290 @@
+{
+ "title": "THE BLESSING OF MIN-HAPI",
+ "place": "THE SEVENFOLD PATH",
+ "theme": "sanctuary",
+ "character": "moshe",
+ "length": 3200,
+ "ledges": [
+  [
+   200,
+   520
+  ],
+  [
+   660,
+   980
+  ],
+  [
+   1120,
+   1440
+  ],
+  [
+   1580,
+   1900
+  ],
+  [
+   2040,
+   2360
+  ],
+  [
+   2500,
+   2780
+  ],
+  [
+   2896,
+   2984
+  ],
+  [
+   3096,
+   3184
+  ]
+ ],
+ "doors": [
+  {
+   "x": 130,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 300,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 600,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 760,
+   "floor": 1,
+   "type": "rifle"
+  },
+  {
+   "x": 1040,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1280,
+   "floor": 1,
+   "type": "dual"
+  },
+  {
+   "x": 1520,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 1760,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2000,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 2200,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 2640,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   420,
+   0
+  ],
+  [
+   900,
+   0
+  ],
+  [
+   1380,
+   0
+  ],
+  [
+   1960,
+   0
+  ],
+  [
+   2440,
+   0
+  ]
+ ],
+ "terminals": [
+  [
+   420,
+   1
+  ],
+  [
+   860,
+   1
+  ],
+  [
+   1180,
+   0
+  ],
+  [
+   1380,
+   1
+  ],
+  [
+   1840,
+   1
+  ],
+  [
+   2280,
+   1
+  ],
+  [
+   2720,
+   1
+  ]
+ ],
+ "terminal_name": "TRIAL COMPLETE",
+ "terminal_short": "TRIALS",
+ "require": {
+  "terminals": 7
+ },
+ "terminal_titles": [
+  "TRIAL OF WISDOM",
+  "TRIAL OF SOVEREIGNTY",
+  "TRIAL OF COMPASSION",
+  "TRIAL OF DISCERNMENT",
+  "TRIAL OF COURAGE",
+  "TRIAL OF REGENERATION",
+  "TRIAL OF LIBERATION"
+ ],
+ "gate_text": "MEET THE GUARDIAN",
+ "hazards": [
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 1100,
+   "on": 1.0,
+   "off": 2.0,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 1700,
+   "on": 1.0,
+   "off": 2.0,
+   "phase": 0.6,
+   "link": -1
+  },
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 2460,
+   "on": 1.0,
+   "off": 2.0,
+   "phase": 1.2,
+   "link": -1
+  }
+ ],
+ "enemies": [
+  [
+   560,
+   0,
+   "legionnaire"
+  ],
+  [
+   1000,
+   0,
+   "legionnaire"
+  ],
+  [
+   2100,
+   0,
+   "legionnaire"
+  ],
+  [
+   780,
+   0,
+   "drone"
+  ],
+  [
+   1600,
+   0,
+   "drone"
+  ],
+  [
+   2520,
+   0,
+   "drone"
+  ],
+  [
+   1320,
+   0,
+   "acolyte"
+  ],
+  [
+   2340,
+   0,
+   "acolyte"
+  ],
+  [
+   1900,
+   0,
+   "enforcer"
+  ]
+ ],
+ "checkpoints": [
+  860,
+  1500,
+  2160
+ ],
+ "boss": {
+  "kind": "trialkeeper",
+  "name": "GUARDIAN OF THE SEVEN TRIALS",
+  "short": "GUARDIAN",
+  "hp": 70
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "Before the last road, walk the seven stations of my house."
+  ],
+  [
+   "minhapi",
+   "Wisdom, Sovereignty, Compassion, Discernment, Courage, Regeneration, Liberation. I do not ask you to be flawless."
+  ],
+  [
+   "sean",
+   "And the guardian at the end?"
+  ],
+  [
+   "minhapi",
+   "A ceremonial construct. It will not kill you. It will be quite thorough."
+  ]
+ ],
+ "outro": [
+  [
+   "minhapi",
+   "Kneel if you wish. Stand if you wish. Receive what I have kept: strength for the knight, sight for the master."
+  ],
+  [
+   "moshe",
+   "And for me?"
+  ],
+  [
+   "minhapi",
+   "The same two, and the knowledge that they are with you."
+  ]
+ ],
+ "id": 26,
+ "music": "finale"
+}

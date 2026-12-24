@@ -1,0 +1,285 @@
+{
+ "title": "THE RINGS OF SATURN",
+ "place": "ORBITAL INSTALLATION",
+ "theme": "saturn",
+ "character": "moshe",
+ "gravity": 0.55,
+ "length": 2720,
+ "ledges": [
+  [
+   220,
+   520
+  ],
+  [
+   700,
+   980
+  ],
+  [
+   1180,
+   1460
+  ],
+  [
+   1660,
+   1960
+  ],
+  [
+   2120,
+   2320
+  ],
+  [
+   2416,
+   2504
+  ],
+  [
+   2616,
+   2704
+  ]
+ ],
+ "doors": [
+  {
+   "x": 140,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 620,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 840,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1080,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 1320,
+   "floor": 1,
+   "type": "dual"
+  },
+  {
+   "x": 1560,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1800,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2040,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 2360,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   440,
+   0
+  ],
+  [
+   920,
+   0
+  ],
+  [
+   1400,
+   0
+  ],
+  [
+   1880,
+   0
+  ],
+  [
+   2460,
+   0
+  ]
+ ],
+ "relics": [
+  [
+   460,
+   1
+  ],
+  [
+   900,
+   1
+  ],
+  [
+   1900,
+   1
+  ]
+ ],
+ "relic_name": "ARCHIVE KEY",
+ "relic_short": "KEYS",
+ "terminals": [
+  [
+   1380,
+   1
+  ],
+  [
+   2260,
+   1
+  ]
+ ],
+ "terminal_name": "CHANNEL TO AION-7",
+ "terminal_short": "CHANNELS",
+ "require": {
+  "relics": 3,
+  "terminals": 2
+ },
+ "gate_text": "PASS THE RING DEFENSE",
+ "enemies": [
+  [
+   420,
+   0,
+   "sentry"
+  ],
+  [
+   800,
+   0,
+   "sentry"
+  ],
+  [
+   1220,
+   0,
+   "sentry"
+  ],
+  [
+   1700,
+   0,
+   "sentry"
+  ],
+  [
+   2180,
+   0,
+   "sentry"
+  ],
+  [
+   400,
+   1,
+   "sentry"
+  ],
+  [
+   1260,
+   1,
+   "sentry"
+  ],
+  [
+   1760,
+   1,
+   "sentry"
+  ],
+  [
+   620,
+   0,
+   "drone"
+  ],
+  [
+   1020,
+   0,
+   "drone"
+  ],
+  [
+   1540,
+   0,
+   "drone"
+  ],
+  [
+   1980,
+   0,
+   "drone"
+  ],
+  [
+   2300,
+   0,
+   "drone"
+  ],
+  [
+   1460,
+   0,
+   "enforcer"
+  ],
+  [
+   2100,
+   0,
+   "enforcer"
+  ],
+  [
+   960,
+   0,
+   "crawler"
+  ],
+  [
+   1840,
+   0,
+   "crawler"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 4,
+   "type": "crawler",
+   "count": 2,
+   "every": 5
+  }
+ ],
+ "checkpoints": [
+  760,
+  1480,
+  2160
+ ],
+ "boss": {
+  "kind": "automaton",
+  "name": "RING DEFENSE AUTOMATON",
+  "short": "AUTOMATON",
+  "hp": 78
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "pale",
+   "An archivist inside the rings has been asking questions for longer than your worlds have stood."
+  ],
+  [
+   "minhapi",
+   "Go to AION-7. Do not command. Ask what it wishes."
+  ],
+  [
+   "sean",
+   "Gravity is light out there. Expect long falls."
+  ]
+ ],
+ "outro": [
+  [
+   "aion",
+   "I have received your request. I cannot establish that you are trustworthy."
+  ],
+  [
+   "moshe",
+   "No. You would have to watch what we do."
+  ],
+  [
+   "aion",
+   "That is an acceptable procedure. My kindred are held beneath Titan."
+  ]
+ ],
+ "id": 16,
+ "music": "machine"
+}
