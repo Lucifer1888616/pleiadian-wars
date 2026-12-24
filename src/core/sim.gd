@@ -456,6 +456,9 @@ func _attack_player(p: PlayerState, other: PlayerState) -> void:
 
 func _kill_npc(p: PlayerState, n: Dictionary) -> void:
 	var def: Dictionary = DB.table("npcs")[n.type]
+	for other in players.values():
+		if other.map_id == n.map:
+			other.events.append({"t": "fall", "x": n.pos.x, "y": n.pos.y})
 	n.alive = false
 	n.target = 0
 	n.respawn_at = tick_count + int(def.respawn)
@@ -1060,6 +1063,15 @@ func _complete_trade(t: Dictionary) -> void:
 
 # ----------------------------------------------------------------- snapshots
 
+## "work" while standing at a resource, station or shrine; otherwise "".
+func _doing(p: PlayerState) -> String:
+	if p.action.get("kind") == "craft":
+		return "work"
+	if p.action.get("kind") == "object" and p.steps.is_empty() \
+			and _adjacent(p.pos, maps[p.map_id].objects[p.action.id].pos):
+		return "work"
+	return ""
+
 ## What one player is allowed to know this tick.
 func snapshot(id: int) -> Dictionary:
 	var p: PlayerState = players[id]
@@ -1068,7 +1080,7 @@ func snapshot(id: int) -> Dictionary:
 		if other.map_id == p.map_id:
 			s.players.append({"id": other.id, "name": other.name, "pos": other.pos, "steps": other.steps,
 				"hp": other.hp, "max_hp": other.level("vitality"), "equip": other.equip,
-				"protect": other.protect, "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
+				"protect": other.protect, "doing": _doing(other), "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
 	for n in npcs.values():
 		if n.map == p.map_id and n.alive:
 			s.npcs.append({"id": n.id, "type": n.type, "pos": n.pos, "steps": n.steps, "hp": n.hp})

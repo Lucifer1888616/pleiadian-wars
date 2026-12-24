@@ -73,6 +73,7 @@ func _init() -> void:
 	_guide()
 	_single_combat()
 	_comforts()
+	_wire()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
@@ -665,3 +666,19 @@ func _comforts() -> void:
 	Store.write(server.save_dir + "/banned.json", {"names": "Troll", "addresses": 5})
 	check(not server.is_banned("Nice", "10.0.0.1"), "a malformed list doesn't crash")
 	server.free()
+
+func _wire() -> void:
+	var sim := Sim.new(71)
+	var p := sim.add_player(1, "Worker")
+	p.map_id = "mars"
+	p.pos = Vector2i(20, 26)
+	var snap := sim.snapshot(1)
+	var packed := Net.pack(snap)
+	check(Net.unpack(packed[0], packed[1]) == snap, "snapshot survives compression")
+	check(packed[0].size() * 3 < packed[1], "and gets much smaller")
+	check(Net.unpack(packed[0], Net.MAX_SNAPSHOT + 1).is_empty() and Net.unpack(packed[0], -1).is_empty(), "absurd sizes refused")
+	check(snap.players[0].doing == "", "idle")
+	p.map_id = "valorian"
+	p.pos = Vector2i(38, 25)
+	use(sim, p, "alloy_rock")
+	check(run(sim, 20, func(): return sim.snapshot(1).players[0].doing == "work"), "mining shows as work")

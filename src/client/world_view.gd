@@ -12,6 +12,7 @@ var _env: WorldEnvironment
 var _marker: MeshInstance3D
 var _marker_time := 0.0
 var _hazards: MeshInstance3D
+var _effects: Array = []  # {node, from, to, t, life, grow}
 
 func _ready() -> void:
 	_env = WorldEnvironment.new()
@@ -43,6 +44,9 @@ func mark(tile: Vector2i) -> void:
 func load_map(map_id: String) -> void:
 	if map != null and map.id == map_id:
 		return
+	for fx in _effects:
+		fx.node.queue_free()
+	_effects.clear()
 	for entry in movers.values() + loot.values():
 		entry.node.queue_free()
 	movers.clear()
@@ -137,14 +141,55 @@ func apply(s: Dictionary) -> void:
 		if not here.has(id):
 			loot[id].node.queue_free()
 			loot.erase(id)
+	for p in s.players:
+		var m: Dictionary = movers["p%d" % p.id]
+		if p.doing == "work":
+			# Face what is being worked on.
+			for obj in map.objects:
+				if Sim._adjacent(obj.pos, p.pos):
+					_face(m.node, world_pos(obj.pos) - world_pos(p.pos))
+					break
 	for event in s.events:
+		if event.t == "fall":
+			_burst(world_pos(Vector2i(event.x, event.y)) + Vector3(0, 0.6, 0), Color("#fff2b0"))
 		if event.t == "hit":
+			if event.style != "blade":
+				_shot(Vector2i(event.fx, event.fy), Vector2i(event.x, event.y), event.style)
 			var from := Vector2i(event.fx, event.fy)
 			for m in movers.values():
 				if m.data.pos == from:
 					m.swing = 0.4
 					_face(m.node, world_pos(Vector2i(event.x, event.y)) - world_pos(from))
 					break
+
+## A bolt that flies from shooter to target within one tick.
+func _shot(from: Vector2i, to: Vector2i, style: String) -> void:
+	var b := Models.Builder.new()
+	var color := Color("#7fe8ff") if style == "photonic" else Color("#9dffb0")
+	if style == "photonic":
+		b.box(Vector3.ZERO, Vector3(0.07, 0.07, 0.36), color)
+	else:
+		b.frustum(Vector3(0, -0.14, 0), 0.0, 0.13, 0.14, 4, color)
+		b.frustum(Vector3.ZERO, 0.13, 0.0, 0.14, 4, color)
+	var node := b.node()
+	add_child(node)
+	var start := world_pos(from) + Vector3(0, 0.95, 0)
+	var end := world_pos(to) + Vector3(0, 0.75, 0)
+	node.position = start
+	if start.distance_squared_to(end) > 0.01:
+		node.look_at(end)
+	_effects.append({"node": node, "from": start, "to": end, "t": 0.0, "life": 0.28, "grow": 0.0})
+
+## Shards flying apart where a creature fell.
+func _burst(at: Vector3, color: Color) -> void:
+	var b := Models.Builder.new()
+	for i in 8:
+		var a := TAU * i / 8.0
+		b.box(Vector3(cos(a) * 0.3, sin(a * 3.0) * 0.18, sin(a) * 0.3), Vector3(0.09, 0.09, 0.09), color)
+	var node := b.node()
+	node.position = at
+	add_child(node)
+	_effects.append({"node": node, "from": at, "to": at + Vector3(0, 0.5, 0), "t": 0.0, "life": 0.5, "grow": 2.0})
 
 ## Red squares on the tiles about to erupt, brighter as the moment nears.
 func _show_hazards(list: Array) -> void:
@@ -192,6 +237,16 @@ func _process(delta: float) -> void:
 	_marker_time -= delta
 	if _marker_time <= 0.0:
 		_marker.visible = false
+	for i in range(_effects.size() - 1, -1, -1):
+		var fx: Dictionary = _effects[i]
+		fx.t += delta / fx.life
+		if fx.t >= 1.0:
+			fx.node.queue_free()
+			_effects.remove_at(i)
+			continue
+		fx.node.position = fx.from.lerp(fx.to, fx.t)
+		if fx.grow > 0.0:
+			fx.node.scale = Vector3.ONE * (1.0 + fx.grow * fx.t) * (1.0 - fx.t * fx.t)
 	for m in movers.values():
 		var node: Node3D = m.node
 		var moving: bool = m.path.size() > 1 and m.t < 1.0
@@ -209,5 +264,8 @@ func _process(delta: float) -> void:
 			if limb:
 				limb.rotation.x = part[1]
 		var arm: Node3D = node.get_node_or_null("arm_r")
+		if arm and not moving and m.data.get("doing", "") == "work":
+			m.walk += delta * 7.0
+			arm.rotation.x = -0.9 - absf(sin(m.walk)) * 0.8
 		if arm and m.swing > 0.0:
 			arm.rotation.x = -sin(m.swing / 0.4 * PI) * 1.8

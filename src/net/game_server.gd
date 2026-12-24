@@ -159,7 +159,8 @@ func _process(delta: float) -> void:
 			save_all()
 
 func _send_snapshot(id: int) -> void:
-	net.s_snapshot.rpc_id(id, sim.snapshot(id))
+	var packed := Net.pack(sim.snapshot(id))
+	net.s_snapshot.rpc_id(id, packed[0], packed[1])
 
 func _save(id: int, data: Dictionary) -> void:
 	sessions[id].account.save = data
