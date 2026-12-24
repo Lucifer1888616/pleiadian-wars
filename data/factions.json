@@ -123,5 +123,180 @@
     "Champion"
    ]
   ]
+ },
+ "emerald_knights": {
+  "name": "Emerald Knights",
+  "ranks": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    50,
+    "Friend"
+   ],
+   [
+    150,
+    "Trusted"
+   ],
+   [
+    400,
+    "Sworn"
+   ],
+   [
+    900,
+    "Champion"
+   ]
+  ]
+ },
+ "sapphire_guardians": {
+  "name": "Sapphire Guardians",
+  "ranks": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    50,
+    "Friend"
+   ],
+   [
+    150,
+    "Trusted"
+   ],
+   [
+    400,
+    "Sworn"
+   ],
+   [
+    900,
+    "Champion"
+   ]
+  ]
+ },
+ "seven_armed": {
+  "name": "Seven-Armed Order",
+  "ranks": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    50,
+    "Friend"
+   ],
+   [
+    150,
+    "Trusted"
+   ],
+   [
+    400,
+    "Sworn"
+   ],
+   [
+    900,
+    "Champion"
+   ]
+  ]
+ },
+ "radiant_path": {
+  "name": "Order of the Radiant Path",
+  "ranks": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    50,
+    "Friend"
+   ],
+   [
+    150,
+    "Trusted"
+   ],
+   [
+    400,
+    "Sworn"
+   ],
+   [
+    900,
+    "Champion"
+   ]
+  ]
+ },
+ "pale_architects": {
+  "name": "Pale Architects",
+  "ranks": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    50,
+    "Friend"
+   ],
+   [
+    150,
+    "Trusted"
+   ],
+   [
+    400,
+    "Sworn"
+   ],
+   [
+    900,
+    "Champion"
+   ]
+  ]
+ },
+ "saturnian_wardens": {
+  "name": "Saturnian Wardens",
+  "ranks": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    50,
+    "Friend"
+   ],
+   [
+    150,
+    "Trusted"
+   ],
+   [
+    400,
+    "Sworn"
+   ],
+   [
+    900,
+    "Champion"
+   ]
+  ]
+ },
+ "nameless_wanderers": {
+  "name": "Nameless Wanderers",
+  "ranks": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    50,
+    "Friend"
+   ],
+   [
+    150,
+    "Trusted"
+   ],
+   [
+    400,
+    "Sworn"
+   ],
+   [
+    900,
+    "Champion"
+   ]
+  ]
  }
 }

@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -951,3 +951,58 @@ func _continent() -> void:
 	check(moved.map == "world" and Vector2i(moved.x, moved.y) == at("aurelheim", 40, 14) and Vector2i(moved.piles[0].x, moved.piles[0].y) == at("marches", 3, 4), "old positions move onto the continent")
 	var indoors := PlayerState.migrate({"version": 2, "map": "abbey", "x": 5, "y": 6})
 	check(indoors.map == "abbey" and indoors.x == 5, "dungeons are unchanged")
+
+func _factions() -> void:
+	var sim := Sim.new(23)
+	var p := sim.add_player(1, "Joiner")
+	var quests := DB.table("quests")
+	var factions := DB.table("factions")
+	var shops := DB.table("shops")
+	set_level(p, ["vitality"], 60)
+	for f in factions:
+		var id: String = "contract_" + f
+		check(quests.has(id), "work for " + f)
+		check(shops.values().any(func(s): return s.stock.any(func(e): return e is Dictionary and e.faction == f)), "something opens with " + f)
+		var def: Dictionary = quests[id]
+		var who: String = def.giver
+		for n in sim.npcs.values():
+			if n.type == who:
+				p.map_id = n.map
+				p.pos = sim.maps[n.map].find_path(n.pos + Vector2i(0, 6), func(t): return Sim._adjacent(t, n.pos), n.pos).back()
+		for need in (def.requires if def.requires is Array else [def.requires]):
+			if need != "":
+				p.quests[need] = {"stage": 0, "kills": 0, "done": true}
+		for round_no in 2:
+			p.inv.fill(null)
+			var before: int = p.faction.get(f, 0)
+			talk(sim, p, who, ["Contract: " + def.name, def.accept])
+			check(p.quests.has(id) and not p.quests[id].done, "takes work for " + f)
+			sim.command(1, {"t": "close"})
+			# With work in hand the rest of the conversation is still there.
+			talk(sim, p, who, [])
+			check(p.ui.type == "dialogue" and p.ui.options.any(func(o): return o.text.begins_with("About the work")), "still talks: " + f)
+			var stage: Dictionary = def.stages[0]
+			if stage.has("kill"):
+				p.quests[id].kills = int(stage.kill.count)
+			for item in stage.get("bring", {}):
+				p.add_item(item, int(stage.bring[item]))
+			sim.command(1, {"t": "close"})
+			talk(sim, p, who, ["Report: " + def.name])
+			check(p.quests[id].done and p.faction.get(f, 0) == before + 40 and p.quests[id].times == round_no + 1, "paid by %s, round %d" % [f, round_no])
+			sim.command(1, {"t": "close"})
+	# Goods wait for the rank.
+	for n in sim.npcs.values():
+		if n.type == "dame_ysara":
+			p.map_id = n.map
+			p.pos = sim.maps[n.map].find_path(n.pos + Vector2i(0, 6), func(t): return Sim._adjacent(t, n.pos), n.pos).back()
+	p.inv.fill(null)
+	p.add_item("copper_coin", 5000)
+	p.faction.emerald_knights = 80
+	talk(sim, p, "dame_ysara", ["Open the Knights"])
+	sim.command(1, {"t": "shop", "op": "buy", "item": "knights_cape", "qty": 1})
+	check(p.count("knights_cape") == 0, "no cloak for a friend")
+	p.faction.emerald_knights = 150
+	sim.command(1, {"t": "shop", "op": "buy", "item": "knights_cape", "qty": 1})
+	check(p.count("knights_cape") == 1, "cloak for the trusted")
+	var again := Sim.new(1).add_player(2, "Joiner", p.to_save())
+	check(again.quests.contract_covenant.times == 2 and again.faction == p.faction, "contracts and standing save")

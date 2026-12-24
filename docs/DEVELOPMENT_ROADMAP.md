@@ -9,7 +9,7 @@
 | 3 Emerald Sanctuary and the three principal characters | Done |
 | 4 Greenriver, Aurelheim, Nefershal | Started: compact regions on one walkable continent |
 | 5 Equipment, combat, gathering, crafting, devotion | Working; content above the early tiers is thin |
-| 6 Opening story and factions | Acts I to III and the start of IV, 5 of 13 factions |
+| 6 Opening story and factions | Acts I to III and the start of IV, 12 of 13 factions (the thirteenth is the enemy) |
 | 7 Marches, Pale Wilderness, Saturnian Depths | Marches and Pale Wilderness built; Saturnian Depths not started |
 | 8 Multiplayer and security | Core works; social features not started |
 | 9 Endgame, bosses, dimensional travel | 4 of 11 bosses, plus a siege captain |
@@ -26,7 +26,7 @@ and load.
 ## Missing from the brief
 
 - Aurelheim's and Nefershal's separate named locations; royal courts, advisers,
-  commanders, personal storylines and faction progression beyond shop unlocks.
+  commanders, personal storylines, and faction storylines beyond contracts and shops.
 - Longer questlines for the seven arms: each is one short quest today.
 - A longer Prophet's Road: it is seven quests. Visions are few.
 - The rest of Act IV, and Acts V–VIII. In Act III, *The Six Faces of Dominion* is six monuments, not the

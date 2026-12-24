@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.10: Twelve factions
+
+- Seven more factions to stand with: Emerald Knights, Sapphire Guardians,
+  Seven-Armed Order, Order of the Radiant Path, Pale Architects, Saturnian
+  Wardens and Nameless Wanderers, with five new people to speak to.
+- Every faction has a contract that can be taken again for standing, and goods
+  that open at a rank. Radiant Path, Saturnian, Temple Guardian, Prophetic and
+  Mantid Chitin armour can be bought once earned.
+- The journal lists quests first. Protocol 13.
+
 ## 0.9: The Pale Wilderness
 
 - A new region south-east of Greenriver: snowfields, a camp, three memory

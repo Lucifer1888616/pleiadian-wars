@@ -231,6 +231,102 @@
 - Step 2: Decide what becomes of the Last Gate.
 - Reward: Attack 10000 xp; Defense 10000 xp; Vitality 8000 xp; Devotion 4000 xp; Mantid Chitin helm x1; Mantid Chitin greaves x1; Copper coin x3000; Covenant of Min-Hapi +200
 
+## Bread for the Shrines
+
+- Repeatable faction contract
+- Given by: Keeper Ysolde
+- After: nothing
+- Step 1: Bring 5 barley to Keeper Ysolde.
+- Reward: Devotion 300 xp; Copper coin x60; Covenant of Min-Hapi +40
+
+## Hold the Road to Ironvale
+
+- Repeatable faction contract
+- Given by: Captain Aldric
+- After: The Black Banner
+- Step 1: Defeat 6 siege raiders beyond Ironvale's palisade.
+- Reward: Attack 700 xp; Defense 400 xp; Copper coin x320; Emerald Crown +40
+
+## Rivermint for the Library
+
+- Repeatable faction contract
+- Given by: Scholar Nefret
+- After: nothing
+- Step 1: Bring 5 rivermint to Scholar Nefret.
+- Reward: Contemplation 300 xp; Copper coin x120; Sapphire Crown +40
+
+## An Order of Iron
+
+- Repeatable faction contract
+- Given by: Tilda the merchant
+- After: nothing
+- Step 1: Bring 5 iron bars to Tilda.
+- Reward: Smithing 250 xp; Copper coin x450; Free Merchants of Amenthara +40
+
+## Thin the Legion
+
+- Repeatable faction contract
+- Given by: Rhaz of the Open Current
+- After: The Black Banner
+- Step 1: Defeat 6 Obsidian legionaries.
+- Reward: Attack 700 xp; Strength 700 xp; Copper coin x350; Open Current Brotherhood +40
+
+## Wolves in the Pinewood
+
+- Repeatable faction contract
+- Given by: Dame Ysara, Knight-Marshal
+- After: nothing
+- Step 1: Defeat 6 dire wolves in Aurelheim.
+- Reward: Attack 500 xp; Defense 300 xp; Copper coin x220; Emerald Knights +40
+
+## What Stirs in the Sand
+
+- Repeatable faction contract
+- Given by: Hapu, Sapphire Guardian
+- After: nothing
+- Step 1: Defeat 5 giant scarabs in Nefershal.
+- Reward: Strength 500 xp; Defense 300 xp; Copper coin x220; Sapphire Guardians +40
+
+## Draughts for the Sick
+
+- Repeatable faction contract
+- Given by: Sister Neru of the Seven-Armed Order
+- After: nothing
+- Step 1: Bring 3 healing draughts to Sister Neru.
+- Reward: Devotion 400 xp; Copper coin x150; Seven-Armed Order +40
+
+## Lay the Dead Down
+
+- Repeatable faction contract
+- Given by: Aster of the Radiant Path
+- After: Beneath the Ruined Abbey
+- Step 1: Defeat 5 restless skeletons beneath the abbey.
+- Reward: Sorcery 400 xp; Devotion 300 xp; Copper coin x250; Order of the Radiant Path +40
+
+## Engines Without Orders
+
+- Repeatable faction contract
+- Given by: Tz'ira, the Architect who stayed
+- After: The Road Into White
+- Step 1: Defeat 4 Architect sentinels.
+- Reward: Attack 900 xp; Dimensional Studies 400 xp; Copper coin x420; Pale Architects +40
+
+## Standing Order: Trolls
+
+- Repeatable faction contract
+- Given by: Unit Seven, last of the Saturnian Wardens
+- After: The Road Into White
+- Step 1: Defeat 4 rime trolls in the southern snow.
+- Reward: Strength 900 xp; Defense 500 xp; Copper coin x420; Saturnian Wardens +40
+
+## A Meal on the Road
+
+- Repeatable faction contract
+- Given by: A nameless wanderer
+- After: nothing
+- Step 1: Bring 5 cooked trout to the nameless wanderer.
+- Reward: Cooking 250 xp; Copper coin x60; Nameless Wanderers +40
+
 ## The Scribe's Doubt
 
 - Given by: Hathra, an old keeper

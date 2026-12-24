@@ -165,6 +165,11 @@ for s in ALL_SKILLS:
          60 + (ALL_SKILLS.index(s) * 97) % 180, 90 + (ALL_SKILLS.index(s) * 31) % 160), 9900, slot="cape", defence=9,
          devotion_bonus=2, req={s: 99}, mastery=s)
 
+# cloaks that the orders give their own
+item("knights_cape", "Cloak of the Emerald Knights", "cape", "#0f6a44", 700, slot="cape", defence=8, power=2, req={})
+item("guardians_cape", "Cloak of the Sapphire Guardians", "cape", "#173a8a", 700, slot="cape", defence=8, accuracy=4, req={})
+item("wanderers_cape", "Road-worn cloak", "cape", "#6a6a62", 500, slot="cape", defence=7, devotion_bonus=2, req={})
+
 # from the farm animals of the open country
 item("raw_beef", "Raw beef", "food", "#a84850", 6)
 item("roast_beef", "Roast beef", "food", "#8a4a30", 14, heal=8)
@@ -480,6 +485,9 @@ folk(pw, "gate_warden", [(44, 13)])
 M["ironvale"]["level"] = 22
 M["marches"]["level"] = 20
 
+folk(a, "dame_ysara", [(36, 30)]); folk(n_, "warden_hapu", [(46, 30)])
+folk(s, "sister_neru", [(20, 30)]); folk(s, "aster", [(36, 30)]); folk(pw, "unit_seven", [(28, 14)])
+
 # ------------------------------------------------- the Prophet's own campaign
 task("seer_stone", "Standing stone", "obelisk", "#8fa090", "Sit at", "You sit until the stone is warm, or you are cold. It is hard to say which.")
 h = area("hermitage", "The Hermitage above Greenriver", [36, 36], [18, 29], ["#7a8a62", "#72805a", "#83946a"], "#a89a7a", "#4a5040", "#b8c8e0", "pine", "#38603e", 167, 60)
@@ -583,6 +591,14 @@ person("river_lady", "The Lady between the rivers", look="minhapi", skin="#0f8a5
 
 person("tzira", "Tz'ira, the Architect who stayed", look="mantid", skin="#c8d0a0", cloth="#5a7080", eyes="#9fd8ff", trim="#cfd8e8", robe=True)
 
+person("dame_ysara", "Dame Ysara, Knight-Marshal", cloth="#14704a", hair="#8a5a2a",
+       wears={"body": "emerald_knight_body", "legs": "emerald_knight_legs", "weapon": "steel_longsword", "cape": "knights_cape"})
+person("warden_hapu", "Hapu, Sapphire Guardian", skin="#b88058", cloth="#173a8a",
+       wears={"body": "sapphire_guard_body", "legs": "sapphire_guard_legs", "weapon": "steel_spear", "cape": "guardians_cape"})
+person("sister_neru", "Sister Neru of the Seven-Armed Order", skin="#a87850", cloth="#1f8a5e", hair="#141018", hood="#e9e4cf", trim="#d8b13c", robe=True)
+person("aster", "Aster of the Radiant Path", look="pleiadian", skin="#e8c8a8", cloth="#dfe6f4", hair="#e8d890", eyes="#59b8ff", trim="#59b8ff", robe=True)
+person("unit_seven", "Unit Seven, last of the Saturnian Wardens", look="machine", skin="#5a6478", cloth="#3a3f4a", trim="#d8a83a", staff="#d8a83a")
+
 # ------------------------------------------------------------------- shops
 SHOPS = {
     "merchant_tilda": dict(name="Tilda's stall", stock=["pickaxe", "hatchet", "fishing_net", "bread", "arrows", "sigil_stone", "bronze_shortsword",
@@ -597,11 +613,31 @@ SHOPS = {
 }
 SHOPS["captain_rhaz"] = dict(name="Open Current stores", stock=["cooked_sturgeon", "healing_draught", "arrows", "sigil_stone", "steel_longsword", "steel_body", "steel_legs",
     dict(item="silversteel_longsword", faction="open_current", rep=100), dict(item="silversteel_body", faction="open_current", rep=100)])
-SHOP_LINE = {"captain_rhaz": "What can the Brotherhood spare?", "merchant_tilda": "Show me your goods.", "captain_aldric": "Show me the armoury.", "scholar_nefret": "What can the library spare?", "keeper_ysolde": "Show me the mastery capes."}
+# ---------------------------------------------------- what standing opens
+def ranked(faction, rep, *items): return [dict(item=i, faction=faction, rep=rep) for i in items]
+def suit(sid): return [f"{sid}_{part}" for part in ("head", "body", "legs")]
+SHOPS["merchant_tilda"]["stock"] += ranked("free_merchants", 50, "healing_draught") + ranked("free_merchants", 150, "cooked_sturgeon") + ranked("free_merchants", 400, "river_ring")
+SHOPS["keeper_ysolde"]["stock"] += ranked("covenant", 150, "prophetic_head", "prophetic_body", "prophetic_legs")
+SHOPS["captain_rhaz"]["stock"] += ranked("open_current", 400, "silversteel_legs", "silversteel_spear")
+SHOPS["dame_ysara"] = dict(name="The Knights' stores", stock=["cooked_sturgeon", "steel_shield"] + ranked("emerald_knights", 50, "silversteel_greatsword")
+    + ranked("emerald_knights", 150, "knights_cape", "crossbow"))
+SHOPS["warden_hapu"] = dict(name="The Guardians' stores", stock=["cooked_sturgeon", "arrows"] + ranked("sapphire_guardians", 50, "silversteel_khopesh")
+    + ranked("sapphire_guardians", 150, "guardians_cape", "silversteel_shield"))
+SHOPS["sister_neru"] = dict(name="The Order's vestry", stock=["healing_draught", "sigil_stone"] + ranked("seven_armed", 150, *suit("temple_guardian")))
+SHOPS["aster"] = dict(name="Stores of the Radiant Path", stock=["healing_draught", "sigil_stone"] + ranked("radiant_path", 400, *suit("radiant_path")))
+SHOPS["tzira"] = dict(name="What the Architects left", stock=["resonance_crystal", "healing_draught"] + ranked("pale_architects", 150, *suit("mantid_chitin")))
+SHOPS["unit_seven"] = dict(name="The Wardens' armoury", stock=["arrows", "cooked_sturgeon"] + ranked("saturnian_wardens", 400, *suit("saturnian")))
+SHOPS["nameless_wanderer"] = dict(name="Out of the pack", stock=["bread"] + ranked("nameless_wanderers", 50, "healing_draught") + ranked("nameless_wanderers", 150, "wanderers_cape"))
+
+SHOP_LINE = {"dame_ysara": "Open the Knights' stores.", "warden_hapu": "Open the Guardians' stores.", "sister_neru": "May I see the vestry?",
+    "aster": "What does the Path share?", "tzira": "Show me what was left behind.", "unit_seven": "Open the armoury.", "nameless_wanderer": "What is in your pack?", "captain_rhaz": "What can the Brotherhood spare?", "merchant_tilda": "Show me your goods.", "captain_aldric": "Show me the armoury.", "scholar_nefret": "What can the library spare?", "keeper_ysolde": "Show me the mastery capes."}
 
 # ---------------------------------------------------------------- factions
 FACTIONS = {k: dict(name=n) for k, n in [("covenant", "Covenant of Min-Hapi"), ("emerald_crown", "Emerald Crown"),
-            ("sapphire_crown", "Sapphire Crown"), ("free_merchants", "Free Merchants of Amenthara"), ("open_current", "Open Current Brotherhood")]}
+            ("sapphire_crown", "Sapphire Crown"), ("free_merchants", "Free Merchants of Amenthara"), ("open_current", "Open Current Brotherhood"),
+            ("emerald_knights", "Emerald Knights"), ("sapphire_guardians", "Sapphire Guardians"), ("seven_armed", "Seven-Armed Order"),
+            ("radiant_path", "Order of the Radiant Path"), ("pale_architects", "Pale Architects"), ("saturnian_wardens", "Saturnian Wardens"),
+            ("nameless_wanderers", "Nameless Wanderers")]}
 for f in FACTIONS.values():
     f["ranks"] = [[0, "Stranger"], [50, "Friend"], [150, "Trusted"], [400, "Sworn"], [900, "Champion"]]
 
@@ -913,6 +949,44 @@ quest("pale_warden", "The Warden of the Last Gate", "tzira",
         ("Set a watch on it from both crowns.", "watch", "Two crowns at a door. They will quarrel there. Quarrelling is better than not knowing.", {"emerald_crown": 40, "sapphire_crown": 40}))],
   dict(xp={"attack": 10000, "defense": 10000, "vitality": 8000, "devotion": 4000}, items={"mantid_chitin_head": 1, "mantid_chitin_legs": 1, "copper_coin": 3000}, rep={"covenant": 200}), requires="pale_memory")
 
+# --------------------------------------------------------------- contracts
+# Work a faction always has going: taken as often as wanted, for standing.
+STANDING = 40
+def contract(faction, giver, name, offer, stage, xp, coins, requires=""):
+    quest(f"contract_{faction}", name, giver, f"{offer} (Pays {coins} copper and standing. You may take it again.)", "I'll take it.",
+          [stage], dict(xp=xp, items={"copper_coin": coins}, rep={faction: STANDING}), requires=requires)
+    Q[f"contract_{faction}"].update(repeat=True, faction=faction)
+
+def hunt(giver, count, npc, what, done):
+    return kill(f"Defeat {count} {what}.", npc, count, giver, "Not done yet.", done, "Here is the count.")
+def supply(giver, items, what, done):
+    return bring(f"Bring {what}.", items, giver, "Come back when you have all of it.", done, "Here it is.")
+
+contract("covenant", "keeper_ysolde", "Bread for the Shrines", "The pilgrims arrive hungry. Barley will do.",
+  supply("keeper_ysolde", {"barley": 5}, "5 barley to Keeper Ysolde", "They will eat, and not know your name. Good."), {"devotion": 300}, 60)
+contract("emerald_crown", "captain_aldric", "Hold the Road to Ironvale", "Raiders creep back. They always do.",
+  hunt("captain_aldric", 6, "raider", "siege raiders beyond Ironvale's palisade", "The road is open for another week."), {"attack": 700, "defense": 400}, 320, "black_banner")
+contract("sapphire_crown", "scholar_nefret", "Rivermint for the Library", "Our copyists' eyes ache. Rivermint helps.",
+  supply("scholar_nefret", {"river_herb": 5}, "5 rivermint to Scholar Nefret", "You have saved three manuscripts from squinting."), {"contemplation": 300}, 120)
+contract("free_merchants", "merchant_tilda", "An Order of Iron", "I have buyers and no bars.",
+  supply("merchant_tilda", {"iron_bar": 5}, "5 iron bars to Tilda", "Weighed, counted, paid."), {"smithing": 250}, 450)
+contract("open_current", "captain_rhaz", "Thin the Legion", "Every one that stands is one that will not let another kneel.",
+  hunt("captain_rhaz", 6, "obsidian_legionary", "Obsidian legionaries", "The bank holds."), {"attack": 700, "strength": 700}, 350, "black_banner")
+contract("emerald_knights", "dame_ysara", "Wolves in the Pinewood", "The pine road is not safe for a child. Make it so.",
+  hunt("dame_ysara", 6, "dire_wolf", "dire wolves in Aurelheim", "A knight's errand, and no one will sing of it."), {"attack": 500, "defense": 300}, 220)
+contract("sapphire_guardians", "warden_hapu", "What Stirs in the Sand", "Scarabs are under the granaries again.",
+  hunt("warden_hapu", 5, "scarab", "giant scarabs in Nefershal", "The grain is ours another season."), {"strength": 500, "defense": 300}, 220)
+contract("seven_armed", "sister_neru", "Draughts for the Sick", "The Order nurses whoever comes. We are out of draughts.",
+  supply("sister_neru", {"healing_draught": 3}, "3 healing draughts to Sister Neru", "Three people will sleep tonight."), {"devotion": 400}, 150)
+contract("radiant_path", "aster", "Lay the Dead Down", "Under the abbey they are made to rise. That is a cruelty. End it for some.",
+  hunt("aster", 5, "skeleton", "restless skeletons beneath the abbey", "Quieter. The Path is mostly this: one, and then one."), {"sorcery": 400, "devotion": 300}, 250, "beneath_abbey")
+contract("pale_architects", "tzira", "Engines Without Orders", "More sentinels wake than I can count. Which is saying something.",
+  hunt("tzira", 4, "architect_sentinel", "Architect sentinels", "Four fewer obeying a dead instruction."), {"attack": 900, "dimensional_studies": 400}, 420, "pale_road")
+contract("saturnian_wardens", "unit_seven", "Standing Order: Trolls", "DIRECTIVE: keep the camp. I am one. The directive assumed many.",
+  hunt("unit_seven", 4, "rime_troll", "rime trolls in the southern snow", "DIRECTIVE MET. Thank you. That word was not in the directive."), {"strength": 900, "defense": 500}, 420, "pale_road")
+contract("nameless_wanderers", "nameless_wanderer", "A Meal on the Road", "There are more of us than you see. We are mostly hungry.",
+  supply("nameless_wanderer", {"cooked_trout": 5}, "5 cooked trout to the nameless wanderer", "No names, no thanks. Sit and eat one yourself."), {"cooking": 250}, 60)
+
 def early_quest(*args, **kw):
     quest(*args, campaign="reed", **kw)
 def seen(journal, to, done, reply, vision):
@@ -1005,6 +1079,9 @@ HELLO = {
  "brother_ilan": "Mind the broom.", "vesh": "Awaiting instruction.", "nameless_wanderer": "No name today, thank you.",
  "river_lady": "You have come a long way to stand in the water.",
  "tzira": "Speak slowly. It has been a long while.",
+ "dame_ysara": "Stand straight. There, you see, you can.", "warden_hapu": "The river, the grain, the gate. In that order.",
+ "sister_neru": "Wash your hands, then tell me what hurts.", "aster": "Light is not a place you arrive at.",
+ "unit_seven": "IDENTIFY. ...No. There is no one left to tell. Hello.",
 }
 marked = lambda q, v: {"mark": [q, v]}
 TOPICS = {
@@ -1057,7 +1134,21 @@ def o(text, goto=None, cond=None, do=None):
 for npc in [k for k, v in N.items() if not v["hostile"]]:
     nodes, entry, offers = {}, [], []
     bye = o("Farewell.")
+    reports = []
     for qid, q in Q.items():
+        if q.get("repeat"):
+            if q["giver"] != npc:
+                continue
+            st = q["stages"][0]
+            here = {"quest": qid, "stage": 0}
+            nodes[f"{qid}_report"] = dict(text=st["done"], options=[bye])
+            reports.append(o(f"Report: {q['name']}", f"{qid}_report", {"all": [dict(here, ready=True)]}, [["advance", qid]]))
+            nodes[f"{qid}_wait"] = dict(text=st["working"], options=[bye])
+            reports.append(o(f"About the work: {q['name']}", f"{qid}_wait", {"all": [dict(here, ready=False)]}))
+            conds = [{"quest": qid, "stage": "new"}] + [{"quest": r, "stage": "done"} for r in needs(q)]
+            nodes[f"offer_{qid}"] = dict(text=q["offer"], options=[o(q["accept"], do=[["start_quest", qid]]), o("Not now.")])
+            reports.append(o(f"Contract: {q['name']}", f"offer_{qid}", {"all": conds}))
+            continue
         for i, st in enumerate(q["stages"]):
             if st["to"] != npc:
                 continue
@@ -1084,7 +1175,7 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
             conds = [{"quest": qid, "stage": "new"}] + [{"quest": r, "stage": "done"} for r in needs(q)]
             nodes[f"offer_{qid}"] = dict(text=q["offer"], options=[o(q["accept"], do=[["start_quest", qid]]), o("Not now.")])
             offers.append(o(f"About: {q['name']}", f"offer_{qid}", {"all": conds}))
-    options = list(offers)
+    options = list(offers) + reports
     for n, topic in enumerate(TOPICS.get(npc, [])):
         nodes[f"topic_{n}"] = dict(text=topic[1], options=[o("Something else.", "hello"), bye])
         options.append(o(topic[0], f"topic_{n}", topic[2] if len(topic) > 2 else None))
@@ -1128,7 +1219,7 @@ for k, v in I.items():
 
 out = [HEAD + "# Quest database\n"]
 for k, q in Q.items():
-    out.append(f"## {q['name']}\n\n- Given by: {N[q['giver']]['name']}\n- After: {', '.join(Q[r]['name'] for r in needs(q)) or 'nothing'}")
+    out.append(f"## {q['name']}\n\n" + ("- Repeatable faction contract\n" if q.get("repeat") else "") + f"- Given by: {N[q['giver']]['name']}\n- After: {', '.join(Q[r]['name'] for r in needs(q)) or 'nothing'}")
     out += [f"- Step {i + 1}: {st['journal']}" for i, st in enumerate(q["stages"])]
     r = q["reward"]
     out.append("- Reward: " + "; ".join([f"{title(a)} {b} xp" for a, b in r["xp"].items()] + [f"{I[a]['name']} x{b}" for a, b in r["items"].items()]

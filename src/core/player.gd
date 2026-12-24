@@ -256,4 +256,6 @@ func load_save(saved_game: Dictionary) -> void:
 			var s: Dictionary = d.quests[q]
 			var stages: int = DB.table("quests")[q].stages.size()
 			quests[q] = {"stage": clampi(int(s.get("stage", 0)), 0, stages - 1), "kills": int(s.get("kills", 0)), "done": bool(s.get("done", false))}
+			if int(s.get("times", 0)) > 0:
+				quests[q].times = int(s.times)
 

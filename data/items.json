@@ -4518,6 +4518,36 @@
   },
   "mastery": "dimensional_studies"
  },
+ "knights_cape": {
+  "name": "Cloak of the Emerald Knights",
+  "icon": "cape",
+  "color": "#0f6a44",
+  "value": 700,
+  "slot": "cape",
+  "defence": 8,
+  "power": 2,
+  "req": {}
+ },
+ "guardians_cape": {
+  "name": "Cloak of the Sapphire Guardians",
+  "icon": "cape",
+  "color": "#173a8a",
+  "value": 700,
+  "slot": "cape",
+  "defence": 8,
+  "accuracy": 4,
+  "req": {}
+ },
+ "wanderers_cape": {
+  "name": "Road-worn cloak",
+  "icon": "cape",
+  "color": "#6a6a62",
+  "value": 500,
+  "slot": "cape",
+  "defence": 7,
+  "devotion_bonus": 2,
+  "req": {}
+ },
  "raw_beef": {
   "name": "Raw beef",
   "icon": "food",

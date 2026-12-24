@@ -40,6 +40,10 @@ Added with the Pale Wilderness (none of this is in the books):
 - The memory stones, the Architect sentinels, and the Last Gate with its Warden.
   What lies past the gate is left unsaid.
 
+Added with the factions: Dame Ysara, Hapu, Sister Neru, Aster, Unit Seven, and
+the work each faction asks for. The names of the Order of the Radiant Path and
+the Open Current come from the books; how they appear here does not.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

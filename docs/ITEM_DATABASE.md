@@ -4,9 +4,9 @@
 
 | Item | Slot | Numbers | Requires | How to get it |
 | --- | --- | --- | --- | --- |
-| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by Architect sentinel; dropped by The Warden of the Last Gate; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Warden of the Last Gate; quest: The Scribe's Doubt; starting kit |
-| Ash arrows |  |  |  | made (fletching 3); made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; dropped by Architect sentinel; sold: Tilda's stall; sold: Open Current stores |
-| Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; dropped by Unremembered wraith; sold: Tilda's stall; sold: Library stores; sold: Open Current stores |
+| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by Architect sentinel; dropped by The Warden of the Last Gate; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Warden of the Last Gate; quest: Bread for the Shrines; quest: Hold the Road to Ironvale; quest: Rivermint for the Library; quest: An Order of Iron; quest: Thin the Legion; quest: Wolves in the Pinewood; quest: What Stirs in the Sand; quest: Draughts for the Sick; quest: Lay the Dead Down; quest: Engines Without Orders; quest: Standing Order: Trolls; quest: A Meal on the Road; quest: The Scribe's Doubt; starting kit |
+| Ash arrows |  |  |  | made (fletching 3); made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; dropped by Architect sentinel; sold: Tilda's stall; sold: Open Current stores; sold: The Guardians' stores; sold: The Wardens' armoury |
+| Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; dropped by Unremembered wraith; sold: Tilda's stall; sold: Library stores; sold: Open Current stores; sold: The Order's vestry; sold: Stores of the Radiant Path |
 | Bronze pickaxe |  |  |  | sold: Tilda's stall; starting kit |
 | Bronze hatchet |  |  |  | sold: Tilda's stall; starting kit |
 | Fishing net |  |  |  | sold: Tilda's stall; starting kit |
@@ -72,28 +72,28 @@
 | Steel platelegs | legs | defence 14 | Defense 20 | made (smithing 20); sold: Open Current stores |
 | Steel gauntlets | hands | defence 4 | Defense 20 | made (smithing 20) |
 | Steel sabatons | feet | defence 4 | Defense 20 | made (smithing 20) |
-| Steel shield | shield | defence 14 | Defense 20 | made (smithing 20); quest: Audience with the Emerald King |
+| Steel shield | shield | defence 14 | Defense 20 | made (smithing 20); sold: The Knights' stores; quest: Audience with the Emerald King |
 | Silversteel ore |  |  |  | gathered from silversteel vein |
 | Silversteel bar |  |  |  | made (smithing 30); dropped by Corrupted knight |
 | Silversteel dagger | weapon | power 11, accuracy 21, speed 3 | Attack 30 | made (smithing 30) |
 | Silversteel shortsword | weapon | power 15, accuracy 23, speed 4 | Attack 30 | made (smithing 30) |
 | Silversteel longsword | weapon | power 20, accuracy 23, speed 4 | Attack 30 | made (smithing 30); sold: Open Current stores; quest: The Siege of Ironvale |
 | Silversteel bastard sword | weapon | power 24, accuracy 22, speed 5 | Attack 30 | made (smithing 30) |
-| Silversteel greatsword | weapon | power 31, accuracy 21, speed 6 | Attack 30 | made (smithing 30) |
+| Silversteel greatsword | weapon | power 31, accuracy 21, speed 6 | Attack 30 | made (smithing 30); sold: The Knights' stores |
 | Silversteel battleaxe | weapon | power 29, accuracy 18, speed 5 | Attack 30 | made (smithing 30) |
 | Silversteel warhammer | weapon | power 31, accuracy 17, speed 6 | Attack 30 | made (smithing 30) |
 | Silversteel mace | weapon | power 18, accuracy 22, speed 4 | Attack 30 | made (smithing 30) |
-| Silversteel spear | weapon | power 19, accuracy 25, speed 4 | Attack 30 | made (smithing 30) |
+| Silversteel spear | weapon | power 19, accuracy 25, speed 4 | Attack 30 | made (smithing 30); sold: Open Current stores |
 | Silversteel halberd | weapon | power 29, accuracy 22, speed 6 | Attack 30 | made (smithing 30) |
 | Silversteel glaive | weapon | power 26, accuracy 22, speed 5 | Attack 30 | made (smithing 30) |
 | Silversteel scimitar | weapon | power 19, accuracy 25, speed 4 | Attack 30 | made (smithing 30) |
-| Silversteel khopesh | weapon | power 21, accuracy 23, speed 4 | Attack 30 | made (smithing 30) |
+| Silversteel khopesh | weapon | power 21, accuracy 23, speed 4 | Attack 30 | made (smithing 30); sold: The Guardians' stores |
 | Silversteel helm | head | defence 12 | Defense 30 | made (smithing 30) |
 | Silversteel platebody | body | defence 26 | Defense 30 | made (smithing 30); sold: Open Current stores |
-| Silversteel platelegs | legs | defence 18 | Defense 30 | made (smithing 30) |
+| Silversteel platelegs | legs | defence 18 | Defense 30 | made (smithing 30); sold: Open Current stores |
 | Silversteel gauntlets | hands | defence 6 | Defense 30 | made (smithing 30) |
 | Silversteel sabatons | feet | defence 6 | Defense 30 | made (smithing 30) |
-| Silversteel shield | shield | defence 19 | Defense 30 | made (smithing 30) |
+| Silversteel shield | shield | defence 19 | Defense 30 | made (smithing 30); sold: The Guardians' stores |
 | Mithralite ore |  |  |  | gathered from mithralite vein |
 | Mithralite bar |  |  |  | made (smithing 40); dropped by Rime troll |
 | Mithralite dagger | weapon | power 15, accuracy 26, speed 3 | Attack 40 | made (smithing 40) |
@@ -243,7 +243,7 @@
 | Sevenfold Sacred shield | shield | defence 70 | Defense 99 | made (smithing 99) |
 | Ash shortbow | weapon | power 5, accuracy 11, speed 3 | Archery 1 | made (fletching 5); sold: Tilda's stall |
 | Yew longbow | weapon | power 17, accuracy 23, speed 5 | Archery 20 | made (fletching 25) |
-| Watch crossbow | weapon | power 24, accuracy 30, speed 5 | Archery 30 | **not yet obtainable** |
+| Watch crossbow | weapon | power 24, accuracy 30, speed 5 | Archery 30 | sold: The Knights' stores |
 | Ash quarterstaff | weapon | power 5, accuracy 8, speed 4 |  | sold: Tilda's stall |
 | Pilgrim's sceptre | weapon | power 6, accuracy 10, speed 5 |  | sold: Tilda's stall; sold: Library stores |
 | Emerald Judgment | weapon | power 64, accuracy 99, speed 4 | Attack 80 | **not yet obtainable** |
@@ -262,24 +262,24 @@
 | Sapphire Royal Guard helm | head | defence 14 | Defense 30 | sold: Library stores |
 | Sapphire Royal Guard cuirass | body | defence 31 | Defense 30 | sold: Library stores |
 | Sapphire Royal Guard greaves | legs | defence 21 | Defense 30 | sold: Library stores |
-| Temple Guardian helm | head | defence 18 | Defense 45 | quest: The Pilgrimage of Seven Arms |
-| Temple Guardian cuirass | body | defence 40 | Defense 45 | quest: The Pilgrimage of Seven Arms |
-| Temple Guardian greaves | legs | defence 27 | Defense 45 | quest: The Pilgrimage of Seven Arms |
-| Prophetic hood | head | defence 6 | Defense 20 | made (tailoring 20); quest: The Royal Covenant |
-| Prophetic vestments | body | defence 13 | Defense 20 | quest: The Royal Covenant |
-| Prophetic robe skirt | legs | defence 9 | Defense 20 | quest: A Prison Without Walls |
-| Radiant Path helm | head | defence 22 | Defense 55 | **not yet obtainable** |
-| Radiant Path cuirass | body | defence 48 | Defense 55 | **not yet obtainable** |
-| Radiant Path greaves | legs | defence 33 | Defense 55 | **not yet obtainable** |
+| Temple Guardian helm | head | defence 18 | Defense 45 | sold: The Order's vestry; quest: The Pilgrimage of Seven Arms |
+| Temple Guardian cuirass | body | defence 40 | Defense 45 | sold: The Order's vestry; quest: The Pilgrimage of Seven Arms |
+| Temple Guardian greaves | legs | defence 27 | Defense 45 | sold: The Order's vestry; quest: The Pilgrimage of Seven Arms |
+| Prophetic hood | head | defence 6 | Defense 20 | made (tailoring 20); sold: Mastery capes; quest: The Royal Covenant |
+| Prophetic vestments | body | defence 13 | Defense 20 | sold: Mastery capes; quest: The Royal Covenant |
+| Prophetic robe skirt | legs | defence 9 | Defense 20 | sold: Mastery capes; quest: A Prison Without Walls |
+| Radiant Path helm | head | defence 22 | Defense 55 | sold: Stores of the Radiant Path |
+| Radiant Path cuirass | body | defence 48 | Defense 55 | sold: Stores of the Radiant Path |
+| Radiant Path greaves | legs | defence 33 | Defense 55 | sold: Stores of the Radiant Path |
 | Obsidian Legion helm | head | defence 12 | Defense 25 | dropped by Obsidian cultist; dropped by Legion archer |
 | Obsidian Legion cuirass | body | defence 26 | Defense 25 | dropped by Corrupted knight |
 | Obsidian Legion greaves | legs | defence 18 | Defense 25 | dropped by Obsidian legionary |
-| Mantid Chitin helm | head | defence 16 | Defense 40 | dropped by Architect sentinel; dropped by The Warden of the Last Gate; quest: The Warden of the Last Gate |
-| Mantid Chitin cuirass | body | defence 35 | Defense 40 | dropped by Architect sentinel; quest: What the Machines Remember |
-| Mantid Chitin greaves | legs | defence 24 | Defense 40 | dropped by Architect sentinel; dropped by The Warden of the Last Gate; quest: The Warden of the Last Gate |
-| Saturnian Clockwork helm | head | defence 24 | Defense 65 | **not yet obtainable** |
-| Saturnian Clockwork cuirass | body | defence 53 | Defense 65 | **not yet obtainable** |
-| Saturnian Clockwork greaves | legs | defence 36 | Defense 65 | **not yet obtainable** |
+| Mantid Chitin helm | head | defence 16 | Defense 40 | dropped by Architect sentinel; dropped by The Warden of the Last Gate; sold: What the Architects left; quest: The Warden of the Last Gate |
+| Mantid Chitin cuirass | body | defence 35 | Defense 40 | dropped by Architect sentinel; sold: What the Architects left; quest: What the Machines Remember |
+| Mantid Chitin greaves | legs | defence 24 | Defense 40 | dropped by Architect sentinel; dropped by The Warden of the Last Gate; sold: What the Architects left; quest: The Warden of the Last Gate |
+| Saturnian Clockwork helm | head | defence 24 | Defense 65 | sold: The Wardens' armoury |
+| Saturnian Clockwork cuirass | body | defence 53 | Defense 65 | sold: The Wardens' armoury |
+| Saturnian Clockwork greaves | legs | defence 36 | Defense 65 | sold: The Wardens' armoury |
 | Sevenfold Divine helm | head | defence 40 | Defense 90 | **not yet obtainable** |
 | Sevenfold Divine cuirass | body | defence 88 | Defense 90 | **not yet obtainable** |
 | Sevenfold Divine greaves | legs | defence 60 | Defense 90 | **not yet obtainable** |
@@ -292,7 +292,7 @@
 | Cape of the Sapphire Crown | cape | defence 5 |  | sold: Library stores |
 | Amulet of the Seven Arms | neck | accuracy 4, defence 2 |  | made (enchanting 20); quest: The Prophet's Summons; quest: What Cannot Be Said |
 | Copper ring | ring | defence 1 |  | made (crafting 1) |
-| Ring of the Sacred River | ring | power 2, accuracy 3 |  | made (crafting 35) |
+| Ring of the Sacred River | ring | power 2, accuracy 3 |  | made (crafting 35); sold: Tilda's stall |
 | Attack mastery cape | cape | defence 9 | Attack 99 | sold: Mastery capes |
 | Strength mastery cape | cape | defence 9 | Strength 99 | sold: Mastery capes |
 | Defense mastery cape | cape | defence 9 | Defense 99 | sold: Mastery capes |
@@ -323,6 +323,9 @@
 | Discernment mastery cape | cape | defence 9 | Discernment 99 | sold: Mastery capes |
 | Beast Lore mastery cape | cape | defence 9 | Beast Lore 99 | sold: Mastery capes |
 | Dimensional Studies mastery cape | cape | defence 9 | Dimensional Studies 99 | sold: Mastery capes |
+| Cloak of the Emerald Knights | cape | power 2, defence 8 |  | sold: The Knights' stores |
+| Cloak of the Sapphire Guardians | cape | accuracy 4, defence 8 |  | sold: The Guardians' stores |
+| Road-worn cloak | cape | defence 7 |  | sold: Out of the pack |
 | Raw beef |  |  |  | dropped by Cow |
 | Roast beef |  | heal 8 |  | made (cooking 5) |
 | Raw fowl |  |  |  | dropped by Chicken |
@@ -334,19 +337,19 @@
 | Raw river trout |  |  |  | gathered from river pool |
 | Cooked river trout |  | heal 7 |  | made (cooking 1); dropped by Siege raider |
 | Raw sturgeon |  |  |  | gathered from deep river pool |
-| Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by The Warden of the Last Gate; sold: Open Current stores; quest: The Road Into White |
+| Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by The Warden of the Last Gate; sold: Tilda's stall; sold: Open Current stores; sold: The Knights' stores; sold: The Guardians' stores; sold: The Wardens' armoury; quest: The Road Into White |
 | Charred remains |  |  |  | **not yet obtainable** |
-| Barley bread |  | heal 4 |  | made (cooking 1); sold: Tilda's stall; quest: What Was Seen; starting kit |
+| Barley bread |  | heal 4 |  | made (cooking 1); sold: Tilda's stall; sold: Out of the pack; quest: What Was Seen; starting kit |
 | Barley |  |  |  | gathered from barley |
 | Rivermint |  |  |  | gathered from rivermint |
-| Healing draught |  | heal 12 |  | made (alchemy 1); dropped by Priest of the Cube; dropped by Unremembered wraith; sold: Library stores; sold: Open Current stores |
+| Healing draught |  | heal 12 |  | made (alchemy 1); dropped by Priest of the Cube; dropped by Unremembered wraith; sold: Tilda's stall; sold: Library stores; sold: Open Current stores; sold: The Order's vestry; sold: Stores of the Radiant Path; sold: What the Architects left; sold: Out of the pack |
 | Deer hide |  |  |  | gathered from game trail; dropped by Dire wolf; dropped by Cow |
 | Raw venison |  |  |  | gathered from game trail; dropped by Dire wolf |
 | Roast venison |  | heal 9 |  | made (cooking 10) |
 | Flax |  |  |  | gathered from flax |
 | Linen |  |  |  | made (tailoring 1) |
 | Old relic |  |  |  | gathered from buried stones; dropped by Giant scarab |
-| Resonance crystal |  |  |  | gathered from resonance crystal; dropped by Giant scarab; dropped by Architect sentinel |
+| Resonance crystal |  |  |  | gathered from resonance crystal; dropped by Giant scarab; dropped by Architect sentinel; sold: What the Architects left |
 | Glyph rubbing |  |  |  | made (construction 1); gathered from carved inscription |
 | Old bones |  |  |  | dropped by Goblin; dropped by Dire wolf; dropped by Restless skeleton; dropped by Rime troll; dropped by Cow; dropped by Sheep; dropped by Chicken |
 | Lamp of Wisdom | neck | accuracy 5, defence 3 |  | quest: The Arm of Wisdom: The Lamp |

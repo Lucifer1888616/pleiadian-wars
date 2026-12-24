@@ -16,7 +16,22 @@
    "traveller_tunic",
    "traveller_hose",
    "leather_gloves",
-   "leather_boots"
+   "leather_boots",
+   {
+    "item": "healing_draught",
+    "faction": "free_merchants",
+    "rep": 50
+   },
+   {
+    "item": "cooked_sturgeon",
+    "faction": "free_merchants",
+    "rep": 150
+   },
+   {
+    "item": "river_ring",
+    "faction": "free_merchants",
+    "rep": 400
+   }
   ]
  },
  "captain_aldric": {
@@ -113,7 +128,22 @@
    "cape_contemplation",
    "cape_discernment",
    "cape_beast_lore",
-   "cape_dimensional_studies"
+   "cape_dimensional_studies",
+   {
+    "item": "prophetic_head",
+    "faction": "covenant",
+    "rep": 150
+   },
+   {
+    "item": "prophetic_body",
+    "faction": "covenant",
+    "rep": 150
+   },
+   {
+    "item": "prophetic_legs",
+    "faction": "covenant",
+    "rep": 150
+   }
   ]
  },
  "captain_rhaz": {
@@ -135,6 +165,164 @@
     "item": "silversteel_body",
     "faction": "open_current",
     "rep": 100
+   },
+   {
+    "item": "silversteel_legs",
+    "faction": "open_current",
+    "rep": 400
+   },
+   {
+    "item": "silversteel_spear",
+    "faction": "open_current",
+    "rep": 400
+   }
+  ]
+ },
+ "dame_ysara": {
+  "name": "The Knights' stores",
+  "stock": [
+   "cooked_sturgeon",
+   "steel_shield",
+   {
+    "item": "silversteel_greatsword",
+    "faction": "emerald_knights",
+    "rep": 50
+   },
+   {
+    "item": "knights_cape",
+    "faction": "emerald_knights",
+    "rep": 150
+   },
+   {
+    "item": "crossbow",
+    "faction": "emerald_knights",
+    "rep": 150
+   }
+  ]
+ },
+ "warden_hapu": {
+  "name": "The Guardians' stores",
+  "stock": [
+   "cooked_sturgeon",
+   "arrows",
+   {
+    "item": "silversteel_khopesh",
+    "faction": "sapphire_guardians",
+    "rep": 50
+   },
+   {
+    "item": "guardians_cape",
+    "faction": "sapphire_guardians",
+    "rep": 150
+   },
+   {
+    "item": "silversteel_shield",
+    "faction": "sapphire_guardians",
+    "rep": 150
+   }
+  ]
+ },
+ "sister_neru": {
+  "name": "The Order's vestry",
+  "stock": [
+   "healing_draught",
+   "sigil_stone",
+   {
+    "item": "temple_guardian_head",
+    "faction": "seven_armed",
+    "rep": 150
+   },
+   {
+    "item": "temple_guardian_body",
+    "faction": "seven_armed",
+    "rep": 150
+   },
+   {
+    "item": "temple_guardian_legs",
+    "faction": "seven_armed",
+    "rep": 150
+   }
+  ]
+ },
+ "aster": {
+  "name": "Stores of the Radiant Path",
+  "stock": [
+   "healing_draught",
+   "sigil_stone",
+   {
+    "item": "radiant_path_head",
+    "faction": "radiant_path",
+    "rep": 400
+   },
+   {
+    "item": "radiant_path_body",
+    "faction": "radiant_path",
+    "rep": 400
+   },
+   {
+    "item": "radiant_path_legs",
+    "faction": "radiant_path",
+    "rep": 400
+   }
+  ]
+ },
+ "tzira": {
+  "name": "What the Architects left",
+  "stock": [
+   "resonance_crystal",
+   "healing_draught",
+   {
+    "item": "mantid_chitin_head",
+    "faction": "pale_architects",
+    "rep": 150
+   },
+   {
+    "item": "mantid_chitin_body",
+    "faction": "pale_architects",
+    "rep": 150
+   },
+   {
+    "item": "mantid_chitin_legs",
+    "faction": "pale_architects",
+    "rep": 150
+   }
+  ]
+ },
+ "unit_seven": {
+  "name": "The Wardens' armoury",
+  "stock": [
+   "arrows",
+   "cooked_sturgeon",
+   {
+    "item": "saturnian_head",
+    "faction": "saturnian_wardens",
+    "rep": 400
+   },
+   {
+    "item": "saturnian_body",
+    "faction": "saturnian_wardens",
+    "rep": 400
+   },
+   {
+    "item": "saturnian_legs",
+    "faction": "saturnian_wardens",
+    "rep": 400
+   }
+  ]
+ },
+ "nameless_wanderer": {
+  "name": "Out of the pack",
+  "stock": [
+   "bread",
+   {
+    "item": "healing_draught",
+    "faction": "nameless_wanderers",
+    "rep": 50
+   },
+   {
+    "item": "wanderers_cape",
+    "faction": "nameless_wanderers",
+    "rep": 150
    }
   ]
  }

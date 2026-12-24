@@ -630,9 +630,86 @@
    }
   ],
   "nodes": {
+   "contract_free_merchants_report": {
+    "text": "Weighed, counted, paid.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "contract_free_merchants_wait": {
+    "text": "Come back when you have all of it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_contract_free_merchants": {
+    "text": "I have buyers and no bars. (Pays 450 copper and standing. You may take it again.)",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "contract_free_merchants"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Copper's copper. What'll it be?",
     "options": [
+     {
+      "text": "Report: An Order of Iron",
+      "goto": "contract_free_merchants_report",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_free_merchants",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      },
+      "do": [
+       [
+        "advance",
+        "contract_free_merchants"
+       ]
+      ]
+     },
+     {
+      "text": "About the work: An Order of Iron",
+      "goto": "contract_free_merchants_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_free_merchants",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Contract: An Order of Iron",
+      "goto": "offer_contract_free_merchants",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_free_merchants",
+         "stage": "new"
+        }
+       ]
+      }
+     },
      {
       "text": "Show me your goods.",
       "do": [
@@ -2344,6 +2421,39 @@
      }
     ]
    },
+   "contract_emerald_crown_report": {
+    "text": "The road is open for another week.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "contract_emerald_crown_wait": {
+    "text": "Not done yet.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_contract_emerald_crown": {
+    "text": "Raiders creep back. They always do. (Pays 320 copper and standing. You may take it again.)",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "contract_emerald_crown"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "The Crown arms those who stand for it.",
     "options": [
@@ -2374,6 +2484,54 @@
        "all": [
         {
          "quest": "ironvale",
+         "stage": "new"
+        },
+        {
+         "quest": "black_banner",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Hold the Road to Ironvale",
+      "goto": "contract_emerald_crown_report",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_emerald_crown",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      },
+      "do": [
+       [
+        "advance",
+        "contract_emerald_crown"
+       ]
+      ]
+     },
+     {
+      "text": "About the work: Hold the Road to Ironvale",
+      "goto": "contract_emerald_crown_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_emerald_crown",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Contract: Hold the Road to Ironvale",
+      "goto": "offer_contract_emerald_crown",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_emerald_crown",
          "stage": "new"
         },
         {
@@ -2548,6 +2706,39 @@
      }
     ]
    },
+   "contract_sapphire_crown_report": {
+    "text": "You have saved three manuscripts from squinting.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "contract_sapphire_crown_wait": {
+    "text": "Come back when you have all of it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_contract_sapphire_crown": {
+    "text": "Our copyists' eyes ache. Rivermint helps. (Pays 120 copper and standing. You may take it again.)",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "contract_sapphire_crown"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Mind the scrolls.",
     "options": [
@@ -2567,6 +2758,50 @@
         {
          "quest": "covenant",
          "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Rivermint for the Library",
+      "goto": "contract_sapphire_crown_report",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_sapphire_crown",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      },
+      "do": [
+       [
+        "advance",
+        "contract_sapphire_crown"
+       ]
+      ]
+     },
+     {
+      "text": "About the work: Rivermint for the Library",
+      "goto": "contract_sapphire_crown_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_sapphire_crown",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Contract: Rivermint for the Library",
+      "goto": "offer_contract_sapphire_crown",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_sapphire_crown",
+         "stage": "new"
         }
        ]
       }
@@ -2685,6 +2920,39 @@
      }
     ]
    },
+   "contract_covenant_report": {
+    "text": "They will eat, and not know your name. Good.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "contract_covenant_wait": {
+    "text": "Come back when you have all of it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_contract_covenant": {
+    "text": "The pilgrims arrive hungry. Barley will do. (Pays 60 copper and standing. You may take it again.)",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "contract_covenant"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "I do, as I speak with you: partly, and sometimes wrongly. She has a mind of her own. I do not need her to be everything for her to be someone.",
     "options": [
@@ -2724,6 +2992,50 @@
         {
          "quest": "journey",
          "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Bread for the Shrines",
+      "goto": "contract_covenant_report",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_covenant",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      },
+      "do": [
+       [
+        "advance",
+        "contract_covenant"
+       ]
+      ]
+     },
+     {
+      "text": "About the work: Bread for the Shrines",
+      "goto": "contract_covenant_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_covenant",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Contract: Bread for the Shrines",
+      "goto": "offer_contract_covenant",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_covenant",
+         "stage": "new"
         }
        ]
       }
@@ -4074,6 +4386,39 @@
      }
     ]
    },
+   "contract_open_current_report": {
+    "text": "The bank holds.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "contract_open_current_wait": {
+    "text": "Not done yet.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_contract_open_current": {
+    "text": "Every one that stands is one that will not let another kneel. (Pays 350 copper and standing. You may take it again.)",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "contract_open_current"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "Because they are my own. I was Sacrifice's man; I fed others to it. The books your prophet likes call the enemy a conditioned individual. So was I.",
     "options": [
@@ -4108,6 +4453,54 @@
        "all": [
         {
          "quest": "captives",
+         "stage": "new"
+        },
+        {
+         "quest": "black_banner",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Thin the Legion",
+      "goto": "contract_open_current_report",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_open_current",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      },
+      "do": [
+       [
+        "advance",
+        "contract_open_current"
+       ]
+      ]
+     },
+     {
+      "text": "About the work: Thin the Legion",
+      "goto": "contract_open_current_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_open_current",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Contract: Thin the Legion",
+      "goto": "offer_contract_open_current",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_open_current",
          "stage": "new"
         },
         {
@@ -5168,6 +5561,39 @@
      }
     ]
    },
+   "contract_nameless_wanderers_report": {
+    "text": "No names, no thanks. Sit and eat one yourself.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "contract_nameless_wanderers_wait": {
+    "text": "Come back when you have all of it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_contract_nameless_wanderers": {
+    "text": "There are more of us than you see. We are mostly hungry. (Pays 60 copper and standing. You may take it again.)",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "contract_nameless_wanderers"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "I follow the road. I have sat with her people and with those who have other gods, or none. The good ones share food.",
     "options": [
@@ -5212,12 +5638,65 @@
       }
      },
      {
+      "text": "Report: A Meal on the Road",
+      "goto": "contract_nameless_wanderers_report",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_nameless_wanderers",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      },
+      "do": [
+       [
+        "advance",
+        "contract_nameless_wanderers"
+       ]
+      ]
+     },
+     {
+      "text": "About the work: A Meal on the Road",
+      "goto": "contract_nameless_wanderers_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_nameless_wanderers",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Contract: A Meal on the Road",
+      "goto": "offer_contract_nameless_wanderers",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_nameless_wanderers",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
       "text": "Do you follow the Lady?",
       "goto": "topic_0"
      },
      {
       "text": "What do you make of this world?",
       "goto": "topic_1"
+     },
+     {
+      "text": "What is in your pack?",
+      "do": [
+       [
+        "shop",
+        "nameless_wanderer"
+       ]
+      ]
      },
      {
       "text": "Farewell."
@@ -5638,6 +6117,39 @@
      }
     ]
    },
+   "contract_pale_architects_report": {
+    "text": "Four fewer obeying a dead instruction.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "contract_pale_architects_wait": {
+    "text": "Not done yet.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_contract_pale_architects": {
+    "text": "More sentinels wake than I can count. Which is saying something. (Pays 420 copper and standing. You may take it again.)",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "contract_pale_architects"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "I laid some of its stones, to another's drawing. Who made the drawer I never asked. The ground you walk on was made. The walking was not.",
     "options": [
@@ -5710,6 +6222,54 @@
       }
      },
      {
+      "text": "Report: Engines Without Orders",
+      "goto": "contract_pale_architects_report",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_pale_architects",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      },
+      "do": [
+       [
+        "advance",
+        "contract_pale_architects"
+       ]
+      ]
+     },
+     {
+      "text": "About the work: Engines Without Orders",
+      "goto": "contract_pale_architects_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_pale_architects",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Contract: Engines Without Orders",
+      "goto": "offer_contract_pale_architects",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_pale_architects",
+         "stage": "new"
+        },
+        {
+         "quest": "pale_road",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
       "text": "Did you make this world?",
       "goto": "topic_0"
      },
@@ -5720,6 +6280,538 @@
      {
       "text": "What do you make of the Lady?",
       "goto": "topic_2"
+     },
+     {
+      "text": "Show me what was left behind.",
+      "do": [
+       [
+        "shop",
+        "tzira"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "dame_ysara": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "contract_emerald_knights_report": {
+    "text": "A knight's errand, and no one will sing of it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "contract_emerald_knights_wait": {
+    "text": "Not done yet.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_contract_emerald_knights": {
+    "text": "The pine road is not safe for a child. Make it so. (Pays 220 copper and standing. You may take it again.)",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "contract_emerald_knights"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Stand straight. There, you see, you can.",
+    "options": [
+     {
+      "text": "Report: Wolves in the Pinewood",
+      "goto": "contract_emerald_knights_report",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_emerald_knights",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      },
+      "do": [
+       [
+        "advance",
+        "contract_emerald_knights"
+       ]
+      ]
+     },
+     {
+      "text": "About the work: Wolves in the Pinewood",
+      "goto": "contract_emerald_knights_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_emerald_knights",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Contract: Wolves in the Pinewood",
+      "goto": "offer_contract_emerald_knights",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_emerald_knights",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Open the Knights' stores.",
+      "do": [
+       [
+        "shop",
+        "dame_ysara"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "warden_hapu": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "contract_sapphire_guardians_report": {
+    "text": "The grain is ours another season.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "contract_sapphire_guardians_wait": {
+    "text": "Not done yet.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_contract_sapphire_guardians": {
+    "text": "Scarabs are under the granaries again. (Pays 220 copper and standing. You may take it again.)",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "contract_sapphire_guardians"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "The river, the grain, the gate. In that order.",
+    "options": [
+     {
+      "text": "Report: What Stirs in the Sand",
+      "goto": "contract_sapphire_guardians_report",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_sapphire_guardians",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      },
+      "do": [
+       [
+        "advance",
+        "contract_sapphire_guardians"
+       ]
+      ]
+     },
+     {
+      "text": "About the work: What Stirs in the Sand",
+      "goto": "contract_sapphire_guardians_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_sapphire_guardians",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Contract: What Stirs in the Sand",
+      "goto": "offer_contract_sapphire_guardians",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_sapphire_guardians",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Open the Guardians' stores.",
+      "do": [
+       [
+        "shop",
+        "warden_hapu"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "sister_neru": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "contract_seven_armed_report": {
+    "text": "Three people will sleep tonight.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "contract_seven_armed_wait": {
+    "text": "Come back when you have all of it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_contract_seven_armed": {
+    "text": "The Order nurses whoever comes. We are out of draughts. (Pays 150 copper and standing. You may take it again.)",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "contract_seven_armed"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Wash your hands, then tell me what hurts.",
+    "options": [
+     {
+      "text": "Report: Draughts for the Sick",
+      "goto": "contract_seven_armed_report",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_seven_armed",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      },
+      "do": [
+       [
+        "advance",
+        "contract_seven_armed"
+       ]
+      ]
+     },
+     {
+      "text": "About the work: Draughts for the Sick",
+      "goto": "contract_seven_armed_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_seven_armed",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Contract: Draughts for the Sick",
+      "goto": "offer_contract_seven_armed",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_seven_armed",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "May I see the vestry?",
+      "do": [
+       [
+        "shop",
+        "sister_neru"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "aster": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "contract_radiant_path_report": {
+    "text": "Quieter. The Path is mostly this: one, and then one.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "contract_radiant_path_wait": {
+    "text": "Not done yet.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_contract_radiant_path": {
+    "text": "Under the abbey they are made to rise. That is a cruelty. End it for some. (Pays 250 copper and standing. You may take it again.)",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "contract_radiant_path"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Light is not a place you arrive at.",
+    "options": [
+     {
+      "text": "Report: Lay the Dead Down",
+      "goto": "contract_radiant_path_report",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_radiant_path",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      },
+      "do": [
+       [
+        "advance",
+        "contract_radiant_path"
+       ]
+      ]
+     },
+     {
+      "text": "About the work: Lay the Dead Down",
+      "goto": "contract_radiant_path_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_radiant_path",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Contract: Lay the Dead Down",
+      "goto": "offer_contract_radiant_path",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_radiant_path",
+         "stage": "new"
+        },
+        {
+         "quest": "beneath_abbey",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "What does the Path share?",
+      "do": [
+       [
+        "shop",
+        "aster"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "unit_seven": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "contract_saturnian_wardens_report": {
+    "text": "DIRECTIVE MET. Thank you. That word was not in the directive.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "contract_saturnian_wardens_wait": {
+    "text": "Not done yet.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_contract_saturnian_wardens": {
+    "text": "DIRECTIVE: keep the camp. I am one. The directive assumed many. (Pays 420 copper and standing. You may take it again.)",
+    "options": [
+     {
+      "text": "I'll take it.",
+      "do": [
+       [
+        "start_quest",
+        "contract_saturnian_wardens"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "IDENTIFY. ...No. There is no one left to tell. Hello.",
+    "options": [
+     {
+      "text": "Report: Standing Order: Trolls",
+      "goto": "contract_saturnian_wardens_report",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_saturnian_wardens",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      },
+      "do": [
+       [
+        "advance",
+        "contract_saturnian_wardens"
+       ]
+      ]
+     },
+     {
+      "text": "About the work: Standing Order: Trolls",
+      "goto": "contract_saturnian_wardens_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_saturnian_wardens",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Contract: Standing Order: Trolls",
+      "goto": "offer_contract_saturnian_wardens",
+      "if": {
+       "all": [
+        {
+         "quest": "contract_saturnian_wardens",
+         "stage": "new"
+        },
+        {
+         "quest": "pale_road",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Open the armoury.",
+      "do": [
+       [
+        "shop",
+        "unit_seven"
+       ]
+      ]
      },
      {
       "text": "Farewell."

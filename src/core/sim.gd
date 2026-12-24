@@ -1167,7 +1167,8 @@ static func quest_stage(p: PlayerState, quest: String):
 	if not p.quests.has(quest):
 		return "new"
 	if p.quests[quest].done:
-		return "done"
+		# A contract that is finished is there to be taken again.
+		return "new" if DB.table("quests")[quest].get("repeat", false) else "done"
 	return p.quests[quest].stage
 
 ## What can be handed in: the bag, plus the bank for quest items.
@@ -1237,8 +1238,11 @@ func _choose(p: PlayerState, choice: int) -> void:
 	for act in option.get("do", []):
 		match act[0]:
 			"start_quest":
-				if not p.quests.has(act[1]):
+				if quest_stage(p, act[1]) is String and quest_stage(p, act[1]) == "new":
+					var times := int(p.quests.get(act[1], {}).get("times", 0))
 					p.quests[act[1]] = {"stage": 0, "kills": 0, "done": false}
+					if times > 0:
+						p.quests[act[1]].times = times
 					# A pilgrimage is walked after it is asked for.
 					for stage in DB.table("quests")[act[1]].stages:
 						for mark in stage.get("visit", []):
@@ -1252,8 +1256,7 @@ func _choose(p: PlayerState, choice: int) -> void:
 				_open_book(p, act[1])
 				p.ui = {"type": "book", "book": act[1]}
 			"rep":
-				p.faction[act[1]] = p.faction.get(act[1], 0) + int(act[2])
-				p.message("Your standing with the %s rises." % DB.table("factions")[act[1]].name)
+				_raise_standing(p, act[1], int(act[2]))
 			"shop":
 				p.ui = {"type": "shop", "shop": act[1]}
 	if option.has("goto"):
@@ -1287,15 +1290,32 @@ func _advance(p: PlayerState, quest: String) -> void:
 	p.message("Quest complete: %s!" % def.name)
 	for skill in def.reward.xp:
 		p.gain(skill, int(def.reward.xp[skill]))
+	if def.get("repeat", false):
+		state.times = int(state.get("times", 0)) + 1
 	for f in def.reward.get("rep", {}):
-		p.faction[f] = p.faction.get(f, 0) + int(def.reward.rep[f])
-		p.message("Your standing with the %s rises." % DB.table("factions")[f].name)
+		_raise_standing(p, f, int(def.reward.rep[f]))
 	for item in def.reward.items:
 		var qty := int(def.reward.items[item])
 		var got := p.add_item(item, qty)
 		if got < qty:
 			p.bank[item] = p.bank.get(item, 0) + qty - got
 			p.message("No room: %s was sent to your bank." % DB.item(item).name)
+
+static func rank_of(faction: String, standing: int) -> String:
+	var rank := ""
+	for step in DB.table("factions")[faction].ranks:
+		if standing >= int(step[0]):
+			rank = step[1]
+	return rank
+
+func _raise_standing(p: PlayerState, faction: String, amount: int) -> void:
+	var was: int = p.faction.get(faction, 0)
+	p.faction[faction] = was + amount
+	var name: String = DB.table("factions")[faction].name
+	if rank_of(faction, was) != rank_of(faction, was + amount):
+		p.message("You are now %s of the %s." % [rank_of(faction, was + amount), name])
+	else:
+		p.message("Your standing with the %s rises." % name)
 
 # ------------------------------------------------------------------- trading
 

@@ -567,30 +567,13 @@ func _refresh_tab() -> void:
 					grid.add_child(l)
 			_tab_box.add_child(_label("Total level: %d" % total, GOLD))
 		"quests":
-			_tab_box.add_child(_label("Standing", GOLD))
-			var factions := DB.table("factions")
-			for f in factions:
-				var rep: int = you.faction.get(f, 0)
-				var rank := ""
-				for step in factions[f].ranks:
-					if rep >= int(step[0]):
-						rank = step[1]
-				_tab_box.add_child(_label("%s: %s (%d)" % [factions[f].name, rank, rep], Color("#d8ccae"), 200))
-			if not you.lore.is_empty():
-				_tab_box.add_child(_label("Library", GOLD))
-				for id in you.lore:
-					var key: String = id
-					var b := _button(DB.table("books")[id].title, func(): show_book(key))
-					b.clip_text = true
-					b.custom_minimum_size.x = 200
-					b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-					_tab_box.add_child(b)
 			_tab_box.add_child(_label("Journal", GOLD))
 			for id in DB.table("quests"):
 				var q: Dictionary = DB.table("quests")[id]
-				if q.campaign != snapshot.you.campaign:
-					continue
 				var state: Dictionary = you.quests.get(id, {})
+				# Contracts are listed only while one is in hand.
+				if q.campaign != snapshot.you.campaign or (q.get("repeat", false) and (state.is_empty() or state.done)):
+					continue
 				var color := Color("#ff6a5a")
 				var text := "Not started."
 				if not state.is_empty():
@@ -615,6 +598,25 @@ func _refresh_tab() -> void:
 							text += "\n%s %s" % ["[x]" if you.lore.has(book) else "[ ]", DB.table("books")[book].title]
 				_tab_box.add_child(_label(q.name, color, 200))
 				_tab_box.add_child(_label(text, Color("#d8ccae"), 200))
+			if not you.lore.is_empty():
+				_tab_box.add_child(_label("Library", GOLD))
+				for id in you.lore:
+					var key: String = id
+					var b := _button(DB.table("books")[id].title, func(): show_book(key))
+					b.clip_text = true
+					b.custom_minimum_size.x = 200
+					b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+					_tab_box.add_child(b)
+			_tab_box.add_child(_label("Standing", GOLD))
+			var factions := DB.table("factions")
+			for f in factions:
+				var rep: int = you.faction.get(f, 0)
+				var next := ""
+				for step in factions[f].ranks:
+					if rep < int(step[0]):
+						next = ", %d to %s" % [int(step[0]) - rep, step[1]]
+						break
+				_tab_box.add_child(_label("%s: %s%s" % [factions[f].name, Sim.rank_of(f, rep), next], Color("#d8ccae") if rep > 0 else Color("#a89c80"), 200))
 		"sound":
 			_tab_box.add_child(_button("Music: %s" % ("on" if audio.music_on else "off"), func(): audio.toggle_music()))
 			_tab_box.add_child(_button("Sounds: %s" % ("on" if audio.sound_on else "off"), func(): audio.toggle_sound()))
@@ -720,7 +722,12 @@ func _refresh_windows() -> void:
 					else:
 						open_menu([["Buy 1", buy.call(1)], ["Buy 10", buy.call(10)], ["Buy 100", buy.call(100)]]))
 				cell.add_child(slot)
-				cell.add_child(_label("%d" % Sim.buy_price(id), GOLD))
+				var rank := ""
+				if entry is Dictionary and int(snapshot.you.faction.get(entry.faction, 0)) < int(entry.rep):
+					# Shown so it is something to work towards, and dimmed until earned.
+					rank = Sim.rank_of(entry.faction, int(entry.rep))
+					slot.modulate = Color(0.45, 0.45, 0.45)
+				cell.add_child(_label("%d" % Sim.buy_price(id) if rank == "" else rank, GOLD if rank == "" else Color("#c89a8a")))
 				grid.add_child(cell)
 			col.add_child(_label("Click to buy. Click your own items to sell."))
 		"craft":

@@ -9,17 +9,24 @@ not turn them into enemies.
 ## Factions with standing in the game
 
 Ranks: Stranger, Friend (50), Trusted (150), Sworn (400), Champion (900).
+Each contract can be taken again and gives 40 standing. Story quests give more.
 
-| Faction | Standing comes from | What it opens |
-| --- | --- | --- |
-| Covenant of Min-Hapi | Most story quests | Nothing yet |
-| Emerald Crown | Sir Jacob's quests | Emerald Knight armour and cape (Captain Aldric) |
-| Sapphire Crown | Master Sean's quests | Royal Guard armour and cape (Scholar Nefret) |
-| Free Merchants of Amenthara | The first quest | Nothing yet |
-| Open Current Brotherhood | Act III quests | Silversteel gear (Rhaz) |
+| Faction | Speak to | Contract | What opens (rank) |
+| --- | --- | --- | --- |
+| Covenant of Min-Hapi | Keeper Ysolde | Bring barley | Prophetic set (Trusted) |
+| Emerald Crown | Captain Aldric | Siege raiders | Emerald Knight armour and cape (Friend to Trusted) |
+| Sapphire Crown | Scholar Nefret | Bring rivermint | Royal Guard armour and cape (Friend to Trusted) |
+| Free Merchants of Amenthara | Tilda | Bring iron bars | Draughts, food, a ring (Friend to Sworn) |
+| Open Current Brotherhood | Rhaz | Obsidian legionaries | Silversteel gear (Friend to Sworn) |
+| Emerald Knights | Dame Ysara | Dire wolves | Greatsword, cloak, crossbow (Friend, Trusted) |
+| Sapphire Guardians | Hapu | Scarabs | Khopesh, cloak, shield (Friend, Trusted) |
+| Seven-Armed Order | Sister Neru | Bring draughts | Temple Guardian set (Trusted) |
+| Order of the Radiant Path | Aster | Skeletons | Radiant Path set (Sworn) |
+| Pale Architects | Tz'ira | Sentinels | Mantid Chitin set (Trusted) |
+| Saturnian Wardens | Unit Seven | Rime trolls | Saturnian set (Sworn) |
+| Nameless Wanderers | The nameless wanderer | Bring trout | Draughts, road cloak (Friend, Trusted) |
 
-## Factions not yet in play
+The Obsidian Remnant is the thirteenth faction. It is an enemy and cannot be
+joined.
 
-Emerald Knights, Sapphire Guardians, Seven-Armed Order, Order of the Radiant
-Path, Obsidian Remnant (enemies only), Pale Architects, Saturnian
-Wardens, Nameless Wanderers.
+Champion opens nothing yet.

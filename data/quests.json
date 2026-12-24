@@ -1468,6 +1468,416 @@
   },
   "campaign": "main"
  },
+ "contract_covenant": {
+  "name": "Bread for the Shrines",
+  "giver": "keeper_ysolde",
+  "requires": "",
+  "offer": "The pilgrims arrive hungry. Barley will do. (Pays 60 copper and standing. You may take it again.)",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Bring 5 barley to Keeper Ysolde.",
+    "bring": {
+     "barley": 5
+    },
+    "to": "keeper_ysolde",
+    "working": "Come back when you have all of it.",
+    "done": "They will eat, and not know your name. Good.",
+    "reply": "Here it is."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "devotion": 300
+   },
+   "items": {
+    "copper_coin": 60
+   },
+   "rep": {
+    "covenant": 40
+   }
+  },
+  "campaign": "main",
+  "repeat": true,
+  "faction": "covenant"
+ },
+ "contract_emerald_crown": {
+  "name": "Hold the Road to Ironvale",
+  "giver": "captain_aldric",
+  "requires": "black_banner",
+  "offer": "Raiders creep back. They always do. (Pays 320 copper and standing. You may take it again.)",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Defeat 6 siege raiders beyond Ironvale's palisade.",
+    "kill": {
+     "npc": "raider",
+     "count": 6
+    },
+    "to": "captain_aldric",
+    "working": "Not done yet.",
+    "done": "The road is open for another week.",
+    "reply": "Here is the count."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 700,
+    "defense": 400
+   },
+   "items": {
+    "copper_coin": 320
+   },
+   "rep": {
+    "emerald_crown": 40
+   }
+  },
+  "campaign": "main",
+  "repeat": true,
+  "faction": "emerald_crown"
+ },
+ "contract_sapphire_crown": {
+  "name": "Rivermint for the Library",
+  "giver": "scholar_nefret",
+  "requires": "",
+  "offer": "Our copyists' eyes ache. Rivermint helps. (Pays 120 copper and standing. You may take it again.)",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Bring 5 rivermint to Scholar Nefret.",
+    "bring": {
+     "river_herb": 5
+    },
+    "to": "scholar_nefret",
+    "working": "Come back when you have all of it.",
+    "done": "You have saved three manuscripts from squinting.",
+    "reply": "Here it is."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 300
+   },
+   "items": {
+    "copper_coin": 120
+   },
+   "rep": {
+    "sapphire_crown": 40
+   }
+  },
+  "campaign": "main",
+  "repeat": true,
+  "faction": "sapphire_crown"
+ },
+ "contract_free_merchants": {
+  "name": "An Order of Iron",
+  "giver": "merchant_tilda",
+  "requires": "",
+  "offer": "I have buyers and no bars. (Pays 450 copper and standing. You may take it again.)",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Bring 5 iron bars to Tilda.",
+    "bring": {
+     "iron_bar": 5
+    },
+    "to": "merchant_tilda",
+    "working": "Come back when you have all of it.",
+    "done": "Weighed, counted, paid.",
+    "reply": "Here it is."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "smithing": 250
+   },
+   "items": {
+    "copper_coin": 450
+   },
+   "rep": {
+    "free_merchants": 40
+   }
+  },
+  "campaign": "main",
+  "repeat": true,
+  "faction": "free_merchants"
+ },
+ "contract_open_current": {
+  "name": "Thin the Legion",
+  "giver": "captain_rhaz",
+  "requires": "black_banner",
+  "offer": "Every one that stands is one that will not let another kneel. (Pays 350 copper and standing. You may take it again.)",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Defeat 6 Obsidian legionaries.",
+    "kill": {
+     "npc": "obsidian_legionary",
+     "count": 6
+    },
+    "to": "captain_rhaz",
+    "working": "Not done yet.",
+    "done": "The bank holds.",
+    "reply": "Here is the count."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 700,
+    "strength": 700
+   },
+   "items": {
+    "copper_coin": 350
+   },
+   "rep": {
+    "open_current": 40
+   }
+  },
+  "campaign": "main",
+  "repeat": true,
+  "faction": "open_current"
+ },
+ "contract_emerald_knights": {
+  "name": "Wolves in the Pinewood",
+  "giver": "dame_ysara",
+  "requires": "",
+  "offer": "The pine road is not safe for a child. Make it so. (Pays 220 copper and standing. You may take it again.)",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Defeat 6 dire wolves in Aurelheim.",
+    "kill": {
+     "npc": "dire_wolf",
+     "count": 6
+    },
+    "to": "dame_ysara",
+    "working": "Not done yet.",
+    "done": "A knight's errand, and no one will sing of it.",
+    "reply": "Here is the count."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 500,
+    "defense": 300
+   },
+   "items": {
+    "copper_coin": 220
+   },
+   "rep": {
+    "emerald_knights": 40
+   }
+  },
+  "campaign": "main",
+  "repeat": true,
+  "faction": "emerald_knights"
+ },
+ "contract_sapphire_guardians": {
+  "name": "What Stirs in the Sand",
+  "giver": "warden_hapu",
+  "requires": "",
+  "offer": "Scarabs are under the granaries again. (Pays 220 copper and standing. You may take it again.)",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Defeat 5 giant scarabs in Nefershal.",
+    "kill": {
+     "npc": "scarab",
+     "count": 5
+    },
+    "to": "warden_hapu",
+    "working": "Not done yet.",
+    "done": "The grain is ours another season.",
+    "reply": "Here is the count."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "strength": 500,
+    "defense": 300
+   },
+   "items": {
+    "copper_coin": 220
+   },
+   "rep": {
+    "sapphire_guardians": 40
+   }
+  },
+  "campaign": "main",
+  "repeat": true,
+  "faction": "sapphire_guardians"
+ },
+ "contract_seven_armed": {
+  "name": "Draughts for the Sick",
+  "giver": "sister_neru",
+  "requires": "",
+  "offer": "The Order nurses whoever comes. We are out of draughts. (Pays 150 copper and standing. You may take it again.)",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Bring 3 healing draughts to Sister Neru.",
+    "bring": {
+     "healing_draught": 3
+    },
+    "to": "sister_neru",
+    "working": "Come back when you have all of it.",
+    "done": "Three people will sleep tonight.",
+    "reply": "Here it is."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "devotion": 400
+   },
+   "items": {
+    "copper_coin": 150
+   },
+   "rep": {
+    "seven_armed": 40
+   }
+  },
+  "campaign": "main",
+  "repeat": true,
+  "faction": "seven_armed"
+ },
+ "contract_radiant_path": {
+  "name": "Lay the Dead Down",
+  "giver": "aster",
+  "requires": "beneath_abbey",
+  "offer": "Under the abbey they are made to rise. That is a cruelty. End it for some. (Pays 250 copper and standing. You may take it again.)",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Defeat 5 restless skeletons beneath the abbey.",
+    "kill": {
+     "npc": "skeleton",
+     "count": 5
+    },
+    "to": "aster",
+    "working": "Not done yet.",
+    "done": "Quieter. The Path is mostly this: one, and then one.",
+    "reply": "Here is the count."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "sorcery": 400,
+    "devotion": 300
+   },
+   "items": {
+    "copper_coin": 250
+   },
+   "rep": {
+    "radiant_path": 40
+   }
+  },
+  "campaign": "main",
+  "repeat": true,
+  "faction": "radiant_path"
+ },
+ "contract_pale_architects": {
+  "name": "Engines Without Orders",
+  "giver": "tzira",
+  "requires": "pale_road",
+  "offer": "More sentinels wake than I can count. Which is saying something. (Pays 420 copper and standing. You may take it again.)",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Defeat 4 Architect sentinels.",
+    "kill": {
+     "npc": "architect_sentinel",
+     "count": 4
+    },
+    "to": "tzira",
+    "working": "Not done yet.",
+    "done": "Four fewer obeying a dead instruction.",
+    "reply": "Here is the count."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 900,
+    "dimensional_studies": 400
+   },
+   "items": {
+    "copper_coin": 420
+   },
+   "rep": {
+    "pale_architects": 40
+   }
+  },
+  "campaign": "main",
+  "repeat": true,
+  "faction": "pale_architects"
+ },
+ "contract_saturnian_wardens": {
+  "name": "Standing Order: Trolls",
+  "giver": "unit_seven",
+  "requires": "pale_road",
+  "offer": "DIRECTIVE: keep the camp. I am one. The directive assumed many. (Pays 420 copper and standing. You may take it again.)",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Defeat 4 rime trolls in the southern snow.",
+    "kill": {
+     "npc": "rime_troll",
+     "count": 4
+    },
+    "to": "unit_seven",
+    "working": "Not done yet.",
+    "done": "DIRECTIVE MET. Thank you. That word was not in the directive.",
+    "reply": "Here is the count."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "strength": 900,
+    "defense": 500
+   },
+   "items": {
+    "copper_coin": 420
+   },
+   "rep": {
+    "saturnian_wardens": 40
+   }
+  },
+  "campaign": "main",
+  "repeat": true,
+  "faction": "saturnian_wardens"
+ },
+ "contract_nameless_wanderers": {
+  "name": "A Meal on the Road",
+  "giver": "nameless_wanderer",
+  "requires": "",
+  "offer": "There are more of us than you see. We are mostly hungry. (Pays 60 copper and standing. You may take it again.)",
+  "accept": "I'll take it.",
+  "stages": [
+   {
+    "journal": "Bring 5 cooked trout to the nameless wanderer.",
+    "bring": {
+     "cooked_trout": 5
+    },
+    "to": "nameless_wanderer",
+    "working": "Come back when you have all of it.",
+    "done": "No names, no thanks. Sit and eat one yourself.",
+    "reply": "Here it is."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "cooking": 250
+   },
+   "items": {
+    "copper_coin": 60
+   },
+   "rep": {
+    "nameless_wanderers": 40
+   }
+  },
+  "campaign": "main",
+  "repeat": true,
+  "faction": "nameless_wanderers"
+ },
  "r_doubt": {
   "name": "The Scribe's Doubt",
   "giver": "old_hathra",
