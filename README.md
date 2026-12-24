@@ -5,6 +5,15 @@ renderer). All models, maps, icons, sounds and text are original; no art or audi
 
 ## Play
 
+**Ready-made builds:** open the
+[latest successful build](https://github.com/Lucifer1888616/pleiadian-wars/actions/workflows/build.yml)
+and download the file for Windows, macOS or Linux under **Artifacts** (you need
+to be signed in to GitHub). The builds are not signed. On Windows choose
+**More info**, then **Run anyway**. On macOS, open the app once, then allow it
+under **System Settings > Privacy & Security**.
+
+**From source:**
+
 1. Install [Godot 4.7](https://godotengine.org/download) (standard build).
 2. In the project manager choose **Import**, select `project.godot`, then press **F5**.
 
@@ -24,7 +33,7 @@ Start by talking to **Kaelen Astravar** north of where you arrive.
 | Region | How you get there | What's there |
 | --- | --- | --- |
 | Valorian | Start | Training, gathering, crafting, bank and shop |
-| Mars | Finish Kaelen's quest | Imperial legions and the second quest |
+| Mars | Finish Kaelen's quest | Imperial legions, two quests and the boss Dominar |
 | Pale Citadel | Navigation level 2 | Mantid ruins and wardens |
 | City of a Thousand Species | Finish Kaelen's quest (north gate) | A new quest, Void Jackals, the contested zone |
 
@@ -32,6 +41,9 @@ East of the red posts in Orion is the **contested zone**. Players whose combat
 levels are within 10 of each other can attack one another there. The loser keeps
 their three most valuable items and the winner can pick up the rest. Logging out
 or losing connection during a fight counts as a defeat.
+
+**Dominar** waits in the far south-east of Mars, and Drazek sends you there. Bring
+a focus crystal and food, and step off the glowing tiles before they turn red.
 
 The **Combat** tab sets your stance (which skill gains experience), auto-retaliate
 and wards. Appearance is under **Worn**. Music and sounds are under **Audio**.
@@ -76,7 +88,7 @@ references, dialogue links and that everything on a map can be reached.
 
 ## Not there yet
 
-Packaged builds, more regions and quests, recorded-quality audio (the current
+Signed builds and release downloads, more regions and quests, recorded-quality audio (the current
 sound is synthesised in code), and balancing by real play.
 
 ## License

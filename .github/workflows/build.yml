@@ -1,0 +1,65 @@
+name: Test and build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: 4.7.2-stable
+  TEMPLATE_DIR: 4.7.2.stable
+  EDITOR_SHA512: 9aa00f7a605200940bce3027a567b782f49bd8e940dd06ae9e987bd65aee1b1467edd56ed84fcdcbdd44354bf613bdbb4e5d2913e925850368e150c59ed54c65
+  TEMPLATES_SHA512: ca4d71c4d7b81dfc15d1a98baa07534aa95b03fdda78a0075b06672e1648d2e5f40980c9adc28d23e1b92e732ee7bf3461997aa804af74ec2fcd7a93ccb84079
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Godot and export templates
+        run: |
+          base="https://github.com/godotengine/godot/releases/download/$GODOT_VERSION"
+          curl -sSfL -o "$RUNNER_TEMP/godot.zip" "$base/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          curl -sSfL -o "$RUNNER_TEMP/templates.tpz" "$base/Godot_v${GODOT_VERSION}_export_templates.tpz"
+          echo "$EDITOR_SHA512  $RUNNER_TEMP/godot.zip" | sha512sum -c
+          echo "$TEMPLATES_SHA512  $RUNNER_TEMP/templates.tpz" | sha512sum -c
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          echo "GODOT=$RUNNER_TEMP/Godot_v${GODOT_VERSION}_linux.x86_64" >> "$GITHUB_ENV"
+          dir="$HOME/.local/share/godot/export_templates/$TEMPLATE_DIR"
+          mkdir -p "$dir"
+          unzip -qj "$RUNNER_TEMP/templates.tpz" templates/linux_release.x86_64 \
+            templates/windows_release_x86_64.exe templates/macos.zip templates/version.txt -d "$dir"
+
+      - name: Test
+        run: tools/test.sh
+
+      - name: Export
+        run: |
+          mkdir -p build/linux build/windows build/macos
+          "$GODOT" --headless --path . --export-release Linux build/linux/pleiadian-wars.x86_64
+          "$GODOT" --headless --path . --export-release Windows build/windows/pleiadian-wars.exe
+          "$GODOT" --headless --path . --export-release macOS build/macos/pleiadian-wars.zip
+          test -s build/linux/pleiadian-wars.x86_64
+          test -s build/windows/pleiadian-wars.exe
+          test -s build/macos/pleiadian-wars.zip
+          # A tar keeps the executable bit, which artifact zips would drop.
+          tar -C build/linux -czf build/pleiadian-wars-linux.tar.gz pleiadian-wars.x86_64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pleiadian-wars-linux
+          path: build/pleiadian-wars-linux.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pleiadian-wars-windows
+          path: build/windows/pleiadian-wars.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pleiadian-wars-macos
+          path: build/macos/pleiadian-wars.zip
