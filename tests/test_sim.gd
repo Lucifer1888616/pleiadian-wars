@@ -71,6 +71,7 @@ func _init() -> void:
 	_quests_two()
 	_boss()
 	_guide()
+	_single_combat()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
@@ -603,3 +604,38 @@ func _guide() -> void:
 		sim.command(1, {"t": "trade", "op": "accept", "stage": stage})
 		sim.command(2, {"t": "trade", "op": "accept", "stage": stage})
 	check(sim.needs_save, "a completed trade asks for an immediate save")
+
+func _single_combat() -> void:
+	var sim := Sim.new(51)
+	var p := sim.add_player(1, "Surrounded")
+	p.map_id = "mars"
+	p.pos = Vector2i(20, 26)
+	p.retaliate = false
+	var pack: Array = sim.npcs.values().filter(func(n): return n.type == "legionnaire").slice(0, 3)
+	for i in pack.size():
+		pack[i].pos = p.pos + [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1)][i]
+		pack[i].home = pack[i].pos
+	var claimed := {}
+	for t in 40:
+		p.hp = p.level("vitality")
+		p.hp = 99
+		sim.tick()
+		for e in p.events:
+			if e.t == "hit":
+				claimed[Vector2i(e.fx, e.fy)] = true
+		sim.clear_events()
+	check(claimed.size() == 1, "only one creature attacks at a time (%d)" % claimed.size())
+	var other: Dictionary = pack.filter(func(n): return n.id != p.engaged_by)[0]
+	var hp: int = other.hp
+	sim.command(1, {"t": "interact", "kind": "npc", "id": other.id, "action": "attack"})
+	p.hp = 99
+	sim.tick()
+	check(other.hp == hp and p.action.is_empty(), "can't start a second fight")
+	# Once the first is gone, another may take over.
+	for n in pack:
+		if n.id == p.engaged_by:
+			n.alive = false
+			n.respawn_at = 100000
+	sim.command(1, {"t": "interact", "kind": "npc", "id": other.id, "action": "attack"})
+	sim.tick()
+	check(not p.action.is_empty(), "free to fight again")

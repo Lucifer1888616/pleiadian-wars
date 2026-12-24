@@ -17,7 +17,8 @@
   "reward": {
    "xp": {
     "bladecraft": 300,
-    "guard": 300
+    "guard": 300,
+    "vitality": 5000
    },
    "items": {
     "stellar_mark": 150,

@@ -163,9 +163,9 @@
     "max": 20
    }
   ],
-  "aggro": 4,
+  "aggro": 3,
   "respawn": 40,
-  "wander": 4,
+  "wander": 3,
   "hostile": true,
   "range": 5,
   "colors": {

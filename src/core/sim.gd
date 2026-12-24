@@ -9,6 +9,7 @@ const LOOT_LIFE := 300
 const DEATH_PILE_LIFE := 1500  # 15 minutes
 const PVP_COMBAT := 16  # about ten seconds
 const PVP_LEVEL_RANGE := 10
+const ENGAGED := 8  # ticks a creature's claim on a player lasts without a swing
 
 var tick_count := 0
 var maps := {}
@@ -370,7 +371,22 @@ func _combat_xp(p: PlayerState, dmg: int) -> void:
 static func _guard_level(p: PlayerState) -> int:
 	return p.level("guard") + (6 if p.stance == "defensive" else 0)
 
+## One creature at a time: true if something other than `n` is fighting `p`.
+func _engaged_elsewhere(p: PlayerState, n: Dictionary) -> bool:
+	if p.engaged_by == n.id or tick_count >= p.engaged_until:
+		return false
+	var other: Dictionary = npcs.get(p.engaged_by, {})
+	return not other.is_empty() and other.alive and other.map == p.map_id and other.target == p.id
+
+func _engage(p: PlayerState, n: Dictionary) -> void:
+	p.engaged_by = n.id
+	p.engaged_until = tick_count + ENGAGED
+
 func _attack_npc(p: PlayerState, n: Dictionary) -> void:
+	if _engaged_elsewhere(p, n):
+		p.message("You are already fighting something.")
+		p.action = {}
+		return
 	var weapon := _weapon(p)
 	if not _approach(p, n.pos, int(weapon.get("range", 1))) or p.cooldown > 0 or not _swing(p):
 		return
@@ -474,11 +490,12 @@ func _tick_npc(n: Dictionary) -> void:
 		n.hp = int(def.hp)
 	if target == null and int(def.aggro) > 0:
 		for p in players.values():
-			if p.map_id == n.map and _distance(n.pos, p.pos) <= int(def.aggro) \
+			if p.map_id == n.map and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \
 					and _distance(n.home, p.pos) <= 11 and map.line_of_sight(n.pos, p.pos):
 				n.target = p.id
 				target = p
 				n.cooldown = 2
+				_engage(p, n)
 				break
 	if target == null:
 		if n.pos != n.home and _distance(n.pos, n.home) > int(def.wander):
@@ -497,6 +514,10 @@ func _tick_npc(n: Dictionary) -> void:
 		return
 	if n.cooldown > 0:
 		return
+	if _engaged_elsewhere(target, n):
+		n.target = 0
+		return
+	_engage(target, n)
 	n.cooldown = 4
 	var guard_style: String = _weapon(target).style
 	var dmg := _roll_hit(int(def.attack), 0, _guard_level(target), target.equipment_bonus("defence"),

@@ -49,6 +49,9 @@ a focus crystal and food, and step off the glowing tiles before they turn red.
 Click any skill in the **Skills** tab to see what each level unlocks and where to
 train it.
 
+Only one creature can fight you at a time. If something else is attacking you,
+deal with it or walk away before starting another fight.
+
 The **Combat** tab sets your stance (which skill gains experience), auto-retaliate
 and wards. Appearance is under **Worn**. Music and sounds are under **Audio**.
 
@@ -74,6 +77,13 @@ GODOT=/path/to/godot tools/test.sh
 ```
 
 Runs the rule tests, then starts a server and two clients on UDP 7799.
+
+```bash
+godot --headless --path . -s res://tools/playtest.gd -- 1
+```
+
+A scripted newcomer plays every quest with a fresh character (the number is the
+random seed) and reports time taken and deaths. Use it to check balance changes.
 
 ## Layout
 
