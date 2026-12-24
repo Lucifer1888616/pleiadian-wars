@@ -10,7 +10,9 @@ const DEATH_PILE_LIFE := 1500  # 15 minutes
 const PVP_COMBAT := 16  # about ten seconds
 const PVP_LEVEL_RANGE := 10
 const ENGAGED := 8  # ticks a creature's claim on a player lasts without a swing
-const START_MAP := "greenriver"
+const START_MAP := "world"
+const VIEW := 32  # how far a player is told about
+const AWAKE := 40  # creatures farther than this from everyone stand still
 const COIN := "copper_coin"
 const RENEWAL_TICKS := 24
 ## The Festival of the Rising River comes round every half hour of play.
@@ -61,6 +63,16 @@ func _init(seed_value: int = 0, story: String = "main") -> void:
 				"hp": int(def.hp), "alive": true, "respawn_at": 0, "target": 0, "cooldown": 0, "steps": []}
 			npcs[n.id] = n
 
+## The entry point of a named region of the continent.
+func region_spawn(region: String) -> Vector2i:
+	var at: Array = maps.world.def.areas[region].spawn
+	return Vector2i(int(at[0]), int(at[1]))
+
+func place_name(map_id: String, at: Vector2i) -> String:
+	var map: GameMap = maps[map_id]
+	var region := map.area_at(at)
+	return map.def.name if region == "" else map.def.areas[region].name
+
 func festival() -> bool:
 	var at := tick_count % FESTIVAL_EVERY
 	return at >= FESTIVAL_FROM and at < FESTIVAL_FROM + FESTIVAL_TICKS
@@ -97,8 +109,8 @@ func _as_reed(p: PlayerState) -> void:
 	p.name = "Moshe Reed"
 	p.created = true
 	p.look = {"hair": 0, "skin": 2, "tunic": 1}
-	p.map_id = "hermitage"
-	p.pos = maps.hermitage.spawn
+	p.map_id = "world"
+	p.pos = region_spawn("hermitage")
 	for skill in ["attack", "strength", "defense"]:
 		p.xp[skill] = Skills.xp_for_level(12)
 	p.xp.vitality = Skills.xp_for_level(20)
@@ -280,7 +292,16 @@ func tick() -> void:
 			ground.erase(gid)
 	for p in players.values():
 		_tick_player(p)
+	var watchers := {}  # map -> positions of the players on it
+	for p in players.values():
+		if not watchers.has(p.map_id):
+			watchers[p.map_id] = []
+		watchers[p.map_id].append(p.pos)
 	for n in npcs.values():
+		# Respawns and pursuits carry on; idle creatures far from anyone wait.
+		if n.target == 0 and n.alive and not watchers.get(n.map, []).any(func(at): return _distance(at, n.pos) <= AWAKE):
+			n.steps = []
+			continue
 		_tick_npc(n)
 	# After everyone has moved, so stepping away on the last tick still works.
 	_resolve_hazards()
@@ -556,7 +577,7 @@ func _attack_player(p: PlayerState, other: PlayerState) -> void:
 func _kill_npc(p: PlayerState, n: Dictionary) -> void:
 	var def: Dictionary = DB.table("npcs")[n.type]
 	for other in players.values():
-		if other.map_id == n.map:
+		if other.map_id == n.map and _distance(other.pos, n.pos) <= VIEW:
 			other.events.append({"t": "fall", "x": n.pos.x, "y": n.pos.y})
 	n.alive = false
 	n.target = 0
@@ -578,7 +599,7 @@ func _kill_npc(p: PlayerState, n: Dictionary) -> void:
 
 func _hit_event(map_id: String, at: Vector2i, dmg: int, from: Vector2i, style: String) -> void:
 	for p in players.values():
-		if p.map_id == map_id:
+		if p.map_id == map_id and _distance(p.pos, at) <= VIEW:
 			p.events.append({"t": "hit", "x": at.x, "y": at.y, "dmg": dmg, "fx": from.x, "fy": from.y, "style": style})
 
 func _tick_npc(n: Dictionary) -> void:
@@ -734,10 +755,11 @@ func _die(p: PlayerState, killer: PlayerState = null) -> void:
 	p.active = ""
 	p.renewal = 0
 	p.pvp_timer = 0
-	p.map_id = "sanctuary" if p.quests.get("journey", {}).get("done", false) else START_MAP
+	var home := "sanctuary" if p.quests.get("journey", {}).get("done", false) else "greenriver"
 	if campaign == "reed":
-		p.map_id = "hermitage"
-	p.pos = maps[p.map_id].spawn
+		home = "hermitage"
+	p.map_id = "world"
+	p.pos = region_spawn(home)
 	p.steps = []
 	p.hp = p.level("vitality")
 	p.devotion = p.max_devotion()
@@ -839,15 +861,9 @@ func _move_to(p: PlayerState, map_id: String, at: Vector2i) -> void:
 
 func _use_gate(p: PlayerState, def: Dictionary) -> void:
 	var need: Dictionary = def.get("require", {})
-	if need.has("campaign") and need.campaign != campaign:
-		p.message("An overgrown track. It is not yours to walk.")
+	if campaign == "reed" and def.dest != "world":
+		p.message("That way belongs to a later day.")
 		return
-	if campaign == "reed":
-		# His story keeps to the old roads; the war's places come later.
-		if def.dest not in ["hermitage", "greenriver", "sanctuary", "aurelheim", "nefershal"]:
-			p.message("That road belongs to a later day.")
-			return
-		need = {}
 	if need.has("quest") and not p.quests.get(need.quest, {}).get("done", false):
 		p.message("The road is watched. Complete %s first." % DB.table("quests")[need.quest].name)
 		return
@@ -856,7 +872,7 @@ func _use_gate(p: PlayerState, def: Dictionary) -> void:
 		return
 	_move_to(p, def.dest, Vector2i(int(def.arrive[0]), int(def.arrive[1])))
 	p.gain("navigation", 60)
-	p.message("You arrive at %s." % maps[p.map_id].def.name)
+	p.message("You arrive at %s." % place_name(p.map_id, p.pos))
 
 func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
 	var key := "%s:%d" % [p.map_id, obj.id]
@@ -982,7 +998,7 @@ func _use_ability(p: PlayerState, id: String) -> void:
 			p.message("Not in the middle of a fight.")
 			return
 		_interrupt(p)
-		_move_to(p, "sanctuary", maps.sanctuary.spawn)
+		_move_to(p, "world", region_spawn("sanctuary"))
 	p.message("%s answers." % a.name)
 	p.gain("devotion", int(a.cost) * 6)
 
@@ -1376,22 +1392,22 @@ func snapshot(id: int) -> Dictionary:
 	var p: PlayerState = players[id]
 	var s := {"tick": tick_count, "map": p.map_id, "players": [], "npcs": [], "depleted": [], "ground": []}
 	for other in players.values():
-		if other.map_id == p.map_id:
+		if other.map_id == p.map_id and _distance(other.pos, p.pos) <= VIEW:
 			s.players.append({"id": other.id, "name": other.name, "pos": other.pos, "steps": other.steps,
 				"hp": other.hp, "max_hp": other.level("vitality"), "equip": other.equip,
 				"active": other.active, "species": other.species, "doing": _doing(other), "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
 	for n in npcs.values():
-		if n.map == p.map_id and n.alive:
+		if n.map == p.map_id and n.alive and _distance(n.pos, p.pos) <= VIEW:
 			s.npcs.append({"id": n.id, "type": n.type, "pos": n.pos, "steps": n.steps, "hp": n.hp, "ward": n.get("ward", "")})
 	for obj in maps[p.map_id].objects:
-		if depleted.has("%s:%d" % [p.map_id, obj.id]):
+		if _distance(obj.pos, p.pos) <= VIEW and depleted.has("%s:%d" % [p.map_id, obj.id]):
 			s.depleted.append(obj.id)
 	for g in ground.values():
-		if _sees(p, g):
+		if _sees(p, g) and _distance(g.pos, p.pos) <= VIEW:
 			s.ground.append({"id": g.id, "pos": g.pos, "item": g.item, "qty": g.qty})
 	s.hazards = []
 	for h in hazards:
-		if h.map == p.map_id:
+		if h.map == p.map_id and _distance(h.tiles[0], p.pos) <= VIEW:
 			s.hazards.append({"tiles": h.tiles.duplicate(), "ticks": h.at - tick_count})
 	s.pile = {}
 	for g in ground.values():

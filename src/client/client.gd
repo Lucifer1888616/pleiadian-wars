@@ -110,7 +110,6 @@ func _on_snapshot(s: Dictionary) -> void:
 	view.apply(s)
 	if old_map != s.map:
 		_snap_camera = true
-		audio.music(s.map)
 		if old_map != "":
 			audio.play("gate")
 	for event in s.events:
@@ -125,6 +124,11 @@ func _on_snapshot(s: Dictionary) -> void:
 				if event.skill not in ["attack", "strength", "defense", "vitality", "archery", "sorcery", "devotion", "navigation"]:
 					audio.play("gain")
 	hud.apply(s)
+	# Each region of the world has its own tune.
+	for p in s.players:
+		if p.id == s.you.id:
+			var region := view.map.area_at(p.pos, 6)
+			audio.music(view.map.id if region == "" else region)
 
 func _process(delta: float) -> void:
 	if menu and not menu.play_offline.is_connected(_start_offline):
@@ -232,7 +236,8 @@ func _pick(mouse: Vector2) -> Array:
 		if d >= 0:
 			var label: String = DB.item(g.item).name + (" x%d" % g.qty if g.qty > 1 else "")
 			found.append([d + 6.0, "Take %s" % label, send.call({"t": "interact", "kind": "ground", "id": g.id}), "Take", label, Color("#ff9040")])
-	for obj in view.map.objects:
+	for id in view.objects:
+		var obj: Dictionary = view.map.objects[id]
 		var def: Dictionary = DB.table("objects")[obj.type]
 		var d: float = near.call(view.ground_at(obj.pos) + Vector3(0, 0.45, 0), 36.0)
 		if d >= 0:

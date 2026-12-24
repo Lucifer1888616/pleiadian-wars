@@ -635,6 +635,114 @@
    ]
   }
  },
+ "cow": {
+  "name": "Cow",
+  "look": "cow",
+  "level": 2,
+  "hp": 8,
+  "attack": 1,
+  "defence": 1,
+  "max_hit": 1,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "raw_beef",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "hide",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 25,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#8a5a3a"
+  }
+ },
+ "sheep": {
+  "name": "Sheep",
+  "look": "sheep",
+  "level": 1,
+  "hp": 7,
+  "attack": 1,
+  "defence": 1,
+  "max_hit": 1,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "wool",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 25,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#ece6d8"
+  }
+ },
+ "chicken": {
+  "name": "Chicken",
+  "look": "chicken",
+  "level": 1,
+  "hp": 3,
+  "attack": 1,
+  "defence": 1,
+  "max_hit": 1,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "raw_fowl",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "feather",
+    "chance": 1,
+    "min": 5,
+    "max": 15
+   },
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 25,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#f4f0e6"
+  }
+ },
  "elder_maren": {
   "name": "Elder Maren",
   "look": "human",

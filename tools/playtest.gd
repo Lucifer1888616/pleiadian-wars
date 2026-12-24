@@ -71,29 +71,41 @@ func until(check: Callable, again: Callable = Callable(), limit: int = 30000) ->
 		tick()
 	return false
 
-## First road to take from here toward `target`.
-func next_road(target: String) -> String:
-	var queue: Array = [[p.map_id, ""]]
-	var seen := {p.map_id: true}
-	while not queue.is_empty():
-		var at: Array = queue.pop_front()
-		for o in sim.maps[at[0]].objects:
-			var def: Dictionary = DB.table("objects")[o.type]
-			if def.has("dest") and not seen.has(def.dest):
-				var first: String = o.type if at[1] == "" else at[1]
-				if def.dest == target:
-					return first
-				seen[def.dest] = true
-				queue.append([def.dest, first])
+## Where a spot is: a region of the continent, or the name of a dungeon.
+func place_of(map_id: String, at: Vector2i) -> String:
+	return sim.maps[map_id].area_at(at, 4) if map_id == "world" else map_id
+
+func here() -> String:
+	return place_of(p.map_id, p.pos)
+
+func areas() -> Dictionary:
+	return sim.maps.world.def.areas
+
+## The map holding the first object of a type, and the place it stands in.
+func place_holding(type: String) -> String:
+	for map_id in sim.maps:
+		for o in sim.maps[map_id].objects:
+			if o.type == type:
+				return place_of(map_id, o.pos)
 	return ""
 
-func travel(map: String) -> void:
-	for hop in 6:
-		if p.map_id == map:
-			return
-		var road := next_road(map)
-		var from := p.map_id
-		until(func(): return p.map_id != from, func(): use(road), 800)
+## Walks there, taking a stair or door when the place is indoors.
+func travel(place: String) -> void:
+	var map_id := "world" if areas().has(place) else place
+	if p.map_id != map_id and p.map_id != "world":
+		for o in sim.maps[p.map_id].objects:
+			if DB.table("objects")[o.type].get("dest") == "world":
+				until(func(): return p.map_id == "world", func(): use(o.type), 1500)
+				break
+	if p.map_id != map_id and map_id != "world":
+		for o in sim.maps.world.objects:
+			if DB.table("objects")[o.type].get("dest") == map_id:
+				until(func(): return p.map_id == map_id, func(): use(o.type), 2500)
+				break
+	if map_id == "world" and here() != place:
+		var goal := sim.region_spawn(place)
+		until(func(): return p.map_id == "world" and here() == place and Sim._distance(p.pos, goal) < 12,
+			func(): sim.command(1, {"t": "walk", "x": goal.x, "y": goal.y}), 2500)
 
 func nearest_object(type: String) -> int:
 	var best := -1
@@ -119,8 +131,8 @@ func npc(type: String) -> Dictionary:
 
 func home_of(type: String) -> String:
 	for n in sim.npcs.values():
-		if n.type == type:
-			return n.map
+		if n.type == type and (n.map != "world" or sim.maps.world.area_at(n.home) != ""):
+			return place_of(n.map, n.home)
 	return ""
 
 func approach_and_talk(who: String) -> void:
@@ -181,7 +193,7 @@ func tidy(keep: String = "") -> void:
 func gather(map: String, type: String, item: String, amount: int) -> void:
 	travel(map)
 	until(func():
-		if p.map_id != map or (p.free_slots() == 0 and p.count(item) < amount):
+		if p.map_id != ("world" if areas().has(map) else map) or (p.free_slots() == 0 and p.count(item) < amount):
 			tidy(item)
 			travel(map)
 		return p.count(item) >= amount,
@@ -215,7 +227,7 @@ func recover() -> void:
 	for g in sim.ground.values():
 		if not (g.death and g.owner == p.name and sim.ground.has(g.id)):
 			continue
-		travel(g.map)
+		travel(place_of(g.map, g.pos))
 		until(func(): return not sim.ground.has(g.id) or p.map_id != g.map or p.free_slots() == 0,
 			func(): sim.command(1, {"t": "interact", "kind": "ground", "id": g.id}), 400)
 	dress()
@@ -224,7 +236,7 @@ func kill(type: String, count: Callable) -> void:
 	travel(home_of(type))
 	until(func():
 		recover()
-		if p.map_id != home_of(type):
+		if p.map_id != ("world" if areas().has(home_of(type)) else home_of(type)):
 			travel(home_of(type))
 		if p.count(FOOD) + p.count("bread") == 0:
 			stock_food(10)
@@ -247,7 +259,7 @@ func kill(type: String, count: Callable) -> void:
 		return count.call(),
 		func():
 			for g in sim.ground.values():
-				if g.map == p.map_id and g.owner == p.name and g.item == "copper_coin" and p.pos.distance_to(g.pos) < 10:
+				if g.map == p.map_id and g.owner == p.name and g.item == "copper_coin" and p.map_id == g.map and p.pos.distance_to(g.pos) < 10:
 					sim.command(1, {"t": "interact", "kind": "ground", "id": g.id})
 					return
 			var n := npc(type)
@@ -339,10 +351,8 @@ func beneath_abbey() -> void:
 
 func read_book(id: String) -> void:
 	var type := "lectern_" + id
-	for map in sim.maps:
-		if sim.maps[map].objects.any(func(o): return o.type == type):
-			travel(map)
-	until(func(): return p.lore.has(id), func(): use(type), 1500)
+	travel(place_holding(type))
+	until(func(): return p.lore.has(id), func(): use(type), 3000)
 	sim.command(1, {"t": "close"})
 
 func pilgrimage() -> void:
@@ -391,13 +401,12 @@ func arm(id: String) -> void:
 		for book in stage.get("read", []):
 			read_book(book)
 		for mark in stage.get("visit", []):
-			var where := ""
-			for map in sim.maps:
-				if sim.maps[map].objects.any(func(o): return o.type == mark):
-					where = map
+			var where := place_holding(mark)
+			var inside: String = "world" if areas().has(where) else where
+			travel(where)
 			until(func():
 				recover()
-				if p.map_id != where:
+				if p.map_id != inside:
 					travel(where)
 				dress()
 				return p.marks.has(mark),

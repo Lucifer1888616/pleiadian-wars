@@ -2645,6 +2645,30 @@
  ],
  "range": [
   {
+   "name": "Roast fowl",
+   "skill": "cooking",
+   "level": 1,
+   "xp": 25,
+   "inputs": {
+    "raw_fowl": 1
+   },
+   "output": "roast_fowl",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Roast beef",
+   "skill": "cooking",
+   "level": 5,
+   "xp": 40,
+   "inputs": {
+    "raw_beef": 1
+   },
+   "output": "roast_beef",
+   "qty": 1,
+   "burn": true
+  },
+  {
    "name": "Cooked river trout",
    "skill": "cooking",
    "level": 1,
@@ -2694,6 +2718,19 @@
   }
  ],
  "workbench": [
+  {
+   "name": "Fletched arrows x30",
+   "skill": "fletching",
+   "level": 3,
+   "xp": 45,
+   "inputs": {
+    "oak_log": 1,
+    "feather": 5
+   },
+   "output": "arrows",
+   "qty": 30,
+   "burn": false
+  },
   {
    "name": "Ash arrows x20",
    "skill": "fletching",
@@ -2781,6 +2818,18 @@
   }
  ],
  "loom": [
+  {
+   "name": "Woollen cloth",
+   "skill": "tailoring",
+   "level": 1,
+   "xp": 22,
+   "inputs": {
+    "wool": 2
+   },
+   "output": "linen",
+   "qty": 1,
+   "burn": false
+  },
   {
    "name": "Linen",
    "skill": "tailoring",

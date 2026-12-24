@@ -5,7 +5,7 @@
 | Item | Slot | Numbers | Requires | How to get it |
 | --- | --- | --- | --- | --- |
 | Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Scribe's Doubt; starting kit |
-| Ash arrows |  |  |  | made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; sold: Tilda's stall; sold: Open Current stores |
+| Ash arrows |  |  |  | made (fletching 3); made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; sold: Tilda's stall; sold: Open Current stores |
 | Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; sold: Tilda's stall; sold: Library stores; sold: Open Current stores |
 | Bronze pickaxe |  |  |  | sold: Tilda's stall; starting kit |
 | Bronze hatchet |  |  |  | sold: Tilda's stall; starting kit |
@@ -323,6 +323,12 @@
 | Discernment mastery cape | cape | defence 9 | Discernment 99 | sold: Mastery capes |
 | Beast Lore mastery cape | cape | defence 9 | Beast Lore 99 | sold: Mastery capes |
 | Dimensional Studies mastery cape | cape | defence 9 | Dimensional Studies 99 | sold: Mastery capes |
+| Raw beef |  |  |  | dropped by Cow |
+| Roast beef |  | heal 8 |  | made (cooking 5) |
+| Raw fowl |  |  |  | dropped by Chicken |
+| Roast fowl |  | heal 5 |  | made (cooking 1) |
+| Wool |  |  |  | dropped by Sheep |
+| Feathers |  |  |  | dropped by Chicken |
 | Oak logs |  |  |  | gathered from oak |
 | Yew logs |  |  |  | gathered from old yew |
 | Raw river trout |  |  |  | gathered from river pool |
@@ -334,7 +340,7 @@
 | Barley |  |  |  | gathered from barley |
 | Rivermint |  |  |  | gathered from rivermint |
 | Healing draught |  | heal 12 |  | made (alchemy 1); dropped by Priest of the Cube; sold: Library stores; sold: Open Current stores |
-| Deer hide |  |  |  | gathered from game trail; dropped by Dire wolf |
+| Deer hide |  |  |  | gathered from game trail; dropped by Dire wolf; dropped by Cow |
 | Raw venison |  |  |  | gathered from game trail; dropped by Dire wolf |
 | Roast venison |  | heal 9 |  | made (cooking 10) |
 | Flax |  |  |  | gathered from flax |
@@ -342,7 +348,7 @@
 | Old relic |  |  |  | gathered from buried stones; dropped by Giant scarab |
 | Resonance crystal |  |  |  | gathered from resonance crystal; dropped by Giant scarab |
 | Glyph rubbing |  |  |  | made (construction 1); gathered from carved inscription |
-| Old bones |  |  |  | dropped by Goblin; dropped by Dire wolf; dropped by Restless skeleton |
+| Old bones |  |  |  | dropped by Goblin; dropped by Dire wolf; dropped by Restless skeleton; dropped by Cow; dropped by Sheep; dropped by Chicken |
 | Lamp of Wisdom | neck | accuracy 5, defence 3 |  | quest: The Arm of Wisdom: The Lamp |
 | Mantle of Sovereignty | cape | defence 7 |  | quest: The Arm of Sovereignty: The Mantle |
 | Hands of Compassion | hands | defence 6 |  | quest: The Arm of Compassion: The Open Hand |

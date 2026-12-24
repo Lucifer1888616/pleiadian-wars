@@ -8,6 +8,7 @@ Tiered equipment and quest dialogue are generated here so they stay consistent.
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from lore import BOOKS
+from world import compose
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data"
 
@@ -164,6 +165,14 @@ for s in ALL_SKILLS:
          60 + (ALL_SKILLS.index(s) * 97) % 180, 90 + (ALL_SKILLS.index(s) * 31) % 160), 9900, slot="cape", defence=9,
          devotion_bonus=2, req={s: 99}, mastery=s)
 
+# from the farm animals of the open country
+item("raw_beef", "Raw beef", "food", "#a84850", 6)
+item("roast_beef", "Roast beef", "food", "#8a4a30", 14, heal=8)
+item("raw_fowl", "Raw fowl", "food", "#d8a898", 4)
+item("roast_fowl", "Roast fowl", "food", "#c88a50", 9, heal=5)
+item("wool", "Wool", "hide", "#f4f0e4", 6)
+item("feather", "Feathers", "herb", "#e8e8f0", 2, stack=True)
+
 # materials, food and potions
 item("oak_log", "Oak logs", "log", "#9a7444", 6)
 item("yew_log", "Yew logs", "log", "#7a4a2a", 30)
@@ -201,6 +210,10 @@ item("emerald_seal", "Emerald royal seal", "scroll", "#35d18a", 1, quest=True)
 item("sapphire_seal", "Sapphire royal seal", "scroll", "#3f7fe8", 1, quest=True)
 item("knight_crest", "Black Knight's crest", "amulet", "#c8283a", 120)
 
+recipe("range", "Roast fowl", "cooking", 1, 25, {"raw_fowl": 1}, "roast_fowl", burn=True)
+recipe("range", "Roast beef", "cooking", 5, 40, {"raw_beef": 1}, "roast_beef", burn=True)
+recipe("loom", "Woollen cloth", "tailoring", 1, 22, {"wool": 2}, "linen")
+recipe("workbench", "Fletched arrows x30", "fletching", 3, 45, {"oak_log": 1, "feather": 5}, "arrows", 30)
 recipe("range", "Cooked river trout", "cooking", 1, 30, {"raw_trout": 1}, "cooked_trout", burn=True)
 recipe("range", "Barley bread", "cooking", 1, 20, {"barley": 2}, "bread")
 recipe("range", "Roast venison", "cooking", 10, 55, {"raw_venison": 1}, "venison", burn=True)
@@ -497,6 +510,10 @@ foe("high_priest", "The Obsidian High Priest", "cultist", 42, 150, 32, 24, 6, "s
     aggro=4, respawn=150, colors={"skin": "#a89880", "cloth": "#4a0c18"}, scale=1.6, boss=True, weak="stab",
     wears={"weapon": "staff_seven_mysteries", "neck": "seven_amulet"}, slam={"every": 10, "delay": 3, "damage": 11},
     wards={"every": 14, "styles": ["melee", "archery", "sorcery"]})
+
+foe("cow", "Cow", "cow", 2, 8, 1, 1, 1, "melee", [drop("raw_beef", 1), drop("hide", 1), drop("bone", 1)], colors={"skin": "#8a5a3a"})
+foe("sheep", "Sheep", "sheep", 1, 7, 1, 1, 1, "melee", [drop("wool", 1), drop("bone", 1)], colors={"skin": "#ece6d8"})
+foe("chicken", "Chicken", "chicken", 1, 3, 1, 1, 1, "melee", [drop("raw_fowl", 1), drop("feather", 1, 5, 15), drop("bone", 1)], colors={"skin": "#f4f0e6"})
 
 def person(k, name, look="human", skin="#d8ad88", cloth="#6a5a48", hair="#4a3426", wears=None, eyes="#4a2f1e", **kw):
     N[k] = dict(name=name, look=look, hostile=False, colors=dict(skin=skin, cloth=cloth, hair=hair, eyes=eyes), wears=wears or {}, wander=0, level=0, hp=1, **kw)
@@ -1012,6 +1029,8 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
     nodes["hello"] = dict(text=HELLO[npc], options=options + [bye])
     entry.append({"node": "hello"})
     D[npc] = dict(entry=entry, nodes=nodes)
+
+compose(M, O)
 
 def dump(name, data):
     (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")

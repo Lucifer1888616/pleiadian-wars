@@ -18,11 +18,33 @@ func run(sim: Sim, ticks: int, until: Callable = Callable()) -> bool:
 			return true
 	return not until.is_valid()
 
-func obj_id(sim: Sim, map: String, type: String) -> int:
+## The nearest object of a type: the continent has several banks and altars.
+func obj_id(sim: Sim, map: String, type: String, from: Vector2i = Vector2i.ZERO) -> int:
+	var best := -1
+	var best_d := 1e12
 	for o in sim.maps[map].objects:
-		if o.type == type:
-			return o.id
-	return -1
+		if o.type == type and from.distance_squared_to(o.pos) < best_d:
+			best = o.id
+			best_d = from.distance_squared_to(o.pos)
+	return best
+
+## A spot given in a region's own coordinates, on the continent.
+func at(region: String, x: int, y: int) -> Vector2i:
+	var origin: Array = DB.table("maps").world.areas[region].at
+	return Vector2i(int(origin[0]) + x, int(origin[1]) + y)
+
+func go(sim: Sim, p: PlayerState, region: String, local: Variant = null) -> void:
+	if DB.table("maps").world.areas.has(region):
+		p.map_id = "world"
+		p.pos = sim.region_spawn(region) if local == null else at(region, local.x, local.y)
+	else:
+		p.map_id = region
+		p.pos = sim.maps[region].spawn if local == null else local
+
+func on(sim: Sim, p: PlayerState, region: String) -> bool:
+	if DB.table("maps").world.areas.has(region):
+		return p.map_id == "world" and sim.maps.world.area_at(p.pos) == region
+	return p.map_id == region
 
 func npc_id(sim: Sim, type: String) -> int:
 	for n in sim.npcs.values():
@@ -31,7 +53,7 @@ func npc_id(sim: Sim, type: String) -> int:
 	return -1
 
 func use(sim: Sim, p: PlayerState, type: String) -> void:
-	sim.command(p.id, {"t": "interact", "kind": "object", "id": obj_id(sim, p.map_id, type)})
+	sim.command(p.id, {"t": "interact", "kind": "object", "id": obj_id(sim, p.map_id, type, p.pos)})
 
 func talk(sim: Sim, p: PlayerState, type: String, picks: Array) -> void:
 	sim.command(p.id, {"t": "interact", "kind": "npc", "id": npc_id(sim, type), "action": "talk"})
@@ -62,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -152,29 +174,45 @@ func _maps() -> void:
 	for id in sim.maps:
 		var map: GameMap = sim.maps[id]
 		check(map.walkable(map.spawn), id + " spawn walkable")
+		var seen := {map.spawn: true}
+		var queue: Array[Vector2i] = [map.spawn]
+		var head := 0
+		while head < queue.size():
+			var cur := queue[head]
+			head += 1
+			for dir in GameMap.DIRS:
+				var next := cur + dir
+				if not seen.has(next) and map.can_step(cur, next):
+					seen[next] = true
+					queue.append(next)
 		var targets: Array = []
 		for o in map.objects:
 			targets.append([o.type, o.pos])
 		for e in map.def.npcs:
 			targets.append([e[0], Vector2i(int(e[1]), int(e[2]))])
 		for t in targets:
-			var path := map.find_path(map.spawn, func(p): return Sim._adjacent(p, t[1]), t[1])
-			var end: Vector2i = map.spawn if path.is_empty() else path[-1]
-			check(Sim._adjacent(end, t[1]), "%s: %s at %s reachable" % [id, t[0], t[1]])
+			check(GameMap.DIRS.slice(0, 4).any(func(d): return seen.has(t[1] + d)), "%s: %s at %s reachable" % [id, t[0], t[1]])
+		for region in map.def.get("areas", {}):
+			check(seen.has(sim.region_spawn(region)), "can walk to " + region)
 	for o in DB.table("objects").values():
 		if o.has("dest"):
-			var at := Vector2i(int(o.arrive[0]), int(o.arrive[1]))
-			check(sim.maps[o.dest].walkable(at), "arrival walkable %s %s" % [o.dest, at])
+			var spot := Vector2i(int(o.arrive[0]), int(o.arrive[1]))
+			check(sim.maps[o.dest].walkable(spot), "arrival walkable %s %s" % [o.dest, spot])
 			for e in sim.maps[o.dest].def.npcs:
 				var def: Dictionary = DB.table("npcs")[e[0]]
-				var gap := Sim._distance(at, Vector2i(int(e[1]), int(e[2])))
+				var gap := Sim._distance(spot, Vector2i(int(e[1]), int(e[2])))
 				check(not def.hostile or gap > int(def.aggro) + int(def.wander), "safe arrival on " + o.dest)
+	for region in DB.table("maps").world.areas:
+		for e in sim.maps.world.def.npcs:
+			var def: Dictionary = DB.table("npcs")[e[0]]
+			var gap := Sim._distance(sim.region_spawn(region), Vector2i(int(e[1]), int(e[2])))
+			check(not def.hostile or gap > int(def.aggro) + int(def.wander), "safe entry to " + region)
 
 func _creation_and_saves() -> void:
 	var sim := Sim.new(2)
 	sim.offline = true
 	var p := sim.add_player(1, "Traveller")
-	check(not p.created and p.map_id == "greenriver", "starts uncreated in Greenriver")
+	check(not p.created and on(sim, p, "greenriver"), "starts uncreated in Greenriver")
 	sim.command(1, {"t": "create", "species": "dragon"})
 	check(not p.created, "unknown species refused")
 	sim.command(1, {"t": "create", "species": "emerald_kin", "hair": 2, "skin": -1, "tunic": 99, "name": "Iset"})
@@ -198,7 +236,7 @@ func _creation_and_saves() -> void:
 		"bank": {"stellar_mark": 50}, "quests": {"broken_vessel": {"stage": 1}}}
 	var moved := Sim.new(4).add_player(1, "Veteran", old)
 	check(moved.xp.attack == 5000 and moved.xp.strength == 5000 and moved.xp.smithing == 900 and moved.xp.defense == 300, "experience carries over")
-	check(moved.map_id == "greenriver" and moved.quests.is_empty() and moved.bank.is_empty(), "old-world items and quests do not")
+	check(moved.map_id == "world" and moved.quests.is_empty() and moved.bank.is_empty(), "old-world items and quests do not")
 
 func _equipment() -> void:
 	var sim := Sim.new(5)
@@ -280,9 +318,11 @@ func _devotion() -> void:
 func _quests() -> void:
 	var sim := Sim.new(8)
 	var p := sim.add_player(1, "Helper")
-	use(sim, p, "road_sanctuary")
+	p.pos = at("greenriver", 28, 6)
+	use(sim, p, "abbey_stair")
 	run(sim, 60)
-	check(p.map_id == "greenriver", "the road is watched at first")
+	check(p.map_id == "world", "the stair is watched at first")
+	go(sim, p, "greenriver")
 	talk(sim, p, "elder_maren", ["About: The Stranger", "I'll help"])
 	check(p.quests.has("stranger"), "quest started")
 	sim.command(1, {"t": "interact", "kind": "npc", "id": npc_id(sim, "pilgrim_anwe"), "action": "talk"})
@@ -303,12 +343,10 @@ func _quests() -> void:
 	p.quests.covenant = {"stage": 0, "kills": 0, "done": false}
 	p.bank.emerald_seal = 1
 	p.add_item("sapphire_seal", 1)
-	p.map_id = "sanctuary"
-	p.pos = sim.maps.sanctuary.spawn
+	go(sim, p, "sanctuary")
 	talk(sim, p, "moshe_reed", ["Tell me"])
 	check(p.quests.covenant.done and not p.bank.has("emerald_seal") and p.count("sapphire_seal") == 0, "seals handed in from bank and bag")
-	p.map_id = "greenriver"
-	p.pos = sim.maps.greenriver.spawn
+	go(sim, p, "greenriver")
 	# Faction standing unlocks goods.
 	check(Sim.shop_refusal(p, "captain_aldric", "emerald_knight_body").begins_with("You need"), "standing required")
 	p.faction.emerald_crown = 100
@@ -329,8 +367,7 @@ func _boss() -> void:
 	var sim := Sim.new(9)
 	var p := sim.add_player(1, "Slayer")
 	var boss := npc_id(sim, "black_knight")
-	p.map_id = "abbey"
-	p.pos = Vector2i(22, 10)
+	go(sim, p, "abbey", Vector2i(22, 10))
 	set_level(p, ["vitality", "defense"], 99)
 	p.retaliate = false
 	sim.command(1, {"t": "interact", "kind": "npc", "id": boss, "action": "attack"})
@@ -353,7 +390,7 @@ func _boss() -> void:
 func _death() -> void:
 	var sim := Sim.new(5)
 	var p := sim.add_player(1, "Faller")
-	p.pos = Vector2i(24, 40)
+	go(sim, p, "greenriver", Vector2i(24, 40))
 	p.inv.fill(null)
 	p.add_item("blade_open_path", 1)
 	p.add_item("steel_body", 1)
@@ -366,7 +403,7 @@ func _death() -> void:
 	sim.command(1, {"t": "item", "slot": slot(p, "emerald_seal"), "action": "drop"})
 	check(p.count("emerald_seal") == 1, "and can't be dropped")
 	check(p.count("fishing_net") == 1, "tools are kept")
-	check(p.pos == sim.maps.greenriver.spawn and p.count("blade_open_path") == 1 and p.count("steel_body") == 1, "keeps the most valuable")
+	check(p.pos == sim.region_spawn("greenriver") and p.count("blade_open_path") == 1 and p.count("steel_body") == 1, "keeps the most valuable")
 	var piles: Array = sim.ground.values().filter(func(g): return g.death)
 	check(piles.size() >= 3, "drops the rest")
 	var save := sim.remove_player(1)
@@ -448,11 +485,12 @@ func _hostile() -> void:
 
 ## Two neighbouring open tiles inside the contested zone.
 func duel_spot(sim: Sim) -> Vector2i:
-	var map: GameMap = sim.maps.aurelheim
+	var map: GameMap = sim.maps.world
 	for x in range(3, 24):
 		for y in range(3, 14):
-			if map.walkable(Vector2i(x, y)) and map.walkable(Vector2i(x + 1, y)):
-				return Vector2i(x, y)
+			var spot := at("aurelheim", x, y)
+			if map.walkable(spot) and map.walkable(spot + Vector2i(1, 0)):
+				return spot
 	return Vector2i(-1, -1)
 
 func _pvp() -> void:
@@ -461,10 +499,9 @@ func _pvp() -> void:
 	var a := sim.add_player(1, "Alpha")
 	var b := sim.add_player(2, "Bravo")
 	for p in [a, b]:
-		p.map_id = "aurelheim"
-		p.pos = Vector2i(33, 34)
+		go(sim, p, "aurelheim", Vector2i(33, 34))
 		p.retaliate = false
-	b.pos = Vector2i(34, 34)
+	b.pos = at("aurelheim", 34, 34)
 	var attack := {"t": "interact", "kind": "player", "id": 2, "action": "attack"}
 	sim.command(1, attack)
 	run(sim, 20)
@@ -490,17 +527,17 @@ func _pvp() -> void:
 	b.add_item("copper_coin", 777)
 	sim.command(1, attack)
 	var dead := run(sim, 600, func():
-		a.pos = spot if b.map_id == "aurelheim" else a.pos
-		if a.action.is_empty() and b.map_id == "aurelheim":
+		a.pos = spot if on(sim, b, "aurelheim") else a.pos
+		if a.action.is_empty() and on(sim, b, "aurelheim"):
 			sim.command(1, attack)
-		return b.map_id == "greenriver")
+		return on(sim, b, "greenriver"))
 	check(dead, "a player can be defeated")
 	var loot: Array = sim.ground.values().filter(func(g): return g.owner == "Alpha" and g.item == "copper_coin")
 	check(loot.size() == 1 and loot[0].qty == 777, "the winner gets the drop")
 	check(b.count("blade_open_path") == 1 and b.count("steel_body") == 1, "loser keeps three")
 
 	# Logging out mid-fight counts as a defeat.
-	b.map_id = "aurelheim"
+	b.map_id = "world"
 	a.pos = spot
 	b.pos = spot + Vector2i(1, 0)
 	b.hp = 10
@@ -509,13 +546,12 @@ func _pvp() -> void:
 	sim.command(1, attack)
 	check(run(sim, 10, func(): return b.pvp_timer > 0), "fight under way")
 	var save := sim.remove_player(2)
-	check(save.map == "greenriver", "combat logging is a defeat")
+	check(save.map == "world" and Vector2i(save.x, save.y) == sim.region_spawn("greenriver"), "combat logging is a defeat")
 
 func _single_combat() -> void:
 	var sim := Sim.new(51)
 	var p := sim.add_player(1, "Surrounded")
-	p.map_id = "abbey"
-	p.pos = Vector2i(20, 34)
+	go(sim, p, "abbey", Vector2i(20, 34))
 	p.retaliate = false
 	var pack: Array = sim.npcs.values().filter(func(n): return n.type == "skeleton").slice(0, 3)
 	for i in pack.size():
@@ -555,9 +591,9 @@ func _server_rules() -> void:
 	a.gain("mining", 100)
 	check(a.xp.mining == 300, "experience rate")
 	for p in [a, b]:
-		p.map_id = "aurelheim"
-	a.pos = Vector2i(10, 12)
-	b.pos = Vector2i(11, 12)
+		p.map_id = "world"
+	a.pos = at("aurelheim", 10, 12)
+	b.pos = at("aurelheim", 11, 12)
 	check(sim.pvp_refusal(a, b).begins_with("This server"), "player combat can be switched off")
 	var server := GameServer.new()
 	for i in GameServer.LOGINS_PER_MINUTE:
@@ -583,9 +619,10 @@ func _art() -> void:
 		var node := Models.object(o.model, Color(o.color))
 		check(node.mesh.get_surface_count() >= 1, "object model " + o.model)
 		node.free()
-	for region in GameAudio.THEMES:
-		check(DB.table("maps").has(region), "theme region " + region)
-	check(GameAudio.THEMES.size() == DB.table("maps").size() and GameAudio.compose("abbey").data.size() > 100000, "every region has music")
+	var places: Array = DB.table("maps").keys() + DB.table("maps").world.areas.keys()
+	for place in places:
+		check(GameAudio.THEMES.has(place), "music for " + place)
+	check(GameAudio.compose("abbey").data.size() > 100000, "music composes")
 
 func _wire() -> void:
 	var sim := Sim.new(11)
@@ -594,7 +631,7 @@ func _wire() -> void:
 	var packed := Net.pack(snap)
 	check(Net.unpack(packed[0], packed[1]) == snap, "snapshot survives compression")
 	check(Net.unpack(packed[0], Net.MAX_SNAPSHOT + 1).is_empty() and Net.unpack(packed[0], -1).is_empty(), "absurd sizes refused")
-	check(p.pos == sim.maps.greenriver.spawn, "new characters start at the spawn")
+	check(p.pos == sim.region_spawn("greenriver"), "new characters start at the spawn")
 
 func _theology() -> void:
 	var sim := Sim.new(12)
@@ -604,8 +641,7 @@ func _theology() -> void:
 		check(not books[id].pages.is_empty() and books[id].title != "", "book " + id)
 		if not books[id].get("vision", false):
 			check(DB.table("objects").has("lectern_" + id), "lectern for " + id)
-	p.map_id = "sanctuary"
-	p.pos = sim.maps.sanctuary.spawn
+	go(sim, p, "sanctuary")
 	p.quests.journey = {"stage": 0, "kills": 0, "done": true}
 
 	# Reading is remembered, and a quest can ask for it.
@@ -657,7 +693,7 @@ func _theology() -> void:
 	# Beyond the veil waits another face of her, who does not remember.
 	use(sim, p, "veil_door")
 	run(sim, 100)
-	check(p.map_id == "sanctuary", "the veil needs study")
+	check(p.map_id == "world", "the veil needs study")
 	set_level(p, ["dimensional_studies"], 5)
 	use(sim, p, "veil_door")
 	check(run(sim, 120, func(): return p.map_id == "veil"), "steps through")
@@ -665,8 +701,7 @@ func _theology() -> void:
 	check("do not know the name" in p.ui.text, "a manifestation is not the whole")
 
 	# A king's counsel can be disagreed with, and nothing is forced.
-	p.map_id = "aurelheim"
-	p.pos = sim.maps.aurelheim.spawn
+	go(sim, p, "aurelheim")
 	p.quests.watch_oath = {"stage": 2, "kills": 0, "done": false}
 	talk(sim, p, "sir_jacob", ["Require it"])
 	check(p.quests.watch_oath.done and p.marks.watch_oath == "compel", "every counsel completes")
@@ -690,12 +725,10 @@ func finish(sim: Sim, p: PlayerState, quest: String) -> void:
 		for book in stage.get("read", []):
 			p.lore[book] = true
 		var who: String = stage.to
-		for map_id in sim.maps:
-			if sim.maps[map_id].def.npcs.any(func(e): return e[0] == who):
-				p.map_id = map_id
 		for n in sim.npcs.values():
 			if n.type == who:
-				p.pos = sim.maps[p.map_id].find_path(sim.maps[p.map_id].spawn, func(t): return Sim._adjacent(t, n.pos), n.pos).back()
+				p.map_id = n.map
+				p.pos = sim.maps[n.map].find_path(n.pos + Vector2i(0, 6), func(t): return Sim._adjacent(t, n.pos), n.pos).back()
 		var reply: String = stage.choices[0].reply if stage.has("choices") else stage.reply
 		talk(sim, p, who, [reply])
 
@@ -735,17 +768,16 @@ func _seven_arms() -> void:
 	check(p.xp.mining - before == 110, "wisdom: learns faster")
 
 	use_power.call("unbowed")
-	p.map_id = "abbey"
-	p.pos = Vector2i(16, 35)
+	go(sim, p, "abbey", Vector2i(16, 35))
 	run(sim, 6)
 	check(sim.npcs.values().all(func(n): return n.target != 1), "sovereignty: nothing starts on you")
 	p.active = ""
 	check(run(sim, 6, func(): return sim.npcs.values().any(func(n): return n.target == 1)), "and does without it")
 
 	var friend := sim.add_player(2, "Friend")
-	p.map_id = "greenriver"
-	friend.map_id = "greenriver"
-	p.pos = sim.maps.greenriver.spawn
+	p.map_id = "world"
+	friend.map_id = "world"
+	p.pos = sim.region_spawn("greenriver")
 	friend.pos = p.pos + Vector2i(2, 0)
 	for n in sim.npcs.values():
 		n.target = 0
@@ -774,33 +806,26 @@ func _seven_arms() -> void:
 	run(sim, Sim.RENEWAL_TICKS)
 	check(p.hp >= 3 + Sim.RENEWAL_TICKS / 2, "regeneration: health returns over time")
 
-	p.map_id = "nefershal"
-	p.pos = sim.maps.nefershal.spawn
+	go(sim, p, "nefershal")
 	p.pvp_timer = 5
 	use_power.call("seventh_arm")
-	check(p.map_id == "nefershal" and p.devotion == p.max_devotion(), "no leaving mid-fight, and no cost")
+	check(on(sim, p, "nefershal") and p.devotion == p.max_devotion(), "no leaving mid-fight, and no cost")
 	p.pvp_timer = 0
 	use_power.call("seventh_arm")
-	check(p.map_id == "sanctuary", "liberation: home to the Sanctuary")
+	check(on(sim, p, "sanctuary"), "liberation: home to the Sanctuary")
 
 func _marches() -> void:
 	var sim := Sim.new(15)
 	var p := sim.add_player(1, "Marcher")
 	set_level(p, ["vitality", "defense", "attack", "strength", "archery"], 90)
 	p.retaliate = false
-	p.map_id = "aurelheim"
-	p.pos = Vector2i(54, 34)
-	use(sim, p, "road_marches")
-	run(sim, 60)
-	check(p.map_id == "aurelheim", "the black road is shut until the abbey is cleared")
 	p.quests.beneath_abbey = {"stage": 0, "kills": 1, "done": true}
-	use(sim, p, "road_marches")
-	check(run(sim, 80, func(): return p.map_id == "marches"), "into the Marches")
+	go(sim, p, "marches")
 	check(not sim.in_pvp(p), "the western camp is safe")
 
 	# Breaking a Face takes a moment and is remembered.
 	for n in sim.npcs.values():
-		if n.map == "marches" and DB.table("npcs")[n.type].hostile:
+		if sim.maps.world.area_at(n.home) == "marches" and n.map == "world" and DB.table("npcs")[n.type].hostile:
 			n.alive = false
 			n.respawn_at = 1000000
 	use(sim, p, "face_authority")
@@ -813,8 +838,7 @@ func _marches() -> void:
 
 	# The High Priest turns aside one style at a time.
 	var priest: Dictionary = sim.npcs[npc_id(sim, "high_priest")]
-	p.map_id = "cube_temple"
-	p.pos = Vector2i(20, 13)
+	go(sim, p, "cube_temple", Vector2i(20, 13))
 	p.inv.fill(null)
 	sim.command(1, {"t": "interact", "kind": "npc", "id": priest.id, "action": "attack"})
 	check(run(sim, 10, func(): return priest.get("ward", "") != ""), "raises a ward")
@@ -849,7 +873,7 @@ func _marches() -> void:
 func _prophet() -> void:
 	var sim := Sim.new(16, "reed")
 	var p := sim.add_player(1, "Anyone")
-	check(p.name == "Moshe Reed" and p.created and p.map_id == "hermitage" and p.equip.body == "prophetic_body", "plays as Reed")
+	check(p.name == "Moshe Reed" and p.created and on(sim, p, "hermitage") and p.equip.body == "prophetic_body", "plays as Reed")
 	var people: Array = sim.npcs.values().filter(func(n): return not DB.table("npcs")[n.type].hostile).map(func(n): return n.type)
 	check("old_hathra" in people and not "moshe_reed" in people and not "sir_jacob" in people, "his own cast")
 	var usual := Sim.new(16)
@@ -865,20 +889,18 @@ func _prophet() -> void:
 		for r in (before if before is Array else ([before] if before != "" else [])):
 			check(quests[r].campaign == quests[id].campaign, "requirements stay in one story: " + id)
 
-	# The old roads are open to him; the war's are not.
-	p.pos = Vector2i(18, 31)
-	use(sim, p, "road_from_hermitage")
-	check(run(sim, 40, func(): return p.map_id == "greenriver"), "down to the village")
-	p.pos = Vector2i(5, 29)
-	use(sim, p, "road_sanctuary")
-	check(run(sim, 40, func(): return p.map_id == "sanctuary"), "no story lock for him")
-	p.map_id = "aurelheim"
-	p.pos = Vector2i(55, 34)
-	use(sim, p, "road_marches")
+	# The whole country is open to him; the dungeons are not.
+	sim.command(1, {"t": "walk", "x": sim.region_spawn("greenriver").x, "y": sim.region_spawn("greenriver").y})
+	check(run(sim, 300, func(): return on(sim, p, "greenriver")), "walks down to the village")
+	p.quests.beneath_abbey = {"stage": 0, "kills": 1, "done": true}
+	p.quests.covenant = {"stage": 0, "kills": 0, "done": true}
+	p.pos = at("greenriver", 28, 6)
+	use(sim, p, "abbey_stair")
 	run(sim, 30)
-	check(p.map_id == "aurelheim", "later places stay shut")
-	p.map_id = "hermitage"
-	p.pos = sim.maps.hermitage.spawn
+	check(p.map_id == "world", "later places stay shut")
+	p.quests.erase("beneath_abbey")
+	p.quests.erase("covenant")
+	go(sim, p, "hermitage")
 
 	# A vision arrives with the step that earns it.
 	p.add_item("river_herb", 3)
@@ -891,11 +913,41 @@ func _prophet() -> void:
 
 	var save: Dictionary = JSON.parse_string(JSON.stringify(sim.remove_player(1)))
 	var again := Sim.new(1, "reed").add_player(1, "Moshe Reed", save)
-	check(again.quests == p.quests and again.lore == p.lore and again.map_id == "hermitage", "his story saves")
+	check(again.quests == p.quests and again.lore == p.lore and on(sim, again, "hermitage"), "his story saves")
 
-	# The main story cannot climb to the hermitage.
-	var q := usual.add_player(1, "Walker")
-	q.pos = Vector2i(23, 6)
-	use(usual, q, "road_hermitage")
-	run(usual, 30)
-	check(q.map_id == "greenriver", "the track is closed to others")
+
+func _continent() -> void:
+	var sim := Sim.new(17)
+	var p := sim.add_player(1, "Walker")
+	var map: GameMap = sim.maps.world
+	for region in map.def.areas:
+		check(map.area_at(sim.region_spawn(region)) == region, "region " + region)
+	check(map.area_at(Vector2i(2, 2)) == "", "open country between")
+	# One long walk, across several regions, with no gate in the way.
+	var goal := sim.region_spawn("nefershal")
+	sim.command(1, {"t": "walk", "x": goal.x, "y": goal.y})
+	var passed := {}
+	p.run = true
+	var arrived := run(sim, 1500, func():
+		p.hp = p.level("vitality")
+		p.energy = 100
+		passed[map.area_at(p.pos)] = true
+		if p.action.is_empty() and p.pos != goal:
+			p.action = {"kind": "tile", "pos": goal}
+		return p.pos == goal)
+	check(arrived and passed.has("greenriver") and passed.has("") and passed.has("nefershal"), "walks from Greenriver to Nefershal %s" % [passed.keys()])
+	# Only what is near is sent.
+	var snap := sim.snapshot(1)
+	check(snap.npcs.size() > 0 and snap.npcs.size() < 40, "nearby creatures only (%d)" % snap.npcs.size())
+	check(snap.npcs.all(func(n): return Sim._distance(n.pos, p.pos) <= Sim.VIEW), "within view")
+	# Far creatures stand still.
+	var far: Dictionary = sim.npcs.values().filter(func(n): return n.map == "world" and DB.table("npcs")[n.type].hostile and Sim._distance(n.pos, p.pos) > 90)[0]
+	var was: Vector2i = far.pos
+	run(sim, 60)
+	check(far.pos == was, "sleeping creatures")
+	# A save from the separate regions lands in the right place.
+	var old := {"version": 2, "map": "aurelheim", "x": 40, "y": 14, "piles": [{"map": "marches", "x": 3, "y": 4, "item": "bread", "qty": 1, "ticks": 100}]}
+	var moved := PlayerState.migrate(old)
+	check(moved.map == "world" and Vector2i(moved.x, moved.y) == at("aurelheim", 40, 14) and Vector2i(moved.piles[0].x, moved.piles[0].y) == at("marches", 3, 4), "old positions move onto the continent")
+	var indoors := PlayerState.migrate({"version": 2, "map": "abbey", "x": 5, "y": 6})
+	check(indoors.map == "abbey" and indoors.x == 5, "dungeons are unchanged")

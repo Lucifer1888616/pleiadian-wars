@@ -592,90 +592,6 @@
   "kind": "station",
   "book": "cube_ledger"
  },
- "road_sanctuary": {
-  "name": "Road to the Emerald Sanctuary",
-  "model": "waypost",
-  "color": "#d8b13c",
-  "action": "Travel to",
-  "kind": "station",
-  "dest": "sanctuary",
-  "arrive": [
-   28,
-   50
-  ],
-  "require": {
-   "quest": "summons"
-  }
- },
- "road_greenriver": {
-  "name": "Road to Greenriver",
-  "model": "waypost",
-  "color": "#d8b13c",
-  "action": "Travel to",
-  "kind": "station",
-  "dest": "greenriver",
-  "arrive": [
-   5,
-   29
-  ],
-  "require": {}
- },
- "road_aurelheim": {
-  "name": "North road to Aurelheim",
-  "model": "waypost",
-  "color": "#d8b13c",
-  "action": "Travel to",
-  "kind": "station",
-  "dest": "aurelheim",
-  "arrive": [
-   5,
-   34
-  ],
-  "require": {
-   "quest": "journey"
-  }
- },
- "road_nefershal": {
-  "name": "South road to Nefershal",
-  "model": "waypost",
-  "color": "#d8b13c",
-  "action": "Travel to",
-  "kind": "station",
-  "dest": "nefershal",
-  "arrive": [
-   52,
-   34
-  ],
-  "require": {
-   "quest": "journey"
-  }
- },
- "road_from_aurelheim": {
-  "name": "Road to the Sanctuary",
-  "model": "waypost",
-  "color": "#d8b13c",
-  "action": "Travel to",
-  "kind": "station",
-  "dest": "sanctuary",
-  "arrive": [
-   4,
-   34
-  ],
-  "require": {}
- },
- "road_from_nefershal": {
-  "name": "Road to the Sanctuary",
-  "model": "waypost",
-  "color": "#d8b13c",
-  "action": "Travel to",
-  "kind": "station",
-  "dest": "sanctuary",
-  "arrive": [
-   51,
-   34
-  ],
-  "require": {}
- },
  "abbey_stair": {
   "name": "Stair beneath the ruined abbey",
   "model": "waypost",
@@ -697,10 +613,10 @@
   "color": "#d8b13c",
   "action": "Travel to",
   "kind": "station",
-  "dest": "greenriver",
+  "dest": "world",
   "arrive": [
-   28,
-   5
+   134,
+   83
   ],
   "require": {}
  },
@@ -728,10 +644,10 @@
   "color": "#d8b13c",
   "action": "Travel to",
   "kind": "station",
-  "dest": "sanctuary",
+  "dest": "world",
   "arrive": [
-   50,
-   10
+   92,
+   88
   ],
   "require": {}
  },
@@ -816,62 +732,6 @@
   "task": true,
   "done": "The lock gives. The one inside looks at the open door for a long time."
  },
- "road_marches": {
-  "name": "Black road to the Marches",
-  "model": "waypost",
-  "color": "#d8b13c",
-  "action": "Travel to",
-  "kind": "station",
-  "dest": "marches",
-  "arrive": [
-   6,
-   34
-  ],
-  "require": {
-   "quest": "beneath_abbey"
-  }
- },
- "road_back_marches": {
-  "name": "Road to Aurelheim",
-  "model": "waypost",
-  "color": "#d8b13c",
-  "action": "Travel to",
-  "kind": "station",
-  "dest": "aurelheim",
-  "arrive": [
-   55,
-   34
-  ],
-  "require": {}
- },
- "road_ironvale": {
-  "name": "Track to Ironvale",
-  "model": "waypost",
-  "color": "#d8b13c",
-  "action": "Travel to",
-  "kind": "station",
-  "dest": "ironvale",
-  "arrive": [
-   20,
-   39
-  ],
-  "require": {
-   "quest": "black_banner"
-  }
- },
- "road_from_ironvale": {
-  "name": "Track to Aurelheim",
-  "model": "waypost",
-  "color": "#d8b13c",
-  "action": "Travel to",
-  "kind": "station",
-  "dest": "aurelheim",
-  "arrive": [
-   54,
-   42
-  ],
-  "require": {}
- },
  "road_cube": {
   "name": "Doors of the Black Temple",
   "model": "waypost",
@@ -893,10 +753,10 @@
   "color": "#d8b13c",
   "action": "Travel to",
   "kind": "station",
-  "dest": "marches",
+  "dest": "world",
   "arrive": [
-   54,
-   8
+   162,
+   12
   ],
   "require": {}
  },
@@ -908,33 +768,5 @@
   "kind": "station",
   "task": true,
   "done": "You sit until the stone is warm, or you are cold. It is hard to say which."
- },
- "road_hermitage": {
-  "name": "Track to the hermitage",
-  "model": "waypost",
-  "color": "#d8b13c",
-  "action": "Climb",
-  "kind": "station",
-  "dest": "hermitage",
-  "arrive": [
-   18,
-   30
-  ],
-  "require": {
-   "campaign": "reed"
-  }
- },
- "road_from_hermitage": {
-  "name": "Path down to Greenriver",
-  "model": "waypost",
-  "color": "#d8b13c",
-  "action": "Travel to",
-  "kind": "station",
-  "dest": "greenriver",
-  "arrive": [
-   24,
-   5
-  ],
-  "require": {}
  }
 }

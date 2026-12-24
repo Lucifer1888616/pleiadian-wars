@@ -4518,6 +4518,45 @@
   },
   "mastery": "dimensional_studies"
  },
+ "raw_beef": {
+  "name": "Raw beef",
+  "icon": "food",
+  "color": "#a84850",
+  "value": 6
+ },
+ "roast_beef": {
+  "name": "Roast beef",
+  "icon": "food",
+  "color": "#8a4a30",
+  "value": 14,
+  "heal": 8
+ },
+ "raw_fowl": {
+  "name": "Raw fowl",
+  "icon": "food",
+  "color": "#d8a898",
+  "value": 4
+ },
+ "roast_fowl": {
+  "name": "Roast fowl",
+  "icon": "food",
+  "color": "#c88a50",
+  "value": 9,
+  "heal": 5
+ },
+ "wool": {
+  "name": "Wool",
+  "icon": "hide",
+  "color": "#f4f0e4",
+  "value": 6
+ },
+ "feather": {
+  "name": "Feathers",
+  "icon": "herb",
+  "color": "#e8e8f0",
+  "value": 2,
+  "stack": true
+ },
  "oak_log": {
   "name": "Oak logs",
   "icon": "log",

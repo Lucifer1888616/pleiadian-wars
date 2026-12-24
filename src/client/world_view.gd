@@ -4,7 +4,8 @@ extends Node3D
 
 var map: GameMap
 var terrain: Terrain
-var _water: MeshInstance3D
+var _spent: Array = []
+var _around := Vector2i.ZERO
 var _clock := 0.0
 var _roofs: Array = []  # {node, at}
 var movers := {}  # "p1" / "n5" -> {node, path, t, swing, data, look}
@@ -45,6 +46,16 @@ func mark(tile: Vector2i) -> void:
 	_marker.visible = true
 	_marker_time = 1.2
 
+const CHUNK := 24
+const NEAR := 2  # chunks built around the player in each direction
+const KEEP := 3  # and how far behind before they are thrown away
+const LITTER_DISTANCE := 34.0
+
+var _chunks := {}  # chunk -> Node3D
+var _sorted := {}  # chunk -> {walls, structures, props, objects}
+var _jobs: Array = []  # pieces of chunks still to build
+const BUDGET_USEC := 7000  # of each frame, for building scenery
+
 func load_map(map_id: String) -> void:
 	if map != null and map.id == map_id:
 		return
@@ -56,97 +67,175 @@ func load_map(map_id: String) -> void:
 	movers.clear()
 	loot.clear()
 	objects.clear()
+	_roofs.clear()
+	_chunks.clear()
+	_jobs.clear()
 	if _static:
 		_static.queue_free()
-	_roofs.clear()
 	_static = Node3D.new()
 	add_child(_static)
 	map = GameMap.new(map_id)
 	terrain = Terrain.new(map)
-	var def := map.def
-	var sky := Color(def.sky)
+	_sort_into_chunks()
 	var env := _env.environment
-	env.background_color = sky
+	env.background_color = Color(map.def.sky)
 	# Distance fades into the sky, so the world has no visible edge.
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_DEPTH
-	env.fog_light_color = sky
+	env.fog_light_color = Color(map.def.sky)
 	env.fog_depth_begin = 24.0
-	env.fog_depth_end = 52.0
+	env.fog_depth_end = 50.0
 	env.fog_density = 1.0
-	_static.add_child(terrain.build())
-	_water = terrain.water()
-	if _water:
-		_static.add_child(_water)
-	var rng := RandomNumberGenerator.new()
-	rng.seed = int(def.seed) + 1
-	var b := Models.Builder.new()
-	b.tex = "brick"
+
+static func chunk_of(t: Vector2i) -> Vector2i:
+	return Vector2i(floori(float(t.x) / CHUNK), floori(float(t.y) / CHUNK))
+
+## One pass over the map, so that building a chunk only looks at its own things.
+func _sort_into_chunks() -> void:
+	_sorted.clear()
+	var into := func(at: Vector2i, kind: String, value: Variant):
+		var key := chunk_of(at)
+		if not _sorted.has(key):
+			_sorted[key] = {"walls": [], "structures": [], "props": [], "objects": []}
+		_sorted[key][kind].append(value)
 	for t in map.walls:
-		# Castle stone: courses of blocks with merlons on top.
-		var at := terrain.on_ground(t)
-		var stone := Color(def.edge).lightened(0.14)
-		b.box(at + Vector3(0, 0.55, 0), Vector3(1.0, 1.3, 1.0), stone)
-		b.box(at + Vector3(0, 1.22, 0), Vector3(1.06, 0.07, 1.06), stone.lightened(0.08))
-		if (t.x + t.y) % 2 == 0:
-			b.box(at + Vector3(0, 1.4, 0), Vector3(0.6, 0.3, 0.6), stone)
-	b.tex = "plank"
-	for t in map.path_tiles:
-		# Rails where a road crosses water.
-		for side in [Vector2i.UP, Vector2i.DOWN]:
-			if terrain.map.def.water.any(func(r): return Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3])).has_point(t)) and not map.path_tiles.has(t + side):
-				var at := Vector3(t.x + 0.5, 0, t.y + 0.5 + side.y * 0.47)
-				b.box(at + Vector3(0, 0.34, 0), Vector3(1.0, 0.07, 0.07), Color("#6a4a2a"))
-				b.box(at + Vector3(-0.45, 0.14, 0), Vector3(0.09, 0.55, 0.09), Color("#5a3e22"))
-	b.tex = "grain"
+		into.call(t, "walls", t)
 	for s in map.structures:
-		var at := terrain.on_ground(s.pos)
-		if s.type == "minhapi_statue" or s.type == "statue_small":
-			var statue := Models.statue()
-			statue.position = at + (Vector3(0, 0, 0.5) if s.type == "minhapi_statue" else Vector3.ZERO)
-			statue.scale = Vector3.ONE * (1.0 if s.type == "minhapi_statue" else 0.42)
-			_static.add_child(statue)
-		elif s.type == "house":
-			var roof := Models.Builder.new()
-			Models.structure(b, s.type, at, roof)
-			var node := roof.node()
-			_static.add_child(node)
-			_roofs.append({"node": node, "at": at})
-		else:
-			Models.structure(b, s.type, at)
-	# Scenery goes in square patches, so what is out of view is not drawn, and
-	# ground litter stops being drawn at a distance.
-	var woods := {}
-	var litter := {}
+		into.call(s.pos, "structures", s)
 	for p in map.props:
-		Models.prop(_patch(woods, p), def.prop, terrain.on_ground(p), Color(def.prop_color), rng)
-	terrain.decorate(func(at: Vector3, big: bool) -> Models.Builder:
-		return _patch(woods if big else litter, Vector2i(int(at.x), int(at.z)), "" if big else "grain"))
-	_static.add_child(b.node())
-	for patch in woods.values():
-		_static.add_child(patch.node())
-	for key in litter:
-		var node: MeshInstance3D = litter[key].node()
-		# Move the node to the patch's centre and the vertices back, so that
-		# the range is measured from the patch, not from the corner of the map.
-		var centre: Vector3 = node.mesh.get_aabb().get_center()
-		node.mesh = _recentred(node.mesh, centre)
-		node.position = centre
-		node.visibility_range_end = LITTER_DISTANCE
-		_static.add_child(node)
+		into.call(p, "props", p)
 	for obj in map.objects:
-		_place_object(obj, false)
+		into.call(obj.pos, "objects", obj)
 
-const PATCH := 16
-const LITTER_DISTANCE := 34.0
+## Builds what is near `around` and drops what is far. One chunk a call once
+## the first ring is in place, so walking never stutters for long.
+func stream(around: Vector2i, spent: Array, at_once: bool = false) -> void:
+	var here := chunk_of(around)
+	for key in _chunks.keys():
+		if maxi(absi(key.x - here.x), absi(key.y - here.y)) > KEEP:
+			for obj in _sorted.get(key, {}).get("objects", []):
+				objects.erase(obj.id)
+			_roofs = _roofs.filter(func(r): return r.chunk != key)
+			_chunks[key].queue_free()
+			_chunks.erase(key)
+	var missing: Array = []
+	var low := chunk_of(Vector2i(-Terrain.MARGIN, -Terrain.MARGIN))
+	var high := chunk_of(map.size + Vector2i(Terrain.MARGIN, Terrain.MARGIN))
+	for dx in range(-NEAR, NEAR + 1):
+		for dy in range(-NEAR, NEAR + 1):
+			var key := here + Vector2i(dx, dy)
+			if key.x >= low.x and key.y >= low.y and key.x <= high.x and key.y <= high.y and not _chunks.has(key):
+				missing.append(key)
+	missing.sort_custom(func(a, b): return (a - here).length_squared() < (b - here).length_squared())
+	for key in missing:
+		_build_chunk(key, spent)
+	_work(at_once)
 
-func _patch(patches: Dictionary, t: Vector2i, fixed: String = "") -> Models.Builder:
-	var key := Vector2i(floori(float(t.x) / PATCH), floori(float(t.y) / PATCH))
-	if not patches.has(key):
-		patches[key] = Models.Builder.new()
-		if fixed != "":
-			patches[key].fixed = fixed
-	return patches[key]
+## Runs queued building until this frame's share is used, or all of it.
+func _work(everything: bool = false) -> void:
+	var start := Time.get_ticks_usec()
+	while not _jobs.is_empty() and (everything or Time.get_ticks_usec() - start < BUDGET_USEC):
+		var job: Array = _jobs.pop_front()
+		# The chunk may have been dropped while its work was waiting.
+		if is_instance_valid(job[0]) and not job[0].is_queued_for_deletion():
+			job[1].call()
+
+func _build_chunk(key: Vector2i, spent: Array) -> void:
+	var root := Node3D.new()
+	_static.add_child(root)
+	_chunks[key] = root
+	var bounds := Rect2i(Vector2i(-Terrain.MARGIN, -Terrain.MARGIN), map.size + Vector2i(Terrain.MARGIN, Terrain.MARGIN) * 2)
+	var rect := Rect2i(key * CHUNK, Vector2i(CHUNK, CHUNK)).intersection(bounds)
+	if rect.size.x <= 0 or rect.size.y <= 0:
+		return
+	var things: Dictionary = _sorted.get(key, {"walls": [], "structures": [], "props": [], "objects": []})
+	# The ground is the dearest part, so it is made a quarter at a time.
+	var half_size := Vector2i(rect.size.x / 2, rect.size.y / 2)
+	for quarter in 4:
+		var offset := Vector2i(quarter % 2, quarter / 2)
+		var part := Rect2i(rect.position + half_size * offset, half_size + (rect.size - half_size * 2) * offset)
+		_jobs.append([root, func():
+			if part.size.x <= 0 or part.size.y <= 0:
+				return
+			root.add_child(terrain.build(part))
+			var water := terrain.water(part)
+			if water:
+				root.add_child(water)])
+	_jobs.append([root, func():
+		var b := Models.Builder.new()
+		b.tex = "brick"
+		for t in things.walls:
+			# Castle stone: courses of blocks with merlons on top.
+			var at := terrain.on_ground(t)
+			var stone := Color(map.style_at(t).edge).lightened(0.14)
+			b.box(at + Vector3(0, 0.55, 0), Vector3(1.0, 1.3, 1.0), stone)
+			b.box(at + Vector3(0, 1.22, 0), Vector3(1.06, 0.07, 1.06), stone.lightened(0.08))
+			if (t.x + t.y) % 2 == 0:
+				b.box(at + Vector3(0, 1.4, 0), Vector3(0.6, 0.3, 0.6), stone)
+		b.tex = "plank"
+		for x in range(rect.position.x, rect.end.x):
+			for y in range(rect.position.y, rect.end.y):
+				var t := Vector2i(x, y)
+				if not map.path_tiles.has(t):
+					continue
+				# Rails where a road crosses water.
+				for side in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+					if map.water.has(t + side):
+						var across: bool = side.y != 0
+						var at := Vector3(t.x + 0.5 + side.x * 0.47, 0, t.y + 0.5 + side.y * 0.47)
+						b.box(at + Vector3(0, 0.34, 0), Vector3(1.0 if across else 0.07, 0.07, 0.07 if across else 1.0), Color("#6a4a2a"))
+						b.box(at + Vector3(0, 0.14, 0), Vector3(0.09, 0.55, 0.09), Color("#5a3e22"))
+		b.tex = "grain"
+		for s in things.structures:
+			var at := terrain.on_ground(s.pos)
+			if s.type == "minhapi_statue" or s.type == "statue_small":
+				var statue := Models.statue()
+				statue.position = at + (Vector3(0, 0, 0.5) if s.type == "minhapi_statue" else Vector3.ZERO)
+				statue.scale = Vector3.ONE * (1.0 if s.type == "minhapi_statue" else 0.42)
+				root.add_child(statue)
+			elif s.type == "house":
+				var roof := Models.Builder.new()
+				Models.structure(b, s.type, at, roof)
+				var node := roof.node()
+				root.add_child(node)
+				_roofs.append({"node": node, "at": at, "chunk": key})
+			else:
+				Models.structure(b, s.type, at)
+		if not b.parts.is_empty():
+			root.add_child(b.node())])
+	_jobs.append([root, func():
+		# Scenery in one piece per chunk.
+		var woods := Models.Builder.new()
+		var rng := RandomNumberGenerator.new()
+		for p in things.props:
+			rng.seed = hash(p)
+			var style := map.style_at(p)
+			Models.prop(woods, style.prop, terrain.on_ground(p), Color(style.prop_color), rng)
+		if not woods.parts.is_empty():
+			root.add_child(woods.node())])
+	# Ground litter, in two halves; it stops being drawn at a distance.
+	for half in 2:
+		var strip := Rect2i(rect.position + Vector2i(half * (rect.size.x / 2), 0), Vector2i(rect.size.x / 2 + half * (rect.size.x % 2), rect.size.y))
+		_jobs.append([root, func():
+			var litter := Models.Builder.new()
+			litter.fixed = "grain"
+			var beyond := Models.Builder.new()  # trees past the edge of the map
+			terrain.decorate(strip, func(_at: Vector3, big: bool) -> Models.Builder:
+				return beyond if big else litter)
+			if not beyond.parts.is_empty():
+				root.add_child(beyond.node())
+			if not litter.parts.is_empty():
+				var node: MeshInstance3D = litter.node()
+				# Measured from the chunk's middle, not the corner of the world.
+				var centre: Vector3 = node.mesh.get_aabb().get_center()
+				node.mesh = _recentred(node.mesh, centre)
+				node.position = centre
+				node.visibility_range_end = LITTER_DISTANCE
+				root.add_child(node)])
+	# Objects appear with the ground they stand on.
+	_jobs.append([root, func():
+		for obj in things.objects:
+			_place_object(obj, obj.id in _spent)])
 
 static func _recentred(mesh: ArrayMesh, centre: Vector3) -> ArrayMesh:
 	var out := ArrayMesh.new()
@@ -165,20 +254,28 @@ func _place_object(obj: Dictionary, spent: bool) -> void:
 	var node := Models.object(def.model, Color(def.color), spent)
 	# Pools lie in the water; everything else stands on the ground.
 	node.position = ground_at(obj.pos) if def.model != "pool" else world_pos(obj.pos)
-	_static.add_child(node)
+	_chunks[chunk_of(obj.pos)].add_child(node)
 	objects[obj.id] = {"node": node, "spent": spent}
 
 func ground_at(t: Vector2i) -> Vector3:
 	return terrain.on_ground(t) if terrain else world_pos(t)
 
 func apply(s: Dictionary) -> void:
+	var fresh: bool = map == null or map.id != s.map
 	load_map(s.map)
 	me = s.you.id
-	for obj in map.objects:
-		var spent: bool = obj.id in s.depleted
-		if objects[obj.id].spent != spent:
-			objects[obj.id].node.queue_free()
-			_place_object(obj, spent)
+	_spent = s.depleted
+	for p in s.players:
+		if p.id == me:
+			# A new map, or a long jump, is built whole before it is shown.
+			var jumped: bool = fresh or maxi(absi(p.pos.x - _around.x), absi(p.pos.y - _around.y)) > CHUNK
+			_around = p.pos
+			stream(_around, _spent, jumped)
+	for id in objects.keys():
+		var spent: bool = id in s.depleted
+		if objects[id].spent != spent:
+			objects[id].node.queue_free()
+			_place_object(map.objects[id], spent)
 	var seen := {}
 	for p in s.players:
 		var skin: String = Models.SPECIES_SKIN[p.species][p.look.skin] if Models.SPECIES_SKIN.has(p.species) else PlayerState.LOOKS.skin[p.look.skin]
@@ -324,8 +421,14 @@ func _process(delta: float) -> void:
 			fx.node.scale = Vector3.ONE * (1.0 + fx.grow * fx.t) * (1.0 - fx.t * fx.t)
 	_clock += delta
 	_hide_roofs()
-	if _water:
-		(_water.material_override as StandardMaterial3D).uv1_offset = Vector3(_clock * 0.035, 0, _clock * 0.02)
+	if map:
+		stream(_around, _spent)
+		Terrain.ripple().uv1_offset = Vector3(_clock * 0.035, 0, _clock * 0.02)
+		# The sky takes on the colour of the region you are walking into.
+		var env := _env.environment
+		var sky := env.background_color.lerp(Color(map.style_at(_around).sky), minf(delta * 1.2, 1.0))
+		env.background_color = sky
+		env.fog_light_color = sky
 	for m in movers.values():
 		_animate(m, delta)
 

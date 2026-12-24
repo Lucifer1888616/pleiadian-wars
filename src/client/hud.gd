@@ -426,7 +426,7 @@ func apply(s: Dictionary) -> void:
 	_run.set_value(you.energy, 100)
 	_run.lit = you.run
 	_run.queue_redraw()
-	_area.text = view.map.def.name
+	_area.text = view.map.style_at(minimap.centre).name
 	_status.text = "Combat level: %d" % you.level
 	if s.get("festival", false):
 		_status.text += "\nFestival of the Rising River"

@@ -11,18 +11,18 @@ const THEMES := {
 	"greenriver": [0.55, "grass", "meadow"], "sanctuary": [0.3, "grass", "meadow"], "aurelheim": [0.7, "grass", "northern"],
 	"nefershal": [0.45, "sand", "desert"], "abbey": [0.08, "rock", "rubble"], "veil": [0.35, "grain", "glow"],
 	"hermitage": [0.8, "grass", "northern"], "marches": [0.6, "dirt", "blight"], "ironvale": [0.5, "dirt", "rubble"],
-	"cube_temple": [0.05, "rock", "rubble"],
+	"cube_temple": [0.05, "rock", "rubble"], "world": [0.75, "grass", "meadow"],
 }
 
 var map: GameMap
-var theme: Array
+var _amps := {}
+var _buckets := {}  # "kind:chunk" -> tiles, so a patch finds its own quickly
 var _heights := {}  # corner -> height
 var _noise := FastNoiseLite.new()
 var _flat := {}  # tiles that must stay level
 
 func _init(region: GameMap) -> void:
 	map = region
-	theme = THEMES.get(map.id, [0.4, "grass", "meadow"])
 	_noise.seed = int(map.def.seed)
 	_noise.frequency = 0.085
 	for set_of in [map.walls, map.path_tiles]:
@@ -37,6 +37,20 @@ func _init(region: GameMap) -> void:
 			for y in range(-1, area.y + 1):
 				_flat[origin + Vector2i(x, y)] = true
 
+func theme_at(t: Vector2i) -> Array:
+	var region := map.area_at(t, 6)
+	return THEMES.get(map.id if region == "" else region, [0.4, "grass", "meadow"])
+
+## How hilly it is here, averaged so that regions meet without steps.
+func _amplitude(c: Vector2i) -> float:
+	var cell := Vector2i(floori(c.x / 4.0), floori(c.y / 4.0))
+	if not _amps.has(cell):
+		var sum := 0.0
+		for d in [Vector2i(0, 0), Vector2i(-6, 0), Vector2i(6, 0), Vector2i(0, -6), Vector2i(0, 6)]:
+			sum += theme_at(cell * 4 + d)[0]
+		_amps[cell] = sum / 5.0
+	return _amps[cell]
+
 func _inside(t: Vector2i) -> bool:
 	return t.x >= 0 and t.y >= 0 and t.x < map.size.x and t.y < map.size.y
 
@@ -44,7 +58,7 @@ func _inside(t: Vector2i) -> bool:
 func corner(c: Vector2i) -> float:
 	if _heights.has(c):
 		return _heights[c]
-	var h: float = _noise.get_noise_2d(c.x, c.y) * theme[0] * 1.8
+	var h: float = _noise.get_noise_2d(c.x, c.y) * _amplitude(c) * 1.8
 	var wet := false
 	var level := false
 	for d in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
@@ -77,13 +91,16 @@ func on_ground(t: Vector2i) -> Vector3:
 
 func _tile_colour(t: Vector2i) -> Color:
 	var rng := hash(t) % 1000 / 1000.0
-	var ground: Array = map.def.ground
+	# A ragged border between one region's earth and the next.
+	var ragged := t + Vector2i(hash(t) % 7 - 3, hash(t * 3) % 7 - 3)
+	var style := map.style_at(ragged)
+	var ground: Array = style.ground
 	var base := Color(ground[hash(t * 7) % ground.size()])
 	# Broad patches of lighter and darker ground.
 	var patch := _noise.get_noise_2d(t.x * 2.3 + 40.0, t.y * 2.3)
 	base = base.lightened(patch * 0.22) if patch > 0.0 else base.darkened(-patch * 0.28)
 	if map.path_tiles.has(t):
-		base = Color(map.def.path).darkened(rng * 0.1)
+		base = Color(map.style_at(t).path).darkened(rng * 0.1)
 	if map.water.has(t):
 		base = Color("#6a5a40")  # the river bed
 	for d in GameMap.DIRS:
@@ -118,16 +135,18 @@ func _quad(surfaces: Dictionary, colours: Dictionary, t: Vector2i, kind: String,
 		st.set_normal(_corner_normal(c))
 		st.add_vertex(Vector3(c.x, 0.0 if level else corner(c), c.y))
 
-## The ground mesh: one surface per texture.
-func build() -> MeshInstance3D:
+## The ground of a rectangle of tiles: one surface per texture.
+func build(rect: Rect2i) -> MeshInstance3D:
 	var surfaces := {}
 	var colours := {}
-	for x in range(-MARGIN, map.size.x + MARGIN):
-		for y in range(-MARGIN, map.size.y + MARGIN):
+	for x in range(rect.position.x, rect.end.x):
+		for y in range(rect.position.y, rect.end.y):
 			var t := Vector2i(x, y)
-			var kind: String = theme[1]
+			var kind: String = theme_at(t)[1]
 			if map.path_tiles.has(t):
-				kind = "plank" if _beside_water(t) else ("dirt" if map.id in ["greenriver", "hermitage", "nefershal", "ironvale"] else "cobble")
+				var region := map.area_at(t, 6)
+				var earthen := map.id == "world" and region in ["", "greenriver", "hermitage", "nefershal", "ironvale"]
+				kind = "plank" if _beside_water(t) else ("dirt" if earthen else "cobble")
 			elif map.water.has(t):
 				kind = "sand"
 			_quad(surfaces, colours, t, kind, kind == "plank")
@@ -145,43 +164,55 @@ func build() -> MeshInstance3D:
 func _beside_water(t: Vector2i) -> bool:
 	return map.water.has(t + Vector2i.LEFT) or map.water.has(t + Vector2i.RIGHT) or map.water.has(t + Vector2i.UP) or map.water.has(t + Vector2i.DOWN)
 
-## One rippling sheet over every water tile; scrolled by the world view.
-func water() -> MeshInstance3D:
-	if map.water.is_empty():
-		return null
+static var _ripple: StandardMaterial3D
+
+## The one water material, scrolled by the world view.
+static func ripple() -> StandardMaterial3D:
+	if _ripple == null:
+		_ripple = Textures.material("water").duplicate()
+		_ripple.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		_ripple.albedo_color = Color(1, 1, 1, 0.86)
+	return _ripple
+
+## A rippling sheet over the water tiles of a rectangle, or nothing.
+func water(rect: Rect2i) -> MeshInstance3D:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var under: Dictionary = map.water.duplicate()
-	for t in map.path_tiles:
-		if _beside_water(t):
-			under[t] = true
-	for t in under:
-		for i in [0, 1, 2, 0, 2, 3]:
-			var c: Vector2i = t + [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)][i]
-			st.set_color(Color("#4a86b8").darkened(0.1 if hash(c) % 3 == 0 else 0.0))
-			st.set_normal(Vector3.UP)
-			st.add_vertex(Vector3(c.x, WATER_LEVEL, c.y))
+	var any := false
+	for x in range(rect.position.x, rect.end.x):
+		for y in range(rect.position.y, rect.end.y):
+			var t := Vector2i(x, y)
+			# Under bridges too.
+			if not (map.water.has(t) or (map.path_tiles.has(t) and _beside_water(t))):
+				continue
+			any = true
+			for i in [0, 1, 2, 0, 2, 3]:
+				var c: Vector2i = t + [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)][i]
+				st.set_color(Color("#4a86b8").darkened(0.1 if hash(c) % 3 == 0 else 0.0))
+				st.set_normal(Vector3.UP)
+				st.add_vertex(Vector3(c.x, WATER_LEVEL, c.y))
+	if not any:
+		return null
 	var node := MeshInstance3D.new()
 	node.mesh = st.commit()
-	var material: StandardMaterial3D = Textures.material("water").duplicate()
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.albedo_color = Color(1, 1, 1, 0.86)
-	node.material_override = material
+	node.material_override = ripple()
 	return node
 
 ## Small things underfoot. They never block: the game does not know them.
 ## `patch` hands out the builder for a spot: big things, or small litter.
-func decorate(patch: Callable) -> void:
+func decorate(rect: Rect2i, patch: Callable) -> void:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = int(map.def.seed) + 5
 	var taken := {}
 	for obj in map.objects:
-		taken[obj.pos] = true
-	for x in range(-MARGIN + 1, map.size.x + MARGIN - 1):
-		for y in range(-MARGIN + 1, map.size.y + MARGIN - 1):
+		if rect.has_point(obj.pos):
+			taken[obj.pos] = true
+	for x in range(rect.position.x, rect.end.x):
+		for y in range(rect.position.y, rect.end.y):
 			var t := Vector2i(x, y)
 			if map.water.has(t) or map.path_tiles.has(t) or map.walls.has(t) or taken.has(t) or (_inside(t) and map.blocked.has(t)):
 				continue
+			# Seeded by the spot, so a patch looks the same every time it returns.
+			rng.seed = hash(t) + int(map.def.seed)
 			var roll := rng.randf()
 			var at := Vector3(x + rng.randf_range(0.15, 0.85), 0, y + rng.randf_range(0.15, 0.85))
 			at.y = height(at.x, at.z)
@@ -189,7 +220,8 @@ func decorate(patch: Callable) -> void:
 			if outside:
 				# Woods, dunes or crags close off the horizon.
 				if roll < 0.3:
-					Models.prop(patch.call(at, true), map.def.prop, at, Color(map.def.prop_color).darkened(0.1), rng)
+					var style := map.style_at(Vector2i(clampi(x, 0, map.size.x - 1), clampi(y, 0, map.size.y - 1)))
+					Models.prop(patch.call(at, true), style.prop, at, Color(style.prop_color).darkened(0.1), rng)
 				continue
 			var b: Models.Builder = patch.call(at, false)
 			var near_water := false
@@ -198,40 +230,19 @@ func decorate(patch: Callable) -> void:
 			if near_water and roll < 0.5:
 				Models.decoration(b, "reeds", at, rng)
 				continue
-			match theme[2]:
+			var litter := ""
+			match theme_at(t)[2]:
 				"meadow":
-					if roll < 0.16:
-						Models.decoration(b, "tuft", at, rng)
-					elif roll < 0.2:
-						Models.decoration(b, "flower", at, rng)
-					elif roll < 0.215:
-						Models.decoration(b, "pebbles", at, rng)
-					elif roll < 0.222:
-						Models.decoration(b, "bush", at, rng)
+					litter = "tuft" if roll < 0.16 else ("flower" if roll < 0.2 else ("pebbles" if roll < 0.215 else ("bush" if roll < 0.222 else "")))
 				"northern":
-					if roll < 0.14:
-						Models.decoration(b, "tuft", at, rng)
-					elif roll < 0.16:
-						Models.decoration(b, "fern", at, rng)
-					elif roll < 0.18:
-						Models.decoration(b, "pebbles", at, rng)
-					elif roll < 0.186:
-						Models.decoration(b, "mushroom", at, rng)
+					litter = "tuft" if roll < 0.14 else ("fern" if roll < 0.16 else ("pebbles" if roll < 0.18 else ("mushroom" if roll < 0.186 else "")))
 				"desert":
-					if roll < 0.035:
-						Models.decoration(b, "dry_tuft", at, rng)
-					elif roll < 0.06:
-						Models.decoration(b, "pebbles", at, rng)
+					litter = "dry_tuft" if roll < 0.035 else ("pebbles" if roll < 0.06 else "")
 				"blight":
-					if roll < 0.05:
-						Models.decoration(b, "dry_tuft", at, rng)
-					elif roll < 0.075:
-						Models.decoration(b, "pebbles", at, rng)
-					elif roll < 0.085:
-						Models.decoration(b, "bone", at, rng)
+					litter = "dry_tuft" if roll < 0.05 else ("pebbles" if roll < 0.075 else ("bone" if roll < 0.085 else ""))
 				"rubble":
-					if roll < 0.06:
-						Models.decoration(b, "pebbles", at, rng)
+					litter = "pebbles" if roll < 0.06 else ""
 				"glow":
-					if roll < 0.05:
-						Models.decoration(b, "glowcap", at, rng)
+					litter = "glowcap" if roll < 0.05 else ""
+			if litter != "":
+				Models.decoration(b, litter, at, rng)

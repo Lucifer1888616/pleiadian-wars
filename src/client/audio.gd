@@ -7,6 +7,7 @@ const RATE := 11025
 const SETTINGS := "user://audio.json"
 ## Root note, scale steps and seconds per note for each region's loop.
 const THEMES := {
+	"world": [60, [0, 2, 4, 7, 9], 0.56, 101],     # the road between places
 	"greenriver": [62, [0, 2, 4, 7, 9], 0.42, 3],   # village: lute-like, major pentatonic
 	"sanctuary": [57, [0, 2, 4, 7, 11], 0.66, 17],  # temple: slow and open
 	"aurelheim": [55, [0, 2, 3, 7, 10], 0.46, 29],  # northern court

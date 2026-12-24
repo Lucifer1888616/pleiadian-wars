@@ -59,17 +59,57 @@ func _init(map_id: String) -> void:
 			for y in area.y:
 				blocked[origin + Vector2i(x, y)] = true
 		structures.append({"type": entry[0], "pos": at})
+	_scatter(keep)
+
+## Trees, rocks and the like, so many per region, never crowding what matters.
+func _scatter(keep: Array[Vector2i]) -> void:
+	var reserved := {}
+	for k in keep:
+		for dx in range(-2, 3):
+			for dy in range(-2, 3):
+				reserved[k + Vector2i(dx, dy)] = true
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(def.seed)
-	for i in int(def.scatter):
-		var p := Vector2i(rng.randi_range(1, size.x - 2), rng.randi_range(1, size.y - 2))
-		var clear := not blocked.has(p) and not path_tiles.has(p)
-		for k in keep:
-			if maxi(absi(k.x - p.x), absi(k.y - p.y)) <= 2:
-				clear = false
-		if clear:
+	var plans: Array = [[Rect2i(Vector2i.ONE, size - Vector2i(2, 2)), int(def.scatter), ""]]
+	if def.has("areas"):
+		for id_of in def.areas:
+			var area: Dictionary = def.areas[id_of]
+			var rect := area_rect(id_of)
+			reserved[Vector2i(int(area.spawn[0]), int(area.spawn[1]))] = true
+			plans.append([rect.grow(-1), int(area.scatter), id_of])
+		# The open country between the regions.
+		plans.append([Rect2i(Vector2i.ONE, size - Vector2i(2, 2)), size.x * size.y / 22, "wild"])
+	for plan in plans:
+		var rect: Rect2i = plan[0]
+		for i in plan[1]:
+			var p := Vector2i(rng.randi_range(rect.position.x, rect.end.x - 1), rng.randi_range(rect.position.y, rect.end.y - 1))
+			if blocked.has(p) or path_tiles.has(p) or reserved.has(p):
+				continue
+			if plan[2] == "wild" and not area_at(p, 0).is_empty():
+				continue
 			blocked[p] = true
 			props.append(p)
+
+func area_rect(id_of: String) -> Rect2i:
+	var area: Dictionary = def.areas[id_of]
+	return Rect2i(int(area.at[0]), int(area.at[1]), int(area.size[0]), int(area.size[1]))
+
+## The named region at a spot, or "" in open country. `near` widens the search.
+func area_at(p: Vector2i, near: int = 0) -> String:
+	var best := ""
+	var best_d := near + 1
+	for id_of in def.get("areas", {}):
+		var rect := area_rect(id_of)
+		var d := maxi(maxi(rect.position.x - p.x, p.x - rect.end.x + 1), maxi(rect.position.y - p.y, p.y - rect.end.y + 1))
+		if d < best_d:
+			best = id_of
+			best_d = maxi(d, 0)
+	return best
+
+## The look of a spot: its region's colours and scenery, else the map's own.
+func style_at(p: Vector2i, near: int = 6) -> Dictionary:
+	var id_of := area_at(p, near)
+	return def if id_of == "" else def.areas[id_of]
 
 func _fill(rects: Array, into: Dictionary) -> void:
 	for r in rects:
@@ -79,8 +119,10 @@ func _fill(rects: Array, into: Dictionary) -> void:
 
 ## True inside the region's opt-in player combat rectangle, if it has one.
 func in_pvp(p: Vector2i) -> bool:
-	var r: Array = def.get("pvp", [])
-	return r.size() == 4 and Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3])).has_point(p)
+	var zones: Array = def.get("pvp", [])
+	if zones.size() > 0 and not zones[0] is Array:
+		zones = [zones]
+	return zones.any(func(r): return Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3])).has_point(p))
 
 func walkable(p: Vector2i) -> bool:
 	return p.x >= 1 and p.y >= 1 and p.x < size.x - 1 and p.y < size.y - 1 and not blocked.has(p)
@@ -94,19 +136,45 @@ func can_step(from: Vector2i, to: Vector2i) -> bool:
 		return walkable(from + Vector2i(d.x, 0)) and walkable(from + Vector2i(0, d.y))
 	return true
 
-## Breadth-first search to the first tile accepted by goal; if none is
-## reachable, to the reachable tile nearest `toward`.
+const FAR := 20  # beyond this, the engine's A* finds the way
+const SEARCH_LIMIT := 2500
+
+var _grid: AStarGrid2D
+
+func _astar(from: Vector2i, toward: Vector2i) -> Array[Vector2i]:
+	if _grid == null:
+		_grid = AStarGrid2D.new()
+		_grid.region = Rect2i(Vector2i.ZERO, size)
+		# The same rule as can_step: no cutting corners.
+		_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+		_grid.update()
+		for x in size.x:
+			for y in size.y:
+				if not walkable(Vector2i(x, y)):
+					_grid.set_point_solid(Vector2i(x, y))
+	var path: Array[Vector2i] = _grid.get_id_path(from, toward.clamp(Vector2i.ZERO, size - Vector2i.ONE), true)
+	if not path.is_empty():
+		path.pop_front()
+	return path
+
+## The way to the first tile accepted by goal; if none is reachable, to the
+## reachable tile nearest `toward`. Nearby targets are searched exactly;
+## distant ones are first approached with A*.
 func find_path(from: Vector2i, goal: Callable, toward: Vector2i) -> Array[Vector2i]:
+	if maxi(absi(toward.x - from.x), absi(toward.y - from.y)) > FAR:
+		return _astar(from, toward)
 	var parent := {from: from}
 	var queue: Array[Vector2i] = [from]
 	var best := from
 	var best_d := from.distance_squared_to(toward)
+	var found := false
 	var head := 0
-	while head < queue.size():
+	while head < queue.size() and head < SEARCH_LIMIT:
 		var cur := queue[head]
 		head += 1
 		if goal.call(cur):
 			best = cur
+			found = true
 			break
 		var d := cur.distance_squared_to(toward)
 		if d < best_d:
@@ -117,6 +185,8 @@ func find_path(from: Vector2i, goal: Callable, toward: Vector2i) -> Array[Vector
 			if not parent.has(next) and can_step(cur, next):
 				parent[next] = cur
 				queue.append(next)
+	if not found and head < queue.size():
+		return _astar(from, toward)  # a long way round
 	var path: Array[Vector2i] = []
 	while best != from:
 		path.push_front(best)

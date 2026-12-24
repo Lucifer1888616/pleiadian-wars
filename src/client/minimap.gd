@@ -49,13 +49,14 @@ func _draw() -> void:
 			var t := Vector2i(x, y)
 			if x < 0 or y < 0 or x >= map.size.x or y >= map.size.y or not _near(t, 2.0):
 				continue
-			var c := Color(map.def.ground[hash(t) % map.def.ground.size()])
+			var style := map.style_at(t)
+			var c := Color(style.ground[hash(t) % style.ground.size()])
 			if map.water.has(t):
 				c = Color("#3f6fae")
 			elif map.walls.has(t):
 				c = Color("#e8e8e8")
 			elif map.path_tiles.has(t):
-				c = Color(map.def.path)
+				c = Color(style.path)
 			elif map.blocked.has(t):
 				c = c.darkened(0.32)
 			if map.in_pvp(t):

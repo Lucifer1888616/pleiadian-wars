@@ -4,7 +4,7 @@ extends RefCounted
 
 const INV_SIZE := 28
 const EQUIP_SLOTS := ["head", "neck", "cape", "body", "weapon", "shield", "legs", "hands", "feet", "ring"]
-const SAVE_VERSION := 2
+const SAVE_VERSION := 3
 const SPECIES := {
 	"human": "Amentharan Human", "pleiadian": "Pleiadian", "amphibinoid": "Amphibinoid Reptilian",
 	"mantid": "Mantid", "machine": "Awakened Machine", "emerald_kin": "Emerald Kin",
@@ -26,8 +26,8 @@ const LOOKS := {
 
 var id: int
 var name: String
-var map_id := "greenriver"
-var pos := Vector2i(28, 30)
+var map_id := "world"
+var pos := Vector2i(134, 108)
 var species := "human"
 var created := false
 var xp_rate := 1.0
@@ -174,6 +174,8 @@ func to_save() -> Dictionary:
 static func migrate(d: Dictionary) -> Dictionary:
 	if int(d.get("version", 1)) >= SAVE_VERSION:
 		return d
+	if int(d.get("version", 1)) == 2:
+		return _onto_the_continent(d)
 	var out := d.duplicate(true)
 	var moved := {}
 	var old: Dictionary = d.get("xp", {})
@@ -187,13 +189,29 @@ static func migrate(d: Dictionary) -> Dictionary:
 	out.version = SAVE_VERSION
 	return out
 
+## Version 3 joined the outdoor regions into one world: move old positions there.
+static func _onto_the_continent(d: Dictionary) -> Dictionary:
+	var out := d.duplicate(true)
+	var areas: Dictionary = DB.table("maps").world.areas
+	var move := func(entry: Dictionary):
+		if areas.has(entry.get("map", "")):
+			var at: Array = areas[entry.map].at
+			entry.x = int(entry.get("x", 0)) + int(at[0])
+			entry.y = int(entry.get("y", 0)) + int(at[1])
+			entry.map = "world"
+	move.call(out)
+	for pile in out.get("piles", []):
+		move.call(pile)
+	out.version = SAVE_VERSION
+	return out
+
 ## Restores a save, dropping anything the current data no longer knows.
 func load_save(saved_game: Dictionary) -> void:
 	var d := migrate(saved_game)
 	var items := DB.table("items")
 	if DB.table("maps").has(d.get("map", "")):
 		map_id = d.map
-		pos = Vector2i(int(d.get("x", 28)), int(d.get("y", 30)))
+		pos = Vector2i(int(d.get("x", pos.x)), int(d.get("y", pos.y)))
 	for s in Skills.names():
 		xp[s] = clampi(int(d.get("xp", {}).get(s, xp[s])), 0, Skills.MAX_XP)
 	species = d.get("species", "human") if SPECIES.has(d.get("species", "human")) else "human"
