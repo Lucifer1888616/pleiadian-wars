@@ -194,6 +194,7 @@ relic("circlet_of_discernment", "Circlet of Discernment", "helm", "#8fd8ff", "he
 relic("shield_of_courage", "Shield of Courage", "shield", "#d85a3a", "shield", defence=20, power=2)
 relic("steps_of_regeneration", "Steps of Regeneration", "boots", "#5fd07a", "feet", defence=6, devotion_bonus=2)
 relic("ring_of_liberation", "Ring of Liberation", "ring", "#f4f4ff", "ring", power=3, accuracy=4, devotion_bonus=4)
+item("cape_mark_marches", "Cape of the Open March", "cape", "#2f6a78", 900, slot="cape", defence=10, devotion_bonus=2, req={})
 item("emerald_seal", "Emerald royal seal", "scroll", "#35d18a", 1, quest=True)
 item("sapphire_seal", "Sapphire royal seal", "scroll", "#3f7fe8", 1, quest=True)
 item("knight_crest", "Black Knight's crest", "amulet", "#c8283a", 120)
@@ -391,6 +392,59 @@ road("veil", "veil_return", "Way back to the Sanctuary", "sanctuary", [50, 10], 
 folk(s, "brother_ilan", [(11, 11)]); folk(s, "vesh", [(41, 37)])
 folk(g, "nameless_wanderer", [(36, 24)])
 
+# ------------------------------------------------------- the Obsidian Marches
+def task(k, name, model, color, verb, done): station(k, name, model, color, verb, task=True, done=done)
+FACES = ["Authority", "Hierarchy", "Conquest", "Assimilation", "Sacrifice", "Perpetuity"]
+for face in FACES:
+    task(f"face_{face.lower()}", f"Face of {face}", "face", "#d8283a", "Topple", f"The Face of {face} cracks and falls.")
+for i in (1, 2, 3):
+    task(f"cage_{i}", "Prison cage", "cage", "#5a5048", "Unlock", "The lock gives. The one inside looks at the open door for a long time.")
+
+m = area("marches", "The Obsidian Marches", [64, 64], [6, 32], ["#4a3f44", "#433940", "#52464a"], "#6a5a54", "#241a20", "#3a1c24", "dead_tree", "#3a2a2e", 113, 190, pvp=[40, 46, 22, 16])
+m["paths"] = [[2, 31, 58, 3], [30, 4, 3, 56]]
+m["walls"] = [[40, 22, 19, 1], [40, 42, 19, 1], [40, 22, 1, 8], [40, 35, 1, 8], [58, 23, 1, 19]]
+build(m, "tent", [(11, 27), (11, 37), (23, 40), (27, 44), (21, 47)])
+build(m, "ruin_house", [(12, 12), (19, 9), (14, 20), (24, 15)])
+build(m, "tower", [(39, 21), (57, 21), (39, 42), (57, 42)])
+build(m, "black_cube", [(49, 26)]); build(m, "banner_black", [(38, 29), (38, 36), (54, 9), (58, 9)])
+for i, spot in enumerate([(16, 7), (25, 9), (44, 11), (52, 33), (36, 50), (14, 53)]):
+    put(m, f"face_{FACES[i].lower()}", [spot])
+for i, spot in enumerate([(20, 42), (25, 47), (28, 40)]):
+    put(m, f"cage_{i + 1}", [spot])
+put(m, "bank", [(8, 28)]); put(m, "range", [(8, 36)]); put(m, "prayer_altar", [(12, 34)])
+put(m, "silversteel_rock", [(48, 52), (52, 55), (56, 50)]); put(m, "mithralite_rock", [(46, 58), (58, 58)]); put(m, "yew_tree", [(10, 48), (8, 52)])
+folk(m, "captain_rhaz", [(10, 30)]); folk(m, "overseer_skarn", [(24, 43)])
+folk(m, "obsidian_legionary", [(21, 20), (26, 22), (20, 37), (26, 37), (36, 28), (36, 38), (44, 32)])
+folk(m, "legion_archer", [(24, 26), (18, 45), (46, 26), (52, 40)])
+folk(m, "black_priest", [(46, 13), (50, 16), (54, 34)])
+folk(m, "corrupted_knight", [(48, 38), (54, 28), (44, 52), (54, 56)])
+
+iv = area("ironvale", "Ironvale under Siege", [40, 44], [20, 37], ["#6a6258", "#625a50", "#726a60"], "#8a7a66", "#4a4440", "#8a98a8", "pine", "#2a4a3a", 131, 45)
+iv["paths"] = [[19, 4, 3, 37]]
+for x in list(range(5, 18)) + list(range(23, 36)):
+    build(iv, "palisade", [(x, 22)])
+build(iv, "house", [(9, 33), (31, 33)]); build(iv, "tent", [(10, 8), (29, 8)]); build(iv, "banner_black", [(17, 6), (23, 6)]); build(iv, "banner_emerald", [(17, 30), (23, 30)])
+put(iv, "iron_rock", [(5, 28), (6, 30), (34, 28)]); put(iv, "steel_rock", [(35, 30), (33, 26)]); put(iv, "anvil", [(14, 34)]); put(iv, "furnace", [(12, 34)])
+put(iv, "range", [(26, 34)]); put(iv, "spring", [(28, 30)])
+folk(iv, "emerald_knight", [(18, 26), (22, 26)]); folk(iv, "miner_wat", [(16, 32)])
+folk(iv, "raider", [(12, 14), (18, 13), (24, 14), (30, 13), (15, 10), (26, 10)]); folk(iv, "siege_captain", [(20, 5)])
+
+ct = area("cube_temple", "Temple of the Black Cube", [40, 52], [20, 46], ["#2a242e", "#26202a", "#302a36"], "#5a2a34", "#100c14", "#05040a", "black_spire", "#1a141e", 149, 30)
+ct["paths"] = [[19, 8, 3, 41]]
+ct["walls"] = [[8, 34, 10, 1], [23, 34, 10, 1], [8, 22, 10, 1], [23, 22, 10, 1], [8, 2, 1, 33], [32, 2, 1, 33]]
+build(ct, "column", [(x, y) for x in (16, 24) for y in (8, 14, 28, 40)]); build(ct, "black_cube", [(20, 4)]); build(ct, "banner_black", [(15, 6), (25, 6)])
+put(ct, "lectern_cube_ledger", [(29, 30)])
+folk(ct, "black_priest", [(13, 28), (27, 28), (13, 16), (27, 16)]); folk(ct, "corrupted_knight", [(16, 25), (24, 19)])
+folk(ct, "high_priest", [(20, 11)])
+
+a["paths"].append([40, 33, 18, 3])
+road("aurelheim", "road_marches", "Black road to the Marches", "marches", [6, 34], open_to("beneath_abbey"), 57, 34)
+road("marches", "road_back_marches", "Road to Aurelheim", "aurelheim", [55, 34], {}, 3, 32)
+road("aurelheim", "road_ironvale", "Track to Ironvale", "ironvale", [20, 39], open_to("black_banner"), 56, 42)
+road("ironvale", "road_from_ironvale", "Track to Aurelheim", "aurelheim", [54, 42], {}, 20, 41)
+road("marches", "road_cube", "Doors of the Black Temple", "cube_temple", [20, 46], open_to("six_faces"), 56, 8)
+road("cube_temple", "road_from_cube", "Doors to the Marches", "marches", [54, 8], {}, 20, 49)
+
 # --------------------------------------------------------------- creatures
 N = {}
 def drop(i, c, a=1, b=1): return dict(item=i, chance=c, min=a, max=b)
@@ -408,6 +462,25 @@ foe("black_knight", "The Black Knight of the Marches", "knight", 28, 95, 24, 20,
     [drop("knight_crest", 1), drop("obsidian_dominion", 1), coins(1, 200, 400), drop("cooked_sturgeon", 1, 2, 4)],
     aggro=4, respawn=120, colors={"skin": "#2a2028", "cloth": "#1a1218"}, scale=1.55, boss=True, weak="crush",
     slam={"every": 10, "delay": 3, "damage": 11}, wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "legs": "obsidian_legion_legs", "weapon": "obsidian_dominion", "cape": "sapphire_cape"})
+
+OB = dict(skin="#4a5a3a", cloth="#1d171f")
+foe("obsidian_legionary", "Obsidian legionary", "amphibinoid", 22, 34, 20, 14, 4, "melee", [coins(1, 20, 70), drop("obsidian_legion_legs", 0.03), drop("steel_longsword", 0.03)],
+    aggro=3, respawn=35, colors=OB, wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "weapon": "iron_scimitar"}, weak="stab")
+foe("legion_archer", "Legion archer", "amphibinoid", 24, 30, 22, 12, 4, "archery", [coins(1, 20, 80), drop("arrows", 0.8, 10, 30), drop("obsidian_legion_head", 0.03)],
+    aggro=3, respawn=35, colors=OB, wears={"body": "obsidian_legion_body", "weapon": "ash_shortbow"})
+foe("black_priest", "Priest of the Cube", "cultist", 26, 34, 24, 14, 5, "sorcery", [coins(1, 30, 90), drop("sigil_stone", 0.7, 8, 24), drop("healing_draught", 0.25)],
+    aggro=3, respawn=45, colors={"skin": "#8a7a6a", "cloth": "#2a0c14"}, weak="slash")
+foe("corrupted_knight", "Corrupted knight", "knight", 30, 50, 26, 22, 5, "melee", [coins(1, 40, 120), drop("obsidian_legion_body", 0.04), drop("silversteel_bar", 0.12), drop("cooked_sturgeon", 0.3)],
+    aggro=3, respawn=50, colors={"skin": "#6a5a60", "cloth": "#1d171f"}, wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "legs": "obsidian_legion_legs", "weapon": "steel_longsword"}, weak="crush")
+foe("raider", "Siege raider", "amphibinoid", 22, 32, 20, 12, 4, "melee", [coins(1, 20, 60), drop("cooked_trout", 0.5), drop("iron_bar", 0.2)],
+    aggro=3, respawn=30, colors={"skin": "#6a5a3c", "cloth": "#3a1418"}, wears={"weapon": "iron_battleaxe"}, weak="stab")
+foe("siege_captain", "Vrask, captain of the siege", "amphibinoid", 34, 90, 28, 20, 6, "melee", [coins(1, 200, 400), drop("cooked_sturgeon", 1, 2, 3)],
+    aggro=3, respawn=120, colors=OB, scale=1.35, boss=True, wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "legs": "obsidian_legion_legs", "weapon": "steel_warhammer", "cape": "sapphire_cape"},
+    slam={"every": 11, "delay": 3, "damage": 9})
+foe("high_priest", "The Obsidian High Priest", "cultist", 42, 150, 32, 24, 6, "sorcery", [coins(1, 500, 900), drop("sigil_stone", 1, 60, 120), drop("cooked_sturgeon", 1, 3, 5)],
+    aggro=4, respawn=150, colors={"skin": "#a89880", "cloth": "#4a0c18"}, scale=1.6, boss=True, weak="stab",
+    wears={"weapon": "staff_seven_mysteries", "neck": "seven_amulet"}, slam={"every": 10, "delay": 3, "damage": 11},
+    wards={"every": 14, "styles": ["melee", "archery", "sorcery"]})
 
 def person(k, name, look="human", skin="#d8ad88", cloth="#6a5a48", hair="#4a3426", wears=None, eyes="#4a2f1e", **kw):
     N[k] = dict(name=name, look=look, hostile=False, colors=dict(skin=skin, cloth=cloth, hair=hair, eyes=eyes), wears=wears or {}, wander=0, level=0, hp=1, **kw)
@@ -428,6 +501,9 @@ person("emerald_knight", "Emerald Knight", wears={"head": "emerald_knight_head",
 person("sapphire_guard", "Sapphire Guardian", skin="#b88058", wears={"head": "sapphire_guard_head", "body": "sapphire_guard_body", "legs": "sapphire_guard_legs", "weapon": "steel_spear"})
 person("keeper_ysolde", "Keeper Ysolde", cloth="#e9e4cf", hair="#e8e4d0", trim="#1f9a62", robe=True)
 
+person("captain_rhaz", "Rhaz of the Open Current", look="amphibinoid", skin="#3f6a5a", cloth="#2f6a78", eyes="#ffb020", wears={"body": "steel_body", "weapon": "steel_spear"})
+person("overseer_skarn", "Skarn, a bound overseer", look="amphibinoid", skin="#6a5a3c", cloth="#2a1c26", eyes="#c8442a")
+person("miner_wat", "Wat of Ironvale", skin="#b88a68", cloth="#5a4a38", hair="#6a4426")
 person("brother_ilan", "Brother Ilan", cloth="#b8b0a0", hair="#8a8478", hood="#8a8478", robe=True)
 person("vesh", "Vesh, once of the legion", look="amphibinoid", skin="#5c7a4a", cloth="#4a4440", eyes="#ffb020")
 person("nameless_wanderer", "A nameless wanderer", cloth="#4a4a52", hair="#2a2a30", hood="#3a3a42", staff="#8a8f96")
@@ -445,11 +521,13 @@ SHOPS = {
         dict(item="sapphire_guard_legs", faction="sapphire_crown", rep=100), dict(item="sapphire_cape", faction="sapphire_crown", rep=60)]),
     "keeper_ysolde": dict(name="Mastery capes", stock=[f"cape_{s}" for s in ALL_SKILLS]),
 }
-SHOP_LINE = {"merchant_tilda": "Show me your goods.", "captain_aldric": "Show me the armoury.", "scholar_nefret": "What can the library spare?", "keeper_ysolde": "Show me the mastery capes."}
+SHOPS["captain_rhaz"] = dict(name="Open Current stores", stock=["cooked_sturgeon", "healing_draught", "arrows", "sigil_stone", "steel_longsword", "steel_body", "steel_legs",
+    dict(item="silversteel_longsword", faction="open_current", rep=100), dict(item="silversteel_body", faction="open_current", rep=100)])
+SHOP_LINE = {"captain_rhaz": "What can the Brotherhood spare?", "merchant_tilda": "Show me your goods.", "captain_aldric": "Show me the armoury.", "scholar_nefret": "What can the library spare?", "keeper_ysolde": "Show me the mastery capes."}
 
 # ---------------------------------------------------------------- factions
 FACTIONS = {k: dict(name=n) for k, n in [("covenant", "Covenant of Min-Hapi"), ("emerald_crown", "Emerald Crown"),
-            ("sapphire_crown", "Sapphire Crown"), ("free_merchants", "Free Merchants of Amenthara")]}
+            ("sapphire_crown", "Sapphire Crown"), ("free_merchants", "Free Merchants of Amenthara"), ("open_current", "Open Current Brotherhood")]}
 for f in FACTIONS.values():
     f["ranks"] = [[0, "Stranger"], [50, "Friend"], [150, "Trusted"], [400, "Sworn"], [900, "Champion"]]
 
@@ -686,7 +764,56 @@ arm("liberation", "The Arm of Liberation: The Ring", "moshe_reed",
         ("I cannot see it yet.", "unseen", "Then you are honest, and that is where the looking starts. Take the ring.", {}))],
   "ring_of_liberation", requires=SIX, xp={"contemplation": 3000})
 
+quest("black_banner", "The Black Banner", "sir_jacob",
+  "The banner you broke under the abbey flies again in the east, over a whole march. An amphibinoid named Rhaz says the legion's own people are fighting it. Find out.",
+  "I'll go east.",
+  [speak("Take the black road east of Aurelheim and find Rhaz of the Open Current.", "captain_rhaz",
+        "A crown's messenger. You expect me to be grateful? Make a dent in them first. Then we will talk as equals.", "How large a dent?"),
+   kill("Defeat 6 Obsidian legionaries in the Marches.", "obsidian_legionary", 6, "captain_rhaz", "Stab between the plates. Do not let two of them see you at once.",
+        "Good. Tell your king the Current will hold the eastern bank, as allies and not as his servants.", "I'll tell him."),
+   speak("Carry Rhaz's answer to Sir Jacob.", "sir_jacob", "'Not as his servants.' Good. I have enough of those. Ironvale is the next thing they will want.", "Understood.")],
+  dict(xp={"attack": 6000, "strength": 6000, "defense": 4000}, items={"steel_body": 1}, rep={"emerald_crown": 100, "open_current": 60}), requires="beneath_abbey")
+quest("captives", "The Amphibinoid Prisoner", "captain_rhaz",
+  "Three of ours are caged at the war camp, and the overseer who caged them is tied to a post there. My fighters want him dead. I want someone who is not us to decide.",
+  "I'll see to it.",
+  [visit("Unlock the three cages at the war camp south of the main road.", ["cage_1", "cage_2", "cage_3"], "overseer_skarn",
+        "Three cages, among the tents.", "You opened them. Now you stand over me. In the legion, this part is short.", "It need not be."),
+   choose("Decide what becomes of the overseer Skarn.", "overseer_skarn", "He waits. 'Well?'",
+        ("Cut him loose. Let him walk.", "release", "He does not thank you. At the edge of the camp he stops, and looks back a long while, and goes.", {}),
+        ("Hold him for judgement under both crowns' law.", "judge", "'Law.' He tastes the word. 'Where one is permitted to answer?' Where one is permitted to answer.", {"emerald_crown": 60}),
+        ("Give him to Rhaz's fighters.", "current", "'Yes,' he says, 'that is how it is done.' That seems to comfort him, and it should trouble you.", {"open_current": 40})),
+   speak("Tell Rhaz what you did.", "captain_rhaz", "Whatever you chose, you chose it looking at him. We stopped doing that. Some of us will start again.", "I hope so.")],
+  dict(xp={"agility": 2500, "discernment": 2500, "vitality": 5000}, items={"copper_coin": 900}, rep={"open_current": 120}), requires="black_banner")
+quest("six_faces", "The Six Faces of Dominion", "moshe_reed",
+  "Six standing stones hold the legion's oaths: Authority, Hierarchy, Conquest, Assimilation, Sacrifice, Perpetuity. Break them. It will not break the habit in anyone. It will let them begin.",
+  "I'll bring them down.",
+  [visit("Topple the six Faces that stand across the Obsidian Marches.", [f"face_{f.lower()}" for f in FACES], "moshe_reed",
+        "They stand apart from one another, north, centre and south.", "Six down. And which of the six did you feel the pull of, as you broke it?", "Let me think.")],
+  dict(xp={"defense": 5000, "devotion": 3000, "contemplation": 3000}, items={"radiant_hammer": 1}, rep={"covenant": 150}), requires="black_banner")
+quest("ironvale", "The Siege of Ironvale", "captain_aldric",
+  "Ironvale is surrounded. My knights can hold the palisade or go out, not both. Go out.",
+  "I'll break the siege.",
+  [kill("Take the track to Ironvale and defeat 8 siege raiders beyond the palisade.", "raider", 8, "miner_wat", "Through the gap and north. The spring by the houses will mend you.",
+        "Eight fewer. But their captain is still up there, and they will not leave while he stands.", "Then he falls."),
+   kill("Defeat Vrask, captain of the siege. Step off the glowing ground.", "siege_captain", 1, "miner_wat", "At the far north, between the banners.",
+        "They're running. My boy's down the shaft still; he'll come up to daylight. Tell Aldric.", "I will."),
+   speak("Report to Captain Aldric.", "captain_aldric", "Ironvale stands. Owain says the Lady did it; Bren says it was you. I say eat something.", "Gladly.")],
+  dict(xp={"attack": 6000, "strength": 6000, "mining": 3000, "smithing": 3000}, items={"silversteel_longsword": 1}, rep={"emerald_crown": 150}), requires="black_banner")
+quest("high_priest", "The Obsidian High Priest", "moshe_reed",
+  "With the Faces down, the temple doors have no oath to hold them. Their priest keeps a splinter of the Cube. He will ward himself against one way of fighting, then another. Be patient, or carry more than one.",
+  "I'll end it.",
+  [kill("Defeat the Obsidian High Priest in the temple at the north-east of the Marches.", "high_priest", 1, "moshe_reed",
+        "Arrows answer sorcery. When his ward turns against your weapon, change it, or wait.",
+        "He is dead, and the splinter is in your hand. It would answer to you. What will you do with it?", "I have decided."),
+   choose("Decide what to do with the splinter of the Cube.", "moshe_reed", "What becomes of it?",
+        ("Break it here.", "break", "It breaks more easily than it had led anyone to expect.", {"covenant": 80}),
+        ("Seal it where all three of you can see it.", "seal", "A thing watched by two crowns and a doubtful prophet. It may hold. Nothing holds for ever.", {"emerald_crown": 60, "sapphire_crown": 60}),
+        ("Keep it, to use against them.", "keep", "I will not take it from you by force; that would be its way. I will ask you again, often.", {}))],
+  dict(xp={"attack": 8000, "defense": 8000, "vitality": 6000, "sorcery": 4000}, items={"bow_seven_stars": 1, "cape_mark_marches": 1}, rep={"covenant": 200}),
+  requires=["six_faces", "ironvale", "captives"])
+
 HELLO = {
+ "captain_rhaz": "Speak. I have water to watch.", "overseer_skarn": "Are you here to give the order?", "miner_wat": "Mind the shafts.",
  "elder_maren": "Greenriver is small, and it is ours.", "pilgrim_anwe": "Walk gently. The stones remember.",
  "smith_bram": "Ore to the furnace, bar to the anvil. That's the whole of my philosophy.", "merchant_tilda": "Copper's copper. What'll it be?",
  "moshe_reed": "Sit, if you like. What I see is partial. What you see is partial. Let us compare.",
@@ -698,6 +825,9 @@ HELLO = {
 }
 marked = lambda q, v: {"mark": [q, v]}
 TOPICS = {
+ "captain_rhaz": [("Why fight your own?", "Because they are my own. I was Sacrifice's man; I fed others to it. The books your prophet likes call the enemy a conditioned individual. So was I."),
+                  ("You still have the overseer in mind.", "He walked off. Perhaps he returns with spears. Perhaps not. A mercy you can be sure of is a trade.", {"mark": ["captives", "release"]})],
+ "miner_wat": [("How goes it here?", "They want the iron. Men under a banner like that always want iron.")],
  "keeper_ysolde": [("Do you truly speak with her?", "I do, as I speak with you: partly, and sometimes wrongly. She has a mind of her own. I do not need her to be everything for her to be someone."),
                    ("I answered Ilan that she cannot be said.", "And yet he talks of her all day. We have shared a roof for twenty years. Neither of us has to leave.", marked("unsayable", "apophatic"))],
  "brother_ilan": [("Is she there at all?", "Something is honoured here. Whether 'there' and 'is' are the right words for it, I decline to say, and I decline to say it is nothing.")],

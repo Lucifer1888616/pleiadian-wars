@@ -7,7 +7,7 @@ const GIVE_UP := 200000  # ticks, about 33 hours of play
 const FOOD := "cooked_trout"
 const STORY := ["stranger", "broken_shrine", "seven_armed", "summons", "journey", "pilgrimage", "unsayable",
 	"emerald_king", "sapphire_throne", "watch_oath", "covenant", "prison", "gods_born", "beneath_abbey", "arm_wisdom", "arm_sovereignty", "arm_compassion", "arm_discernment", "arm_courage",
-	"arm_regeneration", "arm_liberation"]
+	"arm_regeneration", "arm_liberation", "black_banner", "captives", "six_faces", "ironvale", "high_priest"]
 
 var sim: Sim
 var p: PlayerState
@@ -24,7 +24,7 @@ func _init() -> void:
 		goal = step
 		var from := sim.tick_count
 		var died := deaths.size()
-		if step.begins_with("arm_"):
+		if step.begins_with("arm_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
 			arm(step)
 		else:
 			call(step)
@@ -387,9 +387,18 @@ func arm(id: String) -> void:
 		var stage: Dictionary = def.stages[i]
 		for book in stage.get("read", []):
 			read_book(book)
-		for shrine in stage.get("visit", []):
-			travel("sanctuary")
-			until(func(): return p.marks.has(shrine), func(): use(shrine), 2000)
+		for mark in stage.get("visit", []):
+			var where := ""
+			for map in sim.maps:
+				if sim.maps[map].objects.any(func(o): return o.type == mark):
+					where = map
+			until(func():
+				recover()
+				if p.map_id != where:
+					travel(where)
+				dress()
+				return p.marks.has(mark),
+				func(): use(mark))
 			sim.command(1, {"t": "walk", "x": p.pos.x, "y": p.pos.y})
 		if stage.has("bring"):
 			make_room(stage.bring)

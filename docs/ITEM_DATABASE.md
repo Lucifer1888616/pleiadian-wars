@@ -4,9 +4,9 @@
 
 | Item | Slot | Numbers | Requires | How to get it |
 | --- | --- | --- | --- | --- |
-| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; starting kit |
-| Ash arrows |  |  |  | made (fletching 1); dropped by Goblin; dropped by Restless skeleton; sold: Tilda's stall |
-| Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; sold: Tilda's stall; sold: Library stores |
+| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; starting kit |
+| Ash arrows |  |  |  | made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; sold: Tilda's stall; sold: Open Current stores |
+| Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; sold: Tilda's stall; sold: Library stores; sold: Open Current stores |
 | Bronze pickaxe |  |  |  | sold: Tilda's stall; starting kit |
 | Bronze hatchet |  |  |  | sold: Tilda's stall; starting kit |
 | Fishing net |  |  |  | sold: Tilda's stall; starting kit |
@@ -32,7 +32,7 @@
 | Bronze sabatons | feet | defence 2 | Defense 1 | made (smithing 1) |
 | Bronze shield | shield | defence 5 | Defense 1 | made (smithing 1); sold: Tilda's stall |
 | Iron ore |  |  |  | gathered from iron vein |
-| Iron bar |  |  |  | made (smithing 10) |
+| Iron bar |  |  |  | made (smithing 10); dropped by Siege raider |
 | Iron dagger | weapon | power 6, accuracy 12, speed 3 | Attack 10 | made (smithing 10); dropped by Obsidian scout |
 | Iron shortsword | weapon | power 8, accuracy 13, speed 4 | Attack 10 | made (smithing 10); quest: The Prophet's Summons |
 | Iron longsword | weapon | power 10, accuracy 13, speed 4 | Attack 10 | made (smithing 10); sold: Emerald Crown armoury |
@@ -56,7 +56,7 @@
 | Steel bar |  |  |  | made (smithing 20) |
 | Steel dagger | weapon | power 9, accuracy 16, speed 3 | Attack 20 | made (smithing 20) |
 | Steel shortsword | weapon | power 11, accuracy 18, speed 4 | Attack 20 | made (smithing 20) |
-| Steel longsword | weapon | power 15, accuracy 18, speed 4 | Attack 20 | made (smithing 20); sold: Emerald Crown armoury |
+| Steel longsword | weapon | power 15, accuracy 18, speed 4 | Attack 20 | made (smithing 20); dropped by Obsidian legionary; sold: Emerald Crown armoury; sold: Open Current stores |
 | Steel bastard sword | weapon | power 18, accuracy 17, speed 5 | Attack 20 | made (smithing 20) |
 | Steel greatsword | weapon | power 23, accuracy 16, speed 6 | Attack 20 | made (smithing 20) |
 | Steel battleaxe | weapon | power 21, accuracy 14, speed 5 | Attack 20 | made (smithing 20) |
@@ -68,16 +68,16 @@
 | Steel scimitar | weapon | power 14, accuracy 20, speed 4 | Attack 20 | made (smithing 20) |
 | Steel khopesh | weapon | power 16, accuracy 18, speed 4 | Attack 20 | made (smithing 20); sold: Library stores |
 | Steel helm | head | defence 9 | Defense 20 | made (smithing 20) |
-| Steel platebody | body | defence 20 | Defense 20 | made (smithing 20) |
-| Steel platelegs | legs | defence 14 | Defense 20 | made (smithing 20) |
+| Steel platebody | body | defence 20 | Defense 20 | made (smithing 20); sold: Open Current stores; quest: The Black Banner |
+| Steel platelegs | legs | defence 14 | Defense 20 | made (smithing 20); sold: Open Current stores |
 | Steel gauntlets | hands | defence 4 | Defense 20 | made (smithing 20) |
 | Steel sabatons | feet | defence 4 | Defense 20 | made (smithing 20) |
 | Steel shield | shield | defence 14 | Defense 20 | made (smithing 20); quest: Audience with the Emerald King |
 | Silversteel ore |  |  |  | gathered from silversteel vein |
-| Silversteel bar |  |  |  | made (smithing 30) |
+| Silversteel bar |  |  |  | made (smithing 30); dropped by Corrupted knight |
 | Silversteel dagger | weapon | power 11, accuracy 21, speed 3 | Attack 30 | made (smithing 30) |
 | Silversteel shortsword | weapon | power 15, accuracy 23, speed 4 | Attack 30 | made (smithing 30) |
-| Silversteel longsword | weapon | power 20, accuracy 23, speed 4 | Attack 30 | made (smithing 30) |
+| Silversteel longsword | weapon | power 20, accuracy 23, speed 4 | Attack 30 | made (smithing 30); sold: Open Current stores; quest: The Siege of Ironvale |
 | Silversteel bastard sword | weapon | power 24, accuracy 22, speed 5 | Attack 30 | made (smithing 30) |
 | Silversteel greatsword | weapon | power 31, accuracy 21, speed 6 | Attack 30 | made (smithing 30) |
 | Silversteel battleaxe | weapon | power 29, accuracy 18, speed 5 | Attack 30 | made (smithing 30) |
@@ -89,7 +89,7 @@
 | Silversteel scimitar | weapon | power 19, accuracy 25, speed 4 | Attack 30 | made (smithing 30) |
 | Silversteel khopesh | weapon | power 21, accuracy 23, speed 4 | Attack 30 | made (smithing 30) |
 | Silversteel helm | head | defence 12 | Defense 30 | made (smithing 30) |
-| Silversteel platebody | body | defence 26 | Defense 30 | made (smithing 30) |
+| Silversteel platebody | body | defence 26 | Defense 30 | made (smithing 30); sold: Open Current stores |
 | Silversteel platelegs | legs | defence 18 | Defense 30 | made (smithing 30) |
 | Silversteel gauntlets | hands | defence 6 | Defense 30 | made (smithing 30) |
 | Silversteel sabatons | feet | defence 6 | Defense 30 | made (smithing 30) |
@@ -251,8 +251,8 @@
 | Staff of the Seven Mysteries | weapon | power 60, accuracy 99, speed 5 | Sorcery 80 | **not yet obtainable** |
 | Blade of the Open Path | weapon | power 40, accuracy 66, speed 5 | Attack 40 | quest: Beneath the Ruined Abbey |
 | Khopesh of the Sacred River | weapon | power 34, accuracy 50, speed 4 | Attack 35 | quest: The Sapphire Throne |
-| Hammer of the Radiant Guardian | weapon | power 66, accuracy 70, speed 6 | Attack 60 | **not yet obtainable** |
-| Bow of the Seven Stars | weapon | power 55, accuracy 90, speed 5 | Archery 75 | **not yet obtainable** |
+| Hammer of the Radiant Guardian | weapon | power 66, accuracy 70, speed 6 | Attack 60 | quest: The Six Faces of Dominion |
+| Bow of the Seven Stars | weapon | power 55, accuracy 90, speed 5 | Archery 75 | quest: The Obsidian High Priest |
 | Obsidian Dominion | weapon | power 28, accuracy 30, speed 6 | Attack 15 | dropped by The Black Knight of the Marches |
 | Spear of the Forgotten Architect | weapon | power 48, accuracy 80, speed 4 | Attack 65 | **not yet obtainable** |
 | Scepter of Divine Regeneration | weapon | power 45, accuracy 70, speed 5 | Sorcery 60 | **not yet obtainable** |
@@ -271,9 +271,9 @@
 | Radiant Path helm | head | defence 22 | Defense 55 | **not yet obtainable** |
 | Radiant Path cuirass | body | defence 48 | Defense 55 | **not yet obtainable** |
 | Radiant Path greaves | legs | defence 33 | Defense 55 | **not yet obtainable** |
-| Obsidian Legion helm | head | defence 12 | Defense 25 | dropped by Obsidian cultist |
-| Obsidian Legion cuirass | body | defence 26 | Defense 25 | **not yet obtainable** |
-| Obsidian Legion greaves | legs | defence 18 | Defense 25 | **not yet obtainable** |
+| Obsidian Legion helm | head | defence 12 | Defense 25 | dropped by Obsidian cultist; dropped by Legion archer |
+| Obsidian Legion cuirass | body | defence 26 | Defense 25 | dropped by Corrupted knight |
+| Obsidian Legion greaves | legs | defence 18 | Defense 25 | dropped by Obsidian legionary |
 | Mantid Chitin helm | head | defence 16 | Defense 40 | **not yet obtainable** |
 | Mantid Chitin cuirass | body | defence 35 | Defense 40 | **not yet obtainable** |
 | Mantid Chitin greaves | legs | defence 24 | Defense 40 | **not yet obtainable** |
@@ -326,14 +326,14 @@
 | Oak logs |  |  |  | gathered from oak |
 | Yew logs |  |  |  | gathered from old yew |
 | Raw river trout |  |  |  | gathered from river pool |
-| Cooked river trout |  | heal 7 |  | made (cooking 1) |
+| Cooked river trout |  | heal 7 |  | made (cooking 1); dropped by Siege raider |
 | Raw sturgeon |  |  |  | gathered from deep river pool |
-| Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches |
+| Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; sold: Open Current stores |
 | Charred remains |  |  |  | **not yet obtainable** |
 | Barley bread |  | heal 4 |  | made (cooking 1); sold: Tilda's stall; starting kit |
 | Barley |  |  |  | gathered from barley |
 | Rivermint |  |  |  | gathered from rivermint |
-| Healing draught |  | heal 12 |  | made (alchemy 1); sold: Library stores |
+| Healing draught |  | heal 12 |  | made (alchemy 1); dropped by Priest of the Cube; sold: Library stores; sold: Open Current stores |
 | Deer hide |  |  |  | gathered from game trail; dropped by Dire wolf |
 | Raw venison |  |  |  | gathered from game trail; dropped by Dire wolf |
 | Roast venison |  | heal 9 |  | made (cooking 10) |
@@ -350,6 +350,7 @@
 | Shield of Courage | shield | power 2, defence 20 |  | quest: The Arm of Courage: The Shield |
 | Steps of Regeneration | feet | defence 6 |  | quest: The Arm of Regeneration: The Steps |
 | Ring of Liberation | ring | power 3, accuracy 4 |  | quest: The Arm of Liberation: The Ring |
+| Cape of the Open March | cape | defence 10 |  | quest: The Obsidian High Priest |
 | Emerald royal seal |  |  |  | quest: Audience with the Emerald King |
 | Sapphire royal seal |  |  |  | quest: The Sapphire Throne |
 | Black Knight's crest |  |  |  | dropped by The Black Knight of the Marches |

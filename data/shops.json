@@ -115,5 +115,27 @@
    "cape_beast_lore",
    "cape_dimensional_studies"
   ]
+ },
+ "captain_rhaz": {
+  "name": "Open Current stores",
+  "stock": [
+   "cooked_sturgeon",
+   "healing_draught",
+   "arrows",
+   "sigil_stone",
+   "steel_longsword",
+   "steel_body",
+   "steel_legs",
+   {
+    "item": "silversteel_longsword",
+    "faction": "open_current",
+    "rep": 100
+   },
+   {
+    "item": "silversteel_body",
+    "faction": "open_current",
+    "rep": 100
+   }
+  ]
  }
 }

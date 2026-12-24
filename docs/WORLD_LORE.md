@@ -20,7 +20,10 @@ Architects understood.
 | Nefershal | Southern river kingdom of pylons, palms and libraries; the Sapphire Crown |
 | Beneath the Ruined Abbey | A crypt held by a knight of the black stone |
 
+| The Obsidian Marches | A ruined province: abandoned village, war camp, fortress, the Cube's monument, six standing Faces, a blighted forest |
+| Ironvale | A mining town under siege behind its palisade |
+| Temple of the Black Cube | Where the High Priest keeps a splinter of the Cube |
+
 ## Regions not yet built
 
-The Obsidian Marches, the Pale Wilderness, the Saturnian Depths and the
-Celestial Frontier.
+The Pale Wilderness, the Saturnian Depths and the Celestial Frontier.

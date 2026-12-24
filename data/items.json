@@ -4723,6 +4723,16 @@
   "accuracy": 4,
   "devotion_bonus": 4
  },
+ "cape_mark_marches": {
+  "name": "Cape of the Open March",
+  "icon": "cape",
+  "color": "#2f6a78",
+  "value": 900,
+  "slot": "cape",
+  "defence": 10,
+  "devotion_bonus": 2,
+  "req": {}
+ },
  "emerald_seal": {
   "name": "Emerald royal seal",
   "icon": "scroll",

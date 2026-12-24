@@ -62,7 +62,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -782,3 +782,66 @@ func _seven_arms() -> void:
 	p.pvp_timer = 0
 	use_power.call("seventh_arm")
 	check(p.map_id == "sanctuary", "liberation: home to the Sanctuary")
+
+func _marches() -> void:
+	var sim := Sim.new(15)
+	var p := sim.add_player(1, "Marcher")
+	set_level(p, ["vitality", "defense", "attack", "strength", "archery"], 90)
+	p.retaliate = false
+	p.map_id = "aurelheim"
+	p.pos = Vector2i(54, 34)
+	use(sim, p, "road_marches")
+	run(sim, 60)
+	check(p.map_id == "aurelheim", "the black road is shut until the abbey is cleared")
+	p.quests.beneath_abbey = {"stage": 0, "kills": 1, "done": true}
+	use(sim, p, "road_marches")
+	check(run(sim, 80, func(): return p.map_id == "marches"), "into the Marches")
+	check(not sim.in_pvp(p), "the western camp is safe")
+
+	# Breaking a Face takes a moment and is remembered.
+	for n in sim.npcs.values():
+		if n.map == "marches" and DB.table("npcs")[n.type].hostile:
+			n.alive = false
+			n.respawn_at = 1000000
+	use(sim, p, "face_authority")
+	check(run(sim, 300, func(): return p.marks.has("face_authority")), "topples a Face")
+	for id in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
+		finish(sim, p, id)
+		check(p.quests[id].done, "Act III: " + id)
+	check(p.marks.captives == "release" and p.marks.high_priest == "break", "choices remembered")
+	check(p.count("bow_seven_stars") + int(p.bank.get("bow_seven_stars", 0)) == 1, "the bow is won")
+
+	# The High Priest turns aside one style at a time.
+	var priest: Dictionary = sim.npcs[npc_id(sim, "high_priest")]
+	p.map_id = "cube_temple"
+	p.pos = Vector2i(20, 13)
+	p.inv.fill(null)
+	sim.command(1, {"t": "interact", "kind": "npc", "id": priest.id, "action": "attack"})
+	check(run(sim, 10, func(): return priest.get("ward", "") != ""), "raises a ward")
+	check(sim.snapshot(1).npcs.any(func(n): return n.ward == "melee"), "and shows it")
+	var blows := func(ward: String) -> int:
+		var total := 0
+		for i in 300:
+			priest.ward = ward
+			priest.next_ward = sim.tick_count + 1000
+			priest.hp = 150
+			p.hp = p.level("vitality")
+			sim.hazards.clear()
+			priest.pos = p.pos + Vector2i(0, -1)
+			if p.action.is_empty():
+				p.action = {"kind": "npc", "id": priest.id, "verb": "attack", "wait": 0}
+			sim.tick()
+			sim.clear_events()
+			total += 150 - priest.hp
+		return total
+	var open: int = blows.call("")
+	var warded: int = blows.call("melee")
+	check(warded * 3 < open, "a ward against your style blunts it (%d of %d)" % [warded, open])
+	var seen := {}
+	priest.erase("ward_turn")
+	priest.next_ward = 0
+	for i in 60:
+		p.hp = p.level("vitality")
+		sim.tick()
+		seen[priest.get("ward", "")] = true
+	check(seen.has("melee") and seen.has("archery") and seen.has("sorcery"), "the wards come round")

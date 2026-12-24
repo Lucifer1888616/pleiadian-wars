@@ -12,6 +12,9 @@ const THEMES := {
 	"aurelheim": [55, [0, 2, 3, 7, 10], 0.46, 29],  # northern court
 	"nefershal": [52, [0, 1, 4, 7, 8], 0.52, 41],   # river kingdom: Kemetic-leaning mode
 	"abbey": [43, [0, 1, 5, 7, 8], 0.72, 53],       # dungeon
+	"marches": [47, [0, 1, 3, 6, 7], 0.5, 79],     # the black banner: tense
+	"ironvale": [50, [0, 2, 3, 5, 7], 0.3, 83],    # siege: quick and low
+	"cube_temple": [40, [0, 1, 4, 6, 8], 0.85, 89],
 	"veil": [64, [0, 2, 6, 7, 11], 0.8, 67],        # between the rivers: still and strange
 }
 

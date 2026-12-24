@@ -306,6 +306,335 @@
    "cape": "sapphire_cape"
   }
  },
+ "obsidian_legionary": {
+  "name": "Obsidian legionary",
+  "look": "amphibinoid",
+  "level": 22,
+  "hp": 34,
+  "attack": 20,
+  "defence": 14,
+  "max_hit": 4,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 20,
+    "max": 70
+   },
+   {
+    "item": "obsidian_legion_legs",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "steel_longsword",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 35,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#4a5a3a",
+   "cloth": "#1d171f"
+  },
+  "wears": {
+   "head": "obsidian_legion_head",
+   "body": "obsidian_legion_body",
+   "weapon": "iron_scimitar"
+  },
+  "weak": "stab"
+ },
+ "legion_archer": {
+  "name": "Legion archer",
+  "look": "amphibinoid",
+  "level": 24,
+  "hp": 30,
+  "attack": 22,
+  "defence": 12,
+  "max_hit": 4,
+  "style": "archery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 20,
+    "max": 80
+   },
+   {
+    "item": "arrows",
+    "chance": 0.8,
+    "min": 10,
+    "max": 30
+   },
+   {
+    "item": "obsidian_legion_head",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 35,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#4a5a3a",
+   "cloth": "#1d171f"
+  },
+  "wears": {
+   "body": "obsidian_legion_body",
+   "weapon": "ash_shortbow"
+  }
+ },
+ "black_priest": {
+  "name": "Priest of the Cube",
+  "look": "cultist",
+  "level": 26,
+  "hp": 34,
+  "attack": 24,
+  "defence": 14,
+  "max_hit": 5,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 30,
+    "max": 90
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.7,
+    "min": 8,
+    "max": 24
+   },
+   {
+    "item": "healing_draught",
+    "chance": 0.25,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 45,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#8a7a6a",
+   "cloth": "#2a0c14"
+  },
+  "weak": "slash"
+ },
+ "corrupted_knight": {
+  "name": "Corrupted knight",
+  "look": "knight",
+  "level": 30,
+  "hp": 50,
+  "attack": 26,
+  "defence": 22,
+  "max_hit": 5,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 40,
+    "max": 120
+   },
+   {
+    "item": "obsidian_legion_body",
+    "chance": 0.04,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "silversteel_bar",
+    "chance": 0.12,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 50,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#6a5a60",
+   "cloth": "#1d171f"
+  },
+  "wears": {
+   "head": "obsidian_legion_head",
+   "body": "obsidian_legion_body",
+   "legs": "obsidian_legion_legs",
+   "weapon": "steel_longsword"
+  },
+  "weak": "crush"
+ },
+ "raider": {
+  "name": "Siege raider",
+  "look": "amphibinoid",
+  "level": 22,
+  "hp": 32,
+  "attack": 20,
+  "defence": 12,
+  "max_hit": 4,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 20,
+    "max": 60
+   },
+   {
+    "item": "cooked_trout",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "iron_bar",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#6a5a3c",
+   "cloth": "#3a1418"
+  },
+  "wears": {
+   "weapon": "iron_battleaxe"
+  },
+  "weak": "stab"
+ },
+ "siege_captain": {
+  "name": "Vrask, captain of the siege",
+  "look": "amphibinoid",
+  "level": 34,
+  "hp": 90,
+  "attack": 28,
+  "defence": 20,
+  "max_hit": 6,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 200,
+    "max": 400
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 1,
+    "min": 2,
+    "max": 3
+   }
+  ],
+  "aggro": 3,
+  "respawn": 120,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#4a5a3a",
+   "cloth": "#1d171f"
+  },
+  "scale": 1.35,
+  "boss": true,
+  "wears": {
+   "head": "obsidian_legion_head",
+   "body": "obsidian_legion_body",
+   "legs": "obsidian_legion_legs",
+   "weapon": "steel_warhammer",
+   "cape": "sapphire_cape"
+  },
+  "slam": {
+   "every": 11,
+   "delay": 3,
+   "damage": 9
+  }
+ },
+ "high_priest": {
+  "name": "The Obsidian High Priest",
+  "look": "cultist",
+  "level": 42,
+  "hp": 150,
+  "attack": 32,
+  "defence": 24,
+  "max_hit": 6,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 500,
+    "max": 900
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 1,
+    "min": 60,
+    "max": 120
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 1,
+    "min": 3,
+    "max": 5
+   }
+  ],
+  "aggro": 4,
+  "respawn": 150,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#a89880",
+   "cloth": "#4a0c18"
+  },
+  "scale": 1.6,
+  "boss": true,
+  "weak": "stab",
+  "wears": {
+   "weapon": "staff_seven_mysteries",
+   "neck": "seven_amulet"
+  },
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 11
+  },
+  "wards": {
+   "every": 14,
+   "styles": [
+    "melee",
+    "archery",
+    "sorcery"
+   ]
+  }
+ },
  "elder_maren": {
   "name": "Elder Maren",
   "look": "human",
@@ -531,6 +860,54 @@
   "hp": 1,
   "trim": "#1f9a62",
   "robe": true
+ },
+ "captain_rhaz": {
+  "name": "Rhaz of the Open Current",
+  "look": "amphibinoid",
+  "hostile": false,
+  "colors": {
+   "skin": "#3f6a5a",
+   "cloth": "#2f6a78",
+   "hair": "#4a3426",
+   "eyes": "#ffb020"
+  },
+  "wears": {
+   "body": "steel_body",
+   "weapon": "steel_spear"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "overseer_skarn": {
+  "name": "Skarn, a bound overseer",
+  "look": "amphibinoid",
+  "hostile": false,
+  "colors": {
+   "skin": "#6a5a3c",
+   "cloth": "#2a1c26",
+   "hair": "#4a3426",
+   "eyes": "#c8442a"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "miner_wat": {
+  "name": "Wat of Ironvale",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#b88a68",
+   "cloth": "#5a4a38",
+   "hair": "#6a4426",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
  },
  "brother_ilan": {
   "name": "Brother Ilan",

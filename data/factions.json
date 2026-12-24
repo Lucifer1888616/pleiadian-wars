@@ -98,5 +98,30 @@
     "Champion"
    ]
   ]
+ },
+ "open_current": {
+  "name": "Open Current Brotherhood",
+  "ranks": [
+   [
+    0,
+    "Stranger"
+   ],
+   [
+    50,
+    "Friend"
+   ],
+   [
+    150,
+    "Trusted"
+   ],
+   [
+    400,
+    "Sworn"
+   ],
+   [
+    900,
+    "Champion"
+   ]
+  ]
  }
 }

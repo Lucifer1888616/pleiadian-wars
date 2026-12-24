@@ -1000,5 +1000,287 @@
     "covenant": 60
    }
   }
+ },
+ "black_banner": {
+  "name": "The Black Banner",
+  "giver": "sir_jacob",
+  "requires": "beneath_abbey",
+  "offer": "The banner you broke under the abbey flies again in the east, over a whole march. An amphibinoid named Rhaz says the legion's own people are fighting it. Find out.",
+  "accept": "I'll go east.",
+  "stages": [
+   {
+    "journal": "Take the black road east of Aurelheim and find Rhaz of the Open Current.",
+    "to": "captain_rhaz",
+    "done": "A crown's messenger. You expect me to be grateful? Make a dent in them first. Then we will talk as equals.",
+    "reply": "How large a dent?",
+    "working": "A crown's messenger. You expect me to be grateful? Make a dent in them first. Then we will talk as equals.",
+    "give": {}
+   },
+   {
+    "journal": "Defeat 6 Obsidian legionaries in the Marches.",
+    "kill": {
+     "npc": "obsidian_legionary",
+     "count": 6
+    },
+    "to": "captain_rhaz",
+    "working": "Stab between the plates. Do not let two of them see you at once.",
+    "done": "Good. Tell your king the Current will hold the eastern bank, as allies and not as his servants.",
+    "reply": "I'll tell him."
+   },
+   {
+    "journal": "Carry Rhaz's answer to Sir Jacob.",
+    "to": "sir_jacob",
+    "done": "'Not as his servants.' Good. I have enough of those. Ironvale is the next thing they will want.",
+    "reply": "Understood.",
+    "working": "'Not as his servants.' Good. I have enough of those. Ironvale is the next thing they will want.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 6000,
+    "strength": 6000,
+    "defense": 4000
+   },
+   "items": {
+    "steel_body": 1
+   },
+   "rep": {
+    "emerald_crown": 100,
+    "open_current": 60
+   }
+  }
+ },
+ "captives": {
+  "name": "The Amphibinoid Prisoner",
+  "giver": "captain_rhaz",
+  "requires": "black_banner",
+  "offer": "Three of ours are caged at the war camp, and the overseer who caged them is tied to a post there. My fighters want him dead. I want someone who is not us to decide.",
+  "accept": "I'll see to it.",
+  "stages": [
+   {
+    "journal": "Unlock the three cages at the war camp south of the main road.",
+    "visit": [
+     "cage_1",
+     "cage_2",
+     "cage_3"
+    ],
+    "to": "overseer_skarn",
+    "working": "Three cages, among the tents.",
+    "done": "You opened them. Now you stand over me. In the legion, this part is short.",
+    "reply": "It need not be."
+   },
+   {
+    "journal": "Decide what becomes of the overseer Skarn.",
+    "to": "overseer_skarn",
+    "done": "He waits. 'Well?'",
+    "working": "He waits. 'Well?'",
+    "choices": [
+     {
+      "reply": "Cut him loose. Let him walk.",
+      "value": "release",
+      "answer": "He does not thank you. At the edge of the camp he stops, and looks back a long while, and goes.",
+      "rep": {}
+     },
+     {
+      "reply": "Hold him for judgement under both crowns' law.",
+      "value": "judge",
+      "answer": "'Law.' He tastes the word. 'Where one is permitted to answer?' Where one is permitted to answer.",
+      "rep": {
+       "emerald_crown": 60
+      }
+     },
+     {
+      "reply": "Give him to Rhaz's fighters.",
+      "value": "current",
+      "answer": "'Yes,' he says, 'that is how it is done.' That seems to comfort him, and it should trouble you.",
+      "rep": {
+       "open_current": 40
+      }
+     }
+    ]
+   },
+   {
+    "journal": "Tell Rhaz what you did.",
+    "to": "captain_rhaz",
+    "done": "Whatever you chose, you chose it looking at him. We stopped doing that. Some of us will start again.",
+    "reply": "I hope so.",
+    "working": "Whatever you chose, you chose it looking at him. We stopped doing that. Some of us will start again.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "agility": 2500,
+    "discernment": 2500,
+    "vitality": 5000
+   },
+   "items": {
+    "copper_coin": 900
+   },
+   "rep": {
+    "open_current": 120
+   }
+  }
+ },
+ "six_faces": {
+  "name": "The Six Faces of Dominion",
+  "giver": "moshe_reed",
+  "requires": "black_banner",
+  "offer": "Six standing stones hold the legion's oaths: Authority, Hierarchy, Conquest, Assimilation, Sacrifice, Perpetuity. Break them. It will not break the habit in anyone. It will let them begin.",
+  "accept": "I'll bring them down.",
+  "stages": [
+   {
+    "journal": "Topple the six Faces that stand across the Obsidian Marches.",
+    "visit": [
+     "face_authority",
+     "face_hierarchy",
+     "face_conquest",
+     "face_assimilation",
+     "face_sacrifice",
+     "face_perpetuity"
+    ],
+    "to": "moshe_reed",
+    "working": "They stand apart from one another, north, centre and south.",
+    "done": "Six down. And which of the six did you feel the pull of, as you broke it?",
+    "reply": "Let me think."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 5000,
+    "devotion": 3000,
+    "contemplation": 3000
+   },
+   "items": {
+    "radiant_hammer": 1
+   },
+   "rep": {
+    "covenant": 150
+   }
+  }
+ },
+ "ironvale": {
+  "name": "The Siege of Ironvale",
+  "giver": "captain_aldric",
+  "requires": "black_banner",
+  "offer": "Ironvale is surrounded. My knights can hold the palisade or go out, not both. Go out.",
+  "accept": "I'll break the siege.",
+  "stages": [
+   {
+    "journal": "Take the track to Ironvale and defeat 8 siege raiders beyond the palisade.",
+    "kill": {
+     "npc": "raider",
+     "count": 8
+    },
+    "to": "miner_wat",
+    "working": "Through the gap and north. The spring by the houses will mend you.",
+    "done": "Eight fewer. But their captain is still up there, and they will not leave while he stands.",
+    "reply": "Then he falls."
+   },
+   {
+    "journal": "Defeat Vrask, captain of the siege. Step off the glowing ground.",
+    "kill": {
+     "npc": "siege_captain",
+     "count": 1
+    },
+    "to": "miner_wat",
+    "working": "At the far north, between the banners.",
+    "done": "They're running. My boy's down the shaft still; he'll come up to daylight. Tell Aldric.",
+    "reply": "I will."
+   },
+   {
+    "journal": "Report to Captain Aldric.",
+    "to": "captain_aldric",
+    "done": "Ironvale stands. Owain says the Lady did it; Bren says it was you. I say eat something.",
+    "reply": "Gladly.",
+    "working": "Ironvale stands. Owain says the Lady did it; Bren says it was you. I say eat something.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 6000,
+    "strength": 6000,
+    "mining": 3000,
+    "smithing": 3000
+   },
+   "items": {
+    "silversteel_longsword": 1
+   },
+   "rep": {
+    "emerald_crown": 150
+   }
+  }
+ },
+ "high_priest": {
+  "name": "The Obsidian High Priest",
+  "giver": "moshe_reed",
+  "requires": [
+   "six_faces",
+   "ironvale",
+   "captives"
+  ],
+  "offer": "With the Faces down, the temple doors have no oath to hold them. Their priest keeps a splinter of the Cube. He will ward himself against one way of fighting, then another. Be patient, or carry more than one.",
+  "accept": "I'll end it.",
+  "stages": [
+   {
+    "journal": "Defeat the Obsidian High Priest in the temple at the north-east of the Marches.",
+    "kill": {
+     "npc": "high_priest",
+     "count": 1
+    },
+    "to": "moshe_reed",
+    "working": "Arrows answer sorcery. When his ward turns against your weapon, change it, or wait.",
+    "done": "He is dead, and the splinter is in your hand. It would answer to you. What will you do with it?",
+    "reply": "I have decided."
+   },
+   {
+    "journal": "Decide what to do with the splinter of the Cube.",
+    "to": "moshe_reed",
+    "done": "What becomes of it?",
+    "working": "What becomes of it?",
+    "choices": [
+     {
+      "reply": "Break it here.",
+      "value": "break",
+      "answer": "It breaks more easily than it had led anyone to expect.",
+      "rep": {
+       "covenant": 80
+      }
+     },
+     {
+      "reply": "Seal it where all three of you can see it.",
+      "value": "seal",
+      "answer": "A thing watched by two crowns and a doubtful prophet. It may hold. Nothing holds for ever.",
+      "rep": {
+       "emerald_crown": 60,
+       "sapphire_crown": 60
+      }
+     },
+     {
+      "reply": "Keep it, to use against them.",
+      "value": "keep",
+      "answer": "I will not take it from you by force; that would be its way. I will ask you again, often.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 8000,
+    "defense": 8000,
+    "vitality": 6000,
+    "sorcery": 4000
+   },
+   "items": {
+    "bow_seven_stars": 1,
+    "cape_mark_marches": 1
+   },
+   "rep": {
+    "covenant": 200
+   }
+  }
  }
 }

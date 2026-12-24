@@ -164,3 +164,45 @@
 - Step 1: Meditate at the Shrine of Liberation.
 - Step 2: Tell Moshe Reed what still binds you.
 - Reward: Contemplation 3000 xp; Devotion 1200 xp; Ring of Liberation x1; Covenant of Min-Hapi +60
+
+## The Black Banner
+
+- Given by: Sir Jacob, King of the Emerald Crown
+- After: Beneath the Ruined Abbey
+- Step 1: Take the black road east of Aurelheim and find Rhaz of the Open Current.
+- Step 2: Defeat 6 Obsidian legionaries in the Marches.
+- Step 3: Carry Rhaz's answer to Sir Jacob.
+- Reward: Attack 6000 xp; Strength 6000 xp; Defense 4000 xp; Steel platebody x1; Emerald Crown +100; Open Current Brotherhood +60
+
+## The Amphibinoid Prisoner
+
+- Given by: Rhaz of the Open Current
+- After: The Black Banner
+- Step 1: Unlock the three cages at the war camp south of the main road.
+- Step 2: Decide what becomes of the overseer Skarn.
+- Step 3: Tell Rhaz what you did.
+- Reward: Agility 2500 xp; Discernment 2500 xp; Vitality 5000 xp; Copper coin x900; Open Current Brotherhood +120
+
+## The Six Faces of Dominion
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Black Banner
+- Step 1: Topple the six Faces that stand across the Obsidian Marches.
+- Reward: Defense 5000 xp; Devotion 3000 xp; Contemplation 3000 xp; Hammer of the Radiant Guardian x1; Covenant of Min-Hapi +150
+
+## The Siege of Ironvale
+
+- Given by: Captain Aldric
+- After: The Black Banner
+- Step 1: Take the track to Ironvale and defeat 8 siege raiders beyond the palisade.
+- Step 2: Defeat Vrask, captain of the siege. Step off the glowing ground.
+- Step 3: Report to Captain Aldric.
+- Reward: Attack 6000 xp; Strength 6000 xp; Mining 3000 xp; Smithing 3000 xp; Silversteel longsword x1; Emerald Crown +150
+
+## The Obsidian High Priest
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Six Faces of Dominion, The Siege of Ironvale, The Amphibinoid Prisoner
+- Step 1: Defeat the Obsidian High Priest in the temple at the north-east of the Marches.
+- Step 2: Decide what to do with the splinter of the Cube.
+- Reward: Attack 8000 xp; Defense 8000 xp; Vitality 6000 xp; Sorcery 4000 xp; Bow of the Seven Stars x1; Cape of the Open March x1; Covenant of Min-Hapi +200

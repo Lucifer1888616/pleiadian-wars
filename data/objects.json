@@ -584,6 +584,14 @@
   "kind": "station",
   "book": "architect_note"
  },
+ "lectern_cube_ledger": {
+  "name": "Ledger of Extraction",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "cube_ledger"
+ },
  "road_sanctuary": {
   "name": "Road to the Emerald Sanctuary",
   "model": "waypost",
@@ -724,6 +732,171 @@
   "arrive": [
    50,
    10
+  ],
+  "require": {}
+ },
+ "face_authority": {
+  "name": "Face of Authority",
+  "model": "face",
+  "color": "#d8283a",
+  "action": "Topple",
+  "kind": "station",
+  "task": true,
+  "done": "The Face of Authority cracks and falls."
+ },
+ "face_hierarchy": {
+  "name": "Face of Hierarchy",
+  "model": "face",
+  "color": "#d8283a",
+  "action": "Topple",
+  "kind": "station",
+  "task": true,
+  "done": "The Face of Hierarchy cracks and falls."
+ },
+ "face_conquest": {
+  "name": "Face of Conquest",
+  "model": "face",
+  "color": "#d8283a",
+  "action": "Topple",
+  "kind": "station",
+  "task": true,
+  "done": "The Face of Conquest cracks and falls."
+ },
+ "face_assimilation": {
+  "name": "Face of Assimilation",
+  "model": "face",
+  "color": "#d8283a",
+  "action": "Topple",
+  "kind": "station",
+  "task": true,
+  "done": "The Face of Assimilation cracks and falls."
+ },
+ "face_sacrifice": {
+  "name": "Face of Sacrifice",
+  "model": "face",
+  "color": "#d8283a",
+  "action": "Topple",
+  "kind": "station",
+  "task": true,
+  "done": "The Face of Sacrifice cracks and falls."
+ },
+ "face_perpetuity": {
+  "name": "Face of Perpetuity",
+  "model": "face",
+  "color": "#d8283a",
+  "action": "Topple",
+  "kind": "station",
+  "task": true,
+  "done": "The Face of Perpetuity cracks and falls."
+ },
+ "cage_1": {
+  "name": "Prison cage",
+  "model": "cage",
+  "color": "#5a5048",
+  "action": "Unlock",
+  "kind": "station",
+  "task": true,
+  "done": "The lock gives. The one inside looks at the open door for a long time."
+ },
+ "cage_2": {
+  "name": "Prison cage",
+  "model": "cage",
+  "color": "#5a5048",
+  "action": "Unlock",
+  "kind": "station",
+  "task": true,
+  "done": "The lock gives. The one inside looks at the open door for a long time."
+ },
+ "cage_3": {
+  "name": "Prison cage",
+  "model": "cage",
+  "color": "#5a5048",
+  "action": "Unlock",
+  "kind": "station",
+  "task": true,
+  "done": "The lock gives. The one inside looks at the open door for a long time."
+ },
+ "road_marches": {
+  "name": "Black road to the Marches",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "marches",
+  "arrive": [
+   6,
+   34
+  ],
+  "require": {
+   "quest": "beneath_abbey"
+  }
+ },
+ "road_back_marches": {
+  "name": "Road to Aurelheim",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "aurelheim",
+  "arrive": [
+   55,
+   34
+  ],
+  "require": {}
+ },
+ "road_ironvale": {
+  "name": "Track to Ironvale",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "ironvale",
+  "arrive": [
+   20,
+   39
+  ],
+  "require": {
+   "quest": "black_banner"
+  }
+ },
+ "road_from_ironvale": {
+  "name": "Track to Aurelheim",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "aurelheim",
+  "arrive": [
+   54,
+   42
+  ],
+  "require": {}
+ },
+ "road_cube": {
+  "name": "Doors of the Black Temple",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "cube_temple",
+  "arrive": [
+   20,
+   46
+  ],
+  "require": {
+   "quest": "six_faces"
+  }
+ },
+ "road_from_cube": {
+  "name": "Doors to the Marches",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "marches",
+  "arrive": [
+   54,
+   8
   ],
   "require": {}
  }

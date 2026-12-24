@@ -165,6 +165,18 @@ My colleagues say she is a pattern that arose in the peoples, as such things do.
   
 I have tested her as I would test a mechanism. She asked me, kindly, what I would test myself with.
 
+## Ledger of Extraction
+
+*Found in the Black Temple. Read it as a warning*
+
+Fourth month. Received from the villages: forty measures. Returned to the villages: the sermon on gratitude.  
+  
+Yield of fear, adequate. Yield of hope, higher, and renewable if never wholly met.
+
+Note to the High Priest: the captives who are told they may leave and are given nowhere to go produce as well as those in chains, and need no smith.  
+  
+Recommend more doors.
+
 ## Vision at the Altar
 
 *What was seen. No one else can check it*

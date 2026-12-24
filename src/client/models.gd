@@ -576,6 +576,22 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 			b.box(Vector3(0, 0.5, 0), Vector3(0.94, 0.015, 0.3), Color("#1f8a5e"))
 			b.frustum(Vector3(-0.22, 0.5, 0), 0.1, 0.16, 0.08, 8, color)
 			b.frustum(Vector3(0.2, 0.5, 0.05), 0.09, 0.06, 0.12, 6, Color("#d8a060"))
+		"cage":
+			b.box(Vector3(0, 0.04, 0), Vector3(0.86, 0.08, 0.86), wood.darkened(0.3))
+			b.box(Vector3(0, 1.16, 0), Vector3(0.86, 0.08, 0.86), color)
+			for x in [-0.39, -0.13, 0.13, 0.39]:
+				for z in [-0.39, 0.39]:
+					b.box(Vector3(x, 0.6, z), Vector3(0.05, 1.1, 0.05), color)
+					b.box(Vector3(z, 0.6, x), Vector3(0.05, 1.1, 0.05), color)
+			b.box(Vector3(0, 0.6, 0.43), Vector3(0.14, 0.16, 0.05), Color("#d8a83a"))
+		"face":
+			b.box(Vector3(0, 0.1, 0), Vector3(0.8, 0.2, 0.8), Color("#3a3038"))
+			b.frustum(Vector3(0, 0.2, 0), 0.34, 0.26, 1.5, 4, Color("#17121c"), PI / 4.0)
+			b.box(Vector3(0, 1.3, 0.22), Vector3(0.24, 0.06, 0.04), color)
+			for x in [-0.09, 0.09]:
+				b.box(Vector3(x, 1.12, 0.23), Vector3(0.07, 0.07, 0.04), color)
+			b.box(Vector3(0, 0.86, 0.245), Vector3(0.06, 0.22, 0.03), color)
+			b.frustum(Vector3(0, 1.7, 0), 0.26, 0.0, 0.34, 4, Color("#2a1c30"), PI / 4.0)
 		"waypost":
 			for x in [-0.55, 0.55]:
 				b.box(Vector3(x, 0.75, 0), Vector3(0.18, 1.5, 0.18), wood)
@@ -689,6 +705,35 @@ static func structure(b: Builder, kind: String, at: Vector3) -> void:
 			else:
 				for i in 3:
 					b.box(at + Vector3(sin(i * 2.0) * 0.07, 1.4 + i * 0.22, 0.08), Vector3(0.36, 0.08, 0.02), Color("#f2c84a"))
+		"tent":
+			var hide := Color("#4a3430")
+			b.frustum(at, 1.6, 0.05, 1.7, 4, hide, PI / 4.0, 0.7)
+			b.box(at + Vector3(0, 1.75, 0), Vector3(0.07, 0.3, 0.07), timber)
+			b.box(at + Vector3(0, 0.45, 0.75), Vector3(0.5, 0.9, 0.05), Color("#140c10"))
+		"ruin_house":
+			var old := Color("#6a5e58")
+			b.box(at + Vector3(0, 0.1, 0), Vector3(2.9, 0.2, 2.9), old.darkened(0.3))
+			b.box(at + Vector3(-1.3, 0.8, 0), Vector3(0.25, 1.4, 2.7), old)
+			b.box(at + Vector3(-0.5, 0.55, -1.3), Vector3(1.6, 0.9, 0.25), old.darkened(0.1))
+			b.box(at + Vector3(1.3, 0.35, 0.6), Vector3(0.25, 0.5, 1.3), old)
+			b.box(at + Vector3(-1.3, 1.65, -0.9), Vector3(0.28, 0.45, 0.6), old.darkened(0.2))
+			b.box(at + Vector3(0.3, 0.3, 0.2), Vector3(1.6, 0.12, 0.14), timber.darkened(0.3))
+		"palisade":
+			for i in 3:
+				var x := -0.33 + i * 0.33
+				b.frustum(at + Vector3(x, 0, 0), 0.17, 0.15, 1.3, 6, timber.lightened(0.05 * i))
+				b.frustum(at + Vector3(x, 1.3, 0), 0.15, 0.0, 0.3, 6, timber.lightened(0.2))
+		"black_cube":
+			b.box(at + Vector3(0, 0.2, 0), Vector3(3.0, 0.4, 3.0), Color("#2a222e"))
+			# It hangs above its plinth, and nothing holds it.
+			b.box(at + Vector3(0, 2.3, 0), Vector3(2.2, 2.2, 2.2), Color("#0e0a12"))
+			for i in 6:
+				b.box(at + Vector3(-0.75 + i * 0.3, 2.3, 1.12), Vector3(0.08, 0.6 - absf(i - 2.5) * 0.12, 0.02), Color("#d8283a"))
+		"banner_black":
+			b.box(at + Vector3(0, 1.1, 0), Vector3(0.08, 2.2, 0.08), timber.darkened(0.3))
+			b.box(at + Vector3(0, 2.12, 0), Vector3(0.72, 0.06, 0.06), Color("#8a2030"))
+			b.box(at + Vector3(0, 1.58, 0.05), Vector3(0.62, 1.0, 0.03), Color("#17121c"))
+			b.box(at + Vector3(0, 1.65, 0.08), Vector3(0.28, 0.28, 0.02), Color("#c8283a"))
 		"temple":
 			# A back wall, a colonnade and a lintel: open in front, so it can be seen into.
 			var sand := Color("#e4d4a8")
@@ -766,6 +811,18 @@ static func prop(b: Builder, model: String, at: Vector3, color: Color, rng: Rand
 				var side := Vector3(-sin(a), 0, cos(a)) * 0.14 * s
 				b.tri(top + side, top - side, top + tip, color, top + Vector3(0, -1, 0))
 				b.tri(top + side, top + tip, top + Vector3(0, 0.12, 0), color.lightened(0.1), top + Vector3(0, -1, 0))
+		"dead_tree":
+			b.frustum(at, 0.16 * s, 0.05 * s, 1.2 * s, 5, color, turn)
+			for i in 3:
+				var a := turn + TAU * i / 3.0
+				var from := at + Vector3(0, (0.55 + i * 0.22) * s, 0)
+				var tip := from + Vector3(cos(a) * 0.5, 0.35, sin(a) * 0.5) * s
+				var side := Vector3(-sin(a), 0, cos(a)) * 0.05
+				b.tri(from + side, from - side, tip, color.darkened(0.1), from + Vector3(0, -1, 0))
+				b.tri(from + Vector3(0, 0.1, 0), from + side, tip, color, from + Vector3(0, -1, 0))
+		"black_spire":
+			b.frustum(at, 0.34 * s, 0.1 * s, 1.3 * s, 4, color, turn)
+			b.frustum(at + Vector3(0, 1.3 * s, 0), 0.1 * s, 0.0, 0.5 * s, 4, Color("#6a1c30"), turn)
 		"crystal_reed":
 			for i in 4:
 				var off := Vector3(rng.randf_range(-0.3, 0.3), 0, rng.randf_range(-0.3, 0.3))

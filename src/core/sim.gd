@@ -464,7 +464,10 @@ func _attack_npc(p: PlayerState, n: Dictionary) -> void:
 	if not _approach(p, n.pos, int(weapon.get("range", 1))) or p.cooldown > 0 or not _swing(p):
 		return
 	var def: Dictionary = DB.table("npcs")[n.type]
-	var dmg := mini(_damage(p, int(def.defence), int(def.get("armour", 0)), def.style, def.get("weak", "")), n.hp)
+	var dealt := _damage(p, int(def.defence), int(def.get("armour", 0)), def.style, def.get("weak", ""))
+	if n.get("ward", "") == weapon.style:
+		dealt = int(dealt * 0.2)
+	var dmg := mini(dealt, n.hp)
 	n.hp -= dmg
 	_hit_event(p.map_id, n.pos, dmg, p.pos, weapon.style)
 	_combat_xp(p, dmg)
@@ -528,6 +531,8 @@ func _kill_npc(p: PlayerState, n: Dictionary) -> void:
 			other.events.append({"t": "fall", "x": n.pos.x, "y": n.pos.y})
 	n.alive = false
 	n.target = 0
+	n.erase("ward")
+	n.erase("ward_turn")
 	n.respawn_at = tick_count + int(def.respawn)
 	p.action = {}
 	for drop in def.drops:
@@ -565,6 +570,8 @@ func _tick_npc(n: Dictionary) -> void:
 		n.target = 0
 		target = null
 		n.hp = int(def.hp)
+		n.erase("ward")
+		n.erase("ward_turn")
 	if target == null and int(def.aggro) > 0:
 		for p in players.values():
 			if p.map_id == n.map and p.active != "unbowed" and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \
@@ -583,6 +590,8 @@ func _tick_npc(n: Dictionary) -> void:
 				n.pos = to
 				n.steps.append(to)
 		return
+	if def.has("wards") and tick_count >= n.get("next_ward", 0):
+		_raise_ward(n, def)
 	if def.has("slam") and tick_count >= n.get("next_slam", 0):
 		_slam(n, def.slam, target)
 	var reach := int(def.range)
@@ -609,6 +618,17 @@ func _tick_npc(n: Dictionary) -> void:
 		target.action = {"kind": "npc", "id": n.id, "verb": "attack", "wait": 0}
 	if target.hp <= 0:
 		_die(target)
+
+## A boss turns aside one style at a time; its styles come round in order.
+func _raise_ward(n: Dictionary, def: Dictionary) -> void:
+	var styles: Array = def.wards.styles
+	var turn: int = n.get("ward_turn", 0)
+	n.ward = styles[turn % styles.size()]
+	n.ward_turn = turn + 1
+	n.next_ward = tick_count + int(def.wards.every)
+	for p in players.values():
+		if p.map_id == n.map:
+			p.message("%s raises a ward against %s." % [def.name, n.ward])
 
 ## Marks the tiles under and around the target; they erupt a few ticks later.
 func _slam(n: Dictionary, slam: Dictionary, target: PlayerState) -> void:
@@ -724,6 +744,15 @@ func _use_object(p: PlayerState, obj: Dictionary) -> void:
 		p.ui = {"type": "craft", "station": obj.type}
 	elif def.has("dest"):
 		_use_gate(p, def)
+	elif def.get("task", false):
+		if p.marks.has(obj.type):
+			p.message("That is already done.")
+		else:
+			p.action.wait += 1
+			if p.action.wait < STUDY_EVERY:
+				return
+			p.marks[obj.type] = "done"
+			p.message(def.done)
 	elif def.has("principle"):
 		if p.action.wait == 0:
 			p.message("You meditate on %s." % def.principle)
@@ -1307,7 +1336,7 @@ func snapshot(id: int) -> Dictionary:
 				"active": other.active, "species": other.species, "doing": _doing(other), "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
 	for n in npcs.values():
 		if n.map == p.map_id and n.alive:
-			s.npcs.append({"id": n.id, "type": n.type, "pos": n.pos, "steps": n.steps, "hp": n.hp})
+			s.npcs.append({"id": n.id, "type": n.type, "pos": n.pos, "steps": n.steps, "hp": n.hp, "ward": n.get("ward", "")})
 	for obj in maps[p.map_id].objects:
 		if depleted.has("%s:%d" % [p.map_id, obj.id]):
 			s.depleted.append(obj.id)

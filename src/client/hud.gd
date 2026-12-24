@@ -537,7 +537,7 @@ func _refresh_tab() -> void:
 									have += held[1]
 							text += "\n%s: %d/%d" % [DB.item(item).name, mini(have, stage.bring[item]), stage.bring[item]]
 						if stage.has("visit"):
-							text += "\nSat at %d of %d" % [stage.visit.filter(func(m): return you.marks.has(m)).size(), stage.visit.size()]
+							text += "\nDone %d of %d" % [stage.visit.filter(func(m): return you.marks.has(m)).size(), stage.visit.size()]
 						for book in stage.get("read", []):
 							text += "\n%s %s" % ["[x]" if you.lore.has(book) else "[ ]", DB.table("books")[book].title]
 				_tab_box.add_child(_label(q.name, color, 200))
@@ -757,6 +757,8 @@ func _draw() -> void:
 		else:
 			var def: Dictionary = DB.table("npcs")[d.type]
 			max_hp = int(def.hp) if def.hostile else 0
+			if d.get("ward", "") != "":
+				_text(at + Vector2(0, -4), "Warded against %s" % d.ward, Color("#ff9a3a"), 14)
 			# Enemy names and levels show on hover, as in the old style.
 			if not def.hostile:
 				_text(at, def.name, Color("#ffff70"), 11)

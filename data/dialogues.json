@@ -721,6 +721,44 @@
     "node": "arm_liberation_1"
    },
    {
+    "if": {
+     "quest": "six_faces",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "six_faces_0"
+   },
+   {
+    "if": {
+     "quest": "six_faces",
+     "stage": 0
+    },
+    "node": "six_faces_0_wait"
+   },
+   {
+    "if": {
+     "quest": "high_priest",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "high_priest_0"
+   },
+   {
+    "if": {
+     "quest": "high_priest",
+     "stage": 0
+    },
+    "node": "high_priest_0_wait"
+   },
+   {
+    "if": {
+     "quest": "high_priest",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "high_priest_1"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -1013,6 +1051,182 @@
      }
     ]
    },
+   "six_faces_0": {
+    "text": "Six down. And which of the six did you feel the pull of, as you broke it?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "six_faces"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "six_faces_0_wait": {
+    "text": "They stand apart from one another, north, centre and south.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_six_faces": {
+    "text": "Six standing stones hold the legion's oaths: Authority, Hierarchy, Conquest, Assimilation, Sacrifice, Perpetuity. Break them. It will not break the habit in anyone. It will let them begin.",
+    "options": [
+     {
+      "text": "I'll bring them down.",
+      "do": [
+       [
+        "start_quest",
+        "six_faces"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "high_priest_0": {
+    "text": "He is dead, and the splinter is in your hand. It would answer to you. What will you do with it?",
+    "options": [
+     {
+      "text": "I have decided.",
+      "do": [
+       [
+        "advance",
+        "high_priest"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "high_priest_0_wait": {
+    "text": "Arrows answer sorcery. When his ward turns against your weapon, change it, or wait.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "high_priest_1_break": {
+    "text": "It breaks more easily than it had led anyone to expect.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "high_priest_1_seal": {
+    "text": "A thing watched by two crowns and a doubtful prophet. It may hold. Nothing holds for ever.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "high_priest_1_keep": {
+    "text": "I will not take it from you by force; that would be its way. I will ask you again, often.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "high_priest_1": {
+    "text": "What becomes of it?",
+    "options": [
+     {
+      "text": "Break it here.",
+      "goto": "high_priest_1_break",
+      "do": [
+       [
+        "mark",
+        "high_priest",
+        "break"
+       ],
+       [
+        "rep",
+        "covenant",
+        80
+       ],
+       [
+        "advance",
+        "high_priest"
+       ]
+      ]
+     },
+     {
+      "text": "Seal it where all three of you can see it.",
+      "goto": "high_priest_1_seal",
+      "do": [
+       [
+        "mark",
+        "high_priest",
+        "seal"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        60
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        60
+       ],
+       [
+        "advance",
+        "high_priest"
+       ]
+      ]
+     },
+     {
+      "text": "Keep it, to use against them.",
+      "goto": "high_priest_1_keep",
+      "do": [
+       [
+        "mark",
+        "high_priest",
+        "keep"
+       ],
+       [
+        "advance",
+        "high_priest"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_high_priest": {
+    "text": "With the Faces down, the temple doors have no oath to hold them. Their priest keeps a splinter of the Cube. He will ward himself against one way of fighting, then another. Be patient, or carry more than one.",
+    "options": [
+     {
+      "text": "I'll end it.",
+      "do": [
+       [
+        "start_quest",
+        "high_priest"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "It did. That should frighten us more than if it had failed.",
     "options": [
@@ -1205,6 +1419,46 @@
       }
      },
      {
+      "text": "About: The Six Faces of Dominion",
+      "goto": "offer_six_faces",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces",
+         "stage": "new"
+        },
+        {
+         "quest": "black_banner",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Obsidian High Priest",
+      "goto": "offer_high_priest",
+      "if": {
+       "all": [
+        {
+         "quest": "high_priest",
+         "stage": "new"
+        },
+        {
+         "quest": "six_faces",
+         "stage": "done"
+        },
+        {
+         "quest": "ironvale",
+         "stage": "done"
+        },
+        {
+         "quest": "captives",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
       "text": "The order worked on Vesh. Instantly.",
       "goto": "topic_0",
       "if": {
@@ -1287,6 +1541,14 @@
      "ready": true
     },
     "node": "arm_courage_1"
+   },
+   {
+    "if": {
+     "quest": "black_banner",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "black_banner_2"
    },
    {
     "node": "hello"
@@ -1466,6 +1728,40 @@
      }
     ]
    },
+   "black_banner_2": {
+    "text": "'Not as his servants.' Good. I have enough of those. Ironvale is the next thing they will want.",
+    "options": [
+     {
+      "text": "Understood.",
+      "do": [
+       [
+        "advance",
+        "black_banner"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_black_banner": {
+    "text": "The banner you broke under the abbey flies again in the east, over a whole march. An amphibinoid named Rhaz says the legion's own people are fighting it. Find out.",
+    "options": [
+     {
+      "text": "I'll go east.",
+      "do": [
+       [
+        "start_quest",
+        "black_banner"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "My daughter was sick and I prayed. She lived. Ilan would say I cannot know why. He may be right. I still owe.",
     "options": [
@@ -1516,6 +1812,22 @@
         },
         {
          "quest": "emerald_king",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Black Banner",
+      "goto": "offer_black_banner",
+      "if": {
+       "all": [
+        {
+         "quest": "black_banner",
+         "stage": "new"
+        },
+        {
+         "quest": "beneath_abbey",
          "stage": "done"
         }
        ]
@@ -1894,6 +2206,14 @@
     "node": "arm_courage_0_wait"
    },
    {
+    "if": {
+     "quest": "ironvale",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "ironvale_2"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -1957,6 +2277,40 @@
      }
     ]
    },
+   "ironvale_2": {
+    "text": "Ironvale stands. Owain says the Lady did it; Bren says it was you. I say eat something.",
+    "options": [
+     {
+      "text": "Gladly.",
+      "do": [
+       [
+        "advance",
+        "ironvale"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_ironvale": {
+    "text": "Ironvale is surrounded. My knights can hold the palisade or go out, not both. Go out.",
+    "options": [
+     {
+      "text": "I'll break the siege.",
+      "do": [
+       [
+        "start_quest",
+        "ironvale"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "The Crown arms those who stand for it.",
     "options": [
@@ -1975,6 +2329,22 @@
         },
         {
          "quest": "covenant",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Siege of Ironvale",
+      "goto": "offer_ironvale",
+      "if": {
+       "all": [
+        {
+         "quest": "ironvale",
+         "stage": "new"
+        },
+        {
+         "quest": "black_banner",
          "stage": "done"
         }
        ]
@@ -2347,6 +2717,458 @@
         "keeper_ysolde"
        ]
       ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "captain_rhaz": {
+  "entry": [
+   {
+    "if": {
+     "quest": "black_banner",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "black_banner_0"
+   },
+   {
+    "if": {
+     "quest": "black_banner",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "black_banner_1"
+   },
+   {
+    "if": {
+     "quest": "black_banner",
+     "stage": 1
+    },
+    "node": "black_banner_1_wait"
+   },
+   {
+    "if": {
+     "quest": "captives",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "captives_2"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "black_banner_0": {
+    "text": "A crown's messenger. You expect me to be grateful? Make a dent in them first. Then we will talk as equals.",
+    "options": [
+     {
+      "text": "How large a dent?",
+      "do": [
+       [
+        "advance",
+        "black_banner"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "black_banner_1": {
+    "text": "Good. Tell your king the Current will hold the eastern bank, as allies and not as his servants.",
+    "options": [
+     {
+      "text": "I'll tell him.",
+      "do": [
+       [
+        "advance",
+        "black_banner"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "black_banner_1_wait": {
+    "text": "Stab between the plates. Do not let two of them see you at once.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "captives_2": {
+    "text": "Whatever you chose, you chose it looking at him. We stopped doing that. Some of us will start again.",
+    "options": [
+     {
+      "text": "I hope so.",
+      "do": [
+       [
+        "advance",
+        "captives"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_captives": {
+    "text": "Three of ours are caged at the war camp, and the overseer who caged them is tied to a post there. My fighters want him dead. I want someone who is not us to decide.",
+    "options": [
+     {
+      "text": "I'll see to it.",
+      "do": [
+       [
+        "start_quest",
+        "captives"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Because they are my own. I was Sacrifice's man; I fed others to it. The books your prophet likes call the enemy a conditioned individual. So was I.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "He walked off. Perhaps he returns with spears. Perhaps not. A mercy you can be sure of is a trade.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Speak. I have water to watch.",
+    "options": [
+     {
+      "text": "About: The Amphibinoid Prisoner",
+      "goto": "offer_captives",
+      "if": {
+       "all": [
+        {
+         "quest": "captives",
+         "stage": "new"
+        },
+        {
+         "quest": "black_banner",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Why fight your own?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "You still have the overseer in mind.",
+      "goto": "topic_1",
+      "if": {
+       "mark": [
+        "captives",
+        "release"
+       ]
+      }
+     },
+     {
+      "text": "What can the Brotherhood spare?",
+      "do": [
+       [
+        "shop",
+        "captain_rhaz"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "overseer_skarn": {
+  "entry": [
+   {
+    "if": {
+     "quest": "captives",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "captives_0"
+   },
+   {
+    "if": {
+     "quest": "captives",
+     "stage": 0
+    },
+    "node": "captives_0_wait"
+   },
+   {
+    "if": {
+     "quest": "captives",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "captives_1"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "captives_0": {
+    "text": "You opened them. Now you stand over me. In the legion, this part is short.",
+    "options": [
+     {
+      "text": "It need not be.",
+      "do": [
+       [
+        "advance",
+        "captives"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "captives_0_wait": {
+    "text": "Three cages, among the tents.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "captives_1_release": {
+    "text": "He does not thank you. At the edge of the camp he stops, and looks back a long while, and goes.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "captives_1_judge": {
+    "text": "'Law.' He tastes the word. 'Where one is permitted to answer?' Where one is permitted to answer.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "captives_1_current": {
+    "text": "'Yes,' he says, 'that is how it is done.' That seems to comfort him, and it should trouble you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "captives_1": {
+    "text": "He waits. 'Well?'",
+    "options": [
+     {
+      "text": "Cut him loose. Let him walk.",
+      "goto": "captives_1_release",
+      "do": [
+       [
+        "mark",
+        "captives",
+        "release"
+       ],
+       [
+        "advance",
+        "captives"
+       ]
+      ]
+     },
+     {
+      "text": "Hold him for judgement under both crowns' law.",
+      "goto": "captives_1_judge",
+      "do": [
+       [
+        "mark",
+        "captives",
+        "judge"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        60
+       ],
+       [
+        "advance",
+        "captives"
+       ]
+      ]
+     },
+     {
+      "text": "Give him to Rhaz's fighters.",
+      "goto": "captives_1_current",
+      "do": [
+       [
+        "mark",
+        "captives",
+        "current"
+       ],
+       [
+        "rep",
+        "open_current",
+        40
+       ],
+       [
+        "advance",
+        "captives"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Are you here to give the order?",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "miner_wat": {
+  "entry": [
+   {
+    "if": {
+     "quest": "ironvale",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "ironvale_0"
+   },
+   {
+    "if": {
+     "quest": "ironvale",
+     "stage": 0
+    },
+    "node": "ironvale_0_wait"
+   },
+   {
+    "if": {
+     "quest": "ironvale",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "ironvale_1"
+   },
+   {
+    "if": {
+     "quest": "ironvale",
+     "stage": 1
+    },
+    "node": "ironvale_1_wait"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "ironvale_0": {
+    "text": "Eight fewer. But their captain is still up there, and they will not leave while he stands.",
+    "options": [
+     {
+      "text": "Then he falls.",
+      "do": [
+       [
+        "advance",
+        "ironvale"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "ironvale_0_wait": {
+    "text": "Through the gap and north. The spring by the houses will mend you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "ironvale_1": {
+    "text": "They're running. My boy's down the shaft still; he'll come up to daylight. Tell Aldric.",
+    "options": [
+     {
+      "text": "I will.",
+      "do": [
+       [
+        "advance",
+        "ironvale"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "ironvale_1_wait": {
+    "text": "At the far north, between the banners.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "They want the iron. Men under a banner like that always want iron.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Mind the shafts.",
+    "options": [
+     {
+      "text": "How goes it here?",
+      "goto": "topic_0"
      },
      {
       "text": "Farewell."
