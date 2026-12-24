@@ -1072,7 +1072,9 @@ func _step_objectives(dt: float) -> void:
 			integrity = minf(100.0, integrity + 40.0)
 			stats.score += 800
 			sfx("terminal")
-			emit("msg", "%s  %d/%d" % [mission.get("terminal_name", "WARD RESTORED"), terminals_on(), terminals.size()])
+			var titles: Array = mission.get("terminal_titles", [])
+			var title: String = titles[i] if i < titles.size() else mission.get("terminal_name", "WARD RESTORED")
+			emit("msg", "%s  %d/%d" % [title, terminals_on(), terminals.size()])
 	for r in relics:
 		if r.taken:
 			continue

@@ -696,6 +696,8 @@ M[22] = dict(
         ["moshe", "It had six arms, and every one was reaching to take."],
         ["minhapi", "Some who prayed to it were comforted. Do not mock them."],
         ["moshe", "I will stay until each has heard the difference."],
+        ["sean", "I have served you all this while, Lady, and I still cannot say what you are."],
+        ["minhapi", "Then do not say it, if that is where honesty leaves you. I ask no one for a definition."],
     ])
 
 M[23] = dict(
@@ -798,6 +800,8 @@ M[26] = dict(
     crates=[[420, 0], [900, 0], [1380, 0], [1960, 0], [2440, 0]],
     terminals=[[420, 1], [860, 1], [1180, 0], [1380, 1], [1840, 1], [2280, 1], [2720, 1]],
     terminal_name="TRIAL COMPLETE", terminal_short="TRIALS", require={"terminals": 7},
+    terminal_titles=["TRIAL OF WISDOM", "TRIAL OF SOVEREIGNTY", "TRIAL OF COMPASSION", "TRIAL OF DISCERNMENT",
+                     "TRIAL OF COURAGE", "TRIAL OF REGENERATION", "TRIAL OF LIBERATION"],
     gate_text="MEET THE GUARDIAN",
     hazards=[H("laser", 0, 1100, 1.0, 2.0), H("vent", 0, 1700, 1.0, 2.0, 0.6), H("laser", 0, 2460, 1.0, 2.0, 1.2)],
     enemies=E("legionnaire", 0, 560, 1000, 2100) + E("drone", 0, 780, 1600, 2520) + E("acolyte", 0, 1320, 2340)
@@ -807,7 +811,7 @@ M[26] = dict(
     optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
     briefing=[
         ["minhapi", "Before the last road, walk the seven stations of my house."],
-        ["minhapi", "Clarity, restraint, courage, compassion, truthfulness, patience, release. I do not ask you to be flawless."],
+        ["minhapi", "Wisdom, Sovereignty, Compassion, Discernment, Courage, Regeneration, Liberation. I do not ask you to be flawless."],
         ["sean", "And the guardian at the end?"],
         ["minhapi", "A ceremonial construct. It will not kill you. It will be quite thorough."],
     ],
@@ -912,6 +916,7 @@ M[29] = dict(
         ["nekhar", "Unlimited power. Every inhabited world, bowing to Min-Hapi. No doubt. No apostasy. No loss. Forever."],
         ["moshe", "You would make her what you are."],
         ["nekhar", "I would make her permanent."],
+        ["moshe", "She has never claimed to be first, or to be everything. A god need not be either."],
         ["moshe", "I was commissioned to open what was closed. Compulsory submission is one more locked door. No."],
         ["nekhar", "Then you will be preserved without your consent."],
     ],

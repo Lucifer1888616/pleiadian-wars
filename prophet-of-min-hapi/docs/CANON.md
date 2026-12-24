@@ -58,13 +58,20 @@ None of the following appears in the three volumes.
   seven arms (three pairs and one ceremonial), long black hair, golden eyes,
   black eyeliner, Atef crown, white linen, Wesekh collar.
 
-## Sources not used while building
+## Review against *Kingdoms of Min-Hapi*
 
-The *Monad–Logos Framework*, *Anātmanic Divine Regression* and separate
-Min-Hapiism texts were not available while this game was written. Where the
-volumes summarise the Framework, the volumes were used.
+The campaign's story text was reviewed against `docs/MIN_HAPI_THEOLOGY.md`,
+`MONAD_LOGOS_FRAMEWORK.md`, `ANATMANIC_DIVINE_REGRESSION.md`,
+`CANON_REGISTRY.md`, `CHARACTER_DATABASE.md`, `RELIGIOUS_SYSTEM.md`,
+`COSMOLOGY.md`, `WORLD_LORE.md`, `ART_DIRECTION.md` and `SACRED_TEXTS.md` in the
+repository root (as of commit 236eaaa). Those are summaries; the books of the
+Framework themselves were not available.
 
-The repository root has since gained `docs/MIN_HAPI_THEOLOGY.md`,
-`docs/MONAD_LOGOS_FRAMEWORK.md`, `docs/ANATMANIC_DIVINE_REGRESSION.md` and its
-own `docs/CANON_REGISTRY.md` for *Kingdoms of Min-Hapi*. This game has not yet
-been reviewed against them.
+The two games differ here and are not reconciled:
+
+| Point | Kingdoms of Min-Hapi | This game (from its brief) |
+| --- | --- | --- |
+| Sir Jacob | King of Aurelheim, the Emerald Crown | Knight and disciple |
+| Master Sean | King of Nefershal, the Sapphire Crown | Master of resonance |
+| Moshe Reed's look | Robes, hood, amulet and staff | Tactical uniform and armour |
+| Setting | Amenthara, after the fall of Samael | The wider galaxy, during the Great Galactic War |

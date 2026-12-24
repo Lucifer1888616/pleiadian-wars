@@ -152,6 +152,15 @@
  "require": {
   "terminals": 7
  },
+ "terminal_titles": [
+  "TRIAL OF WISDOM",
+  "TRIAL OF SOVEREIGNTY",
+  "TRIAL OF COMPASSION",
+  "TRIAL OF DISCERNMENT",
+  "TRIAL OF COURAGE",
+  "TRIAL OF REGENERATION",
+  "TRIAL OF LIBERATION"
+ ],
  "gate_text": "MEET THE GUARDIAN",
  "hazards": [
   {
@@ -251,7 +260,7 @@
   ],
   [
    "minhapi",
-   "Clarity, restraint, courage, compassion, truthfulness, patience, release. I do not ask you to be flawless."
+   "Wisdom, Sovereignty, Compassion, Discernment, Courage, Regeneration, Liberation. I do not ask you to be flawless."
   ],
   [
    "sean",
