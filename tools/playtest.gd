@@ -243,12 +243,21 @@ func recover() -> void:
 
 func kill(type: String, count: Callable) -> void:
 	travel(home_of(type))
+	# SAVES=<folder> keeps the character as it stands before each fight,
+	# for tools/duel.gd.
+	var folder := OS.get_environment("SAVES")
+	var keep := "%s/%s__%s.json" % [folder, goal, type]
+	if folder != "" and not FileAccess.file_exists(keep):
+		dress()
+		var file := FileAccess.open(keep, FileAccess.WRITE)
+		file.store_string(JSON.stringify(p.to_save()))
 	until(func():
 		recover()
 		if p.map_id != ("world" if areas().has(home_of(type)) else home_of(type)):
 			travel(home_of(type))
-		if p.count(FOOD) + p.count("bread") == 0:
-			stock_food(10)
+		# Head back before the pack is quite empty, as anyone would.
+		if p.count(FOOD) + p.count("bread") <= 2 and p.hp < p.level("vitality") * 3 / 4:
+			stock_food(12)
 			travel(home_of(type))
 		dress()
 		# Step off glowing ground.

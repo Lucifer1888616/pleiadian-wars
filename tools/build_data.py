@@ -515,41 +515,41 @@ foe("cultist_scout", "Obsidian scout", "cultist", 7, 16, 6, 4, 2, "melee", [coin
 foe("dire_wolf", "Dire wolf", "wolf", 14, 30, 13, 10, 4, "melee", [drop("hide", 1), drop("bone", 0.6), drop("raw_venison", 0.4)], aggro=3, colors={"skin": "#6a6a72"})
 foe("scarab", "Giant scarab", "scarab", 16, 26, 14, 24, 4, "melee", [coins(0.8, 10, 40), drop("resonance_crystal", 0.25), drop("relic", 0.08)], aggro=3, colors={"skin": "#1f6a6a"}, weak="crush")
 foe("skeleton", "Restless skeleton", "skeleton", 12, 22, 11, 8, 3, "melee", [coins(1, 5, 30), drop("bone", 1), drop("iron_mace", 0.04), drop("arrows", 0.3, 6, 16)], aggro=3, respawn=40, colors={"skin": "#e0d8c0", "cloth": "#4a4440"}, weak="crush")
-foe("obsidian_cultist", "Obsidian cultist", "cultist", 18, 32, 17, 12, 4, "sorcery", [coins(1, 20, 60), drop("sigil_stone", 0.7, 6, 20), drop("obsidian_legion_head", 0.03)], aggro=3, respawn=45, colors={"skin": "#7a6a60", "cloth": "#3a1020"}, weak="slash")
-foe("black_knight", "The Black Knight of the Marches", "knight", 28, 95, 24, 20, 6, "melee",
+foe("obsidian_cultist", "Obsidian cultist", "cultist", 18, 32, 22, 12, 5, "sorcery", [coins(1, 20, 60), drop("sigil_stone", 0.7, 6, 20), drop("obsidian_legion_head", 0.03)], aggro=3, respawn=45, colors={"skin": "#7a6a60", "cloth": "#3a1020"}, weak="slash")
+foe("black_knight", "The Black Knight of the Marches", "knight", 28, 75, 24, 20, 5, "melee",
     [drop("knight_crest", 1), drop("obsidian_dominion", 1), coins(1, 200, 400), drop("cooked_sturgeon", 1, 2, 4)],
     aggro=4, respawn=120, colors={"skin": "#2a2028", "cloth": "#1a1218"}, scale=1.55, boss=True, weak="crush",
-    slam={"every": 10, "delay": 3, "damage": 11}, wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "legs": "obsidian_legion_legs", "weapon": "obsidian_dominion", "cape": "sapphire_cape"})
+    slam={"every": 10, "delay": 3, "damage": 6}, wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "legs": "obsidian_legion_legs", "weapon": "obsidian_dominion", "cape": "sapphire_cape"})
 
 OB = dict(skin="#4a5a3a", cloth="#1d171f")
-foe("obsidian_legionary", "Obsidian legionary", "amphibinoid", 22, 34, 20, 14, 4, "melee", [coins(1, 20, 70), drop("obsidian_legion_legs", 0.03), drop("steel_longsword", 0.03)],
+foe("obsidian_legionary", "Obsidian legionary", "amphibinoid", 22, 34, 25, 14, 6, "melee", [coins(1, 20, 70), drop("obsidian_legion_legs", 0.03), drop("steel_longsword", 0.03)],
     aggro=3, respawn=35, colors=OB, wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "weapon": "iron_scimitar"}, weak="stab")
-foe("legion_archer", "Legion archer", "amphibinoid", 24, 30, 22, 12, 4, "archery", [coins(1, 20, 80), drop("arrows", 0.8, 10, 30), drop("obsidian_legion_head", 0.03)],
+foe("legion_archer", "Legion archer", "amphibinoid", 24, 30, 27, 12, 6, "archery", [coins(1, 20, 80), drop("arrows", 0.8, 10, 30), drop("obsidian_legion_head", 0.03)],
     aggro=3, respawn=35, colors=OB, wears={"body": "obsidian_legion_body", "weapon": "ash_shortbow"})
-foe("black_priest", "Priest of the Cube", "cultist", 26, 34, 24, 14, 5, "sorcery", [coins(1, 30, 90), drop("sigil_stone", 0.7, 8, 24), drop("healing_draught", 0.25)],
+foe("black_priest", "Priest of the Cube", "cultist", 26, 34, 29, 14, 7, "sorcery", [coins(1, 30, 90), drop("sigil_stone", 0.7, 8, 24), drop("healing_draught", 0.25)],
     aggro=3, respawn=45, colors={"skin": "#8a7a6a", "cloth": "#2a0c14"}, weak="slash")
-foe("corrupted_knight", "Corrupted knight", "knight", 30, 50, 26, 22, 5, "melee", [coins(1, 40, 120), drop("obsidian_legion_body", 0.04), drop("silversteel_bar", 0.12), drop("cooked_sturgeon", 0.3)],
+foe("corrupted_knight", "Corrupted knight", "knight", 30, 50, 32, 22, 8, "melee", [coins(1, 40, 120), drop("obsidian_legion_body", 0.04), drop("silversteel_bar", 0.12), drop("cooked_sturgeon", 0.3)],
     aggro=3, respawn=50, colors={"skin": "#6a5a60", "cloth": "#1d171f"}, wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "legs": "obsidian_legion_legs", "weapon": "steel_longsword"}, weak="crush")
-foe("raider", "Siege raider", "amphibinoid", 22, 32, 20, 12, 4, "melee", [coins(1, 20, 60), drop("cooked_trout", 0.5), drop("iron_bar", 0.2)],
+foe("raider", "Siege raider", "amphibinoid", 22, 32, 25, 12, 6, "melee", [coins(1, 20, 60), drop("cooked_trout", 0.5), drop("iron_bar", 0.2)],
     aggro=3, respawn=30, colors={"skin": "#6a5a3c", "cloth": "#3a1418"}, wears={"weapon": "iron_battleaxe"}, weak="stab")
 foe("siege_captain", "Vrask, captain of the siege", "amphibinoid", 34, 90, 28, 20, 6, "melee", [coins(1, 200, 400), drop("cooked_sturgeon", 1, 2, 3)],
     aggro=3, respawn=120, colors=OB, scale=1.35, boss=True, wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "legs": "obsidian_legion_legs", "weapon": "steel_warhammer", "cape": "sapphire_cape"},
-    slam={"every": 11, "delay": 3, "damage": 9})
-foe("high_priest", "The Obsidian High Priest", "cultist", 42, 150, 32, 24, 6, "sorcery", [coins(1, 500, 900), drop("sigil_stone", 1, 60, 120), drop("cooked_sturgeon", 1, 3, 5)],
+    slam={"every": 11, "delay": 3, "damage": 11})
+foe("high_priest", "The Obsidian High Priest", "cultist", 42, 132, 32, 24, 6, "sorcery", [coins(1, 500, 900), drop("sigil_stone", 1, 60, 120), drop("cooked_sturgeon", 1, 3, 5)],
     aggro=4, respawn=150, colors={"skin": "#a89880", "cloth": "#4a0c18"}, scale=1.6, boss=True, weak="stab",
-    wears={"weapon": "staff_seven_mysteries", "neck": "seven_amulet"}, slam={"every": 10, "delay": 3, "damage": 11},
+    wears={"weapon": "staff_seven_mysteries", "neck": "seven_amulet"}, slam={"every": 10, "delay": 3, "damage": 9},
     wards={"every": 14, "styles": ["melee", "archery", "sorcery"]})
 
-foe("pale_wraith", "Unremembered wraith", "wraith", 32, 44, 27, 18, 5, "sorcery", [coins(1, 40, 110), drop("sigil_stone", 0.6, 10, 30), drop("healing_draught", 0.25), drop("cooked_sturgeon", 0.2)],
+foe("pale_wraith", "Unremembered wraith", "wraith", 32, 44, 36, 18, 9, "sorcery", [coins(1, 40, 110), drop("sigil_stone", 0.6, 10, 30), drop("healing_draught", 0.25), drop("cooked_sturgeon", 0.2)],
     aggro=3, respawn=40, colors={"skin": "#dbe4ee", "cloth": "#8c9ab0"}, weak="slash")
-foe("rime_troll", "Rime troll", "troll", 38, 74, 29, 22, 6, "melee", [coins(1, 60, 160), drop("bone", 1), drop("cooked_sturgeon", 0.5), drop("mithralite_bar", 0.08)],
+foe("rime_troll", "Rime troll", "troll", 38, 84, 37, 22, 10, "melee", [coins(1, 60, 160), drop("bone", 1), drop("cooked_sturgeon", 0.5), drop("mithralite_bar", 0.08)],
     aggro=3, respawn=45, colors={"skin": "#93a8b8", "cloth": "#4c4a52"}, weak="stab", scale=1.15)
-foe("architect_sentinel", "Architect sentinel", "sentinel", 40, 66, 31, 28, 6, "archery", [coins(1, 60, 180), drop("resonance_crystal", 0.5, 1, 3), drop("arrows", 0.6, 15, 40),
+foe("architect_sentinel", "Architect sentinel", "sentinel", 40, 66, 41, 28, 11, "archery", [coins(1, 60, 180), drop("resonance_crystal", 0.5, 1, 3), drop("arrows", 0.6, 15, 40),
     drop("mantid_chitin_head", 0.04), drop("mantid_chitin_legs", 0.04), drop("mantid_chitin_body", 0.025)],
     aggro=3, respawn=50, colors={"skin": "#cfd8b0", "cloth": "#6fae8a"}, weak="crush")
-foe("gate_warden", "The Warden of the Last Gate", "sentinel", 46, 160, 31, 25, 6, "melee", [coins(1, 800, 1400), drop("cooked_sturgeon", 1, 3, 5), drop("mantid_chitin_head", 0.5), drop("mantid_chitin_legs", 0.5)],
+foe("gate_warden", "The Warden of the Last Gate", "sentinel", 46, 190, 38, 25, 9, "melee", [coins(1, 800, 1400), drop("cooked_sturgeon", 1, 3, 5), drop("mantid_chitin_head", 0.5), drop("mantid_chitin_legs", 0.5)],
     aggro=4, respawn=150, colors={"skin": "#e8ecd8", "cloth": "#3f8a9a"}, scale=1.75, boss=True, weak="crush",
-    slam={"every": 11, "delay": 3, "damage": 9}, wards={"every": 16, "styles": ["sorcery", "melee", "archery"]})
+    slam={"every": 11, "delay": 3, "damage": 13}, wards={"every": 16, "styles": ["sorcery", "melee", "archery"]})
 
 foe("cow", "Cow", "cow", 2, 8, 1, 1, 1, "melee", [drop("raw_beef", 1), drop("hide", 1), drop("bone", 1)], colors={"skin": "#8a5a3a"})
 foe("sheep", "Sheep", "sheep", 1, 7, 1, 1, 1, "melee", [drop("wool", 1), drop("bone", 1)], colors={"skin": "#ece6d8"})

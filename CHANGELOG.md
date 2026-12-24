@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12: Difficulty
+
+- The Black Knight can now be beaten by someone who has not learned to step off
+  the red tiles (about half the time with a full pack, from almost never).
+- Bosses grow harsher in order; the Warden of the Last Gate is no longer the
+  easiest. Late creatures hit harder and cost some food.
+- `tools/duel.gd` measures each fight. Protocol 15.
+
 ## 0.11: Faction stories
 
 - Each of the twelve factions has a story in two chapters, told at Friend and

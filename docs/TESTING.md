@@ -12,7 +12,7 @@ then builds for Linux, Windows and macOS.
 godot --headless --path . -s res://tools/playtest.gd -- 1
 ```
 
-A scripted newcomer plays all twenty-six quests from a fresh character; the number is
+A scripted newcomer plays all twenty-nine main quests from a fresh character; the number is
 the random seed. Add `reed` to play *The Prophet's Road* instead. Set `DEATHS=1` to list where it died. Run it on several seeds
 after any balance change.
 
@@ -25,3 +25,27 @@ rendering.
 
 Windows and macOS builds, real graphics hardware, old computers, play over the
 internet, and play by a person.
+
+## Balance
+
+`tools/playtest.gd` keeps each character as it stands before a fight when
+`SAVES` names a folder. `tools/duel.gd` then fights that enemy 60 times:
+
+```bash
+SAVES=/tmp/fights godot --headless --path . -s res://tools/playtest.gd -- 1
+godot --headless --path . -s res://tools/duel.gd -- /tmp/fights
+```
+
+"plain" eats at half health and stands still; "nimble" also steps off the red
+tiles at once, which a person will not always manage. Both pack 12 fish.
+
+| Boss | Plain | Nimble |
+| --- | --- | --- |
+| The Black Knight | 48% | 100% |
+| Siege captain Vrask | 46% | 100% |
+| Obsidian High Priest | 33% | 100% |
+| Warden of the Last Gate | 20% | 100% |
+
+Measured from three characters at the levels the story leaves them. Ordinary
+creatures are meant to be won every time, at a cost of up to about three fish.
+

@@ -211,9 +211,9 @@
   "look": "cultist",
   "level": 18,
   "hp": 32,
-  "attack": 17,
+  "attack": 22,
   "defence": 12,
-  "max_hit": 4,
+  "max_hit": 5,
   "style": "sorcery",
   "drops": [
    {
@@ -250,10 +250,10 @@
   "name": "The Black Knight of the Marches",
   "look": "knight",
   "level": 28,
-  "hp": 95,
+  "hp": 75,
   "attack": 24,
   "defence": 20,
-  "max_hit": 6,
+  "max_hit": 5,
   "style": "melee",
   "drops": [
    {
@@ -296,7 +296,7 @@
   "slam": {
    "every": 10,
    "delay": 3,
-   "damage": 11
+   "damage": 6
   },
   "wears": {
    "head": "obsidian_legion_head",
@@ -311,9 +311,9 @@
   "look": "amphibinoid",
   "level": 22,
   "hp": 34,
-  "attack": 20,
+  "attack": 25,
   "defence": 14,
-  "max_hit": 4,
+  "max_hit": 6,
   "style": "melee",
   "drops": [
    {
@@ -356,9 +356,9 @@
   "look": "amphibinoid",
   "level": 24,
   "hp": 30,
-  "attack": 22,
+  "attack": 27,
   "defence": 12,
-  "max_hit": 4,
+  "max_hit": 6,
   "style": "archery",
   "drops": [
    {
@@ -399,9 +399,9 @@
   "look": "cultist",
   "level": 26,
   "hp": 34,
-  "attack": 24,
+  "attack": 29,
   "defence": 14,
-  "max_hit": 5,
+  "max_hit": 7,
   "style": "sorcery",
   "drops": [
    {
@@ -439,9 +439,9 @@
   "look": "knight",
   "level": 30,
   "hp": 50,
-  "attack": 26,
+  "attack": 32,
   "defence": 22,
-  "max_hit": 5,
+  "max_hit": 8,
   "style": "melee",
   "drops": [
    {
@@ -491,9 +491,9 @@
   "look": "amphibinoid",
   "level": 22,
   "hp": 32,
-  "attack": 20,
+  "attack": 25,
   "defence": 12,
-  "max_hit": 4,
+  "max_hit": 6,
   "style": "melee",
   "drops": [
    {
@@ -573,14 +573,14 @@
   "slam": {
    "every": 11,
    "delay": 3,
-   "damage": 9
+   "damage": 11
   }
  },
  "high_priest": {
   "name": "The Obsidian High Priest",
   "look": "cultist",
   "level": 42,
-  "hp": 150,
+  "hp": 132,
   "attack": 32,
   "defence": 24,
   "max_hit": 6,
@@ -624,7 +624,7 @@
   "slam": {
    "every": 10,
    "delay": 3,
-   "damage": 11
+   "damage": 9
   },
   "wards": {
    "every": 14,
@@ -640,9 +640,9 @@
   "look": "wraith",
   "level": 32,
   "hp": 44,
-  "attack": 27,
+  "attack": 36,
   "defence": 18,
-  "max_hit": 5,
+  "max_hit": 9,
   "style": "sorcery",
   "drops": [
    {
@@ -685,10 +685,10 @@
   "name": "Rime troll",
   "look": "troll",
   "level": 38,
-  "hp": 74,
-  "attack": 29,
+  "hp": 84,
+  "attack": 37,
   "defence": 22,
-  "max_hit": 6,
+  "max_hit": 10,
   "style": "melee",
   "drops": [
    {
@@ -733,9 +733,9 @@
   "look": "sentinel",
   "level": 40,
   "hp": 66,
-  "attack": 31,
+  "attack": 41,
   "defence": 28,
-  "max_hit": 6,
+  "max_hit": 11,
   "style": "archery",
   "drops": [
    {
@@ -790,10 +790,10 @@
   "name": "The Warden of the Last Gate",
   "look": "sentinel",
   "level": 46,
-  "hp": 160,
-  "attack": 31,
+  "hp": 190,
+  "attack": 38,
   "defence": 25,
-  "max_hit": 6,
+  "max_hit": 9,
   "style": "melee",
   "drops": [
    {
@@ -836,7 +836,7 @@
   "slam": {
    "every": 11,
    "delay": 3,
-   "damage": 9
+   "damage": 13
   },
   "wards": {
    "every": 16,
