@@ -1,0 +1,170 @@
+{
+ "forge": [
+  {
+   "name": "Alloy bar",
+   "skill": "forging",
+   "level": 1,
+   "xp": 15,
+   "inputs": {
+    "alloy_ore": 2
+   },
+   "output": "alloy_bar",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Alloy blade",
+   "skill": "forging",
+   "level": 5,
+   "xp": 60,
+   "inputs": {
+    "alloy_bar": 2
+   },
+   "output": "alloy_blade",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Alloy helm",
+   "skill": "forging",
+   "level": 8,
+   "xp": 45,
+   "inputs": {
+    "alloy_bar": 1
+   },
+   "output": "alloy_helm",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Alloy greaves",
+   "skill": "forging",
+   "level": 12,
+   "xp": 90,
+   "inputs": {
+    "alloy_bar": 2
+   },
+   "output": "alloy_legs",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Alloy cuirass",
+   "skill": "forging",
+   "level": 16,
+   "xp": 140,
+   "inputs": {
+    "alloy_bar": 3
+   },
+   "output": "alloy_plate",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Crystalline blade",
+   "skill": "forging",
+   "level": 20,
+   "xp": 180,
+   "inputs": {
+    "alloy_bar": 2,
+    "resonance_crystal": 2
+   },
+   "output": "crystal_blade",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Legion plate",
+   "skill": "forging",
+   "level": 30,
+   "xp": 260,
+   "inputs": {
+    "obsidian_ore": 4,
+    "legion_sigil": 1
+   },
+   "output": "legion_plate",
+   "qty": 1,
+   "burn": false
+  }
+ ],
+ "stove": [
+  {
+   "name": "Grilled glimmerfin",
+   "skill": "cookery",
+   "level": 1,
+   "xp": 25,
+   "inputs": {
+    "raw_fin": 1
+   },
+   "output": "cooked_fin",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Fleet ration",
+   "skill": "cookery",
+   "level": 10,
+   "xp": 45,
+   "inputs": {
+    "cooked_fin": 1,
+    "sylvan_fruit": 1
+   },
+   "output": "ration",
+   "qty": 1,
+   "burn": false
+  }
+ ],
+ "workbench": [
+  {
+   "name": "Energy cells x15",
+   "skill": "engineering",
+   "level": 1,
+   "xp": 20,
+   "inputs": {
+    "scrap": 1
+   },
+   "output": "energy_cell",
+   "qty": 15,
+   "burn": false
+  },
+  {
+   "name": "Resonance shards x12",
+   "skill": "engineering",
+   "level": 5,
+   "xp": 35,
+   "inputs": {
+    "resonance_crystal": 1
+   },
+   "output": "resonance_shard",
+   "qty": 12,
+   "burn": false
+  },
+  {
+   "name": "Harmonic shield",
+   "skill": "engineering",
+   "level": 8,
+   "xp": 120,
+   "inputs": {
+    "alloy_bar": 1,
+    "circuit": 1,
+    "resonance_crystal": 1
+   },
+   "output": "harmonic_shield",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Pulse rifle",
+   "skill": "engineering",
+   "level": 20,
+   "xp": 220,
+   "inputs": {
+    "alloy_bar": 3,
+    "circuit": 3
+   },
+   "output": "pulse_rifle",
+   "qty": 1,
+   "burn": false
+  }
+ ]
+}

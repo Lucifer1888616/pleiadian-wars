@@ -1,0 +1,16 @@
+{
+ "quartermaster": {
+  "name": "Fleet quartermaster",
+  "stock": [
+   "dawn_blade",
+   "photon_pistol",
+   "focus_crystal",
+   "energy_cell",
+   "resonance_shard",
+   "cadet_tunic",
+   "cadet_greaves",
+   "cooked_fin",
+   "ration"
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+class_name GameServer
+extends Node
+## Dedicated server: accounts, rate limits, the world tick and saving.
+
+const LOGIN_TIMEOUT := 10.0
+const COMMANDS_PER_TICK := 12
+const HASH_ROUNDS := 20000
+
+var net: Net
+var sim := Sim.new()
+var port := Net.DEFAULT_PORT
+var max_players := 64
+var save_dir := "user://server"
+var sessions := {}  # peer id -> {name, key, account, budget, age}
+var _clock := 0.0
+
+func start() -> Error:
+	var peer := ENetMultiplayerPeer.new()
+	var err := peer.create_server(port, max_players)
+	if err != OK:
+		return err
+	var crypto := Crypto.new()
+	var key := crypto.generate_rsa(2048)
+	var cert := crypto.generate_self_signed_certificate(key, "CN=pleiadian-wars")
+	err = peer.host.dtls_server_setup(TLSOptions.server(key, cert))
+	if err != OK:
+		return err
+	multiplayer.multiplayer_peer = peer
+	multiplayer.server_relay = false
+	multiplayer.peer_connected.connect(_on_connected)
+	multiplayer.peer_disconnected.connect(_on_disconnected)
+	net.server = self
+	Engine.max_fps = 30
+	print("Server listening on UDP %d (max %d players). Saves: %s" % [port, max_players, ProjectSettings.globalize_path(save_dir)])
+	return OK
+
+func _on_connected(id: int) -> void:
+	sessions[id] = {"name": "", "budget": COMMANDS_PER_TICK, "age": 0.0, "tried": false}
+
+func _on_disconnected(id: int) -> void:
+	_logout(id)
+	sessions.erase(id)
+
+static func hash_password(password: String, salt: PackedByteArray) -> String:
+	var crypto := Crypto.new()
+	var key := password.to_utf8_buffer()
+	var block := salt
+	for i in HASH_ROUNDS:
+		block = crypto.hmac_digest(HashingContext.HASH_SHA256, key, block)
+	return block.hex_encode()
+
+static func valid_name(player_name: String) -> bool:
+	var re := RegEx.create_from_string("^[A-Za-z0-9][A-Za-z0-9_ ]{0,10}[A-Za-z0-9]$")
+	return re.search(player_name) != null
+
+func _account_path(key: String) -> String:
+	# Prefixed so names such as "con" or "nul" stay ordinary files everywhere.
+	return "%s/accounts/p_%s.json" % [save_dir, key.replace(" ", "-")]
+
+## Creates the account on first use. One attempt per connection.
+func login(id: int, protocol: Variant, player_name: Variant, password: Variant) -> void:
+	if not sessions.has(id) or sessions[id].tried:
+		return
+	sessions[id].tried = true
+	if not (protocol is int and protocol == Net.PROTOCOL):
+		return _refuse(id, "Your game version does not match the server.")
+	if not (player_name is String and password is String and valid_name(player_name)):
+		return _refuse(id, "Names are 2-12 letters, digits, spaces or underscores.")
+	if password.length() < 4 or password.length() > 64:
+		return _refuse(id, "Passwords are 4-64 characters.")
+	var key: String = player_name.to_lower()
+	for other in sessions.values():
+		if other.get("key", "") == key:
+			return _refuse(id, "That character is already logged in.")
+	var account := Store.read(_account_path(key))
+	if account.is_empty():
+		if FileAccess.file_exists(_account_path(key)):
+			return _refuse(id, "That account file is damaged. Ask the server owner.")
+		var salt := Crypto.new().generate_random_bytes(16)
+		account = {"name": player_name, "salt": salt.hex_encode(), "hash": hash_password(password, salt), "save": {}}
+		if not Store.write(_account_path(key), account):
+			return _refuse(id, "The server could not create your account.")
+	elif hash_password(password, str(account.salt).hex_decode()) != account.hash:
+		return _refuse(id, "Wrong password.")
+	sessions[id].key = key
+	sessions[id].name = account.name
+	sessions[id].account = account
+	sim.add_player(id, account.name, account.save)
+	net.s_login.rpc_id(id, true, "")
+	_send_snapshot(id)
+	print("login: %s (%d online)" % [account.name, sim.players.size()])
+
+func _refuse(id: int, why: String) -> void:
+	net.s_login.rpc_id(id, false, why)
+	get_tree().create_timer(0.5).timeout.connect(func():
+		if sessions.has(id):
+			multiplayer.multiplayer_peer.disconnect_peer(id))
+
+func command(id: int, cmd: Variant) -> void:
+	if not sim.players.has(id) or not cmd is Dictionary or sessions[id].budget <= 0:
+		return
+	sessions[id].budget -= 1
+	sim.command(id, cmd)
+
+func _process(delta: float) -> void:
+	for id in sessions.keys():
+		if sessions[id].name == "":
+			sessions[id].age += delta
+			if sessions[id].age > LOGIN_TIMEOUT:
+				sessions.erase(id)
+				multiplayer.multiplayer_peer.disconnect_peer(id)
+	_clock = minf(_clock + delta, Sim.TICK * 3)
+	while _clock >= Sim.TICK:
+		_clock -= Sim.TICK
+		sim.tick()
+		for id in sim.players:
+			_send_snapshot(id)
+			sessions[id].budget = COMMANDS_PER_TICK
+		sim.clear_events()
+		if sim.tick_count % 50 == 0:
+			save_all()
+
+func _send_snapshot(id: int) -> void:
+	net.s_snapshot.rpc_id(id, sim.snapshot(id))
+
+func _save(id: int, data: Dictionary) -> void:
+	sessions[id].account.save = data
+	Store.write(_account_path(sessions[id].key), sessions[id].account)
+
+func save_all() -> void:
+	for id in sim.players:
+		_save(id, sim.save_of(id))
+
+func _logout(id: int) -> void:
+	if sim.players.has(id):
+		print("logout: %s" % sim.players[id].name)
+		_save(id, sim.remove_player(id))
+
+func _exit_tree() -> void:
+	save_all()

@@ -1,0 +1,311 @@
+{
+ "stellar_mark": {
+  "name": "Stellar mark",
+  "icon": "coin",
+  "color": "#f2d160",
+  "value": 1,
+  "stack": true
+ },
+ "dawn_blade": {
+  "name": "Dawn blade",
+  "icon": "blade",
+  "color": "#bfe3ff",
+  "value": 15,
+  "slot": "weapon",
+  "style": "blade",
+  "power": 4,
+  "accuracy": 8,
+  "req": {
+   "bladecraft": 1
+  }
+ },
+ "alloy_blade": {
+  "name": "Alloy blade",
+  "icon": "blade",
+  "color": "#a9b4c2",
+  "value": 120,
+  "slot": "weapon",
+  "style": "blade",
+  "power": 10,
+  "accuracy": 14,
+  "req": {
+   "bladecraft": 10
+  }
+ },
+ "crystal_blade": {
+  "name": "Crystalline blade",
+  "icon": "blade",
+  "color": "#7fd8ff",
+  "value": 450,
+  "slot": "weapon",
+  "style": "blade",
+  "power": 17,
+  "accuracy": 21,
+  "req": {
+   "bladecraft": 20
+  }
+ },
+ "guardian_blade": {
+  "name": "Guardian blade",
+  "icon": "blade",
+  "color": "#c4a8ff",
+  "value": 900,
+  "slot": "weapon",
+  "style": "blade",
+  "power": 22,
+  "accuracy": 26,
+  "req": {
+   "bladecraft": 30
+  }
+ },
+ "plasma_blade": {
+  "name": "Kharzathi plasma blade",
+  "icon": "blade",
+  "color": "#ff4a3d",
+  "value": 800,
+  "slot": "weapon",
+  "style": "blade",
+  "power": 20,
+  "accuracy": 24,
+  "req": {
+   "bladecraft": 25
+  }
+ },
+ "photon_pistol": {
+  "name": "Photonic projector",
+  "icon": "pistol",
+  "color": "#e8f4ff",
+  "value": 90,
+  "slot": "weapon",
+  "style": "photonic",
+  "power": 6,
+  "accuracy": 10,
+  "range": 6,
+  "ammo": "energy_cell",
+  "req": {}
+ },
+ "pulse_rifle": {
+  "name": "Photonic pulse rifle",
+  "icon": "pistol",
+  "color": "#8fc7ff",
+  "value": 700,
+  "slot": "weapon",
+  "style": "photonic",
+  "power": 16,
+  "accuracy": 22,
+  "range": 7,
+  "ammo": "energy_cell",
+  "req": {
+   "photonics": 20
+  }
+ },
+ "focus_crystal": {
+  "name": "Focus crystal",
+  "icon": "focus",
+  "color": "#9df2d0",
+  "value": 90,
+  "slot": "weapon",
+  "style": "disciplines",
+  "power": 7,
+  "accuracy": 10,
+  "range": 6,
+  "ammo": "resonance_shard",
+  "req": {}
+ },
+ "energy_cell": {
+  "name": "Energy cell",
+  "icon": "cell",
+  "color": "#6fe0ff",
+  "value": 2,
+  "stack": true
+ },
+ "resonance_shard": {
+  "name": "Resonance shard",
+  "icon": "shard",
+  "color": "#9df2d0",
+  "value": 2,
+  "stack": true
+ },
+ "cadet_tunic": {
+  "name": "Cadet tunic",
+  "icon": "body",
+  "color": "#dfe8f5",
+  "value": 20,
+  "slot": "body",
+  "defence": 4,
+  "req": {
+   "guard": 1
+  }
+ },
+ "cadet_greaves": {
+  "name": "Cadet greaves",
+  "icon": "legs",
+  "color": "#c3cfe2",
+  "value": 15,
+  "slot": "legs",
+  "defence": 3,
+  "req": {
+   "guard": 1
+  }
+ },
+ "alloy_helm": {
+  "name": "Alloy helm",
+  "icon": "helm",
+  "color": "#a9b4c2",
+  "value": 80,
+  "slot": "head",
+  "defence": 5,
+  "req": {
+   "guard": 10
+  }
+ },
+ "alloy_plate": {
+  "name": "Alloy cuirass",
+  "icon": "body",
+  "color": "#a9b4c2",
+  "value": 220,
+  "slot": "body",
+  "defence": 12,
+  "req": {
+   "guard": 10
+  }
+ },
+ "alloy_legs": {
+  "name": "Alloy greaves",
+  "icon": "legs",
+  "color": "#a9b4c2",
+  "value": 160,
+  "slot": "legs",
+  "defence": 8,
+  "req": {
+   "guard": 10
+  }
+ },
+ "harmonic_shield": {
+  "name": "Harmonic shield",
+  "icon": "shield",
+  "color": "#66a8ff",
+  "value": 260,
+  "slot": "shield",
+  "defence": 9,
+  "req": {
+   "guard": 5
+  }
+ },
+ "legion_helm": {
+  "name": "Obsidian legion helm",
+  "icon": "helm",
+  "color": "#2a2330",
+  "value": 300,
+  "slot": "head",
+  "defence": 9,
+  "req": {
+   "guard": 20
+  }
+ },
+ "legion_plate": {
+  "name": "Obsidian legion plate",
+  "icon": "body",
+  "color": "#2a2330",
+  "value": 700,
+  "slot": "body",
+  "defence": 20,
+  "req": {
+   "guard": 20
+  }
+ },
+ "alloy_ore": {
+  "name": "Alloy ore",
+  "icon": "ore",
+  "color": "#8d99a8",
+  "value": 8
+ },
+ "resonance_crystal": {
+  "name": "Resonance crystal",
+  "icon": "shard",
+  "color": "#7fd8ff",
+  "value": 18
+ },
+ "obsidian_ore": {
+  "name": "Obsidian ore",
+  "icon": "ore",
+  "color": "#3a2f45",
+  "value": 30
+ },
+ "alloy_bar": {
+  "name": "Alloy bar",
+  "icon": "bar",
+  "color": "#a9b4c2",
+  "value": 30
+ },
+ "circuit": {
+  "name": "Predecessor circuit",
+  "icon": "cell",
+  "color": "#e3b341",
+  "value": 25
+ },
+ "scrap": {
+  "name": "Salvaged scrap",
+  "icon": "ore",
+  "color": "#b06a45",
+  "value": 6
+ },
+ "raw_fin": {
+  "name": "Raw glimmerfin",
+  "icon": "fish",
+  "color": "#8fb8c8",
+  "value": 6
+ },
+ "cooked_fin": {
+  "name": "Grilled glimmerfin",
+  "icon": "fish",
+  "color": "#d99a5b",
+  "value": 12,
+  "heal": 6
+ },
+ "burnt_food": {
+  "name": "Charred remains",
+  "icon": "food",
+  "color": "#3b332e",
+  "value": 0
+ },
+ "sylvan_fruit": {
+  "name": "Sylvan fruit",
+  "icon": "food",
+  "color": "#c86fd0",
+  "value": 5,
+  "heal": 3
+ },
+ "ration": {
+  "name": "Fleet ration",
+  "icon": "food",
+  "color": "#cbb07a",
+  "value": 20,
+  "heal": 10
+ },
+ "fragment": {
+  "name": "Predecessor fragment",
+  "icon": "shard",
+  "color": "#e9e2c8",
+  "value": 15
+ },
+ "cipher": {
+  "name": "Imperial cipher",
+  "icon": "cell",
+  "color": "#ff6a4d",
+  "value": 40,
+  "quest": true
+ },
+ "legion_sigil": {
+  "name": "Legion sigil",
+  "icon": "coin",
+  "color": "#c0392b",
+  "value": 10
+ },
+ "mantid_chitin": {
+  "name": "Shed chitin",
+  "icon": "ore",
+  "color": "#d8d0b0",
+  "value": 22
+ }
+}

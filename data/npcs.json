@@ -1,0 +1,241 @@
+{
+ "training_drone": {
+  "name": "Training drone",
+  "look": "drone",
+  "level": 2,
+  "hp": 8,
+  "attack": 1,
+  "defence": 1,
+  "max_hit": 1,
+  "style": "photonic",
+  "drops": [
+   {
+    "item": "stellar_mark",
+    "chance": 1,
+    "min": 3,
+    "max": 12
+   },
+   {
+    "item": "energy_cell",
+    "chance": 0.3,
+    "min": 3,
+    "max": 8
+   },
+   {
+    "item": "scrap",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 25,
+  "wander": 4,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#c9d6e8",
+   "cloth": "#4f9dff"
+  }
+ },
+ "legionnaire": {
+  "name": "Obsidian legionnaire",
+  "look": "kharzathi",
+  "level": 14,
+  "hp": 28,
+  "attack": 14,
+  "defence": 12,
+  "max_hit": 4,
+  "style": "blade",
+  "drops": [
+   {
+    "item": "stellar_mark",
+    "chance": 1,
+    "min": 15,
+    "max": 60
+   },
+   {
+    "item": "legion_sigil",
+    "chance": 0.4,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "legion_helm",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "plasma_blade",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "resonance_shard",
+    "chance": 0.25,
+    "min": 4,
+    "max": 12
+   }
+  ],
+  "aggro": 3,
+  "respawn": 25,
+  "wander": 4,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#5c7a4a",
+   "cloth": "#241c28"
+  }
+ },
+ "legion_gunner": {
+  "name": "Legion carbineer",
+  "look": "kharzathi",
+  "level": 18,
+  "hp": 32,
+  "attack": 18,
+  "defence": 14,
+  "max_hit": 5,
+  "style": "photonic",
+  "drops": [
+   {
+    "item": "stellar_mark",
+    "chance": 1,
+    "min": 20,
+    "max": 70
+   },
+   {
+    "item": "energy_cell",
+    "chance": 0.6,
+    "min": 8,
+    "max": 20
+   },
+   {
+    "item": "legion_sigil",
+    "chance": 0.4,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 4,
+  "respawn": 25,
+  "wander": 4,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#8a5a3c",
+   "cloth": "#3a1418"
+  }
+ },
+ "warden": {
+  "name": "Archonic warden",
+  "look": "mantid",
+  "level": 30,
+  "hp": 60,
+  "attack": 30,
+  "defence": 26,
+  "max_hit": 8,
+  "style": "disciplines",
+  "drops": [
+   {
+    "item": "stellar_mark",
+    "chance": 1,
+    "min": 40,
+    "max": 140
+   },
+   {
+    "item": "fragment",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "mantid_chitin",
+    "chance": 0.35,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "resonance_shard",
+    "chance": 0.5,
+    "min": 8,
+    "max": 20
+   }
+  ],
+  "aggro": 4,
+  "respawn": 40,
+  "wander": 4,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#d9d2b4",
+   "cloth": "#6b5aa6"
+  }
+ },
+ "kaelen": {
+  "name": "Kaelen Astravar",
+  "look": "pleiadian",
+  "hostile": false,
+  "colors": {
+   "skin": "#f1d3bd",
+   "cloth": "#e9e4ff",
+   "hair": "#d8dde8"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "seraya": {
+  "name": "Seraya Elanthir",
+  "look": "pleiadian",
+  "hostile": false,
+  "colors": {
+   "skin": "#f3d8c4",
+   "cloth": "#4d6fd1",
+   "hair": "#f2d98a"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "quartermaster": {
+  "name": "Quartermaster Ilen",
+  "look": "pleiadian",
+  "hostile": false,
+  "colors": {
+   "skin": "#eac7ad",
+   "cloth": "#3f8f86",
+   "hair": "#c9ced8"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "drazek": {
+  "name": "Drazek Thal",
+  "look": "kharzathi",
+  "hostile": false,
+  "colors": {
+   "skin": "#6f8f55",
+   "cloth": "#7a6a4a",
+   "hair": "#e8e4d0"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "ssil": {
+  "name": "Ssil'Veyra",
+  "look": "mantid",
+  "hostile": false,
+  "colors": {
+   "skin": "#efe9d2",
+   "cloth": "#2f7f7a",
+   "hair": "#e8e4d0"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ }
+}

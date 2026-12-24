@@ -1,0 +1,353 @@
+extends SceneTree
+## Headless rule tests:  godot --headless --path . -s res://tests/test_sim.gd
+
+var failures := 0
+var checks := 0
+
+func check(ok: bool, what: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		printerr("FAIL: ", what)
+
+func run(sim: Sim, ticks: int, until: Callable = Callable()) -> bool:
+	for i in ticks:
+		sim.tick()
+		sim.clear_events()
+		if until.is_valid() and until.call():
+			return true
+	return not until.is_valid()
+
+func obj_id(sim: Sim, map: String, type: String) -> int:
+	for o in sim.maps[map].objects:
+		if o.type == type:
+			return o.id
+	return -1
+
+func npc_id(sim: Sim, type: String) -> int:
+	for n in sim.npcs.values():
+		if n.type == type and n.alive:
+			return n.id
+	return -1
+
+func use(sim: Sim, p: PlayerState, type: String) -> void:
+	sim.command(p.id, {"t": "interact", "kind": "object", "id": obj_id(sim, p.map_id, type)})
+
+func talk(sim: Sim, p: PlayerState, type: String, picks: Array) -> void:
+	sim.command(p.id, {"t": "interact", "kind": "npc", "id": npc_id(sim, type), "action": "talk"})
+	check(run(sim, 80, func(): return p.ui.type == "dialogue"), "reached and spoke to " + type)
+	for text in picks:
+		var found := -1
+		for i in p.ui.get("options", []).size():
+			if p.ui.options[i].text.begins_with(text):
+				found = i
+		check(found >= 0, "%s offers '%s'" % [type, text])
+		sim.command(p.id, {"t": "dialogue", "choice": found})
+
+func fight(sim: Sim, p: PlayerState, type: String) -> bool:
+	var id := npc_id(sim, type)
+	if id < 0:
+		run(sim, 60)
+		id = npc_id(sim, type)
+	sim.command(p.id, {"t": "interact", "kind": "npc", "id": id, "action": "attack"})
+	return run(sim, 300, func():
+		p.hp = p.level("vitality")  # this test is about winning, not surviving
+		if sim.npcs[id].alive and p.action.is_empty():
+			p.action = {"kind": "npc", "id": id, "verb": "attack", "wait": 0}
+		return not sim.npcs[id].alive)
+
+func _init() -> void:
+	for path in ["core/sim", "net/game_server", "net/remote_session", "net/local_session", "client/client", "client/hud", "client/menu", "client/world_view", "client/models"]:
+		check(load("res://src/%s.gd" % path).can_instantiate(), "compiles: " + path)
+	_data()
+	_maps()
+	_play()
+	_death()
+	_trade()
+	_hostile()
+	print("%d checks, %d failures" % [checks, failures])
+	quit(1 if failures else 0)
+
+func _data() -> void:
+	var items := DB.table("items")
+	for list in DB.table("recipes").values():
+		for r in list:
+			for item in r.inputs.keys() + [r.output]:
+				check(items.has(item), "recipe item " + item)
+	for o in DB.table("objects").values():
+		check(not o.has("gives") or items.has(o.gives), "resource gives known item")
+	for n in DB.table("npcs").values():
+		for d in n.get("drops", []):
+			check(items.has(d.item), "drop " + d.item)
+	for name in DB.table("dialogues"):
+		var tree: Dictionary = DB.table("dialogues")[name]
+		for e in tree.entry:
+			check(tree.nodes.has(e.node), "entry node " + e.node)
+		for node in tree.nodes.values():
+			for o in node.options:
+				check(not o.has("goto") or tree.nodes.has(o.goto), "goto in " + name)
+	check(Skills.NAMES.size() == 16, "16 skills")
+	check(Skills.level_for_xp(0) == 1 and Skills.level_for_xp(Skills.MAX_XP) == 99, "level bounds")
+	for l in range(2, 100):
+		check(Skills.xp_for_level(l) > Skills.xp_for_level(l - 1), "curve rises at %d" % l)
+		check(Skills.level_for_xp(Skills.xp_for_level(l)) == l and Skills.level_for_xp(Skills.xp_for_level(l) - 1) == l - 1, "threshold %d" % l)
+
+func _maps() -> void:
+	var sim := Sim.new(1)
+	for id in sim.maps:
+		var map: GameMap = sim.maps[id]
+		check(map.walkable(map.spawn), id + " spawn walkable")
+		var targets: Array = []
+		for o in map.objects:
+			targets.append([o.type, o.pos])
+		for e in map.def.npcs:
+			targets.append([e[0], Vector2i(int(e[1]), int(e[2]))])
+		for t in targets:
+			var path := map.find_path(map.spawn, func(p): return Sim._adjacent(p, t[1]), t[1])
+			var end: Vector2i = map.spawn if path.is_empty() else path[-1]
+			check(Sim._adjacent(end, t[1]), "%s: %s at %s reachable" % [id, t[0], t[1]])
+	for o in DB.table("objects").values():
+		if o.has("dest"):
+			for e in sim.maps[o.dest].def.npcs:
+				var def: Dictionary = DB.table("npcs")[e[0]]
+				var gap := Sim._distance(Vector2i(int(o.arrive[0]), int(o.arrive[1])), Vector2i(int(e[1]), int(e[2])))
+				check(not def.hostile or gap > int(def.aggro) + int(def.wander), "safe arrival on " + o.dest)
+			var at := Vector2i(int(o.arrive[0]), int(o.arrive[1]))
+			check(sim.maps[o.dest].walkable(at), "gate arrival %s %s" % [o.dest, at])
+
+func _play() -> void:
+	var sim := Sim.new(42)
+	var p := sim.add_player(1, "Tester")
+
+	# Movement: one tile a tick walking, two running.
+	var from := p.pos
+	sim.command(1, {"t": "walk", "x": from.x - 6, "y": from.y})
+	sim.tick()
+	check(Sim._distance(from, p.pos) == 1, "walk one tile per tick")
+	sim.command(1, {"t": "run", "on": true})
+	sim.tick()
+	check(p.steps.size() == 2, "run two tiles per tick")
+	check(run(sim, 10, func(): return p.pos == from + Vector2i(-6, 0)), "arrives at destination")
+
+	# Gates are locked until the quest is done.
+	use(sim, p, "gate_mars")
+	run(sim, 60)
+	check(p.map_id == "valorian", "Mars gate sealed")
+
+	# Quest 1.
+	talk(sim, p, "kaelen", ["To protect", "Then test", "I will"])
+	check(p.quests.has("broken_vessel"), "quest started")
+	for i in 3:
+		check(fight(sim, p, "training_drone"), "drone %d disabled" % i)
+	check(p.quests.broken_vessel.kills == 3, "kills counted")
+	check(p.level("bladecraft") > 1, "combat trains skills")
+	talk(sim, p, "kaelen", ["Thank you"])
+	check(p.quests.broken_vessel.done, "quest 1 complete")
+	check(p.count("harmonic_shield") == 1, "quest reward")
+
+	# Equip, unequip, level requirements.
+	var slot := -1
+	for i in p.inv.size():
+		if p.inv[i] != null and p.inv[i][0] == "harmonic_shield":
+			slot = i
+	sim.command(1, {"t": "item", "slot": slot, "action": "equip"})
+	check(not p.equip.has("shield"), "guard requirement enforced")
+	p.xp.guard = Skills.xp_for_level(5)
+	sim.command(1, {"t": "item", "slot": slot, "action": "equip"})
+	check(p.equip.get("shield") == "harmonic_shield", "equips")
+	sim.command(1, {"t": "unequip", "slot": "shield"})
+	check(p.count("harmonic_shield") == 1 and not p.equip.has("shield"), "unequips")
+
+	# Bank.
+	sim.command(1, {"t": "bank", "op": "deposit_all"})
+	check(p.bank.is_empty(), "no banking away from a bank")
+	use(sim, p, "bank")
+	check(run(sim, 80, func(): return p.ui.type == "bank"), "opens bank")
+	var marks := p.count("stellar_mark")
+	sim.command(1, {"t": "bank", "op": "deposit_all"})
+	check(p.free_slots() == 28 and p.bank.stellar_mark == marks, "deposit all")
+	sim.command(1, {"t": "bank", "op": "withdraw", "item": "stellar_mark", "qty": 999999999})
+	sim.command(1, {"t": "bank", "op": "withdraw", "item": "cooked_fin", "qty": 2})
+	check(p.count("stellar_mark") == marks and p.count("cooked_fin") == 2, "withdraw")
+	check(not p.bank.has("stellar_mark"), "empty stacks leave the bank")
+
+	# Shop.
+	talk(sim, p, "quartermaster", ["Show me"])
+	check(p.ui.type == "shop", "shop opens")
+	p.add_item("stellar_mark", 1000)
+	marks = p.count("stellar_mark")
+	sim.command(1, {"t": "shop", "op": "buy", "item": "cooked_fin", "qty": 3})
+	check(p.count("cooked_fin") == 5 and p.count("stellar_mark") == marks - 36, "buys")
+	sim.command(1, {"t": "shop", "op": "buy", "item": "guardian_blade", "qty": 1})
+	check(p.count("guardian_blade") == 0, "only sells its stock")
+	sim.command(1, {"t": "shop", "op": "sell", "slot": p.inv.find(["cooked_fin", 1]), "qty": 1})
+	check(p.count("cooked_fin") == 4 and p.count("stellar_mark") == marks - 36 + 4, "sells")
+	p.inv.fill(["sylvan_fruit", 1])
+	p.inv[0] = ["stellar_mark", 500]
+	sim.command(1, {"t": "shop", "op": "buy", "item": "cooked_fin", "qty": 3})
+	check(p.count("stellar_mark") == 500, "no charge when the bag is full")
+	p.inv.fill(null)
+
+	# Gathering and every station.
+	for gather in [["alloy_rock", "alloy_ore"], ["sylvan_bush", "sylvan_fruit"], ["fishing_pool", "raw_fin"]]:
+		use(sim, p, gather[0])
+		check(run(sim, 200, func(): return p.count(gather[1]) > 0), "gathers " + gather[1])
+	p.add_item("alloy_ore", 1)
+	for craft in [["forge", 0, "alloy_bar"], ["stove", 0, "cooked_fin"]]:
+		use(sim, p, craft[0])
+		check(run(sim, 100, func(): return p.ui.type == "craft"), "opens " + craft[0])
+		sim.command(1, {"t": "craft", "index": craft[1]})
+		check(run(sim, 30, func(): return p.count(craft[2]) > 0 or p.count("burnt_food") > 0), "crafts " + craft[2])
+	p.add_item("scrap", 1)
+	use(sim, p, "workbench")
+	run(sim, 100, func(): return p.ui.type == "craft")
+	sim.command(1, {"t": "craft", "index": 0})
+	check(run(sim, 10, func(): return p.count("energy_cell") == 15), "assembles cells")
+	use(sim, p, "shrine")
+	check(run(sim, 100, func(): return p.level("contemplation") > 1), "meditation trains")
+	sim.command(1, {"t": "protect", "style": "photonic"})
+	check(p.protect == "", "ward level requirement")
+	sim.command(1, {"t": "protect", "style": "blade"})
+	check(p.protect == "blade", "ward on")
+	var res := p.resonance
+	sim.command(1, {"t": "walk", "x": p.pos.x + 1, "y": p.pos.y})
+	run(sim, 4)
+	check(p.resonance < res, "ward drains")
+
+	# Quest 2, on Mars.
+	use(sim, p, "gate_mars")
+	check(run(sim, 200, func(): return p.map_id == "mars"), "travels to Mars")
+	talk(sim, p, "drazek", ["Why should", "I will fetch"])
+	p.inv.fill(null)
+	use(sim, p, "cache")
+	var got := false
+	for attempt in 80:
+		use(sim, p, "cache")
+		run(sim, 30, func():
+			p.hp = 99 if p.level("vitality") > 99 else p.level("vitality")
+			return p.action.is_empty())
+		if p.count("cipher") > 0:
+			got = true
+			break
+	check(got, "a cache yields the cipher")
+	talk(sim, p, "drazek", ["Keep your head"])
+	use(sim, p, "gate_home_mars")
+	check(run(sim, 300, func():
+		p.hp = p.level("vitality")
+		if p.action.is_empty() and p.map_id == "mars":
+			use(sim, p, "gate_home_mars")
+		return p.map_id == "valorian"), "returns home")
+	talk(sim, p, "seraya", ["He took"])
+	check(p.quests.prisoner.done, "quest 2 complete")
+
+	# Quest 3, in the Pale Citadel.
+	use(sim, p, "gate_mantid")
+	check(run(sim, 200, func(): return p.map_id == "mantid"), "travels to the Citadel")
+	talk(sim, p, "ssil", ["No.", "I will search"])
+	p.inv.fill(null)
+	for attempt in 80:
+		if p.count("fragment") >= 3:
+			break
+		use(sim, p, "ruin")
+		run(sim, 40, func():
+			p.hp = p.level("vitality")
+			return p.action.is_empty())
+	check(p.count("fragment") >= 3, "excavates fragments")
+	talk(sim, p, "ssil", ["Then who"])
+	check(p.quests.pale_question.done and p.count("guardian_blade") == 1, "quest 3 complete")
+
+	# Save and reload.
+	var save: Dictionary = JSON.parse_string(JSON.stringify(sim.remove_player(1)))
+	var again := Sim.new(1).add_player(9, "Tester", save)
+	check(again.map_id == p.map_id and again.pos == p.pos and again.xp == p.xp and again.inv == p.inv
+		and again.bank == p.bank and again.equip == p.equip and again.quests == p.quests, "save round-trip")
+
+func _death() -> void:
+	var sim := Sim.new(5)
+	var p := sim.add_player(1, "Faller")
+	p.pos = Vector2i(24, 36)
+	p.inv.fill(null)
+	p.add_item("guardian_blade", 1)
+	p.add_item("legion_plate", 1)
+	p.add_item("stellar_mark", 500)
+	p.add_item("sylvan_fruit", 1)
+	sim._die(p)
+	check(p.pos == sim.maps.valorian.spawn and p.count("guardian_blade") == 1 and p.count("legion_plate") == 1, "keeps the most valuable")
+	var piles: Array = sim.ground.values().filter(func(g): return g.death)
+	check(piles.size() >= 3, "drops the rest")
+	var save := sim.remove_player(1)
+	check(sim.ground.is_empty() and save.piles.size() == piles.size(), "pile travels with the save")
+	sim.add_player(2, "Faller", save)
+	check(sim.ground.size() == piles.size(), "pile restored")
+
+func _trade() -> void:
+	var sim := Sim.new(3)
+	var a := sim.add_player(1, "Alpha")
+	var b := sim.add_player(2, "Bravo")
+	b.pos = a.pos + Vector2i(3, 0)
+	a.inv.fill(null)
+	b.inv.fill(null)
+	a.add_item("stellar_mark", 100)
+	b.add_item("guardian_blade", 1)
+	var open := func():
+		sim.command(1, {"t": "interact", "kind": "player", "id": 2})
+		run(sim, 10, func(): return a.trade_request == 2)
+		sim.command(2, {"t": "interact", "kind": "player", "id": 1})
+		return run(sim, 10, func(): return sim.trades.has(1))
+	check(open.call(), "trade opens when both ask")
+	sim.command(1, {"t": "trade", "op": "offer", "slot": 0, "qty": 40})
+	sim.command(2, {"t": "trade", "op": "offer", "slot": 0, "qty": 1})
+	sim.command(1, {"t": "item", "slot": 0, "action": "drop"})
+	check(a.count("stellar_mark") == 100, "can't drop while trading")
+	sim.command(1, {"t": "trade", "op": "accept", "stage": 1})
+	sim.command(2, {"t": "trade", "op": "offer", "slot": 0, "qty": 1})
+	sim.command(2, {"t": "trade", "op": "remove", "item": "guardian_blade"})
+	check(sim.trades[1].ok[1] == false, "changing an offer resets acceptance")
+	sim.command(2, {"t": "trade", "op": "offer", "slot": 0, "qty": 1})
+	for stage in [1, 2]:
+		sim.command(1, {"t": "trade", "op": "accept", "stage": stage})
+		sim.command(2, {"t": "trade", "op": "accept", "stage": stage})
+	check(a.count("guardian_blade") == 1 and b.count("stellar_mark") == 40 and a.count("stellar_mark") == 60 and b.count("guardian_blade") == 0, "items swap")
+	check(sim.trades.is_empty(), "trade closes")
+	check(open.call(), "second trade")
+	sim.command(1, {"t": "walk", "x": a.pos.x, "y": a.pos.y + 2})
+	check(sim.trades.is_empty(), "walking away cancels")
+	run(sim, 5)
+	b.pos = a.pos + Vector2i(1, 0)
+	b.inv.fill(["sylvan_fruit", 1])
+	check(open.call(), "third trade")
+	var blade := a.inv.find(["guardian_blade", 1])
+	sim.command(1, {"t": "trade", "op": "offer", "slot": blade, "qty": 1})
+	for stage in [1, 2]:
+		sim.command(1, {"t": "trade", "op": "accept", "stage": stage})
+		sim.command(2, {"t": "trade", "op": "accept", "stage": stage})
+	check(a.count("guardian_blade") == 1 and b.count("sylvan_fruit") == 28, "full bag: nothing moves")
+	open.call()
+	sim.remove_player(2)
+	check(sim.trades.is_empty() and a.ui.type == "", "logout cancels")
+
+## A modified client can send anything; none of it may crash or cheat.
+func _hostile() -> void:
+	var sim := Sim.new(8)
+	var p := sim.add_player(1, "Mallory")
+	var before := p.to_save()
+	var junk := [null, -1, 99999999, 1e30, NAN, "x", "", [], {}, [1, 2], true, Vector2.ZERO]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 99
+	var types := ["walk", "interact", "run", "protect", "item", "swap", "unequip", "dialogue", "bank", "shop", "craft", "trade", "chat", "close", "nonsense"]
+	var keys := ["x", "y", "kind", "id", "action", "on", "style", "slot", "a", "b", "choice", "op", "qty", "item", "index", "stage", "text"]
+	for i in 6000:
+		var c := {"t": types[rng.randi() % types.size()]}
+		for key in keys:
+			if rng.randf() < 0.5:
+				c[key] = junk[rng.randi() % junk.size()]
+		if rng.randf() < 0.3:
+			c.kind = ["npc", "object", "ground", "player"][rng.randi() % 4]
+			c.id = rng.randi_range(-2, 60)
+		sim.command(1, c)
+		if i % 20 == 0:
+			sim.tick()
+			sim.clear_events()
+	check(p.count("stellar_mark") <= before.inv.reduce(func(acc, s): return acc + (s[1] if s != null and s[0] == "stellar_mark" else 0), 0), "no free money")
+	sim.snapshot(1)
+	check(true, "survived fuzzing")

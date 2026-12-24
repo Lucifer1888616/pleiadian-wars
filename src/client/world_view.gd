@@ -1,0 +1,187 @@
+class_name WorldView
+extends Node3D
+## Draws one region and everything in it, gliding between server ticks.
+
+var map: GameMap
+var movers := {}  # "p1" / "n5" -> {node, path, t, swing, data, look}
+var loot := {}
+var objects := {}  # object id -> {node, spent}
+var me := 0
+var _static: Node3D
+var _env: WorldEnvironment
+var _marker: MeshInstance3D
+var _marker_time := 0.0
+
+func _ready() -> void:
+	_env = WorldEnvironment.new()
+	_env.environment = Environment.new()
+	_env.environment.background_mode = Environment.BG_COLOR
+	_env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	_env.environment.ambient_light_color = Color("#c8ccdc")
+	_env.environment.ambient_light_energy = 0.55
+	add_child(_env)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-52, 38, 0)
+	sun.light_energy = 0.85
+	add_child(sun)
+	var b := Models.Builder.new()
+	b.frustum(Vector3(0, 0.03, 0), 0.34, 0.34, 0.01, 4, Color("#ffe14a"))
+	b.frustum(Vector3(0, 0.04, 0), 0.22, 0.22, 0.01, 4, Color("#c23b2a"))
+	_marker = b.node()
+	_marker.visible = false
+	add_child(_marker)
+
+static func world_pos(p: Vector2i) -> Vector3:
+	return Vector3(p.x + 0.5, 0, p.y + 0.5)
+
+func mark(tile: Vector2i) -> void:
+	_marker.position = world_pos(tile)
+	_marker.visible = true
+	_marker_time = 1.2
+
+func load_map(map_id: String) -> void:
+	if map != null and map.id == map_id:
+		return
+	for entry in movers.values() + loot.values():
+		entry.node.queue_free()
+	movers.clear()
+	loot.clear()
+	objects.clear()
+	if _static:
+		_static.queue_free()
+	_static = Node3D.new()
+	add_child(_static)
+	map = GameMap.new(map_id)
+	var def := map.def
+	_env.environment.background_color = Color(def.sky)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(def.seed) + 1
+	var b := Models.Builder.new()
+	var ground: Array = def.ground
+	for x in map.size.x:
+		for y in map.size.y:
+			var t := Vector2i(x, y)
+			var color := Color(ground[rng.randi() % ground.size()])
+			var height := 0.0
+			if map.path_tiles.has(t):
+				color = Color(def.path).darkened(rng.randf_range(0.0, 0.08))
+			if map.water.has(t):
+				color = Color("#3f7fae")
+				height = -0.12
+			var edge := x == 0 or y == 0 or x == map.size.x - 1 or y == map.size.y - 1
+			var v := [Vector3(x, height, y), Vector3(x + 1, height, y), Vector3(x + 1, height, y + 1), Vector3(x, height, y + 1)]
+			b.quad(v[0], v[1], v[2], v[3], color, Vector3(x + 0.5, -10, y + 0.5))
+			if edge:
+				b.frustum(Vector3(x + 0.5, -0.1, y + 0.5), 0.78, 0.3, rng.randf_range(0.8, 2.0), 5, Color(def.edge), rng.randf() * TAU)
+			elif map.walls.has(t):
+				var at := Vector3(x + 0.5, 0, y + 0.5)
+				b.box(at + Vector3(0, 0.55, 0), Vector3(1.0, 1.1, 1.0), Color(def.edge))
+				b.box(at + Vector3(0, 1.17, 0), Vector3(0.6, 0.16, 0.6), Color(def.edge).lightened(0.2))
+	for p in map.props:
+		Models.prop(b, def.prop, world_pos(p), Color(def.prop_color), rng)
+	_static.add_child(b.node())
+	for obj in map.objects:
+		_place_object(obj, false)
+
+func _place_object(obj: Dictionary, spent: bool) -> void:
+	var def: Dictionary = DB.table("objects")[obj.type]
+	var node := Models.object(def.model, Color(def.color), spent)
+	node.position = world_pos(obj.pos)
+	_static.add_child(node)
+	objects[obj.id] = {"node": node, "spent": spent}
+
+func apply(s: Dictionary) -> void:
+	load_map(s.map)
+	me = s.you.id
+	for obj in map.objects:
+		var spent: bool = obj.id in s.depleted
+		if objects[obj.id].spent != spent:
+			objects[obj.id].node.queue_free()
+			_place_object(obj, spent)
+	var seen := {}
+	for p in s.players:
+		var look := "%s" % [p.equip]
+		var colors := {"skin": "#f1d3bd", "cloth": "#dfe8f5", "hair": "#d9dee8" if p.id % 2 else "#f2d98a"}
+		_mover("p%d" % p.id, p, "pleiadian", colors, p.equip, look, seen)
+	for n in s.npcs:
+		var def: Dictionary = DB.table("npcs")[n.type]
+		var equip := {}
+		if def.hostile and def.look == "kharzathi":
+			equip = {"weapon": "plasma_blade" if def.style == "blade" else "photon_pistol"}
+		_mover("n%d" % n.id, n, def.look, def.colors, equip, n.type, seen)
+	for key in movers.keys():
+		if not seen.has(key):
+			movers[key].node.queue_free()
+			movers.erase(key)
+	var here := {}
+	for g in s.ground:
+		here[g.id] = true
+		if not loot.has(g.id):
+			var node := Models.loot(g.item)
+			node.position = world_pos(g.pos)
+			add_child(node)
+			loot[g.id] = {"node": node}
+		loot[g.id].data = g
+	for id in loot.keys():
+		if not here.has(id):
+			loot[id].node.queue_free()
+			loot.erase(id)
+	for event in s.events:
+		if event.t == "hit":
+			var from := Vector2i(event.fx, event.fy)
+			for m in movers.values():
+				if m.data.pos == from:
+					m.swing = 0.4
+					_face(m.node, world_pos(Vector2i(event.x, event.y)) - world_pos(from))
+					break
+
+func _mover(key: String, data: Dictionary, look: String, colors: Dictionary, equip: Dictionary, stamp: String, seen: Dictionary) -> void:
+	seen[key] = true
+	var m: Dictionary = movers.get(key, {})
+	var goal := world_pos(data.pos)
+	if m.is_empty() or m.look != stamp:
+		var node := Models.character(look, colors, equip)
+		node.position = goal if m.is_empty() else m.node.position
+		if not m.is_empty():
+			node.rotation.y = m.node.rotation.y
+			m.node.queue_free()
+		add_child(node)
+		m = {"node": node, "path": [], "t": 0.0, "swing": m.get("swing", 0.0), "walk": 0.0, "look": stamp}
+		movers[key] = m
+	m.data = data
+	var path: Array = [m.node.position]
+	for step in data.steps:
+		path.append(world_pos(step))
+	if data.steps.is_empty() or m.node.position.distance_to(goal) > 5.0:
+		m.node.position = goal
+		path = []
+	m.path = path
+	m.t = 0.0
+
+static func _face(node: Node3D, dir: Vector3) -> void:
+	if dir.length_squared() > 0.001:
+		node.rotation.y = atan2(dir.x, dir.z)
+
+func _process(delta: float) -> void:
+	_marker_time -= delta
+	if _marker_time <= 0.0:
+		_marker.visible = false
+	for m in movers.values():
+		var node: Node3D = m.node
+		var moving: bool = m.path.size() > 1 and m.t < 1.0
+		if moving:
+			m.t = minf(m.t + delta / Sim.TICK, 1.0)
+			var f: float = m.t * (m.path.size() - 1)
+			var i := mini(int(f), m.path.size() - 2)
+			node.position = m.path[i].lerp(m.path[i + 1], f - i)
+			_face(node, m.path[i + 1] - m.path[i])
+			m.walk += delta * 11.0
+		var swing: float = sin(m.walk) * 0.65 if moving else 0.0
+		m.swing = maxf(m.swing - delta, 0.0)
+		for part in [["leg_l", swing], ["leg_r", -swing], ["arm_l", -swing], ["arm_r", swing]]:
+			var limb: Node3D = node.get_node_or_null(part[0])
+			if limb:
+				limb.rotation.x = part[1]
+		var arm: Node3D = node.get_node_or_null("arm_r")
+		if arm and m.swing > 0.0:
+			arm.rotation.x = -sin(m.swing / 0.4 * PI) * 1.8

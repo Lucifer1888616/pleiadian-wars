@@ -1,0 +1,937 @@
+class_name Sim
+extends RefCounted
+## The authoritative world. Offline play runs one in-process; the dedicated
+## server runs one for everybody. Clients only ever send commands to it.
+
+const TICK := 0.6
+const LOOT_PRIVATE := 100
+const LOOT_LIFE := 300
+const DEATH_PILE_LIFE := 1500  # 15 minutes
+
+var tick_count := 0
+var maps := {}
+var players := {}  # id -> PlayerState
+var npcs := {}  # id -> Dictionary
+var ground := {}  # id -> Dictionary
+var depleted := {}  # "map:object" -> tick it returns
+var trades := {}  # player id -> shared trade Dictionary
+var rng := RandomNumberGenerator.new()
+var _next_id := 1
+
+func _init(seed_value: int = 0) -> void:
+	if seed_value:
+		rng.seed = seed_value
+	else:
+		rng.randomize()
+	for map_id in DB.table("maps"):
+		var map := GameMap.new(map_id)
+		maps[map_id] = map
+		for entry in map.def.npcs:
+			var def: Dictionary = DB.table("npcs")[entry[0]]
+			var home := Vector2i(int(entry[1]), int(entry[2]))
+			var n := {"id": _next(), "type": entry[0], "map": map_id, "home": home, "pos": home,
+				"hp": int(def.hp), "alive": true, "respawn_at": 0, "target": 0, "cooldown": 0, "steps": []}
+			npcs[n.id] = n
+
+func _next() -> int:
+	_next_id += 1
+	return _next_id
+
+# ------------------------------------------------------------------ players
+
+func add_player(id: int, player_name: String, save: Dictionary = {}) -> PlayerState:
+	var p := PlayerState.create(id, player_name)
+	if not save.is_empty():
+		p.load_save(save)
+	else:
+		p.pos = maps[p.map_id].spawn
+	if not maps[p.map_id].walkable(p.pos):
+		p.pos = maps[p.map_id].spawn
+	players[id] = p
+	for pile in save.get("piles", []):
+		if DB.table("items").has(pile.get("item", "")) and maps.has(pile.get("map", "")):
+			_drop(pile.map, Vector2i(int(pile.x), int(pile.y)), pile.item, int(pile.qty), p.name, int(pile.ticks), true)
+	p.message("Welcome to The Pleiadian Wars.")
+	return p
+
+## The save for a player, including their unclaimed death pile.
+func save_of(id: int) -> Dictionary:
+	var p: PlayerState = players[id]
+	var d := p.to_save()
+	d.piles = []
+	for g in ground.values():
+		if g.death and g.owner == p.name:
+			d.piles.append({"map": g.map, "x": g.pos.x, "y": g.pos.y, "item": g.item, "qty": g.qty, "ticks": g.expires - tick_count})
+	return d
+
+func remove_player(id: int) -> Dictionary:
+	if not players.has(id):
+		return {}
+	_cancel_trade(id, "The other player left.")
+	var save := save_of(id)
+	for gid in ground.keys():
+		if ground[gid].death and ground[gid].owner == players[id].name:
+			ground.erase(gid)
+	players.erase(id)
+	for n in npcs.values():
+		if n.target == id:
+			n.target = 0
+	return save
+
+# ------------------------------------------------------------------ commands
+
+static func _int(c: Dictionary, key: String, fallback: int = -1) -> int:
+	var v = c.get(key)
+	if v is int:
+		return v
+	if v is float and is_finite(v):
+		return int(clampf(v, -2e9, 2e9))
+	return fallback
+
+static func _str(c: Dictionary, key: String) -> String:
+	var v = c.get(key)
+	return v if v is String else ""
+
+## Every field is untrusted: it may come from a modified client.
+func command(id: int, c: Dictionary) -> void:
+	if not players.has(id):
+		return
+	var p: PlayerState = players[id]
+	match _str(c, "t"):
+		"walk":
+			var to := Vector2i(_int(c, "x"), _int(c, "y"))
+			var map: GameMap = maps[p.map_id]
+			if to.x >= 0 and to.y >= 0 and to.x < map.size.x and to.y < map.size.y:
+				_interrupt(p)
+				p.action = {"kind": "tile", "pos": to}
+		"interact":
+			_begin_interaction(p, _str(c, "kind"), _int(c, "id"), _str(c, "action"))
+		"run":
+			p.run = c.get("on") is bool and c.on
+		"protect":
+			_set_protect(p, _str(c, "style"))
+		"item":
+			_item_action(p, _int(c, "slot"), _str(c, "action"))
+		"swap":
+			var a := _int(c, "a")
+			var b := _int(c, "b")
+			if a >= 0 and b >= 0 and a < p.INV_SIZE and b < p.INV_SIZE and not trades.has(id):
+				var held = p.inv[a]
+				p.inv[a] = p.inv[b]
+				p.inv[b] = held
+		"unequip":
+			var slot := _str(c, "slot")
+			if p.equip.has(slot) and not trades.has(id):
+				if p.add_item(p.equip[slot], 1) == 1:
+					p.equip.erase(slot)
+				else:
+					p.message("Your inventory is full.")
+		"dialogue":
+			_choose(p, _int(c, "choice"))
+		"bank":
+			_bank(p, c)
+		"shop":
+			_shop(p, c)
+		"craft":
+			if p.ui.type == "craft":
+				var list: Array = DB.table("recipes")[p.ui.station]
+				var i := _int(c, "index")
+				if i >= 0 and i < list.size():
+					p.action = {"kind": "craft", "station": p.ui.station, "index": i, "wait": 0}
+		"trade":
+			_trade_command(p, c)
+		"chat":
+			var text := _str(c, "text").strip_edges().left(120)
+			if text != "" and p.chat_cooldown <= 0:
+				p.chat_cooldown = 2
+				for other in players.values():
+					other.events.append({"t": "chat", "from": p.name, "text": text})
+		"close":
+			_interrupt(p)
+
+func _interrupt(p: PlayerState) -> void:
+	p.action = {}
+	p.path.clear()
+	p.ui = {"type": ""}
+	p.trade_request = 0
+	_cancel_trade(p.id, "Trade declined.")
+
+func _begin_interaction(p: PlayerState, kind: String, target: int, verb: String) -> void:
+	var ok := false
+	match kind:
+		"npc":
+			ok = npcs.has(target) and npcs[target].map == p.map_id and npcs[target].alive
+		"object":
+			ok = target >= 0 and target < maps[p.map_id].objects.size()
+		"ground":
+			ok = ground.has(target) and _sees(p, ground[target])
+		"player":
+			ok = target != p.id and players.has(target) and players[target].map_id == p.map_id
+			verb = "trade"
+	if ok:
+		_interrupt(p)
+		p.action = {"kind": kind, "id": target, "verb": verb, "wait": 0}
+
+# ------------------------------------------------------------------- the tick
+
+func tick() -> void:
+	tick_count += 1
+	for key in depleted.keys():
+		if depleted[key] <= tick_count:
+			depleted.erase(key)
+	for gid in ground.keys():
+		if ground[gid].expires <= tick_count:
+			ground.erase(gid)
+	for p in players.values():
+		_tick_player(p)
+	for n in npcs.values():
+		_tick_npc(n)
+
+func _tick_player(p: PlayerState) -> void:
+	p.steps = []
+	p.cooldown = maxi(p.cooldown - 1, 0)
+	p.eat_cooldown = maxi(p.eat_cooldown - 1, 0)
+	p.chat_cooldown = maxi(p.chat_cooldown - 1, 0)
+	if tick_count % 20 == 0 and p.hp < p.level("vitality"):
+		p.hp += 1
+	if p.protect != "" and tick_count % 2 == 0:
+		p.resonance -= 1
+		if p.resonance <= 0:
+			p.resonance = 0
+			p.protect = ""
+			p.message("Your resonance is exhausted. Meditate at a shrine.")
+	if not p.action.is_empty():
+		_act(p)
+	if p.steps.is_empty() and tick_count % 2 == 0:
+		p.energy = mini(p.energy + 1, 100)
+
+func _walk(p: PlayerState) -> void:
+	var count := 2 if p.run and p.energy > 0 else 1
+	var map: GameMap = maps[p.map_id]
+	for i in count:
+		if p.path.is_empty() or not map.can_step(p.pos, p.path[0]):
+			break
+		p.pos = p.path.pop_front()
+		p.steps.append(p.pos)
+	if p.steps.size() == 2:
+		p.energy -= 1
+
+static func _adjacent(a: Vector2i, b: Vector2i) -> bool:
+	return absi(a.x - b.x) + absi(a.y - b.y) == 1
+
+static func _distance(a: Vector2i, b: Vector2i) -> int:
+	return maxi(absi(a.x - b.x), absi(a.y - b.y))
+
+func _in_range(map: GameMap, from: Vector2i, to: Vector2i, reach: int) -> bool:
+	if reach <= 1:
+		return _adjacent(from, to)
+	return from != to and _distance(from, to) <= reach and map.line_of_sight(from, to)
+
+## Walks toward the target; true once the player is in reach of it.
+func _approach(p: PlayerState, target: Vector2i, reach: int) -> bool:
+	var map: GameMap = maps[p.map_id]
+	var there := func(t: Vector2i) -> bool:
+		return t == target if reach == 0 else _in_range(map, t, target, reach)
+	if there.call(p.pos):
+		p.path.clear()
+		return true
+	p.path = map.find_path(p.pos, there, target)
+	if p.path.is_empty():
+		p.message("You can't reach that.")
+		p.action = {}
+		return false
+	_walk(p)
+	# Act on the same tick you arrive, as long as the tile is right.
+	return there.call(p.pos)
+
+func _weapon(p: PlayerState) -> Dictionary:
+	if p.equip.has("weapon"):
+		return DB.item(p.equip.weapon)
+	return {"style": "blade", "power": 0, "accuracy": 0}
+
+func _act(p: PlayerState) -> void:
+	var a := p.action
+	match a.kind:
+		"tile":
+			var map: GameMap = maps[p.map_id]
+			var to: Vector2i = a.pos
+			if p.path.is_empty():
+				p.path = map.find_path(p.pos, func(t): return t == to, to)
+			_walk(p)
+			if p.path.is_empty():
+				p.action = {}
+		"npc":
+			var n: Dictionary = npcs.get(a.id, {})
+			if n.is_empty() or not n.alive or n.map != p.map_id:
+				p.action = {}
+			elif DB.table("npcs")[n.type].hostile and a.verb == "attack":
+				_attack_npc(p, n)
+			elif not DB.table("npcs")[n.type].hostile and _approach(p, n.pos, 1):
+				p.action = {}
+				_talk(p, n.type, "")
+		"object":
+			_use_object(p, maps[p.map_id].objects[a.id])
+		"ground":
+			var g: Dictionary = ground.get(a.id, {})
+			if g.is_empty() or not _sees(p, g):
+				p.action = {}
+			elif _approach(p, g.pos, 0):
+				var got := p.add_item(g.item, g.qty)
+				g.qty -= got
+				if g.qty <= 0:
+					ground.erase(g.id)
+				if got == 0:
+					p.message("Your inventory is full.")
+				p.action = {}
+		"player":
+			var other: PlayerState = players.get(a.id)
+			if other == null or other.map_id != p.map_id:
+				p.action = {}
+			elif _approach(p, other.pos, 1):
+				p.action = {}
+				_request_trade(p, other)
+		"craft":
+			_craft(p)
+
+# ------------------------------------------------------------------- combat
+
+static func triangle(attacker: String, defender: String) -> float:
+	var beats := {"blade": "photonic", "photonic": "disciplines", "disciplines": "blade"}
+	if beats.get(attacker) == defender:
+		return 1.2
+	if beats.get(defender) == attacker:
+		return 0.8
+	return 1.0
+
+func _roll_hit(att_level: int, accuracy: int, def_level: int, defence: int, max_hit: int, mult: float) -> int:
+	var att := (att_level + 8) * (accuracy + 64) * mult
+	var dfn := float((def_level + 8) * (defence + 64))
+	if rng.randf() >= att / (att + dfn):
+		return 0
+	return rng.randi_range(1, maxi(1, int(round(max_hit * mult))))
+
+func _attack_npc(p: PlayerState, n: Dictionary) -> void:
+	var weapon := _weapon(p)
+	var style: String = weapon.style
+	var reach := int(weapon.get("range", 1))
+	if not _approach(p, n.pos, reach) or p.cooldown > 0:
+		return
+	var ammo: String = weapon.get("ammo", "")
+	if ammo != "":
+		if p.remove_item(ammo, 1) == 0:
+			p.message("You have no %s left." % DB.item(ammo).name.to_lower())
+			p.action = {}
+			return
+	p.cooldown = 4
+	var skill: String = {"blade": "bladecraft", "photonic": "photonics", "disciplines": "disciplines"}[style]
+	var def: Dictionary = DB.table("npcs")[n.type]
+	var max_hit := 1 + int((p.level(skill) + 7) * (int(weapon.get("power", 0)) + 8) / 64.0)
+	var dmg := _roll_hit(p.level(skill), int(weapon.get("accuracy", 0)), int(def.defence), 0, max_hit, triangle(style, def.style))
+	dmg = mini(dmg, n.hp)
+	n.hp -= dmg
+	_hit_event(p.map_id, n.pos, dmg, p.pos, style)
+	p.gain(skill, dmg * 16)
+	p.gain("vitality", dmg * 5)
+	if n.target == 0:
+		n.target = p.id
+		n.cooldown = 2
+	if n.hp <= 0:
+		_kill_npc(p, n)
+
+func _kill_npc(p: PlayerState, n: Dictionary) -> void:
+	var def: Dictionary = DB.table("npcs")[n.type]
+	n.alive = false
+	n.target = 0
+	n.respawn_at = tick_count + int(def.respawn)
+	p.action = {}
+	for drop in def.drops:
+		if rng.randf() < float(drop.chance):
+			_drop(n.map, n.pos, drop.item, rng.randi_range(int(drop.min), int(drop.max)), p.name, LOOT_LIFE, false)
+	for quest in p.quests:
+		var state: Dictionary = p.quests[quest]
+		if state.done:
+			continue
+		var stage: Dictionary = DB.table("quests")[quest].stages[state.stage]
+		if stage.has("kill") and stage.kill.npc == n.type and state.kills < int(stage.kill.count):
+			state.kills += 1
+			p.message("%s: %d/%d" % [def.name, state.kills, int(stage.kill.count)])
+
+func _hit_event(map_id: String, at: Vector2i, dmg: int, from: Vector2i, style: String) -> void:
+	for p in players.values():
+		if p.map_id == map_id:
+			p.events.append({"t": "hit", "x": at.x, "y": at.y, "dmg": dmg, "fx": from.x, "fy": from.y, "style": style})
+
+func _tick_npc(n: Dictionary) -> void:
+	n.steps = []
+	var def: Dictionary = DB.table("npcs")[n.type]
+	if not n.alive:
+		if tick_count >= n.respawn_at:
+			n.alive = true
+			n.hp = int(def.hp)
+			n.pos = n.home
+		return
+	if not def.hostile:
+		return
+	var map: GameMap = maps[n.map]
+	n.cooldown = maxi(n.cooldown - 1, 0)
+	var target: PlayerState = players.get(n.target)
+	if target != null and (target.map_id != n.map or _distance(n.home, target.pos) > 11):
+		n.target = 0
+		target = null
+		n.hp = int(def.hp)
+	if target == null and int(def.aggro) > 0:
+		for p in players.values():
+			if p.map_id == n.map and _distance(n.pos, p.pos) <= int(def.aggro) \
+					and _distance(n.home, p.pos) <= 11 and map.line_of_sight(n.pos, p.pos):
+				n.target = p.id
+				target = p
+				n.cooldown = 2
+				break
+	if target == null:
+		if n.pos != n.home and _distance(n.pos, n.home) > int(def.wander):
+			_npc_step(n, n.home)
+		elif rng.randf() < 0.12:
+			var to: Vector2i = n.pos + GameMap.DIRS[rng.randi() % 4]
+			if _distance(to, n.home) <= int(def.wander) and map.can_step(n.pos, to):
+				n.pos = to
+				n.steps.append(to)
+		return
+	var reach := int(def.range)
+	if not _in_range(map, n.pos, target.pos, reach):
+		_npc_step(n, target.pos)
+		return
+	if n.cooldown > 0:
+		return
+	n.cooldown = 4
+	var guard_style: String = _weapon(target).style
+	var dmg := _roll_hit(int(def.attack), 0, target.level("guard"), target.equipment_bonus("defence"),
+		int(def.max_hit), triangle(def.style, guard_style))
+	if target.protect == def.style:
+		dmg = int(dmg * 0.3)
+	dmg = mini(dmg, target.hp)
+	target.hp -= dmg
+	_hit_event(n.map, target.pos, dmg, n.pos, def.style)
+	target.gain("guard", dmg * 8)
+	# Fight back if idle.
+	if target.action.is_empty() and target.ui.type == "":
+		target.action = {"kind": "npc", "id": n.id, "verb": "attack", "wait": 0}
+	if target.hp <= 0:
+		_die(target)
+
+func _npc_step(n: Dictionary, to: Vector2i) -> void:
+	var map: GameMap = maps[n.map]
+	var path := map.find_path(n.pos, func(t): return _adjacent(t, to), to)
+	if not path.is_empty():
+		n.pos = path[0]
+		n.steps.append(n.pos)
+
+## You keep your three most valuable items; the rest wait where you fell.
+func _die(p: PlayerState) -> void:
+	_interrupt(p)
+	var carried: Array = []
+	for slot in p.inv:
+		if slot != null:
+			if DB.stackable(slot[0]):
+				carried.append([slot[0], slot[1]])
+			else:
+				carried.append([slot[0], 1])
+	for slot in p.equip:
+		carried.append([p.equip[slot], 1])
+	carried.sort_custom(func(a, b): return int(DB.item(a[0]).value) > int(DB.item(b[0]).value))
+	p.inv.fill(null)
+	p.equip = {}
+	for i in carried.size():
+		var item: String = carried[i][0]
+		var qty: int = carried[i][1]
+		if i < 3:
+			p.add_item(item, 1)
+			qty -= 1
+		if qty > 0:
+			_drop(p.map_id, p.pos, item, qty, p.name, DEATH_PILE_LIFE, true)
+	for n in npcs.values():
+		if n.target == p.id:
+			n.target = 0
+	p.protect = ""
+	p.map_id = "valorian"
+	p.pos = maps.valorian.spawn
+	p.steps = []
+	p.hp = p.level("vitality")
+	p.resonance = p.max_resonance()
+	p.message("You wake in a continuity chamber. Your dropped items wait for 15 minutes.")
+
+func _drop(map_id: String, at: Vector2i, item: String, qty: int, owner: String, life: int, death: bool) -> void:
+	var id := _next()
+	ground[id] = {"id": id, "map": map_id, "pos": at, "item": item, "qty": qty, "owner": owner,
+		"public_at": tick_count + LOOT_PRIVATE, "expires": tick_count + life, "death": death}
+
+func _sees(p: PlayerState, g: Dictionary) -> bool:
+	if g.map != p.map_id:
+		return false
+	if g.owner == p.name:
+		return true
+	return not g.death and tick_count >= g.public_at
+
+# ---------------------------------------------------- resources and stations
+
+func _use_object(p: PlayerState, obj: Dictionary) -> void:
+	var def: Dictionary = DB.table("objects")[obj.type]
+	var reach := 1
+	if not _approach(p, obj.pos, reach):
+		return
+	if def.kind == "resource":
+		_gather(p, obj, def)
+		return
+	match obj.type:
+		"bank":
+			p.ui = {"type": "bank"}
+		"forge", "stove", "workbench":
+			p.ui = {"type": "craft", "station": obj.type}
+		"shrine":
+			if p.action.wait == 0:
+				p.message("You settle into contemplation.")
+			p.action.wait += 1
+			if p.action.wait % 3 == 0:
+				p.gain("contemplation", 14)
+				p.resonance = mini(p.resonance + 3, p.max_resonance())
+			return
+		_:
+			_use_gate(p, def)
+	p.action = {}
+
+func _use_gate(p: PlayerState, def: Dictionary) -> void:
+	var need: Dictionary = def.require
+	if need.has("quest") and not p.quests.get(need.quest, {}).get("done", false):
+		p.message("The gate is sealed. Complete %s first." % DB.table("quests")[need.quest].name)
+		return
+	if need.has("skill") and p.level(need.skill[0]) < int(need.skill[1]):
+		p.message("You need %s level %d to use this gate." % [Skills.title(need.skill[0]), int(need.skill[1])])
+		return
+	p.map_id = def.dest
+	p.pos = Vector2i(int(def.arrive[0]), int(def.arrive[1]))
+	p.steps = []
+	p.path.clear()
+	p.protect = ""
+	for n in npcs.values():
+		if n.target == p.id:
+			n.target = 0
+	p.gain("navigation", 60)
+	p.message("You step through to %s." % maps[p.map_id].def.name)
+
+func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
+	var key := "%s:%d" % [p.map_id, obj.id]
+	if depleted.has(key):
+		p.action = {}
+		return
+	if p.level(def.skill) < int(def.level):
+		p.message("You need %s level %d for that." % [Skills.title(def.skill), int(def.level)])
+		p.action = {}
+		return
+	if p.room_for(def.gives) == 0:
+		p.message("Your inventory is full.")
+		p.action = {}
+		return
+	p.action.wait += 1
+	if p.action.wait % 3 != 0:
+		return
+	var chance := minf(0.95, float(def.chance) + (p.level(def.skill) - int(def.level)) * 0.01)
+	if rng.randf() >= chance:
+		return
+	p.add_item(def.gives, 1)
+	p.gain(def.skill, int(def.xp))
+	p.message("You get: %s." % DB.item(def.gives).name)
+	_quest_find(p, def)
+	if int(def.respawn) > 0:
+		depleted[key] = tick_count + int(def.respawn)
+		p.action = {}
+
+## Some resources also hold an item a quest is looking for.
+func _quest_find(p: PlayerState, def: Dictionary) -> void:
+	var find: Dictionary = def.get("quest_find", {})
+	if find.is_empty() or str(quest_stage(p, find.quest)) != str(int(find.stage)):
+		return
+	if p.count(find.item) > 0 or p.bank.has(find.item) or rng.randf() >= float(find.chance):
+		return
+	if p.add_item(find.item, 1) == 1:
+		p.message("You also find: %s." % DB.item(find.item).name)
+	else:
+		p.message("You spot something important, but your inventory is full.")
+
+func _craft(p: PlayerState) -> void:
+	var a := p.action
+	a.wait += 1
+	if a.wait % 3 != 1:
+		return
+	var r: Dictionary = DB.table("recipes")[a.station][a.index]
+	var fail := ""
+	if p.level(r.skill) < int(r.level):
+		fail = "You need %s level %d for that." % [Skills.title(r.skill), int(r.level)]
+	for item in r.inputs:
+		if p.count(item) < int(r.inputs[item]):
+			fail = "You need %d x %s." % [int(r.inputs[item]), DB.item(item).name]
+	if fail != "":
+		if a.wait == 1:
+			p.message(fail)
+		p.action = {}
+		return
+	var held := p.inv.duplicate(true)
+	for item in r.inputs:
+		p.remove_item(item, int(r.inputs[item]))
+	var burnt: bool = r.burn and rng.randf() < maxf(0.0, 0.35 - (p.level(r.skill) - int(r.level)) * 0.02)
+	var out: String = "burnt_food" if burnt else r.output
+	if p.room_for(out) < int(r.qty):
+		p.inv = held
+		p.message("Your inventory is full.")
+		p.action = {}
+		return
+	p.add_item(out, int(r.qty))
+	if burnt:
+		p.message("You burn the food.")
+	else:
+		p.gain(r.skill, int(r.xp))
+		p.message("You make: %s." % r.name)
+
+# -------------------------------------------------- items, shields, bank, shop
+
+func _set_protect(p: PlayerState, style: String) -> void:
+	var levels := {"blade": 1, "photonic": 5, "disciplines": 10}
+	if style == "" or p.protect == style:
+		p.protect = ""
+	elif levels.has(style):
+		if p.level("contemplation") < levels[style]:
+			p.message("You need Contemplation level %d for that shield." % levels[style])
+		elif p.resonance <= 0:
+			p.message("Your resonance is exhausted.")
+		else:
+			p.protect = style
+
+func _item_action(p: PlayerState, slot: int, verb: String) -> void:
+	if slot < 0 or slot >= p.INV_SIZE or p.inv[slot] == null or trades.has(p.id):
+		return
+	var item: String = p.inv[slot][0]
+	var def := DB.item(item)
+	match verb:
+		"equip":
+			if not def.has("slot"):
+				return
+			for skill in def.req:
+				if p.level(skill) < int(def.req[skill]):
+					p.message("You need %s level %d to equip that." % [Skills.title(skill), int(def.req[skill])])
+					return
+			var previous: String = p.equip.get(def.slot, "")
+			p.inv[slot] = null if previous == "" else [previous, 1]
+			p.equip[def.slot] = item
+		"eat":
+			if def.has("heal") and p.eat_cooldown == 0:
+				p.eat_cooldown = 3
+				p.cooldown = maxi(p.cooldown, 2)
+				p.inv[slot] = null
+				p.hp = mini(p.hp + int(def.heal), p.level("vitality"))
+				p.message("You eat the %s." % def.name.to_lower())
+		"drop":
+			if def.get("quest", false):
+				p.inv[slot] = null
+				p.message("You discard it. You can obtain another.")
+				return
+			_drop(p.map_id, p.pos, item, p.inv[slot][1], p.name, LOOT_LIFE, false)
+			p.inv[slot] = null
+
+func _bank(p: PlayerState, c: Dictionary) -> void:
+	if p.ui.type != "bank":
+		return
+	match _str(c, "op"):
+		"deposit":
+			var slot := _int(c, "slot")
+			if slot >= 0 and slot < p.INV_SIZE and p.inv[slot] != null:
+				var item: String = p.inv[slot][0]
+				var qty := p.remove_item(item, maxi(_int(c, "qty", 1), 0))
+				if qty > 0:
+					p.bank[item] = p.bank.get(item, 0) + qty
+		"deposit_all":
+			for slot in p.inv:
+				if slot != null:
+					p.bank[slot[0]] = p.bank.get(slot[0], 0) + slot[1]
+			p.inv.fill(null)
+		"withdraw":
+			var item := _str(c, "item")
+			if p.bank.has(item):
+				var got := p.add_item(item, clampi(_int(c, "qty", 1), 0, p.bank[item]))
+				p.bank[item] -= got
+				if p.bank[item] <= 0:
+					p.bank.erase(item)
+				if got == 0:
+					p.message("Your inventory is full.")
+
+static func buy_price(item: String) -> int:
+	return maxi(1, int(DB.item(item).value))
+
+static func sell_price(item: String) -> int:
+	return int(DB.item(item).value * 0.4)
+
+func _shop(p: PlayerState, c: Dictionary) -> void:
+	if p.ui.type != "shop":
+		return
+	var qty := clampi(_int(c, "qty", 1), 0, 1000)
+	match _str(c, "op"):
+		"buy":
+			var item := _str(c, "item")
+			if not item in DB.table("shops")[p.ui.shop].stock:
+				return
+			var price := buy_price(item)
+			qty = mini(qty, p.count("stellar_mark") / price)
+			if qty <= 0:
+				p.message("You can't afford that.")
+				return
+			var held := p.inv.duplicate(true)
+			p.remove_item("stellar_mark", qty * price)
+			var got := p.add_item(item, qty)
+			if got < qty:
+				p.inv = held
+				p.remove_item("stellar_mark", got * price)
+				if p.add_item(item, got) < got or got == 0:
+					p.inv = held
+					p.message("Your inventory is full.")
+		"sell":
+			var slot := _int(c, "slot")
+			if slot < 0 or slot >= p.INV_SIZE or p.inv[slot] == null:
+				return
+			var item: String = p.inv[slot][0]
+			if item == "stellar_mark" or DB.item(item).get("quest", false) or sell_price(item) <= 0:
+				p.message("The quartermaster won't buy that.")
+				return
+			qty = mini(qty, p.count(item))
+			var held := p.inv.duplicate(true)
+			p.remove_item(item, qty)
+			if p.add_item("stellar_mark", qty * sell_price(item)) < qty * sell_price(item):
+				p.inv = held
+				p.message("Your inventory is full.")
+
+# -------------------------------------------------------- dialogue and quests
+
+static func quest_stage(p: PlayerState, quest: String):
+	if not p.quests.has(quest):
+		return "new"
+	if p.quests[quest].done:
+		return "done"
+	return p.quests[quest].stage
+
+func stage_ready(p: PlayerState, quest: String) -> bool:
+	var state: Dictionary = p.quests.get(quest, {})
+	if state.is_empty() or state.done:
+		return false
+	var stage: Dictionary = DB.table("quests")[quest].stages[state.stage]
+	if stage.has("kill") and state.kills < int(stage.kill.count):
+		return false
+	for item in stage.get("bring", {}):
+		if p.count(item) < int(stage.bring[item]):
+			return false
+	return true
+
+func _condition(p: PlayerState, c: Dictionary) -> bool:
+	if c.has("quest"):
+		var want = c.get("stage", "new")
+		var have = quest_stage(p, c.quest)
+		if typeof(have) == TYPE_STRING:
+			if not (want is String and want == have):
+				return false
+		elif want is String or int(want) != have:
+			return false
+		if c.has("ready") and stage_ready(p, c.quest) != c.ready:
+			return false
+	for item in c.get("has", {}):
+		if p.count(item) < int(c.has[item]):
+			return false
+	return true
+
+## Opens a dialogue node; an empty node means "pick this speaker's entry".
+func _talk(p: PlayerState, npc: String, node: String) -> void:
+	var tree: Dictionary = DB.table("dialogues")[npc]
+	if node == "":
+		for entry in tree.entry:
+			if not entry.has("if") or _condition(p, entry["if"]):
+				node = entry.node
+				break
+	var options: Array = []
+	var all: Array = tree.nodes[node].options
+	for i in all.size():
+		if not all[i].has("if") or _condition(p, all[i]["if"]):
+			options.append({"text": all[i].text, "index": i})
+	p.ui = {"type": "dialogue", "npc": npc, "node": node, "text": tree.nodes[node].text, "options": options}
+
+func _choose(p: PlayerState, choice: int) -> void:
+	if p.ui.type != "dialogue" or choice < 0 or choice >= p.ui.options.size():
+		return
+	var npc: String = p.ui.npc
+	var option: Dictionary = DB.table("dialogues")[npc].nodes[p.ui.node].options[p.ui.options[choice].index]
+	p.ui = {"type": ""}
+	for act in option.get("do", []):
+		match act[0]:
+			"start_quest":
+				if not p.quests.has(act[1]):
+					p.quests[act[1]] = {"stage": 0, "kills": 0, "done": false}
+					p.message("Quest started: %s." % DB.table("quests")[act[1]].name)
+			"advance":
+				_advance(p, act[1])
+			"take":
+				p.remove_item(act[1], int(act[2]))
+			"shop":
+				p.ui = {"type": "shop", "shop": act[1]}
+	if option.has("goto"):
+		_talk(p, npc, option.goto)
+
+## Completes the current stage if its requirement is met. "bring" items are
+## handed over by the dialogue's own "take" action before this is called.
+func _advance(p: PlayerState, quest: String) -> void:
+	var state: Dictionary = p.quests.get(quest, {})
+	if state.is_empty() or state.done:
+		return
+	var def: Dictionary = DB.table("quests")[quest]
+	var stage: Dictionary = def.stages[state.stage]
+	if stage.has("kill") and state.kills < int(stage.kill.count):
+		return
+	if state.stage + 1 < def.stages.size():
+		state.stage += 1
+		state.kills = 0
+		return
+	state.done = true
+	p.message("Quest complete: %s!" % def.name)
+	for skill in def.reward.xp:
+		p.gain(skill, int(def.reward.xp[skill]))
+	for item in def.reward.items:
+		var qty := int(def.reward.items[item])
+		var got := p.add_item(item, qty)
+		if got < qty:
+			p.bank[item] = p.bank.get(item, 0) + qty - got
+			p.message("No room: %s was sent to your bank." % DB.item(item).name)
+
+# ------------------------------------------------------------------- trading
+
+func _request_trade(p: PlayerState, other: PlayerState) -> void:
+	if trades.has(p.id) or trades.has(other.id):
+		p.message("That player is busy.")
+		return
+	if other.trade_request == p.id and _adjacent(p.pos, other.pos):
+		var t := {"a": p.id, "b": other.id, "offer": {p.id: {}, other.id: {}}, "ok": {p.id: false, other.id: false}, "stage": 1}
+		trades[p.id] = t
+		trades[other.id] = t
+		for who in [p, other]:
+			who.action = {}
+			who.path.clear()
+			who.ui = {"type": "trade"}
+			who.trade_request = 0
+	else:
+		p.trade_request = other.id
+		p.message("Sending a trade request to %s..." % other.name)
+		other.events.append({"t": "msg", "text": "%s wishes to trade with you. Right-click them to accept." % p.name})
+
+func _cancel_trade(id: int, why: String) -> void:
+	if not trades.has(id):
+		return
+	var t: Dictionary = trades[id]
+	for who in [t.a, t.b]:
+		trades.erase(who)
+		if players.has(who):
+			players[who].ui = {"type": ""}
+			players[who].message(why)
+
+func _trade_command(p: PlayerState, c: Dictionary) -> void:
+	if not trades.has(p.id):
+		return
+	var t: Dictionary = trades[p.id]
+	var mine: Dictionary = t.offer[p.id]
+	var changed := false
+	match _str(c, "op"):
+		"offer":
+			var slot := _int(c, "slot")
+			if t.stage == 1 and slot >= 0 and slot < p.INV_SIZE and p.inv[slot] != null:
+				var item: String = p.inv[slot][0]
+				if DB.item(item).get("quest", false):
+					p.message("That can't be traded.")
+					return
+				var total := mini(mine.get(item, 0) + maxi(_int(c, "qty", 1), 0), p.count(item))
+				changed = total != mine.get(item, 0)
+				if total > 0:
+					mine[item] = total
+		"remove":
+			var item := _str(c, "item")
+			if t.stage == 1 and mine.has(item):
+				mine.erase(item)
+				changed = true
+		"accept":
+			# The client names the screen it saw, so a late click can't confirm the next one.
+			if _int(c, "stage") != t.stage:
+				return
+			t.ok[p.id] = true
+			if t.ok[t.a] and t.ok[t.b]:
+				if t.stage == 1:
+					t.stage = 2
+					t.ok = {t.a: false, t.b: false}
+				else:
+					_complete_trade(t)
+		"decline":
+			_cancel_trade(p.id, "Trade declined.")
+	if changed:
+		t.ok = {t.a: false, t.b: false}
+
+## Swaps both offers at once, or neither.
+func _complete_trade(t: Dictionary) -> void:
+	var a: PlayerState = players[t.a]
+	var b: PlayerState = players[t.b]
+	var held_a := a.inv.duplicate(true)
+	var held_b := b.inv.duplicate(true)
+	var ok := true
+	for pair in [[a, t.offer[t.a]], [b, t.offer[t.b]]]:
+		for item in pair[1]:
+			ok = pair[0].remove_item(item, pair[1][item]) == pair[1][item] and ok
+	for pair in [[b, t.offer[t.a]], [a, t.offer[t.b]]]:
+		for item in pair[1]:
+			ok = pair[0].add_item(item, pair[1][item]) == pair[1][item] and ok
+	if not ok:
+		a.inv = held_a
+		b.inv = held_b
+		_cancel_trade(t.a, "Trade failed: not enough inventory space.")
+		return
+	_cancel_trade(t.a, "Trade complete.")
+
+# ----------------------------------------------------------------- snapshots
+
+## What one player is allowed to know this tick.
+func snapshot(id: int) -> Dictionary:
+	var p: PlayerState = players[id]
+	var s := {"tick": tick_count, "map": p.map_id, "players": [], "npcs": [], "depleted": [], "ground": []}
+	for other in players.values():
+		if other.map_id == p.map_id:
+			s.players.append({"id": other.id, "name": other.name, "pos": other.pos, "steps": other.steps,
+				"hp": other.hp, "max_hp": other.level("vitality"), "equip": other.equip,
+				"protect": other.protect, "level": other.combat_level()})
+	for n in npcs.values():
+		if n.map == p.map_id and n.alive:
+			s.npcs.append({"id": n.id, "type": n.type, "pos": n.pos, "steps": n.steps, "hp": n.hp})
+	for obj in maps[p.map_id].objects:
+		if depleted.has("%s:%d" % [p.map_id, obj.id]):
+			s.depleted.append(obj.id)
+	for g in ground.values():
+		if _sees(p, g):
+			s.ground.append({"id": g.id, "pos": g.pos, "item": g.item, "qty": g.qty})
+	var quest_view := {}
+	for q in p.quests:
+		quest_view[q] = p.quests[q].duplicate()
+		quest_view[q].ready = stage_ready(p, q)
+	var ui: Dictionary = p.ui.duplicate(true)
+	if ui.type == "bank":
+		ui.items = p.bank.duplicate()
+	elif ui.type == "trade" and trades.has(id):
+		var t: Dictionary = trades[id]
+		var them: int = t.b if t.a == id else t.a
+		ui.merge({"with": players[them].name, "stage": t.stage, "mine": t.offer[id].duplicate(),
+			"theirs": t.offer[them].duplicate(), "ok": t.ok[id], "their_ok": t.ok[them]})
+	s.you = {"id": id, "hp": p.hp, "resonance": p.resonance, "max_resonance": p.max_resonance(),
+		"run": p.run, "energy": p.energy, "protect": p.protect, "xp": p.xp.duplicate(),
+		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
+		"level": p.combat_level(), "ui": ui}
+	s.events = p.events.duplicate()
+	return s
+
+## Call once per tick after every player's snapshot has been taken.
+func clear_events() -> void:
+	for p in players.values():
+		p.events.clear()

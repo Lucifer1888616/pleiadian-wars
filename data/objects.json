@@ -1,0 +1,219 @@
+{
+ "alloy_rock": {
+  "name": "Alloy vein",
+  "model": "rock",
+  "color": "#8d99a8",
+  "skill": "mining",
+  "level": 1,
+  "xp": 22,
+  "gives": "alloy_ore",
+  "action": "Mine",
+  "respawn": 8,
+  "chance": 0.55,
+  "kind": "resource"
+ },
+ "crystal_cluster": {
+  "name": "Resonance crystal",
+  "model": "crystal",
+  "color": "#7fd8ff",
+  "skill": "mining",
+  "level": 10,
+  "xp": 45,
+  "gives": "resonance_crystal",
+  "action": "Mine",
+  "respawn": 14,
+  "chance": 0.45,
+  "kind": "resource"
+ },
+ "obsidian_rock": {
+  "name": "Obsidian vein",
+  "model": "rock",
+  "color": "#3a2f45",
+  "skill": "mining",
+  "level": 20,
+  "xp": 80,
+  "gives": "obsidian_ore",
+  "action": "Mine",
+  "respawn": 22,
+  "chance": 0.4,
+  "kind": "resource"
+ },
+ "fishing_pool": {
+  "name": "Glimmering shoal",
+  "model": "pool",
+  "color": "#bff3ff",
+  "skill": "aquaculture",
+  "level": 1,
+  "xp": 20,
+  "gives": "raw_fin",
+  "action": "Net",
+  "respawn": 0,
+  "chance": 0.45,
+  "kind": "resource"
+ },
+ "sylvan_bush": {
+  "name": "Sylvan fruit plant",
+  "model": "bush",
+  "color": "#c86fd0",
+  "skill": "cultivation",
+  "level": 1,
+  "xp": 18,
+  "gives": "sylvan_fruit",
+  "action": "Harvest",
+  "respawn": 12,
+  "chance": 0.7,
+  "kind": "resource"
+ },
+ "wreck": {
+  "name": "Downed fighter wreck",
+  "model": "wreck",
+  "color": "#b06a45",
+  "skill": "salvaging",
+  "level": 1,
+  "xp": 24,
+  "gives": "scrap",
+  "action": "Salvage",
+  "respawn": 14,
+  "chance": 0.55,
+  "kind": "resource"
+ },
+ "ruin": {
+  "name": "Predecessor ruin",
+  "model": "ruin",
+  "color": "#e9e2c8",
+  "skill": "archaeology",
+  "level": 1,
+  "xp": 28,
+  "gives": "fragment",
+  "action": "Excavate",
+  "respawn": 12,
+  "chance": 0.45,
+  "kind": "resource"
+ },
+ "cache": {
+  "name": "Sealed Imperial cache",
+  "model": "chest",
+  "color": "#7a1f1f",
+  "skill": "infiltration",
+  "level": 1,
+  "xp": 35,
+  "gives": "circuit",
+  "action": "Pick",
+  "respawn": 18,
+  "chance": 0.4,
+  "kind": "resource",
+  "quest_find": {
+   "quest": "prisoner",
+   "stage": 0,
+   "item": "cipher",
+   "chance": 0.4
+  }
+ },
+ "chitin_shed": {
+  "name": "Molting husk",
+  "model": "bush",
+  "color": "#d8d0b0",
+  "skill": "salvaging",
+  "level": 15,
+  "xp": 50,
+  "gives": "mantid_chitin",
+  "action": "Gather",
+  "respawn": 18,
+  "chance": 0.5,
+  "kind": "resource"
+ },
+ "forge": {
+  "name": "Crystalline forge",
+  "model": "forge",
+  "color": "#ff9a3c",
+  "action": "Smith",
+  "kind": "station"
+ },
+ "stove": {
+  "name": "Field stove",
+  "model": "stove",
+  "color": "#c96f4a",
+  "action": "Cook",
+  "kind": "station"
+ },
+ "workbench": {
+  "name": "Engineering bench",
+  "model": "bench",
+  "color": "#6c7f99",
+  "action": "Assemble",
+  "kind": "station"
+ },
+ "shrine": {
+  "name": "Contemplation shrine",
+  "model": "shrine",
+  "color": "#bfa8ff",
+  "action": "Meditate",
+  "kind": "station"
+ },
+ "bank": {
+  "name": "Commonwealth vault",
+  "model": "vault",
+  "color": "#5fd0c0",
+  "action": "Bank",
+  "kind": "station"
+ },
+ "gate_mars": {
+  "name": "Gate to Mars",
+  "model": "gate",
+  "color": "#ff6a4d",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "mars",
+  "arrive": [
+   40,
+   22
+  ],
+  "require": {
+   "quest": "broken_vessel"
+  }
+ },
+ "gate_mantid": {
+  "name": "Gate to the Pale Citadel",
+  "model": "gate",
+  "color": "#e9e2c8",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "mantid",
+  "arrive": [
+   7,
+   22
+  ],
+  "require": {
+   "skill": [
+    "navigation",
+    2
+   ]
+  }
+ },
+ "gate_home_mars": {
+  "name": "Gate to Valorian",
+  "model": "gate",
+  "color": "#7fd8ff",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "valorian",
+  "arrive": [
+   5,
+   22
+  ],
+  "require": {}
+ },
+ "gate_home_mantid": {
+  "name": "Gate to Valorian",
+  "model": "gate",
+  "color": "#7fd8ff",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "valorian",
+  "arrive": [
+   42,
+   22
+  ],
+  "require": {}
+ }
+}

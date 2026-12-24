@@ -1,0 +1,72 @@
+{
+ "broken_vessel": {
+  "name": "The Broken Vessel",
+  "stages": [
+   {
+    "journal": "Kaelen Astravar wants proof that you can defend others. Disable 3 training drones south of the academy.",
+    "kill": {
+     "npc": "training_drone",
+     "count": 3
+    }
+   },
+   {
+    "journal": "The drones are down. Return to Kaelen.",
+    "talk": "kaelen"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "bladecraft": 300,
+    "guard": 300
+   },
+   "items": {
+    "stellar_mark": 150,
+    "harmonic_shield": 1
+   }
+  }
+ },
+ "prisoner": {
+  "name": "The Prisoner from Mars",
+  "stages": [
+   {
+    "journal": "Drazek Thal, a legionnaire who has left the Empire, needs an Imperial cipher from a sealed cache on Mars.",
+    "bring": {
+     "cipher": 1
+    }
+   },
+   {
+    "journal": "Take Drazek's word to Seraya on Valorian.",
+    "talk": "seraya"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "infiltration": 600,
+    "navigation": 250
+   },
+   "items": {
+    "stellar_mark": 400
+   }
+  }
+ },
+ "pale_question": {
+  "name": "The Pale Question",
+  "stages": [
+   {
+    "journal": "Ssil'Veyra asks for 3 Predecessor fragments from the ruins of the Pale Citadel.",
+    "bring": {
+     "fragment": 3
+    }
+   }
+  ],
+  "reward": {
+   "xp": {
+    "archaeology": 900,
+    "contemplation": 500
+   },
+   "items": {
+    "guardian_blade": 1
+   }
+  }
+ }
+}

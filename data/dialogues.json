@@ -1,0 +1,471 @@
+{
+ "kaelen": {
+  "entry": [
+   {
+    "if": {
+     "quest": "broken_vessel",
+     "stage": "new"
+    },
+    "node": "offer"
+   },
+   {
+    "if": {
+     "quest": "broken_vessel",
+     "stage": 0,
+     "ready": false
+    },
+    "node": "working"
+   },
+   {
+    "if": {
+     "quest": "broken_vessel",
+     "stage": 0
+    },
+    "node": "report"
+   },
+   {
+    "if": {
+     "quest": "broken_vessel",
+     "stage": 1
+    },
+    "node": "report"
+   },
+   {
+    "node": "after"
+   }
+  ],
+  "nodes": {
+   "offer": {
+    "text": "You arrive as the war begins, cadet. Tell me: what is a blade for?",
+    "options": [
+     {
+      "text": "To defeat the enemy.",
+      "goto": "victory"
+     },
+     {
+      "text": "To protect those who cannot protect themselves.",
+      "goto": "protect"
+     },
+     {
+      "text": "I don't know yet.",
+      "goto": "unknown"
+     }
+    ]
+   },
+   "victory": {
+    "text": "Defeating an opponent and accomplishing a defensive purpose are not the same thing. Learn the difference.",
+    "options": [
+     {
+      "text": "Teach me.",
+      "goto": "task"
+     },
+     {
+      "text": "Another time."
+     }
+    ]
+   },
+   "protect": {
+    "text": "A good answer. Good answers are easy before anyone is shooting.",
+    "options": [
+     {
+      "text": "Then test me.",
+      "goto": "task"
+     },
+     {
+      "text": "Another time."
+     }
+    ]
+   },
+   "unknown": {
+    "text": "That is the most useful thing a new cadet has said to me all season.",
+    "options": [
+     {
+      "text": "Where do I begin?",
+      "goto": "task"
+     },
+     {
+      "text": "Another time."
+     }
+    ]
+   },
+   "task": {
+    "text": "Three training drones patrol south of here. Disable them, and remember to eat when you are hurt. The quartermaster sells what you lack.",
+    "options": [
+     {
+      "text": "I will.",
+      "do": [
+       [
+        "start_quest",
+        "broken_vessel"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "working": {
+    "text": "The drones are still flying. Attention to what is happening, not what you expect.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "report": {
+    "text": "You returned, and you remain yourself. The gate to Mars will answer you now. Take this shield.",
+    "options": [
+     {
+      "text": "Thank you, master.",
+      "do": [
+       [
+        "advance",
+        "broken_vessel"
+       ],
+       [
+        "advance",
+        "broken_vessel"
+       ]
+      ]
+     }
+    ]
+   },
+   "after": {
+    "text": "Unity without assimilation. Carry it with you.",
+    "options": [
+     {
+      "text": "What are harmonic shields?",
+      "goto": "shields"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "shields": {
+    "text": "Open your Shields tab. Each harmonic field blunts one style and drains your resonance. Contemplation restores it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "seraya": {
+  "entry": [
+   {
+    "if": {
+     "quest": "prisoner",
+     "stage": 1
+    },
+    "node": "report"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "Every artificial world has a seam. I intend to find the one in ours.",
+    "options": [
+     {
+      "text": "Tell me about the Black Cube.",
+      "goto": "cube"
+     },
+     {
+      "text": "How does combat work?",
+      "goto": "styles"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "cube": {
+    "text": "Khar'Zul: nine kilometres to an edge, and older than the empire that worships it. Its priests call Samael eternal. I call that a hypothesis.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "styles": {
+    "text": "Blades overwhelm photonic users. Photonics interrupt disciplines. Disciplines unravel blade fighters. Choose your weapon to suit your opponent.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "report": {
+    "text": "A cipher, given freely by a legionnaire? Then loyalty on Mars is conditioned like everything else, and it can change.",
+    "options": [
+     {
+      "text": "He took a great risk.",
+      "do": [
+       [
+        "advance",
+        "prisoner"
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "quartermaster": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "Fleet stores. Everything has a price, even in a commonwealth.",
+    "options": [
+     {
+      "text": "Show me your stock.",
+      "do": [
+       [
+        "shop",
+        "quartermaster"
+       ]
+      ]
+     },
+     {
+      "text": "Nothing today."
+     }
+    ]
+   }
+  }
+ },
+ "drazek": {
+  "entry": [
+   {
+    "if": {
+     "quest": "prisoner",
+     "stage": "new"
+    },
+    "node": "offer"
+   },
+   {
+    "if": {
+     "quest": "prisoner",
+     "stage": 0,
+     "has": {
+      "cipher": 1
+     }
+    },
+    "node": "deliver"
+   },
+   {
+    "if": {
+     "quest": "prisoner",
+     "stage": 0
+    },
+    "node": "working"
+   },
+   {
+    "if": {
+     "quest": "prisoner",
+     "stage": 1
+    },
+    "node": "go"
+   },
+   {
+    "node": "after"
+   }
+  ],
+  "nodes": {
+   "offer": {
+    "text": "Lower your weapon, Pleiadian. I carried the Six Faces for twelve years. I am done carrying them.",
+    "options": [
+     {
+      "text": "Why should I trust you?",
+      "goto": "trust"
+     },
+     {
+      "text": "Not interested."
+     }
+    ]
+   },
+   "trust": {
+    "text": "You should not, yet. A sealed cache here holds an Imperial cipher. Bring it and you will read for yourself what they do to their own.",
+    "options": [
+     {
+      "text": "I will fetch it.",
+      "do": [
+       [
+        "start_quest",
+        "prisoner"
+       ]
+      ]
+     },
+     {
+      "text": "I need to think."
+     }
+    ]
+   },
+   "working": {
+    "text": "The sealed caches lie in the eastern ruins. Pick one open. Some hold only circuits; keep trying.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "deliver": {
+    "text": "That is the one. My claws shake when I read it. Take it to your scientist.",
+    "options": [
+     {
+      "text": "Keep your head down.",
+      "do": [
+       [
+        "take",
+        "cipher",
+        1
+       ],
+       [
+        "advance",
+        "prisoner"
+       ]
+      ]
+     }
+    ]
+   },
+   "go": {
+    "text": "Why are you still here? Seraya, on Valorian.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "after": {
+    "text": "There are others in the legions who doubt. Perhaps many.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "ssil": {
+  "entry": [
+   {
+    "if": {
+     "quest": "pale_question",
+     "stage": "new"
+    },
+    "node": "offer"
+   },
+   {
+    "if": {
+     "quest": "pale_question",
+     "stage": 0,
+     "has": {
+      "fragment": 3
+     }
+    },
+    "node": "deliver"
+   },
+   {
+    "if": {
+     "quest": "pale_question",
+     "stage": 0
+    },
+    "node": "working"
+   },
+   {
+    "node": "after"
+   }
+  ],
+  "nodes": {
+   "offer": {
+    "text": "Does one who builds a world own those who wake inside it?",
+    "options": [
+     {
+      "text": "No. They are their own.",
+      "goto": "no"
+     },
+     {
+      "text": "The builder made them.",
+      "goto": "yes"
+     }
+    ]
+   },
+   "no": {
+    "text": "So say I. My collective disagrees. Three Predecessor fragments may show that we, too, were built.",
+    "options": [
+     {
+      "text": "I will search the ruins.",
+      "do": [
+       [
+        "start_quest",
+        "pale_question"
+       ]
+      ]
+     },
+     {
+      "text": "Later."
+     }
+    ]
+   },
+   "yes": {
+    "text": "Then whoever built you may do with you as they please. Sit with that. Or help me test it: three fragments from the ruins.",
+    "options": [
+     {
+      "text": "I will test it.",
+      "do": [
+       [
+        "start_quest",
+        "pale_question"
+       ]
+      ]
+     },
+     {
+      "text": "Later."
+     }
+    ]
+   },
+   "working": {
+    "text": "Excavate patiently. Three fragments.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "deliver": {
+    "text": "Look at the tool marks. Older than the Architects. Our creators had creators.",
+    "options": [
+     {
+      "text": "Then who was first?",
+      "do": [
+       [
+        "take",
+        "fragment",
+        3
+       ],
+       [
+        "advance",
+        "pale_question"
+       ]
+      ]
+     }
+    ]
+   },
+   "after": {
+    "text": "Perhaps there is no first. That troubles my colleagues far more than it troubles me.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ }
+}
