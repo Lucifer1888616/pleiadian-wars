@@ -773,12 +773,19 @@ func _die(p: PlayerState, killer: PlayerState = null) -> void:
 	var home := "sanctuary" if p.quests.get("journey", {}).get("done", false) else "greenriver"
 	if campaign == "reed":
 		home = "hermitage"
-	p.map_id = "world"
-	p.pos = region_spawn(home)
+	# The far places are havens of their own: waking at their door keeps what
+	# was dropped within reach.
+	if maps[p.map_id].def.get("haven", false):
+		p.pos = maps[p.map_id].spawn
+		p.region = p.map_id
+		p.message("You wake by the entrance.")
+	else:
+		p.map_id = "world"
+		p.pos = region_spawn(home)
 	p.steps = []
 	p.hp = p.level("vitality")
 	p.devotion = p.max_devotion()
-	p.message("You wake among the pilgrims, mended. " + ("Your dropped items wait for 15 minutes."
+	p.message(("You are mended. " if maps[p.map_id].def.get("haven", false) else "You wake among the pilgrims, mended. ") + ("Your dropped items wait for 15 minutes."
 		if killer == null else "The victor claims what you dropped."))
 
 func _drop(map_id: String, at: Vector2i, item: String, qty: int, owner: String, life: int, death: bool) -> void:

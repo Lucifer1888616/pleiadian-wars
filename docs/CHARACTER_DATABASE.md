@@ -23,6 +23,10 @@
 | Tally | A counting-engine at the foot of the shaft | Bronze machine | Writes everything down, and is no longer sure that is enough |
 | Sela | Keeps the last beacon at the Celestial Frontier | Pale robes | Will not say this is the last sky |
 | The Last Administrator | Still keeps the harvest's books | Mantid, dark robe, turning rings | Records yield as nil and has not written why |
+| Talia | Envoy of the Seven Stars | Pleiadian blue | Would rather ask than report |
+| Oren | Captain of a stranded expedition | Pleiadian, grey beard | Writes that they were not sent to rule |
+| The keeper of no hours | Keeps the Temple Outside Time | Ochre hood | Neither early nor late |
+| The Archonic King | Claims to have made everything | Black plate, red crown | Was someone's child |
 | Skarn | A captured overseer | Amphibinoid | Expects the legion's justice |
 | Wat | Miner of Ironvale | Working clothes | Worried |
 | The Obsidian High Priest | Keeps a splinter of the Cube | Crimson robes, staff | Wards himself, style by style |

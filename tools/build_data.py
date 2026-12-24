@@ -492,7 +492,7 @@ folk(s, "sister_neru", [(20, 30)]); folk(s, "aster", [(36, 30)]); folk(pw, "unit
 # ------------------------------------------------------- the Saturnian Depths
 for n in (1, 2, 3):
     task(f"governor_{n}", "Stopped governor", "anvil", "#d8a83a", "Wind", "The weights drop, the arms spread, and somewhere far off a wheel steadies.")
-dp = area("depths", "The Saturnian Depths", [56, 72], [28, 66], ["#4a4642", "#423f3c", "#524d46"], "#8a7648", "#5a4a32", "#14100c", "cog_pillar", "#7a6a48", 191, 70, level=38)
+dp = area("depths", "The Saturnian Depths", [56, 72], [28, 66], ["#4a4642", "#423f3c", "#524d46"], "#8a7648", "#5a4a32", "#14100c", "cog_pillar", "#7a6a48", 191, 70, haven=True, level=38)
 dp["paths"] = [[27, 6, 3, 63], [10, 40, 36, 3]]
 dp["walls"] = [[1, 55, 25, 1], [31, 55, 24, 1], [1, 30, 25, 1], [31, 30, 24, 1], [1, 14, 25, 1], [31, 14, 24, 1]]
 build(dp, "great_gear", [(6, 58), (46, 58), (6, 17), (46, 17)]); build(dp, "pipe_stack", [(x, y) for x in (24, 32) for y in (10, 22, 34, 48, 60)])
@@ -512,7 +512,7 @@ road("depths", "shaft_up", "Shaft up to the snow", "pale", [31, 12], {}, 28, 70)
 # ------------------------------------------------------ the Celestial Frontier
 for n in (1, 2, 3):
     task(f"beacon_{n}", "Dark beacon", "prayer", "#9fd8ff", "Kindle", "The light goes up, and somewhere below a child points at a new star.")
-cf = area("frontier", "The Celestial Frontier", [60, 80], [30, 74], ["#c8c4d8", "#bcb8d0", "#d2cee0"], "#8a84c0", "#6a62a0", "#070a1e", "star_crystal", "#9ab8ff", 211, 40, level=44, stars=True)
+cf = area("frontier", "The Celestial Frontier", [60, 80], [30, 74], ["#c8c4d8", "#bcb8d0", "#d2cee0"], "#8a84c0", "#6a62a0", "#070a1e", "star_crystal", "#9ab8ff", 211, 40, haven=True, level=44, stars=True)
 # Islands of stone in the open sky; everything else is void. Paths are bridges.
 cf["islands"] = [[20, 66, 20, 12], [14, 40, 32, 15], [2, 22, 16, 16], [42, 22, 16, 16], [18, 2, 24, 17]]
 cf["paths"] = [[28, 54, 3, 13], [15, 37, 3, 4], [42, 37, 3, 4], [29, 18, 3, 23], [29, 67, 3, 6]]
@@ -526,6 +526,40 @@ folk(cf, "seraph_engine", [(6, 27), (12, 33), (47, 27), (53, 33), (50, 30), (9, 
 folk(cf, "administrator", [(30, 6)])
 road("depths", "sky_stair", "Stair into the sky", "frontier", [30, 72], open_to("depths_regulator"), 40, 8)
 road("frontier", "sky_down", "Stair down to the wheel", "depths", [40, 10], {}, 30, 77)
+
+# ------------------------------------------------- beyond the sky, and outside time
+for n in (1, 2, 3):
+    task(f"gate_seal_{n}", "Gateway seal", "obelisk", "#9fd8ff", "Turn", "The seal turns a quarter and holds.")
+put(cf, "gate_seal_1", [(20, 4)]); put(cf, "gate_seal_2", [(40, 4)]); put(cf, "gate_seal_3", [(58, 36)])
+an = area("anchorage", "The Commonwealth Anchorage", [48, 56], [24, 50], ["#b8c4d0", "#acb8c6", "#c4ced8"], "#7a8aa8", "#566a8a", "#0a1430", "star_crystal", "#8affd8", 229, 22, haven=True, level=50, stars=True)
+an["islands"] = [[12, 44, 24, 11], [4, 22, 40, 16], [14, 3, 20, 13]]
+an["paths"] = [[23, 37, 3, 8], [23, 15, 3, 8]]
+build(an, "star_arch", [(24, 43), (24, 14)]); build(an, "column", [(x, y) for x in (8, 39) for y in (24, 35)])
+put(an, "bank", [(17, 49)]); put(an, "range", [(31, 49)]); put(an, "spring", [(16, 46)]); put(an, "prayer_altar", [(32, 46)])
+put(an, "lectern_expedition_log", [(29, 52)])
+folk(an, "envoy_talia", [(20, 50)]); folk(an, "captain_oren", [(36, 36)])
+folk(an, "residue", [(10, 28), (15, 33), (19, 26), (29, 27), (33, 32), (9, 34), (38, 29)])
+folk(an, "samael_echo", [(24, 7)])
+road("frontier", "sky_gate", "The Celestial Gateway", "anchorage", [24, 52], open_to("beyond_gateway"), 21, 16)
+road("anchorage", "gate_home", "Gateway to the Frontier", "frontier", [22, 15], {}, 24, 54)
+
+tt = area("temple_time", "The Temple Outside Time", [48, 62], [24, 55], ["#d8ccae", "#cec2a4", "#e0d4b8"], "#b89a58", "#8a7a58", "#1a1028", "star_crystal", "#ffd88a", 233, 14, haven=True, level=55, stars=True)
+tt["islands"] = [[15, 49, 18, 11], [6, 19, 36, 24], [15, 2, 18, 13]]
+tt["paths"] = [[23, 42, 3, 8], [23, 14, 3, 6]]
+build(tt, "column", [(x, y) for x in (19, 29) for y in (22, 28, 34, 40)]); build(tt, "statue_small", [(10, 22), (37, 22)]); build(tt, "throne", [(24, 3)])
+put(tt, "bank", [(19, 53)]); put(tt, "range", [(29, 53)]); put(tt, "spring", [(18, 57)]); put(tt, "prayer_altar", [(30, 57)])
+put(tt, "lectern_last_vision", [(27, 51)])
+folk(tt, "keeper_of_hours", [(21, 52)])
+folk(tt, "false_herald", [(10, 28), (14, 36), (36, 28), (33, 37), (12, 22), (38, 36)])
+folk(tt, "archonic_king", [(24, 6)])
+road("sanctuary", "time_door", "Door outside time", "temple_time", [24, 57], open_to("seven_rivers"), 19, 7)
+road("temple_time", "time_exit", "Door to the Sanctuary", "sanctuary", [19, 9], {}, 24, 59)
+
+# Where each of the seven rivers can be touched.
+RIVER_MARKS = [("greenriver", 38, 20), ("sanctuary", 12, 30), ("aurelheim", 30, 50), ("nefershal", 18, 43), ("marches", 10, 56), ("ironvale", 34, 34), ("pale", 8, 52)]
+for n, (region, x, y) in enumerate(RIVER_MARKS, 1):
+    task(f"river_{n}", "Riverhead stone", "spring", "#6ad8e8", "Wash at", "The water is cold, and going somewhere.")
+    put(M[region], f"river_{n}", [(x, y)])
 
 # ------------------------------------------------- the Prophet's own campaign
 task("seer_stone", "Standing stone", "obelisk", "#8fa090", "Sit at", "You sit until the stone is warm, or you are cold. It is hard to say which.")
@@ -608,6 +642,18 @@ foe("administrator", "The Last Administrator", "administrator", 66, 190, 46, 32,
     aggro=4, respawn=180, colors={"skin": "#c8d0b0", "cloth": "#141830"}, scale=1.8, boss=True, weak="stab",
     slam={"every": 10, "delay": 3, "damage": 11}, wards={"every": 14, "styles": ["sorcery", "archery", "melee"]})
 
+foe("residue", "Residue of the harvest", "husk", 60, 68, 47, 32, 9, "sorcery", [coins(1, 200, 450), drop("sigil_stone", 0.6, 30, 70), drop("cooked_sturgeon", 0.5), drop("healing_draught", 0.3)],
+    aggro=3, respawn=45, colors={"skin": "#ff8a7a", "cloth": "#3a0c10"}, weak="slash")
+foe("samael_echo", "The Echo of Samael", "husk", 72, 200, 48, 32, 10, "sorcery", [coins(1, 6000, 9000), drop("cooked_sturgeon", 1, 5, 8)],
+    aggro=4, respawn=200, colors={"skin": "#ff5a4a", "cloth": "#14060a"}, scale=2.3, boss=True, weak="slash",
+    slam={"every": 10, "delay": 3, "damage": 13}, wards={"every": 15, "styles": ["melee", "sorcery", "archery"]})
+foe("false_herald", "Herald of the First", "seraph", 64, 80, 48, 36, 9, "archery", [coins(1, 250, 500), drop("arrows", 0.7, 40, 90), drop("cooked_sturgeon", 0.5), drop("sevenfold_bar", 0.04)],
+    aggro=3, respawn=50, colors={"skin": "#ffd8a0", "cloth": "#a81c2a"}, weak="crush")
+foe("archonic_king", "The Archonic King", "knight", 80, 230, 50, 34, 12, "melee", [coins(1, 9000, 14000), drop("cooked_sturgeon", 1, 6, 9), drop("sevenfold_bar", 1, 1, 2)],
+    aggro=4, respawn=240, colors={"skin": "#d8c0a0", "cloth": "#4a0810"}, scale=1.9, boss=True, weak="crush", crown="#ff3a3a",
+    slam={"every": 10, "delay": 3, "damage": 13}, wards={"every": 14, "styles": ["archery", "melee", "sorcery"]},
+    wears={"body": "obsidian_legion_body", "legs": "obsidian_legion_legs", "weapon": "obsidian_dominion", "cape": "mantle_of_sovereignty"})
+
 foe("cow", "Cow", "cow", 2, 8, 1, 1, 1, "melee", [drop("raw_beef", 1), drop("hide", 1), drop("bone", 1)], colors={"skin": "#8a5a3a"})
 foe("sheep", "Sheep", "sheep", 1, 7, 1, 1, 1, "melee", [drop("wool", 1), drop("bone", 1)], colors={"skin": "#ece6d8"})
 foe("chicken", "Chicken", "chicken", 1, 3, 1, 1, 1, "melee", [drop("raw_fowl", 1), drop("feather", 1, 5, 15), drop("bone", 1)], colors={"skin": "#f4f0e6"})
@@ -660,6 +706,10 @@ person("unit_seven", "Unit Seven, last of the Saturnian Wardens", look="machine"
 person("tally", "Tally, the counting-engine", look="machine", skin="#a8844a", cloth="#4a4038")
 
 person("sela", "Sela, who keeps the last beacon", look="pleiadian", skin="#e8c8a8", cloth="#c8c4e8", hair="#f0ecd8", eyes="#59b8ff", trim="#d8b13c", robe=True)
+
+person("envoy_talia", "Talia, envoy of the Seven Stars", look="pleiadian", skin="#e8c8a8", cloth="#3a5aa8", hair="#f0e0a0", eyes="#59b8ff", trim="#e0e8f8")
+person("captain_oren", "Oren of the lost expedition", look="pleiadian", skin="#c8a088", cloth="#6a6a78", hair="#c8c4bc", eyes="#59b8ff", trim="#d8a83a", beard="#c8c4bc")
+person("keeper_of_hours", "The keeper of no hours", cloth="#d8ccae", hair="#f0ece0", hood="#b89a58", robe=True)
 
 # ------------------------------------------------------------------- shops
 SHOPS = {
@@ -1119,6 +1169,110 @@ quest("frontier_throne", "The Last Administrator", "sela",
         ("Give the books to both crowns and the Current.", "share", "Three hands on one ledger. Slow, quarrelsome, and hard to turn into a harvest again.", {"emerald_crown": 60, "sapphire_crown": 60, "open_current": 60}))],
   dict(xp={"attack": 20000, "defense": 20000, "vitality": 15000, "devotion": 8000}, items={"regeneration_scepter": 1, "copper_coin": 10000}, rep={"covenant": 200}), requires="frontier_names")
 
+# ------------------------------------------------ Act VII: beyond the medieval sky
+quest("beyond_gateway", "The Celestial Gateway", "sela",
+  "With the books open I can read what the northern arch is for. It goes out, past all of it. Three seals hold it. Turning them is easy. Deciding to is the work.",
+  "I'll turn them.",
+  [visit("Turn the three gateway seals: two on the northern island, one on the eastern.", ["gate_seal_1", "gate_seal_2", "gate_seal_3"], "sela",
+        "North-west, north-east, and east.", "It is open. I can hear other people. I had forgotten how loud people are.", "I'll go through.")],
+  dict(xp={"contemplation": 5000, "dimensional_studies": 6000}, items={"copper_coin": 3000}, rep={"radiant_path": 60}), requires="frontier_throne")
+quest("beyond_visitors", "Visitors from the Seven Stars", "envoy_talia",
+  "We saw your lamps change and came. I am to report what you are. I would prefer to ask you.",
+  "Ask, then.",
+  [speak("Tell the two kings that visitors have come. Begin with Sir Jacob.", "sir_jacob", "From the stars. Do they want land? Tribute? Our faith? Find out before I decide I like them.", "I'll carry that."),
+   speak("Carry the news to Master Sean.", "master_sean", "I have a thousand questions and the dignity to ask three. Do they have libraries?", "I'll ask."),
+   speak("Bring the kings' answer back to Talia.", "envoy_talia", "Suspicion and curiosity. That is better than we were told to expect of worshippers.", "They're more than that.")],
+  dict(xp={"contemplation": 4000, "defense": 6000, "vitality": 4000}, items={"cooked_sturgeon": 6}, rep={"emerald_crown": 60, "sapphire_crown": 60}), requires="beyond_gateway")
+quest("beyond_expedition", "The Lost Pleiadian Expedition", "envoy_talia",
+  "There was an expedition before mine. Their captain is somewhere past the loose residue on the middle island. I was told not to expect them.",
+  "I'll find them.",
+  [kill("Disperse 6 residues of the harvest on the middle island.", "residue", 6, "captain_oren", "North across the bridge. A cutting edge.", "Six fewer. I have been behind this column for longer than I care to say.", "You're Oren?"),
+   study("Read the expedition's log, beside the landing.", ["expedition_log"], "envoy_talia", "The lectern on the landing island.",
+        "'We were not sent to rule.' There are people at home who will not like that I have read it aloud. Good.", "Will you say it?")],
+  dict(xp={"attack": 14000, "strength": 14000}, items={"sevenfold_divine_body": 1}, rep={"nameless_wanderers": 60}), requires="beyond_visitors")
+quest("beyond_samael", "The Legacy of Samael", "captain_oren",
+  "What is left of the thing that ran the Cube sits on the northern island, repeating the taking with none of the reasons. Samael fell. This is the habit that did not.",
+  "I'll end the habit.",
+  [kill("Defeat the Echo of Samael on the northern island.", "samael_echo", 1, "captain_oren", "North, under the arch. It wards itself. Leave the lit ground.",
+        "It is quiet. I do not say gone. Habits of that size leave grooves.", "Then we watch them.")],
+  dict(xp={"attack": 18000, "defense": 18000, "vitality": 12000}, items={"sapphire_wisdom": 1}, rep={"covenant": 100, "open_current": 60}), requires="beyond_expedition")
+quest("beyond_architects", "The Architects Beyond the Veil", "tzira",
+  "They say the other Architects are alive somewhere. I find I am afraid to ask the visitors. Ask for me.",
+  "I'll ask.",
+  [speak("Ask Talia about the other Mantid Architects.", "envoy_talia", "Some live. Some teach. Some still build worlds and say it is different now. One asks after a name like your friend's.", "I'll tell them."),
+   choose("Tell Tz'ira, and say what you think they should do.", "tzira", "Alive. All that time. What do I do with that?",
+        ("Go and see them.", "go", "And be seen. Yes. I will come back, and I will not promise when.", {"pale_architects": 100}),
+        ("Stay. Your work is here.", "stay", "It is. I would like to think I choose it, and am not hiding in it.", {"covenant": 60}),
+        ("Write first.", "write", "A coward's way, and a good one. 'I stayed. I am sorry. How are you.'", {"pale_architects": 60}))],
+  dict(xp={"dimensional_studies": 8000, "contemplation": 6000}, items={"copper_coin": 5000}, rep={"pale_architects": 60}), requires="beyond_samael")
+quest("beyond_commonwealth", "The Greater Commonwealth", "envoy_talia",
+  "The Impermanent Commonwealth would have you as a member, a friend, or a neighbour who says no. No answer closes the others for ever. Ask your people.",
+  "I'll ask them.",
+  [speak("Ask Elder Maren what Greenriver wants.", "elder_maren", "We want our harvest, our say, and to be told the truth before and not after.", "That's clear."),
+   speak("Ask Rhaz what the Current wants.", "captain_rhaz", "To join nothing we cannot walk out of.", "Understood."),
+   choose("Give Talia an answer.", "envoy_talia", "What shall I carry home?",
+        ("Join, with the right to leave.", "join", "It is the only kind of joining we offer that is worth having. Done.", {"radiant_path": 80}),
+        ("Friendship, not membership.", "friend", "Then we will visit, and bring nothing you did not ask for.", {"open_current": 80}),
+        ("Not yet.", "notyet", "'Not yet' is a fine answer. It has a door in it.", {"nameless_wanderers": 80}))],
+  dict(xp={"contemplation": 8000, "devotion": 6000}, items={"sevenfold_divine_legs": 1}, rep={"covenant": 100}), requires="beyond_architects")
+
+# ------------------------------------------------- Act VIII: the sevenfold revelation
+quest("seven_rivers", "The Seven Sacred Rivers", "moshe_reed",
+  "Amenthara was named for seven rivers and hardly anyone can point to them. Wash at each riverhead. Walk. Do not hurry it; I have hurried enough for both of us.",
+  "I'll walk to them.",
+  [visit("Wash at the seven riverhead stones, one in each land of the continent.", [f"river_{n}" for n in range(1, 8)], "moshe_reed",
+        "Greenriver, the Sanctuary, Aurelheim, Nefershal, the Marches, Ironvale and the snow.", "You smell of seven kinds of mud. There is a door by the statue that was not there yesterday.", "I saw it.")],
+  dict(xp={"agility": 6000, "devotion": 8000, "contemplation": 6000}, items={"copper_coin": 4000}, rep={"covenant": 80}), requires="beyond_commonwealth")
+quest("time_temple", "The Temple Outside Time", "keeper_of_hours",
+  "You came in and no time passed outside, which is the only trick this place has. Some heralds here announce one who was before everything. Quiet them.",
+  "I'll quiet them.",
+  [kill("Silence 5 Heralds of the First in the temple's court.", "false_herald", 5, "keeper_of_hours", "North across the bridge. Crush them.",
+        "Better. They only know the one sentence, and it is not true.", "What isn't?")],
+  dict(xp={"attack": 15000, "strength": 15000, "vitality": 10000}, items={"emerald_judgment": 1}, rep={"seven_armed": 80}), requires="seven_rivers")
+quest("final_vision", "The Prophet's Final Vision", "moshe_reed",
+  "I have written down the last thing I expect to see. I would not trust it on my word. Read it in the temple, where it came to me, and tell me what is wrong with it.",
+  "I'll read it.",
+  [study("Read 'The Prophet's Last Vision' in the Temple Outside Time.", ["last_vision"], "moshe_reed", "By the door of the temple, on the lectern.",
+        "What is wrong with it?", "That it may be only yours."),
+   speak("Ask Brother Ilan the same question.", "brother_ilan", "It says too much. Everything after 'her hands were warm' I would cut. The warm hands I will not argue with.", "I'll tell Moshe Reed.")],
+  dict(xp={"contemplation": 10000, "discernment": 8000}, items={"cooked_sturgeon": 8}, rep={"covenant": 80}), requires="time_temple")
+quest("kings_decision", "The Two Kings' Decision", "sir_jacob",
+  "Sean and I have been asked who rules when the old machines, the visitors and the goddess have all had their say. I want to hear him, and then you.",
+  "I'll hear him.",
+  [speak("Hear Master Sean.", "master_sean", "Two crowns that answer to an assembly that can unseat them. Say it before I think of a reason not to.", "I'll say it."),
+   choose("Counsel Sir Jacob.", "sir_jacob", "And you? What should the crowns become?",
+        ("Crowns that answer to an assembly.", "assembly", "Then someone may one day take mine by counting hands. ...Yes. Better than by the sword.", {"free_merchants": 80}),
+        ("Keep the covenant of two, and watch each other.", "two", "It has held. 'Has held' is all anyone can say.", {"emerald_crown": 60, "sapphire_crown": 60}),
+        ("Let each valley choose for itself.", "valleys", "It will be untidy. Ilan will love it.", {"open_current": 60}))],
+  dict(xp={"defense": 15000, "contemplation": 5000}, items={"staff_seven_mysteries": 1}, rep={"emerald_crown": 80, "sapphire_crown": 80}), requires="final_vision")
+quest("last_warden", "The Last Warden", "unit_seven",
+  "DIRECTIVE, self-issued: hand over. I am the last who was set to keep this place. I would like someone to be asked before I stop being.",
+  "I'm listening.",
+  [speak("Ask Tally whether it will keep watch.", "tally", "I have counted alone for eleven million hours. I will keep watch if somebody visits. I have written the condition down.", "Someone will."),
+   choose("Answer Unit Seven.", "unit_seven", "Who is warden after me?",
+        ("Everyone, a little.", "all", "That is not a post. ...It may be better than a post.", {"saturnian_wardens": 100}),
+        ("Tally, with visitors.", "tally", "Acceptable. I will visit. I find I am not stopping after all.", {"saturnian_wardens": 60}),
+        ("No one. Let it be untended.", "none", "Things will break. People will learn to mend them, or not. I will not decide that for them.", {"nameless_wanderers": 60}))],
+  dict(xp={"construction": 12000, "attack": 12000, "defense": 12000}, items={"copper_coin": 8000}, rep={"saturnian_wardens": 100}), requires="kings_decision")
+quest("revelation", "The Sevenfold Revelation", "keeper_of_hours",
+  "The one the heralds announce is at the head of the temple. He says he made everything, her included. People have believed him for worse reasons than a crown. Go and see.",
+  "I'll see.",
+  [kill("Defeat the Archonic King at the head of the Temple Outside Time.", "archonic_king", 1, "keeper_of_hours", "North of the court. He wards against one way, then another.",
+        "He was someone's son. Now go and ask her what you wanted to ask.", "I will."),
+   speak("Speak with the Lady between the rivers, beyond the veil in the Sanctuary.", "river_lady",
+        "Did I make you? No. Was I before all things? No. I arose where people washed one another's wounds and wanted that to go on. Behind me are others, and I find no first. Six of my arms are busy. Will you take the seventh, knowing this?", "Knowing it, yes.")],
+  dict(xp={"devotion": 20000, "contemplation": 15000, "vitality": 15000}, items={"sevenfold_divine_head": 1}, rep={"covenant": 200, "seven_armed": 100}), requires="last_warden")
+quest("impermanent_kingdom", "The Impermanent Kingdom", "moshe_reed",
+  "It is not finished. It will not be. Go and look at what you have, while you have it.",
+  "I'll go and look.",
+  [speak("See how Greenriver is.", "elder_maren", "The goblins are back in the east field. The bridge wants mending. We argued about the Commonwealth until dark. It is a good year.", "A good year?"),
+   speak("See what Tilda makes of it.", "merchant_tilda", "Prices are up, visitors haggle badly, and my knees are worse. Buy something.", "Gladly."),
+   choose("Return to Moshe Reed.", "moshe_reed", "Well? Was it saved?",
+        ("It was helped. It will need helping again.", "helped", "Yes. Sit with me. Tomorrow there is a fence to fix.", {"covenant": 100}),
+        ("It's free, for now.", "for_now", "'For now' is where everyone I love has lived.", {"open_current": 100}),
+        ("I don't know.", "unknown", "Nor I. I have been a prophet a long while and that is the best thing anyone has said to me.", {"nameless_wanderers": 100}))],
+  dict(xp={"devotion": 20000, "cooking": 5000, "farming": 5000}, items={"copper_coin": 20000}, rep={"covenant": 200}), requires="revelation")
+
 tell(globals())
 
 def early_quest(*args, **kw):
@@ -1218,6 +1372,8 @@ HELLO = {
  "unit_seven": "IDENTIFY. ...No. There is no one left to tell. Hello.",
  "tally": "Hour noted. Visitor noted. Sit, if you have joints for it.",
  "sela": "Look up if you like. There is more of it here.",
+ "envoy_talia": "Forgive the light. We are used to more of it.", "captain_oren": "You are the first visitor I did not have to imagine.",
+ "keeper_of_hours": "You are neither early nor late.",
 }
 marked = lambda q, v: {"mark": [q, v]}
 TOPICS = {

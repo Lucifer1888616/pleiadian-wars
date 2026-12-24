@@ -7,7 +7,7 @@ const GIVE_UP := 200000  # ticks, about 33 hours of play
 const FOOD := "cooked_trout"
 const STORY := ["stranger", "broken_shrine", "seven_armed", "summons", "journey", "pilgrimage", "unsayable",
 	"emerald_king", "sapphire_throne", "watch_oath", "covenant", "prison", "gods_born", "beneath_abbey", "arm_wisdom", "arm_sovereignty", "arm_compassion", "arm_discernment", "arm_courage",
-	"arm_regeneration", "arm_liberation", "black_banner", "captives", "six_faces", "ironvale", "high_priest", "pale_road", "pale_memory", "pale_warden", "depths_descent", "depths_hours", "depths_regulator", "frontier_stair", "frontier_names", "frontier_throne"]
+	"arm_regeneration", "arm_liberation", "black_banner", "captives", "six_faces", "ironvale", "high_priest", "pale_road", "pale_memory", "pale_warden", "depths_descent", "depths_hours", "depths_regulator", "frontier_stair", "frontier_names", "frontier_throne", "beyond_gateway", "beyond_visitors", "beyond_expedition", "beyond_samael", "beyond_architects", "beyond_commonwealth", "seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"]
 
 const REED := ["r_doubt", "r_interpret", "r_flood", "r_prince", "r_student", "r_shrines", "r_covenant"]
 
@@ -36,7 +36,7 @@ func _init() -> void:
 		if step.begins_with("tale_"):
 			# The bot does not grind contracts: it is handed the standing.
 			p.faction[DB.table("quests")[step].faction] = maxi(p.faction.get(DB.table("quests")[step].faction, 0), 150)
-		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
+		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("beyond_") or step in ["seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"] or step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
 			arm(step)
 		else:
 			call(step)
@@ -197,6 +197,21 @@ func dress() -> void:
 		if worn == "" or value.call(p.inv[i][0]) > value.call(worn):
 			sim.command(1, {"t": "item", "slot": i, "action": "equip"})
 
+## Gear that found its way into the bank is taken out and worn again.
+func rearm() -> void:
+	if p.equip.size() >= 6 or not sim.maps[p.map_id].objects.any(func(o): return o.type == "bank"):
+		return
+	var spare: Array = p.bank.keys().filter(func(id):
+		var d := DB.item(id)
+		return d.has("slot") and d.get("style", "melee") == "melee" and not d.get("two_handed", false) and not p.equip.has(d.slot) and d.get("req", {}).keys().all(func(k): return p.level(k) >= int(d.req[k])))
+	if spare.is_empty() or p.free_slots() == 0:
+		return
+	until(func(): return p.ui.type == "bank", func(): use("bank"), 400)
+	for id in spare:
+		sim.command(1, {"t": "bank", "op": "withdraw", "item": id, "qty": 1})
+	sim.command(1, {"t": "close"})
+	dress()
+
 ## Banks what isn't food, tools, money or wearable.
 func tidy(keep: String = "") -> void:
 	travel("greenriver")
@@ -268,6 +283,7 @@ func kill(type: String, count: Callable) -> void:
 		if p.count(FOOD) + p.count("bread") <= 2 and p.hp < p.level("vitality") * 3 / 4:
 			stock_food(12)
 			travel(home_of(type))
+		rearm()
 		dress()
 		# Step off glowing ground.
 		var danger: Array = []

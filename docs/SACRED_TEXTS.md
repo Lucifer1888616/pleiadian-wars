@@ -221,6 +221,28 @@ The others left, or stopped. They said the thing we served was dead. I said a ha
   
 I notice that I have written this many times. I notice that I have not written why.
 
+## Log of the Seventh Light
+
+*A Pleiadian expedition, stranded at the anchorage*
+
+We came to see whether the made world had people in it. It does. We had prepared nothing to say to them.
+
+Something of the old harvest is loose in the anchorage. It speaks with the voice that ran the Cube, but it remembers only the taking, none of the reasons. I have ordered no one to argue with it.
+
+If this is read: we were not sent to rule. Some at home will wish we had been. Do not let them say we asked for that.
+
+## The Prophet's Last Vision
+
+*Set down by Moshe Reed, who says it may be wrong*
+
+I saw seven rivers running together, and where they met there was no sea, only more water going on.  
+  
+She stood in it with a child, washing their hands. Behind her stood another like her, washing hers. Behind that one, another. I looked for the first until my eyes hurt.
+
+There was none. It did not make her less. Her hands were warm.  
+  
+Then someone in a crown said: I am the one before all of them. And the water went round him, and did not stop to ask.
+
 ## Ledger of Extraction
 
 *Found in the Black Temple. Read it as a warning*

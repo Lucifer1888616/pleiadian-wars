@@ -2239,6 +2239,652 @@
   },
   "campaign": "main"
  },
+ "beyond_gateway": {
+  "name": "The Celestial Gateway",
+  "giver": "sela",
+  "requires": "frontier_throne",
+  "offer": "With the books open I can read what the northern arch is for. It goes out, past all of it. Three seals hold it. Turning them is easy. Deciding to is the work.",
+  "accept": "I'll turn them.",
+  "stages": [
+   {
+    "journal": "Turn the three gateway seals: two on the northern island, one on the eastern.",
+    "visit": [
+     "gate_seal_1",
+     "gate_seal_2",
+     "gate_seal_3"
+    ],
+    "to": "sela",
+    "working": "North-west, north-east, and east.",
+    "done": "It is open. I can hear other people. I had forgotten how loud people are.",
+    "reply": "I'll go through."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 5000,
+    "dimensional_studies": 6000
+   },
+   "items": {
+    "copper_coin": 3000
+   },
+   "rep": {
+    "radiant_path": 60
+   }
+  },
+  "campaign": "main"
+ },
+ "beyond_visitors": {
+  "name": "Visitors from the Seven Stars",
+  "giver": "envoy_talia",
+  "requires": "beyond_gateway",
+  "offer": "We saw your lamps change and came. I am to report what you are. I would prefer to ask you.",
+  "accept": "Ask, then.",
+  "stages": [
+   {
+    "journal": "Tell the two kings that visitors have come. Begin with Sir Jacob.",
+    "to": "sir_jacob",
+    "done": "From the stars. Do they want land? Tribute? Our faith? Find out before I decide I like them.",
+    "reply": "I'll carry that.",
+    "working": "From the stars. Do they want land? Tribute? Our faith? Find out before I decide I like them.",
+    "give": {}
+   },
+   {
+    "journal": "Carry the news to Master Sean.",
+    "to": "master_sean",
+    "done": "I have a thousand questions and the dignity to ask three. Do they have libraries?",
+    "reply": "I'll ask.",
+    "working": "I have a thousand questions and the dignity to ask three. Do they have libraries?",
+    "give": {}
+   },
+   {
+    "journal": "Bring the kings' answer back to Talia.",
+    "to": "envoy_talia",
+    "done": "Suspicion and curiosity. That is better than we were told to expect of worshippers.",
+    "reply": "They're more than that.",
+    "working": "Suspicion and curiosity. That is better than we were told to expect of worshippers.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 4000,
+    "defense": 6000,
+    "vitality": 4000
+   },
+   "items": {
+    "cooked_sturgeon": 6
+   },
+   "rep": {
+    "emerald_crown": 60,
+    "sapphire_crown": 60
+   }
+  },
+  "campaign": "main"
+ },
+ "beyond_expedition": {
+  "name": "The Lost Pleiadian Expedition",
+  "giver": "envoy_talia",
+  "requires": "beyond_visitors",
+  "offer": "There was an expedition before mine. Their captain is somewhere past the loose residue on the middle island. I was told not to expect them.",
+  "accept": "I'll find them.",
+  "stages": [
+   {
+    "journal": "Disperse 6 residues of the harvest on the middle island.",
+    "kill": {
+     "npc": "residue",
+     "count": 6
+    },
+    "to": "captain_oren",
+    "working": "North across the bridge. A cutting edge.",
+    "done": "Six fewer. I have been behind this column for longer than I care to say.",
+    "reply": "You're Oren?"
+   },
+   {
+    "journal": "Read the expedition's log, beside the landing.",
+    "read": [
+     "expedition_log"
+    ],
+    "to": "envoy_talia",
+    "working": "The lectern on the landing island.",
+    "done": "'We were not sent to rule.' There are people at home who will not like that I have read it aloud. Good.",
+    "reply": "Will you say it?"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 14000,
+    "strength": 14000
+   },
+   "items": {
+    "sevenfold_divine_body": 1
+   },
+   "rep": {
+    "nameless_wanderers": 60
+   }
+  },
+  "campaign": "main"
+ },
+ "beyond_samael": {
+  "name": "The Legacy of Samael",
+  "giver": "captain_oren",
+  "requires": "beyond_expedition",
+  "offer": "What is left of the thing that ran the Cube sits on the northern island, repeating the taking with none of the reasons. Samael fell. This is the habit that did not.",
+  "accept": "I'll end the habit.",
+  "stages": [
+   {
+    "journal": "Defeat the Echo of Samael on the northern island.",
+    "kill": {
+     "npc": "samael_echo",
+     "count": 1
+    },
+    "to": "captain_oren",
+    "working": "North, under the arch. It wards itself. Leave the lit ground.",
+    "done": "It is quiet. I do not say gone. Habits of that size leave grooves.",
+    "reply": "Then we watch them."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 18000,
+    "defense": 18000,
+    "vitality": 12000
+   },
+   "items": {
+    "sapphire_wisdom": 1
+   },
+   "rep": {
+    "covenant": 100,
+    "open_current": 60
+   }
+  },
+  "campaign": "main"
+ },
+ "beyond_architects": {
+  "name": "The Architects Beyond the Veil",
+  "giver": "tzira",
+  "requires": "beyond_samael",
+  "offer": "They say the other Architects are alive somewhere. I find I am afraid to ask the visitors. Ask for me.",
+  "accept": "I'll ask.",
+  "stages": [
+   {
+    "journal": "Ask Talia about the other Mantid Architects.",
+    "to": "envoy_talia",
+    "done": "Some live. Some teach. Some still build worlds and say it is different now. One asks after a name like your friend's.",
+    "reply": "I'll tell them.",
+    "working": "Some live. Some teach. Some still build worlds and say it is different now. One asks after a name like your friend's.",
+    "give": {}
+   },
+   {
+    "journal": "Tell Tz'ira, and say what you think they should do.",
+    "to": "tzira",
+    "done": "Alive. All that time. What do I do with that?",
+    "working": "Alive. All that time. What do I do with that?",
+    "choices": [
+     {
+      "reply": "Go and see them.",
+      "value": "go",
+      "answer": "And be seen. Yes. I will come back, and I will not promise when.",
+      "rep": {
+       "pale_architects": 100
+      }
+     },
+     {
+      "reply": "Stay. Your work is here.",
+      "value": "stay",
+      "answer": "It is. I would like to think I choose it, and am not hiding in it.",
+      "rep": {
+       "covenant": 60
+      }
+     },
+     {
+      "reply": "Write first.",
+      "value": "write",
+      "answer": "A coward's way, and a good one. 'I stayed. I am sorry. How are you.'",
+      "rep": {
+       "pale_architects": 60
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "dimensional_studies": 8000,
+    "contemplation": 6000
+   },
+   "items": {
+    "copper_coin": 5000
+   },
+   "rep": {
+    "pale_architects": 60
+   }
+  },
+  "campaign": "main"
+ },
+ "beyond_commonwealth": {
+  "name": "The Greater Commonwealth",
+  "giver": "envoy_talia",
+  "requires": "beyond_architects",
+  "offer": "The Impermanent Commonwealth would have you as a member, a friend, or a neighbour who says no. No answer closes the others for ever. Ask your people.",
+  "accept": "I'll ask them.",
+  "stages": [
+   {
+    "journal": "Ask Elder Maren what Greenriver wants.",
+    "to": "elder_maren",
+    "done": "We want our harvest, our say, and to be told the truth before and not after.",
+    "reply": "That's clear.",
+    "working": "We want our harvest, our say, and to be told the truth before and not after.",
+    "give": {}
+   },
+   {
+    "journal": "Ask Rhaz what the Current wants.",
+    "to": "captain_rhaz",
+    "done": "To join nothing we cannot walk out of.",
+    "reply": "Understood.",
+    "working": "To join nothing we cannot walk out of.",
+    "give": {}
+   },
+   {
+    "journal": "Give Talia an answer.",
+    "to": "envoy_talia",
+    "done": "What shall I carry home?",
+    "working": "What shall I carry home?",
+    "choices": [
+     {
+      "reply": "Join, with the right to leave.",
+      "value": "join",
+      "answer": "It is the only kind of joining we offer that is worth having. Done.",
+      "rep": {
+       "radiant_path": 80
+      }
+     },
+     {
+      "reply": "Friendship, not membership.",
+      "value": "friend",
+      "answer": "Then we will visit, and bring nothing you did not ask for.",
+      "rep": {
+       "open_current": 80
+      }
+     },
+     {
+      "reply": "Not yet.",
+      "value": "notyet",
+      "answer": "'Not yet' is a fine answer. It has a door in it.",
+      "rep": {
+       "nameless_wanderers": 80
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 8000,
+    "devotion": 6000
+   },
+   "items": {
+    "sevenfold_divine_legs": 1
+   },
+   "rep": {
+    "covenant": 100
+   }
+  },
+  "campaign": "main"
+ },
+ "seven_rivers": {
+  "name": "The Seven Sacred Rivers",
+  "giver": "moshe_reed",
+  "requires": "beyond_commonwealth",
+  "offer": "Amenthara was named for seven rivers and hardly anyone can point to them. Wash at each riverhead. Walk. Do not hurry it; I have hurried enough for both of us.",
+  "accept": "I'll walk to them.",
+  "stages": [
+   {
+    "journal": "Wash at the seven riverhead stones, one in each land of the continent.",
+    "visit": [
+     "river_1",
+     "river_2",
+     "river_3",
+     "river_4",
+     "river_5",
+     "river_6",
+     "river_7"
+    ],
+    "to": "moshe_reed",
+    "working": "Greenriver, the Sanctuary, Aurelheim, Nefershal, the Marches, Ironvale and the snow.",
+    "done": "You smell of seven kinds of mud. There is a door by the statue that was not there yesterday.",
+    "reply": "I saw it."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "agility": 6000,
+    "devotion": 8000,
+    "contemplation": 6000
+   },
+   "items": {
+    "copper_coin": 4000
+   },
+   "rep": {
+    "covenant": 80
+   }
+  },
+  "campaign": "main"
+ },
+ "time_temple": {
+  "name": "The Temple Outside Time",
+  "giver": "keeper_of_hours",
+  "requires": "seven_rivers",
+  "offer": "You came in and no time passed outside, which is the only trick this place has. Some heralds here announce one who was before everything. Quiet them.",
+  "accept": "I'll quiet them.",
+  "stages": [
+   {
+    "journal": "Silence 5 Heralds of the First in the temple's court.",
+    "kill": {
+     "npc": "false_herald",
+     "count": 5
+    },
+    "to": "keeper_of_hours",
+    "working": "North across the bridge. Crush them.",
+    "done": "Better. They only know the one sentence, and it is not true.",
+    "reply": "What isn't?"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 15000,
+    "strength": 15000,
+    "vitality": 10000
+   },
+   "items": {
+    "emerald_judgment": 1
+   },
+   "rep": {
+    "seven_armed": 80
+   }
+  },
+  "campaign": "main"
+ },
+ "final_vision": {
+  "name": "The Prophet's Final Vision",
+  "giver": "moshe_reed",
+  "requires": "time_temple",
+  "offer": "I have written down the last thing I expect to see. I would not trust it on my word. Read it in the temple, where it came to me, and tell me what is wrong with it.",
+  "accept": "I'll read it.",
+  "stages": [
+   {
+    "journal": "Read 'The Prophet's Last Vision' in the Temple Outside Time.",
+    "read": [
+     "last_vision"
+    ],
+    "to": "moshe_reed",
+    "working": "By the door of the temple, on the lectern.",
+    "done": "What is wrong with it?",
+    "reply": "That it may be only yours."
+   },
+   {
+    "journal": "Ask Brother Ilan the same question.",
+    "to": "brother_ilan",
+    "done": "It says too much. Everything after 'her hands were warm' I would cut. The warm hands I will not argue with.",
+    "reply": "I'll tell Moshe Reed.",
+    "working": "It says too much. Everything after 'her hands were warm' I would cut. The warm hands I will not argue with.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 10000,
+    "discernment": 8000
+   },
+   "items": {
+    "cooked_sturgeon": 8
+   },
+   "rep": {
+    "covenant": 80
+   }
+  },
+  "campaign": "main"
+ },
+ "kings_decision": {
+  "name": "The Two Kings' Decision",
+  "giver": "sir_jacob",
+  "requires": "final_vision",
+  "offer": "Sean and I have been asked who rules when the old machines, the visitors and the goddess have all had their say. I want to hear him, and then you.",
+  "accept": "I'll hear him.",
+  "stages": [
+   {
+    "journal": "Hear Master Sean.",
+    "to": "master_sean",
+    "done": "Two crowns that answer to an assembly that can unseat them. Say it before I think of a reason not to.",
+    "reply": "I'll say it.",
+    "working": "Two crowns that answer to an assembly that can unseat them. Say it before I think of a reason not to.",
+    "give": {}
+   },
+   {
+    "journal": "Counsel Sir Jacob.",
+    "to": "sir_jacob",
+    "done": "And you? What should the crowns become?",
+    "working": "And you? What should the crowns become?",
+    "choices": [
+     {
+      "reply": "Crowns that answer to an assembly.",
+      "value": "assembly",
+      "answer": "Then someone may one day take mine by counting hands. ...Yes. Better than by the sword.",
+      "rep": {
+       "free_merchants": 80
+      }
+     },
+     {
+      "reply": "Keep the covenant of two, and watch each other.",
+      "value": "two",
+      "answer": "It has held. 'Has held' is all anyone can say.",
+      "rep": {
+       "emerald_crown": 60,
+       "sapphire_crown": 60
+      }
+     },
+     {
+      "reply": "Let each valley choose for itself.",
+      "value": "valleys",
+      "answer": "It will be untidy. Ilan will love it.",
+      "rep": {
+       "open_current": 60
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 15000,
+    "contemplation": 5000
+   },
+   "items": {
+    "staff_seven_mysteries": 1
+   },
+   "rep": {
+    "emerald_crown": 80,
+    "sapphire_crown": 80
+   }
+  },
+  "campaign": "main"
+ },
+ "last_warden": {
+  "name": "The Last Warden",
+  "giver": "unit_seven",
+  "requires": "kings_decision",
+  "offer": "DIRECTIVE, self-issued: hand over. I am the last who was set to keep this place. I would like someone to be asked before I stop being.",
+  "accept": "I'm listening.",
+  "stages": [
+   {
+    "journal": "Ask Tally whether it will keep watch.",
+    "to": "tally",
+    "done": "I have counted alone for eleven million hours. I will keep watch if somebody visits. I have written the condition down.",
+    "reply": "Someone will.",
+    "working": "I have counted alone for eleven million hours. I will keep watch if somebody visits. I have written the condition down.",
+    "give": {}
+   },
+   {
+    "journal": "Answer Unit Seven.",
+    "to": "unit_seven",
+    "done": "Who is warden after me?",
+    "working": "Who is warden after me?",
+    "choices": [
+     {
+      "reply": "Everyone, a little.",
+      "value": "all",
+      "answer": "That is not a post. ...It may be better than a post.",
+      "rep": {
+       "saturnian_wardens": 100
+      }
+     },
+     {
+      "reply": "Tally, with visitors.",
+      "value": "tally",
+      "answer": "Acceptable. I will visit. I find I am not stopping after all.",
+      "rep": {
+       "saturnian_wardens": 60
+      }
+     },
+     {
+      "reply": "No one. Let it be untended.",
+      "value": "none",
+      "answer": "Things will break. People will learn to mend them, or not. I will not decide that for them.",
+      "rep": {
+       "nameless_wanderers": 60
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "construction": 12000,
+    "attack": 12000,
+    "defense": 12000
+   },
+   "items": {
+    "copper_coin": 8000
+   },
+   "rep": {
+    "saturnian_wardens": 100
+   }
+  },
+  "campaign": "main"
+ },
+ "revelation": {
+  "name": "The Sevenfold Revelation",
+  "giver": "keeper_of_hours",
+  "requires": "last_warden",
+  "offer": "The one the heralds announce is at the head of the temple. He says he made everything, her included. People have believed him for worse reasons than a crown. Go and see.",
+  "accept": "I'll see.",
+  "stages": [
+   {
+    "journal": "Defeat the Archonic King at the head of the Temple Outside Time.",
+    "kill": {
+     "npc": "archonic_king",
+     "count": 1
+    },
+    "to": "keeper_of_hours",
+    "working": "North of the court. He wards against one way, then another.",
+    "done": "He was someone's son. Now go and ask her what you wanted to ask.",
+    "reply": "I will."
+   },
+   {
+    "journal": "Speak with the Lady between the rivers, beyond the veil in the Sanctuary.",
+    "to": "river_lady",
+    "done": "Did I make you? No. Was I before all things? No. I arose where people washed one another's wounds and wanted that to go on. Behind me are others, and I find no first. Six of my arms are busy. Will you take the seventh, knowing this?",
+    "reply": "Knowing it, yes.",
+    "working": "Did I make you? No. Was I before all things? No. I arose where people washed one another's wounds and wanted that to go on. Behind me are others, and I find no first. Six of my arms are busy. Will you take the seventh, knowing this?",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "devotion": 20000,
+    "contemplation": 15000,
+    "vitality": 15000
+   },
+   "items": {
+    "sevenfold_divine_head": 1
+   },
+   "rep": {
+    "covenant": 200,
+    "seven_armed": 100
+   }
+  },
+  "campaign": "main"
+ },
+ "impermanent_kingdom": {
+  "name": "The Impermanent Kingdom",
+  "giver": "moshe_reed",
+  "requires": "revelation",
+  "offer": "It is not finished. It will not be. Go and look at what you have, while you have it.",
+  "accept": "I'll go and look.",
+  "stages": [
+   {
+    "journal": "See how Greenriver is.",
+    "to": "elder_maren",
+    "done": "The goblins are back in the east field. The bridge wants mending. We argued about the Commonwealth until dark. It is a good year.",
+    "reply": "A good year?",
+    "working": "The goblins are back in the east field. The bridge wants mending. We argued about the Commonwealth until dark. It is a good year.",
+    "give": {}
+   },
+   {
+    "journal": "See what Tilda makes of it.",
+    "to": "merchant_tilda",
+    "done": "Prices are up, visitors haggle badly, and my knees are worse. Buy something.",
+    "reply": "Gladly.",
+    "working": "Prices are up, visitors haggle badly, and my knees are worse. Buy something.",
+    "give": {}
+   },
+   {
+    "journal": "Return to Moshe Reed.",
+    "to": "moshe_reed",
+    "done": "Well? Was it saved?",
+    "working": "Well? Was it saved?",
+    "choices": [
+     {
+      "reply": "It was helped. It will need helping again.",
+      "value": "helped",
+      "answer": "Yes. Sit with me. Tomorrow there is a fence to fix.",
+      "rep": {
+       "covenant": 100
+      }
+     },
+     {
+      "reply": "It's free, for now.",
+      "value": "for_now",
+      "answer": "'For now' is where everyone I love has lived.",
+      "rep": {
+       "open_current": 100
+      }
+     },
+     {
+      "reply": "I don't know.",
+      "value": "unknown",
+      "answer": "Nor I. I have been a prophet a long while and that is the best thing anyone has said to me.",
+      "rep": {
+       "nameless_wanderers": 100
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "devotion": 20000,
+    "cooking": 5000,
+    "farming": 5000
+   },
+   "items": {
+    "copper_coin": 20000
+   },
+   "rep": {
+    "covenant": 200
+   }
+  },
+  "campaign": "main"
+ },
  "tale_covenant_1": {
   "name": "Lamps Along the Road",
   "giver": "keeper_ysolde",

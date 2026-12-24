@@ -55,6 +55,14 @@ Added with the Celestial Frontier (not in the books): the lamps as stars, Sela,
 the star husks and seraph engines, the Last Ledger and the Last Administrator.
 Whether any sky lies beyond this one is left open.
 
+Added with Acts VII and VIII. The quest titles are from the development brief;
+the Commonwealth, the Pleiadians and Samael are from the books. These
+particulars are new: the anchorage, Talia and Oren, the Echo of Samael, the
+Temple Outside Time, the Heralds, the Archonic King, the seven riverhead stones,
+and **Min-Hapi's answer in *The Sevenfold Revelation*** (she arose, others are
+behind her, no first can be found, and she is not the maker). Check that answer
+against the framework before treating it as settled.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

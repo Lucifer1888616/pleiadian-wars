@@ -4,9 +4,9 @@
 
 | Item | Slot | Numbers | Requires | How to get it |
 | --- | --- | --- | --- | --- |
-| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by Architect sentinel; dropped by The Warden of the Last Gate; dropped by Clockwork drone; dropped by Gear hound; dropped by Saturnian automaton; dropped by The Regulator; dropped by Star husk; dropped by Seraph engine; dropped by The Last Administrator; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Warden of the Last Gate; quest: Bread for the Shrines; quest: Hold the Road to Ironvale; quest: Rivermint for the Library; quest: An Order of Iron; quest: Thin the Legion; quest: Wolves in the Pinewood; quest: What Stirs in the Sand; quest: Draughts for the Sick; quest: Lay the Dead Down; quest: Engines Without Orders; quest: Standing Order: Trolls; quest: A Meal on the Road; quest: The Regulator; quest: The Last Administrator; quest: Lamps Along the Road; quest: What the Charter Says; quest: A Gap on the Shelf; quest: Three Wagons; quest: Their Own Colours; quest: The Names Under the Stones; quest: The Low Water; quest: The Healer's Reading; quest: Three Teachers; quest: The Drawing; quest: Is Anyone There; quest: The Scribe's Doubt; starting kit |
-| Ash arrows |  |  |  | made (fletching 3); made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; dropped by Architect sentinel; dropped by Clockwork drone; dropped by Seraph engine; sold: Tilda's stall; sold: Open Current stores; sold: The Guardians' stores; sold: The Wardens' armoury |
-| Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Star husk; sold: Tilda's stall; sold: Library stores; sold: Open Current stores; sold: The Order's vestry; sold: Stores of the Radiant Path |
+| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by Architect sentinel; dropped by The Warden of the Last Gate; dropped by Clockwork drone; dropped by Gear hound; dropped by Saturnian automaton; dropped by The Regulator; dropped by Star husk; dropped by Seraph engine; dropped by The Last Administrator; dropped by Residue of the harvest; dropped by The Echo of Samael; dropped by Herald of the First; dropped by The Archonic King; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Warden of the Last Gate; quest: Bread for the Shrines; quest: Hold the Road to Ironvale; quest: Rivermint for the Library; quest: An Order of Iron; quest: Thin the Legion; quest: Wolves in the Pinewood; quest: What Stirs in the Sand; quest: Draughts for the Sick; quest: Lay the Dead Down; quest: Engines Without Orders; quest: Standing Order: Trolls; quest: A Meal on the Road; quest: The Regulator; quest: The Last Administrator; quest: The Celestial Gateway; quest: The Architects Beyond the Veil; quest: The Seven Sacred Rivers; quest: The Last Warden; quest: The Impermanent Kingdom; quest: Lamps Along the Road; quest: What the Charter Says; quest: A Gap on the Shelf; quest: Three Wagons; quest: Their Own Colours; quest: The Names Under the Stones; quest: The Low Water; quest: The Healer's Reading; quest: Three Teachers; quest: The Drawing; quest: Is Anyone There; quest: The Scribe's Doubt; starting kit |
+| Ash arrows |  |  |  | made (fletching 3); made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; dropped by Architect sentinel; dropped by Clockwork drone; dropped by Seraph engine; dropped by Herald of the First; sold: Tilda's stall; sold: Open Current stores; sold: The Guardians' stores; sold: The Wardens' armoury |
+| Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Star husk; dropped by Residue of the harvest; sold: Tilda's stall; sold: Library stores; sold: Open Current stores; sold: The Order's vestry; sold: Stores of the Radiant Path |
 | Bronze pickaxe |  |  |  | sold: Tilda's stall; starting kit |
 | Bronze hatchet |  |  |  | sold: Tilda's stall; starting kit |
 | Fishing net |  |  |  | sold: Tilda's stall; starting kit |
@@ -221,7 +221,7 @@
 | Divine Resonance sabatons | feet | defence 18 | Defense 90 | made (smithing 90) |
 | Divine Resonance shield | shield | defence 59 | Defense 90 | made (smithing 90) |
 | Sevenfold Sacred ore |  |  |  | gathered from sevenfold sacred vein |
-| Sevenfold Sacred bar |  |  |  | made (smithing 99); dropped by The Last Administrator |
+| Sevenfold Sacred bar |  |  |  | made (smithing 99); dropped by The Last Administrator; dropped by Herald of the First; dropped by The Archonic King |
 | Sevenfold Sacred dagger | weapon | power 41, accuracy 68, speed 3 | Attack 99 | made (smithing 99) |
 | Sevenfold Sacred shortsword | weapon | power 55, accuracy 76, speed 4 | Attack 99 | made (smithing 99) |
 | Sevenfold Sacred longsword | weapon | power 73, accuracy 76, speed 4 | Attack 99 | made (smithing 99) |
@@ -246,9 +246,9 @@
 | Watch crossbow | weapon | power 24, accuracy 30, speed 5 | Archery 30 | sold: The Knights' stores |
 | Ash quarterstaff | weapon | power 5, accuracy 8, speed 4 |  | sold: Tilda's stall |
 | Pilgrim's sceptre | weapon | power 6, accuracy 10, speed 5 |  | sold: Tilda's stall; sold: Library stores |
-| Emerald Judgment | weapon | power 64, accuracy 99, speed 4 | Attack 80 | **not yet obtainable** |
-| Sapphire Wisdom | weapon | power 62, accuracy 99, speed 4 | Attack 80 | **not yet obtainable** |
-| Staff of the Seven Mysteries | weapon | power 60, accuracy 99, speed 5 | Sorcery 80 | **not yet obtainable** |
+| Emerald Judgment | weapon | power 64, accuracy 99, speed 4 | Attack 80 | quest: The Temple Outside Time |
+| Sapphire Wisdom | weapon | power 62, accuracy 99, speed 4 | Attack 80 | quest: The Legacy of Samael |
+| Staff of the Seven Mysteries | weapon | power 60, accuracy 99, speed 5 | Sorcery 80 | quest: The Two Kings' Decision |
 | Blade of the Open Path | weapon | power 40, accuracy 66, speed 5 | Attack 40 | quest: Beneath the Ruined Abbey |
 | Khopesh of the Sacred River | weapon | power 34, accuracy 50, speed 4 | Attack 35 | quest: The Sapphire Throne |
 | Hammer of the Radiant Guardian | weapon | power 66, accuracy 70, speed 6 | Attack 60 | quest: The Six Faces of Dominion |
@@ -280,9 +280,9 @@
 | Saturnian Clockwork helm | head | defence 24 | Defense 65 | dropped by Saturnian automaton; sold: The Wardens' armoury; quest: The Tally of Hours |
 | Saturnian Clockwork cuirass | body | defence 53 | Defense 65 | dropped by Saturnian automaton; dropped by The Regulator; sold: The Wardens' armoury |
 | Saturnian Clockwork greaves | legs | defence 36 | Defense 65 | dropped by Saturnian automaton; sold: The Wardens' armoury; quest: The Regulator |
-| Sevenfold Divine helm | head | defence 40 | Defense 90 | quest: What the Stars Were Told |
-| Sevenfold Divine cuirass | body | defence 88 | Defense 90 | **not yet obtainable** |
-| Sevenfold Divine greaves | legs | defence 60 | Defense 90 | **not yet obtainable** |
+| Sevenfold Divine helm | head | defence 40 | Defense 90 | quest: What the Stars Were Told; quest: The Sevenfold Revelation |
+| Sevenfold Divine cuirass | body | defence 88 | Defense 90 | quest: The Lost Pleiadian Expedition |
+| Sevenfold Divine greaves | legs | defence 60 | Defense 90 | quest: The Greater Commonwealth |
 | Traveller's tunic | body | defence 2 |  | made (tailoring 5); sold: Tilda's stall; starting kit |
 | Traveller's hose | legs | defence 1 |  | sold: Tilda's stall; starting kit |
 | Leather gloves | hands | defence 1 |  | made (crafting 3); sold: Tilda's stall; quest: The Seven-Armed Goddess |
@@ -337,12 +337,12 @@
 | Raw river trout |  |  |  | gathered from river pool |
 | Cooked river trout |  | heal 7 |  | made (cooking 1); dropped by Siege raider; quest: The Ones Behind |
 | Raw sturgeon |  |  |  | gathered from deep river pool |
-| Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by The Warden of the Last Gate; dropped by Clockwork drone; dropped by Gear hound; dropped by Saturnian automaton; dropped by The Regulator; dropped by Star husk; dropped by Seraph engine; dropped by The Last Administrator; sold: Tilda's stall; sold: Open Current stores; sold: The Knights' stores; sold: The Guardians' stores; sold: The Wardens' armoury; quest: The Road Into White; quest: Below the Snow; quest: The Sky Behind the Sky |
+| Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by The Warden of the Last Gate; dropped by Clockwork drone; dropped by Gear hound; dropped by Saturnian automaton; dropped by The Regulator; dropped by Star husk; dropped by Seraph engine; dropped by The Last Administrator; dropped by Residue of the harvest; dropped by The Echo of Samael; dropped by Herald of the First; dropped by The Archonic King; sold: Tilda's stall; sold: Open Current stores; sold: The Knights' stores; sold: The Guardians' stores; sold: The Wardens' armoury; quest: The Road Into White; quest: Below the Snow; quest: The Sky Behind the Sky; quest: Visitors from the Seven Stars; quest: The Prophet's Final Vision |
 | Charred remains |  |  |  | **not yet obtainable** |
 | Barley bread |  | heal 4 |  | made (cooking 1); sold: Tilda's stall; sold: Out of the pack; quest: What Was Seen; starting kit |
 | Barley |  |  |  | gathered from barley |
 | Rivermint |  |  |  | gathered from rivermint |
-| Healing draught |  | heal 12 |  | made (alchemy 1); dropped by Priest of the Cube; dropped by Unremembered wraith; dropped by Star husk; sold: Tilda's stall; sold: Library stores; sold: Open Current stores; sold: The Order's vestry; sold: Stores of the Radiant Path; sold: What the Architects left; sold: Out of the pack |
+| Healing draught |  | heal 12 |  | made (alchemy 1); dropped by Priest of the Cube; dropped by Unremembered wraith; dropped by Star husk; dropped by Residue of the harvest; sold: Tilda's stall; sold: Library stores; sold: Open Current stores; sold: The Order's vestry; sold: Stores of the Radiant Path; sold: What the Architects left; sold: Out of the pack |
 | Deer hide |  |  |  | gathered from game trail; dropped by Dire wolf; dropped by Cow |
 | Raw venison |  |  |  | gathered from game trail; dropped by Dire wolf |
 | Roast venison |  | heal 9 |  | made (cooking 10) |

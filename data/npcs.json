@@ -1193,6 +1193,209 @@
    ]
   }
  },
+ "residue": {
+  "name": "Residue of the harvest",
+  "look": "husk",
+  "level": 60,
+  "hp": 68,
+  "attack": 47,
+  "defence": 32,
+  "max_hit": 9,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 200,
+    "max": 450
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.6,
+    "min": 30,
+    "max": 70
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "healing_draught",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 45,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#ff8a7a",
+   "cloth": "#3a0c10"
+  },
+  "weak": "slash"
+ },
+ "samael_echo": {
+  "name": "The Echo of Samael",
+  "look": "husk",
+  "level": 72,
+  "hp": 200,
+  "attack": 48,
+  "defence": 32,
+  "max_hit": 10,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 6000,
+    "max": 9000
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 1,
+    "min": 5,
+    "max": 8
+   }
+  ],
+  "aggro": 4,
+  "respawn": 200,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#ff5a4a",
+   "cloth": "#14060a"
+  },
+  "scale": 2.3,
+  "boss": true,
+  "weak": "slash",
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 13
+  },
+  "wards": {
+   "every": 15,
+   "styles": [
+    "melee",
+    "sorcery",
+    "archery"
+   ]
+  }
+ },
+ "false_herald": {
+  "name": "Herald of the First",
+  "look": "seraph",
+  "level": 64,
+  "hp": 80,
+  "attack": 48,
+  "defence": 36,
+  "max_hit": 9,
+  "style": "archery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 250,
+    "max": 500
+   },
+   {
+    "item": "arrows",
+    "chance": 0.7,
+    "min": 40,
+    "max": 90
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "sevenfold_bar",
+    "chance": 0.04,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 50,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#ffd8a0",
+   "cloth": "#a81c2a"
+  },
+  "weak": "crush"
+ },
+ "archonic_king": {
+  "name": "The Archonic King",
+  "look": "knight",
+  "level": 80,
+  "hp": 230,
+  "attack": 50,
+  "defence": 34,
+  "max_hit": 12,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 9000,
+    "max": 14000
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 1,
+    "min": 6,
+    "max": 9
+   },
+   {
+    "item": "sevenfold_bar",
+    "chance": 1,
+    "min": 1,
+    "max": 2
+   }
+  ],
+  "aggro": 4,
+  "respawn": 240,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#d8c0a0",
+   "cloth": "#4a0810"
+  },
+  "scale": 1.9,
+  "boss": true,
+  "weak": "crush",
+  "crown": "#ff3a3a",
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 13
+  },
+  "wards": {
+   "every": 14,
+   "styles": [
+    "archery",
+    "melee",
+    "sorcery"
+   ]
+  },
+  "wears": {
+   "body": "obsidian_legion_body",
+   "legs": "obsidian_legion_legs",
+   "weapon": "obsidian_dominion",
+   "cape": "mantle_of_sovereignty"
+  }
+ },
  "cow": {
   "name": "Cow",
   "look": "cow",
@@ -1879,6 +2082,56 @@
   "level": 0,
   "hp": 1,
   "trim": "#d8b13c",
+  "robe": true
+ },
+ "envoy_talia": {
+  "name": "Talia, envoy of the Seven Stars",
+  "look": "pleiadian",
+  "hostile": false,
+  "colors": {
+   "skin": "#e8c8a8",
+   "cloth": "#3a5aa8",
+   "hair": "#f0e0a0",
+   "eyes": "#59b8ff"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "trim": "#e0e8f8"
+ },
+ "captain_oren": {
+  "name": "Oren of the lost expedition",
+  "look": "pleiadian",
+  "hostile": false,
+  "colors": {
+   "skin": "#c8a088",
+   "cloth": "#6a6a78",
+   "hair": "#c8c4bc",
+   "eyes": "#59b8ff"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "trim": "#d8a83a",
+  "beard": "#c8c4bc"
+ },
+ "keeper_of_hours": {
+  "name": "The keeper of no hours",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#d8ccae",
+   "hair": "#f0ece0",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "hood": "#b89a58",
   "robe": true
  }
 }

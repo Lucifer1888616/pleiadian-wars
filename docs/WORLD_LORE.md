@@ -26,5 +26,7 @@ Architects understood.
 | The Pale Wilderness | Snow over old engines: wraiths, trolls, sentinels and the Last Gate |
 | The Saturnian Depths | The great wheel beneath the snow, still turning for a harvest that stopped |
 | The Celestial Frontier | Stone islands above the sky, where one still keeps the books |
+| The Commonwealth Anchorage | Where visitors from the Seven Stars land |
+| The Temple Outside Time | No hours pass here; a king claims to have been first |
 
 The Hermitage above Greenriver appears only in *The Prophet's Road*.

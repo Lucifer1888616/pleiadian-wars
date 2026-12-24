@@ -14,6 +14,8 @@ const THEMES := {
 	"nefershal": [52, [0, 1, 4, 7, 8], 0.52, 41],   # river kingdom: Kemetic-leaning mode
 	"abbey": [43, [0, 1, 5, 7, 8], 0.72, 53],       # dungeon
 	"marches": [47, [0, 1, 3, 6, 7], 0.5, 79],     # the black banner: tense
+	"anchorage": [62, [0, 2, 4, 7, 11], 0.6, 131],   # clear and hopeful
+	"temple_time": [55, [0, 2, 3, 7, 8], 1.1, 137],  # very slow
 	"frontier": [69, [0, 2, 4, 6, 9], 0.9, 127],  # high, slow and open
 	"depths": [40, [0, 1, 3, 5, 6], 0.42, 113],    # the great wheel: low and regular
 	"pale": [52, [0, 2, 3, 7, 8], 0.64, 107],      # snow and old engines: sparse

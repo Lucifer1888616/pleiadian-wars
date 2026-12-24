@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1057,3 +1057,18 @@ func _tales() -> void:
 		check(DB.item(keepsake).quest and DB.item(keepsake).has("slot"), "keepsake of " + f)
 		var cloak: String = "champion_" + f
 		check(DB.table("shops").values().any(func(s): return s.stock.any(func(e): return e is Dictionary and e.item == cloak and int(e.rep) == 900)), "champion cloak of " + f)
+
+func _havens() -> void:
+	var sim := Sim.new(31)
+	var p := sim.add_player(1, "Faller")
+	for place in ["depths", "frontier", "anchorage", "temple_time"]:
+		p.map_id = place
+		p.pos = sim.maps[place].spawn + Vector2i(1, -1)
+		sim._die(p)
+		check(p.map_id == place and p.pos == sim.maps[place].spawn, "wakes at the door of " + place)
+		check(sim.maps[place].walkable(p.pos), "door is standable: " + place)
+		sim.clear_events()
+	p.map_id = "abbey"
+	p.pos = sim.maps.abbey.spawn
+	sim._die(p)
+	check(p.map_id == "world", "nearer places still send you home")

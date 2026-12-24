@@ -600,6 +600,22 @@
   "kind": "station",
   "book": "last_ledger"
  },
+ "lectern_expedition_log": {
+  "name": "Log of the Seventh Light",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "expedition_log"
+ },
+ "lectern_last_vision": {
+  "name": "The Prophet's Last Vision",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "last_vision"
+ },
  "lectern_cube_ledger": {
   "name": "Ledger of Extraction",
   "model": "lectern",
@@ -912,6 +928,152 @@
    10
   ],
   "require": {}
+ },
+ "gate_seal_1": {
+  "name": "Gateway seal",
+  "model": "obelisk",
+  "color": "#9fd8ff",
+  "action": "Turn",
+  "kind": "station",
+  "task": true,
+  "done": "The seal turns a quarter and holds."
+ },
+ "gate_seal_2": {
+  "name": "Gateway seal",
+  "model": "obelisk",
+  "color": "#9fd8ff",
+  "action": "Turn",
+  "kind": "station",
+  "task": true,
+  "done": "The seal turns a quarter and holds."
+ },
+ "gate_seal_3": {
+  "name": "Gateway seal",
+  "model": "obelisk",
+  "color": "#9fd8ff",
+  "action": "Turn",
+  "kind": "station",
+  "task": true,
+  "done": "The seal turns a quarter and holds."
+ },
+ "sky_gate": {
+  "name": "The Celestial Gateway",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "anchorage",
+  "arrive": [
+   24,
+   52
+  ],
+  "require": {
+   "quest": "beyond_gateway"
+  }
+ },
+ "gate_home": {
+  "name": "Gateway to the Frontier",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "frontier",
+  "arrive": [
+   22,
+   15
+  ],
+  "require": {}
+ },
+ "time_door": {
+  "name": "Door outside time",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "temple_time",
+  "arrive": [
+   24,
+   57
+  ],
+  "require": {
+   "quest": "seven_rivers"
+  }
+ },
+ "time_exit": {
+  "name": "Door to the Sanctuary",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   61,
+   87
+  ],
+  "require": {}
+ },
+ "river_1": {
+  "name": "Riverhead stone",
+  "model": "spring",
+  "color": "#6ad8e8",
+  "action": "Wash at",
+  "kind": "station",
+  "task": true,
+  "done": "The water is cold, and going somewhere."
+ },
+ "river_2": {
+  "name": "Riverhead stone",
+  "model": "spring",
+  "color": "#6ad8e8",
+  "action": "Wash at",
+  "kind": "station",
+  "task": true,
+  "done": "The water is cold, and going somewhere."
+ },
+ "river_3": {
+  "name": "Riverhead stone",
+  "model": "spring",
+  "color": "#6ad8e8",
+  "action": "Wash at",
+  "kind": "station",
+  "task": true,
+  "done": "The water is cold, and going somewhere."
+ },
+ "river_4": {
+  "name": "Riverhead stone",
+  "model": "spring",
+  "color": "#6ad8e8",
+  "action": "Wash at",
+  "kind": "station",
+  "task": true,
+  "done": "The water is cold, and going somewhere."
+ },
+ "river_5": {
+  "name": "Riverhead stone",
+  "model": "spring",
+  "color": "#6ad8e8",
+  "action": "Wash at",
+  "kind": "station",
+  "task": true,
+  "done": "The water is cold, and going somewhere."
+ },
+ "river_6": {
+  "name": "Riverhead stone",
+  "model": "spring",
+  "color": "#6ad8e8",
+  "action": "Wash at",
+  "kind": "station",
+  "task": true,
+  "done": "The water is cold, and going somewhere."
+ },
+ "river_7": {
+  "name": "Riverhead stone",
+  "model": "spring",
+  "color": "#6ad8e8",
+  "action": "Wash at",
+  "kind": "station",
+  "task": true,
+  "done": "The water is cold, and going somewhere."
  },
  "seer_stone": {
   "name": "Standing stone",

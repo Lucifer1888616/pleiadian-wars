@@ -378,6 +378,109 @@
 - Step 2: Tell Sela what becomes of the sky.
 - Reward: Attack 20000 xp; Defense 20000 xp; Vitality 15000 xp; Devotion 8000 xp; Scepter of Divine Regeneration x1; Copper coin x10000; Covenant of Min-Hapi +200
 
+## The Celestial Gateway
+
+- Given by: Sela, who keeps the last beacon
+- After: The Last Administrator
+- Step 1: Turn the three gateway seals: two on the northern island, one on the eastern.
+- Reward: Contemplation 5000 xp; Dimensional Studies 6000 xp; Copper coin x3000; Order of the Radiant Path +60
+
+## Visitors from the Seven Stars
+
+- Given by: Talia, envoy of the Seven Stars
+- After: The Celestial Gateway
+- Step 1: Tell the two kings that visitors have come. Begin with Sir Jacob.
+- Step 2: Carry the news to Master Sean.
+- Step 3: Bring the kings' answer back to Talia.
+- Reward: Contemplation 4000 xp; Defense 6000 xp; Vitality 4000 xp; Cooked sturgeon x6; Emerald Crown +60; Sapphire Crown +60
+
+## The Lost Pleiadian Expedition
+
+- Given by: Talia, envoy of the Seven Stars
+- After: Visitors from the Seven Stars
+- Step 1: Disperse 6 residues of the harvest on the middle island.
+- Step 2: Read the expedition's log, beside the landing.
+- Reward: Attack 14000 xp; Strength 14000 xp; Sevenfold Divine cuirass x1; Nameless Wanderers +60
+
+## The Legacy of Samael
+
+- Given by: Oren of the lost expedition
+- After: The Lost Pleiadian Expedition
+- Step 1: Defeat the Echo of Samael on the northern island.
+- Reward: Attack 18000 xp; Defense 18000 xp; Vitality 12000 xp; Sapphire Wisdom x1; Covenant of Min-Hapi +100; Open Current Brotherhood +60
+
+## The Architects Beyond the Veil
+
+- Given by: Tz'ira, the Architect who stayed
+- After: The Legacy of Samael
+- Step 1: Ask Talia about the other Mantid Architects.
+- Step 2: Tell Tz'ira, and say what you think they should do.
+- Reward: Dimensional Studies 8000 xp; Contemplation 6000 xp; Copper coin x5000; Pale Architects +60
+
+## The Greater Commonwealth
+
+- Given by: Talia, envoy of the Seven Stars
+- After: The Architects Beyond the Veil
+- Step 1: Ask Elder Maren what Greenriver wants.
+- Step 2: Ask Rhaz what the Current wants.
+- Step 3: Give Talia an answer.
+- Reward: Contemplation 8000 xp; Devotion 6000 xp; Sevenfold Divine greaves x1; Covenant of Min-Hapi +100
+
+## The Seven Sacred Rivers
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Greater Commonwealth
+- Step 1: Wash at the seven riverhead stones, one in each land of the continent.
+- Reward: Agility 6000 xp; Devotion 8000 xp; Contemplation 6000 xp; Copper coin x4000; Covenant of Min-Hapi +80
+
+## The Temple Outside Time
+
+- Given by: The keeper of no hours
+- After: The Seven Sacred Rivers
+- Step 1: Silence 5 Heralds of the First in the temple's court.
+- Reward: Attack 15000 xp; Strength 15000 xp; Vitality 10000 xp; Emerald Judgment x1; Seven-Armed Order +80
+
+## The Prophet's Final Vision
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Temple Outside Time
+- Step 1: Read 'The Prophet's Last Vision' in the Temple Outside Time.
+- Step 2: Ask Brother Ilan the same question.
+- Reward: Contemplation 10000 xp; Discernment 8000 xp; Cooked sturgeon x8; Covenant of Min-Hapi +80
+
+## The Two Kings' Decision
+
+- Given by: Sir Jacob, King of the Emerald Crown
+- After: The Prophet's Final Vision
+- Step 1: Hear Master Sean.
+- Step 2: Counsel Sir Jacob.
+- Reward: Defense 15000 xp; Contemplation 5000 xp; Staff of the Seven Mysteries x1; Emerald Crown +80; Sapphire Crown +80
+
+## The Last Warden
+
+- Given by: Unit Seven, last of the Saturnian Wardens
+- After: The Two Kings' Decision
+- Step 1: Ask Tally whether it will keep watch.
+- Step 2: Answer Unit Seven.
+- Reward: Construction 12000 xp; Attack 12000 xp; Defense 12000 xp; Copper coin x8000; Saturnian Wardens +100
+
+## The Sevenfold Revelation
+
+- Given by: The keeper of no hours
+- After: The Last Warden
+- Step 1: Defeat the Archonic King at the head of the Temple Outside Time.
+- Step 2: Speak with the Lady between the rivers, beyond the veil in the Sanctuary.
+- Reward: Devotion 20000 xp; Contemplation 15000 xp; Vitality 15000 xp; Sevenfold Divine helm x1; Covenant of Min-Hapi +200; Seven-Armed Order +100
+
+## The Impermanent Kingdom
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Sevenfold Revelation
+- Step 1: See how Greenriver is.
+- Step 2: See what Tilda makes of it.
+- Step 3: Return to Moshe Reed.
+- Reward: Devotion 20000 xp; Cooking 5000 xp; Farming 5000 xp; Copper coin x20000; Covenant of Min-Hapi +200
+
 ## Lamps Along the Road
 
 - Given by: Keeper Ysolde

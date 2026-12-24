@@ -795,6 +795,7 @@
     6
    ]
   ],
+  "haven": true,
   "level": 38
  },
  "frontier": {
@@ -930,6 +931,26 @@
     "sky_down",
     30,
     77
+   ],
+   [
+    "gate_seal_1",
+    20,
+    4
+   ],
+   [
+    "gate_seal_2",
+    40,
+    4
+   ],
+   [
+    "gate_seal_3",
+    58,
+    36
+   ],
+   [
+    "sky_gate",
+    21,
+    16
    ]
   ],
   "npcs": [
@@ -1009,6 +1030,7 @@
     6
    ]
   ],
+  "haven": true,
   "level": 44,
   "stars": true,
   "islands": [
@@ -1041,6 +1063,377 @@
     2,
     24,
     17
+   ]
+  ]
+ },
+ "anchorage": {
+  "name": "The Commonwealth Anchorage",
+  "size": [
+   48,
+   56
+  ],
+  "spawn": [
+   24,
+   50
+  ],
+  "ground": [
+   "#b8c4d0",
+   "#acb8c6",
+   "#c4ced8"
+  ],
+  "path": "#7a8aa8",
+  "edge": "#566a8a",
+  "sky": "#0a1430",
+  "prop": "star_crystal",
+  "prop_color": "#8affd8",
+  "seed": 229,
+  "scatter": 22,
+  "water": [],
+  "walls": [],
+  "paths": [
+   [
+    23,
+    37,
+    3,
+    8
+   ],
+   [
+    23,
+    15,
+    3,
+    8
+   ]
+  ],
+  "structures": [
+   [
+    "star_arch",
+    24,
+    43
+   ],
+   [
+    "star_arch",
+    24,
+    14
+   ],
+   [
+    "column",
+    8,
+    24
+   ],
+   [
+    "column",
+    8,
+    35
+   ],
+   [
+    "column",
+    39,
+    24
+   ],
+   [
+    "column",
+    39,
+    35
+   ]
+  ],
+  "objects": [
+   [
+    "bank",
+    17,
+    49
+   ],
+   [
+    "range",
+    31,
+    49
+   ],
+   [
+    "spring",
+    16,
+    46
+   ],
+   [
+    "prayer_altar",
+    32,
+    46
+   ],
+   [
+    "lectern_expedition_log",
+    29,
+    52
+   ],
+   [
+    "gate_home",
+    24,
+    54
+   ]
+  ],
+  "npcs": [
+   [
+    "envoy_talia",
+    20,
+    50
+   ],
+   [
+    "captain_oren",
+    36,
+    36
+   ],
+   [
+    "residue",
+    10,
+    28
+   ],
+   [
+    "residue",
+    15,
+    33
+   ],
+   [
+    "residue",
+    19,
+    26
+   ],
+   [
+    "residue",
+    29,
+    27
+   ],
+   [
+    "residue",
+    33,
+    32
+   ],
+   [
+    "residue",
+    9,
+    34
+   ],
+   [
+    "residue",
+    38,
+    29
+   ],
+   [
+    "samael_echo",
+    24,
+    7
+   ]
+  ],
+  "haven": true,
+  "level": 50,
+  "stars": true,
+  "islands": [
+   [
+    12,
+    44,
+    24,
+    11
+   ],
+   [
+    4,
+    22,
+    40,
+    16
+   ],
+   [
+    14,
+    3,
+    20,
+    13
+   ]
+  ]
+ },
+ "temple_time": {
+  "name": "The Temple Outside Time",
+  "size": [
+   48,
+   62
+  ],
+  "spawn": [
+   24,
+   55
+  ],
+  "ground": [
+   "#d8ccae",
+   "#cec2a4",
+   "#e0d4b8"
+  ],
+  "path": "#b89a58",
+  "edge": "#8a7a58",
+  "sky": "#1a1028",
+  "prop": "star_crystal",
+  "prop_color": "#ffd88a",
+  "seed": 233,
+  "scatter": 14,
+  "water": [],
+  "walls": [],
+  "paths": [
+   [
+    23,
+    42,
+    3,
+    8
+   ],
+   [
+    23,
+    14,
+    3,
+    6
+   ]
+  ],
+  "structures": [
+   [
+    "column",
+    19,
+    22
+   ],
+   [
+    "column",
+    19,
+    28
+   ],
+   [
+    "column",
+    19,
+    34
+   ],
+   [
+    "column",
+    19,
+    40
+   ],
+   [
+    "column",
+    29,
+    22
+   ],
+   [
+    "column",
+    29,
+    28
+   ],
+   [
+    "column",
+    29,
+    34
+   ],
+   [
+    "column",
+    29,
+    40
+   ],
+   [
+    "statue_small",
+    10,
+    22
+   ],
+   [
+    "statue_small",
+    37,
+    22
+   ],
+   [
+    "throne",
+    24,
+    3
+   ]
+  ],
+  "objects": [
+   [
+    "bank",
+    19,
+    53
+   ],
+   [
+    "range",
+    29,
+    53
+   ],
+   [
+    "spring",
+    18,
+    57
+   ],
+   [
+    "prayer_altar",
+    30,
+    57
+   ],
+   [
+    "lectern_last_vision",
+    27,
+    51
+   ],
+   [
+    "time_exit",
+    24,
+    59
+   ]
+  ],
+  "npcs": [
+   [
+    "keeper_of_hours",
+    21,
+    52
+   ],
+   [
+    "false_herald",
+    10,
+    28
+   ],
+   [
+    "false_herald",
+    14,
+    36
+   ],
+   [
+    "false_herald",
+    36,
+    28
+   ],
+   [
+    "false_herald",
+    33,
+    37
+   ],
+   [
+    "false_herald",
+    12,
+    22
+   ],
+   [
+    "false_herald",
+    38,
+    36
+   ],
+   [
+    "archonic_king",
+    24,
+    6
+   ]
+  ],
+  "haven": true,
+  "level": 55,
+  "stars": true,
+  "islands": [
+   [
+    15,
+    49,
+    18,
+    11
+   ],
+   [
+    6,
+    19,
+    36,
+    24
+   ],
+   [
+    15,
+    2,
+    18,
+    13
    ]
   ]
  },
@@ -2608,6 +3001,11 @@
     22
    ],
    [
+    "river_3",
+    70,
+    60
+   ],
+   [
     "cairn_1",
     46,
     16
@@ -2666,6 +3064,11 @@
     "spring",
     28,
     44
+   ],
+   [
+    "river_6",
+    34,
+    48
    ],
    [
     "face_authority",
@@ -2766,6 +3169,11 @@
     "road_cube",
     164,
     12
+   ],
+   [
+    "river_5",
+    118,
+    60
    ],
    [
     "standard_1",
@@ -2886,6 +3294,16 @@
     "veil_door",
     94,
     86
+   ],
+   [
+    "time_door",
+    61,
+    85
+   ],
+   [
+    "river_2",
+    54,
+    108
    ],
    [
     "waylamp_1",
@@ -3123,6 +3541,11 @@
     88
    ],
    [
+    "river_1",
+    144,
+    98
+   ],
+   [
     "wagon_1",
     152,
     90
@@ -3273,6 +3696,11 @@
     164
    ],
    [
+    "river_4",
+    58,
+    185
+   ],
+   [
     "gauge_1",
     46,
     181
@@ -3336,6 +3764,11 @@
     "shaft_down",
     178,
     153
+   ],
+   [
+    "river_7",
+    154,
+    194
    ],
    [
     "relay_1",

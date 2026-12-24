@@ -85,6 +85,22 @@
     "node": "arm_regeneration_1_wait"
    },
    {
+    "if": {
+     "quest": "beyond_commonwealth",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "beyond_commonwealth_0"
+   },
+   {
+    "if": {
+     "quest": "impermanent_kingdom",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "impermanent_kingdom_0"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -313,6 +329,40 @@
      },
      {
       "text": "Not now."
+     }
+    ]
+   },
+   "beyond_commonwealth_0": {
+    "text": "We want our harvest, our say, and to be told the truth before and not after.",
+    "options": [
+     {
+      "text": "That's clear.",
+      "do": [
+       [
+        "advance",
+        "beyond_commonwealth"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "impermanent_kingdom_0": {
+    "text": "The goblins are back in the east field. The bridge wants mending. We argued about the Commonwealth until dark. It is a good year.",
+    "options": [
+     {
+      "text": "A good year?",
+      "do": [
+       [
+        "advance",
+        "impermanent_kingdom"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
      }
     ]
    },
@@ -656,6 +706,14 @@
  "merchant_tilda": {
   "entry": [
    {
+    "if": {
+     "quest": "impermanent_kingdom",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "impermanent_kingdom_1"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -690,6 +748,23 @@
      },
      {
       "text": "Not now."
+     }
+    ]
+   },
+   "impermanent_kingdom_1": {
+    "text": "Prices are up, visitors haggle badly, and my knees are worse. Buy something.",
+    "options": [
+     {
+      "text": "Gladly.",
+      "do": [
+       [
+        "advance",
+        "impermanent_kingdom"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
      }
     ]
    },
@@ -1188,6 +1263,44 @@
     "node": "high_priest_1"
    },
    {
+    "if": {
+     "quest": "seven_rivers",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "seven_rivers_0"
+   },
+   {
+    "if": {
+     "quest": "seven_rivers",
+     "stage": 0
+    },
+    "node": "seven_rivers_0_wait"
+   },
+   {
+    "if": {
+     "quest": "final_vision",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "final_vision_0"
+   },
+   {
+    "if": {
+     "quest": "final_vision",
+     "stage": 0
+    },
+    "node": "final_vision_0_wait"
+   },
+   {
+    "if": {
+     "quest": "impermanent_kingdom",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "impermanent_kingdom_2"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -1673,6 +1786,199 @@
      }
     ]
    },
+   "seven_rivers_0": {
+    "text": "You smell of seven kinds of mud. There is a door by the statue that was not there yesterday.",
+    "options": [
+     {
+      "text": "I saw it.",
+      "do": [
+       [
+        "advance",
+        "seven_rivers"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "seven_rivers_0_wait": {
+    "text": "Greenriver, the Sanctuary, Aurelheim, Nefershal, the Marches, Ironvale and the snow.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_seven_rivers": {
+    "text": "Amenthara was named for seven rivers and hardly anyone can point to them. Wash at each riverhead. Walk. Do not hurry it; I have hurried enough for both of us.",
+    "options": [
+     {
+      "text": "I'll walk to them.",
+      "do": [
+       [
+        "start_quest",
+        "seven_rivers"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "final_vision_0": {
+    "text": "What is wrong with it?",
+    "options": [
+     {
+      "text": "That it may be only yours.",
+      "do": [
+       [
+        "advance",
+        "final_vision"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "final_vision_0_wait": {
+    "text": "By the door of the temple, on the lectern.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_final_vision": {
+    "text": "I have written down the last thing I expect to see. I would not trust it on my word. Read it in the temple, where it came to me, and tell me what is wrong with it.",
+    "options": [
+     {
+      "text": "I'll read it.",
+      "do": [
+       [
+        "start_quest",
+        "final_vision"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "impermanent_kingdom_2_helped": {
+    "text": "Yes. Sit with me. Tomorrow there is a fence to fix.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "impermanent_kingdom_2_for_now": {
+    "text": "'For now' is where everyone I love has lived.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "impermanent_kingdom_2_unknown": {
+    "text": "Nor I. I have been a prophet a long while and that is the best thing anyone has said to me.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "impermanent_kingdom_2": {
+    "text": "Well? Was it saved?",
+    "options": [
+     {
+      "text": "It was helped. It will need helping again.",
+      "goto": "impermanent_kingdom_2_helped",
+      "do": [
+       [
+        "mark",
+        "impermanent_kingdom",
+        "helped"
+       ],
+       [
+        "rep",
+        "covenant",
+        100
+       ],
+       [
+        "advance",
+        "impermanent_kingdom"
+       ]
+      ]
+     },
+     {
+      "text": "It's free, for now.",
+      "goto": "impermanent_kingdom_2_for_now",
+      "do": [
+       [
+        "mark",
+        "impermanent_kingdom",
+        "for_now"
+       ],
+       [
+        "rep",
+        "open_current",
+        100
+       ],
+       [
+        "advance",
+        "impermanent_kingdom"
+       ]
+      ]
+     },
+     {
+      "text": "I don't know.",
+      "goto": "impermanent_kingdom_2_unknown",
+      "do": [
+       [
+        "mark",
+        "impermanent_kingdom",
+        "unknown"
+       ],
+       [
+        "rep",
+        "nameless_wanderers",
+        100
+       ],
+       [
+        "advance",
+        "impermanent_kingdom"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_impermanent_kingdom": {
+    "text": "It is not finished. It will not be. Go and look at what you have, while you have it.",
+    "options": [
+     {
+      "text": "I'll go and look.",
+      "do": [
+       [
+        "start_quest",
+        "impermanent_kingdom"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "It did. That should frighten us more than if it had failed.",
     "options": [
@@ -1921,6 +2227,54 @@
       }
      },
      {
+      "text": "About: The Seven Sacred Rivers",
+      "goto": "offer_seven_rivers",
+      "if": {
+       "all": [
+        {
+         "quest": "seven_rivers",
+         "stage": "new"
+        },
+        {
+         "quest": "beyond_commonwealth",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Prophet's Final Vision",
+      "goto": "offer_final_vision",
+      "if": {
+       "all": [
+        {
+         "quest": "final_vision",
+         "stage": "new"
+        },
+        {
+         "quest": "time_temple",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Impermanent Kingdom",
+      "goto": "offer_impermanent_kingdom",
+      "if": {
+       "all": [
+        {
+         "quest": "impermanent_kingdom",
+         "stage": "new"
+        },
+        {
+         "quest": "revelation",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
       "text": "The order worked on Vesh. Instantly.",
       "goto": "topic_0",
       "if": {
@@ -2011,6 +2365,22 @@
      "ready": true
     },
     "node": "black_banner_2"
+   },
+   {
+    "if": {
+     "quest": "beyond_visitors",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "beyond_visitors_0"
+   },
+   {
+    "if": {
+     "quest": "kings_decision",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "kings_decision_1"
    },
    {
     "node": "hello"
@@ -2224,6 +2594,137 @@
      }
     ]
    },
+   "beyond_visitors_0": {
+    "text": "From the stars. Do they want land? Tribute? Our faith? Find out before I decide I like them.",
+    "options": [
+     {
+      "text": "I'll carry that.",
+      "do": [
+       [
+        "advance",
+        "beyond_visitors"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "kings_decision_1_assembly": {
+    "text": "Then someone may one day take mine by counting hands. ...Yes. Better than by the sword.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "kings_decision_1_two": {
+    "text": "It has held. 'Has held' is all anyone can say.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "kings_decision_1_valleys": {
+    "text": "It will be untidy. Ilan will love it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "kings_decision_1": {
+    "text": "And you? What should the crowns become?",
+    "options": [
+     {
+      "text": "Crowns that answer to an assembly.",
+      "goto": "kings_decision_1_assembly",
+      "do": [
+       [
+        "mark",
+        "kings_decision",
+        "assembly"
+       ],
+       [
+        "rep",
+        "free_merchants",
+        80
+       ],
+       [
+        "advance",
+        "kings_decision"
+       ]
+      ]
+     },
+     {
+      "text": "Keep the covenant of two, and watch each other.",
+      "goto": "kings_decision_1_two",
+      "do": [
+       [
+        "mark",
+        "kings_decision",
+        "two"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        60
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        60
+       ],
+       [
+        "advance",
+        "kings_decision"
+       ]
+      ]
+     },
+     {
+      "text": "Let each valley choose for itself.",
+      "goto": "kings_decision_1_valleys",
+      "do": [
+       [
+        "mark",
+        "kings_decision",
+        "valleys"
+       ],
+       [
+        "rep",
+        "open_current",
+        60
+       ],
+       [
+        "advance",
+        "kings_decision"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_kings_decision": {
+    "text": "Sean and I have been asked who rules when the old machines, the visitors and the goddess have all had their say. I want to hear him, and then you.",
+    "options": [
+     {
+      "text": "I'll hear him.",
+      "do": [
+       [
+        "start_quest",
+        "kings_decision"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "tale_emerald_crown_1_1": {
     "text": "He reminds me that I signed it. Good. Tell Aldric to ride, and to knock first.",
     "options": [
@@ -2417,6 +2918,22 @@
       }
      },
      {
+      "text": "About: The Two Kings' Decision",
+      "goto": "offer_kings_decision",
+      "if": {
+       "all": [
+        {
+         "quest": "kings_decision",
+         "stage": "new"
+        },
+        {
+         "quest": "final_vision",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
       "text": "Report: What the Charter Says",
       "goto": "tale_emerald_crown_1_1",
       "if": {
@@ -2538,6 +3055,22 @@
      "ready": true
     },
     "node": "watch_oath_1"
+   },
+   {
+    "if": {
+     "quest": "beyond_visitors",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "beyond_visitors_1"
+   },
+   {
+    "if": {
+     "quest": "kings_decision",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "kings_decision_0"
    },
    {
     "node": "hello"
@@ -2729,6 +3262,40 @@
        [
         "advance",
         "watch_oath"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "beyond_visitors_1": {
+    "text": "I have a thousand questions and the dignity to ask three. Do they have libraries?",
+    "options": [
+     {
+      "text": "I'll ask.",
+      "do": [
+       [
+        "advance",
+        "beyond_visitors"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "kings_decision_0": {
+    "text": "Two crowns that answer to an assembly that can unseat them. Say it before I think of a reason not to.",
+    "options": [
+     {
+      "text": "I'll say it.",
+      "do": [
+       [
+        "advance",
+        "kings_decision"
        ]
       ]
      },
@@ -5433,6 +6000,14 @@
     "node": "captives_2"
    },
    {
+    "if": {
+     "quest": "beyond_commonwealth",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "beyond_commonwealth_1"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -5543,6 +6118,23 @@
      },
      {
       "text": "Not now."
+     }
+    ]
+   },
+   "beyond_commonwealth_1": {
+    "text": "To join nothing we cannot walk out of.",
+    "options": [
+     {
+      "text": "Understood.",
+      "do": [
+       [
+        "advance",
+        "beyond_commonwealth"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
      }
     ]
    },
@@ -6290,6 +6882,14 @@
     "node": "arm_wisdom_1"
    },
    {
+    "if": {
+     "quest": "final_vision",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "final_vision_1"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -6572,6 +7172,23 @@
      },
      {
       "text": "Not now."
+     }
+    ]
+   },
+   "final_vision_1": {
+    "text": "It says too much. Everything after 'her hands were warm' I would cut. The warm hands I will not argue with.",
+    "options": [
+     {
+      "text": "I'll tell Moshe Reed.",
+      "do": [
+       [
+        "advance",
+        "final_vision"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
      }
     ]
    },
@@ -7475,10 +8092,35 @@
  "river_lady": {
   "entry": [
    {
+    "if": {
+     "quest": "revelation",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "revelation_1"
+   },
+   {
     "node": "hello"
    }
   ],
   "nodes": {
+   "revelation_1": {
+    "text": "Did I make you? No. Was I before all things? No. I arose where people washed one another's wounds and wanted that to go on. Behind me are others, and I find no first. Six of my arms are busy. Will you take the seventh, knowing this?",
+    "options": [
+     {
+      "text": "Knowing it, yes.",
+      "do": [
+       [
+        "advance",
+        "revelation"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "topic_0": {
     "text": "Does he? I do not know the name. Perhaps he serves me elsewhere, as I am there. I will not pretend to remember what another face of me has heard.",
     "options": [
@@ -7630,6 +8272,14 @@
      "ready": true
     },
     "node": "pale_warden_1"
+   },
+   {
+    "if": {
+     "quest": "beyond_architects",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "beyond_architects_1"
    },
    {
     "node": "hello"
@@ -7917,6 +8567,115 @@
      }
     ]
    },
+   "beyond_architects_1_go": {
+    "text": "And be seen. Yes. I will come back, and I will not promise when.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "beyond_architects_1_stay": {
+    "text": "It is. I would like to think I choose it, and am not hiding in it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "beyond_architects_1_write": {
+    "text": "A coward's way, and a good one. 'I stayed. I am sorry. How are you.'",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "beyond_architects_1": {
+    "text": "Alive. All that time. What do I do with that?",
+    "options": [
+     {
+      "text": "Go and see them.",
+      "goto": "beyond_architects_1_go",
+      "do": [
+       [
+        "mark",
+        "beyond_architects",
+        "go"
+       ],
+       [
+        "rep",
+        "pale_architects",
+        100
+       ],
+       [
+        "advance",
+        "beyond_architects"
+       ]
+      ]
+     },
+     {
+      "text": "Stay. Your work is here.",
+      "goto": "beyond_architects_1_stay",
+      "do": [
+       [
+        "mark",
+        "beyond_architects",
+        "stay"
+       ],
+       [
+        "rep",
+        "covenant",
+        60
+       ],
+       [
+        "advance",
+        "beyond_architects"
+       ]
+      ]
+     },
+     {
+      "text": "Write first.",
+      "goto": "beyond_architects_1_write",
+      "do": [
+       [
+        "mark",
+        "beyond_architects",
+        "write"
+       ],
+       [
+        "rep",
+        "pale_architects",
+        60
+       ],
+       [
+        "advance",
+        "beyond_architects"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_beyond_architects": {
+    "text": "They say the other Architects are alive somewhere. I find I am afraid to ask the visitors. Ask for me.",
+    "options": [
+     {
+      "text": "I'll ask.",
+      "do": [
+       [
+        "start_quest",
+        "beyond_architects"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "tale_pale_architects_1_0": {
     "text": "Ah. I was franker then.",
     "options": [
@@ -8149,6 +8908,22 @@
         },
         {
          "quest": "pale_memory",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Architects Beyond the Veil",
+      "goto": "offer_beyond_architects",
+      "if": {
+       "all": [
+        {
+         "quest": "beyond_architects",
+         "stage": "new"
+        },
+        {
+         "quest": "beyond_samael",
          "stage": "done"
         }
        ]
@@ -9905,6 +10680,14 @@
  "unit_seven": {
   "entry": [
    {
+    "if": {
+     "quest": "last_warden",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "last_warden_1"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -9951,6 +10734,115 @@
        [
         "start_quest",
         "depths_descent"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "last_warden_1_all": {
+    "text": "That is not a post. ...It may be better than a post.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "last_warden_1_tally": {
+    "text": "Acceptable. I will visit. I find I am not stopping after all.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "last_warden_1_none": {
+    "text": "Things will break. People will learn to mend them, or not. I will not decide that for them.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "last_warden_1": {
+    "text": "Who is warden after me?",
+    "options": [
+     {
+      "text": "Everyone, a little.",
+      "goto": "last_warden_1_all",
+      "do": [
+       [
+        "mark",
+        "last_warden",
+        "all"
+       ],
+       [
+        "rep",
+        "saturnian_wardens",
+        100
+       ],
+       [
+        "advance",
+        "last_warden"
+       ]
+      ]
+     },
+     {
+      "text": "Tally, with visitors.",
+      "goto": "last_warden_1_tally",
+      "do": [
+       [
+        "mark",
+        "last_warden",
+        "tally"
+       ],
+       [
+        "rep",
+        "saturnian_wardens",
+        60
+       ],
+       [
+        "advance",
+        "last_warden"
+       ]
+      ]
+     },
+     {
+      "text": "No one. Let it be untended.",
+      "goto": "last_warden_1_none",
+      "do": [
+       [
+        "mark",
+        "last_warden",
+        "none"
+       ],
+       [
+        "rep",
+        "nameless_wanderers",
+        60
+       ],
+       [
+        "advance",
+        "last_warden"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_last_warden": {
+    "text": "DIRECTIVE, self-issued: hand over. I am the last who was set to keep this place. I would like someone to be asked before I stop being.",
+    "options": [
+     {
+      "text": "I'm listening.",
+      "do": [
+       [
+        "start_quest",
+        "last_warden"
        ]
       ]
      },
@@ -10139,6 +11031,22 @@
         },
         {
          "quest": "pale_warden",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Last Warden",
+      "goto": "offer_last_warden",
+      "if": {
+       "all": [
+        {
+         "quest": "last_warden",
+         "stage": "new"
+        },
+        {
+         "quest": "kings_decision",
          "stage": "done"
         }
        ]
@@ -10428,6 +11336,14 @@
      "ready": true
     },
     "node": "depths_regulator_2"
+   },
+   {
+    "if": {
+     "quest": "last_warden",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "last_warden_0"
    },
    {
     "node": "hello"
@@ -10744,6 +11660,23 @@
      }
     ]
    },
+   "last_warden_0": {
+    "text": "I have counted alone for eleven million hours. I will keep watch if somebody visits. I have written the condition down.",
+    "options": [
+     {
+      "text": "Someone will.",
+      "do": [
+       [
+        "advance",
+        "last_warden"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "topic_0": {
     "text": "I have written that question down four thousand times. The answers differ. I take that as a sign of something.",
     "options": [
@@ -10926,6 +11859,21 @@
      "ready": true
     },
     "node": "frontier_throne_1"
+   },
+   {
+    "if": {
+     "quest": "beyond_gateway",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "beyond_gateway_0"
+   },
+   {
+    "if": {
+     "quest": "beyond_gateway",
+     "stage": 0
+    },
+    "node": "beyond_gateway_0_wait"
    },
    {
     "node": "hello"
@@ -11215,6 +12163,48 @@
      }
     ]
    },
+   "beyond_gateway_0": {
+    "text": "It is open. I can hear other people. I had forgotten how loud people are.",
+    "options": [
+     {
+      "text": "I'll go through.",
+      "do": [
+       [
+        "advance",
+        "beyond_gateway"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "beyond_gateway_0_wait": {
+    "text": "North-west, north-east, and east.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_beyond_gateway": {
+    "text": "With the books open I can read what the northern arch is for. It goes out, past all of it. Three seals hold it. Turning them is easy. Deciding to is the work.",
+    "options": [
+     {
+      "text": "I'll turn them.",
+      "do": [
+       [
+        "start_quest",
+        "beyond_gateway"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "I do not know. I have not found an edge, and I have stopped calling that proof there is none.",
     "options": [
@@ -11275,12 +12265,627 @@
       }
      },
      {
+      "text": "About: The Celestial Gateway",
+      "goto": "offer_beyond_gateway",
+      "if": {
+       "all": [
+        {
+         "quest": "beyond_gateway",
+         "stage": "new"
+        },
+        {
+         "quest": "frontier_throne",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
       "text": "Is this the last sky?",
       "goto": "topic_0"
      },
      {
       "text": "Is Min-Hapi here?",
       "goto": "topic_1"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "envoy_talia": {
+  "entry": [
+   {
+    "if": {
+     "quest": "beyond_visitors",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "beyond_visitors_2"
+   },
+   {
+    "if": {
+     "quest": "beyond_expedition",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "beyond_expedition_1"
+   },
+   {
+    "if": {
+     "quest": "beyond_expedition",
+     "stage": 1
+    },
+    "node": "beyond_expedition_1_wait"
+   },
+   {
+    "if": {
+     "quest": "beyond_architects",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "beyond_architects_0"
+   },
+   {
+    "if": {
+     "quest": "beyond_commonwealth",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "beyond_commonwealth_2"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "beyond_visitors_2": {
+    "text": "Suspicion and curiosity. That is better than we were told to expect of worshippers.",
+    "options": [
+     {
+      "text": "They're more than that.",
+      "do": [
+       [
+        "advance",
+        "beyond_visitors"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_beyond_visitors": {
+    "text": "We saw your lamps change and came. I am to report what you are. I would prefer to ask you.",
+    "options": [
+     {
+      "text": "Ask, then.",
+      "do": [
+       [
+        "start_quest",
+        "beyond_visitors"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "beyond_expedition_1": {
+    "text": "'We were not sent to rule.' There are people at home who will not like that I have read it aloud. Good.",
+    "options": [
+     {
+      "text": "Will you say it?",
+      "do": [
+       [
+        "advance",
+        "beyond_expedition"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "beyond_expedition_1_wait": {
+    "text": "The lectern on the landing island.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_beyond_expedition": {
+    "text": "There was an expedition before mine. Their captain is somewhere past the loose residue on the middle island. I was told not to expect them.",
+    "options": [
+     {
+      "text": "I'll find them.",
+      "do": [
+       [
+        "start_quest",
+        "beyond_expedition"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "beyond_architects_0": {
+    "text": "Some live. Some teach. Some still build worlds and say it is different now. One asks after a name like your friend's.",
+    "options": [
+     {
+      "text": "I'll tell them.",
+      "do": [
+       [
+        "advance",
+        "beyond_architects"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "beyond_commonwealth_2_join": {
+    "text": "It is the only kind of joining we offer that is worth having. Done.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "beyond_commonwealth_2_friend": {
+    "text": "Then we will visit, and bring nothing you did not ask for.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "beyond_commonwealth_2_notyet": {
+    "text": "'Not yet' is a fine answer. It has a door in it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "beyond_commonwealth_2": {
+    "text": "What shall I carry home?",
+    "options": [
+     {
+      "text": "Join, with the right to leave.",
+      "goto": "beyond_commonwealth_2_join",
+      "do": [
+       [
+        "mark",
+        "beyond_commonwealth",
+        "join"
+       ],
+       [
+        "rep",
+        "radiant_path",
+        80
+       ],
+       [
+        "advance",
+        "beyond_commonwealth"
+       ]
+      ]
+     },
+     {
+      "text": "Friendship, not membership.",
+      "goto": "beyond_commonwealth_2_friend",
+      "do": [
+       [
+        "mark",
+        "beyond_commonwealth",
+        "friend"
+       ],
+       [
+        "rep",
+        "open_current",
+        80
+       ],
+       [
+        "advance",
+        "beyond_commonwealth"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet.",
+      "goto": "beyond_commonwealth_2_notyet",
+      "do": [
+       [
+        "mark",
+        "beyond_commonwealth",
+        "notyet"
+       ],
+       [
+        "rep",
+        "nameless_wanderers",
+        80
+       ],
+       [
+        "advance",
+        "beyond_commonwealth"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_beyond_commonwealth": {
+    "text": "The Impermanent Commonwealth would have you as a member, a friend, or a neighbour who says no. No answer closes the others for ever. Ask your people.",
+    "options": [
+     {
+      "text": "I'll ask them.",
+      "do": [
+       [
+        "start_quest",
+        "beyond_commonwealth"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Forgive the light. We are used to more of it.",
+    "options": [
+     {
+      "text": "About: Visitors from the Seven Stars",
+      "goto": "offer_beyond_visitors",
+      "if": {
+       "all": [
+        {
+         "quest": "beyond_visitors",
+         "stage": "new"
+        },
+        {
+         "quest": "beyond_gateway",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Lost Pleiadian Expedition",
+      "goto": "offer_beyond_expedition",
+      "if": {
+       "all": [
+        {
+         "quest": "beyond_expedition",
+         "stage": "new"
+        },
+        {
+         "quest": "beyond_visitors",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Greater Commonwealth",
+      "goto": "offer_beyond_commonwealth",
+      "if": {
+       "all": [
+        {
+         "quest": "beyond_commonwealth",
+         "stage": "new"
+        },
+        {
+         "quest": "beyond_architects",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "captain_oren": {
+  "entry": [
+   {
+    "if": {
+     "quest": "beyond_expedition",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "beyond_expedition_0"
+   },
+   {
+    "if": {
+     "quest": "beyond_expedition",
+     "stage": 0
+    },
+    "node": "beyond_expedition_0_wait"
+   },
+   {
+    "if": {
+     "quest": "beyond_samael",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "beyond_samael_0"
+   },
+   {
+    "if": {
+     "quest": "beyond_samael",
+     "stage": 0
+    },
+    "node": "beyond_samael_0_wait"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "beyond_expedition_0": {
+    "text": "Six fewer. I have been behind this column for longer than I care to say.",
+    "options": [
+     {
+      "text": "You're Oren?",
+      "do": [
+       [
+        "advance",
+        "beyond_expedition"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "beyond_expedition_0_wait": {
+    "text": "North across the bridge. A cutting edge.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "beyond_samael_0": {
+    "text": "It is quiet. I do not say gone. Habits of that size leave grooves.",
+    "options": [
+     {
+      "text": "Then we watch them.",
+      "do": [
+       [
+        "advance",
+        "beyond_samael"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "beyond_samael_0_wait": {
+    "text": "North, under the arch. It wards itself. Leave the lit ground.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_beyond_samael": {
+    "text": "What is left of the thing that ran the Cube sits on the northern island, repeating the taking with none of the reasons. Samael fell. This is the habit that did not.",
+    "options": [
+     {
+      "text": "I'll end the habit.",
+      "do": [
+       [
+        "start_quest",
+        "beyond_samael"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "You are the first visitor I did not have to imagine.",
+    "options": [
+     {
+      "text": "About: The Legacy of Samael",
+      "goto": "offer_beyond_samael",
+      "if": {
+       "all": [
+        {
+         "quest": "beyond_samael",
+         "stage": "new"
+        },
+        {
+         "quest": "beyond_expedition",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "keeper_of_hours": {
+  "entry": [
+   {
+    "if": {
+     "quest": "time_temple",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "time_temple_0"
+   },
+   {
+    "if": {
+     "quest": "time_temple",
+     "stage": 0
+    },
+    "node": "time_temple_0_wait"
+   },
+   {
+    "if": {
+     "quest": "revelation",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "revelation_0"
+   },
+   {
+    "if": {
+     "quest": "revelation",
+     "stage": 0
+    },
+    "node": "revelation_0_wait"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "time_temple_0": {
+    "text": "Better. They only know the one sentence, and it is not true.",
+    "options": [
+     {
+      "text": "What isn't?",
+      "do": [
+       [
+        "advance",
+        "time_temple"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "time_temple_0_wait": {
+    "text": "North across the bridge. Crush them.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_time_temple": {
+    "text": "You came in and no time passed outside, which is the only trick this place has. Some heralds here announce one who was before everything. Quiet them.",
+    "options": [
+     {
+      "text": "I'll quiet them.",
+      "do": [
+       [
+        "start_quest",
+        "time_temple"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "revelation_0": {
+    "text": "He was someone's son. Now go and ask her what you wanted to ask.",
+    "options": [
+     {
+      "text": "I will.",
+      "do": [
+       [
+        "advance",
+        "revelation"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "revelation_0_wait": {
+    "text": "North of the court. He wards against one way, then another.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_revelation": {
+    "text": "The one the heralds announce is at the head of the temple. He says he made everything, her included. People have believed him for worse reasons than a crown. Go and see.",
+    "options": [
+     {
+      "text": "I'll see.",
+      "do": [
+       [
+        "start_quest",
+        "revelation"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "You are neither early nor late.",
+    "options": [
+     {
+      "text": "About: The Temple Outside Time",
+      "goto": "offer_time_temple",
+      "if": {
+       "all": [
+        {
+         "quest": "time_temple",
+         "stage": "new"
+        },
+        {
+         "quest": "seven_rivers",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Sevenfold Revelation",
+      "goto": "offer_revelation",
+      "if": {
+       "all": [
+        {
+         "quest": "revelation",
+         "stage": "new"
+        },
+        {
+         "quest": "last_warden",
+         "stage": "done"
+        }
+       ]
+      }
      },
      {
       "text": "Farewell."

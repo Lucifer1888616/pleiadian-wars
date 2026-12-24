@@ -11,7 +11,7 @@ const THEMES := {
 	"greenriver": [0.55, "grass", "meadow"], "sanctuary": [0.3, "grass", "meadow"], "aurelheim": [0.7, "grass", "northern"],
 	"nefershal": [0.45, "sand", "desert"], "abbey": [0.08, "rock", "rubble"], "veil": [0.35, "grain", "glow"],
 	"hermitage": [0.8, "grass", "northern"], "marches": [0.6, "dirt", "blight"], "ironvale": [0.5, "dirt", "rubble"],
-	"cube_temple": [0.05, "rock", "rubble"], "depths": [0.0, "plate", "scrap"], "frontier": [0.0, "marble", "stardust"], "pale": [0.7, "snow", "frost"], "world": [0.75, "grass", "meadow"],
+	"cube_temple": [0.05, "rock", "rubble"], "depths": [0.0, "plate", "scrap"], "frontier": [0.0, "marble", "stardust"], "anchorage": [0.0, "plate", "stardust"], "temple_time": [0.0, "marble", "stardust"], "pale": [0.7, "snow", "frost"], "world": [0.75, "grass", "meadow"],
 }
 
 var map: GameMap

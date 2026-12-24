@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.15: Acts VII and VIII
+
+- Thirteen quests under the titles in the development brief: the Celestial
+  Gateway to the Impermanent Kingdom. The story now runs 48 quests.
+- The Commonwealth Anchorage and the Temple Outside Time; residues, Heralds of
+  the First, the Echo of Samael and the Archonic King.
+- Dying in the Depths, the Frontier, the Anchorage or the Temple wakes you at
+  that place's entrance. Protocol 18.
+
 ## 0.14: The Celestial Frontier
 
 - Islands of pale stone among the stars, reached by a stair from the deep hall
