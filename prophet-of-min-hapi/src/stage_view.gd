@@ -121,6 +121,26 @@ static func draw_world(c: CanvasItem, w, shake: float) -> void:
 					var rise: float = fmod(w.time * 30.0 + k * 5.0, 14.0)
 					c.draw_rect(Rect2(hx - 8 + k * 5, hy - 3 - rise, 2, 2), Color("ffb600"))
 
+	for l in w.belts:
+		var by: float = w.floor_y(l[2]) + oy
+		var x0 := float(l[0])
+		var x1 := float(l[1])
+		c.draw_rect(Rect2(x0 + ox, by - 2, x1 - x0, 3), Color("242449"))
+		var x: float = x0 + fposmod(w.time * float(l[3]), 12.0)
+		while x < x1 - 4:
+			var d: float = signf(float(l[3]))
+			c.draw_line(Vector2(x + ox, by - 2), Vector2(x + ox + 3 * d, by - 1), A.GOLD)
+			c.draw_line(Vector2(x + ox + 3 * d, by - 1), Vector2(x + ox, by), A.GOLD)
+			x += 12.0
+
+	for k in w.pylons:
+		if k.hp <= 0:
+			c.draw_rect(Rect2(k.x - 7 + ox, k.y - 4 + oy, 14, 4), Color("6d246d"))
+			continue
+		var tint := Color(2, 2, 2) if k.flash > 0.4 else Color.WHITE
+		c.draw_texture(A.tex("sprites/pylon"), Vector2(k.x - 10 + ox, k.y - 43 + oy).round(), tint)
+		c.draw_rect(Rect2(k.x - 8 + ox, k.y - 48 + oy, 16 * k.hp / 8.0, 2), A.RED)
+
 	var term := A.tex("sprites/terminal")
 	for t in w.terminals:
 		c.draw_texture_rect_region(term, Rect2(t.x - 12 + ox, t.y - 31 + oy, 24, 32), Rect2(24 if t.on else 0, 0, 24, 32))
@@ -129,7 +149,7 @@ static func draw_world(c: CanvasItem, w, shake: float) -> void:
 				c.draw_rect(Rect2(t.x - 11 + ox, t.y - 38 + oy, 22, 4), Color.BLACK)
 				c.draw_rect(Rect2(t.x - 10 + ox, t.y - 37 + oy, 20 * t.progress, 2), A.JADE)
 			elif w.players.any(func(p): return absf(p.x - t.x) < 30 and absf(p.y - t.y) < 4):
-				A.text(c, Vector2(t.x + ox, t.y - 42 + oy), "HOLD UP", A.GOLD, 1)
+				A.text(c, Vector2(t.x + ox, t.y - 42 + oy), "HOLD UP" if t.who == "" else t.who + " ONLY", A.GOLD, 1)
 
 	var cap := A.tex("sprites/captive")
 	var vats: bool = w.mission.get("captive_sprite", "") == "vat"
@@ -162,6 +182,15 @@ static func draw_world(c: CanvasItem, w, shake: float) -> void:
 			c.draw_rect(Rect2(ax - 25, World.GROUND - 48 + oy, 50 * w.altar_hp / 100.0, 3),
 				A.JADE if w.altar_hp > 35 else A.RED)
 
+	if w.mission.get("prisoner", false) and (w.phase == "boss" or w.phase == "cleared"):
+		var at := Vector2(w.arena_x() + 130 + ox, World.GROUND + oy)
+		var free: bool = w.phase == "cleared"
+		frame(c, "moshe", "idle0" if free else "crouch", at, 1)
+		if not free:
+			c.draw_rect(Rect2(at.x - 16, at.y - 48, 32, 3), Color("b624db"))
+			for k in 5:
+				c.draw_rect(Rect2(at.x - 14 + k * 7, at.y - 46, 1, 46), Color(0.8, 0.2, 1.0, 0.8))
+
 	for e in w.enemies:
 		if e.x < cam - 40 or e.x > cam + 360:
 			continue
@@ -183,6 +212,10 @@ static func draw_world(c: CanvasItem, w, shake: float) -> void:
 				if e.aim > 0.0 and e.aim < 0.35:
 					A.text(c, pos + Vector2(0, -44), "!", A.RED, 1)
 			continue
+		if e.type == "echo":
+			if not e.dead:
+				frame(c, w.players[0].hero, "walk%d" % (int(w.time * 8) % 6), pos, e.face, Color(0.8, 0.3, 1.0, 0.6))
+			continue
 		var anim := "idle0"
 		if e.dead:
 			anim = "dead%d" % mini(2, int(e.t * 9))
@@ -190,9 +223,9 @@ static func draw_world(c: CanvasItem, w, shake: float) -> void:
 		elif e.stun > 0.0:
 			anim = "hurt"
 		elif e.shoot_t > 0.0:
-			anim = "melee1" if e.type in ["acolyte", "mantid"] else ("cshoot1" if e.low else "shoot1")
+			anim = "melee1" if e.type in ["acolyte", "mantid", "vessel", "hatchling", "crawler"] else ("cshoot1" if e.low else "shoot1")
 		elif e.aim > 0.0:
-			anim = "melee0" if e.type in ["acolyte", "mantid"] else ("cshoot0" if e.low else "shoot0")
+			anim = "melee0" if e.type in ["acolyte", "mantid", "vessel", "hatchling", "crawler"] else ("cshoot0" if e.low else "shoot0")
 		elif not e.grounded:
 			anim = "jump0"
 		elif e.vx != 0.0:
@@ -386,6 +419,9 @@ static func draw_hud(c: CanvasItem, w) -> void:
 			A.text(c, Vector2(64, 12), ammo, A.WHITE)
 		else:
 			A.text(c, Vector2(x + width - 4, 17), ammo, A.WHITE, 2)
+	for p in w.players:
+		if not p.reserve.is_empty():
+			A.text(c, Vector2(120, 3) if n == 1 else Vector2(p.index * width + 3, 48), "TAG: %s %d" % [p.reserve.hero, p.reserve.hp], A.DIM)
 	if n == 1:
 		A.text(c, Vector2(316, 3), "%06d" % w.stats.score, A.GOLD, 2)
 		A.text(c, Vector2(316, 14), "%d:%02d" % [int(w.time) / 60, int(w.time) % 60], A.DIM, 2)

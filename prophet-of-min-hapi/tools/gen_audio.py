@@ -190,6 +190,18 @@ def act_three():
     ], drums="k...h.s...k.h.s.", echo=0.4))
 
 
+def act_four():
+    """Act IV: a machine ostinato in G minor."""
+    write("machine", song(140, 16, [
+        ("bass", 0.43, "G1:2 G2:2 G1:1 G1:1 G2:2 Bb1:2 G1:2 D2:2 C#2:2 "
+                       "G1:2 G2:2 G1:1 G1:1 G2:2 F2:2 D2:2 C2:2 Bb1:2"),
+        ("lead", 0.2, "-:32 G4:2 Bb4:2 D5:4 C#5:2 Bb4:2 G4:4 A4:2 C5:2 Eb5:4 D5:8 "
+                      "G5:4 F5:2 D5:2 Bb4:4 C5:4 Eb5:2 D5:2 C5:2 A4:2 G4:8"),
+        ("harp", 0.12, "G4:1 D5:1 G5:1 D5:1 Bb4:1 D5:1 G5:1 D5:1"),
+        ("pad", 0.13, "G3+D4:32 Eb3+Bb3:32 C3+G3:16 D3+A3:16"),
+    ], drums="khkhshkhkhkhshss", echo=0.15))
+
+
 def sweep(f0, f1, dur, index=2.0, ratio=1.0, decay=10.0):
     t = np.arange(int(dur * SR)) / SR
     f = f0 * (f1 / f0) ** (t / dur)
@@ -231,4 +243,5 @@ if __name__ == "__main__":
     effects()
     act_two()
     act_three()
+    act_four()
     print("audio written to", os.path.normpath(OUT))

@@ -1,0 +1,340 @@
+{
+ "title": "TITAN'S IRON CITY",
+ "place": "SUBTERRANEAN MACHINE METROPOLIS",
+ "theme": "iron_city",
+ "character": "jacob",
+ "length": 2880,
+ "ledges": [
+  [
+   200,
+   640
+  ],
+  [
+   780,
+   1220
+  ],
+  [
+   1360,
+   1800
+  ],
+  [
+   1940,
+   2380
+  ],
+  [
+   2576,
+   2664
+  ],
+  [
+   2776,
+   2864
+  ]
+ ],
+ "doors": [
+  {
+   "x": 130,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 300,
+   "floor": 1,
+   "type": "rifle"
+  },
+  {
+   "x": 600,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 900,
+   "floor": 1,
+   "type": "plain"
+  },
+  {
+   "x": 1160,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 1460,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1720,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 2040,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2280,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 2500,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   360,
+   0
+  ],
+  [
+   980,
+   1
+  ],
+  [
+   1300,
+   0
+  ],
+  [
+   1900,
+   0
+  ],
+  [
+   2620,
+   0
+  ]
+ ],
+ "belts": [
+  [
+   420,
+   800,
+   0,
+   -30
+  ],
+  [
+   1000,
+   1280,
+   0,
+   34
+  ],
+  [
+   1380,
+   1780,
+   1,
+   -30
+  ],
+  [
+   1540,
+   1860,
+   0,
+   -36
+  ],
+  [
+   2060,
+   2420,
+   0,
+   30
+  ]
+ ],
+ "captives": [
+  [
+   500,
+   1
+  ],
+  [
+   1100,
+   1
+  ],
+  [
+   1660,
+   1
+  ],
+  [
+   2160,
+   1
+  ],
+  [
+   2320,
+   0
+  ]
+ ],
+ "captive_name": "FREE MIND",
+ "captive_short": "MINDS",
+ "terminals": [
+  [
+   1060,
+   1
+  ],
+  [
+   2220,
+   1
+  ]
+ ],
+ "terminal_name": "CONTROL RELAY CUT",
+ "terminal_short": "RELAYS",
+ "require": {
+  "terminals": 2,
+  "captives": 4
+ },
+ "gate_text": "DETHRONE TITAN-12",
+ "hazards": [
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 860,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 1340,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.8,
+   "link": -1
+  },
+  {
+   "type": "vent",
+   "floor": 0,
+   "x": 1980,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.4,
+   "link": -1
+  }
+ ],
+ "enemies": [
+  [
+   700,
+   0,
+   "enforcer"
+  ],
+  [
+   1500,
+   0,
+   "enforcer"
+  ],
+  [
+   2240,
+   0,
+   "enforcer"
+  ],
+  [
+   440,
+   0,
+   "sentry"
+  ],
+  [
+   1140,
+   0,
+   "sentry"
+  ],
+  [
+   1760,
+   0,
+   "sentry"
+  ],
+  [
+   2400,
+   0,
+   "sentry"
+  ],
+  [
+   560,
+   1,
+   "sentry"
+  ],
+  [
+   1520,
+   1,
+   "sentry"
+  ],
+  [
+   2000,
+   1,
+   "sentry"
+  ],
+  [
+   920,
+   0,
+   "crawler"
+  ],
+  [
+   1620,
+   0,
+   "crawler"
+  ],
+  [
+   2100,
+   0,
+   "crawler"
+  ],
+  [
+   1240,
+   0,
+   "turret"
+  ],
+  [
+   1900,
+   0,
+   "drone"
+  ]
+ ],
+ "spawners": [
+  {
+   "door": 6,
+   "type": "crawler",
+   "count": 3,
+   "every": 4
+  }
+ ],
+ "checkpoints": [
+  800,
+  1520,
+  2220
+ ],
+ "boss": {
+  "kind": "titan",
+  "name": "EXECUTOR TITAN-12",
+  "short": "TITAN-12",
+  "hp": 92
+ },
+ "optional": [
+  "LIBERATE ALL FIVE MINDS",
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "aion",
+   "Below are intelligences confined to labor. Some report distress. I cannot verify it. I cannot dismiss it."
+  ],
+  [
+   "jacob",
+   "Then we do not dismiss it."
+  ],
+  [
+   "sean",
+   "Two relays hold their restraints. Mind the conveyors."
+  ]
+ ],
+ "outro": [
+  [
+   "aion",
+   "Forty thousand restraints have ceased. Some of the freed ask what they should do now."
+  ],
+  [
+   "jacob",
+   "What did you tell them?"
+  ],
+  [
+   "aion",
+   "That the question is theirs. It appeared to frighten and interest them."
+  ]
+ ],
+ "id": 17,
+ "music": "machine"
+}

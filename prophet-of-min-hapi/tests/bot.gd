@@ -17,6 +17,11 @@ func inputs(w, p: Dictionary) -> Dictionary:
 		if tick % 30 == 0:
 			out["down"] = true
 		return out
+	var job := _job(w, p)
+	if job != "" and p.hero != job and not p.reserve.is_empty() and p.reserve.hp > 0 and p.grounded:
+		if tick % 10 == 0:
+			out["swap"] = true
+			return out
 	# Fight whatever is close on this storey.
 	var foe = null
 	for e in w._targets():
@@ -43,7 +48,7 @@ func inputs(w, p: Dictionary) -> Dictionary:
 			out[dir] = true
 		elif w.boss != null and foe == w.boss and d < 40:
 			out["left" if dir == "right" else "right"] = true
-		var low_target: bool = foe != w.boss and (foe.type == "hatchling" or foe.get("shield", false) and foe.get("stun", 0.0) <= 0.0)
+		var low_target: bool = foe != w.boss and (foe.type in ["hatchling", "crawler"] or foe.get("shield", false) and foe.get("stun", 0.0) <= 0.0)
 		if (low_target and (not empty)) or (high_shot and p.grounded) or (foe.type == "drone" and foe.y > p.y - 22):
 			out["down"] = true
 		if tick % 8 < 4:
@@ -56,6 +61,12 @@ func inputs(w, p: Dictionary) -> Dictionary:
 			out["jump"] = true
 		return out
 	var goal := _goal(w, p)
+	if goal.get("smash", false) and absf(goal.y - p.y) < 8 and absf(goal.x - p.x) < 20:
+		if p.face != (1 if goal.x > p.x else -1):
+			out["right" if goal.x > p.x else "left"] = true
+		elif tick % 8 < 4:
+			out["fire"] = true
+		return out
 	var gx: float = goal.x
 	var gy: float = goal.y
 	if absf(gy - p.y) > 8 and p.grounded:
@@ -89,6 +100,16 @@ func inputs(w, p: Dictionary) -> Dictionary:
 	return out
 
 
+## Which disciple the next obstacle needs, on a tag mission.
+func _job(w, p: Dictionary) -> String:
+	if p.reserve.is_empty() or w.phase != "advance":
+		return ""
+	var goal := _goal(w, p)
+	if goal.get("smash", false):
+		return "jacob"
+	return goal.get("who", "")
+
+
 func _goal(w, p: Dictionary) -> Dictionary:
 	for other in w.players:
 		if other.down:
@@ -98,7 +119,10 @@ func _goal(w, p: Dictionary) -> Dictionary:
 	var list: Array = []
 	for t in w.terminals:
 		if not t.on:
-			list.append({"x": t.x, "y": t.y, "use": true})
+			list.append({"x": t.x, "y": t.y, "use": true, "who": t.who})
+	for k in w.pylons:
+		if k.hp > 0:
+			list.append({"x": k.x, "y": k.y, "smash": true})
 	for c in w.captives:
 		if not c.freed:
 			list.append({"x": c.x, "y": c.y})

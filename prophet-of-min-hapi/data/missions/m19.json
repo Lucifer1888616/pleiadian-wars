@@ -1,0 +1,295 @@
+{
+ "title": "THE CAPTURED PROPHET",
+ "place": "ARTIFICIAL INTERROGATION WORLD",
+ "theme": "interrogation",
+ "character": "jacob",
+ "roster": [
+  "jacob",
+  "sean"
+ ],
+ "tag": [
+  "jacob",
+  "sean"
+ ],
+ "prisoner": true,
+ "length": 2720,
+ "ledges": [
+  [
+   220,
+   560
+  ],
+  [
+   700,
+   1060
+  ],
+  [
+   1200,
+   1540
+  ],
+  [
+   1680,
+   2040
+  ],
+  [
+   2416,
+   2504
+  ],
+  [
+   2616,
+   2704
+  ]
+ ],
+ "doors": [
+  {
+   "x": 130,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "rifle"
+  },
+  {
+   "x": 620,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 880,
+   "floor": 1,
+   "type": "ammo"
+  },
+  {
+   "x": 1120,
+   "floor": 0,
+   "type": "rifle"
+  },
+  {
+   "x": 1360,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1600,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 1860,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2100,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 2360,
+   "floor": 0,
+   "type": "rifle"
+  }
+ ],
+ "crates": [
+  [
+   420,
+   0
+  ],
+  [
+   960,
+   0
+  ],
+  [
+   1440,
+   0
+  ],
+  [
+   1940,
+   0
+  ]
+ ],
+ "pylons": [
+  [
+   760,
+   0
+  ],
+  [
+   1500,
+   1
+  ],
+  [
+   2220,
+   0
+  ]
+ ],
+ "terminals": [
+  [
+   500,
+   1,
+   "sean"
+  ],
+  [
+   1280,
+   0,
+   "sean"
+  ],
+  [
+   1960,
+   1,
+   "sean"
+  ]
+ ],
+ "terminal_name": "INTERFACE LOCK BROKEN",
+ "terminal_short": "LOCKS",
+ "require": {
+  "terminals": 3,
+  "pylons": 3
+ },
+ "gate_text": "REACH THE PROPHET",
+ "hazards": [
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 1060,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.0,
+   "link": -1
+  },
+  {
+   "type": "laser",
+   "floor": 0,
+   "x": 1760,
+   "on": 1.0,
+   "off": 1.8,
+   "phase": 0.9,
+   "link": -1
+  }
+ ],
+ "enemies": [
+  [
+   440,
+   0,
+   "guard"
+  ],
+  [
+   940,
+   0,
+   "guard"
+  ],
+  [
+   1640,
+   0,
+   "guard"
+  ],
+  [
+   2160,
+   0,
+   "guard"
+  ],
+  [
+   420,
+   1,
+   "guard"
+  ],
+  [
+   1300,
+   1,
+   "guard"
+  ],
+  [
+   1180,
+   0,
+   "enforcer"
+  ],
+  [
+   1880,
+   0,
+   "enforcer"
+  ],
+  [
+   660,
+   0,
+   "sentry"
+  ],
+  [
+   1420,
+   0,
+   "sentry"
+  ],
+  [
+   2320,
+   0,
+   "sentry"
+  ],
+  [
+   960,
+   1,
+   "turret"
+  ],
+  [
+   840,
+   0,
+   "acolyte"
+  ],
+  [
+   2040,
+   0,
+   "acolyte"
+  ]
+ ],
+ "checkpoints": [
+  780,
+  1520,
+  2240
+ ],
+ "boss": {
+  "kind": "interrogator",
+  "name": "SOVEREIGN INTERROGATOR",
+  "short": "INTERROGATOR",
+  "hp": 76
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "minhapi",
+   "They have taken my prophet into a world built to make a mind agree with its captor."
+  ],
+  [
+   "jacob",
+   "Where he is, we go."
+  ],
+  [
+   "sean",
+   "Your shield breaks their pylons. Their locks are mine. We will need to trade places."
+  ],
+  [
+   "interrogator",
+   "Come, then. He has nearly forgotten your names."
+  ]
+ ],
+ "outro": [
+  [
+   "sean",
+   "Interface destroyed. Moshe? Do you know us?"
+  ],
+  [
+   "moshe",
+   "Jacob. Sean. I kept your names where it did not look."
+  ],
+  [
+   "jacob",
+   "Then walk with us."
+  ],
+  [
+   "moshe",
+   "Not yet. It made a copy of me in there. I have to go back in."
+  ]
+ ],
+ "id": 19,
+ "music": "machine"
+}

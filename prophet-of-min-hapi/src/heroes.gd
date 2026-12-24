@@ -47,6 +47,14 @@ const BOSSES := {
 	"shepherd": {"w": 28.0, "h": 66.0, "speed": 30.0, "attacks": ["flames", "blink", "rain", "brood", "fan"]},
 	"architect": {"w": 30.0, "h": 68.0, "speed": 48.0, "shields": true,
 		"attacks": ["blink", "fan", "flames", "bombs", "volley", "brood"]},
+	"automaton": {"w": 52.0, "h": 60.0, "speed": 40.0, "shields": true, "brood": "crawler",
+		"attacks": ["charge", "low", "fan", "brood", "quake"]},
+	"titan": {"w": 40.0, "h": 72.0, "speed": 24.0, "attacks": ["quake", "low", "lob", "charge", "volley"]},
+	"mnemonic": {"w": 56.0, "h": 72.0, "speed": 0.0, "shields": true, "brood": "crawler",
+		"attacks": ["rain", "flames", "aimed", "brood", "fan"]},
+	"interrogator": {"w": 28.0, "h": 64.0, "speed": 44.0, "attacks": ["blink", "flames", "fan", "volley", "charge"]},
+	"counterfeit": {"w": 22.0, "h": 46.0, "speed": 80.0, "shields": true,
+		"attacks": ["volley", "leap", "blink", "charge", "volley", "lob"]},
 }
 
 ## range: how far they notice you. cool: seconds between attacks.
@@ -62,5 +70,9 @@ const ENEMIES := {
 	"hatchling": {"sheet": "hatchling", "hp": 1, "speed": 78.0, "range": 190.0, "cool": 0.9, "aim": 0.25, "score": 120},
 	"vessel": {"sheet": "vessel", "hp": 5, "speed": 40.0, "range": 160.0, "cool": 1.4, "aim": 0.45, "score": 300},
 	"usher": {"sheet": "usher", "hp": 3, "speed": 36.0, "range": 175.0, "cool": 1.8, "aim": 0.55, "score": 250},
+	"sentry": {"sheet": "sentry", "hp": 3, "speed": 42.0, "range": 180.0, "cool": 1.6, "aim": 0.5, "score": 250},
+	"crawler": {"sheet": "crawler", "hp": 2, "speed": 70.0, "range": 190.0, "cool": 1.0, "aim": 0.3, "score": 150},
+	"enforcer": {"sheet": "enforcer", "hp": 6, "speed": 24.0, "range": 175.0, "cool": 2.3, "aim": 0.7, "score": 350},
+	"echo": {"sheet": "moshe", "hp": 3, "speed": 0.0, "range": 0.0, "cool": 9.0, "aim": 0.5, "score": 300},
 	"drone": {"sheet": "drone", "hp": 1, "speed": 40.0, "range": 180.0, "cool": 2.4, "aim": 0.5, "score": 150},
 }

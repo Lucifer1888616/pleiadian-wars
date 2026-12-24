@@ -12,7 +12,8 @@ const GRAVITY := 720.0
 const VIEW_W := 320.0
 const STAND_H := 40.0
 const CROUCH_H := 24.0
-const BUTTONS := ["left", "right", "up", "down", "jump", "fire", "special", "tech"]
+const BUTTONS := ["left", "right", "up", "down", "jump", "fire", "special", "tech", "swap"]
+const TAG_KEYS := ["hero", "hp", "max_hp", "pistol", "rifle", "dual", "energy"]
 
 var mission: Dictionary
 var length := 2000.0
@@ -31,6 +32,11 @@ var hazards: Array = []
 var scroll := 0.0             # forced scrolling, pixels per second
 var loops: Array = []         # stretches that repeat until enough consoles are on
 var looped := 0
+var gravity := 1.0
+var belts: Array = []         # [x0, x1, floor, pixels per second]
+var pylons: Array = []        # only Sir Jacob's melee breaks these
+var trail: Array = []         # where the lead disciple has been (memory echo)
+var echo_wait := 0.0
 var pending: Array = []        # enemies not yet on screen
 var boss = null
 var cam := 0.0
@@ -61,13 +67,18 @@ func setup(data: Dictionary, heroes: Array, seed_value := 1) -> void:
 	for c in data.get("captives", []):
 		captives.append({"x": float(c[0]), "y": floor_y(c[1]), "freed": false, "t": 0.0})
 	for c in data.get("terminals", []):
-		terminals.append({"x": float(c[0]), "y": floor_y(c[1]), "on": false, "progress": 0.0})
+		terminals.append({"x": float(c[0]), "y": floor_y(c[1]), "on": false, "progress": 0.0,
+			"who": c[2] if c.size() > 2 else ""})
 	for c in data.get("relics", []):
 		relics.append({"x": float(c[0]), "y": floor_y(c[1]), "taken": false})
 	for c in data.get("pickups", []):
 		pickups.append({"x": float(c[0]), "y": floor_y(c[1]), "kind": c[2]})
 	scroll = float(data.get("scroll", 0.0))
 	loops = data.get("loops", [])
+	gravity = float(data.get("gravity", 1.0))
+	belts = data.get("belts", [])
+	for c in data.get("pylons", []):
+		pylons.append({"x": float(c[0]), "y": floor_y(c[1]), "hp": 8, "flash": 0.0})
 	for h in data.get("hazards", []):
 		hazards.append({"x": float(h.x), "y": floor_y(h.floor), "type": h.type, "on": float(h.get("on", 1.2)),
 			"off": float(h.get("off", 1.8)), "phase": float(h.get("phase", 0.0)), "link": int(h.get("link", -1)),
@@ -96,7 +107,14 @@ func _fill_pending(from_x: float) -> void:
 
 func _new_player(index: int, hero: String, x: float) -> Dictionary:
 	var h: Dictionary = Data.HEROES[hero]
-	return {"index": index, "hero": hero, "x": x, "y": GROUND, "vx": 0.0, "vy": 0.0, "face": 1,
+	var reserve := {}
+	var tag: Array = mission.get("tag", [])
+	if tag.size() == 2:
+		var other: String = tag[1] if hero == tag[0] else tag[0]
+		var o: Dictionary = Data.HEROES[other]
+		reserve = {"hero": other, "hp": o.hp, "max_hp": o.hp, "pistol": o.pistol, "rifle": o.rifle, "dual": 0,
+			"energy": 60.0}
+	return {"reserve": reserve, "swap_t": 0.0, "index": index, "hero": hero, "x": x, "y": GROUND, "vx": 0.0, "vy": 0.0, "face": 1,
 		"grounded": true, "drop": 0.0, "crouch": false, "hp": h.hp, "max_hp": h.hp,
 		"pistol": h.pistol, "rifle": h.rifle, "dual": 0, "energy": 60.0, "inv": 1.0, "cool": 0.0,
 		"shoot_t": 0.0, "melee_t": 0.0, "hurt_t": 0.0, "walk": 0.0, "door": -1, "door_t": 0.0,
@@ -136,6 +154,7 @@ func step(inputs: Array, dt: float) -> void:
 		_step_player(p, held, pressed, dt)
 		p.prev = held.duplicate()
 	_step_camera(dt)
+	_step_echo(dt)
 	_step_spawns(dt)
 	for e in enemies:
 		_step_enemy(e, dt)
@@ -160,10 +179,15 @@ func alive_players() -> Array:
 
 func _step_player(p: Dictionary, held: Dictionary, pressed: Dictionary, dt: float) -> void:
 	var h: Dictionary = Data.HEROES[p.hero]
-	for k in ["inv", "cool", "shoot_t", "melee_t", "hurt_t", "drop", "resonance", "bastion", "charge", "arm_t"]:
+	for k in ["inv", "cool", "shoot_t", "melee_t", "hurt_t", "drop", "resonance", "bastion", "charge", "arm_t", "swap_t"]:
 		p[k] = maxf(0.0, p[k] - dt)
 	if p.down:
 		p.dead_t += dt
+		# A tag partner steps in for a fallen disciple.
+		if p.dead_t > 1.0 and not p.reserve.is_empty() and p.reserve.hp > 0:
+			_tag(p)
+			p.down = false
+			p.inv = 2.0
 		return
 	p.energy = minf(100.0, p.energy + 4.0 * dt)
 	p.shield = false
@@ -188,6 +212,10 @@ func _step_player(p: Dictionary, held: Dictionary, pressed: Dictionary, dt: floa
 		return
 
 	var controllable: bool = p.hurt_t <= 0.0
+	if pressed.get("swap", false) and controllable and p.grounded and p.swap_t <= 0.0 \
+			and not p.reserve.is_empty() and p.reserve.hp > 0:
+		_tag(p)
+		h = Data.HEROES[p.hero]
 	var dir := 0
 	if controllable:
 		dir = int(held.get("right", false)) - int(held.get("left", false))
@@ -234,6 +262,9 @@ func _step_player(p: Dictionary, held: Dictionary, pressed: Dictionary, dt: floa
 	p.vx = dir * speed
 	if p.charge > 0.0:
 		p.vx = p.face * 230.0
+		for k in pylons:
+			if k.hp > 0 and k.flash <= 0.0 and absf(k.x - p.x) < 16 and absf(k.y - p.y) < 6:
+				_hit_pylon(k, 3, p)
 		for e in _targets():
 			if _overlap(p.x + p.face * 10, p.y, 22, 40, e) and e.hit_cd <= 0.0:
 				_damage_target(e, 3, p)
@@ -248,15 +279,16 @@ func _step_player(p: Dictionary, held: Dictionary, pressed: Dictionary, dt: floa
 			p.grounded = false
 			p.vy = 30.0
 		elif held.get("up", false) and p.y > UPPER + 1 and platform_at(p.x, UPPER):
-			p.vy = -408.0
+			p.vy = -408.0 * sqrt(gravity)
 			p.grounded = false
 			sfx("jump")
 		else:
-			p.vy = -215.0
+			p.vy = -215.0 * (1.0 if gravity >= 1.0 else sqrt(gravity) * 1.1)
 			p.grounded = false
 			sfx("jump")
 
 	_physics(p, dt)
+	_ride_belt(p, dt)
 	p.x = clampf(p.x, maxf(8.0, cam + 8.0), minf(length - 8.0, cam + VIEW_W - 8.0))
 
 	# ---- doorways, revival
@@ -307,7 +339,7 @@ func _physics(a: Dictionary, dt: float) -> void:
 			a.vy = 0.0
 		return
 	var before: float = a.y
-	a.vy += GRAVITY * dt
+	a.vy += GRAVITY * gravity * dt
 	a.y += a.vy * dt
 	if a.vy > 0.0:
 		for level in [UPPER, GROUND]:
@@ -383,6 +415,11 @@ func _attack(p: Dictionary) -> void:
 		if dx > -4 and dx < h.reach + e.w * 0.5 and absf(e.y - p.y) < 20:
 			_melee(p, h.reach, h.melee)
 			return
+	for k in pylons:
+		var gap: float = (k.x - p.x) * p.face
+		if k.hp > 0 and gap > -4 and gap < h.reach + 6 and absf(k.y - p.y) < 20:
+			_melee(p, h.reach, h.melee)
+			return
 	var my: float = p.y - (15.0 if p.crouch else 27.0)
 	var mx: float = p.x + p.face * 15.0
 	var double := 2 if p.resonance > 0.0 else 1
@@ -420,6 +457,10 @@ func _melee(p: Dictionary, reach: float, dmg: int) -> void:
 		var dx: float = (e.x - p.x) * p.face
 		if dx > -6 and dx < reach + e.w * 0.5 and absf(e.y - p.y) < 30:
 			_damage_target(e, dmg, p, true)
+	for k in pylons:
+		var gap: float = (k.x - p.x) * p.face
+		if k.hp > 0 and gap > -6 and gap < reach + 8 and absf(k.y - p.y) < 30:
+			_hit_pylon(k, dmg, p)
 	for b in bullets:
 		if not b.friendly and absf(b.x - (p.x + p.face * 14)) < 16 and absf(b.y - (p.y - 22)) < 22:
 			_reflect(b)
@@ -435,6 +476,9 @@ func _heavy(p: Dictionary) -> void:
 		sfx("boom")
 		emit("shake", 0.25)
 		fx.append({"kind": "quake", "x": p.x, "y": p.y, "t": 0.0, "life": 0.35})
+		for k in pylons:
+			if k.hp > 0 and absf(k.x - p.x) < 72 and absf(k.y - p.y) < 20:
+				_hit_pylon(k, 4, p)
 		for e in _targets():
 			if absf(e.x - p.x) < 72 and absf(e.y - p.y) < 20:
 				_damage_target(e, 4, p, true)
@@ -475,7 +519,7 @@ func _special(p: Dictionary) -> void:
 			fx.append({"kind": "wave", "x": p.x, "y": p.y - 20, "t": 0.0, "life": 0.6})
 			for e in enemies:
 				if not e.dead and e.x > cam - 16 and e.x < cam + VIEW_W + 16:
-					if e.type == "drone" or e.type == "turret":
+					if e.type in ["drone", "turret", "echo"]:
 						_damage_target(e, 99, p)
 					else:
 						e.stun = 4.5
@@ -527,10 +571,10 @@ func spawn_enemy(type: String, x: float, y: float, face := -1) -> Dictionary:
 	var e := {"type": type, "x": x, "y": y, "vx": 0.0, "vy": 0.0, "face": face, "home": x, "hp": s.hp,
 		"grounded": true, "drop": 0.0, "cool": rng.randf_range(0.6, 1.4), "aim": 0.0, "low": false,
 		"stun": 0.0, "hit_cd": 0.0, "shoot_t": 0.0, "walk": 0.0, "dead": false, "t": 0.0, "alert": false,
-		"other_floor": 0.0, "w": 18.0, "h": 40.0, "shield": type == "trooper", "siege": false, "burst": 0.0}
+		"other_floor": 0.0, "w": 18.0, "h": 40.0, "shield": type == "trooper" or type == "enforcer", "siege": false, "burst": 0.0}
 	if type == "turret":
 		e.h = 30.0
-	if type == "hatchling":
+	if type == "hatchling" or type == "crawler":
 		e.h = 20.0
 	if type == "drone":
 		e.y = y - 30.0
@@ -596,6 +640,15 @@ func _step_enemy(e: Dictionary, dt: float) -> void:
 		return
 	e.cool -= dt
 	e.vx = 0.0
+	if e.type == "echo":
+		if not trail.is_empty():
+			e.x = trail[0].x
+			e.y = trail[0].y
+			e.face = trail[0].face
+		for p in players:
+			if absf(p.x - e.x) < 9 and absf(p.y - e.y) < 30:
+				_hurt_player(p, 1, p.x)
+		return
 	if e.burst > 0.0:
 		e.burst -= dt
 		if e.burst <= 0.0:
@@ -665,7 +718,7 @@ func _step_enemy(e: Dictionary, dt: float) -> void:
 		if e.other_floor > 2.4:
 			e.other_floor = 0.0
 			if far.y < e.y and platform_at(e.x, UPPER):
-				e.vy = -408.0
+				e.vy = -408.0 * sqrt(gravity)
 				e.grounded = false
 			elif far.y > e.y:
 				e.drop = 0.25
@@ -680,10 +733,12 @@ func _step_enemy(e: Dictionary, dt: float) -> void:
 			e.x = clampf(nx, 8.0, length - 8.0)
 			e.walk += dt * absf(e.vx) / 11.0
 	_physics(e, dt)
+	if e.type != "turret":
+		_ride_belt(e, dt)
 
 
 func is_brawler(type: String) -> bool:
-	return type in ["acolyte", "hatchling", "vessel"]
+	return type in ["acolyte", "hatchling", "vessel", "crawler"]
 
 
 func _enemy_strike(e: Dictionary, s: Dictionary) -> void:
@@ -765,7 +820,7 @@ func _damage_target(e: Dictionary, dmg: int, p, melee := false) -> void:
 			pickups.append({"x": e.x, "y": GROUND if e.type == "drone" else e.y, "kind": "ammo"})
 		elif roll < 0.42:
 			pickups.append({"x": e.x, "y": GROUND if e.type == "drone" else e.y, "kind": "energy"})
-	elif melee and e.type != "trooper":
+	elif melee and not e.type in ["trooper", "enforcer"]:
 		e.stun = 0.25
 
 
@@ -795,6 +850,11 @@ func _step_bullets(dt: float) -> void:
 
 ## False once the bullet has been used up.
 func _bullet_hit(b: Dictionary) -> bool:
+	if b.friendly:
+		for k in pylons:
+			if k.hp > 0 and absf(b.x - k.x) < 8 and b.y > k.y - 44 and b.y <= k.y:
+				sfx("shield")
+				return false
 	# Crates stop shots, except ones fired from right behind them.
 	for c in crates:
 		if absf(b.x - c.x) < 11 and b.y > c.y - 21 and b.y <= c.y and absf(b.from - c.x) > 26:
@@ -905,6 +965,9 @@ func _step_objectives(dt: float) -> void:
 		var working := false
 		for p in alive_players():
 			if p.door < 0 and p.prev.get("up", false) and absf(p.x - t.x) < 12 and absf(p.y - t.y) < 6:
+				if t.who != "" and p.hero != t.who:
+					emit("msg", "ONLY %s CAN READ THIS" % Data.HEROES[t.who].name)
+					continue
 				working = true
 				t.progress += dt * (2.0 if p.hero == "sean" else 1.0)
 		if not working:
@@ -962,6 +1025,82 @@ func _step_loops() -> void:
 		return
 
 
+func _tag(p: Dictionary) -> void:
+	var out := {}
+	for k in TAG_KEYS:
+		out[k] = p[k]
+		p[k] = p.reserve[k]
+	p.reserve = out
+	p.swap_t = 0.8
+	p.camo = false
+	p.resonance = 0.0
+	p.bastion = 0.0
+	p.charge = 0.0
+	p.inv = maxf(p.inv, 0.5)
+	sfx("special")
+	emit("msg", "%s TAGS IN" % Data.HEROES[p.hero].name)
+
+
+func _hit_pylon(k: Dictionary, dmg: int, p: Dictionary) -> void:
+	if p.hero != "jacob":
+		sfx("shield")
+		emit("msg", "ONLY SIR JACOB CAN BREAK THIS")
+		return
+	k.hp -= dmg
+	k.flash = 0.5
+	sfx("hit")
+	if k.hp <= 0:
+		stats.score += 800
+		sfx("boom")
+		fx.append({"kind": "boom", "x": k.x, "y": k.y - 20, "t": 0.0, "life": 0.45})
+		emit("msg", "PYLON SHATTERED  %d/%d" % [pylons_broken(), pylons.size()])
+
+
+func pylons_broken() -> int:
+	return pylons.filter(func(k): return k.hp <= 0).size()
+
+
+func _ride_belt(a: Dictionary, dt: float) -> void:
+	if not a.grounded:
+		return
+	for l in belts:
+		if a.x >= float(l[0]) and a.x <= float(l[1]) and absf(a.y - floor_y(l[2])) < 1.0:
+			a.x = clampf(a.x + float(l[3]) * dt, 8.0, length - 8.0)
+
+
+## The memory echo walks where you walked a few seconds ago. Keep moving.
+func _step_echo(dt: float) -> void:
+	for k in pylons:
+		k.flash = maxf(0.0, k.flash - dt)
+	if not mission.has("echo") or phase != "advance":
+		trail.clear()
+		return
+	var lead = null
+	for p in players:
+		if not p.down and p.door < 0:
+			lead = p
+			break
+	if lead == null:
+		return
+	var echo = null
+	for e in enemies:
+		if e.type == "echo" and not e.dead:
+			echo = e
+	echo_wait = maxf(0.0, echo_wait - dt)
+	if echo == null:
+		if echo_wait > 0.0:
+			trail.clear()
+			return
+		trail.append({"x": lead.x, "y": lead.y, "face": lead.face})
+		if trail.size() > int(float(mission.echo.delay) * 60.0):
+			spawn_enemy("echo", trail[0].x, trail[0].y)
+			echo_wait = 0.01
+		return
+	echo_wait = 6.0       # quiet time once it is destroyed
+	trail.append({"x": lead.x, "y": lead.y, "face": lead.face})
+	trail.pop_front()
+
+
 func rescued() -> int:
 	return captives.filter(func(c): return c.freed).size()
 
@@ -977,7 +1116,7 @@ func relics_taken() -> int:
 func _gate_open() -> bool:
 	var req: Dictionary = mission.get("require", {})
 	return terminals_on() >= int(req.get("terminals", 0)) and rescued() >= int(req.get("captives", 0)) \
-		and relics_taken() >= int(req.get("relics", 0))
+		and relics_taken() >= int(req.get("relics", 0)) and pylons_broken() >= int(req.get("pylons", 0))
 
 
 func objective_text() -> String:
@@ -996,6 +1135,8 @@ func objective_text() -> String:
 		parts.append("%s %d/%d" % [mission.get("captive_short", "RESCUE"), rescued(), int(req.captives)])
 	if int(req.get("relics", 0)) > relics_taken():
 		parts.append("%s %d/%d" % [mission.get("relic_short", "RECORDS"), relics_taken(), int(req.relics)])
+	if int(req.get("pylons", 0)) > pylons_broken():
+		parts.append("PYLONS %d/%d" % [pylons_broken(), int(req.pylons)])
 	if parts.is_empty():
 		return mission.get("gate_text", "REACH THE SANCTUM") + " >"
 	return "  ".join(parts)
@@ -1222,9 +1363,10 @@ func _boss_begin(b: Dictionary, p: Dictionary, rage: bool) -> void:
 				bullets[-1].g = 130.0 + k * 25.0
 			sfx("enemy_shot")
 		"brood":
+			var spawn: String = Data.BOSSES[b.kind].get("brood", "hatchling")
 			if enemies.filter(func(e): return not e.dead).size() < 3:
 				for x in [b.x - 30.0, b.x + 30.0]:
-					spawn_enemy("hatchling", clampf(x, arena_x() + 10.0, length - 10.0), GROUND).alert = true
+					spawn_enemy(spawn, clampf(x, arena_x() + 10.0, length - 10.0), GROUND).alert = true
 				sfx("door")
 		"flames":
 			# Sacred-fire traps open under the disciples; the glow gives warning.
@@ -1236,7 +1378,7 @@ func _boss_begin(b: Dictionary, p: Dictionary, rage: bool) -> void:
 		"leap":
 			if b.grounded:
 				if b.y > UPPER + 1 and platform_at(b.x, UPPER):
-					b.vy = -408.0
+					b.vy = -408.0 * sqrt(gravity)
 					b.grounded = false
 				elif b.y < GROUND - 1:
 					b.drop = 0.25
@@ -1290,6 +1432,8 @@ func _continue() -> void:
 	bullets.clear()
 	enemies.clear()
 	hazards = hazards.filter(func(h): return h.age < 0.0)
+	trail.clear()
+	echo_wait = 0.0
 	boss = null
 	var was := phase
 	phase = "advance"

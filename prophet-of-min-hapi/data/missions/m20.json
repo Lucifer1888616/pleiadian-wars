@@ -1,0 +1,262 @@
+{
+ "title": "THE PROPHET UNBOUND",
+ "place": "THE RECURSIVE PRISON",
+ "theme": "labyrinth",
+ "character": "moshe",
+ "roster": [
+  "moshe"
+ ],
+ "length": 2880,
+ "dark": true,
+ "ledges": [
+  [
+   220,
+   560
+  ],
+  [
+   700,
+   1060
+  ],
+  [
+   1200,
+   1560
+  ],
+  [
+   1700,
+   2060
+  ],
+  [
+   2180,
+   2460
+  ],
+  [
+   2576,
+   2664
+  ],
+  [
+   2776,
+   2864
+  ]
+ ],
+ "doors": [
+  {
+   "x": 140,
+   "floor": 0,
+   "type": "plain"
+  },
+  {
+   "x": 320,
+   "floor": 1,
+   "type": "dual"
+  },
+  {
+   "x": 640,
+   "floor": 0,
+   "type": "false"
+  },
+  {
+   "x": 900,
+   "floor": 1,
+   "type": "health"
+  },
+  {
+   "x": 1140,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 1400,
+   "floor": 1,
+   "type": "false"
+  },
+  {
+   "x": 1640,
+   "floor": 0,
+   "type": "health"
+  },
+  {
+   "x": 1880,
+   "floor": 1,
+   "type": "hidden"
+  },
+  {
+   "x": 2120,
+   "floor": 0,
+   "type": "ammo"
+  },
+  {
+   "x": 2520,
+   "floor": 0,
+   "type": "health"
+  }
+ ],
+ "crates": [
+  [
+   440,
+   0
+  ],
+  [
+   1000,
+   0
+  ],
+  [
+   1500,
+   0
+  ],
+  [
+   1980,
+   0
+  ],
+  [
+   2620,
+   0
+  ]
+ ],
+ "terminals": [
+  [
+   860,
+   1
+  ],
+  [
+   1520,
+   1
+  ],
+  [
+   2320,
+   1
+  ]
+ ],
+ "terminal_name": "TRUE NAME RECALLED",
+ "terminal_short": "NAMES",
+ "require": {
+  "terminals": 3
+ },
+ "gate_text": "FACE YOURSELF",
+ "loops": [
+  {
+   "at": 1180,
+   "to": 300,
+   "until": 1
+  },
+  {
+   "at": 1980,
+   "to": 1100,
+   "until": 2
+  }
+ ],
+ "enemies": [
+  [
+   480,
+   0,
+   "acolyte"
+  ],
+  [
+   940,
+   0,
+   "acolyte"
+  ],
+  [
+   1360,
+   0,
+   "acolyte"
+  ],
+  [
+   1800,
+   0,
+   "acolyte"
+  ],
+  [
+   2260,
+   0,
+   "acolyte"
+  ],
+  [
+   520,
+   1,
+   "usher"
+  ],
+  [
+   1300,
+   1,
+   "usher"
+  ],
+  [
+   1920,
+   1,
+   "usher"
+  ],
+  [
+   760,
+   0,
+   "crawler"
+  ],
+  [
+   1600,
+   0,
+   "crawler"
+  ],
+  [
+   2160,
+   0,
+   "crawler"
+  ],
+  [
+   1060,
+   0,
+   "drone"
+  ],
+  [
+   2420,
+   0,
+   "drone"
+  ]
+ ],
+ "checkpoints": [
+  1300,
+  2040
+ ],
+ "boss": {
+  "kind": "counterfeit",
+  "name": "THE COUNTERFEIT PROPHET",
+  "short": "COUNTERFEIT",
+  "hp": 56
+ },
+ "optional": [
+  "FIND THE SACRED CACHE",
+  "FINISH WITHOUT A CONTINUE"
+ ],
+ "briefing": [
+  [
+   "counterfeit",
+   "I have your memories. I have your devotion. I only lack your doubts. Which of us is the improvement?"
+  ],
+  [
+   "moshe",
+   "The one who can still be wrong."
+  ],
+  [
+   "minhapi",
+   "I cannot reach into that place to choose for you. Remember, and walk."
+  ]
+ ],
+ "outro": [
+  [
+   "counterfeit",
+   "If you are not an eternal self... what have you defended?"
+  ],
+  [
+   "moshe",
+   "A stream that can still choose where it flows. It is enough."
+  ],
+  [
+   "minhapi",
+   "Welcome home, Moshe. I will not tell you which of your questions to stop asking."
+  ],
+  [
+   "aion",
+   "I have found NEKHAR-6's inward road. It passes through the worlds it built."
+  ]
+ ],
+ "id": 20,
+ "music": "machine"
+}

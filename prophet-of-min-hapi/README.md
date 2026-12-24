@@ -49,15 +49,19 @@ special `;` technique, player 3 T F G H with R Y U 5. Pads are assigned in order
 | Act I, Missions 1–5: The Call of the Prophet | Playable |
 | Act II, Missions 6–10: Shadows of Mars | Playable |
 | Act III, Missions 11–15: The Architects of Captivity | Playable |
+| Act IV, Missions 16–20: The Machine Dominion | Playable |
 | Moshe, Jacob, Sean | Playable |
 | Local co-op for 2–3 | Playable |
-| Missions 16–30 (Acts IV–VI) | Listed in Mission Select as *planned* |
+| Missions 21–30 (Acts V–VI) | Listed in Mission Select as *planned* |
 | Online co-op | Not started |
 
 Each mission has its own boss and backdrop. Act II adds timed security beams
 and flame vents (some cut by a console), turrets, and a forced-scrolling escape.
 Act III adds darkness, counterfeit doors that are traps, a path that loops until
-its anchors are broken, and small foes you can only hit crouching.
+its anchors are broken, and small foes you can only hit crouching. Act IV adds
+low gravity, conveyors, an echo of your own past that hunts you, and a tag
+mission: swap between Jacob and Sean with **Q** or **Tab** (pad **Back**;
+B for arrow-key players). Only Jacob breaks pylons; only Sean opens his locks.
 
 Simplifications to revisit: every stage is built on a ground floor and an upper
 walk, music is shared within an act, and all bosses share one set of attack

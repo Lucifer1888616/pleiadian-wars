@@ -40,12 +40,14 @@ func _init() -> void:
 	_rules()
 	_act_two_rules()
 	_act_three_rules()
-	for id in range(1, 16):
+	_act_four_rules()
+	for id in range(1, 21):
 		_playthrough(id, [mission(id).character], true)
 	_playthrough(1, ["moshe", "jacob", "sean"], true)
 	_playthrough(10, ["moshe", "jacob", "sean"], true)
 	_playthrough(14, ["moshe", "jacob", "sean"], true)
-	for id in range(1, 16):
+	_playthrough(19, ["jacob", "sean"], true)
+	for id in range(1, 21):
 		_playthrough(id, [mission(id).character], false)
 	print("failures: ", failures)
 	quit(1 if failures > 0 else 0)
@@ -182,6 +184,44 @@ func _act_three_rules() -> void:
 	w._bullet(60, World.GROUND - 15, 270.0, 0.0, true, 1, "bolt", w.players[0])
 	run(w, 0.5)
 	check(h.dead, "a crouching shot hits it")
+
+
+func _act_four_rules() -> void:
+	var w = lab(["moshe"], {"gravity": 0.55})
+	var p = w.players[0]
+	run(w, 0.02, {"up": true, "jump": true})
+	run(w, 2.0)
+	check(p.y == World.UPPER and p.grounded, "low gravity still reaches the upper walk")
+
+	w = lab(["moshe"], {"belts": [[0, 400, 0, 30]]})
+	var x: float = w.players[0].x
+	run(w, 1.0)
+	check(absf(w.players[0].x - x - 30.0) < 2.0, "a conveyor carries you")
+
+	w = lab(["moshe"], {"echo": {"delay": 1.0}})
+	p = w.players[0]
+	run(w, 2.0)
+	check(w.enemies.any(func(e): return e.type == "echo") and p.hp < p.max_hp, "standing still meets your echo")
+
+	w = lab(["jacob"], {"tag": ["jacob", "sean"], "pylons": [[60, 0]], "terminals": [[900, 0, "sean"]]})
+	p = w.players[0]
+	p.x = 40.0
+	p.hp = 7
+	run(w, 0.05, {"swap": true})
+	check(p.hero == "sean" and p.reserve.hero == "jacob" and p.reserve.hp == 7, "tagging swaps disciples")
+	run(w, 1.0)
+	p.pistol = 0
+	run(w, 0.05, {"fire": true})
+	check(w.pylons[0].hp == 8, "Sean cannot break a pylon")
+	run(w, 0.05, {"swap": true})
+	for i in 4:
+		run(w, 0.8)
+		run(w, 0.05, {"fire": true})
+	check(w.pylons[0].hp <= 0, "Jacob can")
+	w._hurt_player(p, 99, 0.0)
+	p.inv = 0.0
+	run(w, 1.5)
+	check(not p.down and p.hero == "sean", "the partner steps in")
 
 
 ## god keeps the bot alive to prove the mission can be finished at all.

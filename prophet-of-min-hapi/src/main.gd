@@ -115,6 +115,9 @@ func _start_stage() -> void:
 	audio.play_music(missions[mission_id].get("music", "mission"))
 	message = "MISSION %d - %s" % [mission_id, missions[mission_id].title]
 	message_t = 3.0
+	if missions[mission_id].has("tag"):
+		message = "TAG YOUR PARTNER: Q OR TAB (PAD: BACK)"
+		message_t = 6.0
 
 
 # ------------------------------------------------------------------ update ---
@@ -221,11 +224,12 @@ func _update_screen(hit: Dictionary, dt: float) -> void:
 				else:
 					audio.sfx("empty")
 		"select":
-			var i := Heroes.ORDER.find(picks[picking])
-			if hit.has("left"): i = (i + 2) % 3
-			if hit.has("right"): i = (i + 1) % 3
-			if picks[picking] != Heroes.ORDER[i]:
-				picks[picking] = Heroes.ORDER[i]
+			var allowed := _roster()
+			var i := maxi(0, allowed.find(picks[picking]))
+			if hit.has("left"): i = (i + allowed.size() - 1) % allowed.size()
+			if hit.has("right"): i = (i + 1) % allowed.size()
+			if picks[picking] != allowed[i]:
+				picks[picking] = allowed[i]
 				audio.sfx("blip")
 			if hit.has("back"):
 				_goto("menu")
@@ -275,15 +279,26 @@ func _next_mission() -> void:
 ## Story missions star their canonical disciple; co-op and arcade let you choose.
 func _choose_disciples() -> void:
 	var lead: String = missions[mission_id].character
+	var allowed := _roster()
 	picks = [lead]
-	for h in Heroes.ORDER:
+	for h in allowed:
 		if h != lead:
 			picks.append(h)
-	if mode == "story" and player_count == 1 and mission_id < 4:
+	while picks.size() < 3:
+		picks.append(allowed[picks.size() % allowed.size()])
+	if player_count == 1 and (allowed.size() == 1 or mode == "story" and mission_id < 4):
 		_start_mission()
 		return
 	picking = 0
 	_goto("select")
+
+
+## Some missions limit who can deploy. A lone-hero mission still lets co-op friends join.
+func _roster() -> Array:
+	var allowed: Array = missions[mission_id].get("roster", Heroes.ORDER)
+	if allowed.size() == 1 and player_count > 1:
+		return Heroes.ORDER
+	return allowed
 
 
 func _finish_lines() -> void:
@@ -394,7 +409,7 @@ func _draw_help() -> void:
 	var rows := [
 		["", "1 PLAYER", "PAD"], ["MOVE", "ARROWS / WASD", "STICK"], ["JUMP", "Z / K", "A"],
 		["FIRE, BLADE", "X / J", "X"], ["TECHNIQUE", "V / I", "Y"], ["SPECIAL", "C / L", "RB"],
-		["PAUSE", "ESC / P", "START"]]
+		["PAUSE", "ESC / P", "START"], ["TAG PARTNER", "Q / TAB", "BACK"]]
 	for i in rows.size():
 		A.text(self, Vector2(12, 20 + i * 11), rows[i][0], A.JADE)
 		A.text(self, Vector2(110, 20 + i * 11), rows[i][1])
@@ -470,15 +485,16 @@ func _draw_lines() -> void:
 	if who == "minhapi":
 		_goddess(Vector2(88, 6))
 	else:
-		var idx: int = {"moshe": 0, "jacob": 1, "sean": 2, "commander": 3, "zhakareth": 4, "pale": 5, "khyrr": 6}[who]
-		draw_rect(Rect2(110, 40, 100, 116), A.RED if who in ["commander", "zhakareth", "khyrr"] else A.JADE)
+		var idx: int = {"moshe": 0, "jacob": 1, "sean": 2, "commander": 3, "zhakareth": 4, "pale": 5, "khyrr": 6, "aion": 7, "interrogator": 8, "counterfeit": 9}[who]
+		draw_rect(Rect2(110, 40, 100, 116), A.RED if who in ["commander", "zhakareth", "khyrr", "interrogator", "counterfeit"] else A.JADE)
 		draw_texture_rect_region(A.tex("ui/portraits"), Rect2(112, 42, 96, 112), Rect2(idx * 48, 0, 48, 56))
 	draw_rect(Rect2(4, 160, 312, 60), Color(0, 0, 0, 0.88))
 	draw_rect(Rect2(4, 160, 312, 60), A.GOLD, false, 1.0)
 	var names := {"minhapi": "MIN-HAPI", "moshe": "MOSHE REED", "jacob": "SIR JACOB", "sean": "MASTER SEAN",
 		"commander": "IMPERIAL COMMANDER", "zhakareth": "HIGH INQUISITOR ZHA'KARETH",
-		"pale": "THE PALE ARCHITECT", "khyrr": "ARCHITECT KHYRR'ZETH"}
-	A.text(self, Vector2(12, 165), names[who], A.RED if who in ["commander", "zhakareth", "khyrr"] else A.JADE)
+		"pale": "THE PALE ARCHITECT", "khyrr": "ARCHITECT KHYRR'ZETH",
+		"aion": "AION-7", "interrogator": "SOVEREIGN INTERROGATOR", "counterfeit": "THE COUNTERFEIT PROPHET"}
+	A.text(self, Vector2(12, 165), names[who], A.RED if who in ["commander", "zhakareth", "khyrr", "interrogator", "counterfeit"] else A.JADE)
 	var shown := 0
 	var wrapped := A.wrap(lines[line][1], 49)
 	for i in wrapped.size():
@@ -551,7 +567,8 @@ func _draw_act_end() -> void:
 	draw_rect(Rect2(0, 192, 320, 32), Color(0, 0, 0, 0.8))
 	A.text(self, Vector2(160, 196), ["THE SEVENFOLD RESISTANCE IS FORMED.",
 		"THE STOLEN TECHNOLOGIES COME HOME.",
-		"THE ROAD TO NEKHAR-6 IS KNOWN."][mini(act, 2)], A.JADE, 1)
+		"THE ROAD TO NEKHAR-6 IS KNOWN.",
+		"THE PROPHET IS UNBOUND."][mini(act, 3)], A.JADE, 1)
 	var next := "THE NEXT ACT IS PLANNED."
 	if _built(mission_id + 1):
 		next = "NEXT: %s" % campaign[act + 1].act

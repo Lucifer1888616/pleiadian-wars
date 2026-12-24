@@ -23,6 +23,7 @@ searching the text of all three volumes.
 | The Sunless World | A planet of ancient machinery without a star |
 | The Pale Architect | A Mantid who took part in the enclosures and warns against them. Appears as an ally in Act III |
 | Incarnation laboratories and biological vessels, recursive worlds | Basis for Missions 11–15 |
+| AION-7's character | Archivist who turned against the Dominion after finding altered records; speaks carefully about what cannot be known. Ally in Act IV |
 | Orion frontier, Phobos, Olympus Mons | Locations |
 
 ## New for this game
@@ -38,6 +39,7 @@ None of the following appears in the three volumes.
 | Project PERPETUUM | Brief; loosely echoes the books' Perpetuity Program |
 | NEKHAR-6 | Brief; "derived from the sovereign architecture of Samael" |
 | Mission and boss names, including Zha'Kareth, Dra'Khor, Varkon Rex, Khyrr'Zeth, TITAN-12 | Brief |
+| Act IV: AION-7's lines and altered memory as staged here, TITAN-12, the Mnemonic Engine, the capture of the prophet and the Counterfeit Prophet | Written for the game |
 | Act III stages, the Pale Architect's lines and remorse as staged here, Khyrr'Zeth's speech | Written for the game. The books' Mantid director Xyrrh'Ka does not appear |
 | Act II places and foes: the syndicate's ledgers, the Phobos prison, the foundry engines, the Cathedral of Six Faces | Written for the game around canon locations and the Six Faces |
 | All dialogue and level layouts in this game | Written for the game |

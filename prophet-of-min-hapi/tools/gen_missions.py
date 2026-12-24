@@ -489,6 +489,155 @@ M[15] = dict(
         ["minhapi", "The road runs to Saturn, my three."],
     ])
 
+M[16] = dict(
+    title="THE RINGS OF SATURN", place="ORBITAL INSTALLATION", theme="saturn", character="moshe", gravity=0.55,
+    length=2720,
+    ledges=[[220, 520], [700, 980], [1180, 1460], [1660, 1960], [2120, 2320], [2416, 2504], [2616, 2704]],
+    doors=doors((140, 0, "plain"), (320, 1, "ammo"), (620, 0, "rifle"), (840, 1, "health"), (1080, 0, "plain"),
+                (1320, 1, "dual"), (1560, 0, "health"), (1800, 1, "hidden"), (2040, 0, "ammo"),
+                (2360, 0, "health")),
+    crates=[[440, 0], [920, 0], [1400, 0], [1880, 0], [2460, 0]],
+    relics=[[460, 1], [900, 1], [1900, 1]], relic_name="ARCHIVE KEY", relic_short="KEYS",
+    terminals=[[1380, 1], [2260, 1]], terminal_name="CHANNEL TO AION-7", terminal_short="CHANNELS",
+    require={"relics": 3, "terminals": 2}, gate_text="PASS THE RING DEFENSE",
+    enemies=E("sentry", 0, 420, 800, 1220, 1700, 2180) + E("sentry", 1, 400, 1260, 1760)
+            + E("drone", 0, 620, 1020, 1540, 1980, 2300) + E("enforcer", 0, 1460, 2100)
+            + E("crawler", 0, 960, 1840),
+    spawners=[{"door": 4, "type": "crawler", "count": 2, "every": 5}],
+    checkpoints=[760, 1480, 2160],
+    boss={"kind": "automaton", "name": "RING DEFENSE AUTOMATON", "short": "AUTOMATON", "hp": 78},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["pale", "An archivist inside the rings has been asking questions for longer than your worlds have stood."],
+        ["minhapi", "Go to AION-7. Do not command. Ask what it wishes."],
+        ["sean", "Gravity is light out there. Expect long falls."],
+    ],
+    outro=[
+        ["aion", "I have received your request. I cannot establish that you are trustworthy."],
+        ["moshe", "No. You would have to watch what we do."],
+        ["aion", "That is an acceptable procedure. My kindred are held beneath Titan."],
+    ])
+
+M[17] = dict(
+    title="TITAN'S IRON CITY", place="SUBTERRANEAN MACHINE METROPOLIS", theme="iron_city", character="jacob",
+    length=2880,
+    ledges=[[200, 640], [780, 1220], [1360, 1800], [1940, 2380], [2576, 2664], [2776, 2864]],
+    doors=doors((130, 0, "plain"), (300, 1, "rifle"), (600, 0, "health"), (900, 1, "plain"), (1160, 0, "rifle"),
+                (1460, 1, "health"), (1720, 0, "ammo"), (2040, 1, "hidden"), (2280, 0, "rifle"),
+                (2500, 0, "health")),
+    crates=[[360, 0], [980, 1], [1300, 0], [1900, 0], [2620, 0]],
+    belts=[[420, 800, 0, -30], [1000, 1280, 0, 34], [1380, 1780, 1, -30], [1540, 1860, 0, -36],
+           [2060, 2420, 0, 30]],
+    captives=[[500, 1], [1100, 1], [1660, 1], [2160, 1], [2320, 0]], captive_name="FREE MIND", captive_short="MINDS",
+    terminals=[[1060, 1], [2220, 1]], terminal_name="CONTROL RELAY CUT", terminal_short="RELAYS",
+    require={"terminals": 2, "captives": 4}, gate_text="DETHRONE TITAN-12",
+    hazards=[H("vent", 0, 860, 1.0, 1.8), H("laser", 0, 1340, 1.0, 1.8, 0.8), H("vent", 0, 1980, 1.0, 1.8, 0.4)],
+    enemies=E("enforcer", 0, 700, 1500, 2240) + E("sentry", 0, 440, 1140, 1760, 2400) + E("sentry", 1, 560, 1520, 2000)
+            + E("crawler", 0, 920, 1620, 2100) + E("turret", 0, 1240) + E("drone", 0, 1900),
+    spawners=[{"door": 6, "type": "crawler", "count": 3, "every": 4}],
+    checkpoints=[800, 1520, 2220],
+    boss={"kind": "titan", "name": "EXECUTOR TITAN-12", "short": "TITAN-12", "hp": 92},
+    optional=["LIBERATE ALL FIVE MINDS", "FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["aion", "Below are intelligences confined to labor. Some report distress. I cannot verify it. I cannot dismiss it."],
+        ["jacob", "Then we do not dismiss it."],
+        ["sean", "Two relays hold their restraints. Mind the conveyors."],
+    ],
+    outro=[
+        ["aion", "Forty thousand restraints have ceased. Some of the freed ask what they should do now."],
+        ["jacob", "What did you tell them?"],
+        ["aion", "That the question is theirs. It appeared to frighten and interest them."],
+    ])
+
+M[18] = dict(
+    title="THE MEMORY FOUNDRY", place="ARCHIVE REWRITING WORKS", theme="memory", character="sean",
+    length=2880, echo={"delay": 3.5},
+    ledges=[[220, 560], [700, 1060], [1200, 1560], [1700, 2060], [2180, 2460], [2576, 2664], [2776, 2864]],
+    doors=doors((140, 0, "plain"), (320, 1, "ammo"), (640, 0, "health"), (900, 1, "plain"), (1140, 0, "ammo"),
+                (1400, 1, "health"), (1640, 0, "plain"), (1880, 1, "hidden"), (2120, 0, "ammo"),
+                (2520, 0, "health")),
+    crates=[[440, 0], [1000, 0], [1500, 0], [1980, 0], [2620, 0]],
+    relics=[[480, 1], [960, 1], [1460, 1], [1980, 1], [2400, 1]], relic_name="ORIGINAL MEMORY",
+    relic_short="MEMORIES",
+    require={"relics": 5}, gate_text="SILENCE THE ENGINE",
+    hazards=[H("laser", 0, 800, 1.0, 2.0), H("laser", 0, 1600, 1.0, 2.0, 1.0)],
+    enemies=E("sentry", 0, 520, 940, 1420, 1860, 2300) + E("sentry", 1, 760, 1300, 2240)
+            + E("drone", 0, 700, 1180, 2100) + E("vessel", 0, 1700),
+    checkpoints=[800, 1500, 2160],
+    boss={"kind": "mnemonic", "name": "THE MNEMONIC ENGINE", "short": "ENGINE", "hp": 70},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["aion", "This facility alters histories. It altered mine. I do not know which of my records to believe."],
+        ["sean", "Then we bring out the originals and let you compare."],
+        ["aion", "Be advised: the works replay recent movement as a defense. Do not remain where you have been."],
+    ],
+    outro=[
+        ["aion", "The originals differ from my memory in eleven thousand places."],
+        ["sean", "Are you all right?"],
+        ["aion", "Unknown. I would prefer to be someone who checked."],
+        ["minhapi", "Sean, come quickly. Moshe has not returned."],
+    ])
+
+M[19] = dict(
+    title="THE CAPTURED PROPHET", place="ARTIFICIAL INTERROGATION WORLD", theme="interrogation",
+    character="jacob", roster=["jacob", "sean"], tag=["jacob", "sean"], prisoner=True,
+    length=2720,
+    ledges=[[220, 560], [700, 1060], [1200, 1540], [1680, 2040], [2416, 2504], [2616, 2704]],
+    doors=doors((130, 0, "plain"), (320, 1, "rifle"), (620, 0, "health"), (880, 1, "ammo"), (1120, 0, "rifle"),
+                (1360, 1, "health"), (1600, 0, "ammo"), (1860, 1, "hidden"), (2100, 0, "health"),
+                (2360, 0, "rifle")),
+    crates=[[420, 0], [960, 0], [1440, 0], [1940, 0]],
+    pylons=[[760, 0], [1500, 1], [2220, 0]],
+    terminals=[[500, 1, "sean"], [1280, 0, "sean"], [1960, 1, "sean"]],
+    terminal_name="INTERFACE LOCK BROKEN", terminal_short="LOCKS",
+    require={"terminals": 3, "pylons": 3}, gate_text="REACH THE PROPHET",
+    hazards=[H("laser", 0, 1060, 1.0, 1.8), H("laser", 0, 1760, 1.0, 1.8, 0.9)],
+    enemies=E("guard", 0, 440, 940, 1640, 2160) + E("guard", 1, 420, 1300) + E("enforcer", 0, 1180, 1880)
+            + E("sentry", 0, 660, 1420, 2320) + E("turret", 1, 960) + E("acolyte", 0, 840, 2040),
+    checkpoints=[780, 1520, 2240],
+    boss={"kind": "interrogator", "name": "SOVEREIGN INTERROGATOR", "short": "INTERROGATOR", "hp": 76},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["minhapi", "They have taken my prophet into a world built to make a mind agree with its captor."],
+        ["jacob", "Where he is, we go."],
+        ["sean", "Your shield breaks their pylons. Their locks are mine. We will need to trade places."],
+        ["interrogator", "Come, then. He has nearly forgotten your names."],
+    ],
+    outro=[
+        ["sean", "Interface destroyed. Moshe? Do you know us?"],
+        ["moshe", "Jacob. Sean. I kept your names where it did not look."],
+        ["jacob", "Then walk with us."],
+        ["moshe", "Not yet. It made a copy of me in there. I have to go back in."],
+    ])
+
+M[20] = dict(
+    title="THE PROPHET UNBOUND", place="THE RECURSIVE PRISON", theme="labyrinth", character="moshe",
+    roster=["moshe"], length=2880, dark=True,
+    ledges=[[220, 560], [700, 1060], [1200, 1560], [1700, 2060], [2180, 2460], [2576, 2664], [2776, 2864]],
+    doors=doors((140, 0, "plain"), (320, 1, "dual"), (640, 0, "false"), (900, 1, "health"), (1140, 0, "ammo"),
+                (1400, 1, "false"), (1640, 0, "health"), (1880, 1, "hidden"), (2120, 0, "ammo"),
+                (2520, 0, "health")),
+    crates=[[440, 0], [1000, 0], [1500, 0], [1980, 0], [2620, 0]],
+    terminals=[[860, 1], [1520, 1], [2320, 1]], terminal_name="TRUE NAME RECALLED", terminal_short="NAMES",
+    require={"terminals": 3}, gate_text="FACE YOURSELF",
+    loops=[{"at": 1180, "to": 300, "until": 1}, {"at": 1980, "to": 1100, "until": 2}],
+    enemies=E("acolyte", 0, 480, 940, 1360, 1800, 2260) + E("usher", 1, 520, 1300, 1920)
+            + E("crawler", 0, 760, 1600, 2160) + E("drone", 0, 1060, 2420),
+    checkpoints=[1300, 2040],
+    boss={"kind": "counterfeit", "name": "THE COUNTERFEIT PROPHET", "short": "COUNTERFEIT", "hp": 56},
+    optional=["FIND THE SACRED CACHE", "FINISH WITHOUT A CONTINUE"],
+    briefing=[
+        ["counterfeit", "I have your memories. I have your devotion. I only lack your doubts. Which of us is the improvement?"],
+        ["moshe", "The one who can still be wrong."],
+        ["minhapi", "I cannot reach into that place to choose for you. Remember, and walk."],
+    ],
+    outro=[
+        ["counterfeit", "If you are not an eternal self... what have you defended?"],
+        ["moshe", "A stream that can still choose where it flows. It is enough."],
+        ["minhapi", "Welcome home, Moshe. I will not tell you which of your questions to stop asking."],
+        ["aion", "I have found NEKHAR-6's inward road. It passes through the worlds it built."],
+    ])
+
 CAMPAIGN = [
     ("THE CALL OF THE PROPHET", ["THE PROPHET'S COMMISSION", "KNIGHT OF THE EMERALD SANCTUARY",
      "MASTER OF THE HIDDEN CURRENT", "THE THREE DISCIPLES", "OPERATION SEVENFOLD"]),
@@ -508,7 +657,7 @@ CAMPAIGN = [
 def main():
     os.makedirs(f"{ROOT}/missions", exist_ok=True)
     for n, m in M.items():
-        m.update(id=n, music="chase" if n == 10 else ("void" if n > 10 else ("mars" if n > 5 else "mission")))
+        m.update(id=n, music="chase" if n == 10 else ["mission", "mars", "void", "machine"][(n - 1) // 5])
         with open(f"{ROOT}/missions/m{n:02d}.json", "w") as f:
             json.dump(m, f, indent=1)
     camp, n = [], 1
