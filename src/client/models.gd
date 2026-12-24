@@ -12,39 +12,27 @@ const SPECIES_SKIN := {
 	"emerald_kin": ["#3fae72", "#2f8f5c", "#56c488", "#1f7a50", "#7ad0a0"],
 }
 
-static var _material: StandardMaterial3D
-
-static func material() -> StandardMaterial3D:
-	if _material == null:
-		var rng := RandomNumberGenerator.new()
-		rng.seed = 2007
-		var image := Image.create(32, 32, false, Image.FORMAT_RGB8)
-		for x in 32:
-			for y in 32:
-				var v := rng.randf_range(0.82, 1.0) - (0.07 if (x / 4 + y / 4) % 5 == 0 else 0.0)
-				image.set_pixel(x, y, Color(v, v, v))
-		_material = StandardMaterial3D.new()
-		_material.vertex_color_use_as_albedo = true
-		_material.vertex_color_is_srgb = true
-		_material.albedo_texture = ImageTexture.create_from_image(image)
-		_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		_material.uv1_triplanar = true
-		_material.uv1_scale = Vector3(1.4, 1.4, 1.4)
-		_material.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
-		_material.roughness = 1.0
-		_material.metallic_specular = 0.0
-	return _material
-
-## Collects triangles, then commits them as one mesh (one draw call).
+## Collects triangles by texture, then commits them as one mesh. With `smooth`
+## set, round shapes are shaded across their faces, as models of the period were.
 class Builder:
-	var st := SurfaceTool.new()
+	var parts := {}  # texture -> SurfaceTool
+	var tex := "grain"
+	var fixed := ""  # one texture for everything: fewer draw calls
+	var smooth := false
 	var rng := RandomNumberGenerator.new()
 
 	func _init() -> void:
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
 		rng.seed = 7
 
-	func tri(a: Vector3, b: Vector3, c: Vector3, color: Color, inside: Vector3) -> void:
+	func _surface() -> SurfaceTool:
+		var kind := fixed if fixed != "" else tex
+		if not parts.has(kind):
+			parts[kind] = SurfaceTool.new()
+			parts[kind].begin(Mesh.PRIMITIVE_TRIANGLES)
+		return parts[kind]
+
+	## `axis` is the centre line used for rounded shading.
+	func tri(a: Vector3, b: Vector3, c: Vector3, color: Color, inside: Vector3, axis: Variant = null) -> void:
 		var n := (b - a).cross(c - a)
 		if n.length_squared() < 1e-9:
 			return
@@ -57,13 +45,38 @@ class Builder:
 		else:
 			n = -n
 		n = n.normalized()
-		# Slight per-face variation gives the hand-painted, faceted look.
-		var shade := color.darkened(rng.randf_range(0.0, 0.09))
+		var st := _surface()
+		# Flat things vary a little face to face; rounded ones don't.
+		var shade := color.darkened(0.0 if axis != null else rng.randf_range(0.0, 0.05))
 		for v in [a, b, c]:
+			var normal := n
+			if axis != null:
+				var radial: Vector3 = v - Vector3(axis.x, v.y, axis.z)
+				if radial.length_squared() > 1e-6:
+					normal = (radial.normalized() + Vector3(0, n.y, 0)).normalized()
 			# Baked ambient occlusion: things darken a little near the ground.
 			st.set_color(shade.darkened(clampf(0.16 - v.y * 0.22, 0.0, 0.16)))
-			st.set_normal(n)
+			st.set_normal(normal)
 			st.add_vertex(v)
+
+	## A lumpy low-poly ball, for leaf clumps, boulders and heads.
+	func blob(centre: Vector3, radius: Vector3, color: Color, sides: int = 7, lumpy: float = 0.14) -> void:
+		var rings := [[-1.0, 0.0], [-0.62, 0.78], [0.05, 1.0], [0.68, 0.73], [1.0, 0.0]]
+		var turn := rng.randf() * TAU
+		var grid: Array = []
+		for ring in rings:
+			var row: Array = []
+			for i in sides:
+				var a := TAU * i / sides + turn
+				var jitter := 1.0 + rng.randf_range(-lumpy, lumpy) * (1.0 if ring[1] > 0.0 else 0.0)
+				row.append(centre + Vector3(cos(a) * ring[1] * jitter * radius.x, ring[0] * radius.y, sin(a) * ring[1] * jitter * radius.z))
+			grid.append(row)
+		for r in rings.size() - 1:
+			for i in sides:
+				var j := (i + 1) % sides
+				var lower := color.darkened(0.24 - r * 0.08)
+				tri(grid[r][i], grid[r][j], grid[r + 1][j], lower, centre, centre)
+				tri(grid[r][i], grid[r + 1][j], grid[r + 1][i], lower, centre, centre)
 
 	func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, color: Color, inside: Vector3) -> void:
 		tri(a, b, c, color, inside)
@@ -81,7 +94,11 @@ class Builder:
 			hi.append(base + dir * r1 + Vector3(0, h, 0))
 		for i in sides:
 			var j := (i + 1) % sides
-			quad(lo[i], lo[j], hi[j], hi[i], color, mid)
+			if smooth and sides > 4:
+				tri(lo[i], lo[j], hi[j], color, mid, mid)
+				tri(lo[i], hi[j], hi[i], color, mid, mid)
+			else:
+				quad(lo[i], lo[j], hi[j], hi[i], color, mid)
 			tri(base + Vector3(0, h, 0), hi[i], hi[j], color.lightened(0.08), mid)
 			tri(base, lo[i], lo[j], color.darkened(0.2), mid)
 
@@ -107,10 +124,15 @@ class Builder:
 			tri(at + side + back, tip + back * 0.5, at + side, color, inside)
 			tri(at - side + back, tip + back * 0.5, at - side, color, inside)
 
+	## With `origin` the mesh is built around that point, which distance
+	## culling then measures from.
 	func node() -> MeshInstance3D:
+		var mesh := ArrayMesh.new()
+		for kind in parts:
+			parts[kind].commit(mesh)
+			mesh.surface_set_material(mesh.get_surface_count() - 1, Textures.material(kind))
 		var m := MeshInstance3D.new()
-		m.mesh = st.commit()
-		m.material_override = Models.material()
+		m.mesh = mesh
 		return m
 
 # ------------------------------------------------------------------ people
@@ -120,6 +142,8 @@ static func _part(parent: Node3D, pivot: Vector3, part: String, build: Callable)
 	holder.name = part
 	holder.position = pivot
 	var b := Builder.new()
+	b.smooth = true
+	b.fixed = "cloth"
 	build.call(b)
 	holder.add_child(b.node())
 	parent.add_child(holder)
@@ -161,32 +185,47 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 	if bony:
 		chest = skin
 		leg_colour = skin
+	var armour_tex := "metal" if plate else "cloth"
 	for side in [-1, 1]:
 		_part(root, Vector3(side * 0.12, hip, 0), "leg_l" if side < 0 else "leg_r", func(b: Builder):
-			b.frustum(Vector3(0, -hip + 0.08, 0), 0.065 * thin, 0.1 * thin, hip - 0.08, 5, leg_colour)
-			var boot := Color(boots.color) if not boots.is_empty() else leg_colour.darkened(0.35)
-			b.box(Vector3(0, -hip + 0.06, 0.05), Vector3(0.16 * maxf(thin, 0.6), 0.12, 0.25), boot)
-			if not boots.is_empty():
-				b.frustum(Vector3(0, -hip + 0.11, 0), 0.095 * thin, 0.11 * thin, 0.15, 5, boot))
-		_part(root, Vector3(side * 0.27 * clampf(thin, 0.8, 1.2), hip + 0.5 * tall, 0), "arm_l" if side < 0 else "arm_r", func(b: Builder):
-			b.frustum(Vector3(0, -0.3, 0), 0.055 * thin, 0.085 * thin, 0.34, 5, chest.darkened(0.08))
+			b.fixed = "metal" if legwear.get("kind", "") == "plate" else "cloth"
+			# thigh and shin, with a knee between them
+			b.frustum(Vector3(0, -hip * 0.48, 0), 0.082 * thin, 0.115 * thin, hip * 0.5, 7, leg_colour)
+			b.frustum(Vector3(0, -hip + 0.08, 0), 0.066 * thin, 0.086 * thin, hip * 0.45, 7, leg_colour.darkened(0.06))
+			var boot := Color(boots.color) if not boots.is_empty() else leg_colour.darkened(0.4)
+			b.tex = "cloth"
+			b.frustum(Vector3(0, -hip + 0.09, 0), 0.085 * maxf(thin, 0.6), 0.098 * maxf(thin, 0.6), 0.17 if not boots.is_empty() else 0.08, 7, boot)
+			b.box(Vector3(0, -hip + 0.055, 0.045), Vector3(0.17 * maxf(thin, 0.6), 0.11, 0.28), boot))
+		var arm := _part(root, Vector3(side * 0.29 * clampf(thin, 0.8, 1.2), hip + 0.49 * tall, 0), "arm_l" if side < 0 else "arm_r", func(b: Builder):
+			b.fixed = armour_tex
+			b.blob(Vector3(0, 0.0, 0), Vector3(0.105, 0.085, 0.1) * maxf(thin, 0.6), chest.darkened(0.04), 7, 0.0)
+			b.frustum(Vector3(side * 0.012, -0.29, 0), 0.06 * thin, 0.092 * thin, 0.31, 7, chest.darkened(0.08))
 			if plate:
-				b.frustum(Vector3(side * 0.02, -0.02, 0), 0.12, 0.05, 0.12, 6, chest.lightened(0.12))
+				b.blob(Vector3(side * 0.035, 0.02, 0), Vector3(0.13, 0.09, 0.13), chest.lightened(0.14), 8, 0.0)
 			var glove := Color(gloves.color) if not gloves.is_empty() else skin
-			b.frustum(Vector3(0, -0.46, 0), 0.042 * thin, 0.055 * thin, 0.18, 5, skin)
-			b.frustum(Vector3(0, -0.57, 0), 0.055 * maxf(thin, 0.6), 0.05 * maxf(thin, 0.6), 0.12, 5, glove)
+			b.tex = "grain"
+			b.frustum(Vector3(side * 0.012, -0.48, 0), 0.046 * maxf(thin, 0.6), 0.062 * maxf(thin, 0.6), 0.2, 7, skin if gloves.is_empty() else glove)
+			# a mitt of a hand, with a thumb
+			b.box(Vector3(side * 0.012, -0.55, 0), Vector3(0.085, 0.12, 0.1) * maxf(thin, 0.65), glove)
+			b.box(Vector3(side * 0.012 - side * 0.05, -0.53, 0.045), Vector3(0.035, 0.07, 0.04), glove.darkened(0.08))
 			if side > 0 and equip.has("ring"):
-				b.box(Vector3(0.05, -0.52, 0.03), Vector3(0.03, 0.03, 0.03), Color(DB.item(equip.ring).color))
-			if side > 0 and equip.has("weapon"):
-				_weapon(b, equip.weapon)
-			if side > 0 and extra.has("staff"):
-				var wood := Color("#6a4a2a")
-				b.box(Vector3(0.02, -0.38, 0.1), Vector3(0.05, 1.45, 0.05), wood)
-				b.emblem(Vector3(0.02, 0.44, 0.1), 0.13, Color(extra.staff))
+				b.box(Vector3(0.06, -0.52, 0.03), Vector3(0.03, 0.03, 0.03), Color(DB.item(equip.ring).color))
 			if side < 0 and equip.has("shield"):
 				var sc := Color(DB.item(equip.shield).color)
-				b.box(Vector3(-0.1, -0.42, 0.06), Vector3(0.05, 0.46, 0.36), sc)
-				b.box(Vector3(-0.135, -0.42, 0.06), Vector3(0.03, 0.14, 0.12), Color("#e0b83a")))
+				b.tex = "metal"
+				b.smooth = false
+				b.box(Vector3(-0.11, -0.4, 0.06), Vector3(0.05, 0.4, 0.38), sc)
+				b.frustum(Vector3(-0.11, -0.74, 0.06), 0.0, 0.2, 0.15, 4, sc.darkened(0.08), PI / 4.0, 1.3)
+				b.box(Vector3(-0.145, -0.4, 0.06), Vector3(0.03, 0.14, 0.12), Color("#e0b83a")))
+		if side > 0 and (equip.has("weapon") or extra.has("staff")):
+			_part(arm, Vector3.ZERO, "weapon", func(b: Builder):
+				b.smooth = false
+				b.fixed = "metal"
+				if equip.has("weapon"):
+					_weapon(b, equip.weapon)
+				if extra.has("staff"):
+					b.box(Vector3(0.02, -0.38, 0.1), Vector3(0.05, 1.45, 0.05), Color("#6a4a2a"))
+					b.emblem(Vector3(0.02, 0.44, 0.1), 0.13, Color(extra.staff)))
 	_part(root, Vector3(0, hip, 0), "torso", func(b: Builder):
 		var neck := 0.54 * tall
 		if bony:
@@ -194,8 +233,13 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 			for i in 4:
 				b.box(Vector3(0, 0.18 + i * 0.09, 0.02), Vector3(0.3 - i * 0.02, 0.04, 0.17), skin)
 		else:
-			b.frustum(Vector3(0, -0.04, 0), 0.19 * thin, 0.27 * thin, 0.58 * tall, 6, chest, 0.0, 0.62)
-			b.box(Vector3(0, 0.02, 0), Vector3(0.38 * thin, 0.07, 0.24 * thin), chest.darkened(0.45))
+			b.fixed = armour_tex
+			b.frustum(Vector3(0, -0.1, 0), 0.19 * thin, 0.185 * thin, 0.15, 8, leg_colour, 0.0, 0.68)
+			b.frustum(Vector3(0, 0.03, 0), 0.175 * thin, 0.235 * thin, 0.27 * tall, 8, chest, 0.0, 0.64)
+			b.frustum(Vector3(0, 0.03 + 0.27 * tall, 0), 0.235 * thin, 0.285 * thin, 0.17 * tall, 8, chest, 0.0, 0.6)
+			b.frustum(Vector3(0, 0.03 + 0.44 * tall, 0), 0.285 * thin, 0.13 * thin, 0.11 * tall, 8, chest.darkened(0.05), 0.0, 0.62)
+			b.box(Vector3(0, 0.04, 0), Vector3(0.36 * thin, 0.065, 0.25 * thin), chest.darkened(0.45))
+			b.box(Vector3(0, 0.04, 0.128 * thin), Vector3(0.07, 0.06, 0.02), Color("#c8a040"))
 		if trim.a > 0.0:
 			b.box(Vector3(0, neck * 0.45, 0.16 * thin), Vector3(0.13, neck * 0.9, 0.03), trim)
 			b.emblem(Vector3(0, neck * 0.62, 0.19 * thin), 0.09, trim.lightened(0.4))
@@ -245,7 +289,11 @@ static func _head(b: Builder, look: String, neck: float, skin: Color, hair: Colo
 			b.frustum(Vector3(0, neck + 0.13, 0), 0.145, 0.1, 0.14, 6, skin)
 			var iris := Color("#ffcf3a") if look == "goblin" else (Color("#3d5bd8") if look == "pleiadian" else eyes)
 			for x in [-0.055, 0.055]:
-				b.box(Vector3(x, neck + 0.14, 0.135), Vector3(0.035, 0.028, 0.02), iris)
+				b.box(Vector3(x, neck + 0.14, 0.135), Vector3(0.042, 0.03, 0.02), Color("#f4f0e8"))
+				b.box(Vector3(x, neck + 0.14, 0.147), Vector3(0.022, 0.028, 0.01), iris)
+				b.box(Vector3(x, neck + 0.172, 0.14), Vector3(0.062, 0.016, 0.022), hair.darkened(0.2))
+			b.box(Vector3(0, neck + 0.105, 0.148), Vector3(0.032, 0.062, 0.035), skin.darkened(0.06))
+			b.box(Vector3(0, neck + 0.05, 0.128), Vector3(0.07, 0.018, 0.02), skin.darkened(0.35))
 			if look == "goblin":
 				for x in [-0.2, 0.2]:
 					b.box(Vector3(x, neck + 0.14, 0), Vector3(0.14, 0.07, 0.03), skin.darkened(0.1))
@@ -255,6 +303,7 @@ static func _head(b: Builder, look: String, neck: float, skin: Color, hair: Colo
 				b.box(Vector3(0, neck + 0.07, -0.13), Vector3(0.24, 0.27 if look == "pleiadian" else 0.2, 0.07), hair)
 	if not helm.is_empty():
 		var colour := Color(helm.color)
+		b.tex = "metal"
 		if helm.get("kind", "") == "cloth":
 			_hood(b, neck, colour)
 		else:
@@ -441,13 +490,17 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 	var stone := Color("#8a8478")
 	var wood := Color("#7a5636")
 	var iron := Color("#4a4e58")
+	b.tex = {"rock": "rock", "oak": "plank", "yew": "plank", "bench": "plank", "vault": "plank", "chest": "plank", "waypost": "plank",
+		"loom": "plank", "beam": "plank", "furnace": "brick", "range": "brick", "altar": "brick", "prayer": "brick", "anvil": "metal",
+		"cauldron": "metal", "cage": "metal", "face": "rock", "obelisk": "rock", "ruin": "brick", "site": "rock"}.get(model, "grain")
 	match model:
 		"rock":
-			b.frustum(Vector3.ZERO, 0.46, 0.22, 0.48, 6, stone)
-			b.frustum(Vector3(0.2, 0, 0.14), 0.24, 0.08, 0.3, 5, stone.darkened(0.15))
+			b.blob(Vector3(0, 0.2, 0), Vector3(0.46, 0.34, 0.42), stone, 7, 0.24)
+			b.blob(Vector3(0.26, 0.1, 0.18), Vector3(0.22, 0.18, 0.2), stone.darkened(0.14), 6, 0.3)
 			if not spent:
-				for p in [Vector3(0, 0.42, 0), Vector3(-0.22, 0.22, 0.18), Vector3(0.24, 0.24, 0.16)]:
-					b.frustum(p, 0.11, 0.02, 0.15, 4, color.lightened(0.15))
+				b.tex = "metal"
+				for p in [Vector3(0.02, 0.5, 0.02), Vector3(-0.3, 0.3, 0.2), Vector3(0.3, 0.32, -0.12), Vector3(0.05, 0.3, 0.36)]:
+					b.blob(p, Vector3(0.11, 0.09, 0.11), color.lightened(0.18), 5, 0.3)
 		"crystal":
 			b.frustum(Vector3.ZERO, 0.4, 0.3, 0.12, 6, stone)
 			if not spent:
@@ -462,11 +515,15 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 				for i in 7:
 					b.frustum(Vector3(sin(TAU * i / 7.0) * 0.52, 0, cos(TAU * i / 7.0) * 0.52), 0.11, 0.07, 0.16, 5, stone.lightened(0.2))
 		"oak", "yew":
-			b.frustum(Vector3.ZERO, 0.17, 0.11, 0.7 if not spent else 0.22, 6, wood)
+			b.smooth = true
+			b.frustum(Vector3.ZERO, 0.2, 0.12, 0.8 if not spent else 0.24, 6, wood)
 			if not spent:
-				var high := 1.25 if model == "yew" else 1.0
-				b.frustum(Vector3(0, 0.6, 0), 0.25, 0.62, 0.4 * high, 7, color.darkened(0.1))
-				b.frustum(Vector3(0, 0.6 + 0.4 * high, 0), 0.62, 0.1, 0.6 * high, 7, color)
+				var high := 1.2 if model == "yew" else 1.0
+				b.tex = "leaf"
+				b.blob(Vector3(0, 1.35 * high, 0), Vector3(0.66, 0.54 * high, 0.66), color)
+				for i in 3:
+					var a := TAU * i / 3.0 + 0.6
+					b.blob(Vector3(cos(a) * 0.42, 1.04 + i * 0.13, sin(a) * 0.42), Vector3(0.4, 0.32, 0.4), color.lightened(0.07 * i - 0.05))
 		"deer":
 			if not spent:
 				b.box(Vector3(0, 0.45, 0), Vector3(0.24, 0.26, 0.55), color)
@@ -655,13 +712,17 @@ static func _symbol(b: Builder, arm: String, at: Vector3) -> void:
 # ------------------------------------------------------------- architecture
 
 ## Buildings and monuments, added to the region's single static mesh.
-static func structure(b: Builder, kind: String, at: Vector3) -> void:
+static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = null) -> void:
 	var stone := Color("#a8a69c")
 	var timber := Color("#5a3e28")
+	var was := b.tex
 	match kind:
 		"house":
+			b.tex = "brick"
 			b.box(at + Vector3(0, 0.12, 0), Vector3(2.9, 0.24, 2.9), Color("#77746c"))
+			b.tex = "grain"
 			b.box(at + Vector3(0, 0.9, 0), Vector3(2.7, 1.4, 2.7), Color("#e0d4b4"))
+			b.tex = "plank"
 			for x in [-1.33, -0.45, 0.45, 1.33]:
 				b.box(at + Vector3(x, 0.9, 1.37), Vector3(0.1, 1.4, 0.06), timber)
 			for y in [0.3, 1.55]:
@@ -669,33 +730,42 @@ static func structure(b: Builder, kind: String, at: Vector3) -> void:
 			b.box(at + Vector3(0, 0.7, 1.39), Vector3(0.55, 1.0, 0.05), timber.darkened(0.3))
 			for x in [-0.9, 0.9]:
 				b.box(at + Vector3(x, 0.98, 1.39), Vector3(0.42, 0.42, 0.05), Color("#f0c870"))
-			b.frustum(at + Vector3(0, 1.62, 0), 2.25, 0.12, 1.35, 4, Color("#8a4a34"), PI / 4.0)
-			b.box(at + Vector3(0.75, 2.45, -0.5), Vector3(0.3, 0.8, 0.3), Color("#77746c"))
+			var top: Builder = roof if roof else b
+			top.tex = "roof"
+			top.frustum(at + Vector3(0, 1.62, 0), 2.25, 0.12, 1.35, 4, Color("#8a4a34"), PI / 4.0)
+			top.tex = "brick"
+			top.box(at + Vector3(0.75, 2.45, -0.5), Vector3(0.3, 0.8, 0.3), Color("#77746c"))
 		"tower":
 			var c := at + Vector3(0.5, 0, 0.5)
+			b.tex = "brick"
 			b.frustum(c, 1.05, 0.9, 3.0, 8, stone, PI / 8.0)
 			b.frustum(c + Vector3(0, 3.0, 0), 1.12, 1.12, 0.22, 8, stone.darkened(0.12), PI / 8.0)
 			for i in 8:
 				b.box(c + Vector3(sin(TAU * i / 8.0) * 1.0, 3.36, cos(TAU * i / 8.0) * 1.0), Vector3(0.26, 0.28, 0.26), stone)
+			b.tex = "roof"
 			b.frustum(c + Vector3(0, 3.22, 0), 0.8, 0.0, 1.2, 8, Color("#2a6a5a"))
 			b.box(c + Vector3(0, 1.8, 0.96), Vector3(0.12, 0.45, 0.06), Color("#1a1a20"))
 		"well":
+			b.tex = "brick"
 			b.frustum(at, 0.45, 0.45, 0.5, 8, stone)
 			b.frustum(at + Vector3(0, 0.5, 0), 0.32, 0.32, 0.03, 8, Color("#3f7fae"))
 			for x in [-0.4, 0.4]:
 				b.box(at + Vector3(x, 0.8, 0), Vector3(0.09, 1.0, 0.09), timber)
 			b.frustum(at + Vector3(0, 1.3, 0), 0.65, 0.05, 0.45, 4, Color("#8a4a34"), PI / 4.0)
 		"fence":
+			b.tex = "plank"
 			b.box(at + Vector3(0, 0.3, 0), Vector3(0.1, 0.6, 0.1), timber)
 			for y in [0.25, 0.48]:
 				b.box(at + Vector3(0, y, 0), Vector3(1.0, 0.06, 0.05), timber.lightened(0.1))
 		"column":
+			b.tex = "grain"
 			var marble := Color("#e4dcc4")
 			b.box(at + Vector3(0, 0.1, 0), Vector3(0.7, 0.2, 0.7), marble.darkened(0.15))
 			b.frustum(at + Vector3(0, 0.2, 0), 0.25, 0.2, 2.1, 8, marble)
 			b.frustum(at + Vector3(0, 2.3, 0), 0.22, 0.38, 0.24, 8, Color("#2f9a6a"))
 			b.box(at + Vector3(0, 2.62, 0), Vector3(0.72, 0.16, 0.72), marble)
 		"banner_emerald", "banner_sapphire":
+			b.tex = "cloth"
 			var cloth := Color("#1f8a5e") if kind == "banner_emerald" else Color("#2257b8")
 			b.box(at + Vector3(0, 1.1, 0), Vector3(0.08, 2.2, 0.08), timber)
 			b.box(at + Vector3(0, 2.12, 0), Vector3(0.72, 0.06, 0.06), Color("#f2c84a"))
@@ -706,11 +776,13 @@ static func structure(b: Builder, kind: String, at: Vector3) -> void:
 				for i in 3:
 					b.box(at + Vector3(sin(i * 2.0) * 0.07, 1.4 + i * 0.22, 0.08), Vector3(0.36, 0.08, 0.02), Color("#f2c84a"))
 		"tent":
+			b.tex = "cloth"
 			var hide := Color("#4a3430")
 			b.frustum(at, 1.6, 0.05, 1.7, 4, hide, PI / 4.0, 0.7)
 			b.box(at + Vector3(0, 1.75, 0), Vector3(0.07, 0.3, 0.07), timber)
 			b.box(at + Vector3(0, 0.45, 0.75), Vector3(0.5, 0.9, 0.05), Color("#140c10"))
 		"ruin_house":
+			b.tex = "brick"
 			var old := Color("#6a5e58")
 			b.box(at + Vector3(0, 0.1, 0), Vector3(2.9, 0.2, 2.9), old.darkened(0.3))
 			b.box(at + Vector3(-1.3, 0.8, 0), Vector3(0.25, 1.4, 2.7), old)
@@ -719,11 +791,13 @@ static func structure(b: Builder, kind: String, at: Vector3) -> void:
 			b.box(at + Vector3(-1.3, 1.65, -0.9), Vector3(0.28, 0.45, 0.6), old.darkened(0.2))
 			b.box(at + Vector3(0.3, 0.3, 0.2), Vector3(1.6, 0.12, 0.14), timber.darkened(0.3))
 		"palisade":
+			b.tex = "plank"
 			for i in 3:
 				var x := -0.33 + i * 0.33
 				b.frustum(at + Vector3(x, 0, 0), 0.17, 0.15, 1.3, 6, timber.lightened(0.05 * i))
 				b.frustum(at + Vector3(x, 1.3, 0), 0.15, 0.0, 0.3, 6, timber.lightened(0.2))
 		"black_cube":
+			b.tex = "rock"
 			b.box(at + Vector3(0, 0.2, 0), Vector3(3.0, 0.4, 3.0), Color("#2a222e"))
 			# It hangs above its plinth, and nothing holds it.
 			b.box(at + Vector3(0, 2.3, 0), Vector3(2.2, 2.2, 2.2), Color("#0e0a12"))
@@ -736,6 +810,7 @@ static func structure(b: Builder, kind: String, at: Vector3) -> void:
 			b.box(at + Vector3(0, 1.65, 0.08), Vector3(0.28, 0.28, 0.02), Color("#c8283a"))
 		"temple":
 			# A back wall, a colonnade and a lintel: open in front, so it can be seen into.
+			b.tex = "brick"
 			var sand := Color("#e4d4a8")
 			b.box(at + Vector3(0, 0.12, 0.5), Vector3(7.0, 0.24, 2.0), sand.darkened(0.15))
 			b.box(at + Vector3(0, 1.5, 0), Vector3(6.8, 2.8, 0.5), sand)
@@ -747,8 +822,10 @@ static func structure(b: Builder, kind: String, at: Vector3) -> void:
 			b.box(at + Vector3(0, 2.95, 1.17), Vector3(7.0, 0.1, 0.03), Color("#2257b8"))
 			b.emblem(at + Vector3(0, 3.55, 1.0), 0.42, Color("#f2c84a"))
 		"monastery":
+			b.tex = "grain"
 			var plaster := Color("#d8d0bc")
 			b.box(at + Vector3(0, 0.95, 0), Vector3(4.8, 1.9, 2.7), plaster)
+			b.tex = "roof"
 			b.frustum(at + Vector3(0, 1.9, 0), 3.5, 0.3, 1.1, 4, Color("#2a6a5a"), PI / 4.0, 0.6)
 			for x in [-1.6, 0.0, 1.6]:
 				b.box(at + Vector3(x, 0.62, 1.37), Vector3(0.62, 1.2, 0.05), Color("#2a2420"))
@@ -757,12 +834,14 @@ static func structure(b: Builder, kind: String, at: Vector3) -> void:
 			b.frustum(at + Vector3(2.0, 3.1, 0), 0.7, 0.0, 0.8, 4, Color("#2a6a5a"), PI / 4.0)
 			b.emblem(at + Vector3(2.0, 2.6, 0.43), 0.24, Color("#f2c84a"))
 		"throne":
+			b.tex = "metal"
 			var gold := Color("#d8a83a")
 			b.box(at + Vector3(0, 0.1, 0), Vector3(1.5, 0.2, 1.3), stone)
 			b.box(at + Vector3(0, 0.45, -0.05), Vector3(0.8, 0.5, 0.7), gold)
 			b.box(at + Vector3(0, 1.25, -0.36), Vector3(0.86, 1.4, 0.16), gold.darkened(0.15))
 			b.box(at + Vector3(0, 1.2, -0.27), Vector3(0.5, 0.9, 0.04), Color("#7a1f2a"))
 		"pylon":
+			b.tex = "brick"
 			var sand := Color("#d8c090")
 			var c := at + Vector3(0.5, 0, 0)
 			b.frustum(c, 1.25, 0.85, 3.0, 4, sand, PI / 4.0, 0.55)
@@ -770,9 +849,11 @@ static func structure(b: Builder, kind: String, at: Vector3) -> void:
 			b.box(c + Vector3(0, 2.2, 0.45), Vector3(0.8, 0.16, 0.05), Color("#2257b8"))
 			b.box(c + Vector3(0, 1.5, 0.52), Vector3(0.18, 0.9, 0.05), Color("#f2c84a"))
 		"obelisk_tall":
+			b.tex = "brick"
 			b.box(at + Vector3(0, 0.15, 0), Vector3(0.9, 0.3, 0.9), stone)
 			b.frustum(at + Vector3(0, 0.3, 0), 0.34, 0.2, 3.2, 4, Color("#d8c090"), PI / 4.0)
 			b.frustum(at + Vector3(0, 3.5, 0), 0.2, 0.0, 0.35, 4, Color("#f2c84a"), PI / 4.0)
+	b.tex = was
 
 ## The sanctuary's great statue: a plinth with the Lady upon it.
 static func statue() -> Node3D:
@@ -790,47 +871,129 @@ static func statue() -> Node3D:
 	return root
 
 static func prop(b: Builder, model: String, at: Vector3, color: Color, rng: RandomNumberGenerator) -> void:
-	var s := rng.randf_range(0.75, 1.25)
+	var s := rng.randf_range(0.8, 1.3)
 	var turn := rng.randf_range(0.0, TAU)
 	var trunk := Color("#6a4a30")
+	var was := b.tex
+	b.smooth = true
 	match model:
 		"pine":
-			b.frustum(at, 0.12 * s, 0.09 * s, 0.45 * s, 5, trunk, turn)
-			for i in 3:
-				b.frustum(at + Vector3(0, (0.35 + i * 0.35) * s, 0), (0.55 - i * 0.12) * s, 0.0, 0.62 * s, 6, color.lightened(i * 0.06), turn)
+			b.tex = "plank"
+			b.frustum(at, 0.13 * s, 0.08 * s, 0.55 * s, 6, trunk, turn)
+			b.tex = "leaf"
+			for i in 4:
+				var r := (0.72 - i * 0.14) * s
+				var y := (0.38 + i * 0.36) * s
+				b.frustum(at + Vector3(0, y, 0), r, r * 0.16, 0.54 * s, 8, color.lightened(i * 0.05), turn + i * 0.4)
 		"oak":
-			b.frustum(at, 0.14 * s, 0.1 * s, 0.6 * s, 5, trunk, turn)
-			b.frustum(at + Vector3(0, 0.5 * s, 0), 0.2 * s, 0.5 * s, 0.34 * s, 6, color.darkened(0.12), turn)
-			b.frustum(at + Vector3(0, 0.84 * s, 0), 0.5 * s, 0.08, 0.46 * s, 6, color, turn)
-		"palm":
-			b.frustum(at, 0.11 * s, 0.07 * s, 1.3 * s, 5, Color("#8a6a40"), turn)
-			for i in 6:
-				var a := turn + TAU * i / 6.0
-				var tip := Vector3(cos(a), -0.25, sin(a)) * 0.75 * s
-				var top := at + Vector3(0, 1.32 * s, 0)
-				var side := Vector3(-sin(a), 0, cos(a)) * 0.14 * s
-				b.tri(top + side, top - side, top + tip, color, top + Vector3(0, -1, 0))
-				b.tri(top + side, top + tip, top + Vector3(0, 0.12, 0), color.lightened(0.1), top + Vector3(0, -1, 0))
-		"dead_tree":
-			b.frustum(at, 0.16 * s, 0.05 * s, 1.2 * s, 5, color, turn)
+			b.tex = "plank"
+			b.frustum(at, 0.19 * s, 0.1 * s, 0.8 * s, 6, trunk, turn)
+			for k in [-1.0, 1.0]:
+				b.box(at + Vector3(k * 0.14 * s, 0.72 * s, 0), Vector3(0.24, 0.07, 0.07) * s, trunk.darkened(0.1))
+			b.tex = "leaf"
+			b.blob(at + Vector3(0, 1.3 * s, 0), Vector3(0.62, 0.5, 0.62) * s, color)
 			for i in 3:
 				var a := turn + TAU * i / 3.0
-				var from := at + Vector3(0, (0.55 + i * 0.22) * s, 0)
-				var tip := from + Vector3(cos(a) * 0.5, 0.35, sin(a) * 0.5) * s
-				var side := Vector3(-sin(a), 0, cos(a)) * 0.05
+				b.blob(at + Vector3(cos(a) * 0.42 * s, (1.02 + 0.12 * i) * s, sin(a) * 0.42 * s), Vector3(0.38, 0.3, 0.38) * s, color.lightened(0.07 * i - 0.06))
+		"palm":
+			b.tex = "plank"
+			var lean := Vector3(cos(turn), 0, sin(turn)) * 0.09 * s
+			for i in 4:
+				b.frustum(at + lean * i + Vector3(0, i * 0.38 * s, 0), (0.13 - i * 0.012) * s, (0.1 - i * 0.012) * s, 0.4 * s, 6, Color("#8a6a40").darkened(0.06 * (i % 2)), turn)
+			var top := at + lean * 4 + Vector3(0, 1.56 * s, 0)
+			b.tex = "leaf"
+			for i in 7:
+				var a := turn + TAU * i / 7.0
+				var out := Vector3(cos(a), 0, sin(a))
+				var side := Vector3(-sin(a), 0, cos(a)) * 0.15 * s
+				var mid := top + out * 0.5 * s + Vector3(0, 0.16 * s, 0)
+				var tip := top + out * 1.0 * s - Vector3(0, 0.22 * s, 0)
+				b.tri(top, mid + side, mid - side, color, top + Vector3(0, -1, 0))
+				b.tri(mid + side, mid - side, tip, color.darkened(0.12), mid + Vector3(0, -1, 0))
+			b.blob(top, Vector3(0.11, 0.09, 0.11) * s, Color("#7a5a2a"), 5)
+		"dead_tree":
+			b.tex = "plank"
+			b.frustum(at, 0.18 * s, 0.05 * s, 1.3 * s, 5, color, turn)
+			for i in 3:
+				var a := turn + TAU * i / 3.0
+				var from := at + Vector3(0, (0.55 + i * 0.24) * s, 0)
+				var tip := from + Vector3(cos(a) * 0.55, 0.38, sin(a) * 0.55) * s
+				var side := Vector3(-sin(a), 0, cos(a)) * 0.06
 				b.tri(from + side, from - side, tip, color.darkened(0.1), from + Vector3(0, -1, 0))
-				b.tri(from + Vector3(0, 0.1, 0), from + side, tip, color, from + Vector3(0, -1, 0))
+				b.tri(from + Vector3(0, 0.12, 0), from + side, tip, color, from + Vector3(0, -1, 0))
+				b.tri(from + Vector3(0, 0.12, 0), from - side, tip, color, from + Vector3(0, -1, 0))
 		"black_spire":
+			b.tex = "rock"
 			b.frustum(at, 0.34 * s, 0.1 * s, 1.3 * s, 4, color, turn)
 			b.frustum(at + Vector3(0, 1.3 * s, 0), 0.1 * s, 0.0, 0.5 * s, 4, Color("#6a1c30"), turn)
 		"crystal_reed":
+			b.tex = "metal"
 			for i in 4:
 				var off := Vector3(rng.randf_range(-0.3, 0.3), 0, rng.randf_range(-0.3, 0.3))
-				b.frustum(at + off, 0.05 * s, 0.0, rng.randf_range(0.5, 1.3) * s, 4, color.lightened(i * 0.08), turn)
+				b.frustum(at + off, 0.06 * s, 0.0, rng.randf_range(0.5, 1.3) * s, 4, color.lightened(i * 0.08), turn)
 		"bones":
+			b.tex = "grain"
 			b.box(at + Vector3(0, 0.05, 0), Vector3(0.5 * s, 0.07, 0.08), color.darkened(0.15))
-			b.box(at + Vector3(0.1, 0.1, 0.12), Vector3(0.14 * s, 0.14 * s, 0.14 * s), color)
-			b.frustum(at + Vector3(-0.2, 0, -0.15), 0.22 * s, 0.08, 0.34 * s, 5, Color("#4a4640"), turn)
+			b.blob(at + Vector3(0.1, 0.1, 0.12), Vector3(0.1, 0.09, 0.11) * s, color, 6, 0.05)
+			b.tex = "rock"
+			b.blob(at + Vector3(-0.2, 0.08, -0.15), Vector3(0.24, 0.2, 0.22) * s, Color("#4a4640"), 6, 0.25)
+	b.smooth = false
+	b.tex = was
+
+## Ground litter: tufts, flowers, stones and the like.
+static func decoration(b: Builder, kind: String, at: Vector3, rng: RandomNumberGenerator) -> void:
+	var was := b.tex
+	var turn := rng.randf() * TAU
+	var up := at + Vector3(0, -1, 0)
+	var blade := func(off: Vector3, high: float, lean: Vector3, color: Color):
+		var side := Vector3(cos(turn), 0, sin(turn)) * 0.035
+		b.tri(at + off - side, at + off + side, at + off + lean + Vector3(0, high, 0), color, at + off + Vector3(cos(turn + 1.6), -0.3, sin(turn + 1.6)))
+		b.tri(at + off + side, at + off - side, at + off + lean + Vector3(0, high, 0), color.darkened(0.15), at + off - Vector3(cos(turn + 1.6), 0.3, sin(turn + 1.6)))
+	b.tex = "grain"
+	match kind:
+		"tuft", "dry_tuft", "reeds":
+			var color := Color("#6fae44") if kind == "tuft" else (Color("#9a8450") if kind == "dry_tuft" else Color("#7a9a48"))
+			for i in (7 if kind == "reeds" else 5):
+				var off := Vector3(rng.randf_range(-0.14, 0.14), 0, rng.randf_range(-0.14, 0.14))
+				var high := rng.randf_range(0.32, 0.6) if kind == "reeds" else rng.randf_range(0.12, 0.26)
+				blade.call(off, high, off * 0.5, color.lightened(rng.randf() * 0.15))
+				if kind == "reeds" and i < 2:
+					b.box(at + off + Vector3(off.x * 0.5, high, off.z * 0.5), Vector3(0.035, 0.11, 0.035), Color("#6a4426"))
+		"flower":
+			var petal: Color = [Color("#e8d23a"), Color("#d8444a"), Color("#f0f0e8"), Color("#8a6ad8")][rng.randi() % 4]
+			for i in 3:
+				var off := Vector3(rng.randf_range(-0.2, 0.2), 0, rng.randf_range(-0.2, 0.2))
+				blade.call(off, 0.14, Vector3.ZERO, Color("#4a8a3a"))
+				b.box(at + off + Vector3(0, 0.15, 0), Vector3(0.075, 0.03, 0.075), petal)
+		"fern", "bush":
+			b.tex = "leaf"
+			b.smooth = true
+			if kind == "fern":
+				for i in 6:
+					var a := turn + TAU * i / 6.0
+					var out := Vector3(cos(a), 0, sin(a))
+					var side := Vector3(-sin(a), 0, cos(a)) * 0.07
+					b.tri(at + Vector3(0, 0.04, 0), at + out * 0.18 + side + Vector3(0, 0.2, 0), at + out * 0.18 - side + Vector3(0, 0.2, 0), Color("#3f7a46"), up)
+					b.tri(at + out * 0.18 + side + Vector3(0, 0.2, 0), at + out * 0.18 - side + Vector3(0, 0.2, 0), at + out * 0.38 + Vector3(0, 0.08, 0), Color("#356a3c"), up)
+			else:
+				b.blob(at + Vector3(0, 0.16, 0), Vector3(0.28, 0.22, 0.28), Color("#3f8a3a"))
+			b.smooth = false
+		"pebbles":
+			b.tex = "rock"
+			for i in 3:
+				var off := Vector3(rng.randf_range(-0.22, 0.22), 0.02, rng.randf_range(-0.22, 0.22))
+				b.blob(at + off, Vector3(0.08, 0.05, 0.07) * rng.randf_range(0.6, 1.4), Color("#8a8880"), 5, 0.3)
+		"mushroom", "glowcap":
+			var cap := Color("#b8442a") if kind == "mushroom" else Color("#8dffd0")
+			for i in 3:
+				var off := Vector3(rng.randf_range(-0.16, 0.16), 0, rng.randf_range(-0.16, 0.16))
+				var high := rng.randf_range(0.07, 0.15)
+				b.box(at + off + Vector3(0, high / 2.0, 0), Vector3(0.03, high, 0.03), Color("#e8e0c8"))
+				b.frustum(at + off + Vector3(0, high, 0), 0.07, 0.0, 0.05, 6, cap)
+		"bone":
+			b.box(at + Vector3(0, 0.03, 0), Vector3(0.28, 0.035, 0.04), Color("#d8d0b8"))
+			b.box(at + Vector3(0.1, 0.03, 0.06), Vector3(0.04, 0.035, 0.16), Color("#c8c0a8"))
+	b.tex = was
 
 static func loot(item_id: String) -> MeshInstance3D:
 	var b := Builder.new()

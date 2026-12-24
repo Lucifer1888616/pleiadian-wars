@@ -23,7 +23,14 @@ var hover_text := ""
 
 var _tab_box: VBoxContainer
 var _status: Label
-var _run: Button
+var _run: Widgets.Orb
+var _health: Widgets.Orb
+var _devotion_orb: Widgets.Orb
+var compass: Widgets.Compass
+var _tab_buttons := {}
+var _area: Label
+var _crosses: Array = []  # {at, colour, life}
+var hover_parts: Array = []  # [[text, colour], ...]
 var _log: RichTextLabel
 var _chat: LineEdit
 var _window: PanelContainer
@@ -51,6 +58,20 @@ static func style(color: Color, border: Color = Color("#8a7759"), width: int = 2
 	s.set_content_margin_all(6)
 	return s
 
+## A grainy stone frame, textured like the world.
+static func stone(tint: Color, _edge: Color = Color("#14100a")) -> StyleBoxTexture:
+	var s := StyleBoxTexture.new()
+	s.texture = ImageTexture.create_from_image(Textures.image("rock"))
+	s.modulate_color = tint
+	s.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	s.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	s.set_content_margin_all(7)
+	return s
+
+## A yellow cross where you walk, a red one where you act.
+func click_cross(at: Vector2, acting: bool) -> void:
+	_crosses.append({"at": at, "colour": Color("#ff2020") if acting else Color("#ffff20"), "life": 0.45})
+
 static func make_theme() -> Theme:
 	var t := Theme.new()
 	t.default_font_size = 13
@@ -73,35 +94,70 @@ func _ready() -> void:
 	theme = make_theme()
 
 	var side := PanelContainer.new()
+	side.add_theme_stylebox_override("panel", stone(Color("#6a5c48")))
 	side.set_anchors_and_offsets_preset(PRESET_RIGHT_WIDE)
 	side.offset_left = -PANEL_W
 	add_child(side)
 	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 3)
 	side.add_child(col)
+	# Orbs down the left of the round map, compass above them.
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 0)
+	col.add_child(top)
+	var orbs := VBoxContainer.new()
+	orbs.add_theme_constant_override("separation", 3)
+	top.add_child(orbs)
+	compass = Widgets.Compass.new()
+	compass.size_flags_horizontal = SIZE_SHRINK_END
+	orbs.add_child(compass)
+	_health = Widgets.Orb.new("heart", Color("#b81818"), "Hit points")
+	orbs.add_child(_health)
+	_devotion_orb = Widgets.Orb.new("star", Color("#1f9a68"), "Devotion points (click to end a power)")
+	_devotion_orb.pressed.connect(func():
+		if snapshot.you.active != "":
+			command.emit({"t": "ability", "id": ""}))
+	orbs.add_child(_devotion_orb)
+	_run = Widgets.Orb.new("boot", Color("#c8a830"), "Run")
+	_run.pressed.connect(func(): command.emit({"t": "run", "on": not snapshot.you.run}))
+	orbs.add_child(_run)
 	minimap = Minimap.new()
-	minimap.size_flags_horizontal = SIZE_SHRINK_CENTER
+	minimap.size_flags_horizontal = SIZE_EXPAND | SIZE_SHRINK_END
 	minimap.walk_to.connect(func(t): command.emit({"t": "walk", "x": t.x, "y": t.y}))
-	col.add_child(minimap)
+	top.add_child(minimap)
+	_area = _label("", GOLD)
+	_area.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_area.clip_text = true
+	col.add_child(_area)
 	_status = Label.new()
+	_status.add_theme_font_size_override("font_size", 12)
 	col.add_child(_status)
-	var row := HBoxContainer.new()
-	col.add_child(row)
-	_run = _button("Run", func(): command.emit({"t": "run", "on": not snapshot.you.run}))
-	_run.size_flags_horizontal = SIZE_EXPAND_FILL
-	row.add_child(_run)
-	row.add_child(_button("Map", toggle_map))
-	row.add_child(_button("Menu", func(): quit_to_menu.emit()))
 	var tabs := GridContainer.new()
-	tabs.columns = 3
+	tabs.columns = 4
+	tabs.add_theme_constant_override("h_separation", 2)
+	tabs.add_theme_constant_override("v_separation", 2)
 	col.add_child(tabs)
-	for entry in [["inventory", "Items"], ["equipment", "Worn"], ["skills", "Skills"], ["quests", "Quests"], ["combat", "Combat"], ["devotion", "Devotion"], ["sound", "Audio"]]:
+	for entry in [["combat", "Combat"], ["skills", "Skills"], ["quests", "Quests"], ["inventory", "Items"],
+			["equipment", "Worn"], ["devotion", "Devotion"], ["sound", "Audio"]]:
 		var key: String = entry[0]
-		var b := _button(entry[1], func():
+		var b := Widgets.IconButton.new("audio" if key == "sound" else key, entry[1])
+		b.pressed.connect(func():
 			tab = key
 			_tab_stamp = ""
 			_refresh_tab())
 		b.size_flags_horizontal = SIZE_EXPAND_FILL
 		tabs.add_child(b)
+		_tab_buttons[key] = b
+	for entry in [["map", "Map", toggle_map], ["logout", "Menu", func(): quit_to_menu.emit()]]:
+		var b := Widgets.IconButton.new(entry[0], entry[1])
+		b.size_flags_horizontal = SIZE_EXPAND_FILL
+		b.pressed.connect(entry[2])
+		# The map takes the eighth place among the tabs; leaving sits beneath.
+		if entry[0] == "map":
+			tabs.add_child(b)
+		else:
+			top.move_child(orbs, 0)
+			orbs.add_child(b)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -111,7 +167,7 @@ func _ready() -> void:
 	scroll.add_child(_tab_box)
 
 	var chat_panel := PanelContainer.new()
-	chat_panel.add_theme_stylebox_override("panel", style(PARCHMENT, Color("#7a5a2c"), 4))
+	chat_panel.add_theme_stylebox_override("panel", style(PARCHMENT, Color("#5a4c36"), 6))
 	chat_panel.set_anchors_preset(PRESET_BOTTOM_LEFT)
 	chat_panel.offset_top = -164
 	chat_panel.offset_bottom = 0
@@ -155,6 +211,11 @@ func _ready() -> void:
 	add_child(_creator)
 
 	_menu = PopupMenu.new()
+	_menu.add_theme_stylebox_override("panel", style(Color("#5d5447"), Color("#0e0c08"), 2))
+	_menu.add_theme_stylebox_override("hover", style(Color("#7a6e5a"), Color("#7a6e5a"), 0))
+	_menu.add_theme_color_override("font_color", Color.WHITE)
+	_menu.add_theme_color_override("font_hover_color", Color("#ffff30"))
+	_menu.add_theme_color_override("font_separator_color", Color("#c8b888"))
 	_menu.id_pressed.connect(func(i): _menu_actions[i].call())
 	add_child(_menu)
 
@@ -305,6 +366,8 @@ func show_guide(skill: String) -> void:
 func open_menu(entries: Array) -> void:
 	_menu.clear()
 	_menu_actions.clear()
+	_menu.add_separator("Choose Option")
+	entries = entries + [["Cancel", func(): pass]]
 	for e in entries:
 		_menu.add_item(e[0], _menu_actions.size())
 		_menu_actions.append(e[1])
@@ -357,9 +420,14 @@ func apply(s: Dictionary) -> void:
 	for p in s.players:
 		if p.id == you.id:
 			me = p
-	_status.text = "HP %d/%d   Devotion %d/%d\nEnergy %d%%   Combat level %d\n%s" % [you.hp, me.get("max_hp", you.hp),
-		you.devotion, you.max_devotion, you.energy, you.level, view.map.def.name]
-	_run.text = "Run: on" if you.run else "Run: off"
+	_health.set_value(you.hp, me.get("max_hp", you.hp))
+	_devotion_orb.set_value(you.devotion, you.max_devotion)
+	_devotion_orb.lit = you.active != ""
+	_run.set_value(you.energy, 100)
+	_run.lit = you.run
+	_run.queue_redraw()
+	_area.text = view.map.def.name
+	_status.text = "Combat level: %d" % you.level
 	if s.get("festival", false):
 		_status.text += "\nFestival of the Rising River"
 	var pile: Dictionary = s.get("pile", {})
@@ -431,6 +499,9 @@ func _inventory_entries(slot: int, item: String) -> Array:
 func _refresh_tab() -> void:
 	if snapshot.is_empty():
 		return
+	for key in _tab_buttons:
+		_tab_buttons[key].active = key == tab
+		_tab_buttons[key].queue_redraw()
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
 		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks], "combat": [you.stance, you.retaliate], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
@@ -719,7 +790,7 @@ func _place(window: Control) -> void:
 
 func _process(delta: float) -> void:
 	_banner.life -= delta
-	for list in [_hits, _says, _drops]:
+	for list in [_hits, _says, _drops, _crosses]:
 		for i in range(list.size() - 1, -1, -1):
 			list[i].life -= delta
 			if list[i].life <= 0.0:
@@ -776,9 +847,20 @@ func _draw() -> void:
 	if snapshot.you.pvp:
 		_text(Vector2(mid, 24), "CONTESTED ZONE: other players may attack you", Color("#ff5060"), 15)
 	for hit in _hits:
-		var at := _screen(WorldView.world_pos(hit.tile) + Vector3(0, 0.9, 0))
-		draw_circle(at, 11, Color("#b01818") if hit.dmg > 0 else Color("#2455c8"))
+		var at := _screen(view.ground_at(hit.tile) + Vector3(0, 0.9, 0))
+		var burst := PackedVector2Array()
+		for i in 16:
+			burst.append(at + Vector2.from_angle(TAU * i / 16.0) * (13.0 if i % 2 == 0 else 9.0))
+		draw_colored_polygon(burst, Color("#b01818") if hit.dmg > 0 else Color("#2455c8"))
 		_text(at + Vector2(0, 4), str(hit.dmg), Color.WHITE, 13)
-	if hover_text != "":
-		draw_string_outline(get_theme_default_font(), Vector2(8, 20), hover_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 4, Color.BLACK)
-		draw_string(get_theme_default_font(), Vector2(8, 20), hover_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, GOLD)
+	var x := 8.0
+	var font := get_theme_default_font()
+	for part in hover_parts:
+		draw_string_outline(font, Vector2(x, 20), part[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color.BLACK)
+		draw_string(font, Vector2(x, 20), part[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, part[1])
+		x += font.get_string_size(part[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
+	for cross in _crosses:
+		var r: float = 4.0 + cross.life * 8.0
+		for d in [Vector2(r, r), Vector2(r, -r)]:
+			draw_line(cross.at - d, cross.at + d, Color.BLACK, 4.0)
+			draw_line(cross.at - d, cross.at + d, cross.colour, 2.0)

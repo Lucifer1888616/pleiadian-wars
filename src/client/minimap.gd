@@ -1,67 +1,87 @@
 class_name Minimap
 extends Control
-## Click to walk.
+## The round map: turns with the camera, north marked on the compass. Click to walk.
 
 signal walk_to(tile: Vector2i)
 
 const SCALE := 4.0
-const R := 22  # tiles from the centre to each side
+const RADIUS := 76.0
 
 var view: WorldView
 var centre := Vector2i.ZERO
 var snapshot := {}
+var yaw := 0.0  # degrees, the camera's
 
 func _init() -> void:
-	custom_minimum_size = Vector2(R * 2 * SCALE, R * 2 * SCALE)
-	clip_contents = true
+	custom_minimum_size = Vector2(RADIUS + 6, RADIUS + 6) * 2.0
 
 func _screen(tile: Vector2i) -> Vector2:
-	return size / 2.0 + Vector2(tile - centre) * SCALE
+	return Vector2(tile - centre) * SCALE  # in the rotated frame, around the middle
+
+func tile_at(local: Vector2) -> Vector2i:
+	return centre + Vector2i(((local - size / 2.0).rotated(-deg_to_rad(yaw)) / SCALE).round())
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		walk_to.emit(centre + Vector2i(((event.position - size / 2.0) / SCALE).round()))
+		if event.position.distance_to(size / 2.0) <= RADIUS:
+			walk_to.emit(tile_at(event.position))
+
+func _near(tile: Vector2i, margin: float = 4.0) -> bool:
+	return _screen(tile).length() <= RADIUS - margin
+
+func _dot(tile: Vector2i, color: Color, r: float = 2.5) -> void:
+	if _near(tile):
+		draw_circle(_screen(tile), r + 0.8, Color.BLACK)
+		draw_circle(_screen(tile), r, color)
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color.BLACK)
+	var mid := size / 2.0
+	draw_circle(mid, RADIUS + 5.0, Color("#3a342c"))
+	draw_circle(mid, RADIUS, Color.BLACK)
 	if view == null or view.map == null or snapshot.is_empty():
 		return
 	var map := view.map
 	var half := Vector2(SCALE, SCALE) / 2.0
-	for x in range(centre.x - R, centre.x + R + 1):
-		for y in range(centre.y - R, centre.y + R + 1):
-			if x < 0 or y < 0 or x >= map.size.x or y >= map.size.y:
-				continue
+	var reach := int(RADIUS / SCALE) + 1
+	draw_set_transform(mid, deg_to_rad(yaw))
+	for x in range(centre.x - reach, centre.x + reach + 1):
+		for y in range(centre.y - reach, centre.y + reach + 1):
 			var t := Vector2i(x, y)
-			var c := Color(map.def.ground[0])
+			if x < 0 or y < 0 or x >= map.size.x or y >= map.size.y or not _near(t, 2.0):
+				continue
+			var c := Color(map.def.ground[hash(t) % map.def.ground.size()])
 			if map.water.has(t):
-				c = Color("#3f7fae")
+				c = Color("#3f6fae")
 			elif map.walls.has(t):
-				c = Color("#eeeeee")
+				c = Color("#e8e8e8")
 			elif map.path_tiles.has(t):
 				c = Color(map.def.path)
 			elif map.blocked.has(t):
-				c = c.darkened(0.3)
+				c = c.darkened(0.32)
 			if map.in_pvp(t):
 				c = c.lerp(Color("#c0283a"), 0.5)
-			draw_rect(Rect2(_screen(t) - half, half * 2), c)
+			draw_rect(Rect2(_screen(t) - half, half * 2.0 + Vector2(0.4, 0.4)), c)
 	for s in map.structures:
-		var at: Vector2i = s.pos
-		draw_rect(Rect2(_screen(at) - Vector2(3, 3), Vector2(6, 6)), Color("#2f9a6a") if s.type.ends_with("statue") or s.type == "minhapi_statue" else Color("#7a5a44"))
+		if _near(s.pos):
+			draw_rect(Rect2(_screen(s.pos) - Vector2(4, 4), Vector2(8, 8)), Color("#2f9a6a") if s.type.ends_with("statue") or s.type == "minhapi_statue" else Color("#8a6a4a"))
 	for obj in map.objects:
-		var def: Dictionary = DB.table("objects")[obj.type]
-		draw_rect(Rect2(_screen(obj.pos) - Vector2(3, 3), Vector2(6, 6)), Color(def.color))
-		draw_rect(Rect2(_screen(obj.pos) - Vector2(3, 3), Vector2(6, 6)), Color.BLACK, false)
+		if _near(obj.pos):
+			var def: Dictionary = DB.table("objects")[obj.type]
+			draw_rect(Rect2(_screen(obj.pos) - Vector2(2.5, 2.5), Vector2(5, 5)), Color(def.color))
+			draw_rect(Rect2(_screen(obj.pos) - Vector2(2.5, 2.5), Vector2(5, 5)), Color.BLACK, false)
+	for g in snapshot.ground:
+		_dot(g.pos, Color("#ff3030"), 2.0)
+	for n in snapshot.npcs:
+		_dot(n.pos, Color("#ffff30"))
+	for p in snapshot.players:
+		_dot(p.pos, Color.WHITE)
 	var pile: Dictionary = snapshot.get("pile", {})
 	if not pile.is_empty() and pile.map == map.id:
-		# Held at the edge of the minimap when it is out of range.
-		var at := _screen(pile.pos).clamp(Vector2(5, 5), size - Vector2(5, 5))
+		# Held at the rim when it is out of range.
+		var at: Vector2 = _screen(pile.pos).limit_length(RADIUS - 6.0)
 		for d in [Vector2(4, 4), Vector2(4, -4)]:
 			draw_line(at - d, at + d, Color.BLACK, 4.0)
 			draw_line(at - d, at + d, Color("#ff30ff"), 2.0)
-	for g in snapshot.ground:
-		draw_circle(_screen(g.pos), 2.0, Color("#ff3030"))
-	for n in snapshot.npcs:
-		draw_circle(_screen(n.pos), 2.5, Color("#ffff30"))
-	for p in snapshot.players:
-		draw_circle(_screen(p.pos), 2.5, Color.WHITE)
+	draw_set_transform(Vector2.ZERO)
+	draw_arc(mid, RADIUS + 2.0, 0.0, TAU, 64, Color("#7a6e58"), 4.0, true)
+	draw_arc(mid, RADIUS + 5.0, 0.0, TAU, 64, Color("#14100a"), 1.5, true)

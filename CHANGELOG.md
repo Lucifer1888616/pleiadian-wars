@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7: The 2007 look
+
+- Rolling, blended terrain; generated textures; ground decoration; new trees,
+  rocks, water and characters; animations with tools in hand; hidden roofs.
+- Round turning minimap, compass, orbs, icon tabs, "Choose Option", click
+  crosses and coloured hover text. Protocol 9.
+
 ## 0.6: The Prophet's Road
 
 - A campaign played as Moshe Reed: seven quests, three visions, a hermitage.

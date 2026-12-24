@@ -1359,13 +1359,16 @@ func _complete_trade(t: Dictionary) -> void:
 
 # ----------------------------------------------------------------- snapshots
 
-## "work" while standing at a resource, station or shrine; otherwise "".
+## The skill being practised at a resource, station or shrine; otherwise "".
 func _doing(p: PlayerState) -> String:
 	if p.action.get("kind") == "craft":
-		return "work"
+		return DB.table("recipes")[p.action.station][p.action.index].skill
 	if p.action.get("kind") == "object" and p.steps.is_empty() \
 			and _adjacent(p.pos, maps[p.map_id].objects[p.action.id].pos):
-		return "work"
+		var obj: Dictionary = DB.table("objects")[maps[p.map_id].objects[p.action.id].type]
+		if obj.has("principle"):
+			return "contemplation"
+		return obj.get("skill", "devotion" if obj.model == "prayer" else "work")
 	return ""
 
 ## What one player is allowed to know this tick.

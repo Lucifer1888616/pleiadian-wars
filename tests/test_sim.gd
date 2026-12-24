@@ -581,7 +581,7 @@ func _art() -> void:
 		figure.free()
 	for o in DB.table("objects").values():
 		var node := Models.object(o.model, Color(o.color))
-		check(node.mesh.get_surface_count() == 1, "object model " + o.model)
+		check(node.mesh.get_surface_count() >= 1, "object model " + o.model)
 		node.free()
 	for region in GameAudio.THEMES:
 		check(DB.table("maps").has(region), "theme region " + region)
