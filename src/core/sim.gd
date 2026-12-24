@@ -306,7 +306,21 @@ func tick() -> void:
 	# After everyone has moved, so stepping away on the last tick still works.
 	_resolve_hazards()
 
+## A word on the way into country well above the walker's strength.
+func _warn_of_danger(p: PlayerState) -> void:
+	var map: GameMap = maps[p.map_id]
+	var region := map.area_at(p.pos)
+	if region == p.region:
+		return
+	p.region = region
+	if region == "":
+		return
+	var level := int(map.def.areas[region].get("level", 0))
+	if p.combat_level() < level:
+		p.message("%s is dangerous. Things here are fought by people of combat level %d and more." % [map.def.areas[region].name, level])
+
 func _tick_player(p: PlayerState) -> void:
+	_warn_of_danger(p)
 	p.steps = []
 	p.cooldown = maxi(p.cooldown - 1, 0)
 	p.eat_cooldown = maxi(p.eat_cooldown - 1, 0)

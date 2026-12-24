@@ -1021,6 +1021,12 @@
     10
    ],
    [
+    169,
+    105,
+    3,
+    38
+   ],
+   [
     42,
     43,
     40,
@@ -1103,6 +1109,24 @@
     156,
     3,
     40
+   ],
+   [
+    169,
+    142,
+    3,
+    35
+   ],
+   [
+    171,
+    174,
+    21,
+    3
+   ],
+   [
+    189,
+    153,
+    3,
+    22
    ]
   ],
   "structures": [
@@ -1702,6 +1726,46 @@
     164
    ],
    [
+    "tent",
+    157,
+    151
+   ],
+   [
+    "tent",
+    159,
+    159
+   ],
+   [
+    "last_gate",
+    188,
+    150
+   ],
+   [
+    "ruin_house",
+    152,
+    156
+   ],
+   [
+    "ruin_house",
+    180,
+    182
+   ],
+   [
+    "ruin_house",
+    196,
+    168
+   ],
+   [
+    "obelisk_tall",
+    185,
+    154
+   ],
+   [
+    "obelisk_tall",
+    195,
+    154
+   ],
+   [
     "house",
     111,
     135
@@ -1710,36 +1774,6 @@
     "house",
     115,
     137
-   ],
-   [
-    "fence",
-    144,
-    147
-   ],
-   [
-    "fence",
-    145,
-    147
-   ],
-   [
-    "fence",
-    146,
-    147
-   ],
-   [
-    "fence",
-    147,
-    147
-   ],
-   [
-    "fence",
-    148,
-    147
-   ],
-   [
-    "fence",
-    149,
-    147
    ],
    [
     "fence",
@@ -1788,28 +1822,28 @@
    ],
    [
     "ruin_house",
-    181,
-    164
+    114,
+    188
    ],
    [
     "ruin_house",
-    183,
-    166
+    116,
+    190
    ],
    [
     "ruin_house",
-    199,
-    168
+    107,
+    199
    ],
    [
     "statue_small",
-    104,
-    100
+    102,
+    98
    ],
    [
     "statue_small",
     65,
-    137
+    135
    ],
    [
     "statue_small",
@@ -1818,13 +1852,13 @@
    ],
    [
     "tower",
-    100,
-    139
+    105,
+    142
    ],
    [
     "tower",
-    166,
-    90
+    167,
+    92
    ]
   ],
   "objects": [
@@ -2604,6 +2638,51 @@
     164
    ],
    [
+    "range",
+    163,
+    156
+   ],
+   [
+    "bank",
+    175,
+    151
+   ],
+   [
+    "spring",
+    176,
+    158
+   ],
+   [
+    "prayer_altar",
+    163,
+    150
+   ],
+   [
+    "memory_first",
+    152,
+    189
+   ],
+   [
+    "memory_kept",
+    199,
+    193
+   ],
+   [
+    "memory_last",
+    200,
+    148
+   ],
+   [
+    "mithralite_rock",
+    194,
+    190
+   ],
+   [
+    "mithralite_rock",
+    198,
+    187
+   ],
+   [
     "barley_field",
     121,
     147
@@ -2725,273 +2804,258 @@
    ],
    [
     "oak_tree",
-    144,
-    170
-   ],
-   [
-    "oak_tree",
-    144,
-    188
-   ],
-   [
-    "oak_tree",
-    154,
-    190
-   ],
-   [
-    "oak_tree",
-    159,
-    185
-   ],
-   [
-    "oak_tree",
-    151,
-    174
-   ],
-   [
-    "oak_tree",
-    157,
-    187
-   ],
-   [
-    "oak_tree",
-    140,
-    190
-   ],
-   [
-    "oak_tree",
-    143,
+    104,
     186
    ],
    [
     "oak_tree",
-    144,
+    109,
+    181
+   ],
+   [
+    "oak_tree",
+    101,
+    170
+   ],
+   [
+    "oak_tree",
+    107,
     183
    ],
    [
     "oak_tree",
-    146,
+    106,
+    173
+   ],
+   [
+    "oak_tree",
+    108,
     176
    ],
    [
     "oak_tree",
-    140,
-    178
-   ],
-   [
-    "oak_tree",
-    146,
-    179
-   ],
-   [
-    "yew_tree",
-    26,
-    77
-   ],
-   [
-    "yew_tree",
-    28,
-    80
-   ],
-   [
-    "yew_tree",
-    18,
-    87
-   ],
-   [
-    "yew_tree",
-    23,
-    74
-   ],
-   [
-    "yew_tree",
-    11,
-    81
-   ],
-   [
-    "yew_tree",
-    24,
-    88
-   ],
-   [
-    "yew_tree",
-    26,
-    83
-   ],
-   [
-    "yew_tree",
-    202,
-    134
-   ],
-   [
-    "yew_tree",
-    202,
-    146
-   ],
-   [
-    "yew_tree",
-    186,
-    144
-   ],
-   [
-    "yew_tree",
-    191,
-    149
-   ],
-   [
-    "yew_tree",
-    201,
-    149
-   ],
-   [
-    "yew_tree",
-    189,
-    147
-   ],
-   [
-    "oak_tree",
-    106,
-    72
-   ],
-   [
-    "oak_tree",
-    93,
-    73
-   ],
-   [
-    "oak_tree",
-    106,
-    70
-   ],
-   [
-    "oak_tree",
-    100,
-    75
-   ],
-   [
-    "oak_tree",
-    106,
-    75
-   ],
-   [
-    "oak_tree",
-    106,
-    62
-   ],
-   [
-    "oak_tree",
-    97,
-    72
+    103,
+    170
    ],
    [
     "oak_tree",
     104,
-    66
-   ],
-   [
-    "oak_tree",
-    178,
-    187
-   ],
-   [
-    "oak_tree",
-    189,
-    182
-   ],
-   [
-    "oak_tree",
-    182,
-    189
-   ],
-   [
-    "oak_tree",
-    179,
     184
    ],
    [
     "oak_tree",
-    196,
-    191
+    106,
+    179
    ],
    [
     "oak_tree",
-    180,
-    188
+    106,
+    170
    ],
    [
     "oak_tree",
-    180,
-    194
-   ],
-   [
-    "oak_tree",
-    183,
-    183
-   ],
-   [
-    "oak_tree",
-    188,
-    195
-   ],
-   [
-    "oak_tree",
-    192,
-    192
-   ],
-   [
-    "game_trail",
-    33,
-    108
-   ],
-   [
-    "game_trail",
-    20,
-    106
-   ],
-   [
-    "game_trail",
-    25,
-    102
-   ],
-   [
-    "game_trail",
-    22,
-    107
-   ],
-   [
-    "game_trail",
-    168,
-    176
-   ],
-   [
-    "game_trail",
-    175,
-    173
-   ],
-   [
-    "game_trail",
-    168,
+    107,
     181
    ],
    [
-    "game_trail",
-    167,
-    178
+    "oak_tree",
+    107,
+    166
    ],
    [
-    "bronze_rock",
+    "yew_tree",
+    12,
+    84
+   ],
+   [
+    "yew_tree",
+    26,
+    89
+   ],
+   [
+    "yew_tree",
+    26,
+    76
+   ],
+   [
+    "yew_tree",
+    18,
+    84
+   ],
+   [
+    "yew_tree",
+    26,
+    87
+   ],
+   [
+    "yew_tree",
+    17,
+    86
+   ],
+   [
+    "yew_tree",
+    16,
+    84
+   ],
+   [
+    "yew_tree",
+    200,
+    140
+   ],
+   [
+    "yew_tree",
+    199,
+    132
+   ],
+   [
+    "yew_tree",
+    196,
+    132
+   ],
+   [
+    "yew_tree",
+    197,
+    130
+   ],
+   [
+    "yew_tree",
+    205,
+    139
+   ],
+   [
+    "yew_tree",
+    202,
+    132
+   ],
+   [
+    "oak_tree",
+    103,
+    64
+   ],
+   [
+    "oak_tree",
+    102,
+    60
+   ],
+   [
+    "oak_tree",
+    107,
+    72
+   ],
+   [
+    "oak_tree",
+    90,
+    76
+   ],
+   [
+    "oak_tree",
+    92,
+    75
+   ],
+   [
+    "oak_tree",
+    104,
+    56
+   ],
+   [
+    "oak_tree",
+    100,
+    73
+   ],
+   [
+    "oak_tree",
     91,
     72
    ],
    [
-    "bronze_rock",
-    93,
-    71
+    "oak_tree",
+    114,
+    195
    ],
    [
-    "bronze_rock",
-    97,
-    76
+    "oak_tree",
+    110,
+    192
+   ],
+   [
+    "oak_tree",
+    103,
+    200
+   ],
+   [
+    "oak_tree",
+    102,
+    197
+   ],
+   [
+    "oak_tree",
+    110,
+    201
+   ],
+   [
+    "oak_tree",
+    101,
+    200
+   ],
+   [
+    "oak_tree",
+    107,
+    201
+   ],
+   [
+    "oak_tree",
+    111,
+    198
+   ],
+   [
+    "oak_tree",
+    110,
+    195
+   ],
+   [
+    "oak_tree",
+    104,
+    192
+   ],
+   [
+    "game_trail",
+    35,
+    117
+   ],
+   [
+    "game_trail",
+    21,
+    113
+   ],
+   [
+    "game_trail",
+    27,
+    116
+   ],
+   [
+    "game_trail",
+    21,
+    110
+   ],
+   [
+    "game_trail",
+    107,
+    162
+   ],
+   [
+    "game_trail",
+    119,
+    174
+   ],
+   [
+    "game_trail",
+    119,
+    165
+   ],
+   [
+    "game_trail",
+    119,
+    177
    ],
    [
     "bronze_rock",
@@ -2999,9 +3063,19 @@
     75
    ],
    [
-    "iron_rock",
-    10,
-    66
+    "bronze_rock",
+    85,
+    75
+   ],
+   [
+    "bronze_rock",
+    83,
+    75
+   ],
+   [
+    "bronze_rock",
+    86,
+    72
    ],
    [
     "iron_rock",
@@ -3010,68 +3084,73 @@
    ],
    [
     "iron_rock",
-    18,
-    70
+    13,
+    60
    ],
    [
     "iron_rock",
-    15,
-    61
+    13,
+    68
    ],
    [
     "iron_rock",
-    11,
-    62
+    21,
+    66
    ],
    [
     "iron_rock",
-    14,
-    65
+    8,
+    69
+   ],
+   [
+    "iron_rock",
+    10,
+    64
    ],
    [
     "steel_rock",
-    202,
-    114
+    200,
+    113
    ],
    [
     "steel_rock",
-    199,
+    207,
     105
    ],
    [
     "steel_rock",
-    201,
+    207,
+    112
+   ],
+   [
+    "steel_rock",
+    195,
     110
    ],
    [
     "steel_rock",
-    203,
-    109
-   ],
-   [
-    "steel_rock",
-    192,
-    114
-   ],
-   [
-    "silversteel_rock",
-    199,
-    6
+    206,
+    118
    ],
    [
     "silversteel_rock",
     200,
-    9
+    17
+   ],
+   [
+    "silversteel_rock",
+    194,
+    19
    ],
    [
     "silversteel_rock",
     201,
-    15
+    8
    ],
    [
     "silversteel_rock",
-    196,
-    8
+    197,
+    6
    ],
    [
     "trout_water",
@@ -3135,13 +3214,13 @@
    ],
    [
     "locked_coffer",
-    193,
-    171
+    115,
+    197
    ],
    [
     "locked_coffer",
-    193,
-    165
+    103,
+    188
    ]
   ],
   "npcs": [
@@ -3491,6 +3570,101 @@
     158
    ],
    [
+    "tzira",
+    165,
+    153
+   ],
+   [
+    "pale_wraith",
+    156,
+    170
+   ],
+   [
+    "pale_wraith",
+    160,
+    176
+   ],
+   [
+    "pale_wraith",
+    153,
+    180
+   ],
+   [
+    "pale_wraith",
+    162,
+    172
+   ],
+   [
+    "pale_wraith",
+    157,
+    165
+   ],
+   [
+    "pale_wraith",
+    151,
+    173
+   ],
+   [
+    "pale_wraith",
+    161,
+    183
+   ],
+   [
+    "rime_troll",
+    170,
+    186
+   ],
+   [
+    "rime_troll",
+    178,
+    191
+   ],
+   [
+    "rime_troll",
+    162,
+    193
+   ],
+   [
+    "rime_troll",
+    184,
+    195
+   ],
+   [
+    "rime_troll",
+    173,
+    197
+   ],
+   [
+    "architect_sentinel",
+    185,
+    167
+   ],
+   [
+    "architect_sentinel",
+    196,
+    162
+   ],
+   [
+    "architect_sentinel",
+    193,
+    182
+   ],
+   [
+    "architect_sentinel",
+    199,
+    176
+   ],
+   [
+    "architect_sentinel",
+    183,
+    161
+   ],
+   [
+    "gate_warden",
+    190,
+    155
+   ],
+   [
     "cow",
     101,
     121
@@ -3612,158 +3786,158 @@
    ],
    [
     "goblin",
-    156,
-    151
+    138,
+    193
    ],
    [
     "goblin",
-    152,
-    149
+    128,
+    181
    ],
    [
     "goblin",
-    156,
-    140
+    117,
+    174
    ],
    [
     "goblin",
-    169,
-    149
+    116,
+    172
    ],
    [
     "goblin",
-    146,
-    148
+    136,
+    193
    ],
    [
     "goblin",
-    163,
-    152
+    124,
+    183
    ],
    [
     "goblin",
-    160,
-    160
+    118,
+    191
    ],
    [
     "goblin",
-    146,
-    150
+    128,
+    186
    ],
    [
     "dire_wolf",
-    20,
-    120
-   ],
-   [
-    "dire_wolf",
-    29,
+    31,
     113
    ],
    [
     "dire_wolf",
-    13,
+    29,
     111
    ],
    [
     "dire_wolf",
-    18,
-    112
-   ],
-   [
-    "dire_wolf",
     11,
-    128
+    118
    ],
    [
     "dire_wolf",
     15,
+    109
+   ],
+   [
+    "dire_wolf",
+    18,
+    118
+   ],
+   [
+    "dire_wolf",
+    10,
     112
    ],
    [
     "goblin",
-    18,
-    153
-   ],
-   [
-    "goblin",
-    22,
-    152
-   ],
-   [
-    "goblin",
-    18,
-    157
-   ],
-   [
-    "goblin",
-    30,
-    158
-   ],
-   [
-    "goblin",
-    29,
+    25,
     150
    ],
    [
     "goblin",
-    16,
-    148
+    31,
+    150
+   ],
+   [
+    "goblin",
+    21,
+    141
+   ],
+   [
+    "goblin",
+    23,
+    146
+   ],
+   [
+    "goblin",
+    25,
+    145
+   ],
+   [
+    "goblin",
+    14,
+    150
    ],
    [
     "cultist_scout",
-    199,
+    198,
     36
    ],
    [
     "cultist_scout",
-    194,
-    34
+    201,
+    42
    ],
    [
     "cultist_scout",
-    206,
-    36
+    202,
+    54
    ],
    [
     "cultist_scout",
-    194,
-    36
-   ],
-   [
-    "cultist_scout",
-    205,
+    192,
     41
+   ],
+   [
+    "cultist_scout",
+    202,
+    34
    ],
    [
     "scarab",
     118,
-    192
+    188
    ],
    [
     "scarab",
-    119,
-    198
+    128,
+    202
+   ],
+   [
+    "scarab",
+    117,
+    196
    ],
    [
     "scarab",
     116,
-    194
+    193
    ],
    [
     "scarab",
-    133,
-    197
+    125,
+    204
    ],
    [
     "scarab",
-    124,
-    203
-   ],
-   [
-    "scarab",
-    120,
-    185
+    123,
+    186
    ]
   ],
   "pvp": [
@@ -3805,7 +3979,8 @@
     "sky": "#a8bcd8",
     "prop": "pine",
     "prop_color": "#2a5a48",
-    "scatter": 190
+    "scatter": 190,
+    "level": 0
    },
    "ironvale": {
     "name": "Ironvale under Siege",
@@ -3831,7 +4006,8 @@
     "sky": "#8a98a8",
     "prop": "pine",
     "prop_color": "#2a4a3a",
-    "scatter": 45
+    "scatter": 45,
+    "level": 22
    },
    "marches": {
     "name": "The Obsidian Marches",
@@ -3857,7 +4033,8 @@
     "sky": "#3a1c24",
     "prop": "dead_tree",
     "prop_color": "#3a2a2e",
-    "scatter": 190
+    "scatter": 190,
+    "level": 20
    },
    "sanctuary": {
     "name": "The Emerald Sanctuary",
@@ -3883,7 +4060,8 @@
     "sky": "#bfe6dc",
     "prop": "oak",
     "prop_color": "#3f9a55",
-    "scatter": 80
+    "scatter": 80,
+    "level": 0
    },
    "greenriver": {
     "name": "Greenriver Village",
@@ -3909,7 +4087,8 @@
     "sky": "#9cc4e8",
     "prop": "pine",
     "prop_color": "#2f6a3c",
-    "scatter": 150
+    "scatter": 150,
+    "level": 0
    },
    "hermitage": {
     "name": "The Hermitage above Greenriver",
@@ -3935,7 +4114,8 @@
     "sky": "#b8c8e0",
     "prop": "pine",
     "prop_color": "#38603e",
-    "scatter": 60
+    "scatter": 60,
+    "level": 0
    },
    "nefershal": {
     "name": "Kingdom of Nefershal",
@@ -3961,7 +4141,35 @@
     "sky": "#f0d8a8",
     "prop": "palm",
     "prop_color": "#3f8a3a",
-    "scatter": 90
+    "scatter": 90,
+    "level": 0
+   },
+   "pale": {
+    "name": "The Pale Wilderness",
+    "at": [
+     146,
+     142
+    ],
+    "size": [
+     60,
+     60
+    ],
+    "spawn": [
+     170,
+     146
+    ],
+    "ground": [
+     "#c6ccd6",
+     "#bac2ce",
+     "#d2d8e0"
+    ],
+    "path": "#8e94a2",
+    "edge": "#6e7888",
+    "sky": "#c2cad8",
+    "prop": "snow_pine",
+    "prop_color": "#44646a",
+    "scatter": 120,
+    "level": 34
    }
   },
   "spawn": [

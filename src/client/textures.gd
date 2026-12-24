@@ -7,7 +7,7 @@ extends RefCounted
 const SIZE := 64
 ## World units covered by one repeat.
 const SPAN := {"grain": 0.75, "grass": 2.0, "dirt": 2.0, "cobble": 2.0, "sand": 2.0, "water": 3.0, "brick": 1.6,
-	"plank": 1.0, "roof": 1.2, "leaf": 1.1, "cloth": 0.6, "skin": 0.5, "metal": 0.8, "rock": 1.4}
+	"plank": 1.0, "roof": 1.2, "leaf": 1.1, "cloth": 0.6, "skin": 0.5, "snow": 2.0, "metal": 0.8, "rock": 1.4}
 
 static var _materials := {}
 
@@ -131,6 +131,11 @@ static func image(kind: String) -> Image:
 				for d in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1), Vector2i(1, 1)]:
 					put.call(x + d.x, y + d.y, tone)
 				put.call(x + 1, y + 2, 0.6)
+		"snow":
+			# soft drifts with the odd bright fleck
+			for y in SIZE:
+				for x in SIZE:
+					mul.call(x, y, 1.12 if rng.randf() < 0.015 else rng.randf_range(0.955, 1.02))
 		"skin":
 			# barely there, so faces stay clean
 			for y in SIZE:

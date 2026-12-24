@@ -635,6 +635,218 @@
    ]
   }
  },
+ "pale_wraith": {
+  "name": "Unremembered wraith",
+  "look": "wraith",
+  "level": 32,
+  "hp": 44,
+  "attack": 27,
+  "defence": 18,
+  "max_hit": 5,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 40,
+    "max": 110
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.6,
+    "min": 10,
+    "max": 30
+   },
+   {
+    "item": "healing_draught",
+    "chance": 0.25,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 40,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#dbe4ee",
+   "cloth": "#8c9ab0"
+  },
+  "weak": "slash"
+ },
+ "rime_troll": {
+  "name": "Rime troll",
+  "look": "troll",
+  "level": 38,
+  "hp": 74,
+  "attack": 29,
+  "defence": 22,
+  "max_hit": 6,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 60,
+    "max": 160
+   },
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "mithralite_bar",
+    "chance": 0.08,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 45,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#93a8b8",
+   "cloth": "#4c4a52"
+  },
+  "weak": "stab",
+  "scale": 1.15
+ },
+ "architect_sentinel": {
+  "name": "Architect sentinel",
+  "look": "sentinel",
+  "level": 40,
+  "hp": 66,
+  "attack": 31,
+  "defence": 28,
+  "max_hit": 6,
+  "style": "archery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 60,
+    "max": 180
+   },
+   {
+    "item": "resonance_crystal",
+    "chance": 0.5,
+    "min": 1,
+    "max": 3
+   },
+   {
+    "item": "arrows",
+    "chance": 0.6,
+    "min": 15,
+    "max": 40
+   },
+   {
+    "item": "mantid_chitin_head",
+    "chance": 0.04,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "mantid_chitin_legs",
+    "chance": 0.04,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "mantid_chitin_body",
+    "chance": 0.025,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 50,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#cfd8b0",
+   "cloth": "#6fae8a"
+  },
+  "weak": "crush"
+ },
+ "gate_warden": {
+  "name": "The Warden of the Last Gate",
+  "look": "sentinel",
+  "level": 46,
+  "hp": 160,
+  "attack": 31,
+  "defence": 25,
+  "max_hit": 6,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 800,
+    "max": 1400
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 1,
+    "min": 3,
+    "max": 5
+   },
+   {
+    "item": "mantid_chitin_head",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "mantid_chitin_legs",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 4,
+  "respawn": 150,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#e8ecd8",
+   "cloth": "#3f8a9a"
+  },
+  "scale": 1.75,
+  "boss": true,
+  "weak": "crush",
+  "slam": {
+   "every": 11,
+   "delay": 3,
+   "damage": 9
+  },
+  "wards": {
+   "every": 16,
+   "styles": [
+    "sorcery",
+    "melee",
+    "archery"
+   ]
+  }
+ },
  "cow": {
   "name": "Cow",
   "look": "cow",
@@ -1181,5 +1393,22 @@
   "wander": 0,
   "level": 0,
   "hp": 1
+ },
+ "tzira": {
+  "name": "Tz'ira, the Architect who stayed",
+  "look": "mantid",
+  "hostile": false,
+  "colors": {
+   "skin": "#c8d0a0",
+   "cloth": "#5a7080",
+   "hair": "#4a3426",
+   "eyes": "#9fd8ff"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "trim": "#cfd8e8",
+  "robe": true
  }
 }

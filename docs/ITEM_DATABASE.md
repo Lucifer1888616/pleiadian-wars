@@ -4,9 +4,9 @@
 
 | Item | Slot | Numbers | Requires | How to get it |
 | --- | --- | --- | --- | --- |
-| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Scribe's Doubt; starting kit |
-| Ash arrows |  |  |  | made (fletching 3); made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; sold: Tilda's stall; sold: Open Current stores |
-| Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; sold: Tilda's stall; sold: Library stores; sold: Open Current stores |
+| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by Architect sentinel; dropped by The Warden of the Last Gate; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Warden of the Last Gate; quest: The Scribe's Doubt; starting kit |
+| Ash arrows |  |  |  | made (fletching 3); made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; dropped by Architect sentinel; sold: Tilda's stall; sold: Open Current stores |
+| Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; dropped by Unremembered wraith; sold: Tilda's stall; sold: Library stores; sold: Open Current stores |
 | Bronze pickaxe |  |  |  | sold: Tilda's stall; starting kit |
 | Bronze hatchet |  |  |  | sold: Tilda's stall; starting kit |
 | Fishing net |  |  |  | sold: Tilda's stall; starting kit |
@@ -95,7 +95,7 @@
 | Silversteel sabatons | feet | defence 6 | Defense 30 | made (smithing 30) |
 | Silversteel shield | shield | defence 19 | Defense 30 | made (smithing 30) |
 | Mithralite ore |  |  |  | gathered from mithralite vein |
-| Mithralite bar |  |  |  | made (smithing 40) |
+| Mithralite bar |  |  |  | made (smithing 40); dropped by Rime troll |
 | Mithralite dagger | weapon | power 15, accuracy 26, speed 3 | Attack 40 | made (smithing 40) |
 | Mithralite shortsword | weapon | power 20, accuracy 29, speed 4 | Attack 40 | made (smithing 40) |
 | Mithralite longsword | weapon | power 26, accuracy 29, speed 4 | Attack 40 | made (smithing 40) |
@@ -274,9 +274,9 @@
 | Obsidian Legion helm | head | defence 12 | Defense 25 | dropped by Obsidian cultist; dropped by Legion archer |
 | Obsidian Legion cuirass | body | defence 26 | Defense 25 | dropped by Corrupted knight |
 | Obsidian Legion greaves | legs | defence 18 | Defense 25 | dropped by Obsidian legionary |
-| Mantid Chitin helm | head | defence 16 | Defense 40 | **not yet obtainable** |
-| Mantid Chitin cuirass | body | defence 35 | Defense 40 | **not yet obtainable** |
-| Mantid Chitin greaves | legs | defence 24 | Defense 40 | **not yet obtainable** |
+| Mantid Chitin helm | head | defence 16 | Defense 40 | dropped by Architect sentinel; dropped by The Warden of the Last Gate; quest: The Warden of the Last Gate |
+| Mantid Chitin cuirass | body | defence 35 | Defense 40 | dropped by Architect sentinel; quest: What the Machines Remember |
+| Mantid Chitin greaves | legs | defence 24 | Defense 40 | dropped by Architect sentinel; dropped by The Warden of the Last Gate; quest: The Warden of the Last Gate |
 | Saturnian Clockwork helm | head | defence 24 | Defense 65 | **not yet obtainable** |
 | Saturnian Clockwork cuirass | body | defence 53 | Defense 65 | **not yet obtainable** |
 | Saturnian Clockwork greaves | legs | defence 36 | Defense 65 | **not yet obtainable** |
@@ -334,21 +334,21 @@
 | Raw river trout |  |  |  | gathered from river pool |
 | Cooked river trout |  | heal 7 |  | made (cooking 1); dropped by Siege raider |
 | Raw sturgeon |  |  |  | gathered from deep river pool |
-| Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; sold: Open Current stores |
+| Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by The Warden of the Last Gate; sold: Open Current stores; quest: The Road Into White |
 | Charred remains |  |  |  | **not yet obtainable** |
 | Barley bread |  | heal 4 |  | made (cooking 1); sold: Tilda's stall; quest: What Was Seen; starting kit |
 | Barley |  |  |  | gathered from barley |
 | Rivermint |  |  |  | gathered from rivermint |
-| Healing draught |  | heal 12 |  | made (alchemy 1); dropped by Priest of the Cube; sold: Library stores; sold: Open Current stores |
+| Healing draught |  | heal 12 |  | made (alchemy 1); dropped by Priest of the Cube; dropped by Unremembered wraith; sold: Library stores; sold: Open Current stores |
 | Deer hide |  |  |  | gathered from game trail; dropped by Dire wolf; dropped by Cow |
 | Raw venison |  |  |  | gathered from game trail; dropped by Dire wolf |
 | Roast venison |  | heal 9 |  | made (cooking 10) |
 | Flax |  |  |  | gathered from flax |
 | Linen |  |  |  | made (tailoring 1) |
 | Old relic |  |  |  | gathered from buried stones; dropped by Giant scarab |
-| Resonance crystal |  |  |  | gathered from resonance crystal; dropped by Giant scarab |
+| Resonance crystal |  |  |  | gathered from resonance crystal; dropped by Giant scarab; dropped by Architect sentinel |
 | Glyph rubbing |  |  |  | made (construction 1); gathered from carved inscription |
-| Old bones |  |  |  | dropped by Goblin; dropped by Dire wolf; dropped by Restless skeleton; dropped by Cow; dropped by Sheep; dropped by Chicken |
+| Old bones |  |  |  | dropped by Goblin; dropped by Dire wolf; dropped by Restless skeleton; dropped by Rime troll; dropped by Cow; dropped by Sheep; dropped by Chicken |
 | Lamp of Wisdom | neck | accuracy 5, defence 3 |  | quest: The Arm of Wisdom: The Lamp |
 | Mantle of Sovereignty | cape | defence 7 |  | quest: The Arm of Sovereignty: The Mantle |
 | Hands of Compassion | hands | defence 6 |  | quest: The Arm of Compassion: The Open Hand |

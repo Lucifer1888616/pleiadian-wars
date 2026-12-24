@@ -7,7 +7,7 @@ const GIVE_UP := 200000  # ticks, about 33 hours of play
 const FOOD := "cooked_trout"
 const STORY := ["stranger", "broken_shrine", "seven_armed", "summons", "journey", "pilgrimage", "unsayable",
 	"emerald_king", "sapphire_throne", "watch_oath", "covenant", "prison", "gods_born", "beneath_abbey", "arm_wisdom", "arm_sovereignty", "arm_compassion", "arm_discernment", "arm_courage",
-	"arm_regeneration", "arm_liberation", "black_banner", "captives", "six_faces", "ironvale", "high_priest"]
+	"arm_regeneration", "arm_liberation", "black_banner", "captives", "six_faces", "ironvale", "high_priest", "pale_road", "pale_memory", "pale_warden"]
 
 const REED := ["r_doubt", "r_interpret", "r_flood", "r_prince", "r_student", "r_shrines", "r_covenant"]
 
@@ -27,7 +27,7 @@ func _init() -> void:
 		goal = step
 		var from := sim.tick_count
 		var died := deaths.size()
-		if step.begins_with("arm_") or step.begins_with("r_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
+		if step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
 			arm(step)
 		else:
 			call(step)
@@ -248,11 +248,15 @@ func kill(type: String, count: Callable) -> void:
 			danger.append_array(h.tiles)
 		if p.pos in danger and p.action.get("kind", "") != "tile":
 			var best := p.pos
+			var lair := p.pos
+			for n in sim.npcs.values():
+				if n.type == type and n.map == p.map_id:
+					lair = n.home
 			for x in range(-3, 4):
 				for y in range(-3, 4):
 					var t := p.pos + Vector2i(x, y)
 					# nearest safe tile, preferring ones back toward the lair
-					var score := func(q: Vector2i) -> int: return Sim._distance(q, p.pos) * 10 + Sim._distance(q, Vector2i(22, 7))
+					var score := func(q: Vector2i) -> int: return Sim._distance(q, p.pos) * 10 + Sim._distance(q, lair)
 					if sim.maps[p.map_id].walkable(t) and not t in danger and (best == p.pos or score.call(t) < score.call(best)):
 						best = t
 			sim.command(1, {"t": "walk", "x": best.x, "y": best.y})

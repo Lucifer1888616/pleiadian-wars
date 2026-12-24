@@ -14,6 +14,7 @@ const THEMES := {
 	"nefershal": [52, [0, 1, 4, 7, 8], 0.52, 41],   # river kingdom: Kemetic-leaning mode
 	"abbey": [43, [0, 1, 5, 7, 8], 0.72, 53],       # dungeon
 	"marches": [47, [0, 1, 3, 6, 7], 0.5, 79],     # the black banner: tense
+	"pale": [52, [0, 2, 3, 7, 8], 0.64, 107],      # snow and old engines: sparse
 	"ironvale": [50, [0, 2, 3, 5, 7], 0.3, 83],    # siege: quick and low
 	"cube_temple": [40, [0, 1, 4, 6, 8], 0.85, 89],
 	"hermitage": [59, [0, 2, 4, 7, 9], 0.74, 97],  # high and quiet

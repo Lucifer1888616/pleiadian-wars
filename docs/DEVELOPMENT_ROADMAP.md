@@ -9,10 +9,10 @@
 | 3 Emerald Sanctuary and the three principal characters | Done |
 | 4 Greenriver, Aurelheim, Nefershal | Started: compact regions on one walkable continent |
 | 5 Equipment, combat, gathering, crafting, devotion | Working; content above the early tiers is thin |
-| 6 Opening story and factions | Acts I to III, 5 of 13 factions |
-| 7 Marches, Pale Wilderness, Saturnian Depths | Marches built; the other two not started |
+| 6 Opening story and factions | Acts I to III and the start of IV, 5 of 13 factions |
+| 7 Marches, Pale Wilderness, Saturnian Depths | Marches and Pale Wilderness built; Saturnian Depths not started |
 | 8 Multiplayer and security | Core works; social features not started |
-| 9 Endgame, bosses, dimensional travel | 3 of 11 bosses, plus a siege captain |
+| 9 Endgame, bosses, dimensional travel | 4 of 11 bosses, plus a siege captain |
 | 10 Optimise and polish | Ongoing |
 
 ## The first vertical slice
@@ -20,7 +20,7 @@
 All requested parts exist and are covered by tests or the scripted playthrough:
 character creation, Greenriver, the Sanctuary, Reed, both kings, the statue,
 inventory and equipment, visible armour, combat, mining, woodcutting, fishing,
-smithing, merchant and bank, twenty-six connected quests, plus seven in the Prophet's campaign, a small dungeon, a boss, save
+smithing, merchant and bank, twenty-nine connected quests, plus seven in the Prophet's campaign, a small dungeon, a boss, save
 and load.
 
 ## Missing from the brief
@@ -29,7 +29,7 @@ and load.
   commanders, personal storylines and faction progression beyond shop unlocks.
 - Longer questlines for the seven arms: each is one short quest today.
 - A longer Prophet's Road: it is seven quests. Visions are few.
-- Acts IV–VIII. In Act III, *The Six Faces of Dominion* is six monuments, not the
+- The rest of Act IV, and Acts V–VIII. In Act III, *The Six Faces of Dominion* is six monuments, not the
   six Guardians as bosses.
 - Species-specific animations and backgrounds.
 - Monsters: trolls, giants, spirits, corrupted knights, serpents, crocodilians,
@@ -41,7 +41,7 @@ and load.
 
 ## Items you cannot yet obtain
 
-See `ITEM_DATABASE.md`: Radiant Path, Mantid Chitin, Saturnian
+See `ITEM_DATABASE.md`: Radiant Path,  Saturnian
 and Sevenfold Divine sets, and most legendary weapons.
 
 ## Suggested next steps

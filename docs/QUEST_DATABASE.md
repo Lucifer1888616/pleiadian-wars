@@ -207,6 +207,30 @@
 - Step 2: Decide what to do with the splinter of the Cube.
 - Reward: Attack 8000 xp; Defense 8000 xp; Vitality 6000 xp; Sorcery 4000 xp; Bow of the Seven Stars x1; Cape of the Open March x1; Covenant of Min-Hapi +200
 
+## The Road Into White
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Obsidian High Priest
+- Step 1: Follow the road south-east into the Pale Wilderness and find the one who is waiting.
+- Step 2: Lay 5 unremembered wraiths to rest in the western snow.
+- Reward: Sorcery 6000 xp; Defense 5000 xp; Contemplation 2500 xp; Cooked sturgeon x4; Covenant of Min-Hapi +60
+
+## What the Machines Remember
+
+- Given by: Tz'ira, the Architect who stayed
+- After: The Road Into White
+- Step 1: Listen to the three memory stones: south-west, south-east and north-east.
+- Step 2: Break 4 Architect sentinels east of the road.
+- Reward: Attack 7000 xp; Strength 7000 xp; Dimensional Studies 3000 xp; Mantid Chitin cuirass x1; Open Current Brotherhood +60; Covenant of Min-Hapi +60
+
+## The Warden of the Last Gate
+
+- Given by: Tz'ira, the Architect who stayed
+- After: What the Machines Remember
+- Step 1: Defeat the Warden of the Last Gate.
+- Step 2: Decide what becomes of the Last Gate.
+- Reward: Attack 10000 xp; Defense 10000 xp; Vitality 8000 xp; Devotion 4000 xp; Mantid Chitin helm x1; Mantid Chitin greaves x1; Copper coin x3000; Covenant of Min-Hapi +200
+
 ## The Scribe's Doubt
 
 - Given by: Hathra, an old keeper

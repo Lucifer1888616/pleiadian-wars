@@ -760,6 +760,33 @@
   ],
   "require": {}
  },
+ "memory_first": {
+  "name": "First memory stone",
+  "model": "obelisk",
+  "color": "#9fd8ff",
+  "action": "Listen to",
+  "kind": "station",
+  "task": true,
+  "done": "Frost runs off the first stone. Something in it is still counting."
+ },
+ "memory_kept": {
+  "name": "Kept memory stone",
+  "model": "obelisk",
+  "color": "#9fd8ff",
+  "action": "Listen to",
+  "kind": "station",
+  "task": true,
+  "done": "Frost runs off the kept stone. Something in it is still counting."
+ },
+ "memory_last": {
+  "name": "Last memory stone",
+  "model": "obelisk",
+  "color": "#9fd8ff",
+  "action": "Listen to",
+  "kind": "station",
+  "task": true,
+  "done": "Frost runs off the last stone. Something in it is still counting."
+ },
  "seer_stone": {
   "name": "Standing stone",
   "model": "obelisk",

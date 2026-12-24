@@ -1309,6 +1309,165 @@
   },
   "campaign": "main"
  },
+ "pale_road": {
+  "name": "The Road Into White",
+  "giver": "moshe_reed",
+  "requires": "high_priest",
+  "offer": "The splinter is dealt with, and still I dream of snow. South-east, past Greenriver, someone is waiting who says they helped to build the sky. I would not go alone on my account. Go on yours.",
+  "accept": "I'll go and look.",
+  "stages": [
+   {
+    "journal": "Follow the road south-east into the Pale Wilderness and find the one who is waiting.",
+    "to": "tzira",
+    "done": "You see a mantid and you think of engines. Good. I set stones in your sky. I will not ask you to forgive it. I ask you to thin what walks here.",
+    "reply": "What walks here?",
+    "working": "You see a mantid and you think of engines. Good. I set stones in your sky. I will not ask you to forgive it. I ask you to thin what walks here.",
+    "give": {}
+   },
+   {
+    "journal": "Lay 5 unremembered wraiths to rest in the western snow.",
+    "kill": {
+     "npc": "pale_wraith",
+     "count": 5
+    },
+    "to": "tzira",
+    "working": "West of the camp. A blade passes through less of them than you would think, and enough.",
+    "done": "They were records once, of people who lived here. Nobody has read them in a long age. Now they are quiet.",
+    "reply": "Were they people?"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "sorcery": 6000,
+    "defense": 5000,
+    "contemplation": 2500
+   },
+   "items": {
+    "cooked_sturgeon": 4
+   },
+   "rep": {
+    "covenant": 60
+   }
+  },
+  "campaign": "main"
+ },
+ "pale_memory": {
+  "name": "What the Machines Remember",
+  "giver": "tzira",
+  "requires": "pale_road",
+  "offer": "Three stones hold what this place was told to remember. Listen to each. Then break the sentinels that still enforce it.",
+  "accept": "I'll listen first.",
+  "stages": [
+   {
+    "journal": "Listen to the three memory stones: south-west, south-east and north-east.",
+    "visit": [
+     "memory_first",
+     "memory_kept",
+     "memory_last"
+    ],
+    "to": "tzira",
+    "working": "They stand far apart. That was deliberate; no one was meant to hear all three.",
+    "done": "You heard it. A harvest schedule, and between the lines, lullabies someone added.",
+    "reply": "Who added them?"
+   },
+   {
+    "journal": "Break 4 Architect sentinels east of the road.",
+    "kill": {
+     "npc": "architect_sentinel",
+     "count": 4
+    },
+    "to": "tzira",
+    "working": "Strike to crush. Their shells turn an edge.",
+    "done": "I do not know who added them. One of us. That is the worst and the best thing I can tell you.",
+    "reply": "It matters that they did."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 7000,
+    "strength": 7000,
+    "dimensional_studies": 3000
+   },
+   "items": {
+    "mantid_chitin_body": 1
+   },
+   "rep": {
+    "open_current": 60,
+    "covenant": 60
+   }
+  },
+  "campaign": "main"
+ },
+ "pale_warden": {
+  "name": "The Warden of the Last Gate",
+  "giver": "tzira",
+  "requires": "pale_memory",
+  "offer": "At the head of the eastern road stands a gate, and a warden that has never been told to stop. It wards against one manner of fighting, then another. When the ground lights, leave it.",
+  "accept": "I'll tell it to stop.",
+  "stages": [
+   {
+    "journal": "Defeat the Warden of the Last Gate.",
+    "kill": {
+     "npc": "gate_warden",
+     "count": 1
+    },
+    "to": "tzira",
+    "working": "North of the eastern road. Carry food, and a second way of fighting.",
+    "done": "It is still. The gate has no keeper now. You and I must say what it is.",
+    "reply": "Show me."
+   },
+   {
+    "journal": "Decide what becomes of the Last Gate.",
+    "to": "tzira",
+    "done": "Beyond it is the place the engines are. Open, shut, or watched?",
+    "working": "Beyond it is the place the engines are. Open, shut, or watched?",
+    "choices": [
+     {
+      "reply": "Shut it. What is past it can wait for wiser hands.",
+      "value": "shut",
+      "answer": "I will shut it, and not pretend that shutting is the same as ending.",
+      "rep": {
+       "covenant": 60
+      }
+     },
+     {
+      "reply": "Leave it open. People should know their own sky.",
+      "value": "open",
+      "answer": "Then they will learn it, and some will wish they had not. Let it be their wish.",
+      "rep": {
+       "open_current": 60
+      }
+     },
+     {
+      "reply": "Set a watch on it from both crowns.",
+      "value": "watch",
+      "answer": "Two crowns at a door. They will quarrel there. Quarrelling is better than not knowing.",
+      "rep": {
+       "emerald_crown": 40,
+       "sapphire_crown": 40
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 10000,
+    "defense": 10000,
+    "vitality": 8000,
+    "devotion": 4000
+   },
+   "items": {
+    "mantid_chitin_head": 1,
+    "mantid_chitin_legs": 1,
+    "copper_coin": 3000
+   },
+   "rep": {
+    "covenant": 200
+   }
+  },
+  "campaign": "main"
+ },
  "r_doubt": {
   "name": "The Scribe's Doubt",
   "giver": "old_hathra",

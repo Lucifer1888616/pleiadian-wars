@@ -19,6 +19,7 @@
 | The Lady between the rivers | Another manifestation of Min-Hapi | As Min-Hapi | Does not remember the prophet |
 
 | Rhaz | Captain of the Open Current, once of the legion | Amphibinoid in steel | Ally, never a servant |
+| Tz'ira | A Mantid Architect who stayed in the Pale Wilderness | Pale robes | Laid stones in the sky; does not ask to be forgiven |
 | Skarn | A captured overseer | Amphibinoid | Expects the legion's justice |
 | Wat | Miner of Ironvale | Working clothes | Worried |
 | The Obsidian High Priest | Keeps a splinter of the Cube | Crimson robes, staff | Wards himself, style by style |

@@ -23,9 +23,10 @@ Architects understood.
 | The Obsidian Marches | A ruined province: abandoned village, war camp, fortress, the Cube's monument, six standing Faces, a blighted forest |
 | Ironvale | A mining town under siege behind its palisade |
 | Temple of the Black Cube | Where the High Priest keeps a splinter of the Cube |
+| The Pale Wilderness | Snow over old engines: wraiths, trolls, sentinels and the Last Gate |
 
 The Hermitage above Greenriver appears only in *The Prophet's Road*.
 
 ## Regions not yet built
 
-The Pale Wilderness, the Saturnian Depths and the Celestial Frontier.
+The Saturnian Depths and the Celestial Frontier.

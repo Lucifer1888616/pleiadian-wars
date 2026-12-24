@@ -460,6 +460,26 @@ road("ironvale", "road_from_ironvale", "Track to Aurelheim", "aurelheim", [54, 4
 road("marches", "road_cube", "Doors of the Black Temple", "cube_temple", [20, 46], open_to("six_faces"), 56, 8)
 road("cube_temple", "road_from_cube", "Doors to the Marches", "marches", [54, 8], {}, 20, 49)
 
+# ------------------------------------------------------- the Pale Wilderness
+STONES = ["First", "Kept", "Last"]
+for stone in STONES:
+    task(f"memory_{stone.lower()}", f"{stone} memory stone", "obelisk", "#9fd8ff", "Listen to",
+         f"Frost runs off the {stone.lower()} stone. Something in it is still counting.")
+pw = area("pale", "The Pale Wilderness", [60, 60], [24, 4], ["#c6ccd6", "#bac2ce", "#d2d8e0"], "#8e94a2", "#6e7888", "#c2cad8", "snow_pine", "#44646a", 173, 120, level=34)
+pw["paths"] = [[23, 0, 3, 35], [25, 32, 21, 3], [43, 11, 3, 22]]
+build(pw, "tent", [(11, 9), (13, 17)]); build(pw, "last_gate", [(42, 8)]); build(pw, "ruin_house", [(6, 14), (34, 40), (50, 26)])
+build(pw, "obelisk_tall", [(39, 12), (49, 12)])
+put(pw, "range", [(17, 14)]); put(pw, "bank", [(29, 9)]); put(pw, "spring", [(30, 16)]); put(pw, "prayer_altar", [(17, 8)])
+put(pw, "memory_first", [(6, 47)]); put(pw, "memory_kept", [(53, 51)]); put(pw, "memory_last", [(54, 6)])
+put(pw, "mithralite_rock", [(48, 48), (52, 45)])
+folk(pw, "tzira", [(19, 11)])
+folk(pw, "pale_wraith", [(10, 28), (14, 34), (7, 38), (16, 30), (11, 23), (5, 31), (15, 41)])
+folk(pw, "rime_troll", [(24, 44), (32, 49), (16, 51), (38, 53), (27, 55)])
+folk(pw, "architect_sentinel", [(39, 25), (50, 20), (47, 40), (53, 34), (37, 19)])
+folk(pw, "gate_warden", [(44, 13)])
+M["ironvale"]["level"] = 22
+M["marches"]["level"] = 20
+
 # ------------------------------------------------- the Prophet's own campaign
 task("seer_stone", "Standing stone", "obelisk", "#8fa090", "Sit at", "You sit until the stone is warm, or you are cold. It is hard to say which.")
 h = area("hermitage", "The Hermitage above Greenriver", [36, 36], [18, 29], ["#7a8a62", "#72805a", "#83946a"], "#a89a7a", "#4a5040", "#b8c8e0", "pine", "#38603e", 167, 60)
@@ -511,6 +531,17 @@ foe("high_priest", "The Obsidian High Priest", "cultist", 42, 150, 32, 24, 6, "s
     wears={"weapon": "staff_seven_mysteries", "neck": "seven_amulet"}, slam={"every": 10, "delay": 3, "damage": 11},
     wards={"every": 14, "styles": ["melee", "archery", "sorcery"]})
 
+foe("pale_wraith", "Unremembered wraith", "wraith", 32, 44, 27, 18, 5, "sorcery", [coins(1, 40, 110), drop("sigil_stone", 0.6, 10, 30), drop("healing_draught", 0.25), drop("cooked_sturgeon", 0.2)],
+    aggro=3, respawn=40, colors={"skin": "#dbe4ee", "cloth": "#8c9ab0"}, weak="slash")
+foe("rime_troll", "Rime troll", "troll", 38, 74, 29, 22, 6, "melee", [coins(1, 60, 160), drop("bone", 1), drop("cooked_sturgeon", 0.5), drop("mithralite_bar", 0.08)],
+    aggro=3, respawn=45, colors={"skin": "#93a8b8", "cloth": "#4c4a52"}, weak="stab", scale=1.15)
+foe("architect_sentinel", "Architect sentinel", "sentinel", 40, 66, 31, 28, 6, "archery", [coins(1, 60, 180), drop("resonance_crystal", 0.5, 1, 3), drop("arrows", 0.6, 15, 40),
+    drop("mantid_chitin_head", 0.04), drop("mantid_chitin_legs", 0.04), drop("mantid_chitin_body", 0.025)],
+    aggro=3, respawn=50, colors={"skin": "#cfd8b0", "cloth": "#6fae8a"}, weak="crush")
+foe("gate_warden", "The Warden of the Last Gate", "sentinel", 46, 160, 31, 25, 6, "melee", [coins(1, 800, 1400), drop("cooked_sturgeon", 1, 3, 5), drop("mantid_chitin_head", 0.5), drop("mantid_chitin_legs", 0.5)],
+    aggro=4, respawn=150, colors={"skin": "#e8ecd8", "cloth": "#3f8a9a"}, scale=1.75, boss=True, weak="crush",
+    slam={"every": 11, "delay": 3, "damage": 9}, wards={"every": 16, "styles": ["sorcery", "melee", "archery"]})
+
 foe("cow", "Cow", "cow", 2, 8, 1, 1, 1, "melee", [drop("raw_beef", 1), drop("hide", 1), drop("bone", 1)], colors={"skin": "#8a5a3a"})
 foe("sheep", "Sheep", "sheep", 1, 7, 1, 1, 1, "melee", [drop("wool", 1), drop("bone", 1)], colors={"skin": "#ece6d8"})
 foe("chicken", "Chicken", "chicken", 1, 3, 1, 1, 1, "melee", [drop("raw_fowl", 1), drop("feather", 1, 5, 15), drop("bone", 1)], colors={"skin": "#f4f0e6"})
@@ -549,6 +580,8 @@ person("brother_ilan", "Brother Ilan", cloth="#b8b0a0", hair="#8a8478", hood="#8
 person("vesh", "Vesh, once of the legion", look="amphibinoid", skin="#5c7a4a", cloth="#4a4440", eyes="#ffb020")
 person("nameless_wanderer", "A nameless wanderer", cloth="#4a4a52", hair="#2a2a30", hood="#3a3a42", staff="#8a8f96")
 person("river_lady", "The Lady between the rivers", look="minhapi", skin="#0f8a55")
+
+person("tzira", "Tz'ira, the Architect who stayed", look="mantid", skin="#c8d0a0", cloth="#5a7080", eyes="#9fd8ff", trim="#cfd8e8", robe=True)
 
 # ------------------------------------------------------------------- shops
 SHOPS = {
@@ -853,6 +886,33 @@ quest("high_priest", "The Obsidian High Priest", "moshe_reed",
   dict(xp={"attack": 8000, "defense": 8000, "vitality": 6000, "sorcery": 4000}, items={"bow_seven_stars": 1, "cape_mark_marches": 1}, rep={"covenant": 200}),
   requires=["six_faces", "ironvale", "captives"])
 
+quest("pale_road", "The Road Into White", "moshe_reed",
+  "The splinter is dealt with, and still I dream of snow. South-east, past Greenriver, someone is waiting who says they helped to build the sky. I would not go alone on my account. Go on yours.",
+  "I'll go and look.",
+  [speak("Follow the road south-east into the Pale Wilderness and find the one who is waiting.", "tzira",
+        "You see a mantid and you think of engines. Good. I set stones in your sky. I will not ask you to forgive it. I ask you to thin what walks here.", "What walks here?"),
+   kill("Lay 5 unremembered wraiths to rest in the western snow.", "pale_wraith", 5, "tzira", "West of the camp. A blade passes through less of them than you would think, and enough.",
+        "They were records once, of people who lived here. Nobody has read them in a long age. Now they are quiet.", "Were they people?")],
+  dict(xp={"sorcery": 6000, "defense": 5000, "contemplation": 2500}, items={"cooked_sturgeon": 4}, rep={"covenant": 60}), requires="high_priest")
+quest("pale_memory", "What the Machines Remember", "tzira",
+  "Three stones hold what this place was told to remember. Listen to each. Then break the sentinels that still enforce it.",
+  "I'll listen first.",
+  [visit("Listen to the three memory stones: south-west, south-east and north-east.", ["memory_first", "memory_kept", "memory_last"], "tzira",
+        "They stand far apart. That was deliberate; no one was meant to hear all three.", "You heard it. A harvest schedule, and between the lines, lullabies someone added.", "Who added them?"),
+   kill("Break 4 Architect sentinels east of the road.", "architect_sentinel", 4, "tzira", "Strike to crush. Their shells turn an edge.",
+        "I do not know who added them. One of us. That is the worst and the best thing I can tell you.", "It matters that they did.")],
+  dict(xp={"attack": 7000, "strength": 7000, "dimensional_studies": 3000}, items={"mantid_chitin_body": 1}, rep={"open_current": 60, "covenant": 60}), requires="pale_road")
+quest("pale_warden", "The Warden of the Last Gate", "tzira",
+  "At the head of the eastern road stands a gate, and a warden that has never been told to stop. It wards against one manner of fighting, then another. When the ground lights, leave it.",
+  "I'll tell it to stop.",
+  [kill("Defeat the Warden of the Last Gate.", "gate_warden", 1, "tzira", "North of the eastern road. Carry food, and a second way of fighting.",
+        "It is still. The gate has no keeper now. You and I must say what it is.", "Show me."),
+   choose("Decide what becomes of the Last Gate.", "tzira", "Beyond it is the place the engines are. Open, shut, or watched?",
+        ("Shut it. What is past it can wait for wiser hands.", "shut", "I will shut it, and not pretend that shutting is the same as ending.", {"covenant": 60}),
+        ("Leave it open. People should know their own sky.", "open", "Then they will learn it, and some will wish they had not. Let it be their wish.", {"open_current": 60}),
+        ("Set a watch on it from both crowns.", "watch", "Two crowns at a door. They will quarrel there. Quarrelling is better than not knowing.", {"emerald_crown": 40, "sapphire_crown": 40}))],
+  dict(xp={"attack": 10000, "defense": 10000, "vitality": 8000, "devotion": 4000}, items={"mantid_chitin_head": 1, "mantid_chitin_legs": 1, "copper_coin": 3000}, rep={"covenant": 200}), requires="pale_memory")
+
 def early_quest(*args, **kw):
     quest(*args, campaign="reed", **kw)
 def seen(journal, to, done, reply, vision):
@@ -944,9 +1004,13 @@ HELLO = {
  "emerald_knight": "The King's peace be on you.", "sapphire_guard": "The river watches.", "keeper_ysolde": "She is near, or I am much mistaken. I do not think I am.",
  "brother_ilan": "Mind the broom.", "vesh": "Awaiting instruction.", "nameless_wanderer": "No name today, thank you.",
  "river_lady": "You have come a long way to stand in the water.",
+ "tzira": "Speak slowly. It has been a long while.",
 }
 marked = lambda q, v: {"mark": [q, v]}
 TOPICS = {
+ "tzira": [("Did you make this world?", "I laid some of its stones, to another's drawing. Who made the drawer I never asked. The ground you walk on was made. The walking was not."),
+           ("Why did you stay?", "The others left when the harvest failed. I found I could not leave people I had only ever counted."),
+           ("What do you make of the Lady?", "She is not in our drawings. That does not tell you what she is. It tells you the drawings were small.")],
  "old_hathra": [("Do you believe in her?", "I have talked to her for sixty years. I could not tell you what I have been talking to. I would do it again.")],
  "captain_rhaz": [("Why fight your own?", "Because they are my own. I was Sacrifice's man; I fed others to it. The books your prophet likes call the enemy a conditioned individual. So was I."),
                   ("You still have the overseer in mind.", "He walked off. Perhaps he returns with spears. Perhaps not. A mercy you can be sure of is a trade.", {"mark": ["captives", "release"]})],

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9: The Pale Wilderness
+
+- A new region south-east of Greenriver: snowfields, a camp, three memory
+  stones and the Last Gate.
+- Wraiths, rime trolls, Architect sentinels, and the Warden of the Last Gate.
+- Act IV: three quests with Tz'ira, an Architect who stayed. Mantid Chitin
+  armour can now be had.
+- A warning on walking into a region far above your combat level. Protocol 12.
+
 ## 0.8: One world
 
 - The seven outdoor regions are now one continent, Amenthara (214x210), joined

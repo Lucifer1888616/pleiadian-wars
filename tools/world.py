@@ -6,7 +6,7 @@ import random
 
 SIZE = [214, 210]
 AT = {"aurelheim": (40, 10), "ironvale": (0, 14), "marches": (108, 4), "sanctuary": (42, 78),
-      "greenriver": (106, 78), "hermitage": (174, 62), "nefershal": (40, 142)}
+      "greenriver": (106, 78), "hermitage": (174, 62), "nefershal": (40, 142), "pale": (146, 142)}
 # Roads through the wild, [x, y, width, height], meeting each region's own.
 ROADS = [
     [95, 111, 8, 3], [101, 106, 3, 8], [101, 106, 12, 3],        # Sanctuary to Greenriver
@@ -15,6 +15,7 @@ ROADS = [
     [97, 35, 3, 11], [97, 35, 15, 3],                            # Aurelheim east to the Marches
     [19, 52, 3, 8], [19, 57, 28, 3],                             # Ironvale to Aurelheim
     [133, 103, 60, 3], [191, 96, 3, 10],                         # Greenriver to the Hermitage
+    [169, 105, 3, 38],                                           # south into the Pale Wilderness
 ]
 LAKES = [[8, 92, 14, 9], [176, 128, 16, 10], [124, 160, 12, 12], [14, 176, 11, 8], [176, 22, 10, 14]]
 
@@ -41,7 +42,7 @@ def compose(M, O):
         m = M.pop(rid)
         areas[rid] = dict(name=m["name"], at=[ox, oy], size=m["size"], spawn=[m["spawn"][0] + ox, m["spawn"][1] + oy],
                           ground=m["ground"], path=m["path"], edge=m["edge"], sky=m["sky"], prop=m["prop"],
-                          prop_color=m["prop_color"], scatter=m["scatter"])
+                          prop_color=m["prop_color"], scatter=m["scatter"], level=m.get("level", 0))
         for key in ("water", "walls", "paths"):
             world[key] += [[x + ox, y + oy, w, h] for x, y, w, h in m[key]]
         for key in ("structures", "objects", "npcs"):
@@ -100,16 +101,16 @@ def wilderness(world, areas):
     cluster("objects", "barley_field", 122, 144, 6, 6)
     cluster("objects", "herb_patch", 96, 92, 4, 8)
     # woods
-    for cx, cy, kind, n in [(16, 130, "oak_tree", 14), (150, 180, "oak_tree", 12), (20, 80, "yew_tree", 7),
-                            (196, 140, "yew_tree", 6), (100, 66, "oak_tree", 8), (186, 190, "oak_tree", 10)]:
+    for cx, cy, kind, n in [(16, 130, "oak_tree", 14), (100, 176, "oak_tree", 12), (20, 80, "yew_tree", 7),
+                            (196, 140, "yew_tree", 6), (100, 66, "oak_tree", 8), (104, 196, "oak_tree", 10)]:
         cluster("objects", kind, cx, cy, n, 10)
-    cluster("npcs", "goblin", 158, 150, 8, 12, 5)
+    cluster("npcs", "goblin", 128, 182, 8, 12, 5)
     cluster("npcs", "dire_wolf", 22, 116, 6, 12, 8)
     cluster("npcs", "goblin", 24, 150, 6, 10, 5)
     cluster("npcs", "cultist_scout", 196, 44, 5, 10, 8)
     cluster("npcs", "scarab", 128, 196, 6, 12, 8)
     cluster("objects", "game_trail", 26, 110, 4, 9)
-    cluster("objects", "game_trail", 168, 176, 4, 9)
+    cluster("objects", "game_trail", 112, 170, 4, 9)
     # hills with ore
     cluster("objects", "bronze_rock", 90, 72, 4, 7)
     cluster("objects", "iron_rock", 14, 62, 6, 8)
@@ -121,8 +122,8 @@ def wilderness(world, areas):
     # places worth walking to
     cluster("structures", "ruin_house", 62, 188, 4, 12, 4)
     cluster("objects", "old_ruin", 66, 190, 3, 12)
-    cluster("structures", "ruin_house", 190, 164, 3, 10, 4)
-    cluster("objects", "locked_coffer", 192, 166, 2, 8)
+    cluster("structures", "ruin_house", 108, 190, 3, 10, 4)
+    cluster("objects", "locked_coffer", 110, 192, 2, 8)
     for x, y in [(50, 118), (106, 101), (64, 134), (101, 40)]:  # wayside images of the Lady
         p = spot(x, y, 4, 1)
         if p:

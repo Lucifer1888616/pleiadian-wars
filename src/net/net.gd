@@ -7,7 +7,7 @@ signal login_result(ok: bool, message: String)
 signal snapshot_received(snapshot: Dictionary)
 
 const DEFAULT_PORT := 7777
-const PROTOCOL := 11
+const PROTOCOL := 12
 const MAX_SNAPSHOT := 4 * 1024 * 1024  # uncompressed bytes
 
 var server: GameServer = null

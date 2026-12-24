@@ -1227,6 +1227,23 @@
      }
     ]
    },
+   "offer_pale_road": {
+    "text": "The splinter is dealt with, and still I dream of snow. South-east, past Greenriver, someone is waiting who says they helped to build the sky. I would not go alone on my account. Go on yours.",
+    "options": [
+     {
+      "text": "I'll go and look.",
+      "do": [
+       [
+        "start_quest",
+        "pale_road"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "It did. That should frighten us more than if it had failed.",
     "options": [
@@ -1453,6 +1470,22 @@
         },
         {
          "quest": "captives",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Road Into White",
+      "goto": "offer_pale_road",
+      "if": {
+       "all": [
+        {
+         "quest": "pale_road",
+         "stage": "new"
+        },
+        {
+         "quest": "high_priest",
          "stage": "done"
         }
        ]
@@ -5266,6 +5299,427 @@
      {
       "text": "What should I do?",
       "goto": "topic_3"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "tzira": {
+  "entry": [
+   {
+    "if": {
+     "quest": "pale_road",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "pale_road_0"
+   },
+   {
+    "if": {
+     "quest": "pale_road",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "pale_road_1"
+   },
+   {
+    "if": {
+     "quest": "pale_road",
+     "stage": 1
+    },
+    "node": "pale_road_1_wait"
+   },
+   {
+    "if": {
+     "quest": "pale_memory",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "pale_memory_0"
+   },
+   {
+    "if": {
+     "quest": "pale_memory",
+     "stage": 0
+    },
+    "node": "pale_memory_0_wait"
+   },
+   {
+    "if": {
+     "quest": "pale_memory",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "pale_memory_1"
+   },
+   {
+    "if": {
+     "quest": "pale_memory",
+     "stage": 1
+    },
+    "node": "pale_memory_1_wait"
+   },
+   {
+    "if": {
+     "quest": "pale_warden",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "pale_warden_0"
+   },
+   {
+    "if": {
+     "quest": "pale_warden",
+     "stage": 0
+    },
+    "node": "pale_warden_0_wait"
+   },
+   {
+    "if": {
+     "quest": "pale_warden",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "pale_warden_1"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "pale_road_0": {
+    "text": "You see a mantid and you think of engines. Good. I set stones in your sky. I will not ask you to forgive it. I ask you to thin what walks here.",
+    "options": [
+     {
+      "text": "What walks here?",
+      "do": [
+       [
+        "advance",
+        "pale_road"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "pale_road_1": {
+    "text": "They were records once, of people who lived here. Nobody has read them in a long age. Now they are quiet.",
+    "options": [
+     {
+      "text": "Were they people?",
+      "do": [
+       [
+        "advance",
+        "pale_road"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "pale_road_1_wait": {
+    "text": "West of the camp. A blade passes through less of them than you would think, and enough.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "pale_memory_0": {
+    "text": "You heard it. A harvest schedule, and between the lines, lullabies someone added.",
+    "options": [
+     {
+      "text": "Who added them?",
+      "do": [
+       [
+        "advance",
+        "pale_memory"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "pale_memory_0_wait": {
+    "text": "They stand far apart. That was deliberate; no one was meant to hear all three.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "pale_memory_1": {
+    "text": "I do not know who added them. One of us. That is the worst and the best thing I can tell you.",
+    "options": [
+     {
+      "text": "It matters that they did.",
+      "do": [
+       [
+        "advance",
+        "pale_memory"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "pale_memory_1_wait": {
+    "text": "Strike to crush. Their shells turn an edge.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_pale_memory": {
+    "text": "Three stones hold what this place was told to remember. Listen to each. Then break the sentinels that still enforce it.",
+    "options": [
+     {
+      "text": "I'll listen first.",
+      "do": [
+       [
+        "start_quest",
+        "pale_memory"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "pale_warden_0": {
+    "text": "It is still. The gate has no keeper now. You and I must say what it is.",
+    "options": [
+     {
+      "text": "Show me.",
+      "do": [
+       [
+        "advance",
+        "pale_warden"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "pale_warden_0_wait": {
+    "text": "North of the eastern road. Carry food, and a second way of fighting.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "pale_warden_1_shut": {
+    "text": "I will shut it, and not pretend that shutting is the same as ending.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "pale_warden_1_open": {
+    "text": "Then they will learn it, and some will wish they had not. Let it be their wish.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "pale_warden_1_watch": {
+    "text": "Two crowns at a door. They will quarrel there. Quarrelling is better than not knowing.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "pale_warden_1": {
+    "text": "Beyond it is the place the engines are. Open, shut, or watched?",
+    "options": [
+     {
+      "text": "Shut it. What is past it can wait for wiser hands.",
+      "goto": "pale_warden_1_shut",
+      "do": [
+       [
+        "mark",
+        "pale_warden",
+        "shut"
+       ],
+       [
+        "rep",
+        "covenant",
+        60
+       ],
+       [
+        "advance",
+        "pale_warden"
+       ]
+      ]
+     },
+     {
+      "text": "Leave it open. People should know their own sky.",
+      "goto": "pale_warden_1_open",
+      "do": [
+       [
+        "mark",
+        "pale_warden",
+        "open"
+       ],
+       [
+        "rep",
+        "open_current",
+        60
+       ],
+       [
+        "advance",
+        "pale_warden"
+       ]
+      ]
+     },
+     {
+      "text": "Set a watch on it from both crowns.",
+      "goto": "pale_warden_1_watch",
+      "do": [
+       [
+        "mark",
+        "pale_warden",
+        "watch"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        40
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        40
+       ],
+       [
+        "advance",
+        "pale_warden"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_pale_warden": {
+    "text": "At the head of the eastern road stands a gate, and a warden that has never been told to stop. It wards against one manner of fighting, then another. When the ground lights, leave it.",
+    "options": [
+     {
+      "text": "I'll tell it to stop.",
+      "do": [
+       [
+        "start_quest",
+        "pale_warden"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "I laid some of its stones, to another's drawing. Who made the drawer I never asked. The ground you walk on was made. The walking was not.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "The others left when the harvest failed. I found I could not leave people I had only ever counted.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_2": {
+    "text": "She is not in our drawings. That does not tell you what she is. It tells you the drawings were small.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Speak slowly. It has been a long while.",
+    "options": [
+     {
+      "text": "About: What the Machines Remember",
+      "goto": "offer_pale_memory",
+      "if": {
+       "all": [
+        {
+         "quest": "pale_memory",
+         "stage": "new"
+        },
+        {
+         "quest": "pale_road",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Warden of the Last Gate",
+      "goto": "offer_pale_warden",
+      "if": {
+       "all": [
+        {
+         "quest": "pale_warden",
+         "stage": "new"
+        },
+        {
+         "quest": "pale_memory",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Did you make this world?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Why did you stay?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "What do you make of the Lady?",
+      "goto": "topic_2"
      },
      {
       "text": "Farewell."
