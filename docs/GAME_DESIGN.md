@@ -26,6 +26,9 @@ mastery cape at 99. The Skills tab lists what every level unlocks.
 - One creature can fight you at a time.
 - The Black Knight slams the ground: the tiles glow, then erupt three ticks later.
 
+- The Obsidian High Priest raises a ward against one style at a time, in turn,
+  cutting its damage by four fifths. Change weapon or wait.
+
 ## Devotion
 
 Wards (against one style), auras, and instant blessings. Held powers drain;
@@ -46,4 +49,4 @@ Sacred (99), each with 13 weapons and 6 armour pieces.
 ## Balance, as measured by the scripted player
 
 The story to the Black Knight takes about 80 minutes, 45 of them mostly
-training for him. The seven arms add about 20. These are a bot's numbers, not a person's.
+training for him. The seven arms add about 20, and Act III 30 to 60. These are a bot's numbers, not a person's.

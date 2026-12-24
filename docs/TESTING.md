@@ -12,7 +12,7 @@ then builds for Linux, Windows and macOS.
 godot --headless --path . -s res://tools/playtest.gd -- 1
 ```
 
-A scripted newcomer plays all twenty-one quests from a fresh character; the number is
+A scripted newcomer plays all twenty-six quests from a fresh character; the number is
 the random seed. Set `DEATHS=1` to list where it died. Run it on several seeds
 after any balance change.
 

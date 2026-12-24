@@ -56,6 +56,11 @@ No direct contradiction was found in the passages checked. The three volumes wer
 searched by term and read in the relevant chapters, **not** cover to cover, so
 this is not a full audit.
 
+Added with Act III, also new canon: Rhaz, Skarn, Wat, Vrask, the High Priest,
+the war camp's cages, the six standing Faces (named for the six principles in the
+books), the *Ledger of Extraction*, the siege of Ironvale and the splinter of the
+Cube.
+
 ## Sources still not available
 
 The Monad–Logos Framework (Volumes I–IV), *Anātmanic Divine Regression*, *The

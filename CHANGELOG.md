@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5: The Obsidian Marches
+
+- Three regions: the Marches, Ironvale and the Temple of the Black Cube.
+- Act III: five quests with choices; the Open Current Brotherhood.
+- The Obsidian High Priest, with rotating wards, and a siege captain.
+- Protocol 7.
+
 ## 0.4: The seven arms
 
 - A questline, sacred item, shrine symbol and power for each of the seven arms.
