@@ -61,3 +61,7 @@ references, dialogue links and that everything on a map can be reached.
 
 Sound and music, character customisation, player-versus-player combat, more
 than three regions and three quests, packaged builds, and balancing by real play.
+
+## License
+
+[MIT](LICENSE).
