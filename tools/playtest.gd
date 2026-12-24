@@ -4,6 +4,7 @@ extends SceneTree
 ##   godot --headless --path . -s res://tools/playtest.gd -- [seed]
 
 const LIMIT := 40000  # ticks for one step before we call it stuck
+const GIVE_UP := 200000  # ticks for the whole run, about 33 hours of play
 
 var sim: Sim
 var p: PlayerState
@@ -11,6 +12,7 @@ var deaths: Array = []
 var goal := ""
 var stuck := false
 var weapon := ""  # what the bot means to be fighting with
+var recovered := 0  # deaths whose dropped items have been collected
 
 func _init() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -42,6 +44,9 @@ func tick() -> void:
 	var where := "%s %s" % [p.map_id, p.pos]
 	var near: Array = sim.npcs.values().filter(func(n): return n.map == p.map_id and n.target == 1).map(func(n): return n.type)
 	sim.tick()
+	if sim.tick_count >= GIVE_UP:
+		print("stuck: ran out of time on ", goal, ", deaths ", deaths.size(), ", ", p.map_id, p.pos)
+		OS.kill(OS.get_process_id())
 	for e in p.events:
 		if e.t == "msg" and e.text.begins_with("You wake"):
 			deaths.append(goal)
@@ -170,9 +175,10 @@ func stock_food(amount: int) -> void:
 func kill(map: String, type: String, count: Callable) -> void:
 	travel(map)
 	until(func():
+		recover()
 		# A death can leave the weapon behind: take it up again, or buy one.
 		if weapon != "" and p.equip.get("weapon", "") != weapon:
-			if slot_of(weapon) < 0:
+			if slot_of(weapon) < 0 and p.count("stellar_mark") >= Sim.buy_price(weapon):
 				talk_shop()
 				sim.command(1, {"t": "shop", "op": "buy", "item": weapon, "qty": 1})
 				sim.command(1, {"t": "close"})
@@ -298,6 +304,22 @@ func restock_shards() -> void:
 	sim.command(1, {"t": "shop", "op": "buy", "item": "resonance_shard", "qty": mini(400, p.count("stellar_mark") / 2)})
 	sim.command(1, {"t": "close"})
 	travel(back)
+
+## After dying, go back for what was dropped before it disappears.
+func recover() -> void:
+	if recovered == deaths.size():
+		return
+	recovered = deaths.size()
+	for g in sim.ground.values():
+		if not (g.death and g.owner == p.name and sim.ground.has(g.id)):
+			continue
+		travel(g.map)
+		if p.free_slots() == 0:
+			break
+		until(func(): return not sim.ground.has(g.id) or p.map_id != g.map or p.free_slots() == 0,
+			func(): sim.command(1, {"t": "interact", "kind": "ground", "id": g.id}), 400)
+	for item in ["harmonic_shield", weapon]:
+		equip(item)
 
 func talk_shop() -> void:
 	travel("valorian")
