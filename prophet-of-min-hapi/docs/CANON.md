@@ -58,8 +58,13 @@ None of the following appears in the three volumes.
   seven arms (three pairs and one ceremonial), long black hair, golden eyes,
   black eyeliner, Atef crown, white linen, Wesekh collar.
 
-## Sources named in the brief but not supplied
+## Sources not used while building
 
 The *Monad–Logos Framework*, *Anātmanic Divine Regression* and separate
-Min-Hapiism texts were not provided while building this version. Where the
+Min-Hapiism texts were not available while this game was written. Where the
 volumes summarise the Framework, the volumes were used.
+
+The repository root has since gained `docs/MIN_HAPI_THEOLOGY.md`,
+`docs/MONAD_LOGOS_FRAMEWORK.md`, `docs/ANATMANIC_DIVINE_REGRESSION.md` and its
+own `docs/CANON_REGISTRY.md` for *Kingdoms of Min-Hapi*. This game has not yet
+been reviewed against them.
