@@ -93,6 +93,7 @@ test of the menus and three-player controls.
 | `tools/gen_art.py`, `tools/gen_audio.py` | Art and sound → `assets/` (need Pillow, numpy, ffmpeg) |
 | `tools/screenshots.gd` | Renders review frames |
 | `docs/CANON.md` | Book canon versus new fiction |
+| `box-art/` | Front, back and full-wrap cover art, drawn by `tools/gen_box_art.py` |
 
 Edit the generators, not the generated files, then run them again.
 
