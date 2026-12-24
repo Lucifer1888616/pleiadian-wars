@@ -211,6 +211,16 @@ Hour eleven million and more. The Regulator was told to keep the wheel turning. 
   
 I counted. It was all I was told to do. I am no longer certain that is an excuse.
 
+## The Last Ledger
+
+*Kept above the sky, in one hand, long after there was anyone to read it*
+
+The wheel turns. The lamps that the people below call stars are lit on schedule. Yield is nil. I have recorded yield as nil for longer than the sum of all the years in which it was not.
+
+The others left, or stopped. They said the thing we served was dead. I said a harvest does not need a master; it needs someone to keep the books.  
+  
+I notice that I have written this many times. I notice that I have not written why.
+
 ## Ledger of Extraction
 
 *Found in the Black Temple. Read it as a warning*

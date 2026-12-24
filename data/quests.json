@@ -2069,6 +2069,176 @@
   },
   "campaign": "main"
  },
+ "frontier_stair": {
+  "name": "The Sky Behind the Sky",
+  "giver": "tally",
+  "requires": "depths_regulator",
+  "offer": "The wheel drove the lamps overhead. I have counted them and never seen one near. There is a stair. Someone up there still answers my signal, once in a great while.",
+  "accept": "I'll climb.",
+  "stages": [
+   {
+    "journal": "Climb the stair in the deep hall and find who answers.",
+    "to": "sela",
+    "done": "You came up through the engines. Most who try stop at the snow. You will want to ask whether this is the true sky. It is a truer one. I would not say more than that.",
+    "reply": "What is wrong here?",
+    "working": "You came up through the engines. Most who try stop at the snow. You will want to ask whether this is the true sky. It is a truer one. I would not say more than that.",
+    "give": {}
+   },
+   {
+    "journal": "Lay 5 star husks to rest on the middle island.",
+    "kill": {
+     "npc": "star_husk",
+     "count": 5
+    },
+    "to": "sela",
+    "working": "North across the long bridge. A cutting edge holds them together less.",
+    "done": "They were keepers once. They kept until there was nothing of them but the keeping.",
+    "reply": "Who kept them at it?"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 12000,
+    "vitality": 10000,
+    "dimensional_studies": 6000
+   },
+   "items": {
+    "cooked_sturgeon": 8
+   },
+   "rep": {
+    "radiant_path": 60
+   }
+  },
+  "campaign": "main"
+ },
+ "frontier_names": {
+  "name": "What the Stars Were Told",
+  "giver": "sela",
+  "requires": "frontier_stair",
+  "offer": "Read what the keeper of the books wrote. Then kindle the three beacons, so there is light here that nobody is counting.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Read 'The Last Ledger', beside the landing.",
+    "read": [
+     "last_ledger"
+    ],
+    "to": "sela",
+    "working": "The lectern on this island.",
+    "done": "Yield, nil. All that time. Do you know, I find I am sorry for the one who wrote it, and I did not come here to be.",
+    "reply": "You can be both."
+   },
+   {
+    "journal": "Kindle the three dark beacons: west, east and on the middle island.",
+    "visit": [
+     "beacon_1",
+     "beacon_2",
+     "beacon_3"
+    ],
+    "to": "sela",
+    "working": "Far apart, on the outer stones.",
+    "done": "Three lights. Nobody ordered them.",
+    "reply": "What next?"
+   },
+   {
+    "journal": "Break 4 seraph engines on the outer islands.",
+    "kill": {
+     "npc": "seraph_engine",
+     "count": 4
+    },
+    "to": "sela",
+    "working": "West and east. They shoot; close on them, and crush.",
+    "done": "The way to the last island is unguarded. The one who keeps the books is there.",
+    "reply": "Then I'll go."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 13000,
+    "strength": 13000,
+    "contemplation": 6000
+   },
+   "items": {
+    "sevenfold_divine_head": 1
+   },
+   "rep": {
+    "covenant": 100,
+    "radiant_path": 80
+   }
+  },
+  "campaign": "main"
+ },
+ "frontier_throne": {
+  "name": "The Last Administrator",
+  "giver": "sela",
+  "requires": "frontier_names",
+  "offer": "One still keeps the books for a harvest that ended. It will not stop because we are right. It changes its defence as you change your attack. Carry everything you have.",
+  "accept": "I'll face it.",
+  "stages": [
+   {
+    "journal": "Defeat the Last Administrator on the northern island.",
+    "kill": {
+     "npc": "administrator",
+     "count": 1
+    },
+    "to": "sela",
+    "working": "North, under the arch. Leave the lit ground at once.",
+    "done": "It is finished, or that one of it is. The books are open, and the lamps are ours to tend or not. What shall be done with the sky?",
+    "reply": "Let me think."
+   },
+   {
+    "journal": "Tell Sela what becomes of the sky.",
+    "to": "sela",
+    "done": "Say it, and we will begin, knowing we may be wrong.",
+    "working": "Say it, and we will begin, knowing we may be wrong.",
+    "choices": [
+     {
+      "reply": "Tell everyone below what it is.",
+      "value": "tell",
+      "answer": "Then there will be weeping, and argument, and some will call you a liar. Good. They will be arguing about something real.",
+      "rep": {
+       "covenant": 80,
+       "radiant_path": 60
+      }
+     },
+     {
+      "reply": "Keep the lamps lit, and let people ask in their own time.",
+      "value": "keep",
+      "answer": "A quiet answer, waiting for a question. I can do that, if I am honest when asked.",
+      "rep": {
+       "nameless_wanderers": 100
+      }
+     },
+     {
+      "reply": "Give the books to both crowns and the Current.",
+      "value": "share",
+      "answer": "Three hands on one ledger. Slow, quarrelsome, and hard to turn into a harvest again.",
+      "rep": {
+       "emerald_crown": 60,
+       "sapphire_crown": 60,
+       "open_current": 60
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 20000,
+    "defense": 20000,
+    "vitality": 15000,
+    "devotion": 8000
+   },
+   "items": {
+    "regeneration_scepter": 1,
+    "copper_coin": 10000
+   },
+   "rep": {
+    "covenant": 200
+   }
+  },
+  "campaign": "main"
+ },
  "tale_covenant_1": {
   "name": "Lamps Along the Road",
   "giver": "keeper_ysolde",

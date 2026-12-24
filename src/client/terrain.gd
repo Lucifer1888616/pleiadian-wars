@@ -11,7 +11,7 @@ const THEMES := {
 	"greenriver": [0.55, "grass", "meadow"], "sanctuary": [0.3, "grass", "meadow"], "aurelheim": [0.7, "grass", "northern"],
 	"nefershal": [0.45, "sand", "desert"], "abbey": [0.08, "rock", "rubble"], "veil": [0.35, "grain", "glow"],
 	"hermitage": [0.8, "grass", "northern"], "marches": [0.6, "dirt", "blight"], "ironvale": [0.5, "dirt", "rubble"],
-	"cube_temple": [0.05, "rock", "rubble"], "depths": [0.0, "plate", "scrap"], "pale": [0.7, "snow", "frost"], "world": [0.75, "grass", "meadow"],
+	"cube_temple": [0.05, "rock", "rubble"], "depths": [0.0, "plate", "scrap"], "frontier": [0.0, "marble", "stardust"], "pale": [0.7, "snow", "frost"], "world": [0.75, "grass", "meadow"],
 }
 
 var map: GameMap
@@ -135,6 +135,10 @@ func _quad(surfaces: Dictionary, colours: Dictionary, t: Vector2i, kind: String,
 		st.set_normal(_corner_normal(c))
 		st.add_vertex(Vector3(c.x, 0.0 if level else corner(c), c.y))
 
+## Nothing is here: beyond the edge of an island, or past the map of the sky.
+func open_sky(t: Vector2i) -> bool:
+	return map.def.has("islands") and (map.void_tiles.has(t) or not _inside(t))
+
 ## The ground of a rectangle of tiles: one surface per texture.
 func build(rect: Rect2i) -> MeshInstance3D:
 	var surfaces := {}
@@ -142,6 +146,8 @@ func build(rect: Rect2i) -> MeshInstance3D:
 	for x in range(rect.position.x, rect.end.x):
 		for y in range(rect.position.y, rect.end.y):
 			var t := Vector2i(x, y)
+			if open_sky(t):
+				continue
 			var kind: String = theme_at(t)[1]
 			if map.path_tiles.has(t):
 				var region := map.area_at(t, 6)
@@ -153,6 +159,8 @@ func build(rect: Rect2i) -> MeshInstance3D:
 			if kind == "plank":
 				# Earth under the deck, so no sky shows at the bank.
 				_quad(surfaces, colours, t, "sand", false)
+	if surfaces.is_empty():
+		return null
 	var mesh := ArrayMesh.new()
 	for kind in surfaces:
 		surfaces[kind].commit(mesh)
@@ -209,7 +217,7 @@ func decorate(rect: Rect2i, patch: Callable) -> void:
 	for x in range(rect.position.x, rect.end.x):
 		for y in range(rect.position.y, rect.end.y):
 			var t := Vector2i(x, y)
-			if map.water.has(t) or map.path_tiles.has(t) or map.walls.has(t) or taken.has(t) or (_inside(t) and map.blocked.has(t)):
+			if open_sky(t) or map.water.has(t) or map.path_tiles.has(t) or map.walls.has(t) or taken.has(t) or (_inside(t) and map.blocked.has(t)):
 				continue
 			# Seeded by the spot, so a patch looks the same every time it returns.
 			rng.seed = hash(t) + int(map.def.seed)
@@ -242,6 +250,8 @@ func decorate(rect: Rect2i, patch: Callable) -> void:
 					litter = "dry_tuft" if roll < 0.05 else ("pebbles" if roll < 0.075 else ("bone" if roll < 0.085 else ""))
 				"rubble":
 					litter = "pebbles" if roll < 0.06 else ""
+				"stardust":
+					litter = "star_shard" if roll < 0.035 else ("pebbles" if roll < 0.045 else "")
 				"scrap":
 					litter = "cog" if roll < 0.035 else ("pebbles" if roll < 0.05 else "")
 				"frost":

@@ -592,6 +592,14 @@
   "kind": "station",
   "book": "tally_of_hours"
  },
+ "lectern_last_ledger": {
+  "name": "The Last Ledger",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "last_ledger"
+ },
  "lectern_cube_ledger": {
   "name": "Ledger of Extraction",
   "model": "lectern",
@@ -847,6 +855,61 @@
   "arrive": [
    177,
    154
+  ],
+  "require": {}
+ },
+ "beacon_1": {
+  "name": "Dark beacon",
+  "model": "prayer",
+  "color": "#9fd8ff",
+  "action": "Kindle",
+  "kind": "station",
+  "task": true,
+  "done": "The light goes up, and somewhere below a child points at a new star."
+ },
+ "beacon_2": {
+  "name": "Dark beacon",
+  "model": "prayer",
+  "color": "#9fd8ff",
+  "action": "Kindle",
+  "kind": "station",
+  "task": true,
+  "done": "The light goes up, and somewhere below a child points at a new star."
+ },
+ "beacon_3": {
+  "name": "Dark beacon",
+  "model": "prayer",
+  "color": "#9fd8ff",
+  "action": "Kindle",
+  "kind": "station",
+  "task": true,
+  "done": "The light goes up, and somewhere below a child points at a new star."
+ },
+ "sky_stair": {
+  "name": "Stair into the sky",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "frontier",
+  "arrive": [
+   30,
+   72
+  ],
+  "require": {
+   "quest": "depths_regulator"
+  }
+ },
+ "sky_down": {
+  "name": "Stair down to the wheel",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "depths",
+  "arrive": [
+   40,
+   10
   ],
   "require": {}
  },

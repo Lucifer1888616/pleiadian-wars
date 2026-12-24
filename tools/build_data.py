@@ -509,6 +509,24 @@ folk(dp, "regulator", [(28, 6)])
 road("pale", "shaft_down", "Shaft into the Depths", "depths", [28, 68], open_to("pale_warden"), 32, 11)
 road("depths", "shaft_up", "Shaft up to the snow", "pale", [31, 12], {}, 28, 70)
 
+# ------------------------------------------------------ the Celestial Frontier
+for n in (1, 2, 3):
+    task(f"beacon_{n}", "Dark beacon", "prayer", "#9fd8ff", "Kindle", "The light goes up, and somewhere below a child points at a new star.")
+cf = area("frontier", "The Celestial Frontier", [60, 80], [30, 74], ["#c8c4d8", "#bcb8d0", "#d2cee0"], "#8a84c0", "#6a62a0", "#070a1e", "star_crystal", "#9ab8ff", 211, 40, level=44, stars=True)
+# Islands of stone in the open sky; everything else is void. Paths are bridges.
+cf["islands"] = [[20, 66, 20, 12], [14, 40, 32, 15], [2, 22, 16, 16], [42, 22, 16, 16], [18, 2, 24, 17]]
+cf["paths"] = [[28, 54, 3, 13], [15, 37, 3, 4], [42, 37, 3, 4], [29, 18, 3, 23], [29, 67, 3, 6]]
+build(cf, "star_arch", [(30, 65), (30, 17)]); build(cf, "obelisk_tall", [(22, 6), (38, 6), (16, 42), (43, 42)])
+put(cf, "bank", [(23, 70)]); put(cf, "range", [(37, 70)]); put(cf, "spring", [(24, 74)]); put(cf, "prayer_altar", [(36, 74)])
+put(cf, "lectern_last_ledger", [(34, 68)])
+put(cf, "beacon_1", [(4, 24)]); put(cf, "beacon_2", [(55, 24)]); put(cf, "beacon_3", [(17, 52)])
+folk(cf, "sela", [(26, 68)])
+folk(cf, "star_husk", [(19, 45), (25, 49), (39, 45), (36, 50), (22, 43), (41, 51), (33, 44)])
+folk(cf, "seraph_engine", [(6, 27), (12, 33), (47, 27), (53, 33), (50, 30), (9, 30)])
+folk(cf, "administrator", [(30, 6)])
+road("depths", "sky_stair", "Stair into the sky", "frontier", [30, 72], open_to("depths_regulator"), 40, 8)
+road("frontier", "sky_down", "Stair down to the wheel", "depths", [40, 10], {}, 30, 77)
+
 # ------------------------------------------------- the Prophet's own campaign
 task("seer_stone", "Standing stone", "obelisk", "#8fa090", "Sit at", "You sit until the stone is warm, or you are cold. It is hard to say which.")
 h = area("hermitage", "The Hermitage above Greenriver", [36, 36], [18, 29], ["#7a8a62", "#72805a", "#83946a"], "#a89a7a", "#4a5040", "#b8c8e0", "pine", "#38603e", 167, 60)
@@ -582,6 +600,14 @@ foe("regulator", "The Regulator", "automaton", 56, 200, 43, 30, 9, "melee", [coi
     aggro=4, respawn=160, colors={"skin": "#c8a048", "cloth": "#8a2a20"}, scale=1.9, boss=True, weak="crush",
     slam={"every": 10, "delay": 3, "damage": 13}, wards={"every": 15, "styles": ["archery", "sorcery", "melee"]})
 
+foe("star_husk", "Star husk", "husk", 50, 64, 45, 30, 9, "sorcery", [coins(1, 150, 350), drop("sigil_stone", 0.6, 20, 50), drop("cooked_sturgeon", 0.4), drop("healing_draught", 0.3)],
+    aggro=3, respawn=45, colors={"skin": "#cfd8ff", "cloth": "#232850"}, weak="slash")
+foe("seraph_engine", "Seraph engine", "seraph", 54, 86, 46, 36, 10, "archery", [coins(1, 180, 420), drop("arrows", 0.7, 30, 80), drop("cooked_sturgeon", 0.5), drop("mithralite_bar", 0.2)],
+    aggro=3, respawn=50, colors={"skin": "#e8e4f4", "cloth": "#d8b13c"}, weak="crush")
+foe("administrator", "The Last Administrator", "administrator", 66, 190, 46, 32, 9, "sorcery", [coins(1, 4000, 7000), drop("cooked_sturgeon", 1, 5, 8), drop("sevenfold_bar", 0.5)],
+    aggro=4, respawn=180, colors={"skin": "#c8d0b0", "cloth": "#141830"}, scale=1.8, boss=True, weak="stab",
+    slam={"every": 10, "delay": 3, "damage": 11}, wards={"every": 14, "styles": ["sorcery", "archery", "melee"]})
+
 foe("cow", "Cow", "cow", 2, 8, 1, 1, 1, "melee", [drop("raw_beef", 1), drop("hide", 1), drop("bone", 1)], colors={"skin": "#8a5a3a"})
 foe("sheep", "Sheep", "sheep", 1, 7, 1, 1, 1, "melee", [drop("wool", 1), drop("bone", 1)], colors={"skin": "#ece6d8"})
 foe("chicken", "Chicken", "chicken", 1, 3, 1, 1, 1, "melee", [drop("raw_fowl", 1), drop("feather", 1, 5, 15), drop("bone", 1)], colors={"skin": "#f4f0e6"})
@@ -632,6 +658,8 @@ person("aster", "Aster of the Radiant Path", look="pleiadian", skin="#e8c8a8", c
 person("unit_seven", "Unit Seven, last of the Saturnian Wardens", look="machine", skin="#5a6478", cloth="#3a3f4a", trim="#d8a83a", staff="#d8a83a")
 
 person("tally", "Tally, the counting-engine", look="machine", skin="#a8844a", cloth="#4a4038")
+
+person("sela", "Sela, who keeps the last beacon", look="pleiadian", skin="#e8c8a8", cloth="#c8c4e8", hair="#f0ecd8", eyes="#59b8ff", trim="#d8b13c", robe=True)
 
 # ------------------------------------------------------------------- shops
 SHOPS = {
@@ -1062,6 +1090,35 @@ quest("depths_regulator", "The Regulator", "tally",
         ("That is for those who live under it.", "them", "Then I must go up and ask them. I have never been up. I have written that down.", {"covenant": 60}))],
   dict(xp={"attack": 14000, "defense": 14000, "vitality": 10000, "devotion": 5000}, items={"architect_spear": 1, "saturnian_legs": 1, "copper_coin": 6000}, rep={"saturnian_wardens": 200}), requires="depths_hours")
 
+quest("frontier_stair", "The Sky Behind the Sky", "tally",
+  "The wheel drove the lamps overhead. I have counted them and never seen one near. There is a stair. Someone up there still answers my signal, once in a great while.",
+  "I'll climb.",
+  [speak("Climb the stair in the deep hall and find who answers.", "sela",
+        "You came up through the engines. Most who try stop at the snow. You will want to ask whether this is the true sky. It is a truer one. I would not say more than that.", "What is wrong here?"),
+   kill("Lay 5 star husks to rest on the middle island.", "star_husk", 5, "sela", "North across the long bridge. A cutting edge holds them together less.",
+        "They were keepers once. They kept until there was nothing of them but the keeping.", "Who kept them at it?")],
+  dict(xp={"defense": 12000, "vitality": 10000, "dimensional_studies": 6000}, items={"cooked_sturgeon": 8}, rep={"radiant_path": 60}), requires="depths_regulator")
+quest("frontier_names", "What the Stars Were Told", "sela",
+  "Read what the keeper of the books wrote. Then kindle the three beacons, so there is light here that nobody is counting.",
+  "I'll do it.",
+  [study("Read 'The Last Ledger', beside the landing.", ["last_ledger"], "sela", "The lectern on this island.",
+        "Yield, nil. All that time. Do you know, I find I am sorry for the one who wrote it, and I did not come here to be.", "You can be both."),
+   visit("Kindle the three dark beacons: west, east and on the middle island.", ["beacon_1", "beacon_2", "beacon_3"], "sela",
+        "Far apart, on the outer stones.", "Three lights. Nobody ordered them.", "What next?"),
+   kill("Break 4 seraph engines on the outer islands.", "seraph_engine", 4, "sela", "West and east. They shoot; close on them, and crush.",
+        "The way to the last island is unguarded. The one who keeps the books is there.", "Then I'll go.")],
+  dict(xp={"attack": 13000, "strength": 13000, "contemplation": 6000}, items={"sevenfold_divine_head": 1}, rep={"covenant": 100, "radiant_path": 80}), requires="frontier_stair")
+quest("frontier_throne", "The Last Administrator", "sela",
+  "One still keeps the books for a harvest that ended. It will not stop because we are right. It changes its defence as you change your attack. Carry everything you have.",
+  "I'll face it.",
+  [kill("Defeat the Last Administrator on the northern island.", "administrator", 1, "sela", "North, under the arch. Leave the lit ground at once.",
+        "It is finished, or that one of it is. The books are open, and the lamps are ours to tend or not. What shall be done with the sky?", "Let me think."),
+   choose("Tell Sela what becomes of the sky.", "sela", "Say it, and we will begin, knowing we may be wrong.",
+        ("Tell everyone below what it is.", "tell", "Then there will be weeping, and argument, and some will call you a liar. Good. They will be arguing about something real.", {"covenant": 80, "radiant_path": 60}),
+        ("Keep the lamps lit, and let people ask in their own time.", "keep", "A quiet answer, waiting for a question. I can do that, if I am honest when asked.", {"nameless_wanderers": 100}),
+        ("Give the books to both crowns and the Current.", "share", "Three hands on one ledger. Slow, quarrelsome, and hard to turn into a harvest again.", {"emerald_crown": 60, "sapphire_crown": 60, "open_current": 60}))],
+  dict(xp={"attack": 20000, "defense": 20000, "vitality": 15000, "devotion": 8000}, items={"regeneration_scepter": 1, "copper_coin": 10000}, rep={"covenant": 200}), requires="frontier_names")
+
 tell(globals())
 
 def early_quest(*args, **kw):
@@ -1160,9 +1217,12 @@ HELLO = {
  "sister_neru": "Wash your hands, then tell me what hurts.", "aster": "Light is not a place you arrive at.",
  "unit_seven": "IDENTIFY. ...No. There is no one left to tell. Hello.",
  "tally": "Hour noted. Visitor noted. Sit, if you have joints for it.",
+ "sela": "Look up if you like. There is more of it here.",
 }
 marked = lambda q, v: {"mark": [q, v]}
 TOPICS = {
+ "sela": [("Is this the last sky?", "I do not know. I have not found an edge, and I have stopped calling that proof there is none."),
+          ("Is Min-Hapi here?", "I have seen a green light move between the beacons, twice. I was tired both times. Make of it what you can bear to be wrong about.")],
  "tally": [("Are you a person?", "I have written that question down four thousand times. The answers differ. I take that as a sign of something."),
            ("What is above you?", "Snow, a gate, a mantid who says they are sorry, and, I am told, a goddess. I have only counted the first.")],
  "tzira": [("Did you make this world?", "I laid some of its stones, to another's drawing. Who made the drawer I never asked. The ground you walk on was made. The walking was not."),

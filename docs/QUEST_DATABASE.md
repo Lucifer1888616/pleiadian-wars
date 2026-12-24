@@ -353,6 +353,31 @@
 - Step 3: Tell Tally what the great wheel should do.
 - Reward: Attack 14000 xp; Defense 14000 xp; Vitality 10000 xp; Devotion 5000 xp; Spear of the Forgotten Architect x1; Saturnian Clockwork greaves x1; Copper coin x6000; Saturnian Wardens +200
 
+## The Sky Behind the Sky
+
+- Given by: Tally, the counting-engine
+- After: The Regulator
+- Step 1: Climb the stair in the deep hall and find who answers.
+- Step 2: Lay 5 star husks to rest on the middle island.
+- Reward: Defense 12000 xp; Vitality 10000 xp; Dimensional Studies 6000 xp; Cooked sturgeon x8; Order of the Radiant Path +60
+
+## What the Stars Were Told
+
+- Given by: Sela, who keeps the last beacon
+- After: The Sky Behind the Sky
+- Step 1: Read 'The Last Ledger', beside the landing.
+- Step 2: Kindle the three dark beacons: west, east and on the middle island.
+- Step 3: Break 4 seraph engines on the outer islands.
+- Reward: Attack 13000 xp; Strength 13000 xp; Contemplation 6000 xp; Sevenfold Divine helm x1; Covenant of Min-Hapi +100; Order of the Radiant Path +80
+
+## The Last Administrator
+
+- Given by: Sela, who keeps the last beacon
+- After: What the Stars Were Told
+- Step 1: Defeat the Last Administrator on the northern island.
+- Step 2: Tell Sela what becomes of the sky.
+- Reward: Attack 20000 xp; Defense 20000 xp; Vitality 15000 xp; Devotion 8000 xp; Scepter of Divine Regeneration x1; Copper coin x10000; Covenant of Min-Hapi +200
+
 ## Lamps Along the Road
 
 - Given by: Keeper Ysolde

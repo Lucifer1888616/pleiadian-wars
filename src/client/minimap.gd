@@ -51,7 +51,9 @@ func _draw() -> void:
 				continue
 			var style := map.style_at(t)
 			var c := Color(style.ground[hash(t) % style.ground.size()])
-			if map.water.has(t):
+			if map.void_tiles.has(t):
+				c = Color("#0a0d24")
+			elif map.water.has(t):
 				c = Color("#3f6fae")
 			elif map.walls.has(t):
 				c = Color("#e8e8e8")

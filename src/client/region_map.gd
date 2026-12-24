@@ -22,7 +22,9 @@ func _init(region: GameMap, at: Vector2i) -> void:
 			var t := Vector2i(x, y)
 			var style := map.style_at(t)
 			var c := Color(style.ground[0])
-			if map.water.has(t):
+			if map.void_tiles.has(t):
+				c = Color("#0a0d24")
+			elif map.water.has(t):
 				c = Color("#3f7fae")
 			elif map.walls.has(t):
 				c = Color("#eeeeee")

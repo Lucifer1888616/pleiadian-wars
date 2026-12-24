@@ -25,9 +25,6 @@ Architects understood.
 | Temple of the Black Cube | Where the High Priest keeps a splinter of the Cube |
 | The Pale Wilderness | Snow over old engines: wraiths, trolls, sentinels and the Last Gate |
 | The Saturnian Depths | The great wheel beneath the snow, still turning for a harvest that stopped |
+| The Celestial Frontier | Stone islands above the sky, where one still keeps the books |
 
 The Hermitage above Greenriver appears only in *The Prophet's Road*.
-
-## Regions not yet built
-
-The Celestial Frontier.

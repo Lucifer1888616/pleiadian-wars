@@ -51,6 +51,10 @@ Added with the Saturnian Depths (Saturnian machines are from the books; these
 particulars are not): the great wheel, Tally and its ledger, the Regulator and
 the governors.
 
+Added with the Celestial Frontier (not in the books): the lamps as stars, Sela,
+the star husks and seraph engines, the Last Ledger and the Last Administrator.
+Whether any sky lies beyond this one is left open.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

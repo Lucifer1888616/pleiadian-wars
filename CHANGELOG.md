@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14: The Celestial Frontier
+
+- Islands of pale stone among the stars, reached by a stair from the deep hall
+  once the Regulator has fallen.
+- Star husks, seraph engines and the Last Administrator.
+- Act VI: three quests with Sela, a new book, and the Scepter of Divine
+  Regeneration. Protocol 17.
+
 ## 0.13: The Saturnian Depths
 
 - A clockwork underworld beneath the Pale Wilderness, opened once the Warden of

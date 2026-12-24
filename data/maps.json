@@ -681,6 +681,11 @@
     "shaft_up",
     28,
     70
+   ],
+   [
+    "sky_stair",
+    40,
+    8
    ]
   ],
   "npcs": [
@@ -791,6 +796,253 @@
    ]
   ],
   "level": 38
+ },
+ "frontier": {
+  "name": "The Celestial Frontier",
+  "size": [
+   60,
+   80
+  ],
+  "spawn": [
+   30,
+   74
+  ],
+  "ground": [
+   "#c8c4d8",
+   "#bcb8d0",
+   "#d2cee0"
+  ],
+  "path": "#8a84c0",
+  "edge": "#6a62a0",
+  "sky": "#070a1e",
+  "prop": "star_crystal",
+  "prop_color": "#9ab8ff",
+  "seed": 211,
+  "scatter": 40,
+  "water": [],
+  "walls": [],
+  "paths": [
+   [
+    28,
+    54,
+    3,
+    13
+   ],
+   [
+    15,
+    37,
+    3,
+    4
+   ],
+   [
+    42,
+    37,
+    3,
+    4
+   ],
+   [
+    29,
+    18,
+    3,
+    23
+   ],
+   [
+    29,
+    67,
+    3,
+    6
+   ]
+  ],
+  "structures": [
+   [
+    "star_arch",
+    30,
+    65
+   ],
+   [
+    "star_arch",
+    30,
+    17
+   ],
+   [
+    "obelisk_tall",
+    22,
+    6
+   ],
+   [
+    "obelisk_tall",
+    38,
+    6
+   ],
+   [
+    "obelisk_tall",
+    16,
+    42
+   ],
+   [
+    "obelisk_tall",
+    43,
+    42
+   ]
+  ],
+  "objects": [
+   [
+    "bank",
+    23,
+    70
+   ],
+   [
+    "range",
+    37,
+    70
+   ],
+   [
+    "spring",
+    24,
+    74
+   ],
+   [
+    "prayer_altar",
+    36,
+    74
+   ],
+   [
+    "lectern_last_ledger",
+    34,
+    68
+   ],
+   [
+    "beacon_1",
+    4,
+    24
+   ],
+   [
+    "beacon_2",
+    55,
+    24
+   ],
+   [
+    "beacon_3",
+    17,
+    52
+   ],
+   [
+    "sky_down",
+    30,
+    77
+   ]
+  ],
+  "npcs": [
+   [
+    "sela",
+    26,
+    68
+   ],
+   [
+    "star_husk",
+    19,
+    45
+   ],
+   [
+    "star_husk",
+    25,
+    49
+   ],
+   [
+    "star_husk",
+    39,
+    45
+   ],
+   [
+    "star_husk",
+    36,
+    50
+   ],
+   [
+    "star_husk",
+    22,
+    43
+   ],
+   [
+    "star_husk",
+    41,
+    51
+   ],
+   [
+    "star_husk",
+    33,
+    44
+   ],
+   [
+    "seraph_engine",
+    6,
+    27
+   ],
+   [
+    "seraph_engine",
+    12,
+    33
+   ],
+   [
+    "seraph_engine",
+    47,
+    27
+   ],
+   [
+    "seraph_engine",
+    53,
+    33
+   ],
+   [
+    "seraph_engine",
+    50,
+    30
+   ],
+   [
+    "seraph_engine",
+    9,
+    30
+   ],
+   [
+    "administrator",
+    30,
+    6
+   ]
+  ],
+  "level": 44,
+  "stars": true,
+  "islands": [
+   [
+    20,
+    66,
+    20,
+    12
+   ],
+   [
+    14,
+    40,
+    32,
+    15
+   ],
+   [
+    2,
+    22,
+    16,
+    16
+   ],
+   [
+    42,
+    22,
+    16,
+    16
+   ],
+   [
+    18,
+    2,
+    24,
+    17
+   ]
+  ]
  },
  "world": {
   "name": "Amenthara",

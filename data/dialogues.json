@@ -10727,6 +10727,23 @@
      }
     ]
    },
+   "offer_frontier_stair": {
+    "text": "The wheel drove the lamps overhead. I have counted them and never seen one near. There is a stair. Someone up there still answers my signal, once in a great while.",
+    "options": [
+     {
+      "text": "I'll climb.",
+      "do": [
+       [
+        "start_quest",
+        "frontier_stair"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "I have written that question down four thousand times. The answers differ. I take that as a sign of something.",
     "options": [
@@ -10787,11 +10804,482 @@
       }
      },
      {
+      "text": "About: The Sky Behind the Sky",
+      "goto": "offer_frontier_stair",
+      "if": {
+       "all": [
+        {
+         "quest": "frontier_stair",
+         "stage": "new"
+        },
+        {
+         "quest": "depths_regulator",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
       "text": "Are you a person?",
       "goto": "topic_0"
      },
      {
       "text": "What is above you?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "sela": {
+  "entry": [
+   {
+    "if": {
+     "quest": "frontier_stair",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "frontier_stair_0"
+   },
+   {
+    "if": {
+     "quest": "frontier_stair",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "frontier_stair_1"
+   },
+   {
+    "if": {
+     "quest": "frontier_stair",
+     "stage": 1
+    },
+    "node": "frontier_stair_1_wait"
+   },
+   {
+    "if": {
+     "quest": "frontier_names",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "frontier_names_0"
+   },
+   {
+    "if": {
+     "quest": "frontier_names",
+     "stage": 0
+    },
+    "node": "frontier_names_0_wait"
+   },
+   {
+    "if": {
+     "quest": "frontier_names",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "frontier_names_1"
+   },
+   {
+    "if": {
+     "quest": "frontier_names",
+     "stage": 1
+    },
+    "node": "frontier_names_1_wait"
+   },
+   {
+    "if": {
+     "quest": "frontier_names",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "frontier_names_2"
+   },
+   {
+    "if": {
+     "quest": "frontier_names",
+     "stage": 2
+    },
+    "node": "frontier_names_2_wait"
+   },
+   {
+    "if": {
+     "quest": "frontier_throne",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "frontier_throne_0"
+   },
+   {
+    "if": {
+     "quest": "frontier_throne",
+     "stage": 0
+    },
+    "node": "frontier_throne_0_wait"
+   },
+   {
+    "if": {
+     "quest": "frontier_throne",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "frontier_throne_1"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "frontier_stair_0": {
+    "text": "You came up through the engines. Most who try stop at the snow. You will want to ask whether this is the true sky. It is a truer one. I would not say more than that.",
+    "options": [
+     {
+      "text": "What is wrong here?",
+      "do": [
+       [
+        "advance",
+        "frontier_stair"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "frontier_stair_1": {
+    "text": "They were keepers once. They kept until there was nothing of them but the keeping.",
+    "options": [
+     {
+      "text": "Who kept them at it?",
+      "do": [
+       [
+        "advance",
+        "frontier_stair"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "frontier_stair_1_wait": {
+    "text": "North across the long bridge. A cutting edge holds them together less.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "frontier_names_0": {
+    "text": "Yield, nil. All that time. Do you know, I find I am sorry for the one who wrote it, and I did not come here to be.",
+    "options": [
+     {
+      "text": "You can be both.",
+      "do": [
+       [
+        "advance",
+        "frontier_names"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "frontier_names_0_wait": {
+    "text": "The lectern on this island.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "frontier_names_1": {
+    "text": "Three lights. Nobody ordered them.",
+    "options": [
+     {
+      "text": "What next?",
+      "do": [
+       [
+        "advance",
+        "frontier_names"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "frontier_names_1_wait": {
+    "text": "Far apart, on the outer stones.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "frontier_names_2": {
+    "text": "The way to the last island is unguarded. The one who keeps the books is there.",
+    "options": [
+     {
+      "text": "Then I'll go.",
+      "do": [
+       [
+        "advance",
+        "frontier_names"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "frontier_names_2_wait": {
+    "text": "West and east. They shoot; close on them, and crush.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_frontier_names": {
+    "text": "Read what the keeper of the books wrote. Then kindle the three beacons, so there is light here that nobody is counting.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "frontier_names"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "frontier_throne_0": {
+    "text": "It is finished, or that one of it is. The books are open, and the lamps are ours to tend or not. What shall be done with the sky?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "frontier_throne"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "frontier_throne_0_wait": {
+    "text": "North, under the arch. Leave the lit ground at once.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "frontier_throne_1_tell": {
+    "text": "Then there will be weeping, and argument, and some will call you a liar. Good. They will be arguing about something real.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "frontier_throne_1_keep": {
+    "text": "A quiet answer, waiting for a question. I can do that, if I am honest when asked.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "frontier_throne_1_share": {
+    "text": "Three hands on one ledger. Slow, quarrelsome, and hard to turn into a harvest again.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "frontier_throne_1": {
+    "text": "Say it, and we will begin, knowing we may be wrong.",
+    "options": [
+     {
+      "text": "Tell everyone below what it is.",
+      "goto": "frontier_throne_1_tell",
+      "do": [
+       [
+        "mark",
+        "frontier_throne",
+        "tell"
+       ],
+       [
+        "rep",
+        "covenant",
+        80
+       ],
+       [
+        "rep",
+        "radiant_path",
+        60
+       ],
+       [
+        "advance",
+        "frontier_throne"
+       ]
+      ]
+     },
+     {
+      "text": "Keep the lamps lit, and let people ask in their own time.",
+      "goto": "frontier_throne_1_keep",
+      "do": [
+       [
+        "mark",
+        "frontier_throne",
+        "keep"
+       ],
+       [
+        "rep",
+        "nameless_wanderers",
+        100
+       ],
+       [
+        "advance",
+        "frontier_throne"
+       ]
+      ]
+     },
+     {
+      "text": "Give the books to both crowns and the Current.",
+      "goto": "frontier_throne_1_share",
+      "do": [
+       [
+        "mark",
+        "frontier_throne",
+        "share"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        60
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        60
+       ],
+       [
+        "rep",
+        "open_current",
+        60
+       ],
+       [
+        "advance",
+        "frontier_throne"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_frontier_throne": {
+    "text": "One still keeps the books for a harvest that ended. It will not stop because we are right. It changes its defence as you change your attack. Carry everything you have.",
+    "options": [
+     {
+      "text": "I'll face it.",
+      "do": [
+       [
+        "start_quest",
+        "frontier_throne"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "I do not know. I have not found an edge, and I have stopped calling that proof there is none.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "I have seen a green light move between the beacons, twice. I was tired both times. Make of it what you can bear to be wrong about.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Look up if you like. There is more of it here.",
+    "options": [
+     {
+      "text": "About: What the Stars Were Told",
+      "goto": "offer_frontier_names",
+      "if": {
+       "all": [
+        {
+         "quest": "frontier_names",
+         "stage": "new"
+        },
+        {
+         "quest": "frontier_stair",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Last Administrator",
+      "goto": "offer_frontier_throne",
+      "if": {
+       "all": [
+        {
+         "quest": "frontier_throne",
+         "stage": "new"
+        },
+        {
+         "quest": "frontier_names",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Is this the last sky?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Is Min-Hapi here?",
       "goto": "topic_1"
      },
      {

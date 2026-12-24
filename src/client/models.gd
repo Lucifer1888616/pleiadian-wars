@@ -307,6 +307,12 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 			return _wraith(Color(colors.get("skin", "#dbe4ee")), Color(colors.get("cloth", "#8c9ab0")))
 		"troll":
 			return _troll(Color(colors.get("skin", "#93a8b8")), Color(colors.get("cloth", "#4c4a52")))
+		"husk":
+			return _husk(Color(colors.get("skin", "#cfd8ff")), Color(colors.get("cloth", "#232850")))
+		"seraph":
+			return _seraph(Color(colors.get("skin", "#e8e4f4")), Color(colors.get("cloth", "#d8b13c")))
+		"administrator":
+			return _administrator(Color(colors.get("skin", "#c8d0b0")), Color(colors.get("cloth", "#141830")))
 		"drone":
 			return _drone(Color(colors.get("skin", "#b8924a")), Color(colors.get("cloth", "#5a6478")))
 		"gearhound":
@@ -1210,6 +1216,129 @@ static func _automaton(iron: Color, brass: Color) -> Node3D:
 		_gear(b, Vector3(0, 0.99, 0), 0.11, 0.03, 10, iron.lightened(0.15), Vector3.UP, false))
 	return root
 
+## What is left of a keeper: the shape of the coat, with the night in it.
+static func _husk(light: Color, dark: Color) -> Node3D:
+	var root := _wraith(light, dark)
+	_part(root.get_node("torso"), Vector3.ZERO, "specks", func(b: Builder):
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 17
+		for i in 26:
+			var y := rng.randf_range(-0.55, 0.3)
+			var a := rng.randf() * TAU
+			var r := 0.2 if y > -0.3 else 0.23
+			b.blob(Vector3(sin(a) * r, y, cos(a) * r * 0.68 - 0.03), Vector3.ONE * rng.randf_range(0.008, 0.018), light, 4, 0.0))
+	return root
+
+## A hovering engine of six vanes about one bright core.
+static func _seraph(white: Color, gold: Color) -> Node3D:
+	var root := Node3D.new()
+	var torso := _part(root, Vector3(0, 1.25, 0), "torso", func(b: Builder):
+		b.fixed = "metal"
+		b.tube([[Vector3(0, 0.36, 0), 0.03, 0.03], [Vector3(0, 0.24, 0), 0.12, 0.11], [Vector3(0, 0.0, 0), 0.19, 0.15],
+			[Vector3(0, -0.28, 0), 0.09, 0.08], [Vector3(0, -0.62, 0), 0.004, 0.004]], 10, white)
+		b.blob(Vector3(0, 0.04, 0.15), Vector3(0.085, 0.085, 0.04), Color("#9fe8ff"), 12, 0.0)
+		for i in 12:
+			var a := TAU * i / 12.0
+			b.blob(Vector3(sin(a) * 0.11, 0.04 + cos(a) * 0.11, 0.155), Vector3.ONE * 0.016, gold, 5, 0.0)
+		b.blob(Vector3(0, 0.47, 0), Vector3(0.09, 0.1, 0.09), white, 11, 0.0)
+		b.box(Vector3(0, 0.47, 0.085), Vector3(0.1, 0.022, 0.012), Color("#ffd86a"))
+		_gear(b, Vector3(0, 0.66, -0.02), 0.19, 0.025, 14, gold, Vector3(0, 0.3, 1).normalized(), false))
+	for side in [-1, 1]:
+		var wing := _part(torso, Vector3(side * 0.16, 0.12, -0.08), "arm_l" if side < 0 else "arm_r", func(b: Builder):
+			b.fixed = "metal"
+			for i in 3:
+				var rise := 0.55 - i * 0.42
+				var reach := 0.95 - i * 0.14
+				var root_at := Vector3(0, 0.05 - i * 0.09, 0)
+				var tip := Vector3(side * reach, rise, -0.22)
+				b.rod(root_at, tip, 0.028, 0.008, 6, gold)
+				for k in 6:
+					var t := (k + 1) / 7.0
+					var at := root_at.lerp(tip, t)
+					b.tube([[at, 0.05, 0.008], [at + Vector3(side * 0.07, -0.34 + t * 0.14, -0.04), 0.004, 0.002]], 5, white.darkened(0.06 * (k % 2))))
+		wing.position = Vector3(side * 0.16, 0.12, -0.08)
+	return root
+
+## Tall, robed, four-handed, with the old rings still turning about the head.
+static func _administrator(skin: Color, robe: Color) -> Node3D:
+	var root := Node3D.new()
+	var gold := Color("#d8b13c")
+	var torso := _part(root, Vector3(0, 1.0, 0), "torso", func(b: Builder):
+		b.tube([[Vector3(0, -0.98, -0.02), 0.34, 0.27], [Vector3(0, -0.5, 0), 0.22, 0.18], [Vector3(0, 0.02, 0), 0.15, 0.12],
+			[Vector3(0, 0.38, 0.01), 0.24, 0.16], [Vector3(0, 0.56, 0), 0.27, 0.13], [Vector3(0, 0.64, 0), 0.09, 0.08]], 14, robe)
+		b.tube([[Vector3(0, -0.93, 0.262), 0.03, 0.006], [Vector3(0, 0.0, 0.128), 0.035, 0.006], [Vector3(0, 0.55, 0.135), 0.06, 0.006]], 6, gold)
+		b.loft([[Vector3(0, -0.98, -0.02), 0.345, 0.275], [Vector3(0, -0.9, -0.02), 0.335, 0.265]], 14, gold, 2.0, false)
+		for y in [0.05, 0.3]:
+			b.blob(Vector3(0, y, 0.155), Vector3(0.035, 0.035, 0.015), Color("#9fe8ff"), 8, 0.0)
+		# the long mantid head
+		b.rod(Vector3(0, 0.62, 0), Vector3(0, 0.82, 0.02), 0.05, 0.04, 8, skin)
+		b.tube([[Vector3(0, 0.8, 0.04), 0.04, 0.04], [Vector3(0, 0.88, 0.07), 0.07, 0.065], [Vector3(0, 1.0, 0.04), 0.17, 0.09],
+			[Vector3(0, 1.07, 0.02), 0.19, 0.08], [Vector3(0, 1.12, 0.0), 0.07, 0.05]], 12, skin)
+		for x in [-1, 1]:
+			b.blob(Vector3(x * 0.125, 1.035, 0.085), Vector3(0.062, 0.044, 0.045), Color("#0c0c18"), 10, 0.0)
+			b.blob(Vector3(x * 0.11, 1.052, 0.128), Vector3(0.014, 0.011, 0.008), Color("#ff6a4a"), 6, 0.0)
+			b.rod(Vector3(x * 0.05, 1.11, 0.03), Vector3(x * 0.22, 1.38, 0.1), 0.012, 0.003, 4, skin.darkened(0.3))
+		b.fixed = "metal"
+		for ring in [[0.42, Vector3.BACK], [0.52, Vector3(0.3, 0.2, 1).normalized()]]:
+			var axis: Vector3 = ring[1]
+			var u := axis.cross(Vector3.UP).normalized()
+			var v := axis.cross(u).normalized()
+			var mid := Vector3(0, 0.98, -0.12)
+			var last: Vector3 = mid + u * ring[0]
+			for i in range(1, 25):
+				var next: Vector3 = mid + (u * cos(TAU * i / 24.0) + v * sin(TAU * i / 24.0)) * ring[0]
+				b.rod(last, next, 0.016, 0.016, 5, gold)
+				if i % 3 == 0:
+					b.blob(next, Vector3.ONE * 0.032, Color("#9fe8ff"), 6, 0.0)
+				last = next)
+	# four long hands: two that write and two that hold the book
+	for side in [-1, 1]:
+		var arm := _part(torso, Vector3(side * 0.27, 0.5, 0), "arm_l" if side < 0 else "arm_r", func(b: Builder):
+			b.tube([[Vector3.ZERO, 0.07, 0.07], [Vector3(side * 0.13, -0.3, 0.02), 0.05, 0.05], [Vector3(side * 0.12, -0.48, 0.2), 0.075, 0.075]], 9, robe, null, false)
+			b.rod(Vector3(side * 0.12, -0.46, 0.18), Vector3(side * 0.11, -0.54, 0.28), 0.026, 0.02, 7, skin)
+			for t in [-0.03, 0.0, 0.03]:
+				b.rod(Vector3(side * 0.11 + t, -0.54, 0.28), Vector3(side * 0.1 + t * 1.8, -0.66, 0.33), 0.012, 0.003, 4, skin))
+		arm.position = Vector3(side * 0.27, 0.5, 0)
+		_part(torso, Vector3(side * 0.2, 0.3, 0.04), "lower_%d" % side, func(b: Builder):
+			b.tube([[Vector3.ZERO, 0.055, 0.055], [Vector3(side * 0.1, -0.22, 0.08), 0.04, 0.04], [Vector3(-side * 0.04, -0.24, 0.28), 0.05, 0.05]], 8, robe, null, false)
+			b.blob(Vector3(-side * 0.07, -0.245, 0.31), Vector3.ONE * 0.032, skin, 7, 0.0))
+	_part(torso, Vector3(0, 0.06, 0.36), "ledger", func(b: Builder):
+		b.fixed = "grain"
+		for x in [-1, 1]:
+			b.box(Vector3(x * 0.1, 0, 0), Vector3(0.19, 0.025, 0.25), Color("#e8e0c8"))
+		b.box(Vector3(0, -0.02, 0), Vector3(0.42, 0.02, 0.28), Color("#5a1a22")))
+	return root
+
+## Rock hanging under the edge of an island.
+static func underside(b: Builder, at: Vector3, stone: Color, tile: Vector2i) -> void:
+	var n := absi(hash(tile))
+	var deep := 0.7 + (n % 7) * 0.28
+	b.frustum(at + Vector3(0, -0.4, 0), 0.62, 0.74, 0.34, 5, stone.lightened(0.12), n % 6)
+	b.frustum(at + Vector3(0, -0.4 - deep, 0), 0.04, 0.6, deep, 5, stone.darkened(0.1 + 0.05 * (n % 3)), n % 6)
+
+## Points of light all about, drawn without fog so they stay sharp.
+static func starfield() -> Node3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 99
+	for i in 900:
+		var at := Vector3(rng.randf_range(-55, 55), rng.randf_range(-40, -3), rng.randf_range(-55, 40))
+		var r := rng.randf_range(0.03, 0.09) * (2.6 if rng.randf() < 0.03 else 1.0)
+		var tint: Color = [Color("#ffffff"), Color("#cfe0ff"), Color("#fff0c8"), Color("#ffd8d8")][rng.randi() % 4]
+		st.set_color(tint)
+		for v in [Vector3(-r, 0, 0), Vector3(0, 0, -r), Vector3(r, 0, 0), Vector3(-r, 0, 0), Vector3(r, 0, 0), Vector3(0, 0, r)]:
+			st.add_vertex(at + v)
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.vertex_color_use_as_albedo = true
+	glow.cull_mode = BaseMaterial3D.CULL_DISABLED
+	glow.disable_fog = true
+	var node := MeshInstance3D.new()
+	node.mesh = st.commit()
+	node.material_override = glow
+	return node
+
 ## The Lady: green, gold-eyed, in white linen, with exactly seven arms.
 static func minhapi() -> Node3D:
 	var root := Node3D.new()
@@ -1981,6 +2110,21 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 				for x in [-0.25, 0.25]:
 					b.rod(at + Vector3(x - 0.05, y - 0.07, 0.16), at + Vector3(x + 0.05, y + 0.07, 0.16), 0.018, 0.018, 4, Color("#b89a68"))
 				b.tex = "plank"
+		"star_arch":
+			# two slim horns of stone that almost meet
+			var pale := Color("#d8d4ec")
+			b.tex = "marble"
+			for side in [-1.0, 1.0]:
+				var last := at + Vector3(side * 1.9, 0, 0)
+				_masonry(b, last + Vector3(0, 0.12, 0), Vector3(0.6, 0.24, 0.6), pale.darkened(0.2), 0.24, "marble")
+				b.tex = "marble"
+				for i in range(1, 11):
+					var t := i / 10.0
+					var next := at + Vector3(side * (1.9 - 1.75 * t * t), 4.0 * sin(t * PI * 0.55), 0)
+					b.rod(last, next, 0.22 - 0.017 * (i - 1), 0.22 - 0.017 * i, 8, pale.darkened(0.03 * (i % 2)))
+					last = next
+			b.tex = "metal"
+			b.emblem(at + Vector3(0, 4.3, 0), 0.32, Color("#f2e4a8"))
 		"great_gear":
 			# a wheel as tall as a house, half sunk in its pit, meshed with a smaller
 			_masonry(b, at + Vector3(0, 0.12, 0), Vector3(3.0, 0.24, 1.6), Color("#5a5048"), 0.24)
@@ -2282,6 +2426,15 @@ static func prop(b: Builder, model: String, at: Vector3, color: Color, rng: Rand
 			_fir(b, at, s, turn, color, trunk)
 		"oak":
 			_broadleaf(b, at, s, turn, color, trunk)
+		"star_crystal":
+			b.smooth = false
+			b.tex = "metal"
+			b.frustum(at, 0.26 * s, 0.12 * s, 0.18 * s, 7, Color("#8a84b0"))
+			for i in 4:
+				var off := Vector3(cos(turn + i * 1.7), 0, sin(turn + i * 1.7)) * (0.0 if i == 0 else 0.2 * s)
+				var high := (1.2 if i == 0 else 0.55) * s
+				b.rod(at + off, at + off * 1.7 + Vector3(0, high, 0), 0.1 * s if i == 0 else 0.06 * s, 0.075 * s if i == 0 else 0.045 * s, 6, color.lightened(0.07 * i))
+				b.rod(at + off * 1.7 + Vector3(0, high, 0), at + off * 1.9 + Vector3(0, high + 0.22 * s, 0), 0.075 * s if i == 0 else 0.045 * s, 0.002, 6, Color("#e8f0ff"))
 		"cog_pillar":
 			b.smooth = false
 			b.tex = "metal"
@@ -2428,6 +2581,10 @@ static func decoration(b: Builder, kind: String, at: Vector3, rng: RandomNumberG
 				var off := Vector3(rng.randf_range(-0.18, 0.18), 0, rng.randf_range(-0.18, 0.18))
 				var lean := Vector3(rng.randf_range(-0.08, 0.08), rng.randf_range(0.14, 0.34), rng.randf_range(-0.08, 0.08))
 				b.rod(at + off, at + off + lean, 0.05, 0.002, 5, Color("#bfe8f8"))
+		"star_shard":
+			b.tex = "metal"
+			var lean := Vector3(rng.randf_range(-0.06, 0.06), rng.randf_range(0.1, 0.22), rng.randf_range(-0.06, 0.06))
+			b.rod(at, at + lean, 0.035, 0.002, 4, Color("#bcd4ff"))
 		"cog":
 			b.tex = "metal"
 			_gear(b, at + Vector3(0, 0.02, 0), rng.randf_range(0.08, 0.2), 0.035, 9, Color("#9a7a42").darkened(rng.randf() * 0.3), Vector3.UP, rng.randf() < 0.6)

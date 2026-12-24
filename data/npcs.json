@@ -1046,6 +1046,153 @@
    ]
   }
  },
+ "star_husk": {
+  "name": "Star husk",
+  "look": "husk",
+  "level": 50,
+  "hp": 64,
+  "attack": 45,
+  "defence": 30,
+  "max_hit": 9,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 150,
+    "max": 350
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.6,
+    "min": 20,
+    "max": 50
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.4,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "healing_draught",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 45,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#cfd8ff",
+   "cloth": "#232850"
+  },
+  "weak": "slash"
+ },
+ "seraph_engine": {
+  "name": "Seraph engine",
+  "look": "seraph",
+  "level": 54,
+  "hp": 86,
+  "attack": 46,
+  "defence": 36,
+  "max_hit": 10,
+  "style": "archery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 180,
+    "max": 420
+   },
+   {
+    "item": "arrows",
+    "chance": 0.7,
+    "min": 30,
+    "max": 80
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "mithralite_bar",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 50,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#e8e4f4",
+   "cloth": "#d8b13c"
+  },
+  "weak": "crush"
+ },
+ "administrator": {
+  "name": "The Last Administrator",
+  "look": "administrator",
+  "level": 66,
+  "hp": 190,
+  "attack": 46,
+  "defence": 32,
+  "max_hit": 9,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 4000,
+    "max": 7000
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 1,
+    "min": 5,
+    "max": 8
+   },
+   {
+    "item": "sevenfold_bar",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 4,
+  "respawn": 180,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#c8d0b0",
+   "cloth": "#141830"
+  },
+  "scale": 1.8,
+  "boss": true,
+  "weak": "stab",
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 11
+  },
+  "wards": {
+   "every": 14,
+   "styles": [
+    "sorcery",
+    "archery",
+    "melee"
+   ]
+  }
+ },
  "cow": {
   "name": "Cow",
   "look": "cow",
@@ -1716,5 +1863,22 @@
   "wander": 0,
   "level": 0,
   "hp": 1
+ },
+ "sela": {
+  "name": "Sela, who keeps the last beacon",
+  "look": "pleiadian",
+  "hostile": false,
+  "colors": {
+   "skin": "#e8c8a8",
+   "cloth": "#c8c4e8",
+   "hair": "#f0ecd8",
+   "eyes": "#59b8ff"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "trim": "#d8b13c",
+  "robe": true
  }
 }

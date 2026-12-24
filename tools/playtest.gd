@@ -7,7 +7,7 @@ const GIVE_UP := 200000  # ticks, about 33 hours of play
 const FOOD := "cooked_trout"
 const STORY := ["stranger", "broken_shrine", "seven_armed", "summons", "journey", "pilgrimage", "unsayable",
 	"emerald_king", "sapphire_throne", "watch_oath", "covenant", "prison", "gods_born", "beneath_abbey", "arm_wisdom", "arm_sovereignty", "arm_compassion", "arm_discernment", "arm_courage",
-	"arm_regeneration", "arm_liberation", "black_banner", "captives", "six_faces", "ironvale", "high_priest", "pale_road", "pale_memory", "pale_warden", "depths_descent", "depths_hours", "depths_regulator"]
+	"arm_regeneration", "arm_liberation", "black_banner", "captives", "six_faces", "ironvale", "high_priest", "pale_road", "pale_memory", "pale_warden", "depths_descent", "depths_hours", "depths_regulator", "frontier_stair", "frontier_names", "frontier_throne"]
 
 const REED := ["r_doubt", "r_interpret", "r_flood", "r_prince", "r_student", "r_shrines", "r_covenant"]
 
@@ -36,7 +36,7 @@ func _init() -> void:
 		if step.begins_with("tale_"):
 			# The bot does not grind contracts: it is handed the standing.
 			p.faction[DB.table("quests")[step].faction] = maxi(p.faction.get(DB.table("quests")[step].faction, 0), 150)
-		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
+		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
 			arm(step)
 		else:
 			call(step)
@@ -101,16 +101,25 @@ func place_holding(type: String) -> String:
 ## Walks there, taking a stair or door when the place is indoors.
 func travel(place: String) -> void:
 	var map_id := "world" if areas().has(place) else place
-	if p.map_id != map_id and p.map_id != "world":
-		for o in sim.maps[p.map_id].objects:
-			if DB.table("objects")[o.type].get("dest") == "world":
-				until(func(): return p.map_id == "world", func(): use(o.type), 1500)
-				break
-	if p.map_id != map_id and map_id != "world":
-		for o in sim.maps.world.objects:
-			if DB.table("objects")[o.type].get("dest") == map_id:
-				until(func(): return p.map_id == map_id, func(): use(o.type), 2500)
-				break
+	# Doors can lead through other places: take the first of the shortest way.
+	for hop in 8:
+		if p.map_id == map_id:
+			break
+		var first := {}  # map -> the door in this one that starts the way to it
+		var queue: Array = [p.map_id]
+		while not queue.is_empty():
+			var from: String = queue.pop_front()
+			for o in sim.maps[from].objects:
+				var dest: String = DB.table("objects")[o.type].get("dest", "")
+				if dest != "" and dest != p.map_id and not first.has(dest):
+					first[dest] = o.type if from == p.map_id else first[from]
+					queue.append(dest)
+		if not first.has(map_id):
+			break
+		var was := p.map_id
+		until(func(): return p.map_id != was, func(): use(first[map_id]), 2500)
+		if p.map_id == was:
+			break
 	if map_id == "world" and here() != place:
 		var goal := sim.region_spawn(place)
 		until(func(): return p.map_id == "world" and here() == place and Sim._distance(p.pos, goal) < 12,

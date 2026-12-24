@@ -53,6 +53,7 @@ const LITTER_DISTANCE := 34.0
 
 var _chunks := {}  # chunk -> Node3D
 var _sorted := {}  # chunk -> {walls, structures, props, objects}
+var _stars: Node3D
 var _jobs: Array = []  # pieces of chunks still to build
 const BUDGET_USEC := 7000  # of each frame, for building scenery
 const TREES_AT_ONCE := 6
@@ -79,6 +80,12 @@ func load_map(map_id: String) -> void:
 	terrain = Terrain.new(map)
 	_sort_into_chunks()
 	var env := _env.environment
+	if _stars:
+		_stars.queue_free()
+		_stars = null
+	if map.def.get("stars", false):
+		_stars = Models.starfield()
+		_static.add_child(_stars)
 	env.background_color = Color(map.def.sky)
 	# Distance fades into the sky, so the world has no visible edge.
 	env.fog_enabled = true
@@ -158,7 +165,9 @@ func _build_chunk(key: Vector2i, spent: Array) -> void:
 		_jobs.append([root, func():
 			if part.size.x <= 0 or part.size.y <= 0:
 				return
-			root.add_child(terrain.build(part))
+			var ground := terrain.build(part)
+			if ground:
+				root.add_child(ground)
 			var water := terrain.water(part)
 			if water:
 				root.add_child(water)])
@@ -166,6 +175,17 @@ func _build_chunk(key: Vector2i, spent: Array) -> void:
 	# handed over when the last of them is in it.
 	var b := Models.Builder.new()
 	_jobs.append([root, func():
+		# Islands have rock hanging beneath their edges.
+		if map.def.has("islands"):
+			b.tex = "rock"
+			for x in range(rect.position.x, rect.end.x):
+				for y in range(rect.position.y, rect.end.y):
+					var t := Vector2i(x, y)
+					if terrain.open_sky(t):
+						continue
+					var edge := GameMap.DIRS.slice(0, 4).any(func(d): return terrain.open_sky(t + d))
+					if edge:
+						Models.underside(b, Vector3(t.x + 0.5, 0, t.y + 0.5), Color(map.def.edge), t)
 		b.tex = "brick"
 		for t in things.walls:
 			# Castle stone: courses of blocks with merlons on top.
@@ -428,6 +448,8 @@ func _process(delta: float) -> void:
 		if fx.grow > 0.0:
 			fx.node.scale = Vector3.ONE * (1.0 + fx.grow * fx.t) * (1.0 - fx.t * fx.t)
 	_clock += delta
+	if _stars and is_instance_valid(_stars):
+		_stars.position = Vector3(_around.x, 0, _around.y)
 	_hide_roofs()
 	if map:
 		stream(_around, _spent)
