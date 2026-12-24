@@ -55,6 +55,7 @@ var _chunks := {}  # chunk -> Node3D
 var _sorted := {}  # chunk -> {walls, structures, props, objects}
 var _jobs: Array = []  # pieces of chunks still to build
 const BUDGET_USEC := 7000  # of each frame, for building scenery
+const TREES_AT_ONCE := 6
 
 func load_map(map_id: String) -> void:
 	if map != null and map.id == map_id:
@@ -161,17 +162,16 @@ func _build_chunk(key: Vector2i, spent: Array) -> void:
 			var water := terrain.water(part)
 			if water:
 				root.add_child(water)])
+	# Buildings and trees go up a few at a time into one mesh apiece, which is
+	# handed over when the last of them is in it.
+	var b := Models.Builder.new()
 	_jobs.append([root, func():
-		var b := Models.Builder.new()
 		b.tex = "brick"
 		for t in things.walls:
 			# Castle stone: courses of blocks with merlons on top.
 			var at := terrain.on_ground(t)
 			var stone := Color(map.style_at(t).edge).lightened(0.14)
-			b.box(at + Vector3(0, 0.55, 0), Vector3(1.0, 1.3, 1.0), stone)
-			b.box(at + Vector3(0, 1.22, 0), Vector3(1.06, 0.07, 1.06), stone.lightened(0.08))
-			if (t.x + t.y) % 2 == 0:
-				b.box(at + Vector3(0, 1.4, 0), Vector3(0.6, 0.3, 0.6), stone)
+			Models.wall(b, at, stone, t)
 		b.tex = "plank"
 		for x in range(rect.position.x, rect.end.x):
 			for y in range(rect.position.y, rect.end.y):
@@ -184,33 +184,21 @@ func _build_chunk(key: Vector2i, spent: Array) -> void:
 						var across: bool = side.y != 0
 						var at := Vector3(t.x + 0.5 + side.x * 0.47, 0, t.y + 0.5 + side.y * 0.47)
 						b.box(at + Vector3(0, 0.34, 0), Vector3(1.0 if across else 0.07, 0.07, 0.07 if across else 1.0), Color("#6a4a2a"))
-						b.box(at + Vector3(0, 0.14, 0), Vector3(0.09, 0.55, 0.09), Color("#5a3e22"))
-		b.tex = "grain"
-		for s in things.structures:
-			var at := terrain.on_ground(s.pos)
-			if s.type == "minhapi_statue" or s.type == "statue_small":
-				var statue := Models.statue()
-				statue.position = at + (Vector3(0, 0, 0.5) if s.type == "minhapi_statue" else Vector3.ZERO)
-				statue.scale = Vector3.ONE * (1.0 if s.type == "minhapi_statue" else 0.42)
-				root.add_child(statue)
-			elif s.type == "house":
-				var roof := Models.Builder.new()
-				Models.structure(b, s.type, at, roof)
-				var node := roof.node()
-				root.add_child(node)
-				_roofs.append({"node": node, "at": at, "chunk": key})
-			else:
-				Models.structure(b, s.type, at)
+						b.box(at + Vector3(0, 0.14, 0), Vector3(0.09, 0.55, 0.09), Color("#5a3e22"))])
+	for s in things.structures:
+		_jobs.append([root, func(): _raise(s, b, root, key)])
+	_jobs.append([root, func():
 		if not b.parts.is_empty():
 			root.add_child(b.node())])
+	var woods := Models.Builder.new()
+	for first in range(0, things.props.size(), TREES_AT_ONCE):
+		_jobs.append([root, func():
+			var rng := RandomNumberGenerator.new()
+			for p in things.props.slice(first, first + TREES_AT_ONCE):
+				rng.seed = hash(p)
+				var style := map.style_at(p)
+				Models.prop(woods, style.prop, terrain.on_ground(p), Color(style.prop_color), rng)])
 	_jobs.append([root, func():
-		# Scenery in one piece per chunk.
-		var woods := Models.Builder.new()
-		var rng := RandomNumberGenerator.new()
-		for p in things.props:
-			rng.seed = hash(p)
-			var style := map.style_at(p)
-			Models.prop(woods, style.prop, terrain.on_ground(p), Color(style.prop_color), rng)
 		if not woods.parts.is_empty():
 			root.add_child(woods.node())])
 	# Ground litter, in two halves; it stops being drawn at a distance.
@@ -236,6 +224,24 @@ func _build_chunk(key: Vector2i, spent: Array) -> void:
 	_jobs.append([root, func():
 		for obj in things.objects:
 			_place_object(obj, obj.id in _spent)])
+
+## One building, added to its chunk's mesh.
+func _raise(s: Dictionary, b: Models.Builder, root: Node3D, key: Vector2i) -> void:
+	var at := terrain.on_ground(s.pos)
+	b.tex = "grain"
+	if s.type == "minhapi_statue" or s.type == "statue_small":
+		var statue := Models.statue()
+		statue.position = at + (Vector3(0, 0, 0.5) if s.type == "minhapi_statue" else Vector3.ZERO)
+		statue.scale = Vector3.ONE * (1.0 if s.type == "minhapi_statue" else 0.42)
+		root.add_child(statue)
+	elif s.type == "house":
+		var roof := Models.Builder.new()
+		Models.structure(b, s.type, at, roof)
+		var node := roof.node()
+		root.add_child(node)
+		_roofs.append({"node": node, "at": at, "chunk": key})
+	else:
+		Models.structure(b, s.type, at)
 
 static func _recentred(mesh: ArrayMesh, centre: Vector3) -> ArrayMesh:
 	var out := ArrayMesh.new()

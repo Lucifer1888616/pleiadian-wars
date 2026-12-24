@@ -19,6 +19,10 @@
   her face.
 - Animals remade with smooth bodies, jointed legs and two-tone coats; cows,
   sheep and chickens lower their heads to graze, and beasts lunge to attack.
+- Buildings remade with laid stonework, shingled roofs, window boxes, barrels,
+  arched doors, fluted columns, stitched tents, broken ruins and folded
+  banners. Trees have loose leaves and bark, palms and dead trees are new, and
+  fences stand in runs.
 
 ## 0.7: The 2007 look
 

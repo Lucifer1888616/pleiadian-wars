@@ -31,8 +31,8 @@ and crosses where you click.
 ## Cost
 
 Scenery is grouped into patches so only what is in view is drawn, and ground
-litter stops at a distance. A test render drew about 40,000–75,000 triangles in
-270–370 draw calls. It has not been run on old hardware.
+litter stops at a distance. A test render drew about 60,000–100,000 triangles in
+290–380 draw calls. It has not been run on old hardware.
 
 All of it is in `src/client/`: `terrain.gd`, `textures.gd`, `models.gd`,
 `widgets.gd`, `minimap.gd`.

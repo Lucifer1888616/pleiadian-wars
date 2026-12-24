@@ -92,7 +92,11 @@ def wilderness(world, areas):
     cluster("npcs", "sheep", 140, 142, 9, 9)
     cluster("npcs", "chicken", 118, 72, 7, 6)
     cluster("structures", "house", 112, 140, 2, 7, 5)
-    cluster("structures", "fence", 110, 122, 14, 12)
+    for fx, fy, length in [(104, 118, 7), (113, 118, 5), (103, 133, 6), (134, 137, 8), (144, 147, 6), (116, 150, 9)]:
+        run = [(fx + i, fy) for i in range(length)]
+        if all(free(x, y, 1) for x, y in run):
+            world["structures"] += [["fence", x, y] for x, y in run]
+            taken.update(run)
     cluster("objects", "barley_field", 122, 144, 6, 6)
     cluster("objects", "herb_patch", 96, 92, 4, 8)
     # woods
