@@ -518,6 +518,8 @@ func _animate(m: Dictionary, delta: float) -> void:
 		elif m.swing > 0.0:
 			bend = -0.1 - (m.swing / 0.4) * 0.7
 		pose[arm + "/elbow"] = Vector3(bend, 0, 0)
+	if node.has_meta("beast"):
+		_beast_pose(m, pose, stride, lift, moving)
 	for part in pose:
 		var limb: Node3D = node.get_node_or_null(part)
 		if limb:
@@ -529,6 +531,27 @@ func _animate(m: Dictionary, delta: float) -> void:
 	# A small rise and fall with each step.
 	if moving:
 		node.position.y += absf(cos(m.walk)) * 0.035
+
+## Four (or two, or six) legs: every knee gives, heads graze, and an attack is
+## a lunge rather than a swung arm.
+func _beast_pose(m: Dictionary, pose: Dictionary, stride: float, lift: float, moving: bool) -> void:
+	pose["arm_l"] = Vector3(-stride * 0.8, 0, 0)
+	pose["arm_r"] = Vector3(stride * 0.8, 0, 0)
+	pose.erase("arm_l/elbow")
+	pose.erase("arm_r/elbow")
+	pose["arm_l/knee"] = Vector3(maxf(lift, 0.0) * 0.6, 0, 0)
+	pose["arm_r/knee"] = Vector3(maxf(-lift, 0.0) * 0.6, 0, 0)
+	var lunge: float = sin((1.0 - m.swing / 0.4) * PI) if m.swing > 0.0 else 0.0
+	var torso: Node3D = m.node.get_node("torso")
+	torso.position.z = lunge * 0.16
+	var graze := 0.0
+	if not moving and lunge == 0.0 and m.node.has_meta("graze"):
+		var speed: float = m.node.get_meta("graze")
+		graze = clampf(sin(_clock * 0.22 + m.node.position.x * 1.7 + m.node.position.z) * 2.5, 0.0, 1.0)
+		graze *= 0.85 + 0.15 * sin(_clock * 3.0 * speed)
+	var head: Node3D = torso.get_node_or_null("head")
+	if head:
+		head.rotation.x = graze - lunge * 0.3
 
 ## Puts the right tool in hand while working, and takes it away after.
 func _hold_tool(m: Dictionary, doing: String) -> void:

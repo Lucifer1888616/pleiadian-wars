@@ -103,6 +103,56 @@ class Builder:
 				for i in sides:
 					tri(rings[end][0], grid[end][i], grid[end][(i + 1) % sides], color, other)
 
+	## A smooth tube along a path of [centre, half width, half height], in any
+	## direction. `belly` colours the underside.
+	func tube(path: Array, sides: int, color: Color, belly: Variant = null, caps: bool = true, back: Variant = null, patches: Variant = null) -> void:
+		var under: Color = color if belly == null else belly
+		var rings: Array = []
+		for k in path.size():
+			var along: Vector3 = (path[mini(k + 1, path.size() - 1)][0] - path[maxi(k - 1, 0)][0]).normalized()
+			var side := along.cross(Vector3.UP if absf(along.y) < 0.96 else Vector3.FORWARD).normalized()
+			var up := side.cross(along).normalized()
+			if absf(along.y) < 0.96 and up.y < 0.0:
+				up = -up
+			var ring: Array = []
+			for i in sides:
+				var a := TAU * i / sides
+				var rx: float = path[k][1]
+				var ry: float = path[k][2]
+				var point: Vector3 = path[k][0] + side * sin(a) * rx + up * cos(a) * ry
+				var normal := (side * sin(a) / maxf(rx, 0.001) + up * cos(a) / maxf(ry, 0.001)).normalized()
+				var coat := color.lerp(under, clampf(-cos(a) * 1.6 - 0.2, 0.0, 1.0))
+				if back != null:
+					coat = coat.lerp(back, clampf(cos(a) * 2.0 - 1.0, 0.0, 1.0))
+				if patches != null and sin(point.x * 8.0 + 2.1) * sin(point.y * 7.0 + 0.4) + sin(point.z * 9.0 + point.x * 5.0) * 0.6 > 0.42:
+					coat = patches
+				ring.append([point, normal, coat])
+			rings.append(ring)
+		for k in path.size() - 1:
+			for i in sides:
+				var j := (i + 1) % sides
+				_smooth_tri(rings[k][i], rings[k][j], rings[k + 1][j])
+				_smooth_tri(rings[k][i], rings[k + 1][j], rings[k + 1][i])
+		if caps:
+			for end in [0, path.size() - 1]:
+				var out: Vector3 = (path[end][0] - path[1 if end == 0 else end - 1][0]).normalized()
+				for i in sides:
+					var a: Array = rings[end][i]
+					var z: Array = rings[end][(i + 1) % sides]
+					_smooth_tri([path[end][0], out, a[2]], [a[0], out, a[2]], [z[0], out, z[2]])
+
+	## Three [point, normal, colour] corners, wound to face along their normals.
+	func _smooth_tri(a: Array, b: Array, c: Array) -> void:
+		var n: Vector3 = (b[0] - a[0]).cross(c[0] - a[0])
+		if n.length_squared() < 1e-12:
+			return
+		var corners := [a, c, b] if n.dot(a[1] + b[1] + c[1]) > 0.0 else [a, b, c]
+		var st := _surface()
+		for v in corners:
+			st.set_color((v[2] as Color).darkened(clampf(0.16 - v[0].y * 0.22, 0.0, 0.16)))
+			st.set_normal(v[1])
+			st.add_vertex(v[0])
+
 	func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, color: Color, inside: Vector3) -> void:
 		tri(a, b, c, color, inside)
 		tri(a, c, d, color, inside)
@@ -320,15 +370,8 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 				b.loft([[Vector3(0, -fore * 0.5, 0), 0.036 * fat, 0.038 * fat], [Vector3(0, -fore + 0.01, 0), 0.026 * fat, 0.028 * fat]], 9, skin)
 				if not gloves.is_empty():
 					b.loft([[Vector3(0, -fore * 0.6, 0), 0.048 * fat, 0.05 * fat], [Vector3(0, -fore + 0.01, 0), 0.031 * fat, 0.033 * fat]], 8, glove)
-			# a hand: palm, four fingers and a thumb
 			var wrist := -fore
-			b.loft([[Vector3(0, wrist + 0.012, 0), 0.022 * fat, 0.03 * fat], [Vector3(0, wrist - 0.03, 0), 0.026 * fat, 0.044 * fat],
-				[Vector3(0, wrist - 0.058, 0), 0.02 * fat, 0.042 * fat]], 8, glove)
-			for i in 4:
-				var z := (i - 1.5) * 0.021 * fat
-				var long := 0.052 if i == 1 or i == 2 else 0.042
-				b.rod(Vector3(0, wrist - 0.052, z), Vector3(-side * 0.012, wrist - 0.052 - long, z), 0.0115 * fat, 0.008 * fat, 4, glove.darkened(0.04 * (i % 2)))
-			b.rod(Vector3(-side * 0.012, wrist - 0.015, 0.03 * fat), Vector3(-side * 0.03, wrist - 0.065, 0.055 * fat), 0.015 * fat, 0.009 * fat, 4, glove)
+			_hand(b, side, wrist, fat, glove)
 			if side > 0 and equip.has("ring"):
 				b.box(Vector3(side * 0.024, wrist - 0.06, 0.012), Vector3(0.012, 0.014, 0.024), Color(DB.item(equip.ring).color)))
 		# Things held are laid out about a grip at y = -0.54; put that in the hand.
@@ -473,7 +516,7 @@ static func _bone(b: Builder, from: Vector3, to: Vector3, color: Color) -> void:
 ## The head, from the chin at y = `neck` to the crown about 0.29 above it.
 static func _head(b: Builder, look: String, neck: float, skin: Color, hair: Color, eyes: Color, equip: Dictionary, extra: Dictionary, style: int = 0) -> void:
 	var helm := _worn(equip, "head")
-	var covered := not helm.is_empty() or extra.has("hood")
+	var covered := not helm.is_empty() or extra.has("hood") or extra.has("bare")
 	var at := func(x: float, y: float, z: float) -> Vector3: return Vector3(x, neck + y, z)
 	b.fixed = "skin"
 	match look:
@@ -653,208 +696,369 @@ static func _weapon(b: Builder, id: String) -> void:
 
 static func _wolf(fur: Color) -> Node3D:
 	var root := Node3D.new()
-	_part(root, Vector3(0, 0.46, 0), "torso", func(b: Builder):
-		b.blob(Vector3(0, 0.02, 0.18), Vector3(0.22, 0.21, 0.28), fur, 8, 0.05)
-		b.blob(Vector3(0, -0.02, -0.24), Vector3(0.17, 0.16, 0.26), fur.darkened(0.06), 8, 0.05)
-		b.blob(Vector3(0, 0.1, 0.14), Vector3(0.14, 0.14, 0.24), fur.darkened(0.2), 7, 0.2)  # ruff
-		b.rod(Vector3(0, 0.1, 0.34), Vector3(0, 0.27, 0.5), 0.13, 0.1, 6, fur)
-		b.blob(Vector3(0, 0.3, 0.53), Vector3(0.13, 0.12, 0.13), fur.lightened(0.05), 7, 0.04)
-		b.rod(Vector3(0, 0.29, 0.6), Vector3(0, 0.25, 0.8), 0.075, 0.035, 5, fur.lightened(0.1))
-		b.rod(Vector3(0, 0.23, 0.58), Vector3(0, 0.17, 0.74), 0.045, 0.02, 4, fur.darkened(0.35))  # jaw
-		b.blob(Vector3(0, 0.26, 0.81), Vector3(0.033, 0.03, 0.03), Color("#14100e"), 5, 0.0)
-		for x in [-0.075, 0.075]:
-			b.rod(Vector3(x, 0.38, 0.5), Vector3(x * 1.35, 0.54, 0.47), 0.05, 0.004, 4, fur.darkened(0.25))
-			b.box(Vector3(x * 0.8, 0.33, 0.645), Vector3(0.035, 0.028, 0.02), Color("#ffcf3a"))
-		b.rod(Vector3(0, 0.05, -0.44), Vector3(0, -0.08, -0.72), 0.075, 0.09, 5, fur.darkened(0.12))
-		b.rod(Vector3(0, -0.08, -0.72), Vector3(0, -0.2, -0.86), 0.09, 0.005, 5, fur.darkened(0.2)))
-	for leg in [["leg_l", -0.13, 0.26], ["leg_r", 0.13, 0.26], ["arm_l", -0.12, -0.34], ["arm_r", 0.12, -0.34]]:
-		var rear: bool = leg[2] < 0.0
-		_part(root, Vector3(leg[1], 0.42, leg[2]), leg[0], func(b: Builder):
-			var knee := Vector3(0, -0.2, -0.07 if rear else 0.03)
-			b.rod(Vector3.ZERO, knee, 0.085 if rear else 0.07, 0.042, 5, fur.darkened(0.1))
-			b.rod(knee, Vector3(0, -0.4, 0.02), 0.042, 0.035, 5, fur.darkened(0.25))
-			b.box(Vector3(0, -0.405, 0.05), Vector3(0.09, 0.05, 0.12), fur.darkened(0.35)))
+	root.set_meta("beast", true)
+	var pale := fur.lerp(Color("#d8d4c8"), 0.55)
+	var torso := _part(root, Vector3(0, 0.48, 0), "torso", func(b: Builder):
+		# haunches, tucked waist, deep chest
+		b.tube([[Vector3(0, 0.04, -0.43), 0.035, 0.04], [Vector3(0, 0.03, -0.35), 0.12, 0.13], [Vector3(0, 0.02, -0.24), 0.145, 0.16],
+			[Vector3(0, 0.02, -0.07), 0.115, 0.125], [Vector3(0, -0.005, 0.12), 0.155, 0.19], [Vector3(0, 0.03, 0.25), 0.15, 0.18],
+			[Vector3(0, 0.09, 0.34), 0.11, 0.13]], 12, fur, pale, true, fur.darkened(0.3))
+		# tail: thick in the middle, dark at the tip
+		b.tube([[Vector3(0, 0.05, -0.4), 0.035, 0.035], [Vector3(0, -0.04, -0.55), 0.072, 0.072], [Vector3(0, -0.15, -0.67), 0.068, 0.068],
+			[Vector3(0, -0.25, -0.73), 0.035, 0.035], [Vector3(0, -0.3, -0.75), 0.004, 0.004]], 9, fur.darkened(0.14), pale.darkened(0.1)))
+	var head := _part(torso, Vector3(0, 0.08, 0.3), "head", func(b: Builder):
+		b.tube([[Vector3(0, -0.02, -0.03), 0.105, 0.13], [Vector3(0, 0.1, 0.08), 0.09, 0.105], [Vector3(0, 0.19, 0.13), 0.085, 0.085]], 10, fur, pale)
+		b.tube([[Vector3(0, 0.2, 0.09), 0.07, 0.07], [Vector3(0, 0.215, 0.18), 0.108, 0.095], [Vector3(0, 0.205, 0.26), 0.085, 0.075],
+			[Vector3(0, 0.185, 0.33), 0.05, 0.045], [Vector3(0, 0.183, 0.43), 0.036, 0.033], [Vector3(0, 0.182, 0.465), 0.016, 0.018]], 12, fur.lightened(0.04), pale)
+		b.tube([[Vector3(0, 0.145, 0.24), 0.05, 0.028], [Vector3(0, 0.125, 0.4), 0.022, 0.016]], 8, pale.darkened(0.15))  # jaw
+		b.blob(Vector3(0, 0.197, 0.462), Vector3(0.022, 0.019, 0.018), Color("#14100e"), 8, 0.0)
+		for x in [-1, 1]:
+			b.tube([[Vector3(x * 0.062, 0.28, 0.17), 0.036, 0.022], [Vector3(x * 0.082, 0.35, 0.16), 0.022, 0.012],
+				[Vector3(x * 0.095, 0.41, 0.15), 0.002, 0.002]], 7, fur.darkened(0.2))
+			b.tri(Vector3(x * 0.04, 0.29, 0.192), Vector3(x * 0.085, 0.29, 0.188), Vector3(x * 0.09, 0.37, 0.172), Color("#7a5a54"), Vector3(x * 0.07, 0.3, 0.1))
+			b.blob(Vector3(x * 0.052, 0.243, 0.262), Vector3(0.016, 0.012, 0.012), Color("#ffc22a"), 7, 0.0)
+			b.blob(Vector3(x * 0.054, 0.243, 0.273), Vector3(0.005, 0.009, 0.003), Color("#100c08"), 5, 0.0)
+			b.rod(Vector3(x * 0.022, 0.16, 0.4), Vector3(x * 0.022, 0.125, 0.4), 0.007, 0.001, 4, Color("#e8e4d4")))
+	head.name = "head"
+	for leg in [["leg_l", -0.11, 0.22, false], ["leg_r", 0.11, 0.22, false], ["arm_l", -0.11, -0.28, true], ["arm_r", 0.11, -0.28, true]]:
+		var rear: bool = leg[3]
+		var upper := _part(root, Vector3(leg[1], 0.44, leg[2]), leg[0], func(b: Builder):
+			if rear:
+				b.tube([[Vector3(0, 0.08, 0.02), 0.045, 0.085], [Vector3(0, -0.05, 0.04), 0.05, 0.085], [Vector3(0, -0.21, -0.075), 0.028, 0.032]], 8, fur)
+			else:
+				b.tube([[Vector3(0, 0.09, 0), 0.045, 0.065], [Vector3(0, -0.06, -0.015), 0.04, 0.047], [Vector3(0, -0.21, 0), 0.027, 0.029]], 8, fur, pale))
+		_part(upper, Vector3(0, -0.21, -0.075 if rear else 0.0), "knee", func(b: Builder):
+			var ankle := Vector3(0, -0.19, 0.055 if rear else 0.012)
+			b.tube([[Vector3.ZERO, 0.027, 0.03], [ankle * 0.55 + Vector3(0, 0, -0.012 if rear else 0.0), 0.021, 0.022], [ankle, 0.022, 0.022]], 8, fur.darkened(0.12), pale)
+			b.tube([[ankle + Vector3(0, -0.01, -0.02), 0.032, 0.022], [ankle + Vector3(0, -0.022, 0.035), 0.042, 0.026], [ankle + Vector3(0, -0.028, 0.075), 0.022, 0.012]], 8, fur.darkened(0.22))
+			for t in [-0.022, 0.0, 0.022]:
+				b.rod(ankle + Vector3(t, -0.03, 0.068), ankle + Vector3(t, -0.04, 0.09), 0.007, 0.001, 3, Color("#2a2420")))
 	return root
+
+const HOOFED := {
+	"cow": {"high": 0.72, "leg": 0.082, "width": 0.17, "front": 0.33, "back": -0.38},
+	"sheep": {"high": 0.54, "leg": 0.048, "width": 0.13, "front": 0.23, "back": -0.25},
+	"deer": {"high": 0.72, "leg": 0.052, "width": 0.11, "front": 0.24, "back": -0.28},
+}
 
 ## Cows, sheep and deer share a frame and differ in their coats and heads.
 static func _beast(kind: String, coat: Color) -> Node3D:
 	var root := Node3D.new()
-	var high: float = {"cow": 0.66, "sheep": 0.5, "deer": 0.66}[kind]
-	var dark := Color("#3a2a20") if kind != "sheep" else Color("#2a2624")
-	_part(root, Vector3(0, high, 0), "torso", func(b: Builder): _beast_body(b, kind, coat, dark))
-	for leg in [["leg_l", -0.15, 0.27], ["leg_r", 0.15, 0.27], ["arm_l", -0.15, -0.3], ["arm_r", 0.15, -0.3]]:
-		var thick: float = {"cow": 0.085, "sheep": 0.052, "deer": 0.055}[kind]
-		_part(root, Vector3(leg[1], high - 0.14, leg[2]), leg[0], func(b: Builder):
-			var foot := -(high - 0.14)
-			var limb := coat if kind != "sheep" else dark
-			b.rod(Vector3.ZERO, Vector3(0, foot * 0.55, 0), thick, thick * 0.65, 5, limb.darkened(0.06))
-			b.rod(Vector3(0, foot * 0.55, 0), Vector3(0, foot + 0.05, 0), thick * 0.62, thick * 0.5, 5, limb.darkened(0.16))
-			b.box(Vector3(0, foot + 0.035, 0.012), Vector3(thick * 1.3, 0.07, thick * 1.5), dark))
+	root.set_meta("beast", true)
+	root.set_meta("graze", 1.0)
+	var frame: Dictionary = HOOFED[kind]
+	var high: float = frame.high
+	var dark := Color("#2a2220")
+	var torso := _part(root, Vector3(0, high, 0), "torso", func(b: Builder): _beast_body(b, kind, coat, Vector3.ZERO))
+	var neck := _neck_at(kind)
+	_part(torso, neck, "head", func(b: Builder): _beast_head(b, kind, coat, Vector3.ZERO))
+	for leg in [["leg_l", -1, false], ["leg_r", 1, false], ["arm_l", -1, true], ["arm_r", 1, true]]:
+		var rear: bool = leg[2]
+		var at := Vector3(leg[1] * float(frame.width), high - 0.1, frame.back if rear else frame.front)
+		var r: float = frame.leg
+		var long := high - 0.1
+		var coat_leg := coat if kind != "sheep" else dark
+		var upper := _part(root, at, leg[0], func(b: Builder):
+			var knee := Vector3(0, -long * 0.48, -0.05 if rear else 0.0)
+			if rear:
+				b.tube([[Vector3(0, 0.1, 0.02), r * 0.9, r * 1.7], [Vector3(0, -long * 0.18, 0.02), r, r * 1.6], [knee, r * 0.58, r * 0.66]], 8, coat_leg)
+			else:
+				b.tube([[Vector3(0, 0.1, 0), r * 0.9, r * 1.35], [Vector3(0, -long * 0.2, 0), r * 0.85, r * 0.95], [knee, r * 0.55, r * 0.6]], 8, coat_leg))
+		_part(upper, Vector3(0, -long * 0.48, -0.05 if rear else 0.0), "knee", func(b: Builder):
+			var foot := Vector3(0, -long * 0.52 + 0.06, 0.05 if rear else 0.0)
+			b.blob(Vector3.ZERO, Vector3(r * 0.66, r * 0.7, r * 0.7), coat_leg.darkened(0.05), 8, 0.0)
+			b.tube([[Vector3.ZERO, r * 0.56, r * 0.6], [foot * 0.6, r * 0.42, r * 0.45], [foot, r * 0.52, r * 0.55]], 8, coat_leg.darkened(0.1))
+			# a cloven hoof
+			for half in [-1, 1]:
+				b.tube([[foot + Vector3(half * r * 0.34, 0.012, 0), r * 0.32, r * 0.55], [foot + Vector3(half * r * 0.4, -0.055, r * 0.35), r * 0.42, r * 0.75]], 6, dark))
 	return root
 
-static func _beast_body(b: Builder, kind: String, coat: Color, dark: Color) -> void:
+static func _neck_at(kind: String) -> Vector3:
+	return {"cow": Vector3(0, 0.08, 0.42), "sheep": Vector3(0, 0.06, 0.29), "deer": Vector3(0, 0.07, 0.3)}[kind]
+
+static func _beast_body(b: Builder, kind: String, coat: Color, at: Vector3) -> void:
+	var p := func(y: float, z: float) -> Vector3: return at + Vector3(0, y, z)
 	match kind:
 		"cow":
-			b.blob(Vector3(0, 0.04, -0.02), Vector3(0.34, 0.3, 0.55), coat, 9, 0.04)
-			b.blob(Vector3(0.14, 0.12, -0.18), Vector3(0.24, 0.2, 0.26), Color("#f0ead8"), 7, 0.25)
-			b.blob(Vector3(-0.17, 0.02, 0.22), Vector3(0.2, 0.2, 0.2), Color("#f0ead8"), 7, 0.3)
-			b.blob(Vector3(0, -0.23, -0.2), Vector3(0.13, 0.09, 0.14), Color("#e8a8a0"), 6, 0.05)
-			b.rod(Vector3(0, 0.12, 0.42), Vector3(0, 0.24, 0.64), 0.19, 0.14, 7, coat)
-			b.blob(Vector3(0, 0.26, 0.7), Vector3(0.17, 0.17, 0.18), coat, 8, 0.03)
-			b.box(Vector3(0, 0.17, 0.85), Vector3(0.21, 0.14, 0.13), Color("#d8a890"))
-			for x in [-0.07, 0.07]:
-				b.box(Vector3(x, 0.18, 0.92), Vector3(0.035, 0.035, 0.015), dark)
-				b.box(Vector3(x * 1.7, 0.32, 0.84), Vector3(0.04, 0.035, 0.02), Color("#14100e"))
-				b.rod(Vector3(x * 1.6, 0.4, 0.7), Vector3(x * 3.4, 0.52, 0.72), 0.04, 0.008, 5, Color("#e8e0c8"))
-				b.rod(Vector3(x * 2.0, 0.31, 0.66), Vector3(x * 3.8, 0.28, 0.62), 0.045, 0.03, 4, coat.darkened(0.15))
-			b.rod(Vector3(0, 0.18, -0.56), Vector3(0, -0.2, -0.66), 0.028, 0.02, 4, coat.darkened(0.2))
-			b.blob(Vector3(0, -0.24, -0.67), Vector3(0.05, 0.08, 0.05), dark, 5, 0.2)
+			var white := Color("#ece6d6")
+			var spine := [[p.call(0.08, -0.6), 0.07, 0.1], [p.call(0.05, -0.53), 0.23, 0.25], [p.call(0.02, -0.32), 0.27, 0.29],
+				[p.call(-0.04, -0.06), 0.29, 0.31], [p.call(-0.02, 0.2), 0.27, 0.3], [p.call(0.04, 0.39), 0.23, 0.28], [p.call(0.09, 0.5), 0.12, 0.17]]
+			var fine: Array = []
+			for i in spine.size() - 1:
+				for k in 3:
+					fine.append([spine[i][0].lerp(spine[i + 1][0], k / 3.0), lerpf(spine[i][1], spine[i + 1][1], k / 3.0), lerpf(spine[i][2], spine[i + 1][2], k / 3.0)])
+			fine.append(spine[-1])
+			b.tube(fine, 20, coat, coat.lerp(white, 0.5), true, null, white)
+			# hip bones, shoulders and the patches of her hide
+			for x in [-0.15, 0.15]:
+				b.blob(p.call(0.18, -0.42) + Vector3(x, 0, 0), Vector3(0.09, 0.09, 0.11), coat.darkened(0.05), 9, 0.1)
+			b.blob(p.call(-0.27, -0.27), Vector3(0.14, 0.09, 0.16), Color("#e4a49c"), 9, 0.04)  # udder
+			for x in [-0.06, 0.06]:
+				for z in [-0.33, -0.22]:
+					b.rod(p.call(-0.32, z) + Vector3(x, 0, 0), p.call(-0.39, z) + Vector3(x, 0, 0), 0.02, 0.012, 5, Color("#d8908a"))
+			b.tube([[p.call(0.18, -0.58), 0.028, 0.028], [p.call(0.02, -0.66), 0.022, 0.022], [p.call(-0.3, -0.66), 0.016, 0.016]], 7, coat.darkened(0.1))
+			b.tube([[p.call(-0.29, -0.66), 0.012, 0.012], [p.call(-0.37, -0.665), 0.045, 0.045], [p.call(-0.47, -0.66), 0.008, 0.008]], 7, Color("#2a2220"))
 		"sheep":
-			b.blob(Vector3(0, 0.03, -0.02), Vector3(0.3, 0.27, 0.42), coat, 9, 0.14)
-			for i in 9:
-				var a := TAU * i / 9.0
-				b.blob(Vector3(cos(a) * 0.21, 0.09 + 0.08 * sin(a * 2.0), sin(a) * 0.3), Vector3(0.12, 0.11, 0.12), coat.darkened(0.04 * (i % 3)), 6, 0.2)
-			b.blob(Vector3(0, 0.13, 0.46), Vector3(0.12, 0.13, 0.14), dark, 7, 0.03)
-			b.blob(Vector3(0, 0.24, 0.43), Vector3(0.11, 0.07, 0.1), coat, 6, 0.2)
-			for x in [-0.055, 0.055]:
-				b.box(Vector3(x, 0.15, 0.595), Vector3(0.028, 0.028, 0.012), Color("#e8e0c8"))
-				b.rod(Vector3(x * 2.0, 0.19, 0.44), Vector3(x * 4.0, 0.13, 0.42), 0.035, 0.015, 4, dark)
-			b.blob(Vector3(0, 0.1, -0.45), Vector3(0.07, 0.08, 0.06), coat, 6, 0.2)
+			b.tube([[p.call(0.05, -0.42), 0.06, 0.08], [p.call(0.04, -0.33), 0.2, 0.2], [p.call(0.02, -0.08), 0.24, 0.23],
+				[p.call(0.03, 0.17), 0.22, 0.22], [p.call(0.07, 0.31), 0.11, 0.13]], 12, coat.darkened(0.08))
+			# the fleece, lock by lock
+			var rng := RandomNumberGenerator.new()
+			rng.seed = 11
+			for i in 46:
+				var z := -0.36 + 0.68 * (i % 12) / 11.0
+				var a := (i * 2.39996)
+				var r := 0.215 - maxf(absf(z + 0.03) - 0.22, 0.0) * 0.6
+				if cos(a) < -0.75:
+					continue
+				b.blob(p.call(0.03 + cos(a) * r, z) + Vector3(sin(a) * r, 0, 0), Vector3.ONE * rng.randf_range(0.062, 0.085), coat.darkened(rng.randf_range(0.0, 0.07)), 7, 0.22)
+			b.blob(p.call(0.08, -0.44), Vector3(0.065, 0.08, 0.055), coat, 8, 0.2)
 		"deer":
-			b.blob(Vector3(0, 0.02, 0), Vector3(0.2, 0.2, 0.38), coat, 9, 0.03)
-			b.rod(Vector3(0, 0.08, 0.26), Vector3(0, 0.42, 0.45), 0.11, 0.07, 6, coat)
-			b.blob(Vector3(0, 0.46, 0.5), Vector3(0.09, 0.09, 0.11), coat.lightened(0.06), 7, 0.03)
-			b.rod(Vector3(0, 0.44, 0.56), Vector3(0, 0.4, 0.7), 0.055, 0.03, 5, coat.lightened(0.12))
-			for x in [-0.05, 0.05]:
-				b.box(Vector3(x, 0.49, 0.585), Vector3(0.025, 0.025, 0.012), Color("#14100e"))
-				b.rod(Vector3(x * 1.3, 0.52, 0.47), Vector3(x * 3.0, 0.62, 0.45), 0.035, 0.006, 4, coat.darkened(0.15))
-				var beam := Vector3(x * 3.2, 0.8, 0.4)
-				b.rod(Vector3(x, 0.54, 0.48), beam, 0.022, 0.016, 4, Color("#d8ccb0"))
-				b.rod(beam, beam + Vector3(x * 2.0, 0.14, 0.1), 0.016, 0.004, 4, Color("#d8ccb0"))
-				b.rod(beam, beam + Vector3(x * 0.5, 0.18, -0.08), 0.016, 0.004, 4, Color("#d8ccb0"))
-			b.blob(Vector3(0, 0.08, -0.39), Vector3(0.06, 0.08, 0.05), Color("#f0ead8"), 5, 0.1)
+			var pale := Color("#e8dcc0")
+			b.tube([[p.call(0.07, -0.42), 0.04, 0.05], [p.call(0.05, -0.35), 0.13, 0.15], [p.call(0.02, -0.2), 0.14, 0.17],
+				[p.call(0.0, 0.0), 0.12, 0.15], [p.call(0.01, 0.18), 0.135, 0.18], [p.call(0.07, 0.31), 0.085, 0.12]], 12, coat, coat.lerp(pale, 0.7))
+			b.blob(p.call(0.07, -0.385), Vector3(0.1, 0.12, 0.05), pale, 9, 0.06)  # rump patch
+			b.tube([[p.call(0.15, -0.4), 0.03, 0.022], [p.call(0.09, -0.47), 0.035, 0.022], [p.call(0.03, -0.48), 0.004, 0.004]], 7, coat.darkened(0.12), pale)
+			for i in 12:
+				var side := 1.0 if i % 2 else -1.0
+				b.blob(p.call(0.09 - 0.025 * (i % 3), -0.24 + 0.075 * (i / 2)) + Vector3(side * 0.118, 0, 0), Vector3(0.008, 0.016, 0.016), pale.darkened(0.1), 5, 0.0)
+
+static func _beast_head(b: Builder, kind: String, coat: Color, at: Vector3) -> void:
+	var p := func(x: float, y: float, z: float) -> Vector3: return at + Vector3(x, y, z)
+	var black := Color("#100c0a")
+	var horn := Color("#e4dcc0")
+	match kind:
+		"cow":
+			b.tube([[p.call(0, -0.03, -0.08), 0.17, 0.23], [p.call(0, 0.08, 0.08), 0.12, 0.16], [p.call(0, 0.17, 0.17), 0.11, 0.13]], 12, coat)
+			b.tube([[p.call(0, 0.21, 0.13), 0.09, 0.09], [p.call(0, 0.215, 0.22), 0.145, 0.125], [p.call(0, 0.16, 0.33), 0.105, 0.095],
+				[p.call(0, 0.09, 0.42), 0.085, 0.075]], 12, coat)
+			b.tube([[p.call(0, 0.095, 0.41), 0.094, 0.082], [p.call(0, 0.06, 0.48), 0.098, 0.074], [p.call(0, 0.05, 0.505), 0.06, 0.045]], 12, Color("#d89c90"))
+			b.tube([[p.call(0, 0.325, 0.24), 0.03, 0.008], [p.call(0, 0.19, 0.39), 0.05, 0.008]], 8, Color("#ece6d6"))  # blaze
+			for x in [-1, 1]:
+				b.blob(p.call(x * 0.045, 0.075, 0.505), Vector3(0.018, 0.013, 0.012), Color("#4a2420"), 6, 0.0)
+				b.blob(p.call(x * 0.125, 0.235, 0.27), Vector3(0.022, 0.025, 0.028), black, 8, 0.0)
+				b.blob(p.call(x * 0.14, 0.245, 0.285), Vector3(0.006, 0.006, 0.006), Color.WHITE, 5, 0.0)
+				b.tube([[p.call(x * 0.09, 0.31, 0.2), 0.032, 0.032], [p.call(x * 0.19, 0.36, 0.2), 0.022, 0.022], [p.call(x * 0.22, 0.45, 0.23), 0.003, 0.003]], 8, horn)
+				b.tube([[p.call(x * 0.12, 0.26, 0.17), 0.025, 0.035], [p.call(x * 0.22, 0.24, 0.16), 0.022, 0.055], [p.call(x * 0.29, 0.22, 0.16), 0.004, 0.008]], 8, coat.darkened(0.12), Color("#d8a89c"))
+		"sheep":
+			var face := Color("#2e2824")
+			b.tube([[p.call(0, -0.02, -0.06), 0.11, 0.14], [p.call(0, 0.08, 0.07), 0.085, 0.095]], 10, coat.darkened(0.05))
+			b.tube([[p.call(0, 0.11, 0.05), 0.06, 0.06], [p.call(0, 0.12, 0.13), 0.09, 0.085], [p.call(0, 0.08, 0.22), 0.062, 0.062],
+				[p.call(0, 0.04, 0.29), 0.043, 0.04], [p.call(0, 0.032, 0.31), 0.02, 0.02]], 12, face, face.lightened(0.12))
+			for i in 7:
+				b.blob(p.call((i % 3 - 1) * 0.05, 0.19 + 0.012 * (i % 2), 0.08 + 0.022 * (i / 3)), Vector3.ONE * 0.042, coat, 6, 0.2)
+			for x in [-1, 1]:
+				b.blob(p.call(x * 0.075, 0.135, 0.18), Vector3(0.013, 0.015, 0.017), Color("#d8a838"), 7, 0.0)
+				b.blob(p.call(x * 0.086, 0.135, 0.186), Vector3(0.004, 0.005, 0.012), black, 5, 0.0)
+				b.tube([[p.call(x * 0.075, 0.16, 0.09), 0.016, 0.028], [p.call(x * 0.15, 0.12, 0.09), 0.016, 0.036], [p.call(x * 0.19, 0.08, 0.09), 0.003, 0.006]], 8, face, Color("#9a7068"))
+				b.blob(p.call(x * 0.018, 0.04, 0.312), Vector3(0.008, 0.005, 0.006), black, 5, 0.0)
+		"deer":
+			var pale := Color("#e8dcc0")
+			b.tube([[p.call(0, -0.03, -0.05), 0.09, 0.13], [p.call(0, 0.17, 0.06), 0.058, 0.078], [p.call(0, 0.34, 0.12), 0.05, 0.062]], 10, coat, pale)
+			b.tube([[p.call(0, 0.37, 0.08), 0.05, 0.05], [p.call(0, 0.39, 0.15), 0.078, 0.072], [p.call(0, 0.36, 0.24), 0.048, 0.048],
+				[p.call(0, 0.335, 0.33), 0.028, 0.029], [p.call(0, 0.332, 0.35), 0.014, 0.016]], 12, coat.lightened(0.05), pale)
+			b.blob(p.call(0, 0.345, 0.352), Vector3(0.018, 0.017, 0.013), black, 7, 0.0)
+			for x in [-1, 1]:
+				b.blob(p.call(x * 0.064, 0.41, 0.19), Vector3(0.013, 0.017, 0.02), black, 8, 0.0)
+				b.tube([[p.call(x * 0.05, 0.43, 0.11), 0.02, 0.026], [p.call(x * 0.13, 0.49, 0.09), 0.018, 0.044], [p.call(x * 0.18, 0.53, 0.08), 0.002, 0.005]], 8, coat.darkened(0.08), pale)
+				var beam: Array[Vector3] = [p.call(x * 0.035, 0.45, 0.13), p.call(x * 0.11, 0.6, 0.08), p.call(x * 0.19, 0.72, 0.09), p.call(x * 0.2, 0.83, 0.16)]
+				b.tube([[beam[0], 0.019, 0.019], [beam[1], 0.016, 0.016], [beam[2], 0.012, 0.012], [beam[3], 0.002, 0.002]], 7, Color("#c8b48c"))
+				for tine in [[0, Vector3(x * 0.01, 0.1, 0.11)], [1, Vector3(-x * 0.02, 0.14, 0.04)], [2, Vector3(x * 0.07, 0.1, -0.06)]]:
+					var from: Vector3 = beam[tine[0]].lerp(beam[tine[0] + 1], 0.5)
+					b.tube([[from, 0.011, 0.011], [from + tine[1], 0.002, 0.002]], 6, horn)
 
 static func _chicken(feathers: Color) -> Node3D:
 	var root := Node3D.new()
-	_part(root, Vector3(0, 0.24, 0), "torso", func(b: Builder):
-		b.blob(Vector3(0, 0.02, -0.02), Vector3(0.14, 0.13, 0.18), feathers, 8, 0.06)
-		for x in [-0.12, 0.12]:
-			b.blob(Vector3(x, 0.05, -0.03), Vector3(0.04, 0.08, 0.13), feathers.darkened(0.12), 6, 0.1)
-		b.rod(Vector3(0, 0.08, 0.1), Vector3(0, 0.22, 0.17), 0.065, 0.045, 6, feathers)
-		b.blob(Vector3(0, 0.25, 0.18), Vector3(0.062, 0.062, 0.065), feathers, 6, 0.02)
-		b.rod(Vector3(0, 0.245, 0.23), Vector3(0, 0.23, 0.31), 0.028, 0.003, 4, Color("#e8a428"))
-		b.box(Vector3(0, 0.33, 0.17), Vector3(0.022, 0.06, 0.09), Color("#d8322a"))
-		b.box(Vector3(0, 0.19, 0.23), Vector3(0.02, 0.05, 0.025), Color("#d8322a"))
-		for x in [-0.052, 0.052]:
-			b.box(Vector3(x, 0.265, 0.21), Vector3(0.016, 0.016, 0.016), Color("#14100e"))
-		for i in 3:
-			b.rod(Vector3((i - 1) * 0.04, 0.05, -0.15), Vector3((i - 1) * 0.09, 0.22 + 0.02 * (i % 2), -0.3), 0.03, 0.006, 4, feathers.darkened(0.18)))
-	for leg in [["leg_l", -0.06], ["leg_r", 0.06]]:
-		_part(root, Vector3(leg[1], 0.13, 0), leg[0], func(b: Builder):
-			b.rod(Vector3.ZERO, Vector3(0, -0.12, 0), 0.014, 0.012, 4, Color("#e8a428"))
-			for toe in [Vector3(-0.04, -0.125, 0.05), Vector3(0, -0.125, 0.065), Vector3(0.04, -0.125, 0.05)]:
-				b.rod(Vector3(0, -0.12, 0), toe, 0.01, 0.004, 3, Color("#e8a428")))
+	root.set_meta("beast", true)
+	root.set_meta("graze", 4.0)  # quick to peck
+	var yellow := Color("#e8a428")
+	var red := Color("#d0302a")
+	var torso := _part(root, Vector3(0, 0.25, 0), "torso", func(b: Builder):
+		b.tube([[Vector3(0, 0.07, -0.17), 0.02, 0.025], [Vector3(0, 0.035, -0.11), 0.09, 0.08], [Vector3(0, -0.005, -0.01), 0.13, 0.12],
+			[Vector3(0, 0.02, 0.09), 0.095, 0.1], [Vector3(0, 0.07, 0.13), 0.05, 0.055]], 12, feathers, feathers.darkened(0.06))
+		for x in [-1, 1]:
+			for i in 3:
+				b.tube([[Vector3(x * 0.1, 0.05 - i * 0.022, 0.06), 0.02, 0.035], [Vector3(x * 0.125, 0.04 - i * 0.025, -0.04), 0.018, 0.028],
+					[Vector3(x * 0.08, 0.035 - i * 0.02, -0.17 - i * 0.015), 0.003, 0.004]], 7, feathers.darkened(0.06 + i * 0.07))
+		for i in 7:
+			var u := (i - 3) / 3.0
+			b.tube([[Vector3(u * 0.025, 0.05, -0.13), 0.014, 0.02], [Vector3(u * 0.075, 0.18 - absf(u) * 0.05, -0.23), 0.012, 0.028],
+				[Vector3(u * 0.105, 0.21 - absf(u) * 0.09, -0.32), 0.002, 0.003]], 6, feathers.darkened(0.1 + 0.05 * (i % 2))))
+	_part(torso, Vector3(0, 0.06, 0.1), "head", func(b: Builder):
+		b.tube([[Vector3(0, -0.02, -0.02), 0.058, 0.065], [Vector3(0, 0.08, 0.05), 0.036, 0.04], [Vector3(0, 0.16, 0.07), 0.033, 0.036]], 9, feathers)
+		b.blob(Vector3(0, 0.19, 0.082), Vector3(0.048, 0.048, 0.055), feathers, 10, 0.0)
+		b.tube([[Vector3(0, 0.188, 0.125), 0.022, 0.02], [Vector3(0, 0.175, 0.19), 0.002, 0.002]], 8, yellow)
+		for i in 4:
+			b.blob(Vector3(0, 0.237 + 0.012 * sin(i * 1.2), 0.115 - i * 0.028), Vector3(0.009, 0.022, 0.016), red, 6, 0.1)
+		b.blob(Vector3(0, 0.148, 0.132), Vector3(0.01, 0.028, 0.012), red, 7, 0.0)
+		for x in [-1, 1]:
+			b.blob(Vector3(x * 0.04, 0.2, 0.108), Vector3(0.011, 0.011, 0.011), Color("#e8781c"), 6, 0.0)
+			b.blob(Vector3(x * 0.048, 0.2, 0.112), Vector3(0.004, 0.006, 0.006), Color("#100c08"), 5, 0.0))
+	for leg in [["leg_l", -0.055], ["leg_r", 0.055]]:
+		var upper := _part(root, Vector3(leg[1], 0.17, 0), leg[0], func(b: Builder):
+			b.tube([[Vector3(0, 0.04, 0), 0.032, 0.04], [Vector3(0, -0.02, -0.008), 0.024, 0.028], [Vector3(0, -0.07, -0.015), 0.009, 0.009]], 7, feathers.darkened(0.08)))
+		_part(upper, Vector3(0, -0.07, -0.015), "knee", func(b: Builder):
+			var foot := Vector3(0, -0.093, 0.02)
+			b.tube([[Vector3.ZERO, 0.009, 0.009], [foot, 0.008, 0.008]], 6, yellow)
+			for toe in [Vector3(-0.038, -0.004, 0.045), Vector3(0, -0.004, 0.06), Vector3(0.038, -0.004, 0.045), Vector3(0, -0.004, -0.032)]:
+				b.tube([[foot, 0.007, 0.006], [foot + toe, 0.003, 0.002]], 5, yellow))
 	return root
 
 static func _scarab(shell: Color) -> Node3D:
 	var root := Node3D.new()
-	_part(root, Vector3(0, 0.3, 0), "torso", func(b: Builder):
+	root.set_meta("beast", true)
+	var torso := _part(root, Vector3(0, 0.3, 0), "torso", func(b: Builder):
 		b.fixed = "metal"
-		b.blob(Vector3(0, 0.02, -0.14), Vector3(0.36, 0.24, 0.42), shell, 10, 0.03)
-		b.box(Vector3(0, 0.26, -0.14), Vector3(0.022, 0.02, 0.7), Color("#e0b83a"))
-		b.blob(Vector3(0, 0.0, 0.3), Vector3(0.24, 0.16, 0.17), shell.darkened(0.2), 9, 0.03)
-		b.blob(Vector3(0, -0.02, 0.5), Vector3(0.14, 0.1, 0.11), shell.darkened(0.35), 7, 0.05)
-		for x in [-0.08, 0.08]:
-			b.box(Vector3(x, 0.04, 0.59), Vector3(0.05, 0.045, 0.02), Color("#ff9a2a"))
-			b.rod(Vector3(x, -0.05, 0.57), Vector3(x * 2.0, -0.1, 0.75), 0.035, 0.02, 4, Color("#c8b060"))
-			b.rod(Vector3(x * 2.0, -0.1, 0.75), Vector3(x * 0.5, -0.12, 0.84), 0.02, 0.003, 4, Color("#c8b060"))
-			b.rod(Vector3(x * 0.7, 0.07, 0.56), Vector3(x * 2.6, 0.24, 0.72), 0.012, 0.004, 3, shell.darkened(0.5))
-		# the middle pair of six legs
+		# two wing cases meeting down the back, each with its ridges
 		for x in [-1, 1]:
-			b.rod(Vector3(x * 0.3, -0.04, 0.04), Vector3(x * 0.56, 0.04, 0.06), 0.04, 0.03, 4, shell.darkened(0.45))
-			b.rod(Vector3(x * 0.56, 0.04, 0.06), Vector3(x * 0.68, -0.28, 0.1), 0.03, 0.01, 4, shell.darkened(0.5)))
-	for leg in [["leg_l", -1, 0.26], ["leg_r", 1, 0.26], ["arm_l", -1, -0.28], ["arm_r", 1, -0.28]]:
+			b.tube([[Vector3(x * 0.04, 0.02, -0.55), 0.03, 0.03], [Vector3(x * 0.13, 0.04, -0.42), 0.17, 0.17], [Vector3(x * 0.16, 0.05, -0.18), 0.21, 0.22],
+				[Vector3(x * 0.14, 0.04, 0.05), 0.18, 0.18], [Vector3(x * 0.09, 0.02, 0.16), 0.1, 0.1]], 12, shell, shell.darkened(0.5))
+			for k in [0.07, 0.17]:
+				var far: float = k * 0.4
+				b.tube([[Vector3(x * k, 0.172 + far * 0.3, -0.44), 0.005, 0.005], [Vector3(x * k, 0.246 + far * 0.35, -0.18), 0.009, 0.009], [Vector3(x * k, 0.197 + far * 0.3, 0.05), 0.005, 0.005]], 6, shell.lightened(0.2))
+		b.tube([[Vector3(0, 0.148, -0.45), 0.008, 0.008], [Vector3(0, 0.19, -0.18), 0.012, 0.012], [Vector3(0, 0.15, 0.06), 0.008, 0.008]], 6, Color("#e0b83a"))
+		b.tube([[Vector3(0, -0.01, 0.13), 0.19, 0.13], [Vector3(0, 0.02, 0.26), 0.25, 0.16], [Vector3(0, 0.0, 0.39), 0.17, 0.11]], 12, shell.darkened(0.18), shell.darkened(0.55)))
+	_part(torso, Vector3(0, -0.01, 0.4), "head", func(b: Builder):
+		b.fixed = "metal"
+		b.tube([[Vector3(0, 0, -0.03), 0.11, 0.08], [Vector3(0, 0, 0.07), 0.14, 0.085], [Vector3(0, -0.02, 0.17), 0.085, 0.045]], 10, shell.darkened(0.32))
+		b.tube([[Vector3(0, 0.06, 0.11), 0.022, 0.022], [Vector3(0, 0.17, 0.2), 0.012, 0.012], [Vector3(0, 0.24, 0.19), 0.002, 0.002]], 7, Color("#c8b060"))
+		for x in [-1, 1]:
+			b.blob(Vector3(x * 0.1, 0.03, 0.12), Vector3(0.036, 0.034, 0.036), Color("#ff9a2a"), 9, 0.0)
+			b.tube([[Vector3(x * 0.07, -0.04, 0.14), 0.028, 0.022], [Vector3(x * 0.13, -0.08, 0.3), 0.018, 0.014], [Vector3(x * 0.035, -0.1, 0.38), 0.002, 0.002]], 7, Color("#c8b060"))
+			b.tube([[Vector3(x * 0.07, 0.04, 0.14), 0.008, 0.008], [Vector3(x * 0.19, 0.16, 0.24), 0.006, 0.006], [Vector3(x * 0.25, 0.2, 0.31), 0.016, 0.01]], 6, shell.darkened(0.5)))
+	# six jointed legs; the middle pair stays planted
+	for leg in [["leg_l", -1, 0.24], ["leg_r", 1, 0.24], ["arm_l", -1, -0.28], ["arm_r", 1, -0.28], ["mid_l", -1, -0.02], ["mid_r", 1, -0.02]]:
 		var x: int = leg[1]
-		_part(root, Vector3(x * 0.26, 0.26, leg[2]), leg[0], func(b: Builder):
-			var lean: float = 0.14 if leg[2] > 0.0 else -0.16
-			var knee := Vector3(x * 0.26, 0.08, lean)
-			b.rod(Vector3.ZERO, knee, 0.045, 0.032, 4, shell.darkened(0.45))
-			b.rod(knee, Vector3(x * 0.38, -0.25, lean * 1.7), 0.032, 0.01, 4, shell.darkened(0.5)))
+		var lean: float = clampf(leg[2], -0.16, 0.14) * 0.9
+		var upper := _part(root, Vector3(x * 0.22, 0.25, leg[2]), leg[0], func(b: Builder):
+			b.fixed = "metal"
+			b.tube([[Vector3.ZERO, 0.04, 0.04], [Vector3(x * 0.25, 0.09, lean), 0.026, 0.026]], 7, shell.darkened(0.42)))
+		_part(upper, Vector3(x * 0.25, 0.09, lean), "knee", func(b: Builder):
+			b.fixed = "metal"
+			b.blob(Vector3.ZERO, Vector3.ONE * 0.032, shell.darkened(0.3), 7, 0.0)
+			b.tube([[Vector3.ZERO, 0.027, 0.027], [Vector3(x * 0.12, -0.22, lean * 0.6), 0.016, 0.016], [Vector3(x * 0.15, -0.335, lean * 0.7), 0.003, 0.003]], 7, shell.darkened(0.5))
+			for k in 3:
+				var on := Vector3(x * 0.06, -0.11, lean * 0.3).lerp(Vector3(x * 0.13, -0.26, lean * 0.6), k / 2.0)
+				b.rod(on, on + Vector3(x * 0.04, -0.012, 0), 0.007, 0.001, 3, shell.darkened(0.55)))
 	return root
 
-# ---------------------------------------------------------------- Min-Hapi
-
-## Deep emerald, seven arms (three matched pairs and one at the centre), long
-## black hair, golden eyes lined in kohl, Atef crown, white linen, broad collar.
-## Each arm is its own node, arm_0 to arm_6.
+## The Lady: green, gold-eyed, in white linen, with exactly seven arms.
 static func minhapi() -> Node3D:
 	var root := Node3D.new()
-	var skin := Color("#0f8a55")
-	var linen := Color("#f4f1e4")
+	var skin := Color("#12945e")
+	var linen := Color("#f6f3e8")
 	var gold := Color("#f2c84a")
 	var lapis := Color("#2a4fb8")
 	var turquoise := Color("#2fc4b8")
-	var black := Color("#0c0a10")
+	var black := Color("#0e0c14")
 	_part(root, Vector3.ZERO, "torso", func(b: Builder):
-		for x in [-0.1, 0.1]:
-			b.frustum(Vector3(x, 0.02, 0), 0.055, 0.085, 0.62, 6, skin)
-			b.box(Vector3(x, 0.03, 0.05), Vector3(0.12, 0.06, 0.2), skin.darkened(0.15))
-			b.frustum(Vector3(x, 0.1, 0), 0.075, 0.075, 0.05, 6, gold)
-		# linen over the pelvis, with a long ceremonial panel
-		b.frustum(Vector3(0, 0.56, 0), 0.25, 0.17, 0.3, 8, linen, 0.0, 0.7)
-		b.box(Vector3(0, 0.45, 0.17), Vector3(0.13, 0.55, 0.025), linen)
-		b.box(Vector3(0, 0.84, 0), Vector3(0.37, 0.06, 0.26), gold)
-		b.box(Vector3(0, 0.84, 0.14), Vector3(0.09, 0.09, 0.02), turquoise)
-		# waist and a linen covering over the chest
-		b.frustum(Vector3(0, 0.86, 0), 0.14, 0.17, 0.2, 8, skin, 0.0, 0.7)
-		b.frustum(Vector3(0, 1.05, 0), 0.18, 0.22, 0.34, 8, linen, 0.0, 0.66)
-		# broad collar in three rings
-		b.frustum(Vector3(0, 1.36, 0), 0.25, 0.2, 0.04, 10, lapis, 0.0, 0.75)
-		b.frustum(Vector3(0, 1.39, 0), 0.2, 0.15, 0.04, 10, turquoise, 0.0, 0.75)
-		b.frustum(Vector3(0, 1.42, 0), 0.15, 0.09, 0.04, 10, gold, 0.0, 0.75)
-		# head, face and hair
-		b.frustum(Vector3(0, 1.44, 0), 0.065, 0.06, 0.08, 8, skin)
-		b.frustum(Vector3(0, 1.51, 0), 0.095, 0.14, 0.12, 8, skin)
-		b.frustum(Vector3(0, 1.63, 0), 0.14, 0.12, 0.13, 8, skin)
-		for x in [-0.055, 0.055]:
-			b.box(Vector3(x, 1.65, 0.125), Vector3(0.05, 0.026, 0.02), Color("#ffd23a"))
-			b.box(Vector3(x, 1.668, 0.128), Vector3(0.07, 0.01, 0.02), black)
-			b.box(Vector3(x * 1.75, 1.648, 0.115), Vector3(0.04, 0.009, 0.02), black)
-		b.box(Vector3(0, 1.57, 0.135), Vector3(0.06, 0.018, 0.02), Color("#0a5a38"))
-		b.box(Vector3(0, 1.45, -0.13), Vector3(0.3, 0.62, 0.08), black)
-		for x in [-0.155, 0.155]:
-			b.box(Vector3(x, 1.48, -0.01), Vector3(0.055, 0.52, 0.17), black)
-		# Atef crown: white centre, two feathers, golden band and disc
-		b.frustum(Vector3(0, 1.75, 0), 0.14, 0.12, 0.05, 10, gold)
-		b.frustum(Vector3(0, 1.8, 0), 0.1, 0.035, 0.36, 8, linen)
-		b.frustum(Vector3(0, 2.16, 0), 0.05, 0.02, 0.07, 8, gold)
-		for x in [-0.13, 0.13]:
-			b.box(Vector3(x, 1.97, -0.01), Vector3(0.085, 0.38, 0.03), gold)
-			b.box(Vector3(x * 1.12, 2.19, -0.01), Vector3(0.065, 0.1, 0.03), turquoise)
-		b.box(Vector3(0, 1.8, 0.14), Vector3(0.05, 0.08, 0.04), lapis))
-	# Three pairs fanned high, middle and low; the seventh reaches forward.
-	var poses := [[-1, 1.3, 2.35], [1, 1.3, 2.35], [-1, 1.24, 1.6], [1, 1.24, 1.6], [-1, 1.16, 0.75], [1, 1.16, 0.75]]
+		# a long modest sheath of white linen, pleated
+		b.loft([[Vector3(0, 0.1, 0), 0.215, 0.175], [Vector3(0, 0.45, 0), 0.158, 0.128], [Vector3(0, 0.78, 0), 0.158, 0.118],
+			[Vector3(0, 0.95, 0), 0.172, 0.12], [Vector3(0, 1.1, 0), 0.112, 0.085], [Vector3(0, 1.23, 0.006), 0.132, 0.102],
+			[Vector3(0, 1.33, 0.012), 0.158, 0.122], [Vector3(0, 1.42, 0.004), 0.165, 0.104], [Vector3(0, 1.47, -0.004), 0.142, 0.085]], 16, linen)
+		for i in 16:
+			var a := TAU * (i + 0.5) / 16.0
+			b.rod(Vector3(sin(a) * 0.214, 0.11, cos(a) * 0.174), Vector3(sin(a) * 0.156, 0.62, cos(a) * 0.121), 0.006, 0.004, 3, linen.darkened(0.13))
+		# shoulders and neck
+		b.loft([[Vector3(0, 1.455, -0.006), 0.165, 0.09], [Vector3(0, 1.51, -0.01), 0.12, 0.074], [Vector3(0, 1.55, -0.008), 0.046, 0.046],
+			[Vector3(0, 1.63, 0.0), 0.04, 0.042]], 14, skin)
+		for x in [-0.075, 0.075]:
+			b.loft([[Vector3(x, 0.0, 0.045), 0.042, 0.1], [Vector3(x, 0.035, 0.04), 0.04, 0.09], [Vector3(x, 0.075, 0.005), 0.032, 0.042],
+				[Vector3(x, 0.14, 0.0), 0.034, 0.037]], 10, skin))
+	_part(root, Vector3.ZERO, "regalia", func(b: Builder):
+		b.fixed = "metal"
+		# the broad Wesekh collar, band on band
+		var bands := [[1.555, 0.056, 0.056, gold], [1.535, 0.092, 0.075, lapis], [1.515, 0.128, 0.095, turquoise], [1.49, 0.163, 0.11, gold], [1.462, 0.184, 0.124, lapis], [1.45, 0.19, 0.13, gold]]
+		for i in bands.size() - 1:
+			b.loft([[Vector3(0, bands[i + 1][0], 0.004), bands[i + 1][1], bands[i + 1][2]], [Vector3(0, bands[i][0], 0.004), bands[i][1], bands[i][2]]], 18, bands[i][3], 2.0, false)
+		for i in 15:
+			var a := -PI * 0.55 + PI * 1.1 * i / 14.0
+			b.blob(Vector3(sin(a) * 0.188, 1.442, 0.004 + cos(a) * 0.13), Vector3(0.011, 0.016, 0.011), turquoise if i % 2 else gold, 6, 0.0)
+		# girdle and ceremonial panel
+		b.loft([[Vector3(0, 1.065, 0), 0.128, 0.096], [Vector3(0, 1.135, 0), 0.118, 0.092]], 16, gold, 2.0, false)
+		b.blob(Vector3(0, 1.1, 0.096), Vector3(0.032, 0.032, 0.014), turquoise, 10, 0.0)
+		for i in 8:
+			b.box(Vector3(0, 1.01 - i * 0.105, 0.108 + i * 0.0085), Vector3(0.085 + i * 0.004, 0.088, 0.012), [gold, lapis, gold, turquoise][i % 4])
+		for x in [-0.075, 0.075]:
+			b.loft([[Vector3(x, 0.105, 0), 0.043, 0.046], [Vector3(x, 0.14, 0), 0.043, 0.046]], 10, gold, 2.0, false)
+		b.loft([[Vector3(0, 0.095, 0), 0.219, 0.179], [Vector3(0, 0.135, 0), 0.214, 0.174]], 16, gold, 2.0, false))
+	var head := _part(root, Vector3(0, 1.605, 0), "head", func(b: Builder):
+		_head(b, "human", 0.0, skin, black, Color("#ffd23a"), {}, {"bare": true})
+		# eyes lined in black, drawn out to the temples
+		for x in [-1, 1]:
+			b.rod(Vector3(x * 0.02, 0.154, 0.138), Vector3(x * 0.072, 0.152, 0.127), 0.0045, 0.0045, 4, black)
+			b.rod(Vector3(x * 0.072, 0.152, 0.127), Vector3(x * 0.112, 0.158, 0.09), 0.0045, 0.0015, 4, black)
+			b.rod(Vector3(x * 0.026, 0.126, 0.133), Vector3(x * 0.072, 0.13, 0.124), 0.003, 0.003, 4, black)
+		# long straight black hair
+		b.loft([[Vector3(0, 0.215, -0.012), 0.14, 0.145], [Vector3(0, 0.262, -0.018), 0.114, 0.122], [Vector3(0, 0.3, -0.022), 0.045, 0.052]], 16, black)
+		b.loft([[Vector3(0, -0.48, -0.1), 0.17, 0.06], [Vector3(0, -0.22, -0.105), 0.175, 0.072], [Vector3(0, -0.02, -0.06), 0.17, 0.112],
+			[Vector3(0, 0.12, -0.014), 0.147, 0.148], [Vector3(0, 0.218, -0.012), 0.14, 0.145]], 16, black.lightened(0.04), 0.3, false)
+		for x in [-1, 1]:
+			b.tube([[Vector3(x * 0.116, 0.21, 0.05), 0.028, 0.03], [Vector3(x * 0.147, 0.04, 0.04), 0.032, 0.03], [Vector3(x * 0.152, -0.14, 0.085), 0.034, 0.022],
+				[Vector3(x * 0.14, -0.3, 0.125), 0.026, 0.012]], 8, black))
+	head.scale = Vector3.ONE * 0.82
+	_part(head, Vector3.ZERO, "crown", func(b: Builder):
+		b.fixed = "metal"
+		# the Atef: white crown between two plumes, on a band of gold
+		b.loft([[Vector3(0, 0.235, -0.012), 0.142, 0.148], [Vector3(0, 0.29, -0.015), 0.128, 0.134]], 18, gold, 2.0, false)
+		b.loft([[Vector3(0, 0.28, -0.016), 0.1, 0.1], [Vector3(0, 0.39, -0.02), 0.103, 0.092], [Vector3(0, 0.52, -0.022), 0.07, 0.062],
+			[Vector3(0, 0.6, -0.022), 0.032, 0.03], [Vector3(0, 0.63, -0.022), 0.045, 0.042], [Vector3(0, 0.665, -0.022), 0.02, 0.02]], 16, linen)
+		for x in [-1, 1]:
+			var quill := [Vector3(x * 0.115, 0.27, -0.03), Vector3(x * 0.145, 0.42, -0.035), Vector3(x * 0.15, 0.58, -0.035),
+				Vector3(x * 0.152, 0.7, -0.035), Vector3(x * 0.19, 0.76, -0.035)]
+			var wide := [0.022, 0.048, 0.05, 0.036, 0.008]
+			for i in 4:
+				b.tube([[quill[i], wide[i], 0.012], [quill[i + 1], wide[i + 1], 0.012]], 10, [gold, turquoise, gold, lapis][i], null, false)
+			b.tube([[quill[0], 0.006, 0.016], [quill[2], 0.006, 0.016], [quill[4], 0.002, 0.004]], 6, gold.lightened(0.2))
+		# the disc and the rearing serpent over her brow
+		b.blob(Vector3(0, 0.33, 0.085), Vector3(0.05, 0.05, 0.016), gold, 14, 0.0)
+		b.tube([[Vector3(0, 0.25, 0.14), 0.012, 0.012], [Vector3(0, 0.3, 0.155), 0.022, 0.009], [Vector3(0, 0.33, 0.15), 0.01, 0.01], [Vector3(0, 0.335, 0.175), 0.004, 0.004]], 8, gold)
+		b.blob(Vector3(0, 0.262, 0.132), Vector3(0.016, 0.018, 0.008), lapis, 8, 0.0))
+	# Three pairs, high, middle and low, raised in blessing; the seventh holds her staff.
+	var pairs := [[1.46, -0.03, 1.95, 0.85], [1.4, -0.055, 1.35, 0.75], [1.33, -0.08, 0.7, 0.45]]
 	for i in 6:
-		var side: float = poses[i][0]
-		var angle: float = poses[i][2]  # from hanging straight down
-		var arm := _part(root, Vector3(side * 0.19, poses[i][1], -0.02 * (i / 2)), "arm_%d" % i, func(b: Builder):
-			b.frustum(Vector3(0, -0.3, 0), 0.04, 0.062, 0.31, 6, skin)
-			b.frustum(Vector3(0, -0.56, 0), 0.03, 0.04, 0.27, 6, skin)
-			b.frustum(Vector3(0, -0.34, 0), 0.05, 0.05, 0.05, 6, gold)
-			b.frustum(Vector3(0, -0.55, 0), 0.04, 0.04, 0.045, 6, gold)
-			b.box(Vector3(0, -0.62, 0), Vector3(0.075, 0.11, 0.045), skin.lightened(0.06)))
-		arm.rotation.z = side * angle
-	var central := _part(root, Vector3(0, 1.12, 0.14), "arm_6", func(b: Builder):
-		b.frustum(Vector3(0, -0.24, 0), 0.04, 0.055, 0.25, 6, skin)
-		b.frustum(Vector3(0, -0.46, 0), 0.03, 0.04, 0.23, 6, skin)
-		b.frustum(Vector3(0, -0.45, 0), 0.042, 0.042, 0.045, 6, gold)
-		b.box(Vector3(0, -0.5, 0), Vector3(0.08, 0.11, 0.05), skin.lightened(0.06)))
-	central.rotation.x = -1.25
-	_part(root, Vector3(0, 0.0, 0), "staff", func(b: Builder):
-		b.box(Vector3(0, 0.66, 0.62), Vector3(0.035, 1.3, 0.035), gold)
-		b.emblem(Vector3(0, 1.42, 0.61), 0.14, gold)
-		b.box(Vector3(0, 0.04, 0.62), Vector3(0.14, 0.05, 0.1), turquoise))
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var pose: Array = pairs[i / 2]
+		var arm := _part(root, Vector3(side * 0.155, pose[0], pose[1]), "arm_%d" % i, func(b: Builder): _lady_upper(b, side, skin, gold, turquoise))
+		arm.rotation.z = side * float(pose[2])
+		var elbow := _part(arm, Vector3(0, -0.31, 0), "elbow", func(b: Builder): _lady_fore(b, skin, gold, lapis))
+		elbow.rotation.z = side * float(pose[3])
+		var hand := _part(elbow, Vector3(0, -0.28, 0), "hand", func(b: Builder): _hand(b, side, 0.0, 0.92, skin))
+		hand.rotation.y = -side * PI / 2.0  # palms toward whoever stands before her
+	var central := _part(root, Vector3(0, 1.3, 0.09), "arm_6", func(b: Builder): _lady_upper(b, 0.0, skin, gold, turquoise))
+	central.rotation = Vector3(-0.7, 0, 0.55)
+	var reach := _part(central, Vector3(0, -0.31, 0), "elbow", func(b: Builder): _lady_fore(b, skin, gold, lapis))
+	reach.rotation.x = -0.9
+	_part(reach, Vector3(0, -0.28, 0), "hand", func(b: Builder): _hand(b, 1.0, 0.0, 0.92, skin))
+	_part(root, Vector3.ZERO, "staff", func(b: Builder):
+		b.fixed = "metal"
+		var z := 0.57
+		var x := 0.29
+		b.tube([[Vector3(x, 0.03, z), 0.014, 0.014], [Vector3(x, 1.5, z), 0.017, 0.017]], 8, gold)
+		for y in [0.5, 0.96, 1.2]:
+			b.loft([[Vector3(x, y, z), 0.024, 0.024], [Vector3(x, y + 0.03, z), 0.024, 0.024]], 10, lapis)
+		b.emblem(Vector3(x, 1.6, z), 0.13, gold)
+		b.loft([[Vector3(x, 0.0, z), 0.07, 0.05], [Vector3(x, 0.05, z), 0.03, 0.025]], 10, turquoise))
 	return root
+
+static func _lady_upper(b: Builder, side: float, skin: Color, gold: Color, band: Color) -> void:
+	b.tube([[Vector3(0, 0.035, 0), 0.028, 0.028], [Vector3(0, -0.02, 0), 0.052, 0.05], [Vector3(0, -0.14, 0), 0.038, 0.039], [Vector3(0, -0.31, 0), 0.028, 0.029]], 10, skin)
+	b.tube([[Vector3(0, -0.1, 0), 0.044, 0.045], [Vector3(0, -0.14, 0), 0.043, 0.044]], 10, gold, null, false)
+	b.tube([[Vector3(0, -0.116, 0), 0.046, 0.047], [Vector3(0, -0.128, 0), 0.046, 0.047]], 10, band, null, false)
+
+static func _lady_fore(b: Builder, skin: Color, gold: Color, band: Color) -> void:
+	b.tube([[Vector3(0, 0.0, 0), 0.029, 0.03], [Vector3(0, -0.08, 0), 0.034, 0.033], [Vector3(0, -0.28, 0), 0.019, 0.021]], 10, skin)
+	b.tube([[Vector3(0, -0.2, 0), 0.029, 0.03], [Vector3(0, -0.255, 0), 0.026, 0.027]], 10, gold, null, false)
+	b.tube([[Vector3(0, -0.222, 0), 0.03, 0.031], [Vector3(0, -0.234, 0), 0.03, 0.031]], 10, band, null, false)
+
+## A hand below a wrist at height `wrist`: palm, four fingers and a thumb.
+static func _hand(b: Builder, side: float, wrist: float, fat: float, color: Color) -> void:
+	b.loft([[Vector3(0, wrist + 0.012, 0), 0.022 * fat, 0.03 * fat], [Vector3(0, wrist - 0.03, 0), 0.026 * fat, 0.044 * fat],
+		[Vector3(0, wrist - 0.058, 0), 0.02 * fat, 0.042 * fat]], 8, color)
+	for i in 4:
+		var z := (i - 1.5) * 0.021 * fat
+		var long := 0.052 if i == 1 or i == 2 else 0.042
+		b.rod(Vector3(0, wrist - 0.052, z), Vector3(-side * 0.012, wrist - 0.052 - long, z), 0.0115 * fat, 0.008 * fat, 4, color.darkened(0.04 * (i % 2)))
+	b.rod(Vector3(-side * 0.012, wrist - 0.015, 0.03 * fat), Vector3(-side * 0.03, wrist - 0.065, 0.055 * fat), 0.015 * fat, 0.009 * fat, 4, color)
 
 # ----------------------------------------------------------------- objects
 
@@ -912,21 +1116,13 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 					b.blob(p, Vector3(0.085, 0.07, 0.085), bright, 5, 0.45)
 		"deer":
 			if not spent:
-				b.blob(Vector3(0, 0.55, -0.02), Vector3(0.19, 0.19, 0.36), color, 8, 0.03)
-				b.rod(Vector3(0, 0.6, 0.24), Vector3(0, 0.92, 0.42), 0.1, 0.065, 6, color)
-				b.blob(Vector3(0, 0.96, 0.46), Vector3(0.085, 0.085, 0.1), color.lightened(0.06), 7, 0.03)
-				b.rod(Vector3(0, 0.94, 0.52), Vector3(0, 0.9, 0.66), 0.05, 0.028, 5, color.lightened(0.12))
-				b.blob(Vector3(0, 0.6, -0.39), Vector3(0.055, 0.07, 0.05), Color("#f0ead8"), 5, 0.1)
-				for x in [-0.05, 0.05]:
-					b.box(Vector3(x, 0.99, 0.54), Vector3(0.024, 0.024, 0.012), Color("#14100e"))
-					var beam := Vector3(x * 3.2, 1.3, 0.36)
-					b.rod(Vector3(x, 1.03, 0.44), beam, 0.02, 0.014, 4, Color("#d8ccb0"))
-					b.rod(beam, beam + Vector3(x * 2.0, 0.13, 0.09), 0.014, 0.004, 4, Color("#d8ccb0"))
-					b.rod(beam, beam + Vector3(x * 0.4, 0.17, -0.08), 0.014, 0.004, 4, Color("#d8ccb0"))
-				for x in [-0.12, 0.12]:
-					for z in [-0.24, 0.22]:
-						b.rod(Vector3(x, 0.48, z), Vector3(x, 0.24, z + 0.03), 0.055, 0.032, 5, color.darkened(0.08))
-						b.rod(Vector3(x, 0.24, z + 0.03), Vector3(x, 0.02, z), 0.03, 0.024, 5, color.darkened(0.2))
+				b.smooth = true
+				var body := Vector3(0, 0.62, 0)
+				_beast_body(b, "deer", color, body)
+				_beast_head(b, "deer", color, body + _neck_at("deer"))
+				for x in [-0.11, 0.11]:
+					b.tube([[Vector3(x, 0.66, 0.22), 0.045, 0.07], [Vector3(x, 0.34, 0.24), 0.028, 0.032], [Vector3(x, 0.03, 0.23), 0.022, 0.024]], 8, color.darkened(0.08))
+					b.tube([[Vector3(x, 0.68, -0.27), 0.05, 0.095], [Vector3(x, 0.38, -0.34), 0.027, 0.033], [Vector3(x, 0.03, -0.27), 0.022, 0.024]], 8, color.darkened(0.12))
 			# tracks in the earth
 			for i in 3:
 				b.box(Vector3(0.28 - i * 0.05, 0.012, -0.36 + i * 0.3), Vector3(0.09, 0.02, 0.11), Color("#5a4a3a"))

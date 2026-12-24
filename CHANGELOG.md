@@ -14,6 +14,11 @@
 - People rebuilt at about seven heads tall: rounded bodies, faces, hands with
   fingers, three hair styles, knees and elbows that bend, shaped armour and a
   heater shield.
+- Min-Hapi remade: seven jointed arms with open hands, pleated white linen,
+  layered Wesekh collar, Atef crown, long black hair, her staff held clear of
+  her face.
+- Animals remade with smooth bodies, jointed legs and two-tone coats; cows,
+  sheep and chickens lower their heads to graze, and beasts lunge to attack.
 
 ## 0.7: The 2007 look
 
