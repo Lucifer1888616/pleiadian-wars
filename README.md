@@ -64,4 +64,12 @@ than three regions and three quests, packaged builds, and balancing by real play
 
 ## License
 
-[MIT](LICENSE).
+Copyright (C) 2026 Lucifer1888616
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version. It is distributed WITHOUT ANY WARRANTY. See [LICENSE](LICENSE).
+
+If you run a modified version of the server, you must offer its players the
+source code of that version (section 13 of the license).
