@@ -7,7 +7,7 @@
 | 1 Inspect and plan | Done |
 | 2 Visual identity, title, interface, characters, equipment | Done, with generated textures rather than hand-painted ones |
 | 3 Emerald Sanctuary and the three principal characters | Done |
-| 4 Greenriver, Aurelheim, Nefershal | Started: each is one compact region |
+| 4 Greenriver, Aurelheim, Nefershal | Started: compact regions on one walkable continent |
 | 5 Equipment, combat, gathering, crafting, devotion | Working; content above the early tiers is thin |
 | 6 Opening story and factions | Acts I to III, 5 of 13 factions |
 | 7 Marches, Pale Wilderness, Saturnian Depths | Marches built; the other two not started |

@@ -517,12 +517,12 @@ foe("chicken", "Chicken", "chicken", 1, 3, 1, 1, 1, "melee", [drop("raw_fowl", 1
 
 def person(k, name, look="human", skin="#d8ad88", cloth="#6a5a48", hair="#4a3426", wears=None, eyes="#4a2f1e", **kw):
     N[k] = dict(name=name, look=look, hostile=False, colors=dict(skin=skin, cloth=cloth, hair=hair, eyes=eyes), wears=wears or {}, wander=0, level=0, hp=1, **kw)
-person("elder_maren", "Elder Maren", cloth="#6a7a4a", hair="#c8c4bc")
+person("elder_maren", "Elder Maren", cloth="#6a7a4a", hair="#c8c4bc", trim="#c8b060", robe=True)
 person("pilgrim_anwe", "Anwe, a stranger", cloth="#8a7a5a", hair="#2a1c14", hood="#8a7a5a")
-person("smith_bram", "Bram the smith", skin="#b88a68", cloth="#4a3a30", wears={"hands": "leather_gloves"})
-person("merchant_tilda", "Tilda the merchant", cloth="#8a3a4a", hair="#c87a38")
+person("smith_bram", "Bram the smith", skin="#b88a68", cloth="#4a3a30", wears={"hands": "leather_gloves"}, apron="#6a4426", beard="#3a2618")
+person("merchant_tilda", "Tilda the merchant", cloth="#8a3a4a", hair="#c87a38", apron="#d8c8a0", pouch="#8a5a2a")
 person("moshe_reed", "Moshe Reed, Prophet of Min-Hapi", skin="#d0a078", cloth="#1f8a5e", hair="#5a3a22",
-       wears={"neck": "seven_amulet"}, hood="#146a46", trim="#f0e8d0", staff="#d8b13c", robe=True)
+       wears={"neck": "seven_amulet"}, hood="#146a46", trim="#f0e8d0", staff="#d8b13c", robe=True, beard="#5a3a22")
 person("sir_jacob", "Sir Jacob, King of the Emerald Crown", cloth="#1f9a62", hair="#6a4426",
        wears={"body": "emerald_knight_body", "legs": "emerald_knight_legs", "hands": "silversteel_hands", "feet": "silversteel_feet",
               "cape": "emerald_cape", "shield": "silversteel_shield", "weapon": "emerald_judgment"}, crown="#f2c84a")
@@ -537,14 +537,14 @@ person("keeper_ysolde", "Keeper Ysolde", cloth="#e9e4cf", hair="#e8e4d0", trim="
 # Reed's campaign has its own cast: the others have not yet met him.
 def early(k, name, **kw): person(k, name, only="reed", **kw)
 early("old_hathra", "Hathra, an old keeper", cloth="#8a8a78", hair="#e8e4d0", hood="#6a6a58", robe=True)
-early("miller_orrin", "Orrin the miller", cloth="#b8a888", hair="#5a3a22")
+early("miller_orrin", "Orrin the miller", cloth="#b8a888", hair="#5a3a22", apron="#e8e0d0", beard="#8a7a66")
 early("novice_ysolde", "Ysolde, a novice", cloth="#e9e4cf", hair="#8a5a2a", robe=True)
 early("prince_jacob", "Jacob, a prince", cloth="#2f8a5a", hair="#6a4426", wears={"body": "iron_body", "legs": "iron_legs", "weapon": "iron_longsword", "cape": "wool_cape"})
 early("student_sean", "Sean, a student", skin="#c89870", cloth="#4a6aa8", hair="#141018", robe=True)
 
 person("captain_rhaz", "Rhaz of the Open Current", look="amphibinoid", skin="#3f6a5a", cloth="#2f6a78", eyes="#ffb020", wears={"body": "steel_body", "weapon": "steel_spear"})
 person("overseer_skarn", "Skarn, a bound overseer", look="amphibinoid", skin="#6a5a3c", cloth="#2a1c26", eyes="#c8442a")
-person("miner_wat", "Wat of Ironvale", skin="#b88a68", cloth="#5a4a38", hair="#6a4426")
+person("miner_wat", "Wat of Ironvale", skin="#b88a68", cloth="#5a4a38", hair="#6a4426", apron="#4a3a2a", pouch="#6a4426", beard="#6a4426")
 person("brother_ilan", "Brother Ilan", cloth="#b8b0a0", hair="#8a8478", hood="#8a8478", robe=True)
 person("vesh", "Vesh, once of the legion", look="amphibinoid", skin="#5c7a4a", cloth="#4a4440", eyes="#ffb020")
 person("nameless_wanderer", "A nameless wanderer", cloth="#4a4a52", hair="#2a2a30", hood="#3a3a42", staff="#8a8f96")

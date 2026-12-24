@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8: One world
+
+- The seven outdoor regions are now one continent, Amenthara (214x210), joined
+  by roads with wilderness between: lakes, woods, farms, ruins, towers and ore.
+  Nothing blocks the way between regions; the abbey, the Black Temple and the
+  place beyond the veil are still entered through doors.
+- Cows, sheep and chickens, with beef, fowl, wool and feathers to use.
+- Scenery streams in around the player; only what is near is sent; long walks
+  use A*. Save version 3 (old characters are moved over). Protocol 10.
+- New models: animals, goblins, skeletons, wolves, scarabs, houses, towers,
+  trees, rocks, workstations, and more detail on people.
+
 ## 0.7: The 2007 look
 
 - Rolling, blended terrain; generated textures; ground decoration; new trees,

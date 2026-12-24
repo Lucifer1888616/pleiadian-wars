@@ -756,7 +756,9 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "trim": "#c8b060",
+  "robe": true
  },
  "pilgrim_anwe": {
   "name": "Anwe, a stranger",
@@ -789,7 +791,9 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "apron": "#6a4426",
+  "beard": "#3a2618"
  },
  "merchant_tilda": {
   "name": "Tilda the merchant",
@@ -804,7 +808,9 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "apron": "#d8c8a0",
+  "pouch": "#8a5a2a"
  },
  "moshe_reed": {
   "name": "Moshe Reed, Prophet of Min-Hapi",
@@ -825,7 +831,8 @@
   "hood": "#146a46",
   "trim": "#f0e8d0",
   "staff": "#d8b13c",
-  "robe": true
+  "robe": true,
+  "beard": "#5a3a22"
  },
  "sir_jacob": {
   "name": "Sir Jacob, King of the Emerald Crown",
@@ -1001,7 +1008,9 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "only": "reed"
+  "only": "reed",
+  "apron": "#e8e0d0",
+  "beard": "#8a7a66"
  },
  "novice_ysolde": {
   "name": "Ysolde, a novice",
@@ -1104,7 +1113,10 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "apron": "#4a3a2a",
+  "pouch": "#6a4426",
+  "beard": "#6a4426"
  },
  "brother_ilan": {
   "name": "Brother Ilan",

@@ -287,6 +287,8 @@ func apply(s: Dictionary) -> void:
 		if equip.is_empty() and def.hostile and def.look in ["goblin", "cultist", "skeleton"]:
 			equip = {"weapon": "iron_shortsword" if def.style == "melee" else "pilgrim_scepter"}
 		var extra: Dictionary = def
+		if def.look == "goblin":
+			equip = {"weapon": "bronze_spear" if n.id % 2 else "bronze_mace"}
 		if def.look == "cultist" and not def.has("hood"):
 			extra = {"hood": def.colors.cloth, "robe": true, "trim": "#c8283a"}
 		_mover("n%d" % n.id, n, def.look, def.colors, equip, extra, n.type, seen)

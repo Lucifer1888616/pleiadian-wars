@@ -21,7 +21,7 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Left-click | Walk, or the default action |
 | Right-click | All options |
 | Arrow keys / middle-drag, wheel | Turn and zoom the camera |
-| M, or the globe tab | Region map; click it to walk |
+| M, or the globe tab | World map; click it to walk |
 | Compass | Face north again |
 | Boot orb | Run on or off |
 | Shift-click an item | Drop it |
