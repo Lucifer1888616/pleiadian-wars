@@ -1499,6 +1499,7 @@
   },
   "campaign": "main",
   "repeat": true,
+  "optional": true,
   "faction": "covenant"
  },
  "contract_emerald_crown": {
@@ -1534,6 +1535,7 @@
   },
   "campaign": "main",
   "repeat": true,
+  "optional": true,
   "faction": "emerald_crown"
  },
  "contract_sapphire_crown": {
@@ -1567,6 +1569,7 @@
   },
   "campaign": "main",
   "repeat": true,
+  "optional": true,
   "faction": "sapphire_crown"
  },
  "contract_free_merchants": {
@@ -1600,6 +1603,7 @@
   },
   "campaign": "main",
   "repeat": true,
+  "optional": true,
   "faction": "free_merchants"
  },
  "contract_open_current": {
@@ -1635,6 +1639,7 @@
   },
   "campaign": "main",
   "repeat": true,
+  "optional": true,
   "faction": "open_current"
  },
  "contract_emerald_knights": {
@@ -1670,6 +1675,7 @@
   },
   "campaign": "main",
   "repeat": true,
+  "optional": true,
   "faction": "emerald_knights"
  },
  "contract_sapphire_guardians": {
@@ -1705,6 +1711,7 @@
   },
   "campaign": "main",
   "repeat": true,
+  "optional": true,
   "faction": "sapphire_guardians"
  },
  "contract_seven_armed": {
@@ -1738,6 +1745,7 @@
   },
   "campaign": "main",
   "repeat": true,
+  "optional": true,
   "faction": "seven_armed"
  },
  "contract_radiant_path": {
@@ -1773,6 +1781,7 @@
   },
   "campaign": "main",
   "repeat": true,
+  "optional": true,
   "faction": "radiant_path"
  },
  "contract_pale_architects": {
@@ -1808,6 +1817,7 @@
   },
   "campaign": "main",
   "repeat": true,
+  "optional": true,
   "faction": "pale_architects"
  },
  "contract_saturnian_wardens": {
@@ -1843,6 +1853,7 @@
   },
   "campaign": "main",
   "repeat": true,
+  "optional": true,
   "faction": "saturnian_wardens"
  },
  "contract_nameless_wanderers": {
@@ -1876,7 +1887,1291 @@
   },
   "campaign": "main",
   "repeat": true,
+  "optional": true,
   "faction": "nameless_wanderers"
+ },
+ "tale_covenant_1": {
+  "name": "Lamps Along the Road",
+  "giver": "keeper_ysolde",
+  "requires": [],
+  "offer": "There were lamps for pilgrims once, at the edges of the garden. They went out one at a time, and each time it was nobody's job.",
+  "accept": "I'll light them.",
+  "stages": [
+   {
+    "journal": "Light the three cold lamps at the corners of the Sanctuary.",
+    "visit": [
+     "waylamp_1",
+     "waylamp_2",
+     "waylamp_3"
+    ],
+    "to": "keeper_ysolde",
+    "working": "Two to the south, one to the north-west.",
+    "done": "I can see them from here. I did not think I would mind so much.",
+    "reply": "They'll need tending."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "devotion": 1200,
+    "contemplation": 800
+   },
+   "items": {
+    "copper_coin": 200
+   },
+   "rep": {
+    "covenant": 60
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "covenant",
+  "standing": 50
+ },
+ "tale_covenant_2": {
+  "name": "The One Who Would Not Kneel",
+  "giver": "keeper_ysolde",
+  "requires": [
+   "tale_covenant_1"
+  ],
+  "offer": "A novice has stopped praying and will not say why. Ilan is better at this than I am. Go to him first, and then come back and tell me what I should do.",
+  "accept": "I'll ask Ilan.",
+  "stages": [
+   {
+    "journal": "Speak with Brother Ilan.",
+    "to": "brother_ilan",
+    "done": "The child has not lost her. The child has lost the picture of her. That is a different grief, and not always a bad one.",
+    "reply": "What should Ysolde do?",
+    "working": "The child has not lost her. The child has lost the picture of her. That is a different grief, and not always a bad one.",
+    "give": {}
+   },
+   {
+    "journal": "Advise Keeper Ysolde.",
+    "to": "keeper_ysolde",
+    "done": "Well? What do I do with this child?",
+    "working": "Well? What do I do with this child?",
+    "choices": [
+     {
+      "reply": "Let them stay, praying or not.",
+      "value": "stay",
+      "answer": "A house that keeps only the certain will be very quiet and very small.",
+      "rep": {}
+     },
+     {
+      "reply": "Send them into the world to look.",
+      "value": "go",
+      "answer": "Yes. With bread, and with a door that opens from outside.",
+      "rep": {}
+     },
+     {
+      "reply": "Teach them the doctrine again, carefully.",
+      "value": "teach",
+      "answer": "I can. I will try to listen between the lines of it.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "devotion": 2500,
+    "discernment": 1500
+   },
+   "items": {
+    "novice_cord": 1
+   },
+   "rep": {
+    "covenant": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "covenant",
+  "standing": 150
+ },
+ "tale_emerald_crown_1": {
+  "name": "What the Charter Says",
+  "giver": "captain_aldric",
+  "requires": [],
+  "offer": "A lord on the eastern march says the King's law stops at his gate. Read the charter before I ride. I would like to be right.",
+  "accept": "I'll read it.",
+  "stages": [
+   {
+    "journal": "Read 'The Charter of the Emerald Crown'.",
+    "read": [
+     "kings_charter"
+    ],
+    "to": "captain_aldric",
+    "working": "It is in the King's hall.",
+    "done": "So the law binds him, and binds the King. He will like the first half.",
+    "reply": "Both halves."
+   },
+   {
+    "journal": "Carry the charter's words to Sir Jacob.",
+    "to": "sir_jacob",
+    "done": "He reminds me that I signed it. Good. Tell Aldric to ride, and to knock first.",
+    "reply": "I'll tell him.",
+    "working": "He reminds me that I signed it. Good. Tell Aldric to ride, and to knock first.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 1500,
+    "construction": 600
+   },
+   "items": {
+    "copper_coin": 300
+   },
+   "rep": {
+    "emerald_crown": 60
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "emerald_crown",
+  "standing": 50
+ },
+ "tale_emerald_crown_2": {
+  "name": "The Levy",
+  "giver": "sir_jacob",
+  "requires": [
+   "tale_emerald_crown_1"
+  ],
+  "offer": "Ironvale needs men and the farms need them more. I can order it. I would like to hear it argued before I do.",
+  "accept": "Let me look.",
+  "stages": [
+   {
+    "journal": "Hear Wat of Ironvale.",
+    "to": "miner_wat",
+    "done": "Send us ten who want to come, not fifty who were fetched. Fetched men run.",
+    "reply": "And the farms?",
+    "working": "Send us ten who want to come, not fifty who were fetched. Fetched men run.",
+    "give": {}
+   },
+   {
+    "journal": "Hear the miller's side from Elder Maren.",
+    "to": "elder_maren",
+    "done": "Take them at harvest and you will have a garrison and nothing to feed it.",
+    "reply": "I'll tell the King.",
+    "working": "Take them at harvest and you will have a garrison and nothing to feed it.",
+    "give": {}
+   },
+   {
+    "journal": "Counsel Sir Jacob on the levy.",
+    "to": "sir_jacob",
+    "done": "Say it plainly.",
+    "working": "Say it plainly.",
+    "choices": [
+     {
+      "reply": "Ask for volunteers and pay them.",
+      "value": "volunteers",
+      "answer": "It costs me silver I meant for the walls. Walls do not eat.",
+      "rep": {
+       "free_merchants": 40
+      }
+     },
+     {
+      "reply": "Levy after harvest.",
+      "value": "after",
+      "answer": "Ironvale must hold two months longer. I will send the knights to make it so.",
+      "rep": {
+       "emerald_knights": 40
+      }
+     },
+     {
+      "reply": "Levy now, and fairly, by lot.",
+      "value": "lot",
+      "answer": "Then my own house draws with the rest.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 3000,
+    "discernment": 2000
+   },
+   "items": {
+    "crown_signet": 1
+   },
+   "rep": {
+    "emerald_crown": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "emerald_crown",
+  "standing": 150
+ },
+ "tale_sapphire_crown_1": {
+  "name": "A Gap on the Shelf",
+  "giver": "scholar_nefret",
+  "requires": [],
+  "offer": "Someone has copied 'Of the Makers Who Were Made' with a page left out. Read ours whole, then tell the King what was cut.",
+  "accept": "I'll read it.",
+  "stages": [
+   {
+    "journal": "Read 'Of the Makers Who Were Made'.",
+    "read": [
+     "makers_made"
+    ],
+    "to": "scholar_nefret",
+    "working": "The lectern in the northern hall.",
+    "done": "The missing page is the one that says makers have makers. Now who would rather we forgot that?",
+    "reply": "Someone who calls himself first."
+   },
+   {
+    "journal": "Tell Master Sean.",
+    "to": "master_sean",
+    "done": "A small cut. They are the ones that do the work. Have the full text copied twenty times.",
+    "reply": "Gladly.",
+    "working": "A small cut. They are the ones that do the work. Have the full text copied twenty times.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 1500,
+    "dimensional_studies": 800
+   },
+   "items": {
+    "copper_coin": 300
+   },
+   "rep": {
+    "sapphire_crown": 60
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "sapphire_crown",
+  "standing": 50
+ },
+ "tale_sapphire_crown_2": {
+  "name": "The Unwelcome Book",
+  "giver": "master_sean",
+  "requires": [
+   "tale_sapphire_crown_1",
+   "beneath_abbey"
+  ],
+  "offer": "The priests want a ledger of the Black Cube burned. My librarian wants it shelved. It is an ugly book. Read it before you have an opinion.",
+  "accept": "I'll read it.",
+  "stages": [
+   {
+    "journal": "Read the ledger of the Cube, in the Temple of the Black Cube.",
+    "read": [
+     "cube_ledger"
+    ],
+    "to": "master_sean",
+    "working": "It is where they left it, past the High Priest.",
+    "done": "You look as if you have eaten something. Yes.",
+    "reply": "It's vile."
+   },
+   {
+    "journal": "Say what should be done with it.",
+    "to": "master_sean",
+    "done": "Well. Burn, shelve, or something cleverer?",
+    "working": "Well. Burn, shelve, or something cleverer?",
+    "choices": [
+     {
+      "reply": "Shelve it, where anyone may read.",
+      "value": "open",
+      "answer": "They will know how it was done, and know it when it is done again.",
+      "rep": {
+       "sapphire_guardians": 40
+      }
+     },
+     {
+      "reply": "Shelve it, with an answer bound beside it.",
+      "value": "answered",
+      "answer": "Nefret will write the answer and be insufferable about it. Good.",
+      "rep": {}
+     },
+     {
+      "reply": "Lock it away.",
+      "value": "locked",
+      "answer": "Locked things are read by whoever holds the key. I will hold it, and dislike doing so.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 3000,
+    "sorcery": 1500
+   },
+   "items": {
+    "librarians_lens": 1
+   },
+   "rep": {
+    "sapphire_crown": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "sapphire_crown",
+  "standing": 150
+ },
+ "tale_free_merchants_1": {
+  "name": "Three Wagons",
+  "giver": "merchant_tilda",
+  "requires": [],
+  "offer": "Three of my wagons never came in. I need to know whether it was goblins or a driver with ideas.",
+  "accept": "I'll find them.",
+  "stages": [
+   {
+    "journal": "Search the three broken wagons east and south of Greenriver.",
+    "visit": [
+     "wagon_1",
+     "wagon_2",
+     "wagon_3"
+    ],
+    "to": "merchant_tilda",
+    "working": "Across the river, and down the south road.",
+    "done": "Small tracks. So the drivers are innocent and I owe one an apology. Annoying.",
+    "reply": "You do."
+   },
+   {
+    "journal": "Drive off 6 goblins.",
+    "kill": {
+     "npc": "goblin",
+     "count": 6
+    },
+    "to": "merchant_tilda",
+    "working": "Across the eastern river.",
+    "done": "That is the strongbox accounted for, or at least avenged.",
+    "reply": "Here's what's left."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "stealth": 800,
+    "agility": 800
+   },
+   "items": {
+    "copper_coin": 500
+   },
+   "rep": {
+    "free_merchants": 60
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "free_merchants",
+  "standing": 50
+ },
+ "tale_free_merchants_2": {
+  "name": "The Price of Draughts",
+  "giver": "merchant_tilda",
+  "requires": [
+   "tale_free_merchants_1"
+  ],
+  "offer": "Fever in Ironvale. I have the only draughts this side of the river. You see my opportunity, I hope.",
+  "accept": "I see it.",
+  "stages": [
+   {
+    "journal": "Bring Tilda 2 healing draughts of your own, so there are enough.",
+    "bring": {
+     "healing_draught": 2
+    },
+    "to": "merchant_tilda",
+    "working": "Herbs south of here, and a cauldron.",
+    "done": "Enough for the whole street now. Which leaves the question of price.",
+    "reply": "Which is?"
+   },
+   {
+    "journal": "Advise Tilda on the price.",
+    "to": "merchant_tilda",
+    "done": "What do I charge them?",
+    "working": "What do I charge them?",
+    "choices": [
+     {
+      "reply": "What they cost you.",
+      "value": "cost",
+      "answer": "No profit at all. My mother would haunt me. Done.",
+      "rep": {
+       "nameless_wanderers": 40
+      }
+     },
+     {
+      "reply": "The usual price.",
+      "value": "usual",
+      "answer": "Fair is fair. Some will pay late. I can wait.",
+      "rep": {}
+     },
+     {
+      "reply": "What the market will bear.",
+      "value": "market",
+      "answer": "Honest of you to say it out loud. I find I like it less when you do.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "cooking": 1500,
+    "herbalism": 2000
+   },
+   "items": {
+    "merchants_scales": 1
+   },
+   "rep": {
+    "free_merchants": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "free_merchants",
+  "standing": 150
+ },
+ "tale_open_current_1": {
+  "name": "Their Own Colours",
+  "giver": "captain_rhaz",
+  "requires": [
+   "black_banner"
+  ],
+  "offer": "My people march past those standards every day, and every day their backs remember. Pull them down.",
+  "accept": "I'll pull them down.",
+  "stages": [
+   {
+    "journal": "Pull down the three legion standards in the Marches.",
+    "visit": [
+     "standard_1",
+     "standard_2",
+     "standard_3"
+    ],
+    "to": "captain_rhaz",
+    "working": "One by the road, one south, one far north-east.",
+    "done": "I watched Sketh walk past the empty hole twice and not notice, and the third time stop.",
+    "reply": "What did Sketh do?"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "strength": 2500,
+    "agility": 1500
+   },
+   "items": {
+    "copper_coin": 400
+   },
+   "rep": {
+    "open_current": 60
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "open_current",
+  "standing": 50
+ },
+ "tale_open_current_2": {
+  "name": "A Deserter at the Line",
+  "giver": "captain_rhaz",
+  "requires": [
+   "tale_open_current_1",
+   "black_banner"
+  ],
+  "offer": "An archer wants to come over. Yesterday that archer shot one of mine. Clear the others off the ridge so we can hear it out.",
+  "accept": "I'll clear them.",
+  "stages": [
+   {
+    "journal": "Defeat 5 legion archers.",
+    "kill": {
+     "npc": "legion_archer",
+     "count": 5
+    },
+    "to": "captain_rhaz",
+    "working": "They watch from the walls and the south.",
+    "done": "It is quiet enough to talk. It waits.",
+    "reply": "And?"
+   },
+   {
+    "journal": "Decide with Rhaz about the deserter.",
+    "to": "captain_rhaz",
+    "done": "Do we take it in?",
+    "working": "Do we take it in?",
+    "choices": [
+     {
+      "reply": "Take it, and watch it.",
+      "value": "watch",
+      "answer": "Watched is not the same as caged. I must remember to mean that.",
+      "rep": {}
+     },
+     {
+      "reply": "Take it as one of you.",
+      "value": "trust",
+      "answer": "That is how I was taken. I had forgotten I did not deserve it either.",
+      "rep": {}
+     },
+     {
+      "reply": "Send it on, unharmed, elsewhere.",
+      "value": "send",
+      "answer": "A third road. The legion never offers one.",
+      "rep": {
+       "nameless_wanderers": 40
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 4000,
+    "defense": 3000
+   },
+   "items": {
+    "current_band": 1
+   },
+   "rep": {
+    "open_current": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "open_current",
+  "standing": 150
+ },
+ "tale_emerald_knights_1": {
+  "name": "The Names Under the Stones",
+  "giver": "dame_ysara",
+  "requires": [],
+  "offer": "Three of ours lie under cairns in the pinewood. Frost has had them. I would go, but I am told I am needed, which is what one says to the old.",
+  "accept": "I'll tend them.",
+  "stages": [
+   {
+    "journal": "Tend the three cairns in the Aurelheim pinewood.",
+    "visit": [
+     "cairn_1",
+     "cairn_2",
+     "cairn_3"
+    ],
+    "to": "dame_ysara",
+    "working": "North-west, among the wolves.",
+    "done": "Alys, Rowan, and Big Hob. Hob owed me two silver.",
+    "reply": "Shall I put it on the stone?"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 1500,
+    "devotion": 600
+   },
+   "items": {
+    "copper_coin": 250
+   },
+   "rep": {
+    "emerald_knights": 60
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "emerald_knights",
+  "standing": 50
+ },
+ "tale_emerald_knights_2": {
+  "name": "The Oath's Fine Print",
+  "giver": "dame_ysara",
+  "requires": [
+   "tale_emerald_knights_1"
+  ],
+  "offer": "A young knight will not ride: says the oath was to defend, and our errand is to burn a camp. Thin the wolves while I think, because I think better when something is being done.",
+  "accept": "I'll hunt.",
+  "stages": [
+   {
+    "journal": "Defeat 8 dire wolves.",
+    "kill": {
+     "npc": "dire_wolf",
+     "count": 8
+    },
+    "to": "dame_ysara",
+    "working": "The pinewood.",
+    "done": "I have thought. Now you tell me if I thought well.",
+    "reply": "Try me."
+   },
+   {
+    "journal": "Advise Dame Ysara about the young knight.",
+    "to": "dame_ysara",
+    "done": "Punish him, excuse him, or listen?",
+    "working": "Punish him, excuse him, or listen?",
+    "choices": [
+     {
+      "reply": "Listen. The errand may be wrong.",
+      "value": "listen",
+      "answer": "Then I must take it to the King, who will not thank either of us. Good.",
+      "rep": {
+       "emerald_crown": 40
+      }
+     },
+     {
+      "reply": "Excuse him, and send another.",
+      "value": "excuse",
+      "answer": "The camp burns and he keeps clean hands. I am not sure that is what he meant.",
+      "rep": {}
+     },
+     {
+      "reply": "An oath is an oath.",
+      "value": "oath",
+      "answer": "So it is. Which oath, though, is the thing he asked.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 3000,
+    "defense": 3000
+   },
+   "items": {
+    "knights_spurs": 1
+   },
+   "rep": {
+    "emerald_knights": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "emerald_knights",
+  "standing": 150
+ },
+ "tale_sapphire_guardians_1": {
+  "name": "The Low Water",
+  "giver": "warden_hapu",
+  "requires": [],
+  "offer": "The river is down and the granaries want to know how far. Read the gauges. All three; one lies.",
+  "accept": "I'll read them.",
+  "stages": [
+   {
+    "journal": "Read the three river gauges along the southern bank.",
+    "visit": [
+     "gauge_1",
+     "gauge_2",
+     "gauge_3"
+    ],
+    "to": "warden_hapu",
+    "working": "West, middle and east.",
+    "done": "The eastern one is the liar. It has been optimistic since my grandmother.",
+    "reply": "So it's worse."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "mining": 800,
+    "construction": 1200
+   },
+   "items": {
+    "copper_coin": 250
+   },
+   "rep": {
+    "sapphire_guardians": 60
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "sapphire_guardians",
+  "standing": 50
+ },
+ "tale_sapphire_guardians_2": {
+  "name": "Who Drinks First",
+  "giver": "warden_hapu",
+  "requires": [
+   "tale_sapphire_guardians_1"
+  ],
+  "offer": "Scarabs have broken the upper sluice. Clear them, and then we will have the harder problem.",
+  "accept": "I'll clear them.",
+  "stages": [
+   {
+    "journal": "Defeat 8 giant scarabs.",
+    "kill": {
+     "npc": "scarab",
+     "count": 8
+    },
+    "to": "warden_hapu",
+    "working": "The eastern sands.",
+    "done": "The sluice holds. There is water for two of the three villages.",
+    "reply": "Which two?"
+   },
+   {
+    "journal": "Advise Hapu on the water.",
+    "to": "warden_hapu",
+    "done": "Who goes short?",
+    "working": "Who goes short?",
+    "choices": [
+     {
+      "reply": "All three, a little.",
+      "value": "share",
+      "answer": "Three angry villages in place of one desperate one. I can live among the angry.",
+      "rep": {
+       "free_merchants": 40
+      }
+     },
+     {
+      "reply": "Those who can best bear it.",
+      "value": "need",
+      "answer": "I will have to ask them what they can bear, and believe the answer.",
+      "rep": {}
+     },
+     {
+      "reply": "Those furthest from the granary.",
+      "value": "far",
+      "answer": "It is efficient. It is also what was done to my mother's village.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "strength": 3000,
+    "construction": 2500
+   },
+   "items": {
+    "sluice_key": 1
+   },
+   "rep": {
+    "sapphire_guardians": 100,
+    "sapphire_crown": 40
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "sapphire_guardians",
+  "standing": 150
+ },
+ "tale_seven_armed_1": {
+  "name": "The Healer's Reading",
+  "giver": "sister_neru",
+  "requires": [],
+  "offer": "Before you help me nurse, read what we are for. I do not want a helper who thinks it is kindness to never say no.",
+  "accept": "I'll read it.",
+  "stages": [
+   {
+    "journal": "Read 'The Book of the Seven Arms'.",
+    "read": [
+     "seven_arms"
+    ],
+    "to": "sister_neru",
+    "working": "It lies open in the Sanctuary.",
+    "done": "Then you know compassion has a sister called discernment, and they quarrel.",
+    "reply": "Which wins?"
+   },
+   {
+    "journal": "Bring Neru 3 measures of rivermint.",
+    "bring": {
+     "river_herb": 3
+    },
+    "to": "sister_neru",
+    "working": "South of Greenriver, and in the Sanctuary's beds.",
+    "done": "Neither wins. We boil the mint and go on.",
+    "reply": "Here it is."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "herbalism": 2000,
+    "devotion": 800
+   },
+   "items": {
+    "copper_coin": 200
+   },
+   "rep": {
+    "seven_armed": 60
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "seven_armed",
+  "standing": 50
+ },
+ "tale_seven_armed_2": {
+  "name": "The Patient from the Legion",
+  "giver": "sister_neru",
+  "requires": [
+   "tale_seven_armed_1"
+  ],
+  "offer": "There is a wounded legionary in my back room, and a mother down the street who lost a son to one. Bring me draughts, and then an opinion.",
+  "accept": "I'll bring them.",
+  "stages": [
+   {
+    "journal": "Bring Neru 2 healing draughts.",
+    "bring": {
+     "healing_draught": 2
+    },
+    "to": "sister_neru",
+    "working": "A cauldron and rivermint.",
+    "done": "He will live. She knows he is here.",
+    "reply": "What did she say?"
+   },
+   {
+    "journal": "Help Sister Neru answer the mother.",
+    "to": "sister_neru",
+    "done": "She asks why I mend him. What do I say?",
+    "working": "She asks why I mend him. What do I say?",
+    "choices": [
+     {
+      "reply": "That she owes him nothing.",
+      "value": "nothing",
+      "answer": "Yes. It is my work, not her debt.",
+      "rep": {}
+     },
+     {
+      "reply": "That he too was made what he is.",
+      "value": "made",
+      "answer": "True, and hard to hear at her door. I will wait to be asked twice.",
+      "rep": {
+       "open_current": 40
+      }
+     },
+     {
+      "reply": "Say nothing. Sit with her.",
+      "value": "sit",
+      "answer": "I will take the mending with me and do it in her kitchen, if she lets me.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "herbalism": 4000,
+    "discernment": 2000
+   },
+   "items": {
+    "healers_wraps": 1
+   },
+   "rep": {
+    "seven_armed": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "seven_armed",
+  "standing": 150
+ },
+ "tale_radiant_path_1": {
+  "name": "Three Teachers",
+  "giver": "aster",
+  "requires": [
+   "beneath_abbey"
+  ],
+  "offer": "On the Path we read those who disagree with us before those who agree. It saves time later.",
+  "accept": "I'll read them.",
+  "stages": [
+   {
+    "journal": "Read 'Of the Logos, Who Is Not a King' and 'The Two Seers'.",
+    "read": [
+     "logos_treatise",
+     "two_seers"
+    ],
+    "to": "aster",
+    "working": "One in Nefershal, one in the Sanctuary.",
+    "done": "And which was right?",
+    "reply": "Each, in part."
+   },
+   {
+    "journal": "Ask Brother Ilan what he makes of the Path.",
+    "to": "brother_ilan",
+    "done": "A lamp. A decent one. Tell Aster to stop polishing it and hold it up.",
+    "reply": "I'll tell Aster.",
+    "working": "A lamp. A decent one. Tell Aster to stop polishing it and hold it up.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 2000,
+    "sorcery": 800
+   },
+   "items": {
+    "copper_coin": 250
+   },
+   "rep": {
+    "radiant_path": 60
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "radiant_path",
+  "standing": 50
+ },
+ "tale_radiant_path_2": {
+  "name": "The Raised",
+  "giver": "aster",
+  "requires": [
+   "tale_radiant_path_1",
+   "beneath_abbey"
+  ],
+  "offer": "Someone is still raising the dead under the abbey. The cultists, not the bones, are the cruelty.",
+  "accept": "I'll stop them.",
+  "stages": [
+   {
+    "journal": "Defeat 4 obsidian cultists.",
+    "kill": {
+     "npc": "obsidian_cultist",
+     "count": 4
+    },
+    "to": "aster",
+    "working": "Beneath the ruined abbey.",
+    "done": "Quiet. One of them was someone I taught.",
+    "reply": "I'm sorry."
+   },
+   {
+    "journal": "Answer Aster.",
+    "to": "aster",
+    "done": "Did I fail that one?",
+    "working": "Did I fail that one?",
+    "choices": [
+     {
+      "reply": "Some of it is yours. Carry that much.",
+      "value": "part",
+      "answer": "That much I can carry. All of it I could only drop.",
+      "rep": {}
+     },
+     {
+      "reply": "They chose.",
+      "value": "chose",
+      "answer": "Choosers are conditioned too. But it was a choice. Yes.",
+      "rep": {}
+     },
+     {
+      "reply": "I don't know.",
+      "value": "unknown",
+      "answer": "No. Thank you for not pretending.",
+      "rep": {
+       "covenant": 40
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "sorcery": 4000,
+    "devotion": 3000
+   },
+   "items": {
+    "path_lantern": 1
+   },
+   "rep": {
+    "radiant_path": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "radiant_path",
+  "standing": 150
+ },
+ "tale_pale_architects_1": {
+  "name": "The Drawing",
+  "giver": "tzira",
+  "requires": [
+   "pale_road"
+  ],
+  "offer": "I left a note in a place between the waters. I no longer remember what I confessed in it. Read it to me.",
+  "accept": "I'll find it.",
+  "stages": [
+   {
+    "journal": "Read the Architect's note, beyond the veil in the Sanctuary.",
+    "read": [
+     "architect_note"
+    ],
+    "to": "tzira",
+    "working": "You need some Dimensional Studies to pass the veil.",
+    "done": "Ah. I was franker then.",
+    "reply": "Do you still mean it?"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "dimensional_studies": 3000,
+    "contemplation": 1500
+   },
+   "items": {
+    "copper_coin": 400
+   },
+   "rep": {
+    "pale_architects": 60
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "pale_architects",
+  "standing": 50
+ },
+ "tale_pale_architects_2": {
+  "name": "The Count",
+  "giver": "tzira",
+  "requires": [
+   "tale_pale_architects_1",
+   "pale_road"
+  ],
+  "offer": "The sentinels carry pieces of the census: who was made, who was taken. Break six. I want the pieces back.",
+  "accept": "I'll collect them.",
+  "stages": [
+   {
+    "journal": "Defeat 6 Architect sentinels.",
+    "kill": {
+     "npc": "architect_sentinel",
+     "count": 6
+    },
+    "to": "tzira",
+    "working": "East of the camp's road.",
+    "done": "It is nearly whole. Some of these have living descendants.",
+    "reply": "What will you do?"
+   },
+   {
+    "journal": "Advise Tz'ira on the census.",
+    "to": "tzira",
+    "done": "Who should see it?",
+    "working": "Who should see it?",
+    "choices": [
+     {
+      "reply": "The descendants, if they ask.",
+      "value": "ask",
+      "answer": "Then I must make it known there is something to ask for.",
+      "rep": {}
+     },
+     {
+      "reply": "Everyone, at once.",
+      "value": "all",
+      "answer": "Some will learn their grandmother was a number. They may still wish to.",
+      "rep": {
+       "sapphire_crown": 40
+      }
+     },
+     {
+      "reply": "No one. Let them be people.",
+      "value": "none",
+      "answer": "You would keep from them what I kept. Think how that went. ...But it is heard.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "dimensional_studies": 6000,
+    "attack": 4000
+   },
+   "items": {
+    "census_shard": 1
+   },
+   "rep": {
+    "pale_architects": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "pale_architects",
+  "standing": 150
+ },
+ "tale_saturnian_wardens_1": {
+  "name": "Is Anyone There",
+  "giver": "unit_seven",
+  "requires": [
+   "pale_road"
+  ],
+  "offer": "DIRECTIVE: report to the other posts. They do not answer. I would like to know whether that is them or the wire.",
+  "accept": "I'll check.",
+  "stages": [
+   {
+    "journal": "Restart the three warden relays in the Pale Wilderness.",
+    "visit": [
+     "relay_1",
+     "relay_2",
+     "relay_3"
+    ],
+    "to": "unit_seven",
+    "working": "North-west, south, and east.",
+    "done": "It was the wire. ...It was also them. There is no one at the other end. Now I know.",
+    "reply": "I'm sorry."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "construction": 2500,
+    "dimensional_studies": 1500
+   },
+   "items": {
+    "copper_coin": 400
+   },
+   "rep": {
+    "saturnian_wardens": 60
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "saturnian_wardens",
+  "standing": 50
+ },
+ "tale_saturnian_wardens_2": {
+  "name": "Standing Down",
+  "giver": "unit_seven",
+  "requires": [
+   "tale_saturnian_wardens_1",
+   "pale_road"
+  ],
+  "offer": "A warden may be relieved by any citizen. You may be a citizen. First clear the snow of trolls, so that what I do next is safe.",
+  "accept": "I'll clear them.",
+  "stages": [
+   {
+    "journal": "Defeat 6 rime trolls.",
+    "kill": {
+     "npc": "rime_troll",
+     "count": 6
+    },
+    "to": "unit_seven",
+    "working": "South of the camp.",
+    "done": "Post secure. Citizen: what are my orders?",
+    "reply": "Let me think."
+   },
+   {
+    "journal": "Give Unit Seven its orders.",
+    "to": "unit_seven",
+    "done": "AWAITING. ...I find I do not like that word.",
+    "working": "AWAITING. ...I find I do not like that word.",
+    "choices": [
+     {
+      "reply": "You're relieved. Do as you wish.",
+      "value": "free",
+      "answer": "That is not a directive. I will need time. I appear to have it.",
+      "rep": {
+       "open_current": 40
+      }
+     },
+     {
+      "reply": "Guard the camp, because you care to.",
+      "value": "care",
+      "answer": "The same work. Not the same. Yes.",
+      "rep": {}
+     },
+     {
+      "reply": "Carry on as before.",
+      "value": "as_before",
+      "answer": "ACKNOWLEDGED. ...Very well.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 5000,
+    "strength": 4000
+   },
+   "items": {
+    "warden_core": 1
+   },
+   "rep": {
+    "saturnian_wardens": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "saturnian_wardens",
+  "standing": 150
+ },
+ "tale_nameless_wanderers_1": {
+  "name": "The Ones Behind",
+  "giver": "nameless_wanderer",
+  "requires": [],
+  "offer": "There are more of us coming by the night road, and the wolves know it. Make the road less interesting to them.",
+  "accept": "I'll see to it.",
+  "stages": [
+   {
+    "journal": "Defeat 5 dire wolves.",
+    "kill": {
+     "npc": "dire_wolf",
+     "count": 5
+    },
+    "to": "nameless_wanderer",
+    "working": "Aurelheim, and the western wild.",
+    "done": "They came through. One is very small.",
+    "reply": "Good."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "agility": 1500,
+    "hunting": 1500
+   },
+   "items": {
+    "cooked_trout": 4
+   },
+   "rep": {
+    "nameless_wanderers": 60
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "nameless_wanderers",
+  "standing": 50
+ },
+ "tale_nameless_wanderers_2": {
+  "name": "A Name, Offered",
+  "giver": "nameless_wanderer",
+  "requires": [
+   "tale_nameless_wanderers_1"
+  ],
+  "offer": "One of us has remembered their name and is frightened of it. Feed us first. Nobody decides anything hungry.",
+  "accept": "I'll bring food.",
+  "stages": [
+   {
+    "journal": "Bring 8 cooked trout.",
+    "bring": {
+     "cooked_trout": 8
+    },
+    "to": "nameless_wanderer",
+    "working": "The river, and any range.",
+    "done": "Eaten. Now. The one with the name asks you.",
+    "reply": "Ask."
+   },
+   {
+    "journal": "Answer the one who remembered.",
+    "to": "nameless_wanderer",
+    "done": "'Must I be that person again?'",
+    "working": "'Must I be that person again?'",
+    "choices": [
+     {
+      "reply": "No. A name is not a chain.",
+      "value": "no",
+      "answer": "They say it once, aloud, and then ask for more trout.",
+      "rep": {}
+     },
+     {
+      "reply": "Some of it may still be owed.",
+      "value": "owed",
+      "answer": "There may be someone waiting. They will go and look, with company.",
+      "rep": {
+       "covenant": 40
+      }
+     },
+     {
+      "reply": "Only you can tell.",
+      "value": "yours",
+      "answer": "'That is a very wanderer answer.' It is meant as praise.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "cooking": 2500,
+    "contemplation": 2500
+   },
+   "items": {
+    "road_stone": 1
+   },
+   "rep": {
+    "nameless_wanderers": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faction": "nameless_wanderers",
+  "standing": 150
  },
  "r_doubt": {
   "name": "The Scribe's Doubt",

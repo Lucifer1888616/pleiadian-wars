@@ -26,7 +26,7 @@ and load.
 ## Missing from the brief
 
 - Aurelheim's and Nefershal's separate named locations; royal courts, advisers,
-  commanders, personal storylines, and faction storylines beyond contracts and shops.
+  commanders, personal storylines, and longer faction storylines than the two chapters each has.
 - Longer questlines for the seven arms: each is one short quest today.
 - A longer Prophet's Road: it is seven quests. Visions are few.
 - The rest of Act IV, and Acts V–VIII. In Act III, *The Six Faces of Dominion* is six monuments, not the

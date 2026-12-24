@@ -4,7 +4,7 @@
 
 | Item | Slot | Numbers | Requires | How to get it |
 | --- | --- | --- | --- | --- |
-| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by Architect sentinel; dropped by The Warden of the Last Gate; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Warden of the Last Gate; quest: Bread for the Shrines; quest: Hold the Road to Ironvale; quest: Rivermint for the Library; quest: An Order of Iron; quest: Thin the Legion; quest: Wolves in the Pinewood; quest: What Stirs in the Sand; quest: Draughts for the Sick; quest: Lay the Dead Down; quest: Engines Without Orders; quest: Standing Order: Trolls; quest: A Meal on the Road; quest: The Scribe's Doubt; starting kit |
+| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by Architect sentinel; dropped by The Warden of the Last Gate; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Warden of the Last Gate; quest: Bread for the Shrines; quest: Hold the Road to Ironvale; quest: Rivermint for the Library; quest: An Order of Iron; quest: Thin the Legion; quest: Wolves in the Pinewood; quest: What Stirs in the Sand; quest: Draughts for the Sick; quest: Lay the Dead Down; quest: Engines Without Orders; quest: Standing Order: Trolls; quest: A Meal on the Road; quest: Lamps Along the Road; quest: What the Charter Says; quest: A Gap on the Shelf; quest: Three Wagons; quest: Their Own Colours; quest: The Names Under the Stones; quest: The Low Water; quest: The Healer's Reading; quest: Three Teachers; quest: The Drawing; quest: Is Anyone There; quest: The Scribe's Doubt; starting kit |
 | Ash arrows |  |  |  | made (fletching 3); made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; dropped by Architect sentinel; sold: Tilda's stall; sold: Open Current stores; sold: The Guardians' stores; sold: The Wardens' armoury |
 | Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; dropped by Unremembered wraith; sold: Tilda's stall; sold: Library stores; sold: Open Current stores; sold: The Order's vestry; sold: Stores of the Radiant Path |
 | Bronze pickaxe |  |  |  | sold: Tilda's stall; starting kit |
@@ -335,7 +335,7 @@
 | Oak logs |  |  |  | gathered from oak |
 | Yew logs |  |  |  | gathered from old yew |
 | Raw river trout |  |  |  | gathered from river pool |
-| Cooked river trout |  | heal 7 |  | made (cooking 1); dropped by Siege raider |
+| Cooked river trout |  | heal 7 |  | made (cooking 1); dropped by Siege raider; quest: The Ones Behind |
 | Raw sturgeon |  |  |  | gathered from deep river pool |
 | Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by The Warden of the Last Gate; sold: Tilda's stall; sold: Open Current stores; sold: The Knights' stores; sold: The Guardians' stores; sold: The Wardens' armoury; quest: The Road Into White |
 | Charred remains |  |  |  | **not yet obtainable** |
@@ -364,3 +364,27 @@
 | Emerald royal seal |  |  |  | quest: Audience with the Emerald King; quest: The Prince in the North |
 | Sapphire royal seal |  |  |  | quest: The Sapphire Throne; quest: The Student in the South |
 | Black Knight's crest |  |  |  | dropped by The Black Knight of the Marches |
+| Champion's cloak of the Covenant of Min-Hapi | cape | power 2, accuracy 2, defence 11 |  | sold: Mastery capes |
+| Champion's cloak of the Emerald Crown | cape | power 2, accuracy 2, defence 11 |  | sold: Emerald Crown armoury |
+| Champion's cloak of the Sapphire Crown | cape | power 2, accuracy 2, defence 11 |  | sold: Library stores |
+| Champion's cloak of the Free Merchants | cape | power 2, accuracy 2, defence 11 |  | sold: Tilda's stall |
+| Champion's cloak of the Open Current | cape | power 2, accuracy 2, defence 11 |  | sold: Open Current stores |
+| Champion's cloak of the Emerald Knights | cape | power 2, accuracy 2, defence 11 |  | sold: The Knights' stores |
+| Champion's cloak of the Sapphire Guardians | cape | power 2, accuracy 2, defence 11 |  | sold: The Guardians' stores |
+| Champion's cloak of the Seven-Armed Order | cape | power 2, accuracy 2, defence 11 |  | sold: The Order's vestry |
+| Champion's cloak of the Radiant Path | cape | power 2, accuracy 2, defence 11 |  | sold: Stores of the Radiant Path |
+| Champion's cloak of the Pale Architects | cape | power 2, accuracy 2, defence 11 |  | sold: What the Architects left |
+| Champion's cloak of the Saturnian Wardens | cape | power 2, accuracy 2, defence 11 |  | sold: The Wardens' armoury |
+| Champion's cloak of the Nameless Wanderers | cape | power 2, accuracy 2, defence 11 |  | sold: Out of the pack |
+| Novice's knotted cord | neck | defence 4 |  | quest: The One Who Would Not Kneel |
+| Emerald signet | ring | power 3, accuracy 3, defence 4 |  | quest: The Levy |
+| Librarian's lens | neck | accuracy 6 |  | quest: The Unwelcome Book |
+| Merchant's lucky weight | ring | power 2, accuracy 5, defence 2 |  | quest: The Price of Draughts |
+| Open Current armband | hands | power 3, accuracy 3, defence 7 |  | quest: A Deserter at the Line |
+| Ysara's old spurs | feet | power 2, defence 8 |  | quest: The Oath's Fine Print |
+| The sluice-warden's key | neck | power 4, defence 5 |  | quest: Who Drinks First |
+| Healer's wraps | hands | defence 5 |  | quest: The Patient from the Legion |
+| Lantern of the Path | shield | accuracy 4, defence 16 |  | quest: The Raised |
+| Shard of the census | ring | power 4, accuracy 6, defence 3 |  | quest: The Count |
+| Warden's spare heart | neck | power 3, defence 8 |  | quest: Standing Down |
+| A stone from every road | feet | defence 7 |  | quest: A Name, Offered |

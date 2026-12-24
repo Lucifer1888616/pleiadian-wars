@@ -44,6 +44,9 @@ Added with the factions: Dame Ysara, Hapu, Sister Neru, Aster, Unit Seven, and
 the work each faction asks for. The names of the Order of the Radiant Path and
 the Open Current come from the books; how they appear here does not.
 
+The faction stories in `tools/stories.py`, their people, choices and keepsakes,
+are all new.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

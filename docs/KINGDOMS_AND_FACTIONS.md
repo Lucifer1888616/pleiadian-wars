@@ -29,4 +29,11 @@ Each contract can be taken again and gives 40 standing. Story quests give more.
 The Obsidian Remnant is the thirteenth faction. It is an enemy and cannot be
 joined.
 
-Champion opens nothing yet.
+Champion opens that faction's cloak in its keeper's stores.
+
+## Stories
+
+Each faction has two chapters. The first is told at Friend, the second at
+Trusted and after the first. The second ends in a choice and gives a keepsake.
+Some need earlier main quests (the abbey, the Black Banner or the Pale road).
+They are written in `tools/stories.py`.

@@ -316,6 +316,23 @@
      }
     ]
    },
+   "tale_emerald_crown_2_1": {
+    "text": "Take them at harvest and you will have a garrison and nothing to feed it.",
+    "options": [
+     {
+      "text": "I'll tell the King.",
+      "do": [
+       [
+        "advance",
+        "tale_emerald_crown_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "topic_0": {
     "text": "Oaks and ore to the west and north-west, trout in the river, fields to the south. The strongbox keeps what you leave in it.",
     "options": [
@@ -403,6 +420,19 @@
         {
          "quest": "pilgrimage",
          "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Levy",
+      "goto": "tale_emerald_crown_2_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_crown_2",
+         "stage": 1,
+         "ready": true
         }
        ]
       }
@@ -630,7 +660,7 @@
    }
   ],
   "nodes": {
-   "contract_free_merchants_report": {
+   "contract_free_merchants_0": {
     "text": "Weighed, counted, paid.",
     "options": [
      {
@@ -638,7 +668,7 @@
      }
     ]
    },
-   "contract_free_merchants_wait": {
+   "contract_free_merchants_0_wait": {
     "text": "Come back when you have all of it.",
     "options": [
      {
@@ -663,12 +693,203 @@
      }
     ]
    },
+   "tale_free_merchants_1_0": {
+    "text": "Small tracks. So the drivers are innocent and I owe one an apology. Annoying.",
+    "options": [
+     {
+      "text": "You do.",
+      "do": [
+       [
+        "advance",
+        "tale_free_merchants_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_free_merchants_1_0_wait": {
+    "text": "Across the river, and down the south road.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_free_merchants_1_1": {
+    "text": "That is the strongbox accounted for, or at least avenged.",
+    "options": [
+     {
+      "text": "Here's what's left.",
+      "do": [
+       [
+        "advance",
+        "tale_free_merchants_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_free_merchants_1_1_wait": {
+    "text": "Across the eastern river.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tale_free_merchants_1": {
+    "text": "Three of my wagons never came in. I need to know whether it was goblins or a driver with ideas.",
+    "options": [
+     {
+      "text": "I'll find them.",
+      "do": [
+       [
+        "start_quest",
+        "tale_free_merchants_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_free_merchants_2_0": {
+    "text": "Enough for the whole street now. Which leaves the question of price.",
+    "options": [
+     {
+      "text": "Which is?",
+      "do": [
+       [
+        "advance",
+        "tale_free_merchants_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_free_merchants_2_0_wait": {
+    "text": "Herbs south of here, and a cauldron.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_free_merchants_2_1_cost": {
+    "text": "No profit at all. My mother would haunt me. Done.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_free_merchants_2_1_usual": {
+    "text": "Fair is fair. Some will pay late. I can wait.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_free_merchants_2_1_market": {
+    "text": "Honest of you to say it out loud. I find I like it less when you do.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_free_merchants_2_1": {
+    "text": "What do I charge them?",
+    "options": [
+     {
+      "text": "What they cost you.",
+      "goto": "tale_free_merchants_2_1_cost",
+      "do": [
+       [
+        "mark",
+        "tale_free_merchants_2",
+        "cost"
+       ],
+       [
+        "rep",
+        "nameless_wanderers",
+        40
+       ],
+       [
+        "advance",
+        "tale_free_merchants_2"
+       ]
+      ]
+     },
+     {
+      "text": "The usual price.",
+      "goto": "tale_free_merchants_2_1_usual",
+      "do": [
+       [
+        "mark",
+        "tale_free_merchants_2",
+        "usual"
+       ],
+       [
+        "advance",
+        "tale_free_merchants_2"
+       ]
+      ]
+     },
+     {
+      "text": "What the market will bear.",
+      "goto": "tale_free_merchants_2_1_market",
+      "do": [
+       [
+        "mark",
+        "tale_free_merchants_2",
+        "market"
+       ],
+       [
+        "advance",
+        "tale_free_merchants_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_tale_free_merchants_2": {
+    "text": "Fever in Ironvale. I have the only draughts this side of the river. You see my opportunity, I hope.",
+    "options": [
+     {
+      "text": "I see it.",
+      "do": [
+       [
+        "start_quest",
+        "tale_free_merchants_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Copper's copper. What'll it be?",
     "options": [
      {
       "text": "Report: An Order of Iron",
-      "goto": "contract_free_merchants_report",
+      "goto": "contract_free_merchants_0",
       "if": {
        "all": [
         {
@@ -687,7 +908,7 @@
      },
      {
       "text": "About the work: An Order of Iron",
-      "goto": "contract_free_merchants_wait",
+      "goto": "contract_free_merchants_0_wait",
       "if": {
        "all": [
         {
@@ -706,6 +927,137 @@
         {
          "quest": "contract_free_merchants",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Wagons",
+      "goto": "tale_free_merchants_1_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_free_merchants_1",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Three Wagons",
+      "goto": "tale_free_merchants_1_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_free_merchants_1",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Wagons",
+      "goto": "tale_free_merchants_1_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_free_merchants_1",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Three Wagons",
+      "goto": "tale_free_merchants_1_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_free_merchants_1",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Three Wagons",
+      "goto": "offer_tale_free_merchants_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_free_merchants_1",
+         "stage": "new"
+        },
+        {
+         "rep": [
+          "free_merchants",
+          50
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Price of Draughts",
+      "goto": "tale_free_merchants_2_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_free_merchants_2",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Price of Draughts",
+      "goto": "tale_free_merchants_2_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_free_merchants_2",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Price of Draughts",
+      "goto": "tale_free_merchants_2_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_free_merchants_2",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Price of Draughts",
+      "goto": "offer_tale_free_merchants_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_free_merchants_2",
+         "stage": "new"
+        },
+        {
+         "quest": "tale_free_merchants_1",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "free_merchants",
+          150
+         ]
         }
        ]
       }
@@ -1872,6 +2224,127 @@
      }
     ]
    },
+   "tale_emerald_crown_1_1": {
+    "text": "He reminds me that I signed it. Good. Tell Aldric to ride, and to knock first.",
+    "options": [
+     {
+      "text": "I'll tell him.",
+      "do": [
+       [
+        "advance",
+        "tale_emerald_crown_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_emerald_crown_2_2_volunteers": {
+    "text": "It costs me silver I meant for the walls. Walls do not eat.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_emerald_crown_2_2_after": {
+    "text": "Ironvale must hold two months longer. I will send the knights to make it so.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_emerald_crown_2_2_lot": {
+    "text": "Then my own house draws with the rest.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_emerald_crown_2_2": {
+    "text": "Say it plainly.",
+    "options": [
+     {
+      "text": "Ask for volunteers and pay them.",
+      "goto": "tale_emerald_crown_2_2_volunteers",
+      "do": [
+       [
+        "mark",
+        "tale_emerald_crown_2",
+        "volunteers"
+       ],
+       [
+        "rep",
+        "free_merchants",
+        40
+       ],
+       [
+        "advance",
+        "tale_emerald_crown_2"
+       ]
+      ]
+     },
+     {
+      "text": "Levy after harvest.",
+      "goto": "tale_emerald_crown_2_2_after",
+      "do": [
+       [
+        "mark",
+        "tale_emerald_crown_2",
+        "after"
+       ],
+       [
+        "rep",
+        "emerald_knights",
+        40
+       ],
+       [
+        "advance",
+        "tale_emerald_crown_2"
+       ]
+      ]
+     },
+     {
+      "text": "Levy now, and fairly, by lot.",
+      "goto": "tale_emerald_crown_2_2_lot",
+      "do": [
+       [
+        "mark",
+        "tale_emerald_crown_2",
+        "lot"
+       ],
+       [
+        "advance",
+        "tale_emerald_crown_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_tale_emerald_crown_2": {
+    "text": "Ironvale needs men and the farms need them more. I can order it. I would like to hear it argued before I do.",
+    "options": [
+     {
+      "text": "Let me look.",
+      "do": [
+       [
+        "start_quest",
+        "tale_emerald_crown_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "My daughter was sick and I prayed. She lived. Ilan would say I cannot know why. He may be right. I still owe.",
     "options": [
@@ -1939,6 +2412,54 @@
         {
          "quest": "beneath_abbey",
          "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: What the Charter Says",
+      "goto": "tale_emerald_crown_1_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_crown_1",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Levy",
+      "goto": "tale_emerald_crown_2_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_crown_2",
+         "stage": 2,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Levy",
+      "goto": "offer_tale_emerald_crown_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_crown_2",
+         "stage": "new"
+        },
+        {
+         "quest": "tale_emerald_crown_1",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "emerald_crown",
+          150
+         ]
         }
        ]
       }
@@ -2216,6 +2737,147 @@
      }
     ]
    },
+   "tale_sapphire_crown_1_1": {
+    "text": "A small cut. They are the ones that do the work. Have the full text copied twenty times.",
+    "options": [
+     {
+      "text": "Gladly.",
+      "do": [
+       [
+        "advance",
+        "tale_sapphire_crown_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_sapphire_crown_2_0": {
+    "text": "You look as if you have eaten something. Yes.",
+    "options": [
+     {
+      "text": "It's vile.",
+      "do": [
+       [
+        "advance",
+        "tale_sapphire_crown_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_sapphire_crown_2_0_wait": {
+    "text": "It is where they left it, past the High Priest.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_sapphire_crown_2_1_open": {
+    "text": "They will know how it was done, and know it when it is done again.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_sapphire_crown_2_1_answered": {
+    "text": "Nefret will write the answer and be insufferable about it. Good.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_sapphire_crown_2_1_locked": {
+    "text": "Locked things are read by whoever holds the key. I will hold it, and dislike doing so.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_sapphire_crown_2_1": {
+    "text": "Well. Burn, shelve, or something cleverer?",
+    "options": [
+     {
+      "text": "Shelve it, where anyone may read.",
+      "goto": "tale_sapphire_crown_2_1_open",
+      "do": [
+       [
+        "mark",
+        "tale_sapphire_crown_2",
+        "open"
+       ],
+       [
+        "rep",
+        "sapphire_guardians",
+        40
+       ],
+       [
+        "advance",
+        "tale_sapphire_crown_2"
+       ]
+      ]
+     },
+     {
+      "text": "Shelve it, with an answer bound beside it.",
+      "goto": "tale_sapphire_crown_2_1_answered",
+      "do": [
+       [
+        "mark",
+        "tale_sapphire_crown_2",
+        "answered"
+       ],
+       [
+        "advance",
+        "tale_sapphire_crown_2"
+       ]
+      ]
+     },
+     {
+      "text": "Lock it away.",
+      "goto": "tale_sapphire_crown_2_1_locked",
+      "do": [
+       [
+        "mark",
+        "tale_sapphire_crown_2",
+        "locked"
+       ],
+       [
+        "advance",
+        "tale_sapphire_crown_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_tale_sapphire_crown_2": {
+    "text": "The priests want a ledger of the Black Cube burned. My librarian wants it shelved. It is an ugly book. Read it before you have an opinion.",
+    "options": [
+     {
+      "text": "I'll read it.",
+      "do": [
+       [
+        "start_quest",
+        "tale_sapphire_crown_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "Because she has never once asked me to stop asking. I have not decided what she is. Devotion need not wait for that.",
     "options": [
@@ -2267,6 +2929,84 @@
         {
          "quest": "sapphire_throne",
          "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: A Gap on the Shelf",
+      "goto": "tale_sapphire_crown_1_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_crown_1",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Unwelcome Book",
+      "goto": "tale_sapphire_crown_2_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_crown_2",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Unwelcome Book",
+      "goto": "tale_sapphire_crown_2_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_crown_2",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Unwelcome Book",
+      "goto": "tale_sapphire_crown_2_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_crown_2",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Unwelcome Book",
+      "goto": "offer_tale_sapphire_crown_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_crown_2",
+         "stage": "new"
+        },
+        {
+         "quest": "tale_sapphire_crown_1",
+         "stage": "done"
+        },
+        {
+         "quest": "beneath_abbey",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "sapphire_crown",
+          150
+         ]
         }
        ]
       }
@@ -2421,7 +3161,7 @@
      }
     ]
    },
-   "contract_emerald_crown_report": {
+   "contract_emerald_crown_0": {
     "text": "The road is open for another week.",
     "options": [
      {
@@ -2429,7 +3169,7 @@
      }
     ]
    },
-   "contract_emerald_crown_wait": {
+   "contract_emerald_crown_0_wait": {
     "text": "Not done yet.",
     "options": [
      {
@@ -2446,6 +3186,48 @@
        [
         "start_quest",
         "contract_emerald_crown"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_emerald_crown_1_0": {
+    "text": "So the law binds him, and binds the King. He will like the first half.",
+    "options": [
+     {
+      "text": "Both halves.",
+      "do": [
+       [
+        "advance",
+        "tale_emerald_crown_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_emerald_crown_1_0_wait": {
+    "text": "It is in the King's hall.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tale_emerald_crown_1": {
+    "text": "A lord on the eastern march says the King's law stops at his gate. Read the charter before I ride. I would like to be right.",
+    "options": [
+     {
+      "text": "I'll read it.",
+      "do": [
+       [
+        "start_quest",
+        "tale_emerald_crown_1"
        ]
       ]
      },
@@ -2495,7 +3277,7 @@
      },
      {
       "text": "Report: Hold the Road to Ironvale",
-      "goto": "contract_emerald_crown_report",
+      "goto": "contract_emerald_crown_0",
       "if": {
        "all": [
         {
@@ -2514,7 +3296,7 @@
      },
      {
       "text": "About the work: Hold the Road to Ironvale",
-      "goto": "contract_emerald_crown_wait",
+      "goto": "contract_emerald_crown_0_wait",
       "if": {
        "all": [
         {
@@ -2537,6 +3319,50 @@
         {
          "quest": "black_banner",
          "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: What the Charter Says",
+      "goto": "tale_emerald_crown_1_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_crown_1",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: What the Charter Says",
+      "goto": "tale_emerald_crown_1_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_crown_1",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: What the Charter Says",
+      "goto": "offer_tale_emerald_crown_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_crown_1",
+         "stage": "new"
+        },
+        {
+         "rep": [
+          "emerald_crown",
+          50
+         ]
         }
        ]
       }
@@ -2706,7 +3532,7 @@
      }
     ]
    },
-   "contract_sapphire_crown_report": {
+   "contract_sapphire_crown_0": {
     "text": "You have saved three manuscripts from squinting.",
     "options": [
      {
@@ -2714,7 +3540,7 @@
      }
     ]
    },
-   "contract_sapphire_crown_wait": {
+   "contract_sapphire_crown_0_wait": {
     "text": "Come back when you have all of it.",
     "options": [
      {
@@ -2731,6 +3557,48 @@
        [
         "start_quest",
         "contract_sapphire_crown"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_sapphire_crown_1_0": {
+    "text": "The missing page is the one that says makers have makers. Now who would rather we forgot that?",
+    "options": [
+     {
+      "text": "Someone who calls himself first.",
+      "do": [
+       [
+        "advance",
+        "tale_sapphire_crown_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_sapphire_crown_1_0_wait": {
+    "text": "The lectern in the northern hall.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tale_sapphire_crown_1": {
+    "text": "Someone has copied 'Of the Makers Who Were Made' with a page left out. Read ours whole, then tell the King what was cut.",
+    "options": [
+     {
+      "text": "I'll read it.",
+      "do": [
+       [
+        "start_quest",
+        "tale_sapphire_crown_1"
        ]
       ]
      },
@@ -2764,7 +3632,7 @@
      },
      {
       "text": "Report: Rivermint for the Library",
-      "goto": "contract_sapphire_crown_report",
+      "goto": "contract_sapphire_crown_0",
       "if": {
        "all": [
         {
@@ -2783,7 +3651,7 @@
      },
      {
       "text": "About the work: Rivermint for the Library",
-      "goto": "contract_sapphire_crown_wait",
+      "goto": "contract_sapphire_crown_0_wait",
       "if": {
        "all": [
         {
@@ -2802,6 +3670,50 @@
         {
          "quest": "contract_sapphire_crown",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: A Gap on the Shelf",
+      "goto": "tale_sapphire_crown_1_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_crown_1",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: A Gap on the Shelf",
+      "goto": "tale_sapphire_crown_1_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_crown_1",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: A Gap on the Shelf",
+      "goto": "offer_tale_sapphire_crown_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_crown_1",
+         "stage": "new"
+        },
+        {
+         "rep": [
+          "sapphire_crown",
+          50
+         ]
         }
        ]
       }
@@ -2920,7 +3832,7 @@
      }
     ]
    },
-   "contract_covenant_report": {
+   "contract_covenant_0": {
     "text": "They will eat, and not know your name. Good.",
     "options": [
      {
@@ -2928,7 +3840,7 @@
      }
     ]
    },
-   "contract_covenant_wait": {
+   "contract_covenant_0_wait": {
     "text": "Come back when you have all of it.",
     "options": [
      {
@@ -2945,6 +3857,142 @@
        [
         "start_quest",
         "contract_covenant"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_covenant_1_0": {
+    "text": "I can see them from here. I did not think I would mind so much.",
+    "options": [
+     {
+      "text": "They'll need tending.",
+      "do": [
+       [
+        "advance",
+        "tale_covenant_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_covenant_1_0_wait": {
+    "text": "Two to the south, one to the north-west.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tale_covenant_1": {
+    "text": "There were lamps for pilgrims once, at the edges of the garden. They went out one at a time, and each time it was nobody's job.",
+    "options": [
+     {
+      "text": "I'll light them.",
+      "do": [
+       [
+        "start_quest",
+        "tale_covenant_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_covenant_2_1_stay": {
+    "text": "A house that keeps only the certain will be very quiet and very small.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_covenant_2_1_go": {
+    "text": "Yes. With bread, and with a door that opens from outside.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_covenant_2_1_teach": {
+    "text": "I can. I will try to listen between the lines of it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_covenant_2_1": {
+    "text": "Well? What do I do with this child?",
+    "options": [
+     {
+      "text": "Let them stay, praying or not.",
+      "goto": "tale_covenant_2_1_stay",
+      "do": [
+       [
+        "mark",
+        "tale_covenant_2",
+        "stay"
+       ],
+       [
+        "advance",
+        "tale_covenant_2"
+       ]
+      ]
+     },
+     {
+      "text": "Send them into the world to look.",
+      "goto": "tale_covenant_2_1_go",
+      "do": [
+       [
+        "mark",
+        "tale_covenant_2",
+        "go"
+       ],
+       [
+        "advance",
+        "tale_covenant_2"
+       ]
+      ]
+     },
+     {
+      "text": "Teach them the doctrine again, carefully.",
+      "goto": "tale_covenant_2_1_teach",
+      "do": [
+       [
+        "mark",
+        "tale_covenant_2",
+        "teach"
+       ],
+       [
+        "advance",
+        "tale_covenant_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_tale_covenant_2": {
+    "text": "A novice has stopped praying and will not say why. Ilan is better at this than I am. Go to him first, and then come back and tell me what I should do.",
+    "options": [
+     {
+      "text": "I'll ask Ilan.",
+      "do": [
+       [
+        "start_quest",
+        "tale_covenant_2"
        ]
       ]
      },
@@ -2998,7 +4046,7 @@
      },
      {
       "text": "Report: Bread for the Shrines",
-      "goto": "contract_covenant_report",
+      "goto": "contract_covenant_0",
       "if": {
        "all": [
         {
@@ -3017,7 +4065,7 @@
      },
      {
       "text": "About the work: Bread for the Shrines",
-      "goto": "contract_covenant_wait",
+      "goto": "contract_covenant_0_wait",
       "if": {
        "all": [
         {
@@ -3036,6 +4084,85 @@
         {
          "quest": "contract_covenant",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Lamps Along the Road",
+      "goto": "tale_covenant_1_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_covenant_1",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Lamps Along the Road",
+      "goto": "tale_covenant_1_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_covenant_1",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Lamps Along the Road",
+      "goto": "offer_tale_covenant_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_covenant_1",
+         "stage": "new"
+        },
+        {
+         "rep": [
+          "covenant",
+          50
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The One Who Would Not Kneel",
+      "goto": "tale_covenant_2_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_covenant_2",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The One Who Would Not Kneel",
+      "goto": "offer_tale_covenant_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_covenant_2",
+         "stage": "new"
+        },
+        {
+         "quest": "tale_covenant_1",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "covenant",
+          150
+         ]
         }
        ]
       }
@@ -4386,7 +5513,7 @@
      }
     ]
    },
-   "contract_open_current_report": {
+   "contract_open_current_0": {
     "text": "The bank holds.",
     "options": [
      {
@@ -4394,7 +5521,7 @@
      }
     ]
    },
-   "contract_open_current_wait": {
+   "contract_open_current_0_wait": {
     "text": "Not done yet.",
     "options": [
      {
@@ -4411,6 +5538,172 @@
        [
         "start_quest",
         "contract_open_current"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_open_current_1_0": {
+    "text": "I watched Sketh walk past the empty hole twice and not notice, and the third time stop.",
+    "options": [
+     {
+      "text": "What did Sketh do?",
+      "do": [
+       [
+        "advance",
+        "tale_open_current_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_open_current_1_0_wait": {
+    "text": "One by the road, one south, one far north-east.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tale_open_current_1": {
+    "text": "My people march past those standards every day, and every day their backs remember. Pull them down.",
+    "options": [
+     {
+      "text": "I'll pull them down.",
+      "do": [
+       [
+        "start_quest",
+        "tale_open_current_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_open_current_2_0": {
+    "text": "It is quiet enough to talk. It waits.",
+    "options": [
+     {
+      "text": "And?",
+      "do": [
+       [
+        "advance",
+        "tale_open_current_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_open_current_2_0_wait": {
+    "text": "They watch from the walls and the south.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_open_current_2_1_watch": {
+    "text": "Watched is not the same as caged. I must remember to mean that.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_open_current_2_1_trust": {
+    "text": "That is how I was taken. I had forgotten I did not deserve it either.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_open_current_2_1_send": {
+    "text": "A third road. The legion never offers one.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_open_current_2_1": {
+    "text": "Do we take it in?",
+    "options": [
+     {
+      "text": "Take it, and watch it.",
+      "goto": "tale_open_current_2_1_watch",
+      "do": [
+       [
+        "mark",
+        "tale_open_current_2",
+        "watch"
+       ],
+       [
+        "advance",
+        "tale_open_current_2"
+       ]
+      ]
+     },
+     {
+      "text": "Take it as one of you.",
+      "goto": "tale_open_current_2_1_trust",
+      "do": [
+       [
+        "mark",
+        "tale_open_current_2",
+        "trust"
+       ],
+       [
+        "advance",
+        "tale_open_current_2"
+       ]
+      ]
+     },
+     {
+      "text": "Send it on, unharmed, elsewhere.",
+      "goto": "tale_open_current_2_1_send",
+      "do": [
+       [
+        "mark",
+        "tale_open_current_2",
+        "send"
+       ],
+       [
+        "rep",
+        "nameless_wanderers",
+        40
+       ],
+       [
+        "advance",
+        "tale_open_current_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_tale_open_current_2": {
+    "text": "An archer wants to come over. Yesterday that archer shot one of mine. Clear the others off the ridge so we can hear it out.",
+    "options": [
+     {
+      "text": "I'll clear them.",
+      "do": [
+       [
+        "start_quest",
+        "tale_open_current_2"
        ]
       ]
      },
@@ -4464,7 +5757,7 @@
      },
      {
       "text": "Report: Thin the Legion",
-      "goto": "contract_open_current_report",
+      "goto": "contract_open_current_0",
       "if": {
        "all": [
         {
@@ -4483,7 +5776,7 @@
      },
      {
       "text": "About the work: Thin the Legion",
-      "goto": "contract_open_current_wait",
+      "goto": "contract_open_current_0_wait",
       "if": {
        "all": [
         {
@@ -4506,6 +5799,119 @@
         {
          "quest": "black_banner",
          "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Their Own Colours",
+      "goto": "tale_open_current_1_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_open_current_1",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Their Own Colours",
+      "goto": "tale_open_current_1_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_open_current_1",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Their Own Colours",
+      "goto": "offer_tale_open_current_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_open_current_1",
+         "stage": "new"
+        },
+        {
+         "quest": "black_banner",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "open_current",
+          50
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: A Deserter at the Line",
+      "goto": "tale_open_current_2_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_open_current_2",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: A Deserter at the Line",
+      "goto": "tale_open_current_2_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_open_current_2",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: A Deserter at the Line",
+      "goto": "tale_open_current_2_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_open_current_2",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: A Deserter at the Line",
+      "goto": "offer_tale_open_current_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_open_current_2",
+         "stage": "new"
+        },
+        {
+         "quest": "tale_open_current_1",
+         "stage": "done"
+        },
+        {
+         "quest": "black_banner",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "open_current",
+          150
+         ]
         }
        ]
       }
@@ -4779,6 +6185,23 @@
      }
     ]
    },
+   "tale_emerald_crown_2_0": {
+    "text": "Send us ten who want to come, not fifty who were fetched. Fetched men run.",
+    "options": [
+     {
+      "text": "And the farms?",
+      "do": [
+       [
+        "advance",
+        "tale_emerald_crown_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "topic_0": {
     "text": "They want the iron. Men under a banner like that always want iron.",
     "options": [
@@ -4794,6 +6217,19 @@
    "hello": {
     "text": "Mind the shafts.",
     "options": [
+     {
+      "text": "Report: The Levy",
+      "goto": "tale_emerald_crown_2_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_crown_2",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
      {
       "text": "How goes it here?",
       "goto": "topic_0"
@@ -5139,6 +6575,40 @@
      }
     ]
    },
+   "tale_covenant_2_0": {
+    "text": "The child has not lost her. The child has lost the picture of her. That is a different grief, and not always a bad one.",
+    "options": [
+     {
+      "text": "What should Ysolde do?",
+      "do": [
+       [
+        "advance",
+        "tale_covenant_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_radiant_path_1_1": {
+    "text": "A lamp. A decent one. Tell Aster to stop polishing it and hold it up.",
+    "options": [
+     {
+      "text": "I'll tell Aster.",
+      "do": [
+       [
+        "advance",
+        "tale_radiant_path_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "topic_0": {
     "text": "Something is honoured here. Whether 'there' and 'is' are the right words for it, I decline to say, and I decline to say it is nothing.",
     "options": [
@@ -5182,6 +6652,32 @@
         {
          "quest": "pilgrimage",
          "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The One Who Would Not Kneel",
+      "goto": "tale_covenant_2_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_covenant_2",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Teachers",
+      "goto": "tale_radiant_path_1_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_radiant_path_1",
+         "stage": 1,
+         "ready": true
         }
        ]
       }
@@ -5561,7 +7057,7 @@
      }
     ]
    },
-   "contract_nameless_wanderers_report": {
+   "contract_nameless_wanderers_0": {
     "text": "No names, no thanks. Sit and eat one yourself.",
     "options": [
      {
@@ -5569,7 +7065,7 @@
      }
     ]
    },
-   "contract_nameless_wanderers_wait": {
+   "contract_nameless_wanderers_0_wait": {
     "text": "Come back when you have all of it.",
     "options": [
      {
@@ -5586,6 +7082,172 @@
        [
         "start_quest",
         "contract_nameless_wanderers"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_nameless_wanderers_1_0": {
+    "text": "They came through. One is very small.",
+    "options": [
+     {
+      "text": "Good.",
+      "do": [
+       [
+        "advance",
+        "tale_nameless_wanderers_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_nameless_wanderers_1_0_wait": {
+    "text": "Aurelheim, and the western wild.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tale_nameless_wanderers_1": {
+    "text": "There are more of us coming by the night road, and the wolves know it. Make the road less interesting to them.",
+    "options": [
+     {
+      "text": "I'll see to it.",
+      "do": [
+       [
+        "start_quest",
+        "tale_nameless_wanderers_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_nameless_wanderers_2_0": {
+    "text": "Eaten. Now. The one with the name asks you.",
+    "options": [
+     {
+      "text": "Ask.",
+      "do": [
+       [
+        "advance",
+        "tale_nameless_wanderers_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_nameless_wanderers_2_0_wait": {
+    "text": "The river, and any range.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_nameless_wanderers_2_1_no": {
+    "text": "They say it once, aloud, and then ask for more trout.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_nameless_wanderers_2_1_owed": {
+    "text": "There may be someone waiting. They will go and look, with company.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_nameless_wanderers_2_1_yours": {
+    "text": "'That is a very wanderer answer.' It is meant as praise.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_nameless_wanderers_2_1": {
+    "text": "'Must I be that person again?'",
+    "options": [
+     {
+      "text": "No. A name is not a chain.",
+      "goto": "tale_nameless_wanderers_2_1_no",
+      "do": [
+       [
+        "mark",
+        "tale_nameless_wanderers_2",
+        "no"
+       ],
+       [
+        "advance",
+        "tale_nameless_wanderers_2"
+       ]
+      ]
+     },
+     {
+      "text": "Some of it may still be owed.",
+      "goto": "tale_nameless_wanderers_2_1_owed",
+      "do": [
+       [
+        "mark",
+        "tale_nameless_wanderers_2",
+        "owed"
+       ],
+       [
+        "rep",
+        "covenant",
+        40
+       ],
+       [
+        "advance",
+        "tale_nameless_wanderers_2"
+       ]
+      ]
+     },
+     {
+      "text": "Only you can tell.",
+      "goto": "tale_nameless_wanderers_2_1_yours",
+      "do": [
+       [
+        "mark",
+        "tale_nameless_wanderers_2",
+        "yours"
+       ],
+       [
+        "advance",
+        "tale_nameless_wanderers_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_tale_nameless_wanderers_2": {
+    "text": "One of us has remembered their name and is frightened of it. Feed us first. Nobody decides anything hungry.",
+    "options": [
+     {
+      "text": "I'll bring food.",
+      "do": [
+       [
+        "start_quest",
+        "tale_nameless_wanderers_2"
        ]
       ]
      },
@@ -5639,7 +7301,7 @@
      },
      {
       "text": "Report: A Meal on the Road",
-      "goto": "contract_nameless_wanderers_report",
+      "goto": "contract_nameless_wanderers_0",
       "if": {
        "all": [
         {
@@ -5658,7 +7320,7 @@
      },
      {
       "text": "About the work: A Meal on the Road",
-      "goto": "contract_nameless_wanderers_wait",
+      "goto": "contract_nameless_wanderers_0_wait",
       "if": {
        "all": [
         {
@@ -5677,6 +7339,111 @@
         {
          "quest": "contract_nameless_wanderers",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Ones Behind",
+      "goto": "tale_nameless_wanderers_1_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_nameless_wanderers_1",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Ones Behind",
+      "goto": "tale_nameless_wanderers_1_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_nameless_wanderers_1",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Ones Behind",
+      "goto": "offer_tale_nameless_wanderers_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_nameless_wanderers_1",
+         "stage": "new"
+        },
+        {
+         "rep": [
+          "nameless_wanderers",
+          50
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: A Name, Offered",
+      "goto": "tale_nameless_wanderers_2_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_nameless_wanderers_2",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: A Name, Offered",
+      "goto": "tale_nameless_wanderers_2_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_nameless_wanderers_2",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: A Name, Offered",
+      "goto": "tale_nameless_wanderers_2_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_nameless_wanderers_2",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: A Name, Offered",
+      "goto": "offer_tale_nameless_wanderers_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_nameless_wanderers_2",
+         "stage": "new"
+        },
+        {
+         "quest": "tale_nameless_wanderers_1",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "nameless_wanderers",
+          150
+         ]
         }
        ]
       }
@@ -6117,7 +7884,7 @@
      }
     ]
    },
-   "contract_pale_architects_report": {
+   "contract_pale_architects_0": {
     "text": "Four fewer obeying a dead instruction.",
     "options": [
      {
@@ -6125,7 +7892,7 @@
      }
     ]
    },
-   "contract_pale_architects_wait": {
+   "contract_pale_architects_0_wait": {
     "text": "Not done yet.",
     "options": [
      {
@@ -6142,6 +7909,172 @@
        [
         "start_quest",
         "contract_pale_architects"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_pale_architects_1_0": {
+    "text": "Ah. I was franker then.",
+    "options": [
+     {
+      "text": "Do you still mean it?",
+      "do": [
+       [
+        "advance",
+        "tale_pale_architects_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_pale_architects_1_0_wait": {
+    "text": "You need some Dimensional Studies to pass the veil.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tale_pale_architects_1": {
+    "text": "I left a note in a place between the waters. I no longer remember what I confessed in it. Read it to me.",
+    "options": [
+     {
+      "text": "I'll find it.",
+      "do": [
+       [
+        "start_quest",
+        "tale_pale_architects_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_pale_architects_2_0": {
+    "text": "It is nearly whole. Some of these have living descendants.",
+    "options": [
+     {
+      "text": "What will you do?",
+      "do": [
+       [
+        "advance",
+        "tale_pale_architects_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_pale_architects_2_0_wait": {
+    "text": "East of the camp's road.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_pale_architects_2_1_ask": {
+    "text": "Then I must make it known there is something to ask for.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_pale_architects_2_1_all": {
+    "text": "Some will learn their grandmother was a number. They may still wish to.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_pale_architects_2_1_none": {
+    "text": "You would keep from them what I kept. Think how that went. ...But it is heard.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_pale_architects_2_1": {
+    "text": "Who should see it?",
+    "options": [
+     {
+      "text": "The descendants, if they ask.",
+      "goto": "tale_pale_architects_2_1_ask",
+      "do": [
+       [
+        "mark",
+        "tale_pale_architects_2",
+        "ask"
+       ],
+       [
+        "advance",
+        "tale_pale_architects_2"
+       ]
+      ]
+     },
+     {
+      "text": "Everyone, at once.",
+      "goto": "tale_pale_architects_2_1_all",
+      "do": [
+       [
+        "mark",
+        "tale_pale_architects_2",
+        "all"
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        40
+       ],
+       [
+        "advance",
+        "tale_pale_architects_2"
+       ]
+      ]
+     },
+     {
+      "text": "No one. Let them be people.",
+      "goto": "tale_pale_architects_2_1_none",
+      "do": [
+       [
+        "mark",
+        "tale_pale_architects_2",
+        "none"
+       ],
+       [
+        "advance",
+        "tale_pale_architects_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_tale_pale_architects_2": {
+    "text": "The sentinels carry pieces of the census: who was made, who was taken. Break six. I want the pieces back.",
+    "options": [
+     {
+      "text": "I'll collect them.",
+      "do": [
+       [
+        "start_quest",
+        "tale_pale_architects_2"
        ]
       ]
      },
@@ -6223,7 +8156,7 @@
      },
      {
       "text": "Report: Engines Without Orders",
-      "goto": "contract_pale_architects_report",
+      "goto": "contract_pale_architects_0",
       "if": {
        "all": [
         {
@@ -6242,7 +8175,7 @@
      },
      {
       "text": "About the work: Engines Without Orders",
-      "goto": "contract_pale_architects_wait",
+      "goto": "contract_pale_architects_0_wait",
       "if": {
        "all": [
         {
@@ -6265,6 +8198,119 @@
         {
          "quest": "pale_road",
          "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Drawing",
+      "goto": "tale_pale_architects_1_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_pale_architects_1",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Drawing",
+      "goto": "tale_pale_architects_1_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_pale_architects_1",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Drawing",
+      "goto": "offer_tale_pale_architects_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_pale_architects_1",
+         "stage": "new"
+        },
+        {
+         "quest": "pale_road",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "pale_architects",
+          50
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Count",
+      "goto": "tale_pale_architects_2_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_pale_architects_2",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Count",
+      "goto": "tale_pale_architects_2_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_pale_architects_2",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Count",
+      "goto": "tale_pale_architects_2_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_pale_architects_2",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Count",
+      "goto": "offer_tale_pale_architects_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_pale_architects_2",
+         "stage": "new"
+        },
+        {
+         "quest": "tale_pale_architects_1",
+         "stage": "done"
+        },
+        {
+         "quest": "pale_road",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "pale_architects",
+          150
+         ]
         }
        ]
       }
@@ -6304,7 +8350,7 @@
    }
   ],
   "nodes": {
-   "contract_emerald_knights_report": {
+   "contract_emerald_knights_0": {
     "text": "A knight's errand, and no one will sing of it.",
     "options": [
      {
@@ -6312,7 +8358,7 @@
      }
     ]
    },
-   "contract_emerald_knights_wait": {
+   "contract_emerald_knights_0_wait": {
     "text": "Not done yet.",
     "options": [
      {
@@ -6337,12 +8383,178 @@
      }
     ]
    },
+   "tale_emerald_knights_1_0": {
+    "text": "Alys, Rowan, and Big Hob. Hob owed me two silver.",
+    "options": [
+     {
+      "text": "Shall I put it on the stone?",
+      "do": [
+       [
+        "advance",
+        "tale_emerald_knights_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_emerald_knights_1_0_wait": {
+    "text": "North-west, among the wolves.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tale_emerald_knights_1": {
+    "text": "Three of ours lie under cairns in the pinewood. Frost has had them. I would go, but I am told I am needed, which is what one says to the old.",
+    "options": [
+     {
+      "text": "I'll tend them.",
+      "do": [
+       [
+        "start_quest",
+        "tale_emerald_knights_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_emerald_knights_2_0": {
+    "text": "I have thought. Now you tell me if I thought well.",
+    "options": [
+     {
+      "text": "Try me.",
+      "do": [
+       [
+        "advance",
+        "tale_emerald_knights_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_emerald_knights_2_0_wait": {
+    "text": "The pinewood.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_emerald_knights_2_1_listen": {
+    "text": "Then I must take it to the King, who will not thank either of us. Good.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_emerald_knights_2_1_excuse": {
+    "text": "The camp burns and he keeps clean hands. I am not sure that is what he meant.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_emerald_knights_2_1_oath": {
+    "text": "So it is. Which oath, though, is the thing he asked.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_emerald_knights_2_1": {
+    "text": "Punish him, excuse him, or listen?",
+    "options": [
+     {
+      "text": "Listen. The errand may be wrong.",
+      "goto": "tale_emerald_knights_2_1_listen",
+      "do": [
+       [
+        "mark",
+        "tale_emerald_knights_2",
+        "listen"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        40
+       ],
+       [
+        "advance",
+        "tale_emerald_knights_2"
+       ]
+      ]
+     },
+     {
+      "text": "Excuse him, and send another.",
+      "goto": "tale_emerald_knights_2_1_excuse",
+      "do": [
+       [
+        "mark",
+        "tale_emerald_knights_2",
+        "excuse"
+       ],
+       [
+        "advance",
+        "tale_emerald_knights_2"
+       ]
+      ]
+     },
+     {
+      "text": "An oath is an oath.",
+      "goto": "tale_emerald_knights_2_1_oath",
+      "do": [
+       [
+        "mark",
+        "tale_emerald_knights_2",
+        "oath"
+       ],
+       [
+        "advance",
+        "tale_emerald_knights_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_tale_emerald_knights_2": {
+    "text": "A young knight will not ride: says the oath was to defend, and our errand is to burn a camp. Thin the wolves while I think, because I think better when something is being done.",
+    "options": [
+     {
+      "text": "I'll hunt.",
+      "do": [
+       [
+        "start_quest",
+        "tale_emerald_knights_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Stand straight. There, you see, you can.",
     "options": [
      {
       "text": "Report: Wolves in the Pinewood",
-      "goto": "contract_emerald_knights_report",
+      "goto": "contract_emerald_knights_0",
       "if": {
        "all": [
         {
@@ -6361,7 +8573,7 @@
      },
      {
       "text": "About the work: Wolves in the Pinewood",
-      "goto": "contract_emerald_knights_wait",
+      "goto": "contract_emerald_knights_0_wait",
       "if": {
        "all": [
         {
@@ -6380,6 +8592,111 @@
         {
          "quest": "contract_emerald_knights",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Names Under the Stones",
+      "goto": "tale_emerald_knights_1_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_knights_1",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Names Under the Stones",
+      "goto": "tale_emerald_knights_1_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_knights_1",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Names Under the Stones",
+      "goto": "offer_tale_emerald_knights_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_knights_1",
+         "stage": "new"
+        },
+        {
+         "rep": [
+          "emerald_knights",
+          50
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Oath's Fine Print",
+      "goto": "tale_emerald_knights_2_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_knights_2",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Oath's Fine Print",
+      "goto": "tale_emerald_knights_2_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_knights_2",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Oath's Fine Print",
+      "goto": "tale_emerald_knights_2_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_knights_2",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Oath's Fine Print",
+      "goto": "offer_tale_emerald_knights_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_emerald_knights_2",
+         "stage": "new"
+        },
+        {
+         "quest": "tale_emerald_knights_1",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "emerald_knights",
+          150
+         ]
         }
        ]
       }
@@ -6407,7 +8724,7 @@
    }
   ],
   "nodes": {
-   "contract_sapphire_guardians_report": {
+   "contract_sapphire_guardians_0": {
     "text": "The grain is ours another season.",
     "options": [
      {
@@ -6415,7 +8732,7 @@
      }
     ]
    },
-   "contract_sapphire_guardians_wait": {
+   "contract_sapphire_guardians_0_wait": {
     "text": "Not done yet.",
     "options": [
      {
@@ -6440,12 +8757,178 @@
      }
     ]
    },
+   "tale_sapphire_guardians_1_0": {
+    "text": "The eastern one is the liar. It has been optimistic since my grandmother.",
+    "options": [
+     {
+      "text": "So it's worse.",
+      "do": [
+       [
+        "advance",
+        "tale_sapphire_guardians_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_sapphire_guardians_1_0_wait": {
+    "text": "West, middle and east.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tale_sapphire_guardians_1": {
+    "text": "The river is down and the granaries want to know how far. Read the gauges. All three; one lies.",
+    "options": [
+     {
+      "text": "I'll read them.",
+      "do": [
+       [
+        "start_quest",
+        "tale_sapphire_guardians_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_sapphire_guardians_2_0": {
+    "text": "The sluice holds. There is water for two of the three villages.",
+    "options": [
+     {
+      "text": "Which two?",
+      "do": [
+       [
+        "advance",
+        "tale_sapphire_guardians_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_sapphire_guardians_2_0_wait": {
+    "text": "The eastern sands.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_sapphire_guardians_2_1_share": {
+    "text": "Three angry villages in place of one desperate one. I can live among the angry.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_sapphire_guardians_2_1_need": {
+    "text": "I will have to ask them what they can bear, and believe the answer.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_sapphire_guardians_2_1_far": {
+    "text": "It is efficient. It is also what was done to my mother's village.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_sapphire_guardians_2_1": {
+    "text": "Who goes short?",
+    "options": [
+     {
+      "text": "All three, a little.",
+      "goto": "tale_sapphire_guardians_2_1_share",
+      "do": [
+       [
+        "mark",
+        "tale_sapphire_guardians_2",
+        "share"
+       ],
+       [
+        "rep",
+        "free_merchants",
+        40
+       ],
+       [
+        "advance",
+        "tale_sapphire_guardians_2"
+       ]
+      ]
+     },
+     {
+      "text": "Those who can best bear it.",
+      "goto": "tale_sapphire_guardians_2_1_need",
+      "do": [
+       [
+        "mark",
+        "tale_sapphire_guardians_2",
+        "need"
+       ],
+       [
+        "advance",
+        "tale_sapphire_guardians_2"
+       ]
+      ]
+     },
+     {
+      "text": "Those furthest from the granary.",
+      "goto": "tale_sapphire_guardians_2_1_far",
+      "do": [
+       [
+        "mark",
+        "tale_sapphire_guardians_2",
+        "far"
+       ],
+       [
+        "advance",
+        "tale_sapphire_guardians_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_tale_sapphire_guardians_2": {
+    "text": "Scarabs have broken the upper sluice. Clear them, and then we will have the harder problem.",
+    "options": [
+     {
+      "text": "I'll clear them.",
+      "do": [
+       [
+        "start_quest",
+        "tale_sapphire_guardians_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "The river, the grain, the gate. In that order.",
     "options": [
      {
       "text": "Report: What Stirs in the Sand",
-      "goto": "contract_sapphire_guardians_report",
+      "goto": "contract_sapphire_guardians_0",
       "if": {
        "all": [
         {
@@ -6464,7 +8947,7 @@
      },
      {
       "text": "About the work: What Stirs in the Sand",
-      "goto": "contract_sapphire_guardians_wait",
+      "goto": "contract_sapphire_guardians_0_wait",
       "if": {
        "all": [
         {
@@ -6483,6 +8966,111 @@
         {
          "quest": "contract_sapphire_guardians",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Low Water",
+      "goto": "tale_sapphire_guardians_1_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_guardians_1",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Low Water",
+      "goto": "tale_sapphire_guardians_1_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_guardians_1",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Low Water",
+      "goto": "offer_tale_sapphire_guardians_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_guardians_1",
+         "stage": "new"
+        },
+        {
+         "rep": [
+          "sapphire_guardians",
+          50
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Who Drinks First",
+      "goto": "tale_sapphire_guardians_2_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_guardians_2",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Who Drinks First",
+      "goto": "tale_sapphire_guardians_2_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_guardians_2",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Who Drinks First",
+      "goto": "tale_sapphire_guardians_2_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_guardians_2",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Who Drinks First",
+      "goto": "offer_tale_sapphire_guardians_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_sapphire_guardians_2",
+         "stage": "new"
+        },
+        {
+         "quest": "tale_sapphire_guardians_1",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "sapphire_guardians",
+          150
+         ]
         }
        ]
       }
@@ -6510,7 +9098,7 @@
    }
   ],
   "nodes": {
-   "contract_seven_armed_report": {
+   "contract_seven_armed_0": {
     "text": "Three people will sleep tonight.",
     "options": [
      {
@@ -6518,7 +9106,7 @@
      }
     ]
    },
-   "contract_seven_armed_wait": {
+   "contract_seven_armed_0_wait": {
     "text": "Come back when you have all of it.",
     "options": [
      {
@@ -6543,12 +9131,203 @@
      }
     ]
    },
+   "tale_seven_armed_1_0": {
+    "text": "Then you know compassion has a sister called discernment, and they quarrel.",
+    "options": [
+     {
+      "text": "Which wins?",
+      "do": [
+       [
+        "advance",
+        "tale_seven_armed_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_seven_armed_1_0_wait": {
+    "text": "It lies open in the Sanctuary.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_seven_armed_1_1": {
+    "text": "Neither wins. We boil the mint and go on.",
+    "options": [
+     {
+      "text": "Here it is.",
+      "do": [
+       [
+        "advance",
+        "tale_seven_armed_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_seven_armed_1_1_wait": {
+    "text": "South of Greenriver, and in the Sanctuary's beds.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tale_seven_armed_1": {
+    "text": "Before you help me nurse, read what we are for. I do not want a helper who thinks it is kindness to never say no.",
+    "options": [
+     {
+      "text": "I'll read it.",
+      "do": [
+       [
+        "start_quest",
+        "tale_seven_armed_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_seven_armed_2_0": {
+    "text": "He will live. She knows he is here.",
+    "options": [
+     {
+      "text": "What did she say?",
+      "do": [
+       [
+        "advance",
+        "tale_seven_armed_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_seven_armed_2_0_wait": {
+    "text": "A cauldron and rivermint.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_seven_armed_2_1_nothing": {
+    "text": "Yes. It is my work, not her debt.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_seven_armed_2_1_made": {
+    "text": "True, and hard to hear at her door. I will wait to be asked twice.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_seven_armed_2_1_sit": {
+    "text": "I will take the mending with me and do it in her kitchen, if she lets me.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_seven_armed_2_1": {
+    "text": "She asks why I mend him. What do I say?",
+    "options": [
+     {
+      "text": "That she owes him nothing.",
+      "goto": "tale_seven_armed_2_1_nothing",
+      "do": [
+       [
+        "mark",
+        "tale_seven_armed_2",
+        "nothing"
+       ],
+       [
+        "advance",
+        "tale_seven_armed_2"
+       ]
+      ]
+     },
+     {
+      "text": "That he too was made what he is.",
+      "goto": "tale_seven_armed_2_1_made",
+      "do": [
+       [
+        "mark",
+        "tale_seven_armed_2",
+        "made"
+       ],
+       [
+        "rep",
+        "open_current",
+        40
+       ],
+       [
+        "advance",
+        "tale_seven_armed_2"
+       ]
+      ]
+     },
+     {
+      "text": "Say nothing. Sit with her.",
+      "goto": "tale_seven_armed_2_1_sit",
+      "do": [
+       [
+        "mark",
+        "tale_seven_armed_2",
+        "sit"
+       ],
+       [
+        "advance",
+        "tale_seven_armed_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_tale_seven_armed_2": {
+    "text": "There is a wounded legionary in my back room, and a mother down the street who lost a son to one. Bring me draughts, and then an opinion.",
+    "options": [
+     {
+      "text": "I'll bring them.",
+      "do": [
+       [
+        "start_quest",
+        "tale_seven_armed_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Wash your hands, then tell me what hurts.",
     "options": [
      {
       "text": "Report: Draughts for the Sick",
-      "goto": "contract_seven_armed_report",
+      "goto": "contract_seven_armed_0",
       "if": {
        "all": [
         {
@@ -6567,7 +9346,7 @@
      },
      {
       "text": "About the work: Draughts for the Sick",
-      "goto": "contract_seven_armed_wait",
+      "goto": "contract_seven_armed_0_wait",
       "if": {
        "all": [
         {
@@ -6586,6 +9365,137 @@
         {
          "quest": "contract_seven_armed",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Healer's Reading",
+      "goto": "tale_seven_armed_1_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_seven_armed_1",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Healer's Reading",
+      "goto": "tale_seven_armed_1_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_seven_armed_1",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Healer's Reading",
+      "goto": "tale_seven_armed_1_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_seven_armed_1",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Healer's Reading",
+      "goto": "tale_seven_armed_1_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_seven_armed_1",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Healer's Reading",
+      "goto": "offer_tale_seven_armed_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_seven_armed_1",
+         "stage": "new"
+        },
+        {
+         "rep": [
+          "seven_armed",
+          50
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Patient from the Legion",
+      "goto": "tale_seven_armed_2_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_seven_armed_2",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Patient from the Legion",
+      "goto": "tale_seven_armed_2_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_seven_armed_2",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Patient from the Legion",
+      "goto": "tale_seven_armed_2_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_seven_armed_2",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Patient from the Legion",
+      "goto": "offer_tale_seven_armed_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_seven_armed_2",
+         "stage": "new"
+        },
+        {
+         "quest": "tale_seven_armed_1",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "seven_armed",
+          150
+         ]
         }
        ]
       }
@@ -6613,7 +9523,7 @@
    }
   ],
   "nodes": {
-   "contract_radiant_path_report": {
+   "contract_radiant_path_0": {
     "text": "Quieter. The Path is mostly this: one, and then one.",
     "options": [
      {
@@ -6621,7 +9531,7 @@
      }
     ]
    },
-   "contract_radiant_path_wait": {
+   "contract_radiant_path_0_wait": {
     "text": "Not done yet.",
     "options": [
      {
@@ -6646,12 +9556,178 @@
      }
     ]
    },
+   "tale_radiant_path_1_0": {
+    "text": "And which was right?",
+    "options": [
+     {
+      "text": "Each, in part.",
+      "do": [
+       [
+        "advance",
+        "tale_radiant_path_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_radiant_path_1_0_wait": {
+    "text": "One in Nefershal, one in the Sanctuary.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tale_radiant_path_1": {
+    "text": "On the Path we read those who disagree with us before those who agree. It saves time later.",
+    "options": [
+     {
+      "text": "I'll read them.",
+      "do": [
+       [
+        "start_quest",
+        "tale_radiant_path_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_radiant_path_2_0": {
+    "text": "Quiet. One of them was someone I taught.",
+    "options": [
+     {
+      "text": "I'm sorry.",
+      "do": [
+       [
+        "advance",
+        "tale_radiant_path_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_radiant_path_2_0_wait": {
+    "text": "Beneath the ruined abbey.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_radiant_path_2_1_part": {
+    "text": "That much I can carry. All of it I could only drop.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_radiant_path_2_1_chose": {
+    "text": "Choosers are conditioned too. But it was a choice. Yes.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_radiant_path_2_1_unknown": {
+    "text": "No. Thank you for not pretending.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_radiant_path_2_1": {
+    "text": "Did I fail that one?",
+    "options": [
+     {
+      "text": "Some of it is yours. Carry that much.",
+      "goto": "tale_radiant_path_2_1_part",
+      "do": [
+       [
+        "mark",
+        "tale_radiant_path_2",
+        "part"
+       ],
+       [
+        "advance",
+        "tale_radiant_path_2"
+       ]
+      ]
+     },
+     {
+      "text": "They chose.",
+      "goto": "tale_radiant_path_2_1_chose",
+      "do": [
+       [
+        "mark",
+        "tale_radiant_path_2",
+        "chose"
+       ],
+       [
+        "advance",
+        "tale_radiant_path_2"
+       ]
+      ]
+     },
+     {
+      "text": "I don't know.",
+      "goto": "tale_radiant_path_2_1_unknown",
+      "do": [
+       [
+        "mark",
+        "tale_radiant_path_2",
+        "unknown"
+       ],
+       [
+        "rep",
+        "covenant",
+        40
+       ],
+       [
+        "advance",
+        "tale_radiant_path_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_tale_radiant_path_2": {
+    "text": "Someone is still raising the dead under the abbey. The cultists, not the bones, are the cruelty.",
+    "options": [
+     {
+      "text": "I'll stop them.",
+      "do": [
+       [
+        "start_quest",
+        "tale_radiant_path_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Light is not a place you arrive at.",
     "options": [
      {
       "text": "Report: Lay the Dead Down",
-      "goto": "contract_radiant_path_report",
+      "goto": "contract_radiant_path_0",
       "if": {
        "all": [
         {
@@ -6670,7 +9746,7 @@
      },
      {
       "text": "About the work: Lay the Dead Down",
-      "goto": "contract_radiant_path_wait",
+      "goto": "contract_radiant_path_0_wait",
       "if": {
        "all": [
         {
@@ -6698,6 +9774,119 @@
       }
      },
      {
+      "text": "Report: Three Teachers",
+      "goto": "tale_radiant_path_1_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_radiant_path_1",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Three Teachers",
+      "goto": "tale_radiant_path_1_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_radiant_path_1",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Three Teachers",
+      "goto": "offer_tale_radiant_path_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_radiant_path_1",
+         "stage": "new"
+        },
+        {
+         "quest": "beneath_abbey",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "radiant_path",
+          50
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Raised",
+      "goto": "tale_radiant_path_2_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_radiant_path_2",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Raised",
+      "goto": "tale_radiant_path_2_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_radiant_path_2",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Raised",
+      "goto": "tale_radiant_path_2_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_radiant_path_2",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Raised",
+      "goto": "offer_tale_radiant_path_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_radiant_path_2",
+         "stage": "new"
+        },
+        {
+         "quest": "tale_radiant_path_1",
+         "stage": "done"
+        },
+        {
+         "quest": "beneath_abbey",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "radiant_path",
+          150
+         ]
+        }
+       ]
+      }
+     },
+     {
       "text": "What does the Path share?",
       "do": [
        [
@@ -6720,7 +9909,7 @@
    }
   ],
   "nodes": {
-   "contract_saturnian_wardens_report": {
+   "contract_saturnian_wardens_0": {
     "text": "DIRECTIVE MET. Thank you. That word was not in the directive.",
     "options": [
      {
@@ -6728,7 +9917,7 @@
      }
     ]
    },
-   "contract_saturnian_wardens_wait": {
+   "contract_saturnian_wardens_0_wait": {
     "text": "Not done yet.",
     "options": [
      {
@@ -6753,12 +9942,178 @@
      }
     ]
    },
+   "tale_saturnian_wardens_1_0": {
+    "text": "It was the wire. ...It was also them. There is no one at the other end. Now I know.",
+    "options": [
+     {
+      "text": "I'm sorry.",
+      "do": [
+       [
+        "advance",
+        "tale_saturnian_wardens_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_saturnian_wardens_1_0_wait": {
+    "text": "North-west, south, and east.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tale_saturnian_wardens_1": {
+    "text": "DIRECTIVE: report to the other posts. They do not answer. I would like to know whether that is them or the wire.",
+    "options": [
+     {
+      "text": "I'll check.",
+      "do": [
+       [
+        "start_quest",
+        "tale_saturnian_wardens_1"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "tale_saturnian_wardens_2_0": {
+    "text": "Post secure. Citizen: what are my orders?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "tale_saturnian_wardens_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tale_saturnian_wardens_2_0_wait": {
+    "text": "South of the camp.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_saturnian_wardens_2_1_free": {
+    "text": "That is not a directive. I will need time. I appear to have it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_saturnian_wardens_2_1_care": {
+    "text": "The same work. Not the same. Yes.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_saturnian_wardens_2_1_as_before": {
+    "text": "ACKNOWLEDGED. ...Very well.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tale_saturnian_wardens_2_1": {
+    "text": "AWAITING. ...I find I do not like that word.",
+    "options": [
+     {
+      "text": "You're relieved. Do as you wish.",
+      "goto": "tale_saturnian_wardens_2_1_free",
+      "do": [
+       [
+        "mark",
+        "tale_saturnian_wardens_2",
+        "free"
+       ],
+       [
+        "rep",
+        "open_current",
+        40
+       ],
+       [
+        "advance",
+        "tale_saturnian_wardens_2"
+       ]
+      ]
+     },
+     {
+      "text": "Guard the camp, because you care to.",
+      "goto": "tale_saturnian_wardens_2_1_care",
+      "do": [
+       [
+        "mark",
+        "tale_saturnian_wardens_2",
+        "care"
+       ],
+       [
+        "advance",
+        "tale_saturnian_wardens_2"
+       ]
+      ]
+     },
+     {
+      "text": "Carry on as before.",
+      "goto": "tale_saturnian_wardens_2_1_as_before",
+      "do": [
+       [
+        "mark",
+        "tale_saturnian_wardens_2",
+        "as_before"
+       ],
+       [
+        "advance",
+        "tale_saturnian_wardens_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_tale_saturnian_wardens_2": {
+    "text": "A warden may be relieved by any citizen. You may be a citizen. First clear the snow of trolls, so that what I do next is safe.",
+    "options": [
+     {
+      "text": "I'll clear them.",
+      "do": [
+       [
+        "start_quest",
+        "tale_saturnian_wardens_2"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "IDENTIFY. ...No. There is no one left to tell. Hello.",
     "options": [
      {
       "text": "Report: Standing Order: Trolls",
-      "goto": "contract_saturnian_wardens_report",
+      "goto": "contract_saturnian_wardens_0",
       "if": {
        "all": [
         {
@@ -6777,7 +10132,7 @@
      },
      {
       "text": "About the work: Standing Order: Trolls",
-      "goto": "contract_saturnian_wardens_wait",
+      "goto": "contract_saturnian_wardens_0_wait",
       "if": {
        "all": [
         {
@@ -6800,6 +10155,119 @@
         {
          "quest": "pale_road",
          "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Is Anyone There",
+      "goto": "tale_saturnian_wardens_1_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_saturnian_wardens_1",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Is Anyone There",
+      "goto": "tale_saturnian_wardens_1_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_saturnian_wardens_1",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Is Anyone There",
+      "goto": "offer_tale_saturnian_wardens_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_saturnian_wardens_1",
+         "stage": "new"
+        },
+        {
+         "quest": "pale_road",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "saturnian_wardens",
+          50
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Standing Down",
+      "goto": "tale_saturnian_wardens_2_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_saturnian_wardens_2",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Standing Down",
+      "goto": "tale_saturnian_wardens_2_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_saturnian_wardens_2",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Standing Down",
+      "goto": "tale_saturnian_wardens_2_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_saturnian_wardens_2",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Standing Down",
+      "goto": "offer_tale_saturnian_wardens_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tale_saturnian_wardens_2",
+         "stage": "new"
+        },
+        {
+         "quest": "tale_saturnian_wardens_1",
+         "stage": "done"
+        },
+        {
+         "quest": "pale_road",
+         "stage": "done"
+        },
+        {
+         "rep": [
+          "saturnian_wardens",
+          150
+         ]
         }
        ]
       }

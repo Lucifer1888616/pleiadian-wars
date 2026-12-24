@@ -23,11 +23,20 @@ func _init() -> void:
 	sim = Sim.new(int(args[0]) if args.size() > 0 else 1, story)
 	p = sim.add_player(1, "Newcomer")
 	sim.command(1, {"t": "create", "species": "human"})
-	for step in (STORY if story == "main" else REED):
+	var steps: Array = (STORY if story == "main" else REED).duplicate()
+	# TALES=1 also plays every faction's chapters after the main story.
+	if story == "main" and OS.get_environment("TALES") != "":
+		for part in [1, 2]:
+			for faction in DB.table("factions"):
+				steps.append("tale_%s_%d" % [faction, part])
+	for step in steps:
 		goal = step
 		var from := sim.tick_count
 		var died := deaths.size()
-		if step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
+		if step.begins_with("tale_"):
+			# The bot does not grind contracts: it is handed the standing.
+			p.faction[DB.table("quests")[step].faction] = maxi(p.faction.get(DB.table("quests")[step].faction, 0), 150)
+		if step.begins_with("tale_") or step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
 			arm(step)
 		else:
 			call(step)
@@ -423,7 +432,8 @@ func arm(id: String) -> void:
 		if stage.has("kill"):
 			stock_food(16)
 			kill(stage.kill.npc, func(): return p.quests[id].kills >= int(stage.kill.count))
-		talk(stage.to, [stage.choices[0].reply if stage.has("choices") else stage.reply])
+		var reply: String = stage.choices[0].reply if stage.has("choices") else stage.reply
+		talk(stage.to, ["Report: " + def.name, reply] if def.get("optional", false) else [reply])
 	dress()
 
 func fetch(item: String, amount: int) -> void:
@@ -431,7 +441,10 @@ func fetch(item: String, amount: int) -> void:
 		"cooked_trout":
 			stock_food(amount)
 		"healing_draught":
-			gather("greenriver", "herb_patch", "river_herb", 2)
+			var recipe: Dictionary = DB.table("recipes").cauldron.filter(func(r): return r.output == "healing_draught")[0]
+			var missing := maxi(amount - p.count("healing_draught"), 0)
+			for herb in recipe.inputs:
+				gather("greenriver", "herb_patch" if herb == "river_herb" else "barley_field", herb, int(recipe.inputs[herb]) * missing)
 			craft("cauldron", "Healing draught", "healing_draught", amount)
 		"barley":
 			gather("greenriver", "barley_field", "barley", amount)

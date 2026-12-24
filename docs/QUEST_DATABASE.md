@@ -327,6 +327,192 @@
 - Step 1: Bring 5 cooked trout to the nameless wanderer.
 - Reward: Cooking 250 xp; Copper coin x60; Nameless Wanderers +40
 
+## Lamps Along the Road
+
+- Given by: Keeper Ysolde
+- After: nothing
+- Step 1: Light the three cold lamps at the corners of the Sanctuary.
+- Reward: Devotion 1200 xp; Contemplation 800 xp; Copper coin x200; Covenant of Min-Hapi +60
+
+## The One Who Would Not Kneel
+
+- Given by: Keeper Ysolde
+- After: Lamps Along the Road
+- Step 1: Speak with Brother Ilan.
+- Step 2: Advise Keeper Ysolde.
+- Reward: Devotion 2500 xp; Discernment 1500 xp; Novice's knotted cord x1; Covenant of Min-Hapi +100
+
+## What the Charter Says
+
+- Given by: Captain Aldric
+- After: nothing
+- Step 1: Read 'The Charter of the Emerald Crown'.
+- Step 2: Carry the charter's words to Sir Jacob.
+- Reward: Contemplation 1500 xp; Construction 600 xp; Copper coin x300; Emerald Crown +60
+
+## The Levy
+
+- Given by: Sir Jacob, King of the Emerald Crown
+- After: What the Charter Says
+- Step 1: Hear Wat of Ironvale.
+- Step 2: Hear the miller's side from Elder Maren.
+- Step 3: Counsel Sir Jacob on the levy.
+- Reward: Defense 3000 xp; Discernment 2000 xp; Emerald signet x1; Emerald Crown +100
+
+## A Gap on the Shelf
+
+- Given by: Scholar Nefret
+- After: nothing
+- Step 1: Read 'Of the Makers Who Were Made'.
+- Step 2: Tell Master Sean.
+- Reward: Contemplation 1500 xp; Dimensional Studies 800 xp; Copper coin x300; Sapphire Crown +60
+
+## The Unwelcome Book
+
+- Given by: Master Sean, King of the Sapphire Crown
+- After: A Gap on the Shelf, Beneath the Ruined Abbey
+- Step 1: Read the ledger of the Cube, in the Temple of the Black Cube.
+- Step 2: Say what should be done with it.
+- Reward: Contemplation 3000 xp; Sorcery 1500 xp; Librarian's lens x1; Sapphire Crown +100
+
+## Three Wagons
+
+- Given by: Tilda the merchant
+- After: nothing
+- Step 1: Search the three broken wagons east and south of Greenriver.
+- Step 2: Drive off 6 goblins.
+- Reward: Stealth 800 xp; Agility 800 xp; Copper coin x500; Free Merchants of Amenthara +60
+
+## The Price of Draughts
+
+- Given by: Tilda the merchant
+- After: Three Wagons
+- Step 1: Bring Tilda 2 healing draughts of your own, so there are enough.
+- Step 2: Advise Tilda on the price.
+- Reward: Cooking 1500 xp; Herbalism 2000 xp; Merchant's lucky weight x1; Free Merchants of Amenthara +100
+
+## Their Own Colours
+
+- Given by: Rhaz of the Open Current
+- After: The Black Banner
+- Step 1: Pull down the three legion standards in the Marches.
+- Reward: Strength 2500 xp; Agility 1500 xp; Copper coin x400; Open Current Brotherhood +60
+
+## A Deserter at the Line
+
+- Given by: Rhaz of the Open Current
+- After: Their Own Colours, The Black Banner
+- Step 1: Defeat 5 legion archers.
+- Step 2: Decide with Rhaz about the deserter.
+- Reward: Attack 4000 xp; Defense 3000 xp; Open Current armband x1; Open Current Brotherhood +100
+
+## The Names Under the Stones
+
+- Given by: Dame Ysara, Knight-Marshal
+- After: nothing
+- Step 1: Tend the three cairns in the Aurelheim pinewood.
+- Reward: Defense 1500 xp; Devotion 600 xp; Copper coin x250; Emerald Knights +60
+
+## The Oath's Fine Print
+
+- Given by: Dame Ysara, Knight-Marshal
+- After: The Names Under the Stones
+- Step 1: Defeat 8 dire wolves.
+- Step 2: Advise Dame Ysara about the young knight.
+- Reward: Attack 3000 xp; Defense 3000 xp; Ysara's old spurs x1; Emerald Knights +100
+
+## The Low Water
+
+- Given by: Hapu, Sapphire Guardian
+- After: nothing
+- Step 1: Read the three river gauges along the southern bank.
+- Reward: Mining 800 xp; Construction 1200 xp; Copper coin x250; Sapphire Guardians +60
+
+## Who Drinks First
+
+- Given by: Hapu, Sapphire Guardian
+- After: The Low Water
+- Step 1: Defeat 8 giant scarabs.
+- Step 2: Advise Hapu on the water.
+- Reward: Strength 3000 xp; Construction 2500 xp; The sluice-warden's key x1; Sapphire Guardians +100; Sapphire Crown +40
+
+## The Healer's Reading
+
+- Given by: Sister Neru of the Seven-Armed Order
+- After: nothing
+- Step 1: Read 'The Book of the Seven Arms'.
+- Step 2: Bring Neru 3 measures of rivermint.
+- Reward: Herbalism 2000 xp; Devotion 800 xp; Copper coin x200; Seven-Armed Order +60
+
+## The Patient from the Legion
+
+- Given by: Sister Neru of the Seven-Armed Order
+- After: The Healer's Reading
+- Step 1: Bring Neru 2 healing draughts.
+- Step 2: Help Sister Neru answer the mother.
+- Reward: Herbalism 4000 xp; Discernment 2000 xp; Healer's wraps x1; Seven-Armed Order +100
+
+## Three Teachers
+
+- Given by: Aster of the Radiant Path
+- After: Beneath the Ruined Abbey
+- Step 1: Read 'Of the Logos, Who Is Not a King' and 'The Two Seers'.
+- Step 2: Ask Brother Ilan what he makes of the Path.
+- Reward: Contemplation 2000 xp; Sorcery 800 xp; Copper coin x250; Order of the Radiant Path +60
+
+## The Raised
+
+- Given by: Aster of the Radiant Path
+- After: Three Teachers, Beneath the Ruined Abbey
+- Step 1: Defeat 4 obsidian cultists.
+- Step 2: Answer Aster.
+- Reward: Sorcery 4000 xp; Devotion 3000 xp; Lantern of the Path x1; Order of the Radiant Path +100
+
+## The Drawing
+
+- Given by: Tz'ira, the Architect who stayed
+- After: The Road Into White
+- Step 1: Read the Architect's note, beyond the veil in the Sanctuary.
+- Reward: Dimensional Studies 3000 xp; Contemplation 1500 xp; Copper coin x400; Pale Architects +60
+
+## The Count
+
+- Given by: Tz'ira, the Architect who stayed
+- After: The Drawing, The Road Into White
+- Step 1: Defeat 6 Architect sentinels.
+- Step 2: Advise Tz'ira on the census.
+- Reward: Dimensional Studies 6000 xp; Attack 4000 xp; Shard of the census x1; Pale Architects +100
+
+## Is Anyone There
+
+- Given by: Unit Seven, last of the Saturnian Wardens
+- After: The Road Into White
+- Step 1: Restart the three warden relays in the Pale Wilderness.
+- Reward: Construction 2500 xp; Dimensional Studies 1500 xp; Copper coin x400; Saturnian Wardens +60
+
+## Standing Down
+
+- Given by: Unit Seven, last of the Saturnian Wardens
+- After: Is Anyone There, The Road Into White
+- Step 1: Defeat 6 rime trolls.
+- Step 2: Give Unit Seven its orders.
+- Reward: Defense 5000 xp; Strength 4000 xp; Warden's spare heart x1; Saturnian Wardens +100
+
+## The Ones Behind
+
+- Given by: A nameless wanderer
+- After: nothing
+- Step 1: Defeat 5 dire wolves.
+- Reward: Agility 1500 xp; Hunting 1500 xp; Cooked river trout x4; Nameless Wanderers +60
+
+## A Name, Offered
+
+- Given by: A nameless wanderer
+- After: The Ones Behind
+- Step 1: Bring 8 cooked trout.
+- Step 2: Answer the one who remembered.
+- Reward: Cooking 2500 xp; Contemplation 2500 xp; A stone from every road x1; Nameless Wanderers +100
+
 ## The Scribe's Doubt
 
 - Given by: Hathra, an old keeper

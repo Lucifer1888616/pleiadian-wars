@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11: Faction stories
+
+- Each of the twelve factions has a story in two chapters, told at Friend and
+  Trusted, ending in a choice and a keepsake.
+- A Champion's cloak for every faction. Long lists of replies scroll.
+  Protocol 14.
+
 ## 0.10: Twelve factions
 
 - Seven more factions to stand with: Emerald Knights, Sapphire Guardians,

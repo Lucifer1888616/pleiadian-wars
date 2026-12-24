@@ -9,6 +9,7 @@ import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from lore import BOOKS
 from world import compose
+from stories import tell
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data"
 
@@ -629,6 +630,16 @@ SHOPS["tzira"] = dict(name="What the Architects left", stock=["resonance_crystal
 SHOPS["unit_seven"] = dict(name="The Wardens' armoury", stock=["arrows", "cooked_sturgeon"] + ranked("saturnian_wardens", 400, *suit("saturnian")))
 SHOPS["nameless_wanderer"] = dict(name="Out of the pack", stock=["bread"] + ranked("nameless_wanderers", 50, "healing_draught") + ranked("nameless_wanderers", 150, "wanderers_cape"))
 
+CHAMPIONS = {"covenant": ("keeper_ysolde", "Covenant of Min-Hapi", "#1f8a5e"), "emerald_crown": ("captain_aldric", "Emerald Crown", "#0f9a5a"),
+    "sapphire_crown": ("scholar_nefret", "Sapphire Crown", "#2257d8"), "free_merchants": ("merchant_tilda", "Free Merchants", "#c87a28"),
+    "open_current": ("captain_rhaz", "Open Current", "#2f8a9a"), "emerald_knights": ("dame_ysara", "Emerald Knights", "#146a3a"),
+    "sapphire_guardians": ("warden_hapu", "Sapphire Guardians", "#1c3a9a"), "seven_armed": ("sister_neru", "Seven-Armed Order", "#e9e4cf"),
+    "radiant_path": ("aster", "Radiant Path", "#dfe8ff"), "pale_architects": ("tzira", "Pale Architects", "#cfd8b0"),
+    "saturnian_wardens": ("unit_seven", "Saturnian Wardens", "#3a3f4a"), "nameless_wanderers": ("nameless_wanderer", "Nameless Wanderers", "#5a5a5e")}
+for faction, (keeper, title_of, colour) in CHAMPIONS.items():
+    item(f"champion_{faction}", f"Champion's cloak of the {title_of}", "cape", colour, 2500, slot="cape", defence=11, power=2, accuracy=2, devotion_bonus=2, req={})
+    SHOPS[keeper]["stock"] += ranked(faction, 900, f"champion_{faction}")
+
 SHOP_LINE = {"dame_ysara": "Open the Knights' stores.", "warden_hapu": "Open the Guardians' stores.", "sister_neru": "May I see the vestry?",
     "aster": "What does the Path share?", "tzira": "Show me what was left behind.", "unit_seven": "Open the armoury.", "nameless_wanderer": "What is in your pack?", "captain_rhaz": "What can the Brotherhood spare?", "merchant_tilda": "Show me your goods.", "captain_aldric": "Show me the armoury.", "scholar_nefret": "What can the library spare?", "keeper_ysolde": "Show me the mastery capes."}
 
@@ -955,7 +966,7 @@ STANDING = 40
 def contract(faction, giver, name, offer, stage, xp, coins, requires=""):
     quest(f"contract_{faction}", name, giver, f"{offer} (Pays {coins} copper and standing. You may take it again.)", "I'll take it.",
           [stage], dict(xp=xp, items={"copper_coin": coins}, rep={faction: STANDING}), requires=requires)
-    Q[f"contract_{faction}"].update(repeat=True, faction=faction)
+    Q[f"contract_{faction}"].update(repeat=True, optional=True, faction=faction)
 
 def hunt(giver, count, npc, what, done):
     return kill(f"Defeat {count} {what}.", npc, count, giver, "Not done yet.", done, "Here is the count.")
@@ -986,6 +997,8 @@ contract("saturnian_wardens", "unit_seven", "Standing Order: Trolls", "DIRECTIVE
   hunt("unit_seven", 4, "rime_troll", "rime trolls in the southern snow", "DIRECTIVE MET. Thank you. That word was not in the directive."), {"strength": 900, "defense": 500}, 420, "pale_road")
 contract("nameless_wanderers", "nameless_wanderer", "A Meal on the Road", "There are more of us than you see. We are mostly hungry.",
   supply("nameless_wanderer", {"cooked_trout": 5}, "5 cooked trout to the nameless wanderer", "No names, no thanks. Sit and eat one yourself."), {"cooking": 250}, 60)
+
+tell(globals())
 
 def early_quest(*args, **kw):
     quest(*args, campaign="reed", **kw)
@@ -1136,18 +1149,37 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
     bye = o("Farewell.")
     reports = []
     for qid, q in Q.items():
-        if q.get("repeat"):
-            if q["giver"] != npc:
-                continue
-            st = q["stages"][0]
-            here = {"quest": qid, "stage": 0}
-            nodes[f"{qid}_report"] = dict(text=st["done"], options=[bye])
-            reports.append(o(f"Report: {q['name']}", f"{qid}_report", {"all": [dict(here, ready=True)]}, [["advance", qid]]))
-            nodes[f"{qid}_wait"] = dict(text=st["working"], options=[bye])
-            reports.append(o(f"About the work: {q['name']}", f"{qid}_wait", {"all": [dict(here, ready=False)]}))
-            conds = [{"quest": qid, "stage": "new"}] + [{"quest": r, "stage": "done"} for r in needs(q)]
-            nodes[f"offer_{qid}"] = dict(text=q["offer"], options=[o(q["accept"], do=[["start_quest", qid]]), o("Not now.")])
-            reports.append(o(f"Contract: {q['name']}", f"offer_{qid}", {"all": conds}))
+        if q.get("optional"):
+            for i, st in enumerate(q["stages"]):
+                if st["to"] != npc:
+                    continue
+                here = {"quest": qid, "stage": i}
+                key = f"{qid}_{i}"
+                if "choices" in st:
+                    picks = []
+                    for c in st["choices"]:
+                        node = f"{key}_{c['value']}"
+                        nodes[node] = dict(text=c["answer"], options=[bye])
+                        acts = [["mark", qid, c["value"]]] + [["rep", f, a] for f, a in c["rep"].items()] + [["advance", qid]]
+                        picks.append(o(c["reply"], node, do=acts))
+                    nodes[key] = dict(text=st["done"], options=picks + [o("Not yet.")])
+                    reports.append(o(f"Report: {q['name']}", key, {"all": [dict(here, ready=True)]}))
+                elif q.get("repeat"):
+                    nodes[key] = dict(text=st["done"], options=[bye])
+                    reports.append(o(f"Report: {q['name']}", key, {"all": [dict(here, ready=True)]}, [["advance", qid]]))
+                else:
+                    nodes[key] = dict(text=st["done"], options=[o(st["reply"], do=[["advance", qid]]), o("Not yet.")])
+                    reports.append(o(f"Report: {q['name']}", key, {"all": [dict(here, ready=True)]}))
+                if any(k in st for k in ("kill", "bring", "visit", "read")):
+                    nodes[f"{key}_wait"] = dict(text=st["working"], options=[bye])
+                    reports.append(o(f"About the work: {q['name']}", f"{key}_wait", {"all": [dict(here, ready=False)]}))
+            if q["giver"] == npc:
+                conds = [{"quest": qid, "stage": "new"}] + [{"quest": r, "stage": "done"} for r in needs(q)]
+                if "standing" in q:
+                    conds.append({"rep": [q["faction"], q["standing"]]})
+                nodes[f"offer_{qid}"] = dict(text=q["offer"], options=[o(q["accept"], do=[["start_quest", qid]]), o("Not now.")])
+                label = "Contract" if q.get("repeat") else "About"
+                reports.append(o(f"{label}: {q['name']}", f"offer_{qid}", {"all": conds}))
             continue
         for i, st in enumerate(q["stages"]):
             if st["to"] != npc:

@@ -795,5 +795,167 @@
   "kind": "station",
   "task": true,
   "done": "You sit until the stone is warm, or you are cold. It is hard to say which."
+ },
+ "cairn_1": {
+  "name": "A knight's cairn",
+  "model": "obelisk",
+  "color": "#8fa898",
+  "action": "Tend",
+  "kind": "station",
+  "task": true,
+  "done": "You set the fallen stones back. A name is cut underneath."
+ },
+ "cairn_2": {
+  "name": "A knight's cairn",
+  "model": "obelisk",
+  "color": "#8fa898",
+  "action": "Tend",
+  "kind": "station",
+  "task": true,
+  "done": "You set the fallen stones back. A name is cut underneath."
+ },
+ "cairn_3": {
+  "name": "A knight's cairn",
+  "model": "obelisk",
+  "color": "#8fa898",
+  "action": "Tend",
+  "kind": "station",
+  "task": true,
+  "done": "You set the fallen stones back. A name is cut underneath."
+ },
+ "gauge_1": {
+  "name": "River gauge",
+  "model": "obelisk",
+  "color": "#4a8ad8",
+  "action": "Read",
+  "kind": "station",
+  "task": true,
+  "done": "The water stands a hand lower than the old cuts."
+ },
+ "gauge_2": {
+  "name": "River gauge",
+  "model": "obelisk",
+  "color": "#4a8ad8",
+  "action": "Read",
+  "kind": "station",
+  "task": true,
+  "done": "The water stands a hand lower than the old cuts."
+ },
+ "gauge_3": {
+  "name": "River gauge",
+  "model": "obelisk",
+  "color": "#4a8ad8",
+  "action": "Read",
+  "kind": "station",
+  "task": true,
+  "done": "The water stands a hand lower than the old cuts."
+ },
+ "wagon_1": {
+  "name": "A broken wagon",
+  "model": "chest",
+  "color": "#8a6a48",
+  "action": "Search",
+  "kind": "station",
+  "task": true,
+  "done": "Bales slashed, the strongbox gone, and small tracks leading off."
+ },
+ "wagon_2": {
+  "name": "A broken wagon",
+  "model": "chest",
+  "color": "#8a6a48",
+  "action": "Search",
+  "kind": "station",
+  "task": true,
+  "done": "Bales slashed, the strongbox gone, and small tracks leading off."
+ },
+ "wagon_3": {
+  "name": "A broken wagon",
+  "model": "chest",
+  "color": "#8a6a48",
+  "action": "Search",
+  "kind": "station",
+  "task": true,
+  "done": "Bales slashed, the strongbox gone, and small tracks leading off."
+ },
+ "standard_1": {
+  "name": "Legion standard",
+  "model": "face",
+  "color": "#8a2030",
+  "action": "Pull down",
+  "kind": "station",
+  "task": true,
+  "done": "It comes out of the earth more easily than it was put in."
+ },
+ "standard_2": {
+  "name": "Legion standard",
+  "model": "face",
+  "color": "#8a2030",
+  "action": "Pull down",
+  "kind": "station",
+  "task": true,
+  "done": "It comes out of the earth more easily than it was put in."
+ },
+ "standard_3": {
+  "name": "Legion standard",
+  "model": "face",
+  "color": "#8a2030",
+  "action": "Pull down",
+  "kind": "station",
+  "task": true,
+  "done": "It comes out of the earth more easily than it was put in."
+ },
+ "relay_1": {
+  "name": "Warden relay",
+  "model": "obelisk",
+  "color": "#d8a83a",
+  "action": "Restart",
+  "kind": "station",
+  "task": true,
+  "done": "Something inside turns over, hesitates, and begins to hum."
+ },
+ "relay_2": {
+  "name": "Warden relay",
+  "model": "obelisk",
+  "color": "#d8a83a",
+  "action": "Restart",
+  "kind": "station",
+  "task": true,
+  "done": "Something inside turns over, hesitates, and begins to hum."
+ },
+ "relay_3": {
+  "name": "Warden relay",
+  "model": "obelisk",
+  "color": "#d8a83a",
+  "action": "Restart",
+  "kind": "station",
+  "task": true,
+  "done": "Something inside turns over, hesitates, and begins to hum."
+ },
+ "waylamp_1": {
+  "name": "Cold wayside lamp",
+  "model": "altar",
+  "color": "#f2c84a",
+  "action": "Light",
+  "kind": "station",
+  "task": true,
+  "done": "A small flame. Whoever comes after will see it."
+ },
+ "waylamp_2": {
+  "name": "Cold wayside lamp",
+  "model": "altar",
+  "color": "#f2c84a",
+  "action": "Light",
+  "kind": "station",
+  "task": true,
+  "done": "A small flame. Whoever comes after will see it."
+ },
+ "waylamp_3": {
+  "name": "Cold wayside lamp",
+  "model": "altar",
+  "color": "#f2c84a",
+  "action": "Light",
+  "kind": "station",
+  "task": true,
+  "done": "A small flame. Whoever comes after will see it."
  }
 }

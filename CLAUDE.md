@@ -2,7 +2,7 @@
 
 Godot 4.7, GDScript, Compatibility renderer.
 
-- Content lives in `tools/build_data.py`. Run `python3 tools/build_data.py`
+- Content lives in `tools/build_data.py` (with `lore.py`, `world.py`, `stories.py`). Run `python3 tools/build_data.py`
   after editing it; never edit `data/*.json` by hand.
 - Only `src/core/sim.gd` changes game state. Treat every command field as
   untrusted.

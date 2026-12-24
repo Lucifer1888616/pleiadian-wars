@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -132,6 +132,18 @@ func _data() -> void:
 		for r in list:
 			for item in r.inputs:
 				check(items.has(item) and obtainable.has(item), "obtainable: " + item)
+	var every_skill: Array = []
+	for group in DB.table("skills").values():
+		every_skill.append_array(group.keys() if group is Dictionary else group)
+	for q in DB.table("quests"):
+		for skill in DB.table("quests")[q].reward.xp:
+			check(skill in every_skill, "%s rewards a real skill: %s" % [q, skill])
+	var spots := {}
+	for map_id in DB.table("maps"):
+		for entry in DB.table("maps")[map_id].objects + DB.table("maps")[map_id].npcs:
+			var at := "%s %d,%d" % [map_id, entry[1], entry[2]]
+			check(not spots.has(at), "one thing to a tile: %s %s and %s" % [at, spots.get(at, ""), entry[0]])
+			spots[at] = entry[0]
 	for shop in DB.table("shops").values():
 		for entry in shop.stock:
 			check(items.has(entry.item if entry is Dictionary else entry), "shop stock")
@@ -730,7 +742,8 @@ func finish(sim: Sim, p: PlayerState, quest: String) -> void:
 				p.map_id = n.map
 				p.pos = sim.maps[n.map].find_path(n.pos + Vector2i(0, 6), func(t): return Sim._adjacent(t, n.pos), n.pos).back()
 		var reply: String = stage.choices[0].reply if stage.has("choices") else stage.reply
-		talk(sim, p, who, [reply])
+		sim.command(p.id, {"t": "close"})
+		talk(sim, p, who, ["Report: " + def.name, reply] if def.get("optional", false) else [reply])
 
 func _seven_arms() -> void:
 	var sim := Sim.new(14)
@@ -1006,3 +1019,41 @@ func _factions() -> void:
 	check(p.count("knights_cape") == 1, "cloak for the trusted")
 	var again := Sim.new(1).add_player(2, "Joiner", p.to_save())
 	check(again.quests.contract_covenant.times == 2 and again.faction == p.faction, "contracts and standing save")
+
+func _tales() -> void:
+	var sim := Sim.new(29)
+	var p := sim.add_player(1, "Teller")
+	var quests := DB.table("quests")
+	set_level(p, ["vitality", "dimensional_studies"], 60)
+	for f in DB.table("factions"):
+		var one: String = "tale_%s_1" % f
+		var two: String = "tale_%s_2" % f
+		check(quests.has(one) and quests.has(two), "two chapters for " + f)
+		for id in [one, two]:
+			var def: Dictionary = quests[id]
+			p.map_id = "world"
+			p.inv.fill(null)
+			for need in def.requires:
+				if not need.begins_with("tale_"):
+					p.quests[need] = {"stage": 0, "kills": 0, "done": true}
+			for n in sim.npcs.values():
+				if n.type == def.giver:
+					p.map_id = n.map
+					p.pos = sim.maps[n.map].find_path(n.pos + Vector2i(0, 6), func(t): return Sim._adjacent(t, n.pos), n.pos).back()
+			# Not before the standing is there.
+			p.faction[f] = int(def.standing) - 1
+			sim.command(1, {"t": "close"})
+			talk(sim, p, def.giver, [])
+			check(not p.ui.options.any(func(o): return o.text == "About: " + def.name), "waits for standing: " + id)
+			p.faction[f] = int(def.standing)
+			sim.command(1, {"t": "close"})
+			talk(sim, p, def.giver, ["About: " + def.name, def.accept])
+			check(p.quests.has(id), "told: " + id)
+			finish(sim, p, id)
+			check(p.quests[id].done, "finished: " + id)
+			for gift in def.reward.items:
+				check(p.count(gift) >= 1, "reward of " + id)
+		var keepsake: String = quests[two].reward.items.keys()[0]
+		check(DB.item(keepsake).quest and DB.item(keepsake).has("slot"), "keepsake of " + f)
+		var cloak: String = "champion_" + f
+		check(DB.table("shops").values().any(func(s): return s.stock.any(func(e): return e is Dictionary and e.item == cloak and int(e.rep) == 900)), "champion cloak of " + f)

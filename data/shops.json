@@ -31,6 +31,11 @@
     "item": "river_ring",
     "faction": "free_merchants",
     "rep": 400
+   },
+   {
+    "item": "champion_free_merchants",
+    "faction": "free_merchants",
+    "rep": 900
    }
   ]
  },
@@ -63,6 +68,11 @@
     "item": "emerald_cape",
     "faction": "emerald_crown",
     "rep": 60
+   },
+   {
+    "item": "champion_emerald_crown",
+    "faction": "emerald_crown",
+    "rep": 900
    }
   ]
  },
@@ -93,6 +103,11 @@
     "item": "sapphire_cape",
     "faction": "sapphire_crown",
     "rep": 60
+   },
+   {
+    "item": "champion_sapphire_crown",
+    "faction": "sapphire_crown",
+    "rep": 900
    }
   ]
  },
@@ -143,6 +158,11 @@
     "item": "prophetic_legs",
     "faction": "covenant",
     "rep": 150
+   },
+   {
+    "item": "champion_covenant",
+    "faction": "covenant",
+    "rep": 900
    }
   ]
  },
@@ -175,6 +195,11 @@
     "item": "silversteel_spear",
     "faction": "open_current",
     "rep": 400
+   },
+   {
+    "item": "champion_open_current",
+    "faction": "open_current",
+    "rep": 900
    }
   ]
  },
@@ -197,6 +222,11 @@
     "item": "crossbow",
     "faction": "emerald_knights",
     "rep": 150
+   },
+   {
+    "item": "champion_emerald_knights",
+    "faction": "emerald_knights",
+    "rep": 900
    }
   ]
  },
@@ -219,6 +249,11 @@
     "item": "silversteel_shield",
     "faction": "sapphire_guardians",
     "rep": 150
+   },
+   {
+    "item": "champion_sapphire_guardians",
+    "faction": "sapphire_guardians",
+    "rep": 900
    }
   ]
  },
@@ -241,6 +276,11 @@
     "item": "temple_guardian_legs",
     "faction": "seven_armed",
     "rep": 150
+   },
+   {
+    "item": "champion_seven_armed",
+    "faction": "seven_armed",
+    "rep": 900
    }
   ]
  },
@@ -263,6 +303,11 @@
     "item": "radiant_path_legs",
     "faction": "radiant_path",
     "rep": 400
+   },
+   {
+    "item": "champion_radiant_path",
+    "faction": "radiant_path",
+    "rep": 900
    }
   ]
  },
@@ -285,6 +330,11 @@
     "item": "mantid_chitin_legs",
     "faction": "pale_architects",
     "rep": 150
+   },
+   {
+    "item": "champion_pale_architects",
+    "faction": "pale_architects",
+    "rep": 900
    }
   ]
  },
@@ -307,6 +357,11 @@
     "item": "saturnian_legs",
     "faction": "saturnian_wardens",
     "rep": 400
+   },
+   {
+    "item": "champion_saturnian_wardens",
+    "faction": "saturnian_wardens",
+    "rep": 900
    }
   ]
  },
@@ -323,6 +378,11 @@
     "item": "wanderers_cape",
     "faction": "nameless_wanderers",
     "rep": 150
+   },
+   {
+    "item": "champion_nameless_wanderers",
+    "faction": "nameless_wanderers",
+    "rep": 900
    }
   ]
  }

@@ -362,6 +362,17 @@ func show_guide(skill: String) -> void:
 		list.add_child(_label("%2d   %s" % [entry[0], entry[1]], color, 420))
 	_open_info("skill:" + skill, "%s (level %d)" % [Skills.title(skill), level], scroll)
 
+## A line saying who has a story to tell, once standing and earlier chapters allow.
+func _tale_waiting(you: Dictionary, faction: String) -> String:
+	for id in DB.table("quests"):
+		var q: Dictionary = DB.table("quests")[id]
+		if q.get("faction", "") != faction or not q.has("standing") or you.quests.has(id):
+			continue
+		var needs: Array = q.requires if q.requires is Array else ([] if q.requires == "" else [q.requires])
+		if you.faction.get(faction, 0) >= int(q.standing) and needs.all(func(n): return you.quests.get(n, {}).get("done", false)):
+			return "  %s has something to ask you." % DB.table("npcs")[q.giver].name
+	return ""
+
 ## entries: [[label, Callable], ...]
 func open_menu(entries: Array) -> void:
 	_menu.clear()
@@ -571,8 +582,8 @@ func _refresh_tab() -> void:
 			for id in DB.table("quests"):
 				var q: Dictionary = DB.table("quests")[id]
 				var state: Dictionary = you.quests.get(id, {})
-				# Contracts are listed only while one is in hand.
-				if q.campaign != snapshot.you.campaign or (q.get("repeat", false) and (state.is_empty() or state.done)):
+				# Faction work is listed once taken; contracts only while in hand.
+				if q.campaign != snapshot.you.campaign or (q.get("optional", false) and state.is_empty()) or (q.get("repeat", false) and state.done):
 					continue
 				var color := Color("#ff6a5a")
 				var text := "Not started."
@@ -617,6 +628,9 @@ func _refresh_tab() -> void:
 						next = ", %d to %s" % [int(step[0]) - rep, step[1]]
 						break
 				_tab_box.add_child(_label("%s: %s%s" % [factions[f].name, Sim.rank_of(f, rep), next], Color("#d8ccae") if rep > 0 else Color("#a89c80"), 200))
+				var waiting := _tale_waiting(you, f)
+				if waiting != "":
+					_tab_box.add_child(_label(waiting, GOLD, 200))
 		"sound":
 			_tab_box.add_child(_button("Music: %s" % ("on" if audio.music_on else "off"), func(): audio.toggle_music()))
 			_tab_box.add_child(_button("Sounds: %s" % ("on" if audio.sound_on else "off"), func(): audio.toggle_sound()))
@@ -669,8 +683,18 @@ func _refresh_windows() -> void:
 		_dialogue.add_child(col)
 		col.add_child(_label(DB.table("npcs")[ui.npc].name, Color("#1f6a48")))
 		col.add_child(_label(ui.text, INK, 570))
+		var list: Container = col
+		if ui.options.size() > 5:
+			# More to say than fits: the replies scroll.
+			var scroll := ScrollContainer.new()
+			scroll.custom_minimum_size = Vector2(588, 165)
+			scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+			col.add_child(scroll)
+			list = VBoxContainer.new()
+			list.size_flags_horizontal = SIZE_EXPAND_FILL
+			scroll.add_child(list)
 		for i in ui.options.size():
-			col.add_child(_button(ui.options[i].text, func(): command.emit({"t": "dialogue", "choice": i})))
+			list.add_child(_button(ui.options[i].text, func(): command.emit({"t": "dialogue", "choice": i})))
 	if not _window.visible:
 		return
 	var col := VBoxContainer.new()

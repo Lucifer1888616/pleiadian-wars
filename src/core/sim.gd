@@ -1207,6 +1207,8 @@ func _condition(p: PlayerState, c: Dictionary) -> bool:
 			return false
 		if c.has("ready") and stage_ready(p, c.quest) != c.ready:
 			return false
+	if c.has("rep") and p.faction.get(c.rep[0], 0) < int(c.rep[1]):
+		return false
 	if c.has("mark") and p.marks.get(c.mark[0], "") != c.mark[1]:
 		return false
 	for item in c.get("has", {}):
