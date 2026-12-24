@@ -67,7 +67,9 @@ The campaign's story text was reviewed against `docs/MIN_HAPI_THEOLOGY.md`,
 repository root (as of commit 236eaaa). Those are summaries; the books of the
 Framework themselves were not available.
 
-The two games differ here and are not reconciled:
+**The two games are separate continuities.** They share sources and a theology of
+Min-Hapi, but events, titles and characters in one do not bind the other. Do not
+reconcile these differences:
 
 | Point | Kingdoms of Min-Hapi | This game (from its brief) |
 | --- | --- | --- |
