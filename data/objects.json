@@ -215,5 +215,46 @@
    22
   ],
   "require": {}
+ },
+ "aether_vein": {
+  "name": "Aetherite vein",
+  "model": "crystal",
+  "color": "#ff7ad9",
+  "skill": "mining",
+  "level": 30,
+  "xp": 160,
+  "gives": "aetherite",
+  "action": "Mine",
+  "respawn": 30,
+  "chance": 0.3,
+  "kind": "resource"
+ },
+ "gate_orion": {
+  "name": "Gate to Orion",
+  "model": "gate",
+  "color": "#c48cff",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "orion",
+  "arrive": [
+   7,
+   22
+  ],
+  "require": {
+   "quest": "broken_vessel"
+  }
+ },
+ "gate_home_orion": {
+  "name": "Gate to Valorian",
+  "model": "gate",
+  "color": "#7fd8ff",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "valorian",
+  "arrive": [
+   23,
+   6
+  ],
+  "require": {}
  }
 }

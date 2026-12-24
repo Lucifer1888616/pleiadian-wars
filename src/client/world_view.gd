@@ -65,6 +65,13 @@ func load_map(map_id: String) -> void:
 			var height := 0.0
 			if map.path_tiles.has(t):
 				color = Color(def.path).darkened(rng.randf_range(0.0, 0.08))
+			if map.in_pvp(t):
+				color = color.lerp(Color("#8c2f3f"), 0.45)
+				# Red posts mark where the law ends.
+				var west := t + Vector2i.LEFT
+				if not map.in_pvp(west) and west.x > 0 and y % 3 == 0:
+					b.frustum(Vector3(x + 0.1, 0, y + 0.5), 0.09, 0.05, 0.8, 4, Color("#e0e0e0"))
+					b.frustum(Vector3(x + 0.1, 0.8, y + 0.5), 0.14, 0.0, 0.25, 4, Color("#ff3040"))
 			if map.water.has(t):
 				color = Color("#3f7fae")
 				height = -0.12
@@ -100,8 +107,9 @@ func apply(s: Dictionary) -> void:
 			_place_object(obj, spent)
 	var seen := {}
 	for p in s.players:
-		var look := "%s" % [p.equip]
-		var colors := {"skin": "#f1d3bd", "cloth": "#dfe8f5", "hair": "#d9dee8" if p.id % 2 else "#f2d98a"}
+		var look := "%s%s" % [p.equip, p.look]
+		var colors := {"cloth": PlayerState.LOOKS.tunic[p.look.tunic], "skin": PlayerState.LOOKS.skin[p.look.skin],
+			"hair": PlayerState.LOOKS.hair[p.look.hair]}
 		_mover("p%d" % p.id, p, "pleiadian", colors, p.equip, look, seen)
 	for n in s.npcs:
 		var def: Dictionary = DB.table("npcs")[n.type]

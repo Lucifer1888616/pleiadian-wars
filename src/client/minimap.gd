@@ -42,6 +42,8 @@ func _draw() -> void:
 				c = Color(map.def.path)
 			elif map.blocked.has(t):
 				c = c.darkened(0.3)
+			if map.in_pvp(t):
+				c = c.lerp(Color("#c0283a"), 0.5)
 			draw_rect(Rect2(_screen(t) - half, half * 2), c)
 	for obj in map.objects:
 		var def: Dictionary = DB.table("objects")[obj.type]

@@ -1,7 +1,7 @@
 # The Pleiadian Wars
 
 An original, old-school style online RPG made with Godot 4.7 (Compatibility
-renderer). All models, maps, icons and text are original; no art is imported.
+renderer). All models, maps, icons, sounds and text are original; no art or audio is imported.
 
 ## Play
 
@@ -19,6 +19,23 @@ renderer). All models, maps, icons and text are original; no art is imported.
 
 Start by talking to **Kaelen Astravar** north of where you arrive.
 
+## The world
+
+| Region | How you get there | What's there |
+| --- | --- | --- |
+| Valorian | Start | Training, gathering, crafting, bank and shop |
+| Mars | Finish Kaelen's quest | Imperial legions and the second quest |
+| Pale Citadel | Navigation level 2 | Mantid ruins and wardens |
+| City of a Thousand Species | Finish Kaelen's quest (north gate) | A new quest, Void Jackals, the contested zone |
+
+East of the red posts in Orion is the **contested zone**. Players whose combat
+levels are within 10 of each other can attack one another there. The loser keeps
+their three most valuable items and the winner can pick up the rest. Logging out
+or losing connection during a fight counts as a defeat.
+
+The **Combat** tab sets your stance (which skill gains experience), auto-retaliate
+and wards. Appearance is under **Worn**. Music and sounds are under **Audio**.
+
 ## Dedicated server
 
 ```bash
@@ -30,7 +47,7 @@ password; a new name creates a character. Accounts and characters are stored in
 Godot's user data folder (the server prints the path), so back that folder up.
 Options after `--`: `--port=`, `--max-players=`, `--save-dir=`.
 
-Traffic is encrypted (DTLS), but the client does not verify the server's
+Each address may try to log in 10 times a minute. Traffic is encrypted (DTLS), but the client does not verify the server's
 certificate, so someone who can intercept the connection could impersonate the
 server. Players should not reuse a password from elsewhere.
 
@@ -59,8 +76,8 @@ references, dialogue links and that everything on a map can be reached.
 
 ## Not there yet
 
-Sound and music, character customisation, player-versus-player combat, more
-than three regions and three quests, packaged builds, and balancing by real play.
+Packaged builds, more regions and quests, recorded-quality audio (the current
+sound is synthesised in code), and balancing by real play.
 
 ## License
 

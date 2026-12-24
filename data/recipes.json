@@ -85,6 +85,19 @@
    "output": "legion_plate",
    "qty": 1,
    "burn": false
+  },
+  {
+   "name": "Aetherite blade",
+   "skill": "forging",
+   "level": 40,
+   "xp": 400,
+   "inputs": {
+    "aetherite": 3,
+    "alloy_bar": 2
+   },
+   "output": "aether_blade",
+   "qty": 1,
+   "burn": false
   }
  ],
  "stove": [

@@ -56,6 +56,11 @@ func _fill(rects: Array, into: Dictionary) -> void:
 			for y in range(int(r[1]), int(r[1]) + int(r[3])):
 				into[Vector2i(x, y)] = true
 
+## True inside the region's opt-in player combat rectangle, if it has one.
+func in_pvp(p: Vector2i) -> bool:
+	var r: Array = def.get("pvp", [])
+	return r.size() == 4 and Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3])).has_point(p)
+
 func walkable(p: Vector2i) -> bool:
 	return p.x >= 1 and p.y >= 1 and p.x < size.x - 1 and p.y < size.y - 1 and not blocked.has(p)
 

@@ -68,5 +68,37 @@
     "guardian_blade": 1
    }
   }
+ },
+ "broken_star": {
+  "name": "Passage on the Broken Star",
+  "stages": [
+   {
+    "journal": "Rhex Talon wants the Void Jackals off the docks of the City of a Thousand Species. Defeat 3 of them.",
+    "kill": {
+     "npc": "void_jackal",
+     "count": 3
+    }
+   },
+   {
+    "journal": "Nyra Kestrel needs 5 pieces of salvaged scrap to patch the Broken Star.",
+    "bring": {
+     "scrap": 5
+    }
+   },
+   {
+    "journal": "The ship is patched. Tell Rhex.",
+    "talk": "rhex"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "navigation": 900,
+    "salvaging": 600
+   },
+   "items": {
+    "pulse_rifle": 1,
+    "energy_cell": 200
+   }
+  }
  }
 }

@@ -5,6 +5,12 @@ extends RefCounted
 const INV_SIZE := 28
 const EQUIP_SLOTS := ["head", "body", "legs", "weapon", "shield"]
 const MAX_STACK := 1_000_000_000
+const STANCES := ["accurate", "balanced", "defensive"]
+const LOOKS := {
+	"hair": ["#e8e4d0", "#f2d98a", "#d9dee8", "#9a6a3c", "#2e2a30", "#8fb8ff"],
+	"skin": ["#f1d3bd", "#f7e2d2", "#d9ab8c", "#a9745a", "#cfd8ee"],
+	"tunic": ["#dfe8f5", "#5f86d8", "#3f8f86", "#8d6ac4", "#c46a6a", "#4a4f66"],
+}
 
 var id: int
 var name: String
@@ -29,6 +35,11 @@ var cooldown := 0
 var eat_cooldown := 0
 var chat_cooldown := 0
 var trade_request := 0
+var look := {"hair": 0, "skin": 0, "tunic": 0}
+var stance := "accurate"
+var retaliate := true
+var pvp_timer := 0  # ticks left "in combat" with another player
+var pvp_by := 0
 
 static func create(player_id: int, player_name: String) -> PlayerState:
 	var p := PlayerState.new()
@@ -66,6 +77,7 @@ func gain(skill: String, amount: int) -> void:
 	events.append({"t": "xp", "skill": skill, "amount": amount})
 	var after := level(skill)
 	if after > before:
+		events.append({"t": "level", "skill": skill, "level": after})
 		message("Your %s level is now %d." % [Skills.title(skill), after])
 		if skill == "vitality":
 			hp += after - before
@@ -132,7 +144,7 @@ func equipment_bonus(key: String) -> int:
 func to_save() -> Dictionary:
 	return {"map": map_id, "x": pos.x, "y": pos.y, "xp": xp.duplicate(), "hp": hp,
 		"resonance": resonance, "run": run, "energy": energy, "inv": inv.duplicate(true),
-		"equip": equip.duplicate(), "bank": bank.duplicate(), "quests": quests.duplicate(true)}
+		"equip": equip.duplicate(), "look": look.duplicate(), "stance": stance, "retaliate": retaliate, "bank": bank.duplicate(), "quests": quests.duplicate(true)}
 
 ## Restores a save, dropping anything the current data no longer knows.
 func load_save(d: Dictionary) -> void:
@@ -156,6 +168,10 @@ func load_save(d: Dictionary) -> void:
 		var item: String = d.equip[slot]
 		if items.has(item) and items[item].get("slot", "") == slot:
 			equip[slot] = item
+	for part in LOOKS:
+		look[part] = clampi(int(d.get("look", {}).get(part, 0)), 0, LOOKS[part].size() - 1)
+	stance = d.get("stance", "accurate") if d.get("stance", "accurate") in STANCES else "accurate"
+	retaliate = bool(d.get("retaliate", true))
 	bank = {}
 	for item in d.get("bank", {}):
 		if items.has(item) and int(d.bank[item]) > 0:

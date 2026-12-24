@@ -1,0 +1,153 @@
+class_name GameAudio
+extends Node
+## Every sound and tune is synthesised here, so there are no audio files and
+## nothing that belongs to anyone else.
+
+const RATE := 11025
+const SETTINGS := "user://audio.json"
+## Root note, scale steps and seconds per note for each region's loop.
+const THEMES := {
+	"valorian": [60, [0, 2, 4, 7, 9], 0.45, 3],
+	"mars": [45, [0, 1, 5, 7, 8], 0.55, 11],
+	"mantid": [57, [0, 2, 3, 7, 11], 0.7, 19],
+	"orion": [53, [0, 3, 5, 7, 10], 0.36, 29],
+}
+
+var music_on := true
+var sound_on := true
+var _music := AudioStreamPlayer.new()
+var _voices: Array[AudioStreamPlayer] = []
+var _next := 0
+var _sfx := {}
+var _themes := {}
+var _region := ""
+
+func _ready() -> void:
+	var s := Store.read(SETTINGS)
+	music_on = bool(s.get("music", true))
+	sound_on = bool(s.get("sound", true))
+	_music.volume_db = -16.0
+	add_child(_music)
+	for i in 6:
+		var v := AudioStreamPlayer.new()
+		v.volume_db = -8.0
+		add_child(v)
+		_voices.append(v)
+
+func _save() -> void:
+	Store.write(SETTINGS, {"music": music_on, "sound": sound_on})
+
+func toggle_music() -> void:
+	music_on = not music_on
+	_save()
+	if music_on:
+		var region := _region
+		_region = ""
+		music(region)
+	else:
+		_music.stop()
+
+func toggle_sound() -> void:
+	sound_on = not sound_on
+	_save()
+
+func music(region: String) -> void:
+	if region == _region:
+		return
+	_region = region
+	_music.stop()
+	if not music_on or not THEMES.has(region):
+		return
+	if not _themes.has(region):
+		_themes[region] = compose(region)
+	_music.stream = _themes[region]
+	_music.play()
+
+func play(name: String) -> void:
+	if not sound_on:
+		return
+	if not _sfx.has(name):
+		_sfx[name] = effect(name)
+	var v := _voices[_next]
+	_next = (_next + 1) % _voices.size()
+	v.stream = _sfx[name]
+	v.play()
+
+static func _wav(samples: PackedFloat32Array, loop: bool = false) -> AudioStreamWAV:
+	var bytes := PackedByteArray()
+	bytes.resize(samples.size() * 2)
+	for i in samples.size():
+		bytes.encode_s16(i * 2, int(clampf(samples[i], -1.0, 1.0) * 32000.0))
+	var w := AudioStreamWAV.new()
+	w.format = AudioStreamWAV.FORMAT_16_BITS
+	w.mix_rate = RATE
+	w.data = bytes
+	if loop:
+		w.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		w.loop_end = samples.size()
+	return w
+
+## Adds a decaying tone, wrapping past the end so loops join cleanly.
+static func _tone(into: PackedFloat32Array, at: float, length: float, freq: float, volume: float, slide: float = 0.0) -> void:
+	var start := int(at * RATE)
+	var count := int(length * RATE)
+	var phase := 0.0
+	for i in count:
+		var t := float(i) / count
+		phase += TAU * freq * (1.0 + slide * t) / RATE
+		var env := minf(1.0, i / (0.01 * RATE)) * (1.0 - t) * (1.0 - t)
+		# A triangle wave: soft, and unmistakably old-fashioned.
+		into[(start + i) % into.size()] += asin(sin(phase)) * 0.6366 * env * volume
+
+static func _buffer(seconds: float) -> PackedFloat32Array:
+	var b := PackedFloat32Array()
+	b.resize(int(seconds * RATE))
+	return b
+
+static func effect(name: String) -> AudioStreamWAV:
+	var b := _buffer(0.9 if name in ["level", "quest"] else 0.3)
+	match name:
+		"hit":
+			_tone(b, 0.0, 0.18, 160.0, 0.9, -0.6)
+			var rng := RandomNumberGenerator.new()
+			rng.seed = 1
+			for i in int(0.05 * RATE):
+				b[i] += rng.randf_range(-0.4, 0.4) * (1.0 - i / (0.05 * RATE))
+		"miss":
+			_tone(b, 0.0, 0.14, 520.0, 0.35, -0.5)
+		"gain":
+			_tone(b, 0.0, 0.12, 660.0, 0.45)
+			_tone(b, 0.08, 0.18, 880.0, 0.45)
+		"gate":
+			_tone(b, 0.0, 0.3, 220.0, 0.6, 2.0)
+		"level":
+			for i in 4:
+				_tone(b, i * 0.12, 0.45, [523.3, 659.3, 784.0, 1046.5][i], 0.55)
+		"quest":
+			for i in 5:
+				_tone(b, i * 0.1, 0.4, [392.0, 523.3, 659.3, 523.3, 784.0][i], 0.55)
+		_:
+			_tone(b, 0.0, 0.06, 440.0, 0.3)
+	return _wav(b)
+
+## A 32-note loop: a wandering melody over a slow bass, fixed by the seed.
+static func compose(region: String) -> AudioStreamWAV:
+	var theme: Array = THEMES[region]
+	var scale: Array = theme[1]
+	var beat: float = theme[2]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = theme[3]
+	var b := _buffer(beat * 32)
+	var step := scale.size()
+	var hz := func(degree: int) -> float:
+		var note: int = theme[0] + 12 * floori(float(degree) / scale.size()) + int(scale[posmod(degree, scale.size())])
+		return 440.0 * pow(2.0, (note - 69) / 12.0)
+	for i in 32:
+		if i % 8 == 0:
+			var root: int = [0, 3, 1, 4][i / 8]
+			_tone(b, i * beat, beat * 8, hz.call(root - scale.size()), 0.45)
+			_tone(b, i * beat, beat * 8, hz.call(root + 2 - scale.size()), 0.2)
+		if rng.randf() < 0.75:
+			step = clampi(step + rng.randi_range(-2, 2), 2, scale.size() * 2)
+			_tone(b, i * beat, beat * (2.0 if rng.randf() < 0.3 else 1.2), hz.call(step), 0.35)
+	return _wav(b, true)

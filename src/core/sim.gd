@@ -7,6 +7,8 @@ const TICK := 0.6
 const LOOT_PRIVATE := 100
 const LOOT_LIFE := 300
 const DEATH_PILE_LIFE := 1500  # 15 minutes
+const PVP_COMBAT := 16  # about ten seconds
+const PVP_LEVEL_RANGE := 10
 
 var tick_count := 0
 var maps := {}
@@ -68,6 +70,9 @@ func remove_player(id: int) -> Dictionary:
 	if not players.has(id):
 		return {}
 	_cancel_trade(id, "The other player left.")
+	var leaver: PlayerState = players[id]
+	if leaver.pvp_timer > 0 and players.has(leaver.pvp_by):
+		_die(leaver, players[leaver.pvp_by])
 	var save := save_of(id)
 	for gid in ground.keys():
 		if ground[gid].death and ground[gid].owner == players[id].name:
@@ -108,6 +113,15 @@ func command(id: int, c: Dictionary) -> void:
 			_begin_interaction(p, _str(c, "kind"), _int(c, "id"), _str(c, "action"))
 		"run":
 			p.run = c.get("on") is bool and c.on
+		"stance":
+			if _str(c, "style") in PlayerState.STANCES:
+				p.stance = c.style
+		"retaliate":
+			p.retaliate = c.get("on") is bool and c.on
+		"look":
+			var part := _str(c, "part")
+			if PlayerState.LOOKS.has(part):
+				p.look[part] = posmod(_int(c, "index", 0), PlayerState.LOOKS[part].size())
 		"protect":
 			_set_protect(p, _str(c, "style"))
 		"item":
@@ -167,7 +181,8 @@ func _begin_interaction(p: PlayerState, kind: String, target: int, verb: String)
 			ok = ground.has(target) and _sees(p, ground[target])
 		"player":
 			ok = target != p.id and players.has(target) and players[target].map_id == p.map_id
-			verb = "trade"
+			if verb != "attack":
+				verb = "trade"
 	if ok:
 		_interrupt(p)
 		p.action = {"kind": kind, "id": target, "verb": verb, "wait": 0}
@@ -192,6 +207,7 @@ func _tick_player(p: PlayerState) -> void:
 	p.cooldown = maxi(p.cooldown - 1, 0)
 	p.eat_cooldown = maxi(p.eat_cooldown - 1, 0)
 	p.chat_cooldown = maxi(p.chat_cooldown - 1, 0)
+	p.pvp_timer = maxi(p.pvp_timer - 1, 0)
 	if tick_count % 20 == 0 and p.hp < p.level("vitality"):
 		p.hp += 1
 	if p.protect != "" and tick_count % 2 == 0:
@@ -287,6 +303,8 @@ func _act(p: PlayerState) -> void:
 			var other: PlayerState = players.get(a.id)
 			if other == null or other.map_id != p.map_id:
 				p.action = {}
+			elif a.verb == "attack":
+				_attack_player(p, other)
 			elif _approach(p, other.pos, 1):
 				p.action = {}
 				_request_trade(p, other)
@@ -310,33 +328,101 @@ func _roll_hit(att_level: int, accuracy: int, def_level: int, defence: int, max_
 		return 0
 	return rng.randi_range(1, maxi(1, int(round(max_hit * mult))))
 
+const SKILL_OF := {"blade": "bladecraft", "photonic": "photonics", "disciplines": "disciplines"}
+
+## Uses up ammunition and starts the cooldown; false if there is none left.
+func _swing(p: PlayerState) -> bool:
+	var ammo: String = _weapon(p).get("ammo", "")
+	if ammo != "" and p.remove_item(ammo, 1) == 0:
+		p.message("You have no %s left." % DB.item(ammo).name.to_lower())
+		p.action = {}
+		return false
+	p.cooldown = 4
+	return true
+
+func _damage(p: PlayerState, def_level: int, defence: int, def_style: String) -> int:
+	var weapon := _weapon(p)
+	var skill: String = SKILL_OF[weapon.style]
+	var max_hit := 1 + int((p.level(skill) + 7) * (int(weapon.get("power", 0)) + 8) / 64.0)
+	var accuracy := int(weapon.get("accuracy", 0)) + (8 if p.stance == "accurate" else 0)
+	return _roll_hit(p.level(skill), accuracy, def_level, defence, max_hit, triangle(weapon.style, def_style))
+
+## The stance decides whether experience goes to the weapon skill, Guard or both.
+func _combat_xp(p: PlayerState, dmg: int) -> void:
+	var skill: String = SKILL_OF[_weapon(p).style]
+	match p.stance:
+		"accurate":
+			p.gain(skill, dmg * 16)
+		"balanced":
+			p.gain(skill, dmg * 8)
+			p.gain("guard", dmg * 8)
+		"defensive":
+			p.gain("guard", dmg * 16)
+	p.gain("vitality", dmg * 5)
+
+static func _guard_level(p: PlayerState) -> int:
+	return p.level("guard") + (6 if p.stance == "defensive" else 0)
+
 func _attack_npc(p: PlayerState, n: Dictionary) -> void:
 	var weapon := _weapon(p)
-	var style: String = weapon.style
-	var reach := int(weapon.get("range", 1))
-	if not _approach(p, n.pos, reach) or p.cooldown > 0:
+	if not _approach(p, n.pos, int(weapon.get("range", 1))) or p.cooldown > 0 or not _swing(p):
 		return
-	var ammo: String = weapon.get("ammo", "")
-	if ammo != "":
-		if p.remove_item(ammo, 1) == 0:
-			p.message("You have no %s left." % DB.item(ammo).name.to_lower())
-			p.action = {}
-			return
-	p.cooldown = 4
-	var skill: String = {"blade": "bladecraft", "photonic": "photonics", "disciplines": "disciplines"}[style]
 	var def: Dictionary = DB.table("npcs")[n.type]
-	var max_hit := 1 + int((p.level(skill) + 7) * (int(weapon.get("power", 0)) + 8) / 64.0)
-	var dmg := _roll_hit(p.level(skill), int(weapon.get("accuracy", 0)), int(def.defence), 0, max_hit, triangle(style, def.style))
-	dmg = mini(dmg, n.hp)
+	var dmg := mini(_damage(p, int(def.defence), 0, def.style), n.hp)
 	n.hp -= dmg
-	_hit_event(p.map_id, n.pos, dmg, p.pos, style)
-	p.gain(skill, dmg * 16)
-	p.gain("vitality", dmg * 5)
+	_hit_event(p.map_id, n.pos, dmg, p.pos, weapon.style)
+	_combat_xp(p, dmg)
 	if n.target == 0:
 		n.target = p.id
 		n.cooldown = 2
 	if n.hp <= 0:
 		_kill_npc(p, n)
+
+# ------------------------------------------------------- player versus player
+
+func in_pvp(p: PlayerState) -> bool:
+	return maps[p.map_id].in_pvp(p.pos)
+
+## Why `p` may not attack `other`, or "" if they may.
+func pvp_refusal(p: PlayerState, other: PlayerState) -> String:
+	if not in_pvp(p) or not in_pvp(other):
+		return "You can only fight other players in the contested zone."
+	if absi(p.combat_level() - other.combat_level()) > PVP_LEVEL_RANGE:
+		return "Your combat levels are too far apart."
+	return ""
+
+func _attack_player(p: PlayerState, other: PlayerState) -> void:
+	# Approach first: the attacker may still be on the way into the zone.
+	var weapon := _weapon(p)
+	if not _approach(p, other.pos, int(weapon.get("range", 1))):
+		return
+	var why := pvp_refusal(p, other)
+	if why != "":
+		p.message(why)
+		p.action = {}
+		return
+	if p.cooldown > 0 or not _swing(p):
+		return
+	var dmg := _damage(p, _guard_level(other), other.equipment_bonus("defence"), _weapon(other).style)
+	if other.protect == weapon.style:
+		dmg = int(dmg * 0.5)
+	dmg = mini(dmg, other.hp)
+	other.hp -= dmg
+	_hit_event(p.map_id, other.pos, dmg, p.pos, weapon.style)
+	_combat_xp(p, dmg)
+	p.pvp_timer = PVP_COMBAT
+	p.pvp_by = other.id
+	other.pvp_timer = PVP_COMBAT
+	other.pvp_by = p.id
+	if trades.has(other.id):
+		_cancel_trade(other.id, "Trade interrupted by combat.")
+	if other.hp <= 0:
+		p.message("You have defeated %s." % other.name)
+		_die(other, p)
+		p.action = {}
+		p.pvp_timer = 0
+	elif other.retaliate and other.action.is_empty() and other.ui.type == "":
+		other.action = {"kind": "player", "id": p.id, "verb": "attack", "wait": 0}
 
 func _kill_npc(p: PlayerState, n: Dictionary) -> void:
 	var def: Dictionary = DB.table("npcs")[n.type]
@@ -404,7 +490,7 @@ func _tick_npc(n: Dictionary) -> void:
 		return
 	n.cooldown = 4
 	var guard_style: String = _weapon(target).style
-	var dmg := _roll_hit(int(def.attack), 0, target.level("guard"), target.equipment_bonus("defence"),
+	var dmg := _roll_hit(int(def.attack), 0, _guard_level(target), target.equipment_bonus("defence"),
 		int(def.max_hit), triangle(def.style, guard_style))
 	if target.protect == def.style:
 		dmg = int(dmg * 0.3)
@@ -413,7 +499,7 @@ func _tick_npc(n: Dictionary) -> void:
 	_hit_event(n.map, target.pos, dmg, n.pos, def.style)
 	target.gain("guard", dmg * 8)
 	# Fight back if idle.
-	if target.action.is_empty() and target.ui.type == "":
+	if target.retaliate and target.action.is_empty() and target.ui.type == "":
 		target.action = {"kind": "npc", "id": n.id, "verb": "attack", "wait": 0}
 	if target.hp <= 0:
 		_die(target)
@@ -426,7 +512,7 @@ func _npc_step(n: Dictionary, to: Vector2i) -> void:
 		n.steps.append(n.pos)
 
 ## You keep your three most valuable items; the rest wait where you fell.
-func _die(p: PlayerState) -> void:
+func _die(p: PlayerState, killer: PlayerState = null) -> void:
 	_interrupt(p)
 	var carried: Array = []
 	for slot in p.inv:
@@ -447,17 +533,22 @@ func _die(p: PlayerState) -> void:
 			p.add_item(item, 1)
 			qty -= 1
 		if qty > 0:
-			_drop(p.map_id, p.pos, item, qty, p.name, DEATH_PILE_LIFE, true)
+			if killer == null or DB.item(item).get("quest", false):
+				_drop(p.map_id, p.pos, item, qty, p.name, DEATH_PILE_LIFE, true)
+			else:
+				_drop(p.map_id, p.pos, item, qty, killer.name, LOOT_LIFE, false)
 	for n in npcs.values():
 		if n.target == p.id:
 			n.target = 0
 	p.protect = ""
+	p.pvp_timer = 0
 	p.map_id = "valorian"
 	p.pos = maps.valorian.spawn
 	p.steps = []
 	p.hp = p.level("vitality")
 	p.resonance = p.max_resonance()
-	p.message("You wake in a continuity chamber. Your dropped items wait for 15 minutes.")
+	p.message("You wake in a continuity chamber. " + ("Your dropped items wait for 15 minutes."
+		if killer == null else "The victor claims what you dropped."))
 
 func _drop(map_id: String, at: Vector2i, item: String, qty: int, owner: String, life: int, death: bool) -> void:
 	var id := _next()
@@ -793,6 +884,7 @@ func _advance(p: PlayerState, quest: String) -> void:
 		state.kills = 0
 		return
 	state.done = true
+	p.events.append({"t": "quest"})
 	p.message("Quest complete: %s!" % def.name)
 	for skill in def.reward.xp:
 		p.gain(skill, int(def.reward.xp[skill]))
@@ -902,7 +994,7 @@ func snapshot(id: int) -> Dictionary:
 		if other.map_id == p.map_id:
 			s.players.append({"id": other.id, "name": other.name, "pos": other.pos, "steps": other.steps,
 				"hp": other.hp, "max_hp": other.level("vitality"), "equip": other.equip,
-				"protect": other.protect, "level": other.combat_level()})
+				"protect": other.protect, "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
 	for n in npcs.values():
 		if n.map == p.map_id and n.alive:
 			s.npcs.append({"id": n.id, "type": n.type, "pos": n.pos, "steps": n.steps, "hp": n.hp})
@@ -927,7 +1019,8 @@ func snapshot(id: int) -> Dictionary:
 	s.you = {"id": id, "hp": p.hp, "resonance": p.resonance, "max_resonance": p.max_resonance(),
 		"run": p.run, "energy": p.energy, "protect": p.protect, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
-		"level": p.combat_level(), "ui": ui}
+		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
+		"look": p.look.duplicate(), "pvp": in_pvp(p)}
 	s.events = p.events.duplicate()
 	return s
 

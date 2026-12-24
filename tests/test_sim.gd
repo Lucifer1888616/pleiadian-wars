@@ -57,7 +57,7 @@ func fight(sim: Sim, p: PlayerState, type: String) -> bool:
 		return not sim.npcs[id].alive)
 
 func _init() -> void:
-	for path in ["core/sim", "net/game_server", "net/remote_session", "net/local_session", "client/client", "client/hud", "client/menu", "client/world_view", "client/models"]:
+	for path in ["core/sim", "net/game_server", "net/remote_session", "net/local_session", "client/client", "client/hud", "client/menu", "client/world_view", "client/models", "client/audio", "client/minimap"]:
 		check(load("res://src/%s.gd" % path).can_instantiate(), "compiles: " + path)
 	_data()
 	_maps()
@@ -65,6 +65,9 @@ func _init() -> void:
 	_death()
 	_trade()
 	_hostile()
+	_pvp()
+	_new_content()
+	_extras()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
 
@@ -334,8 +337,8 @@ func _hostile() -> void:
 	var junk := [null, -1, 99999999, 1e30, NAN, "x", "", [], {}, [1, 2], true, Vector2.ZERO]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 99
-	var types := ["walk", "interact", "run", "protect", "item", "swap", "unequip", "dialogue", "bank", "shop", "craft", "trade", "chat", "close", "nonsense"]
-	var keys := ["x", "y", "kind", "id", "action", "on", "style", "slot", "a", "b", "choice", "op", "qty", "item", "index", "stage", "text"]
+	var types := ["walk", "interact", "run", "protect", "item", "swap", "unequip", "dialogue", "bank", "shop", "craft", "trade", "chat", "close", "stance", "retaliate", "look", "nonsense"]
+	var keys := ["x", "y", "kind", "id", "action", "on", "style", "slot", "a", "b", "choice", "op", "qty", "item", "index", "stage", "text", "part"]
 	for i in 6000:
 		var c := {"t": types[rng.randi() % types.size()]}
 		for key in keys:
@@ -351,3 +354,102 @@ func _hostile() -> void:
 	check(p.count("stellar_mark") <= before.inv.reduce(func(acc, s): return acc + (s[1] if s != null and s[0] == "stellar_mark" else 0), 0), "no free money")
 	sim.snapshot(1)
 	check(true, "survived fuzzing")
+
+func _pvp() -> void:
+	var sim := Sim.new(11)
+	var a := sim.add_player(1, "Alpha")
+	var b := sim.add_player(2, "Bravo")
+	for p in [a, b]:
+		p.map_id = "orion"
+		p.pos = Vector2i(10, 22)
+		p.retaliate = false
+	b.pos = Vector2i(11, 22)
+	var attack := {"t": "interact", "kind": "player", "id": 2, "action": "attack"}
+	sim.command(1, attack)
+	run(sim, 20)
+	check(b.hp == b.level("vitality") and not sim.in_pvp(a), "no attacks in the safe district")
+	a.pos = Vector2i(40, 22)
+	b.pos = Vector2i(41, 22)
+	b.xp.vitality = Skills.xp_for_level(70)
+	b.xp.guard = Skills.xp_for_level(70)
+	b.xp.bladecraft = Skills.xp_for_level(70)
+	b.hp = 70
+	sim.command(1, attack)
+	run(sim, 20)
+	check(b.hp == 70, "level range protects")
+	for s in ["vitality", "guard", "bladecraft"]:
+		b.xp[s] = a.xp[s]
+	b.hp = 10
+	b.inv.fill(null)
+	b.equip = {}
+	b.add_item("guardian_blade", 1)
+	b.add_item("legion_plate", 1)
+	b.add_item("plasma_blade", 1)
+	b.add_item("stellar_mark", 777)
+	sim.command(1, attack)
+	var dead := run(sim, 600, func():
+		a.pos = Vector2i(40, 22) if b.map_id == "orion" else a.pos
+		if a.action.is_empty() and b.map_id == "orion":
+			sim.command(1, attack)
+		return b.map_id == "valorian")
+	check(dead, "a player can be defeated")
+	var loot: Array = sim.ground.values().filter(func(g): return g.owner == "Alpha" and g.item == "stellar_mark")
+	check(loot.size() == 1 and loot[0].qty == 777, "the winner gets the drop")
+	check(b.count("guardian_blade") == 1 and b.count("legion_plate") == 1, "loser keeps three")
+
+	# Logging out mid-fight counts as a defeat.
+	b.map_id = "orion"
+	a.pos = Vector2i(40, 22)
+	b.pos = Vector2i(41, 22)
+	b.hp = 10
+	b.add_item("stellar_mark", 50)
+	b.pvp_timer = 0
+	sim.command(1, attack)
+	check(run(sim, 10, func(): return b.pvp_timer > 0), "fight under way")
+	var save := sim.remove_player(2)
+	check(save.map == "valorian", "combat logging is a defeat")
+
+func _new_content() -> void:
+	var sim := Sim.new(12)
+	var p := sim.add_player(1, "Courier")
+	p.pos = Vector2i(23, 7)
+	use(sim, p, "gate_orion")
+	run(sim, 40)
+	check(p.map_id == "valorian", "Orion gate needs the first quest")
+	p.quests.broken_vessel = {"stage": 1, "kills": 3, "done": true}
+	use(sim, p, "gate_orion")
+	check(run(sim, 80, func(): return p.map_id == "orion"), "travels to Orion")
+	talk(sim, p, "rhex", ["What is", "Consider"])
+	for i in 3:
+		check(fight(sim, p, "void_jackal"), "jackal %d defeated" % i)
+	talk(sim, p, "rhex", ["On my way"])
+	p.inv.fill(null)
+	p.add_item("scrap", 5)
+	talk(sim, p, "nyra", ["Take them"])
+	talk(sim, p, "rhex", ["I won't"])
+	check(p.quests.broken_star.done and p.count("pulse_rifle") == 1 and p.count("scrap") == 0, "Broken Star quest complete")
+
+func _extras() -> void:
+	var sim := Sim.new(13)
+	var p := sim.add_player(1, "Stylist")
+	sim.command(1, {"t": "look", "part": "hair", "index": 3})
+	sim.command(1, {"t": "look", "part": "tunic", "index": -1})
+	sim.command(1, {"t": "stance", "style": "defensive"})
+	sim.command(1, {"t": "stance", "style": "reckless"})
+	sim.command(1, {"t": "retaliate", "on": false})
+	check(p.look.hair == 3 and p.look.tunic == PlayerState.LOOKS.tunic.size() - 1, "appearance")
+	var save: Dictionary = JSON.parse_string(JSON.stringify(sim.remove_player(1)))
+	var q := sim.add_player(2, "Stylist", save)
+	check(q.look == p.look and q.stance == "defensive" and not q.retaliate, "settings saved")
+	var blade := q.xp.bladecraft as int
+	q.pos = Vector2i(24, 36)
+	check(fight(sim, q, "training_drone") and q.xp.bladecraft == blade and q.xp.guard > 0, "defensive stance trains Guard")
+	var server := GameServer.new()
+	for i in GameServer.LOGINS_PER_MINUTE:
+		check(server.allow_attempt("10.0.0.1", 1000 + i), "login %d allowed" % i)
+	check(not server.allow_attempt("10.0.0.1", 2000), "login flood blocked")
+	check(server.allow_attempt("10.0.0.2", 2000) and server.allow_attempt("10.0.0.1", 70000), "others and later attempts allowed")
+	server.free()
+	for region in GameAudio.THEMES:
+		check(DB.table("maps").has(region) and GameAudio.compose(region).data.size() > 100000, "theme for " + region)
+	check(GameAudio.THEMES.size() == DB.table("maps").size(), "every region has music")

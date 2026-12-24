@@ -5,6 +5,7 @@ extends Node
 const LOGIN_TIMEOUT := 10.0
 const COMMANDS_PER_TICK := 12
 const HASH_ROUNDS := 20000
+const LOGINS_PER_MINUTE := 10  # per address; each one costs a password hash
 
 var net: Net
 var sim := Sim.new()
@@ -13,6 +14,7 @@ var max_players := 64
 var save_dir := "user://server"
 var sessions := {}  # peer id -> {name, key, account, budget, age}
 var _clock := 0.0
+var _attempts := {}  # address -> [timestamps in ms]
 
 func start() -> Error:
 	var peer := ENetMultiplayerPeer.new()
@@ -57,6 +59,18 @@ func _account_path(key: String) -> String:
 	# Prefixed so names such as "con" or "nul" stay ordinary files everywhere.
 	return "%s/accounts/p_%s.json" % [save_dir, key.replace(" ", "-")]
 
+func allow_attempt(address: String, now: int) -> bool:
+	for key in _attempts.keys():
+		_attempts[key] = _attempts[key].filter(func(t): return now - t < 60000)
+		if _attempts[key].is_empty():
+			_attempts.erase(key)
+	var recent: Array = _attempts.get(address, [])
+	if recent.size() >= LOGINS_PER_MINUTE:
+		return false
+	recent.append(now)
+	_attempts[address] = recent
+	return true
+
 ## Creates the account on first use. One attempt per connection.
 func login(id: int, protocol: Variant, player_name: Variant, password: Variant) -> void:
 	if not sessions.has(id) or sessions[id].tried:
@@ -68,6 +82,9 @@ func login(id: int, protocol: Variant, player_name: Variant, password: Variant) 
 		return _refuse(id, "Names are 2-12 letters, digits, spaces or underscores.")
 	if password.length() < 4 or password.length() > 64:
 		return _refuse(id, "Passwords are 4-64 characters.")
+	var link: ENetPacketPeer = multiplayer.multiplayer_peer.get_peer(id)
+	if not allow_attempt(link.get_remote_address(), Time.get_ticks_msec()):
+		return _refuse(id, "Too many login attempts. Wait a minute.")
 	var key: String = player_name.to_lower()
 	for other in sessions.values():
 		if other.get("key", "") == key:

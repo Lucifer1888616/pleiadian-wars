@@ -237,5 +237,71 @@
   "wander": 0,
   "level": 0,
   "hp": 1
+ },
+ "void_jackal": {
+  "name": "Void Jackal",
+  "look": "pleiadian",
+  "level": 12,
+  "hp": 24,
+  "attack": 12,
+  "defence": 10,
+  "max_hit": 3,
+  "style": "photonic",
+  "drops": [
+   {
+    "item": "stellar_mark",
+    "chance": 1,
+    "min": 20,
+    "max": 80
+   },
+   {
+    "item": "energy_cell",
+    "chance": 0.5,
+    "min": 6,
+    "max": 18
+   },
+   {
+    "item": "scrap",
+    "chance": 0.6,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#8d7fa8",
+   "cloth": "#2b2340",
+   "hair": "#d04a8a"
+  }
+ },
+ "rhex": {
+  "name": "Rhex Talon",
+  "look": "pleiadian",
+  "hostile": false,
+  "colors": {
+   "skin": "#d9ab8c",
+   "cloth": "#6b4a32",
+   "hair": "#2e2a30"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "nyra": {
+  "name": "Nyra Kestrel",
+  "look": "pleiadian",
+  "hostile": false,
+  "colors": {
+   "skin": "#cfd8ee",
+   "cloth": "#2f6f7f",
+   "hair": "#8fb8ff"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
  }
 }

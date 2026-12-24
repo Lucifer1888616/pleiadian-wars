@@ -7,6 +7,7 @@ var session: Node
 var menu: MainMenu
 var view: WorldView
 var hud: Hud
+var audio: GameAudio
 var camera: Camera3D
 var yaw := 0.0
 var pitch := 52.0
@@ -17,6 +18,8 @@ var _dragging := false
 
 func _ready() -> void:
 	get_tree().auto_accept_quit = false
+	audio = GameAudio.new()
+	add_child(audio)
 	_show_menu()
 	# Command-line shortcuts, handy for testing:
 	#   -- --offline            start or continue a single-player game
@@ -41,6 +44,7 @@ func _show_menu(message: String = "") -> void:
 	view = null
 	hud = null
 	camera = null
+	audio.music("")
 	menu = MainMenu.new()
 	add_child(menu)
 	menu.setup(Store.read("user://client.json"))
@@ -56,6 +60,7 @@ func _build_game() -> void:
 	hud = Hud.new()
 	hud.view = view
 	hud.camera = camera
+	hud.audio = audio
 	add_child(hud)
 	hud.command.connect(func(cmd): session.send(cmd))
 	hud.quit_to_menu.connect(func(): _show_menu.call_deferred())
@@ -91,6 +96,20 @@ func _on_snapshot(s: Dictionary) -> void:
 	view.apply(s)
 	if old_map != s.map:
 		_snap_camera = true
+		audio.music(s.map)
+		if old_map != "":
+			audio.play("gate")
+	for event in s.events:
+		match event.t:
+			"hit":
+				audio.play("hit" if event.dmg > 0 else "miss")
+			"level":
+				audio.play("level")
+			"quest":
+				audio.play("quest")
+			"xp":
+				if event.skill not in ["bladecraft", "photonics", "disciplines", "guard", "vitality", "navigation"]:
+					audio.play("gain")
 	hud.apply(s)
 
 func _process(delta: float) -> void:
@@ -143,7 +162,12 @@ func _pick(mouse: Vector2) -> Array:
 			continue
 		var id: int = m.data.id
 		if key.begins_with("p"):
-			found.append([d, "Trade with %s" % m.data.name, send.call({"t": "interact", "kind": "player", "id": id})])
+			var trade: Callable = send.call({"t": "interact", "kind": "player", "id": id})
+			if m.data.pvp and hud.snapshot.you.pvp:
+				found.append([d, "Attack %s (level %d)" % [m.data.name, m.data.level], send.call({"t": "interact", "kind": "player", "id": id, "action": "attack"})])
+				found.append([d + 0.1, "Trade with %s" % m.data.name, trade])
+			else:
+				found.append([d, "Trade with %s" % m.data.name, trade])
 		else:
 			var def: Dictionary = DB.table("npcs")[m.data.type]
 			var verb := "attack" if def.hostile else "talk"

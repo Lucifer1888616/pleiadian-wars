@@ -11,6 +11,7 @@ const DARK := Color("#2b251d")
 const GOLD := Color("#ffd35a")
 
 var minimap: Minimap
+var audio: GameAudio
 var snapshot := {}
 var view: WorldView
 var camera: Camera3D
@@ -30,6 +31,8 @@ var _tab_stamp := ""
 var _ui_stamp := ""
 var _hits: Array = []
 var _says: Array = []
+var _drops: Array = []  # floating experience gains
+var _banner := {"text": "", "life": 0.0}
 
 static func style(color: Color, border: Color = Color("#8a7759"), width: int = 2) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
@@ -77,7 +80,7 @@ func _ready() -> void:
 	var tabs := GridContainer.new()
 	tabs.columns = 3
 	col.add_child(tabs)
-	for entry in [["inventory", "Items"], ["equipment", "Worn"], ["skills", "Skills"], ["quests", "Quests"], ["shields", "Shields"]]:
+	for entry in [["inventory", "Items"], ["equipment", "Worn"], ["skills", "Skills"], ["quests", "Quests"], ["combat", "Combat"], ["sound", "Audio"]]:
 		var key: String = entry[0]
 		var b := _button(entry[1], func():
 			tab = key
@@ -199,6 +202,10 @@ func apply(s: Dictionary) -> void:
 			"chat":
 				log_line("%s: %s" % [event.from, event.text], Color("#7fd8ff"))
 				_says.append({"name": event.from, "text": event.text, "life": 4.0})
+			"xp":
+				_add_drop(event.skill, event.amount)
+			"level":
+				_banner = {"text": "Level up!  %s %d" % [Skills.title(event.skill), event.level], "life": 3.0}
 			"hit":
 				_hits.append({"tile": Vector2i(event.x, event.y), "dmg": event.dmg, "life": 0.9})
 	minimap.view = view
@@ -207,6 +214,13 @@ func apply(s: Dictionary) -> void:
 	minimap.queue_redraw()
 	_refresh_tab()
 	_refresh_windows()
+
+func _add_drop(skill: String, amount: int) -> void:
+	for drop in _drops:
+		if drop.skill == skill and drop.life > 1.3:
+			drop.amount += amount
+			return
+	_drops.append({"skill": skill, "amount": amount, "life": 1.6})
 
 func _inventory_entries(slot: int, item: String) -> Array:
 	var def := DB.item(item)
@@ -240,8 +254,9 @@ func _refresh_tab() -> void:
 	if snapshot.is_empty():
 		return
 	var you: Dictionary = snapshot.you
-	var data = {"inventory": [you.inv, you.ui.type], "equipment": you.equip, "skills": you.xp,
-		"quests": you.quests, "shields": [you.protect, you.xp.contemplation]}[tab]
+	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
+		"quests": you.quests, "combat": [you.protect, you.stance, you.retaliate],
+		"sound": [audio.music_on, audio.sound_on]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
 		return
@@ -281,6 +296,11 @@ func _refresh_tab() -> void:
 					for key in bonus:
 						bonus[key] += int(DB.item(item).get(key, 0))
 			_tab_box.add_child(_label("Accuracy +%d   Power +%d\nDefence +%d\nClick an item to remove it." % [bonus.accuracy, bonus.power, bonus.defence]))
+			_tab_box.add_child(_label("Appearance", GOLD))
+			for part in PlayerState.LOOKS:
+				var key: String = part
+				var next: int = (you.look[key] + 1) % PlayerState.LOOKS[key].size()
+				_tab_box.add_child(_button("Change %s" % key, func(): command.emit({"t": "look", "part": key, "index": next})))
 		"skills":
 			var total := 0
 			for skill in Skills.NAMES:
@@ -310,7 +330,18 @@ func _refresh_tab() -> void:
 							text += " (%d/%d)" % [state.kills, stage.kill.count]
 				_tab_box.add_child(_label(q.name, color, 200))
 				_tab_box.add_child(_label(text, Color("#d8ccae"), 200))
-		"shields":
+		"sound":
+			_tab_box.add_child(_button("Music: %s" % ("on" if audio.music_on else "off"), func(): audio.toggle_music()))
+			_tab_box.add_child(_button("Sounds: %s" % ("on" if audio.sound_on else "off"), func(): audio.toggle_sound()))
+		"combat":
+			_tab_box.add_child(_label("Stance", GOLD))
+			for entry in [["accurate", "Accurate: weapon xp"], ["balanced", "Balanced: both"], ["defensive", "Defensive: Guard xp"]]:
+				var key: String = entry[0]
+				_tab_box.add_child(_button("%s%s" % ["> " if you.stance == key else "", entry[1]],
+					func(): command.emit({"t": "stance", "style": key})))
+			_tab_box.add_child(_button("Auto-retaliate: %s" % ("on" if you.retaliate else "off"),
+				func(): command.emit({"t": "retaliate", "on": not snapshot.you.retaliate})))
+			_tab_box.add_child(_label("Wards", GOLD))
 			for entry in [["blade", "Blade ward", 1], ["photonic", "Photonic ward", 5], ["disciplines", "Discipline ward", 10]]:
 				var key: String = entry[0]
 				var b := _button("%s%s (lv %d)" % ["> " if you.protect == key else "", entry[1], entry[2]],
@@ -440,7 +471,8 @@ func _place_window() -> void:
 # ----------------------------------------------------------------- overhead
 
 func _process(delta: float) -> void:
-	for list in [_hits, _says]:
+	_banner.life -= delta
+	for list in [_hits, _says, _drops]:
 		for i in range(list.size() - 1, -1, -1):
 			list[i].life -= delta
 			if list[i].life <= 0.0:
@@ -487,6 +519,13 @@ func _draw() -> void:
 			var bar := Rect2(at + Vector2(-20, 3), Vector2(40, 5))
 			draw_rect(bar, Color("#d02020"))
 			draw_rect(Rect2(bar.position, Vector2(40.0 * d.hp / max_hp, 5)), Color("#20c030"))
+	var mid := (size.x - PANEL_W) / 2.0
+	for drop in _drops:
+		_text(Vector2(size.x - PANEL_W - 80, 60 + drop.life * 60), "+%d %s" % [drop.amount, Skills.title(drop.skill)], Color.WHITE, 13)
+	if _banner.life > 0.0:
+		_text(Vector2(mid, 90), _banner.text, GOLD, 24)
+	if snapshot.you.pvp:
+		_text(Vector2(mid, 24), "CONTESTED ZONE: other players may attack you", Color("#ff5060"), 15)
 	for hit in _hits:
 		var at := _screen(WorldView.world_pos(hit.tile) + Vector3(0, 0.9, 0))
 		draw_circle(at, 11, Color("#b01818") if hit.dmg > 0 else Color("#2455c8"))

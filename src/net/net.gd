@@ -7,7 +7,7 @@ signal login_result(ok: bool, message: String)
 signal snapshot_received(snapshot: Dictionary)
 
 const DEFAULT_PORT := 7777
-const PROTOCOL := 1
+const PROTOCOL := 2
 
 var server: GameServer = null
 

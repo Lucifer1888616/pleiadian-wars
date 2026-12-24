@@ -467,5 +467,204 @@
     ]
    }
   }
+ },
+ "rhex": {
+  "entry": [
+   {
+    "if": {
+     "quest": "broken_star",
+     "stage": "new"
+    },
+    "node": "offer"
+   },
+   {
+    "if": {
+     "quest": "broken_star",
+     "stage": 0,
+     "ready": false
+    },
+    "node": "jackals"
+   },
+   {
+    "if": {
+     "quest": "broken_star",
+     "stage": 0
+    },
+    "node": "cleared"
+   },
+   {
+    "if": {
+     "quest": "broken_star",
+     "stage": 1
+    },
+    "node": "parts"
+   },
+   {
+    "if": {
+     "quest": "broken_star",
+     "stage": 2
+    },
+    "node": "done"
+   },
+   {
+    "node": "after"
+   }
+  ],
+  "nodes": {
+   "offer": {
+    "text": "Passage costs money, and you look like a person who has a cause instead. Want to work it off?",
+    "options": [
+     {
+      "text": "What is the work?",
+      "goto": "work"
+     },
+     {
+      "text": "Not today."
+     }
+    ]
+   },
+   "work": {
+    "text": "Void Jackals hold the south docks. Three fewer and my ship can breathe.",
+    "options": [
+     {
+      "text": "Consider it done.",
+      "do": [
+       [
+        "start_quest",
+        "broken_star"
+       ]
+      ]
+     },
+     {
+      "text": "I'll think about it."
+     }
+    ]
+   },
+   "jackals": {
+    "text": "Still Jackals on my docks. South of here. They shoot back.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "cleared": {
+    "text": "Quiet at last. Now my ship: Nyra has a list. Go and be useful to her.",
+    "options": [
+     {
+      "text": "On my way.",
+      "do": [
+       [
+        "advance",
+        "broken_star"
+       ]
+      ]
+     }
+    ]
+   },
+   "parts": {
+    "text": "Ask Nyra. She knows what is broken. I only know what it costs.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "done": {
+    "text": "She says the drive holds. A cause and a pair of hands. Here, a rifle that was not strictly mine.",
+    "options": [
+     {
+      "text": "I won't ask.",
+      "do": [
+       [
+        "advance",
+        "broken_star"
+       ]
+      ]
+     }
+    ]
+   },
+   "after": {
+    "text": "East of the red markers, nobody keeps the law. Good salvage. Bad neighbours.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "nyra": {
+  "entry": [
+   {
+    "if": {
+     "quest": "broken_star",
+     "stage": 1,
+     "has": {
+      "scrap": 5
+     }
+    },
+    "node": "deliver"
+   },
+   {
+    "if": {
+     "quest": "broken_star",
+     "stage": 1
+    },
+    "node": "need"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "The red markers to the east are the edge of the law. Beyond them other travellers may attack you, and keep what you drop.",
+    "options": [
+     {
+      "text": "What is out there?",
+      "goto": "out"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "out": {
+    "text": "Aetherite. The best blades in the known cosmos start in those veins.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "need": {
+    "text": "Five pieces of scrap. The wrecks by the docks are full of it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "deliver": {
+    "text": "That will do it. Ugly, but it will hold pressure.",
+    "options": [
+     {
+      "text": "Take them.",
+      "do": [
+       [
+        "take",
+        "scrap",
+        5
+       ],
+       [
+        "advance",
+        "broken_star"
+       ]
+      ]
+     }
+    ]
+   }
+  }
  }
 }

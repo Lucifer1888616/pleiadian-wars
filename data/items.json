@@ -307,5 +307,24 @@
   "icon": "ore",
   "color": "#d8d0b0",
   "value": 22
+ },
+ "aetherite": {
+  "name": "Aetherite",
+  "icon": "shard",
+  "color": "#ff7ad9",
+  "value": 220
+ },
+ "aether_blade": {
+  "name": "Aetherite blade",
+  "icon": "blade",
+  "color": "#ff7ad9",
+  "value": 2600,
+  "slot": "weapon",
+  "style": "blade",
+  "power": 30,
+  "accuracy": 36,
+  "req": {
+   "bladecraft": 40
+  }
  }
 }

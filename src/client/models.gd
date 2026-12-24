@@ -98,9 +98,10 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}) 
 	var hair := Color(colors.get("hair", "#e8e4d0"))
 	var chest := cloth
 	var legs := cloth.darkened(0.25)
-	if equip.has("body"):
+	# The cadet uniform takes the wearer's chosen colour; armour keeps its own.
+	if equip.has("body") and equip.body != "cadet_tunic":
 		chest = Color(DB.item(equip.body).color)
-	if equip.has("legs"):
+	if equip.has("legs") and equip.legs != "cadet_greaves":
 		legs = Color(DB.item(equip.legs).color)
 	if look == "drone":
 		_limb(root, Vector3(0, 0.9, 0), "body", func(b: Builder):
