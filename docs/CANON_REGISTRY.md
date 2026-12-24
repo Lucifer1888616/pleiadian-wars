@@ -61,6 +61,11 @@ the war camp's cages, the six standing Faces (named for the six principles in th
 books), the *Ledger of Extraction*, the siege of Ironvale and the splinter of the
 Cube.
 
+Added with *The Prophet's Road*, also new canon and open to change: Reed's life as
+a copyist, Hathra, Orrin, the standing stone, his three visions, the flood that
+did not come, and how he first met Jacob, Sean and Ysolde. His brief asks that
+he not be infallible, so his first reading of a vision can simply be wrong.
+
 ## Sources still not available
 
 The Monad–Logos Framework (Volumes I–IV), *Anātmanic Divine Regression*, *The

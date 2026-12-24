@@ -4733,6 +4733,22 @@
   "devotion_bonus": 2,
   "req": {}
  },
+ "discernment_staff": {
+  "name": "Staff of discernment",
+  "icon": "staff",
+  "color": "#d8b13c",
+  "value": 0,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "quarterstaff",
+  "power": 14,
+  "accuracy": 18,
+  "speed": 4,
+  "damage": "crush",
+  "two_handed": true,
+  "req": {},
+  "quest": true
+ },
  "emerald_seal": {
   "name": "Emerald royal seal",
   "icon": "scroll",

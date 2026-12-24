@@ -13,7 +13,7 @@ godot --headless --path . -s res://tools/playtest.gd -- 1
 ```
 
 A scripted newcomer plays all twenty-six quests from a fresh character; the number is
-the random seed. Set `DEATHS=1` to list where it died. Run it on several seeds
+the random seed. Add `reed` to play *The Prophet's Road* instead. Set `DEATHS=1` to list where it died. Run it on several seeds
 after any balance change.
 
 ## Checked by hand or by script, not by the test suite

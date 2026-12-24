@@ -39,7 +39,8 @@
    "rep": {
     "free_merchants": 40
    }
-  }
+  },
+  "campaign": "main"
  },
  "broken_shrine": {
   "name": "The Broken Shrine",
@@ -73,7 +74,8 @@
    "rep": {
     "covenant": 50
    }
-  }
+  },
+  "campaign": "main"
  },
  "seven_armed": {
   "name": "The Seven-Armed Goddess",
@@ -114,7 +116,8 @@
    "rep": {
     "covenant": 50
    }
-  }
+  },
+  "campaign": "main"
  },
  "summons": {
   "name": "The Prophet's Summons",
@@ -149,7 +152,8 @@
    "rep": {
     "covenant": 60
    }
-  }
+  },
+  "campaign": "main"
  },
  "journey": {
   "name": "Journey to the Emerald Sanctuary",
@@ -178,7 +182,8 @@
    "rep": {
     "covenant": 60
    }
-  }
+  },
+  "campaign": "main"
  },
  "emerald_king": {
   "name": "Audience with the Emerald King",
@@ -220,7 +225,8 @@
    "rep": {
     "emerald_crown": 120
    }
-  }
+  },
+  "campaign": "main"
  },
  "sapphire_throne": {
   "name": "The Sapphire Throne",
@@ -261,7 +267,8 @@
    "rep": {
     "sapphire_crown": 120
    }
-  }
+  },
+  "campaign": "main"
  },
  "covenant": {
   "name": "The Royal Covenant",
@@ -297,7 +304,8 @@
     "emerald_crown": 40,
     "sapphire_crown": 40
    }
-  }
+  },
+  "campaign": "main"
  },
  "beneath_abbey": {
   "name": "Beneath the Ruined Abbey",
@@ -331,7 +339,8 @@
    "rep": {
     "covenant": 200
    }
-  }
+  },
+  "campaign": "main"
  },
  "pilgrimage": {
   "name": "The Pilgrimage of Seven Arms",
@@ -370,7 +379,8 @@
    "rep": {
     "covenant": 100
    }
-  }
+  },
+  "campaign": "main"
  },
  "unsayable": {
   "name": "What Cannot Be Said",
@@ -438,7 +448,8 @@
    "items": {
     "seven_amulet": 1
    }
-  }
+  },
+  "campaign": "main"
  },
  "gods_born": {
   "name": "The Gods Who Were Born",
@@ -501,7 +512,8 @@
    "items": {
     "copper_coin": 800
    }
-  }
+  },
+  "campaign": "main"
  },
  "watch_oath": {
   "name": "The Oath of the Watch",
@@ -568,7 +580,8 @@
    "items": {
     "emerald_knight_head": 1
    }
-  }
+  },
+  "campaign": "main"
  },
  "prison": {
   "name": "A Prison Without Walls",
@@ -627,7 +640,8 @@
    "rep": {
     "covenant": 80
    }
-  }
+  },
+  "campaign": "main"
  },
  "arm_wisdom": {
   "name": "The Arm of Wisdom: The Lamp",
@@ -688,7 +702,8 @@
    "rep": {
     "covenant": 60
    }
-  }
+  },
+  "campaign": "main"
  },
  "arm_sovereignty": {
   "name": "The Arm of Sovereignty: The Mantle",
@@ -732,7 +747,8 @@
    "rep": {
     "covenant": 60
    }
-  }
+  },
+  "campaign": "main"
  },
  "arm_compassion": {
   "name": "The Arm of Compassion: The Open Hand",
@@ -787,7 +803,8 @@
    "rep": {
     "covenant": 60
    }
-  }
+  },
+  "campaign": "main"
  },
  "arm_discernment": {
   "name": "The Arm of Discernment: The Circlet",
@@ -847,7 +864,8 @@
    "rep": {
     "covenant": 60
    }
-  }
+  },
+  "campaign": "main"
  },
  "arm_courage": {
   "name": "The Arm of Courage: The Shield",
@@ -890,7 +908,8 @@
    "rep": {
     "covenant": 60
    }
-  }
+  },
+  "campaign": "main"
  },
  "arm_regeneration": {
   "name": "The Arm of Regeneration: The Steps",
@@ -935,7 +954,8 @@
    "rep": {
     "covenant": 60
    }
-  }
+  },
+  "campaign": "main"
  },
  "arm_liberation": {
   "name": "The Arm of Liberation: The Ring",
@@ -999,7 +1019,8 @@
    "rep": {
     "covenant": 60
    }
-  }
+  },
+  "campaign": "main"
  },
  "black_banner": {
   "name": "The Black Banner",
@@ -1049,7 +1070,8 @@
     "emerald_crown": 100,
     "open_current": 60
    }
-  }
+  },
+  "campaign": "main"
  },
  "captives": {
   "name": "The Amphibinoid Prisoner",
@@ -1121,7 +1143,8 @@
    "rep": {
     "open_current": 120
    }
-  }
+  },
+  "campaign": "main"
  },
  "six_faces": {
   "name": "The Six Faces of Dominion",
@@ -1158,7 +1181,8 @@
    "rep": {
     "covenant": 150
    }
-  }
+  },
+  "campaign": "main"
  },
  "ironvale": {
   "name": "The Siege of Ironvale",
@@ -1211,7 +1235,8 @@
    "rep": {
     "emerald_crown": 150
    }
-  }
+  },
+  "campaign": "main"
  },
  "high_priest": {
   "name": "The Obsidian High Priest",
@@ -1281,6 +1306,412 @@
    "rep": {
     "covenant": 200
    }
-  }
+  },
+  "campaign": "main"
+ },
+ "r_doubt": {
+  "name": "The Scribe's Doubt",
+  "giver": "old_hathra",
+  "requires": "",
+  "offer": "You copy her hymns well, Moshe, and believe none of them. No, do not apologise. Bring me rivermint for my chest, and then go and be bored at the standing stone.",
+  "accept": "I'll go.",
+  "stages": [
+   {
+    "journal": "Bring Hathra 3 rivermint from the patches east of the hermitage.",
+    "bring": {
+     "river_herb": 3
+    },
+    "to": "old_hathra",
+    "working": "East of the path. The one that smells of itself.",
+    "done": "Good. Now the stone, up the track. Expect nothing. That is not the same as expecting there is nothing.",
+    "reply": "Very well."
+   },
+   {
+    "journal": "Sit at the standing stone north of the hermitage.",
+    "visit": [
+     "seer_stone"
+    ],
+    "to": "old_hathra",
+    "working": "Up the track. Sit.",
+    "done": "You have the look. Do not tell me yet what it meant. Tell me what you saw.",
+    "reply": "Listen.",
+    "vision": "vision_first"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 900,
+    "devotion": 900
+   },
+   "items": {
+    "copper_coin": 40
+   }
+  },
+  "campaign": "reed"
+ },
+ "r_interpret": {
+  "name": "What Was Seen",
+  "giver": "old_hathra",
+  "requires": "r_doubt",
+  "offer": "Water, you say, rising. Faces at windows. Something tall and green who did not stop it. Well. Before you tell the village, decide what you think it was.",
+  "accept": "Let me think.",
+  "stages": [
+   {
+    "journal": "Tell Hathra what you take the vision to mean.",
+    "to": "old_hathra",
+    "done": "What was it?",
+    "working": "What was it?",
+    "choices": [
+     {
+      "reply": "A flood is coming to Greenriver.",
+      "value": "flood",
+      "answer": "Then warn them, and be ready to be wrong out loud.",
+      "rep": {}
+     },
+     {
+      "reply": "Something is coming that we will have to meet.",
+      "value": "coming",
+      "answer": "Vaguer, and safer for you. Would it move anyone to act? Go and see.",
+      "rep": {}
+     },
+     {
+      "reply": "I do not know what it was.",
+      "value": "unknown",
+      "answer": "Best thing you have said this year. Now go and say it to a miller with a family.",
+      "rep": {}
+     }
+    ]
+   },
+   {
+    "journal": "Go down to Greenriver and tell Orrin the miller.",
+    "to": "miller_orrin",
+    "done": "Water, is it. Well, I'm moving the grain up the hill. If you're wrong you can carry it down.",
+    "reply": "Agreed.",
+    "working": "Water, is it. Well, I'm moving the grain up the hill. If you're wrong you can carry it down.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "discernment": 1200,
+    "navigation": 300
+   },
+   "items": {
+    "bread": 3
+   }
+  },
+  "campaign": "reed"
+ },
+ "r_flood": {
+  "name": "The Flood That Did Not Come",
+  "giver": "miller_orrin",
+  "requires": "r_interpret",
+  "offer": "No rain in nine days. And while we hauled sacks, the goblins came over the river to an empty mill. Help me drive them off, prophet.",
+  "accept": "I'll help.",
+  "stages": [
+   {
+    "journal": "Drive off 4 goblins across the river.",
+    "kill": {
+     "npc": "goblin",
+     "count": 4
+    },
+    "to": "miller_orrin",
+    "working": "Over the bridge road, to the south-east.",
+    "done": "That's them gone. Now. The river is where it always was. What do you say?",
+    "reply": "This.",
+    "vision": "vision_flood"
+   },
+   {
+    "journal": "Answer Orrin.",
+    "to": "miller_orrin",
+    "done": "Well?",
+    "working": "Well?",
+    "choices": [
+     {
+      "reply": "I was wrong. I will carry your grain down.",
+      "value": "admit",
+      "answer": "You will, too? ...All right. Come again if you see something. I'll listen, and I'll check.",
+      "rep": {
+       "free_merchants": 80
+      }
+     },
+     {
+      "reply": "It meant something else: the goblins were the flood.",
+      "value": "reinterpret",
+      "answer": "Convenient flood. Folk will like the sound of that. I'm not sure I do.",
+      "rep": {}
+     },
+     {
+      "reply": "Say nothing, and carry the grain.",
+      "value": "silent",
+      "answer": "He watches you for a long while, then hands you the second sack.",
+      "rep": {
+       "free_merchants": 40
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "strength": 1500,
+    "attack": 1500,
+    "vitality": 2000
+   },
+   "items": {
+    "leather_boots": 1
+   }
+  },
+  "campaign": "reed"
+ },
+ "r_prince": {
+  "name": "The Prince in the North",
+  "giver": "novice_ysolde",
+  "requires": "r_flood",
+  "offer": "Hathra sent word of you. There is a prince in Aurelheim who has asked whether any god is worth an oath. I think you should not answer him. I think you should go.",
+  "accept": "I'll go north.",
+  "stages": [
+   {
+    "journal": "Take the north road to Aurelheim and find Prince Jacob.",
+    "to": "prince_jacob",
+    "done": "Another holy man. Wolves killed two of my watch last night. Has your goddess an opinion?",
+    "reply": "Show me the wolves.",
+    "working": "Another holy man. Wolves killed two of my watch last night. Has your goddess an opinion?",
+    "give": {}
+   },
+   {
+    "journal": "Help hold the pinewood: put down 3 dire wolves.",
+    "kill": {
+     "npc": "dire_wolf",
+     "count": 3
+    },
+    "to": "prince_jacob",
+    "working": "North-west. Do not go hungry.",
+    "done": "You fight like a clerk, but you stayed. So: why should a king kneel?",
+    "reply": "Hear me."
+   },
+   {
+    "journal": "Answer Prince Jacob.",
+    "to": "prince_jacob",
+    "done": "Why?",
+    "working": "Why?",
+    "choices": [
+     {
+      "reply": "He need not. Keep faith with your watch first.",
+      "value": "watch",
+      "answer": "Huh. That I can do tonight.",
+      "rep": {
+       "emerald_crown": 80
+      }
+     },
+     {
+      "reply": "Because she protects those who honour her.",
+      "value": "bargain",
+      "answer": "A bargain I understand. And when a man of hers dies anyway?",
+      "rep": {
+       "covenant": 40
+      }
+     },
+     {
+      "reply": "I cannot say. I came because I saw water.",
+      "value": "water",
+      "answer": "That is the oddest thing anyone has said in this hall. Sit. Tell me.",
+      "rep": {
+       "emerald_crown": 40,
+       "covenant": 40
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 2500,
+    "devotion": 800
+   },
+   "items": {
+    "emerald_seal": 1
+   }
+  },
+  "campaign": "reed"
+ },
+ "r_student": {
+  "name": "The Student in the South",
+  "giver": "novice_ysolde",
+  "requires": "r_flood",
+  "offer": "In Nefershal a student called Sean takes arguments apart for amusement. Take him your best one. You will learn whether you have one.",
+  "accept": "I'll go south.",
+  "stages": [
+   {
+    "journal": "Take the south road to Nefershal and find Sean.",
+    "to": "student_sean",
+    "done": "You see things. Good: so do the feverish. What tells yours apart?",
+    "reply": "Let me study.",
+    "working": "You see things. Good: so do the feverish. What tells yours apart?",
+    "give": {}
+   },
+   {
+    "journal": "Read the unfinished draft 'Of the Logos' and the 'Seven Principles of Sovereignty'.",
+    "read": [
+     "logos_treatise",
+     "sovereign_rule"
+    ],
+    "to": "student_sean",
+    "working": "The draft on the east lectern is yours, you said? The principles are in your Sanctuary. Read both.",
+    "done": "And what tells yours apart?",
+    "reply": "This."
+   },
+   {
+    "journal": "Answer Sean.",
+    "to": "student_sean",
+    "done": "Well?",
+    "working": "Well?",
+    "choices": [
+     {
+      "reply": "Nothing I can prove. Judge it by what it makes me do.",
+      "value": "fruit",
+      "answer": "A test I can run. I will, you know.",
+      "rep": {
+       "sapphire_crown": 80
+      }
+     },
+     {
+      "reply": "Nothing. Which is why nobody should obey it.",
+      "value": "nobody",
+      "answer": "Then what use are you? No, wait. That is interesting.",
+      "rep": {
+       "sapphire_crown": 80
+      }
+     },
+     {
+      "reply": "It felt true.",
+      "value": "felt",
+      "answer": "So does the fever. But you came here to be asked, which the fever does not.",
+      "rep": {
+       "sapphire_crown": 40
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "discernment": 2500,
+    "smithing": 800
+   },
+   "items": {
+    "sapphire_seal": 1
+   }
+  },
+  "campaign": "reed"
+ },
+ "r_shrines": {
+  "name": "Seven Cold Shrines",
+  "giver": "novice_ysolde",
+  "requires": [
+   "r_prince",
+   "r_student"
+  ],
+  "offer": "Nobody has sat at all seven since before the black banner. I have swept them. Sweeping is not sitting.",
+  "accept": "I'll sit at each.",
+  "stages": [
+   {
+    "journal": "Meditate at each of the seven shrines in the Sanctuary.",
+    "visit": [
+     "shrine_wisdom",
+     "shrine_sovereignty",
+     "shrine_compassion",
+     "shrine_discernment",
+     "shrine_courage",
+     "shrine_regeneration",
+     "shrine_liberation"
+    ],
+    "to": "novice_ysolde",
+    "working": "Seven, in the garden.",
+    "done": "Did she speak? No? You sat at all of them anyway. Keep this staff; it was waiting for someone to lean on it.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 2000,
+    "devotion": 2000
+   },
+   "items": {
+    "discernment_staff": 1
+   },
+   "rep": {
+    "covenant": 120
+   }
+  },
+  "campaign": "reed"
+ },
+ "r_covenant": {
+  "name": "Two Crowns and a Doubtful Prophet",
+  "giver": "novice_ysolde",
+  "requires": "r_shrines",
+  "offer": "A prince who will not kneel and a student who will not agree. You want them to stand together. Ask them, and ask them to bring nothing they would mind losing.",
+  "accept": "I'll ask.",
+  "stages": [
+   {
+    "journal": "Ask Prince Jacob in Aurelheim.",
+    "to": "prince_jacob",
+    "done": "Stand beside a librarian? Beside, not behind. Very well.",
+    "reply": "Beside.",
+    "working": "Stand beside a librarian? Beside, not behind. Very well.",
+    "give": {}
+   },
+   {
+    "journal": "Ask Sean in Nefershal.",
+    "to": "student_sean",
+    "done": "With a soldier? If either of us may walk away, yes. A covenant you cannot leave is a siege.",
+    "reply": "You may.",
+    "working": "With a soldier? If either of us may walk away, yes. A covenant you cannot leave is a siege.",
+    "give": {}
+   },
+   {
+    "journal": "Return to the Sanctuary and seal the covenant.",
+    "to": "novice_ysolde",
+    "done": "They ask what you are to them. What will you be?",
+    "working": "They ask what you are to them. What will you be?",
+    "choices": [
+     {
+      "reply": "A counsellor, never a ruler.",
+      "value": "counsel",
+      "answer": "Then they can dismiss you. Good. I will remind you that you said it.",
+      "rep": {
+       "covenant": 100
+      }
+     },
+     {
+      "reply": "Her voice among them.",
+      "value": "voice",
+      "answer": "Carefully. A voice nobody may question is the thing we are leaving.",
+      "rep": {
+       "covenant": 60
+      }
+     },
+     {
+      "reply": "Whatever is needed, and no more.",
+      "value": "needed",
+      "answer": "And who says what is needed? Ask them. Keep asking.",
+      "rep": {
+       "covenant": 80
+      }
+     }
+    ],
+    "vision": "vision_traveller"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "devotion": 3000,
+    "contemplation": 1500
+   },
+   "items": {
+    "cape_mark_marches": 1
+   }
+  },
+  "campaign": "reed"
  }
 }

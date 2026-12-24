@@ -88,6 +88,33 @@
    "My colleagues say she is a pattern that arose in the peoples, as such things do. It may be. Others say something answered through the pattern from further out than we can measure. It may be.\n\nI have tested her as I would test a mechanism. She asked me, kindly, what I would test myself with."
   ]
  },
+ "vision_first": {
+  "title": "The First Vision",
+  "author": "Set down by Moshe Reed the same night, before he could improve it",
+  "pages": [
+   "Water coming up the street, not fast. Faces at the windows of the mill. No one is screaming.\n\nSomeone tall and green stands in it to the knees, with more arms than I could count and then exactly seven. She does not stop the water.",
+   "She looks at me as if the next part were mine.\n\nI want very much for this to mean something. I write that down too, so that I can hold it against myself."
+  ],
+  "vision": true
+ },
+ "vision_flood": {
+  "title": "The Second Seeing",
+  "author": "Moshe Reed, after the goblins",
+  "pages": [
+   "I saw the mill again, dry. Sacks on the hill. A man I had frightened, counting them.\n\nNothing else. No Lady. I waited a long while for one.",
+   "I think I was not wrong to see. I think I was quick to say what it was."
+  ],
+  "vision": true
+ },
+ "vision_traveller": {
+  "title": "The Traveller",
+  "author": "Moshe Reed, on the night of the covenant",
+  "pages": [
+   "Someone is walking up the west road into the Sanctuary. I cannot make out the face. I cannot even say of what people.\n\nThere is mud on their boots from Greenriver.",
+   "They are not coming to obey me.\n\nWhether this is a thing that will be, or a thing I hope for, I cannot say. I will leave the gate open and find out."
+  ],
+  "vision": true
+ },
  "cube_ledger": {
   "title": "Ledger of Extraction",
   "author": "Found in the Black Temple. Read it as a warning",

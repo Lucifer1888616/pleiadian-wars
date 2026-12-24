@@ -20,7 +20,7 @@
 All requested parts exist and are covered by tests or the scripted playthrough:
 character creation, Greenriver, the Sanctuary, Reed, both kings, the statue,
 inventory and equipment, visible armour, combat, mining, woodcutting, fishing,
-smithing, merchant and bank, twenty-six connected quests, a small dungeon, a boss, save
+smithing, merchant and bank, twenty-six connected quests, plus seven in the Prophet's campaign, a small dungeon, a boss, save
 and load.
 
 ## Missing from the brief
@@ -28,7 +28,7 @@ and load.
 - Aurelheim's and Nefershal's separate named locations; royal courts, advisers,
   commanders, personal storylines and faction progression beyond shop unlocks.
 - Longer questlines for the seven arms: each is one short quest today.
-- Moshe Reed campaign; more than one vision.
+- A longer Prophet's Road: it is seven quests. Visions are few.
 - Acts IV–VIII. In Act III, *The Six Faces of Dominion* is six monuments, not the
   six Guardians as bosses.
 - Species-specific animations and backgrounds.

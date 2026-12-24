@@ -861,6 +861,95 @@
   "trim": "#1f9a62",
   "robe": true
  },
+ "old_hathra": {
+  "name": "Hathra, an old keeper",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#8a8a78",
+   "hair": "#e8e4d0",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "only": "reed",
+  "hood": "#6a6a58",
+  "robe": true
+ },
+ "miller_orrin": {
+  "name": "Orrin the miller",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#b8a888",
+   "hair": "#5a3a22",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "only": "reed"
+ },
+ "novice_ysolde": {
+  "name": "Ysolde, a novice",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#e9e4cf",
+   "hair": "#8a5a2a",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "only": "reed",
+  "robe": true
+ },
+ "prince_jacob": {
+  "name": "Jacob, a prince",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#2f8a5a",
+   "hair": "#6a4426",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "body": "iron_body",
+   "legs": "iron_legs",
+   "weapon": "iron_longsword",
+   "cape": "wool_cape"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "only": "reed"
+ },
+ "student_sean": {
+  "name": "Sean, a student",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#c89870",
+   "cloth": "#4a6aa8",
+   "hair": "#141018",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "only": "reed",
+  "robe": true
+ },
  "captain_rhaz": {
   "name": "Rhaz of the Open Current",
   "look": "amphibinoid",

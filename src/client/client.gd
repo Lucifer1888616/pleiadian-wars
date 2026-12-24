@@ -81,6 +81,15 @@ func _start_offline(continue_game: bool) -> void:
 	session.snapshot_received.connect(_on_snapshot)
 	session.start(continue_game)
 
+## Moshe Reed's story: offline, with its own save.
+func _start_prophet() -> void:
+	_offline = true
+	_build_game()
+	session = LocalSession.new()
+	add_child(session)
+	session.snapshot_received.connect(_on_snapshot)
+	session.start(FileAccess.file_exists(LocalSession.REED_PATH), "reed")
+
 func _start_online(address: String, port: int, player_name: String, password: String) -> void:
 	_offline = false
 	Store.write("user://client.json", {"address": address, "port": port, "name": player_name})
@@ -120,6 +129,7 @@ func _process(delta: float) -> void:
 	if menu and not menu.play_offline.is_connected(_start_offline):
 		menu.play_offline.connect(_start_offline, CONNECT_DEFERRED)
 		menu.play_online.connect(_start_online, CONNECT_DEFERRED)
+		menu.play_prophet.connect(_start_prophet, CONNECT_DEFERRED)
 	if camera == null or view.map == null:
 		return
 	if not hud.typing():

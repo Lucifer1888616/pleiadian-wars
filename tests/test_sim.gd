@@ -62,7 +62,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -845,3 +845,57 @@ func _marches() -> void:
 		sim.tick()
 		seen[priest.get("ward", "")] = true
 	check(seen.has("melee") and seen.has("archery") and seen.has("sorcery"), "the wards come round")
+
+func _prophet() -> void:
+	var sim := Sim.new(16, "reed")
+	var p := sim.add_player(1, "Anyone")
+	check(p.name == "Moshe Reed" and p.created and p.map_id == "hermitage" and p.equip.body == "prophetic_body", "plays as Reed")
+	var people: Array = sim.npcs.values().filter(func(n): return not DB.table("npcs")[n.type].hostile).map(func(n): return n.type)
+	check("old_hathra" in people and not "moshe_reed" in people and not "sir_jacob" in people, "his own cast")
+	var usual := Sim.new(16)
+	check(usual.npcs.values().all(func(n): return n.type != "old_hathra"), "and they are not in the main story")
+
+	# Every quest has someone present to give it and to finish it.
+	var quests := DB.table("quests")
+	for id in quests:
+		var world: Sim = sim if quests[id].campaign == "reed" else usual
+		var present: Array = world.npcs.values().map(func(n): return n.type)
+		check(quests[id].giver in present and quests[id].stages.all(func(s): return s.to in present), "cast for " + id)
+		var before: Variant = quests[id].requires
+		for r in (before if before is Array else ([before] if before != "" else [])):
+			check(quests[r].campaign == quests[id].campaign, "requirements stay in one story: " + id)
+
+	# The old roads are open to him; the war's are not.
+	p.pos = Vector2i(18, 31)
+	use(sim, p, "road_from_hermitage")
+	check(run(sim, 40, func(): return p.map_id == "greenriver"), "down to the village")
+	p.pos = Vector2i(5, 29)
+	use(sim, p, "road_sanctuary")
+	check(run(sim, 40, func(): return p.map_id == "sanctuary"), "no story lock for him")
+	p.map_id = "aurelheim"
+	p.pos = Vector2i(55, 34)
+	use(sim, p, "road_marches")
+	run(sim, 30)
+	check(p.map_id == "aurelheim", "later places stay shut")
+	p.map_id = "hermitage"
+	p.pos = sim.maps.hermitage.spawn
+
+	# A vision arrives with the step that earns it.
+	p.add_item("river_herb", 3)
+	talk(sim, p, "old_hathra", ["About: The Scribe", "I'll go"])
+	talk(sim, p, "old_hathra", ["Very well"])
+	use(sim, p, "seer_stone")
+	check(run(sim, 200, func(): return p.marks.has("seer_stone")), "sits at the stone")
+	talk(sim, p, "old_hathra", ["Listen"])
+	check(p.ui.type == "book" and p.ui.book == "vision_first" and p.lore.has("vision_first") and p.quests.r_doubt.done, "first vision")
+
+	var save: Dictionary = JSON.parse_string(JSON.stringify(sim.remove_player(1)))
+	var again := Sim.new(1, "reed").add_player(1, "Moshe Reed", save)
+	check(again.quests == p.quests and again.lore == p.lore and again.map_id == "hermitage", "his story saves")
+
+	# The main story cannot climb to the hermitage.
+	var q := usual.add_player(1, "Walker")
+	q.pos = Vector2i(23, 6)
+	use(usual, q, "road_hermitage")
+	run(usual, 30)
+	check(q.map_id == "greenriver", "the track is closed to others")

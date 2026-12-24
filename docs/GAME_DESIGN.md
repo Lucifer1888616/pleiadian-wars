@@ -29,6 +29,13 @@ mastery cape at 99. The Skills tab lists what every level unlocks.
 - The Obsidian High Priest raises a ward against one style at a time, in turn,
   cutting its damage by four fifths. Change weapon or wait.
 
+## The two stories
+
+The main story plays offline or online. *The Prophet's Road* is offline only,
+with a fixed character, its own cast and save. In it the old roads are open
+without main-story quests, and the war's places are closed. A scripted player
+finishes it in about 18 minutes.
+
 ## Devotion
 
 Wards (against one style), auras, and instant blessings. Held powers drain;

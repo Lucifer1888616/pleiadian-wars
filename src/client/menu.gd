@@ -3,6 +3,7 @@ extends Control
 ## Title screen: the Lady among her columns, and the ways in.
 
 signal play_offline(continue_game: bool)
+signal play_prophet
 signal play_online(address: String, port: int, player_name: String, password: String)
 
 var _status: Label
@@ -69,8 +70,8 @@ func setup(last: Dictionary) -> void:
 	panel.set_anchors_and_offsets_preset(PRESET_CENTER_LEFT)
 	panel.offset_left = 30
 	panel.offset_right = 420
-	panel.offset_top = -255
-	panel.offset_bottom = 255
+	panel.offset_top = -270
+	panel.offset_bottom = 270
 	add_child(panel)
 	var col := VBoxContainer.new()
 	col.add_theme_constant_override("separation", 6)
@@ -92,6 +93,11 @@ func setup(last: Dictionary) -> void:
 			fresh.text = "Click again to erase your saved game"
 		else:
 			play_offline.emit(false))
+	var prophet := Hud._button("The Prophet's Road (play as Moshe Reed)", func(): play_prophet.emit())
+	if not Store.read(LocalSession.UNLOCKS).get("reed", false):
+		prophet.disabled = true
+		prophet.text = "The Prophet's Road: meet Moshe Reed to unlock"
+	col.add_child(prophet)
 	col.add_child(HSeparator.new())
 	col.add_child(Hud._label("Multiplayer (a new name creates a character)"))
 	var fields := {}

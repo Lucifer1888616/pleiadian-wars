@@ -29,6 +29,9 @@ Choose a species, then talk to **Elder Maren** just north-west of where you
 start. The **Quests** tab keeps your journal; click a skill to see what it
 unlocks.
 
+**The Prophet's Road:** once the main story first brings you to Moshe Reed, the
+title screen lets you play his own story, set before yours, with a separate save.
+
 ## Dedicated server
 
 ```bash

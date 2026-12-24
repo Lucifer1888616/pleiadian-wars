@@ -206,3 +206,61 @@
 - Step 1: Defeat the Obsidian High Priest in the temple at the north-east of the Marches.
 - Step 2: Decide what to do with the splinter of the Cube.
 - Reward: Attack 8000 xp; Defense 8000 xp; Vitality 6000 xp; Sorcery 4000 xp; Bow of the Seven Stars x1; Cape of the Open March x1; Covenant of Min-Hapi +200
+
+## The Scribe's Doubt
+
+- Given by: Hathra, an old keeper
+- After: nothing
+- Step 1: Bring Hathra 3 rivermint from the patches east of the hermitage.
+- Step 2: Sit at the standing stone north of the hermitage.
+- Reward: Contemplation 900 xp; Devotion 900 xp; Copper coin x40
+
+## What Was Seen
+
+- Given by: Hathra, an old keeper
+- After: The Scribe's Doubt
+- Step 1: Tell Hathra what you take the vision to mean.
+- Step 2: Go down to Greenriver and tell Orrin the miller.
+- Reward: Discernment 1200 xp; Navigation 300 xp; Barley bread x3
+
+## The Flood That Did Not Come
+
+- Given by: Orrin the miller
+- After: What Was Seen
+- Step 1: Drive off 4 goblins across the river.
+- Step 2: Answer Orrin.
+- Reward: Strength 1500 xp; Attack 1500 xp; Vitality 2000 xp; Leather boots x1
+
+## The Prince in the North
+
+- Given by: Ysolde, a novice
+- After: The Flood That Did Not Come
+- Step 1: Take the north road to Aurelheim and find Prince Jacob.
+- Step 2: Help hold the pinewood: put down 3 dire wolves.
+- Step 3: Answer Prince Jacob.
+- Reward: Defense 2500 xp; Devotion 800 xp; Emerald royal seal x1
+
+## The Student in the South
+
+- Given by: Ysolde, a novice
+- After: The Flood That Did Not Come
+- Step 1: Take the south road to Nefershal and find Sean.
+- Step 2: Read the unfinished draft 'Of the Logos' and the 'Seven Principles of Sovereignty'.
+- Step 3: Answer Sean.
+- Reward: Discernment 2500 xp; Smithing 800 xp; Sapphire royal seal x1
+
+## Seven Cold Shrines
+
+- Given by: Ysolde, a novice
+- After: The Prince in the North, The Student in the South
+- Step 1: Meditate at each of the seven shrines in the Sanctuary.
+- Reward: Contemplation 2000 xp; Devotion 2000 xp; Staff of discernment x1; Covenant of Min-Hapi +120
+
+## Two Crowns and a Doubtful Prophet
+
+- Given by: Ysolde, a novice
+- After: Seven Cold Shrines
+- Step 1: Ask Prince Jacob in Aurelheim.
+- Step 2: Ask Sean in Nefershal.
+- Step 3: Return to the Sanctuary and seal the covenant.
+- Reward: Devotion 3000 xp; Contemplation 1500 xp; Cape of the Open March x1

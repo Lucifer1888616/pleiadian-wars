@@ -195,6 +195,8 @@ relic("shield_of_courage", "Shield of Courage", "shield", "#d85a3a", "shield", d
 relic("steps_of_regeneration", "Steps of Regeneration", "boots", "#5fd07a", "feet", defence=6, devotion_bonus=2)
 relic("ring_of_liberation", "Ring of Liberation", "ring", "#f4f4ff", "ring", power=3, accuracy=4, devotion_bonus=4)
 item("cape_mark_marches", "Cape of the Open March", "cape", "#2f6a78", 900, slot="cape", defence=10, devotion_bonus=2, req={})
+item("discernment_staff", "Staff of discernment", "staff", "#d8b13c", 0, slot="weapon", style="melee", family="quarterstaff",
+     power=14, accuracy=18, speed=4, damage="crush", two_handed=True, req={}, quest=True)
 item("emerald_seal", "Emerald royal seal", "scroll", "#35d18a", 1, quest=True)
 item("sapphire_seal", "Sapphire royal seal", "scroll", "#3f7fe8", 1, quest=True)
 item("knight_crest", "Black Knight's crest", "amulet", "#c8283a", 120)
@@ -445,6 +447,20 @@ road("ironvale", "road_from_ironvale", "Track to Aurelheim", "aurelheim", [54, 4
 road("marches", "road_cube", "Doors of the Black Temple", "cube_temple", [20, 46], open_to("six_faces"), 56, 8)
 road("cube_temple", "road_from_cube", "Doors to the Marches", "marches", [54, 8], {}, 20, 49)
 
+# ------------------------------------------------- the Prophet's own campaign
+task("seer_stone", "Standing stone", "obelisk", "#8fa090", "Sit at", "You sit until the stone is warm, or you are cold. It is hard to say which.")
+h = area("hermitage", "The Hermitage above Greenriver", [36, 36], [18, 29], ["#7a8a62", "#72805a", "#83946a"], "#a89a7a", "#4a5040", "#b8c8e0", "pine", "#38603e", 167, 60)
+h["paths"] = [[17, 8, 3, 27]]
+build(h, "monastery", [(10, 15)]); build(h, "statue_small", [(24, 14)]); build(h, "well", [(13, 22)])
+put(h, "seer_stone", [(18, 7)]); put(h, "herb_patch", [(25, 24), (27, 22), (26, 27)]); put(h, "range", [(12, 24)]); put(h, "cauldron", [(14, 26)]); put(h, "bank", [(22, 24)])
+folk(h, "old_hathra", [(14, 18)])
+station("road_hermitage", "Track to the hermitage", "waypost", "#d8b13c", "Climb", dest="hermitage", arrive=[18, 30], require={"campaign": "reed"})
+g["objects"].append(["road_hermitage", 23, 4])
+road("hermitage", "road_from_hermitage", "Path down to Greenriver", "greenriver", [24, 5], {}, 18, 33)
+g["paths"].append([22, 4, 3, 24])
+folk(g, "miller_orrin", [(31, 31)]); folk(s, "novice_ysolde", [(26, 19)])
+folk(a, "prince_jacob", [(42, 14)]); folk(n_, "student_sean", [(22, 16)])
+
 # --------------------------------------------------------------- creatures
 N = {}
 def drop(i, c, a=1, b=1): return dict(item=i, chance=c, min=a, max=b)
@@ -501,6 +517,14 @@ person("emerald_knight", "Emerald Knight", wears={"head": "emerald_knight_head",
 person("sapphire_guard", "Sapphire Guardian", skin="#b88058", wears={"head": "sapphire_guard_head", "body": "sapphire_guard_body", "legs": "sapphire_guard_legs", "weapon": "steel_spear"})
 person("keeper_ysolde", "Keeper Ysolde", cloth="#e9e4cf", hair="#e8e4d0", trim="#1f9a62", robe=True)
 
+# Reed's campaign has its own cast: the others have not yet met him.
+def early(k, name, **kw): person(k, name, only="reed", **kw)
+early("old_hathra", "Hathra, an old keeper", cloth="#8a8a78", hair="#e8e4d0", hood="#6a6a58", robe=True)
+early("miller_orrin", "Orrin the miller", cloth="#b8a888", hair="#5a3a22")
+early("novice_ysolde", "Ysolde, a novice", cloth="#e9e4cf", hair="#8a5a2a", robe=True)
+early("prince_jacob", "Jacob, a prince", cloth="#2f8a5a", hair="#6a4426", wears={"body": "iron_body", "legs": "iron_legs", "weapon": "iron_longsword", "cape": "wool_cape"})
+early("student_sean", "Sean, a student", skin="#c89870", cloth="#4a6aa8", hair="#141018", robe=True)
+
 person("captain_rhaz", "Rhaz of the Open Current", look="amphibinoid", skin="#3f6a5a", cloth="#2f6a78", eyes="#ffb020", wears={"body": "steel_body", "weapon": "steel_spear"})
 person("overseer_skarn", "Skarn, a bound overseer", look="amphibinoid", skin="#6a5a3c", cloth="#2a1c26", eyes="#c8442a")
 person("miner_wat", "Wat of Ironvale", skin="#b88a68", cloth="#5a4a38", hair="#6a4426")
@@ -555,8 +579,8 @@ ABILITIES = {
 # ------------------------------------------------------------------- quests
 Q = {}
 D = {}
-def quest(k, name, giver, offer, accept, stages, reward, requires=""):
-    Q[k] = dict(name=name, giver=giver, requires=requires, offer=offer, accept=accept, stages=stages, reward=reward)
+def quest(k, name, giver, offer, accept, stages, reward, requires="", campaign="main"):
+    Q[k] = dict(name=name, giver=giver, requires=requires, offer=offer, accept=accept, stages=stages, reward=reward, campaign=campaign)
 def kill(journal, npc, count, to, working, done, reply):
     return dict(journal=journal, kill=dict(npc=npc, count=count), to=to, working=working, done=done, reply=reply)
 def bring(journal, items, to, working, done, reply):
@@ -812,7 +836,88 @@ quest("high_priest", "The Obsidian High Priest", "moshe_reed",
   dict(xp={"attack": 8000, "defense": 8000, "vitality": 6000, "sorcery": 4000}, items={"bow_seven_stars": 1, "cape_mark_marches": 1}, rep={"covenant": 200}),
   requires=["six_faces", "ironvale", "captives"])
 
+def early_quest(*args, **kw):
+    quest(*args, campaign="reed", **kw)
+def seen(journal, to, done, reply, vision):
+    st = speak(journal, to, done, reply)
+    st["vision"] = vision
+    return st
+
+early_quest("r_doubt", "The Scribe's Doubt", "old_hathra",
+  "You copy her hymns well, Moshe, and believe none of them. No, do not apologise. Bring me rivermint for my chest, and then go and be bored at the standing stone.",
+  "I'll go.",
+  [bring("Bring Hathra 3 rivermint from the patches east of the hermitage.", {"river_herb": 3}, "old_hathra",
+        "East of the path. The one that smells of itself.", "Good. Now the stone, up the track. Expect nothing. That is not the same as expecting there is nothing.", "Very well."),
+   visit("Sit at the standing stone north of the hermitage.", ["seer_stone"], "old_hathra",
+        "Up the track. Sit.", "You have the look. Do not tell me yet what it meant. Tell me what you saw.", "Listen.")],
+  dict(xp={"contemplation": 900, "devotion": 900}, items={"copper_coin": 40}))
+early_quest("r_interpret", "What Was Seen", "old_hathra",
+  "Water, you say, rising. Faces at windows. Something tall and green who did not stop it. Well. Before you tell the village, decide what you think it was.",
+  "Let me think.",
+  [choose("Tell Hathra what you take the vision to mean.", "old_hathra", "What was it?",
+        ("A flood is coming to Greenriver.", "flood", "Then warn them, and be ready to be wrong out loud.", {}),
+        ("Something is coming that we will have to meet.", "coming", "Vaguer, and safer for you. Would it move anyone to act? Go and see.", {}),
+        ("I do not know what it was.", "unknown", "Best thing you have said this year. Now go and say it to a miller with a family.", {})),
+   speak("Go down to Greenriver and tell Orrin the miller.", "miller_orrin",
+        "Water, is it. Well, I'm moving the grain up the hill. If you're wrong you can carry it down.", "Agreed.")],
+  dict(xp={"discernment": 1200, "navigation": 300}, items={"bread": 3}), requires="r_doubt")
+early_quest("r_flood", "The Flood That Did Not Come", "miller_orrin",
+  "No rain in nine days. And while we hauled sacks, the goblins came over the river to an empty mill. Help me drive them off, prophet.",
+  "I'll help.",
+  [kill("Drive off 4 goblins across the river.", "goblin", 4, "miller_orrin", "Over the bridge road, to the south-east.",
+        "That's them gone. Now. The river is where it always was. What do you say?", "This."),
+   choose("Answer Orrin.", "miller_orrin", "Well?",
+        ("I was wrong. I will carry your grain down.", "admit", "You will, too? ...All right. Come again if you see something. I'll listen, and I'll check.", {"free_merchants": 80}),
+        ("It meant something else: the goblins were the flood.", "reinterpret", "Convenient flood. Folk will like the sound of that. I'm not sure I do.", {}),
+        ("Say nothing, and carry the grain.", "silent", "He watches you for a long while, then hands you the second sack.", {"free_merchants": 40}))],
+  dict(xp={"strength": 1500, "attack": 1500, "vitality": 2000}, items={"leather_boots": 1}), requires="r_interpret")
+early_quest("r_prince", "The Prince in the North", "novice_ysolde",
+  "Hathra sent word of you. There is a prince in Aurelheim who has asked whether any god is worth an oath. I think you should not answer him. I think you should go.",
+  "I'll go north.",
+  [speak("Take the north road to Aurelheim and find Prince Jacob.", "prince_jacob",
+        "Another holy man. Wolves killed two of my watch last night. Has your goddess an opinion?", "Show me the wolves."),
+   kill("Help hold the pinewood: put down 3 dire wolves.", "dire_wolf", 3, "prince_jacob", "North-west. Do not go hungry.",
+        "You fight like a clerk, but you stayed. So: why should a king kneel?", "Hear me."),
+   choose("Answer Prince Jacob.", "prince_jacob", "Why?",
+        ("He need not. Keep faith with your watch first.", "watch", "Huh. That I can do tonight.", {"emerald_crown": 80}),
+        ("Because she protects those who honour her.", "bargain", "A bargain I understand. And when a man of hers dies anyway?", {"covenant": 40}),
+        ("I cannot say. I came because I saw water.", "water", "That is the oddest thing anyone has said in this hall. Sit. Tell me.", {"emerald_crown": 40, "covenant": 40}))],
+  dict(xp={"defense": 2500, "devotion": 800}, items={"emerald_seal": 1}), requires="r_flood")
+early_quest("r_student", "The Student in the South", "novice_ysolde",
+  "In Nefershal a student called Sean takes arguments apart for amusement. Take him your best one. You will learn whether you have one.",
+  "I'll go south.",
+  [speak("Take the south road to Nefershal and find Sean.", "student_sean",
+        "You see things. Good: so do the feverish. What tells yours apart?", "Let me study."),
+   study("Read the unfinished draft 'Of the Logos' and the 'Seven Principles of Sovereignty'.", ["logos_treatise", "sovereign_rule"], "student_sean",
+        "The draft on the east lectern is yours, you said? The principles are in your Sanctuary. Read both.", "And what tells yours apart?", "This."),
+   choose("Answer Sean.", "student_sean", "Well?",
+        ("Nothing I can prove. Judge it by what it makes me do.", "fruit", "A test I can run. I will, you know.", {"sapphire_crown": 80}),
+        ("Nothing. Which is why nobody should obey it.", "nobody", "Then what use are you? No, wait. That is interesting.", {"sapphire_crown": 80}),
+        ("It felt true.", "felt", "So does the fever. But you came here to be asked, which the fever does not.", {"sapphire_crown": 40}))],
+  dict(xp={"discernment": 2500, "smithing": 800}, items={"sapphire_seal": 1}), requires="r_flood")
+early_quest("r_shrines", "Seven Cold Shrines", "novice_ysolde",
+  "Nobody has sat at all seven since before the black banner. I have swept them. Sweeping is not sitting.",
+  "I'll sit at each.",
+  [visit("Meditate at each of the seven shrines in the Sanctuary.", [f"shrine_{a.lower()}" for a in ARMS], "novice_ysolde",
+        "Seven, in the garden.", "Did she speak? No? You sat at all of them anyway. Keep this staff; it was waiting for someone to lean on it.", "Thank you.")],
+  dict(xp={"contemplation": 2000, "devotion": 2000}, items={"discernment_staff": 1}, rep={"covenant": 120}), requires=["r_prince", "r_student"])
+early_quest("r_covenant", "Two Crowns and a Doubtful Prophet", "novice_ysolde",
+  "A prince who will not kneel and a student who will not agree. You want them to stand together. Ask them, and ask them to bring nothing they would mind losing.",
+  "I'll ask.",
+  [speak("Ask Prince Jacob in Aurelheim.", "prince_jacob", "Stand beside a librarian? Beside, not behind. Very well.", "Beside."),
+   speak("Ask Sean in Nefershal.", "student_sean", "With a soldier? If either of us may walk away, yes. A covenant you cannot leave is a siege.", "You may."),
+   choose("Return to the Sanctuary and seal the covenant.", "novice_ysolde", "They ask what you are to them. What will you be?",
+        ("A counsellor, never a ruler.", "counsel", "Then they can dismiss you. Good. I will remind you that you said it.", {"covenant": 100}),
+        ("Her voice among them.", "voice", "Carefully. A voice nobody may question is the thing we are leaving.", {"covenant": 60}),
+        ("Whatever is needed, and no more.", "needed", "And who says what is needed? Ask them. Keep asking.", {"covenant": 80}))],
+  dict(xp={"devotion": 3000, "contemplation": 1500}, items={"cape_mark_marches": 1}), requires="r_shrines")
+Q["r_doubt"]["stages"][1]["vision"] = "vision_first"
+Q["r_flood"]["stages"][0]["vision"] = "vision_flood"
+Q["r_covenant"]["stages"][2]["vision"] = "vision_traveller"
+
 HELLO = {
+ "old_hathra": "Sit, or sweep. Both help.", "miller_orrin": "Grain first, gods after.", "novice_ysolde": "Mind the wet floor.",
+ "prince_jacob": "State your business.", "student_sean": "Ask me something difficult.",
  "captain_rhaz": "Speak. I have water to watch.", "overseer_skarn": "Are you here to give the order?", "miner_wat": "Mind the shafts.",
  "elder_maren": "Greenriver is small, and it is ours.", "pilgrim_anwe": "Walk gently. The stones remember.",
  "smith_bram": "Ore to the furnace, bar to the anvil. That's the whole of my philosophy.", "merchant_tilda": "Copper's copper. What'll it be?",
@@ -825,6 +930,7 @@ HELLO = {
 }
 marked = lambda q, v: {"mark": [q, v]}
 TOPICS = {
+ "old_hathra": [("Do you believe in her?", "I have talked to her for sixty years. I could not tell you what I have been talking to. I would do it again.")],
  "captain_rhaz": [("Why fight your own?", "Because they are my own. I was Sacrifice's man; I fed others to it. The books your prophet likes call the enemy a conditioned individual. So was I."),
                   ("You still have the overseer in mind.", "He walked off. Perhaps he returns with spears. Perhaps not. A mercy you can be sure of is a trade.", {"mark": ["captives", "release"]})],
  "miner_wat": [("How goes it here?", "They want the iron. Men under a banner like that always want iron.")],
@@ -878,13 +984,16 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
             do = [["advance", qid]]
             if "choices" in st:
                 picks = []
+                extra = [["vision", st["vision"]]] if "vision" in st else []
                 for c in st["choices"]:
                     node = f"{qid}_{i}_{c['value']}"
                     nodes[node] = dict(text=c["answer"], options=[bye])
-                    acts = [["mark", qid, c["value"]]] + [["rep", f, a] for f, a in c["rep"].items()] + [["advance", qid]]
+                    acts = [["mark", qid, c["value"]]] + [["rep", f, a] for f, a in c["rep"].items()] + [["advance", qid]] + extra
                     picks.append(o(c["reply"], node, do=acts))
                 nodes[f"{qid}_{i}"] = dict(text=st["done"], options=picks + [o("Not yet.")])
             else:
+                if "vision" in st:
+                    do = [["vision", st["vision"]], ["advance", qid]]
                 nodes[f"{qid}_{i}"] = dict(text=st["done"], options=[o(st["reply"], do=do), o("Not yet.")])
             entry.append({"if": dict(here, ready=True), "node": f"{qid}_{i}"})
             if any(k in st for k in ("kill", "bring", "visit", "read")):

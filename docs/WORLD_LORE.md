@@ -24,6 +24,8 @@ Architects understood.
 | Ironvale | A mining town under siege behind its palisade |
 | Temple of the Black Cube | Where the High Priest keeps a splinter of the Cube |
 
+The Hermitage above Greenriver appears only in *The Prophet's Road*.
+
 ## Regions not yet built
 
 The Pale Wilderness, the Saturnian Depths and the Celestial Frontier.

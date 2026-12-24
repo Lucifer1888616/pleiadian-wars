@@ -4,7 +4,7 @@
 
 | Item | Slot | Numbers | Requires | How to get it |
 | --- | --- | --- | --- | --- |
-| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; starting kit |
+| Copper coin |  |  |  | gathered from forgotten coffer; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Scribe's Doubt; starting kit |
 | Ash arrows |  |  |  | made (fletching 1); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; sold: Tilda's stall; sold: Open Current stores |
 | Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; sold: Tilda's stall; sold: Library stores; sold: Open Current stores |
 | Bronze pickaxe |  |  |  | sold: Tilda's stall; starting kit |
@@ -286,7 +286,7 @@
 | Traveller's tunic | body | defence 2 |  | made (tailoring 5); sold: Tilda's stall; starting kit |
 | Traveller's hose | legs | defence 1 |  | sold: Tilda's stall; starting kit |
 | Leather gloves | hands | defence 1 |  | made (crafting 3); sold: Tilda's stall; quest: The Seven-Armed Goddess |
-| Leather boots | feet | defence 1 |  | made (crafting 6); sold: Tilda's stall; quest: The Seven-Armed Goddess |
+| Leather boots | feet | defence 1 |  | made (crafting 6); sold: Tilda's stall; quest: The Seven-Armed Goddess; quest: The Flood That Did Not Come |
 | Green wool cape | cape | defence 2 |  | made (tailoring 10); quest: Journey to the Emerald Sanctuary |
 | Cape of the Emerald Crown | cape | defence 5 |  | sold: Emerald Crown armoury |
 | Cape of the Sapphire Crown | cape | defence 5 |  | sold: Library stores |
@@ -330,7 +330,7 @@
 | Raw sturgeon |  |  |  | gathered from deep river pool |
 | Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; sold: Open Current stores |
 | Charred remains |  |  |  | **not yet obtainable** |
-| Barley bread |  | heal 4 |  | made (cooking 1); sold: Tilda's stall; starting kit |
+| Barley bread |  | heal 4 |  | made (cooking 1); sold: Tilda's stall; quest: What Was Seen; starting kit |
 | Barley |  |  |  | gathered from barley |
 | Rivermint |  |  |  | gathered from rivermint |
 | Healing draught |  | heal 12 |  | made (alchemy 1); dropped by Priest of the Cube; sold: Library stores; sold: Open Current stores |
@@ -350,7 +350,8 @@
 | Shield of Courage | shield | power 2, defence 20 |  | quest: The Arm of Courage: The Shield |
 | Steps of Regeneration | feet | defence 6 |  | quest: The Arm of Regeneration: The Steps |
 | Ring of Liberation | ring | power 3, accuracy 4 |  | quest: The Arm of Liberation: The Ring |
-| Cape of the Open March | cape | defence 10 |  | quest: The Obsidian High Priest |
-| Emerald royal seal |  |  |  | quest: Audience with the Emerald King |
-| Sapphire royal seal |  |  |  | quest: The Sapphire Throne |
+| Cape of the Open March | cape | defence 10 |  | quest: The Obsidian High Priest; quest: Two Crowns and a Doubtful Prophet |
+| Staff of discernment | weapon | power 14, accuracy 18, speed 4 |  | quest: Seven Cold Shrines |
+| Emerald royal seal |  |  |  | quest: Audience with the Emerald King; quest: The Prince in the North |
+| Sapphire royal seal |  |  |  | quest: The Sapphire Throne; quest: The Student in the South |
 | Black Knight's crest |  |  |  | dropped by The Black Knight of the Marches |

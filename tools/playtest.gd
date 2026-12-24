@@ -9,6 +9,8 @@ const STORY := ["stranger", "broken_shrine", "seven_armed", "summons", "journey"
 	"emerald_king", "sapphire_throne", "watch_oath", "covenant", "prison", "gods_born", "beneath_abbey", "arm_wisdom", "arm_sovereignty", "arm_compassion", "arm_discernment", "arm_courage",
 	"arm_regeneration", "arm_liberation", "black_banner", "captives", "six_faces", "ironvale", "high_priest"]
 
+const REED := ["r_doubt", "r_interpret", "r_flood", "r_prince", "r_student", "r_shrines", "r_covenant"]
+
 var sim: Sim
 var p: PlayerState
 var deaths: Array = []
@@ -17,14 +19,15 @@ var goal := ""
 
 func _init() -> void:
 	var args := OS.get_cmdline_user_args()
-	sim = Sim.new(int(args[0]) if args.size() > 0 else 1)
+	var story := "reed" if "reed" in args else "main"
+	sim = Sim.new(int(args[0]) if args.size() > 0 else 1, story)
 	p = sim.add_player(1, "Newcomer")
 	sim.command(1, {"t": "create", "species": "human"})
-	for step in STORY:
+	for step in (STORY if story == "main" else REED):
 		goal = step
 		var from := sim.tick_count
 		var died := deaths.size()
-		if step.begins_with("arm_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
+		if step.begins_with("arm_") or step.begins_with("r_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
 			arm(step)
 		else:
 			call(step)

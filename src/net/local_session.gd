@@ -5,13 +5,19 @@ extends Node
 signal snapshot_received(snapshot: Dictionary)
 
 const SAVE_PATH := "user://offline_save.json"
+const REED_PATH := "user://reed_save.json"
+## Written when the main story first brings you to Moshe Reed.
+const UNLOCKS := "user://unlocks.json"
 const ME := 1
 
-var sim := Sim.new()
+var sim: Sim
 var save_path := SAVE_PATH
 var _clock := 0.0
 
-func start(continue_game: bool) -> void:
+func start(continue_game: bool, story: String = "main") -> void:
+	sim = Sim.new(0, story)
+	if story == "reed":
+		save_path = REED_PATH
 	var save := Store.read(save_path) if continue_game else {}
 	if continue_game and save.is_empty() and FileAccess.file_exists(save_path):
 		# Unreadable: keep it aside so autosave can't destroy it.
@@ -27,6 +33,8 @@ func send(cmd: Dictionary) -> void:
 	sim.command(ME, cmd)
 
 func _process(delta: float) -> void:
+	if sim == null:
+		return
 	_clock = minf(_clock + delta, Sim.TICK * 3)
 	while _clock >= Sim.TICK:
 		_clock -= Sim.TICK
@@ -38,10 +46,13 @@ func _process(delta: float) -> void:
 func _publish() -> void:
 	var s := sim.snapshot(ME)
 	sim.clear_events()
+	if sim.campaign == "main" and s.you.quests.get("journey", {}).get("done", false) and not FileAccess.file_exists(UNLOCKS):
+		Store.write(UNLOCKS, {"reed": true})
+		s.events.append({"t": "msg", "text": "A new story is open from the title screen: The Prophet's Road."})
 	snapshot_received.emit(s)
 
 func save_game() -> void:
-	if sim.players.has(ME):
+	if sim != null and sim.players.has(ME):
 		var data := sim.save_of(ME)
 		data.name = sim.players[ME].name
 		Store.write(save_path, data)

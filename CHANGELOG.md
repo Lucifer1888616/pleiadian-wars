@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6: The Prophet's Road
+
+- A campaign played as Moshe Reed: seven quests, three visions, a hermitage.
+- Unlocks after meeting him; separate save; offline only. Protocol 8.
+
 ## 0.5: The Obsidian Marches
 
 - Three regions: the Marches, Ironvale and the Temple of the Black Cube.

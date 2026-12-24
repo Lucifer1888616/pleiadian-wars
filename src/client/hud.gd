@@ -517,6 +517,8 @@ func _refresh_tab() -> void:
 			_tab_box.add_child(_label("Journal", GOLD))
 			for id in DB.table("quests"):
 				var q: Dictionary = DB.table("quests")[id]
+				if q.campaign != snapshot.you.campaign:
+					continue
 				var state: Dictionary = you.quests.get(id, {})
 				var color := Color("#ff6a5a")
 				var text := "Not started."

@@ -42,6 +42,12 @@
     6,
     3,
     44
+   ],
+   [
+    22,
+    4,
+    3,
+    24
    ]
   ],
   "structures": [
@@ -361,6 +367,11 @@
     "lectern_hymn_rivers",
     24,
     10
+   ],
+   [
+    "road_hermitage",
+    23,
+    4
    ]
   ],
   "npcs": [
@@ -428,6 +439,11 @@
     "nameless_wanderer",
     36,
     24
+   ],
+   [
+    "miller_orrin",
+    31,
+    31
    ]
   ]
  },
@@ -725,6 +741,11 @@
     "vesh",
     41,
     37
+   ],
+   [
+    "novice_ysolde",
+    26,
+    19
    ]
   ]
  },
@@ -1102,6 +1123,11 @@
     "dire_wolf",
     20,
     14
+   ],
+   [
+    "prince_jacob",
+    42,
+    14
    ]
   ],
   "pvp": [
@@ -1421,6 +1447,11 @@
     "scarab",
     38,
     8
+   ],
+   [
+    "student_sean",
+    22,
+    16
    ]
   ]
  },
@@ -2577,6 +2608,105 @@
     "high_priest",
     20,
     11
+   ]
+  ]
+ },
+ "hermitage": {
+  "name": "The Hermitage above Greenriver",
+  "size": [
+   36,
+   36
+  ],
+  "spawn": [
+   18,
+   29
+  ],
+  "ground": [
+   "#7a8a62",
+   "#72805a",
+   "#83946a"
+  ],
+  "path": "#a89a7a",
+  "edge": "#4a5040",
+  "sky": "#b8c8e0",
+  "prop": "pine",
+  "prop_color": "#38603e",
+  "seed": 167,
+  "scatter": 60,
+  "water": [],
+  "walls": [],
+  "paths": [
+   [
+    17,
+    8,
+    3,
+    27
+   ]
+  ],
+  "structures": [
+   [
+    "monastery",
+    10,
+    15
+   ],
+   [
+    "statue_small",
+    24,
+    14
+   ],
+   [
+    "well",
+    13,
+    22
+   ]
+  ],
+  "objects": [
+   [
+    "seer_stone",
+    18,
+    7
+   ],
+   [
+    "herb_patch",
+    25,
+    24
+   ],
+   [
+    "herb_patch",
+    27,
+    22
+   ],
+   [
+    "herb_patch",
+    26,
+    27
+   ],
+   [
+    "range",
+    12,
+    24
+   ],
+   [
+    "cauldron",
+    14,
+    26
+   ],
+   [
+    "bank",
+    22,
+    24
+   ],
+   [
+    "road_from_hermitage",
+    18,
+    33
+   ]
+  ],
+  "npcs": [
+   [
+    "old_hathra",
+    14,
+    18
    ]
   ]
  }

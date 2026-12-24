@@ -165,6 +165,40 @@ My colleagues say she is a pattern that arose in the peoples, as such things do.
   
 I have tested her as I would test a mechanism. She asked me, kindly, what I would test myself with.
 
+## The First Vision
+
+*Set down by Moshe Reed the same night, before he could improve it*
+
+Water coming up the street, not fast. Faces at the windows of the mill. No one is screaming.  
+  
+Someone tall and green stands in it to the knees, with more arms than I could count and then exactly seven. She does not stop the water.
+
+She looks at me as if the next part were mine.  
+  
+I want very much for this to mean something. I write that down too, so that I can hold it against myself.
+
+## The Second Seeing
+
+*Moshe Reed, after the goblins*
+
+I saw the mill again, dry. Sacks on the hill. A man I had frightened, counting them.  
+  
+Nothing else. No Lady. I waited a long while for one.
+
+I think I was not wrong to see. I think I was quick to say what it was.
+
+## The Traveller
+
+*Moshe Reed, on the night of the covenant*
+
+Someone is walking up the west road into the Sanctuary. I cannot make out the face. I cannot even say of what people.  
+  
+There is mud on their boots from Greenriver.
+
+They are not coming to obey me.  
+  
+Whether this is a thing that will be, or a thing I hope for, I cannot say. I will leave the gate open and find out.
+
 ## Ledger of Extraction
 
 *Found in the Black Temple. Read it as a warning*

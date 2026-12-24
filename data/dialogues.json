@@ -2725,6 +2725,1208 @@
    }
   }
  },
+ "old_hathra": {
+  "entry": [
+   {
+    "if": {
+     "quest": "r_doubt",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "r_doubt_0"
+   },
+   {
+    "if": {
+     "quest": "r_doubt",
+     "stage": 0
+    },
+    "node": "r_doubt_0_wait"
+   },
+   {
+    "if": {
+     "quest": "r_doubt",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "r_doubt_1"
+   },
+   {
+    "if": {
+     "quest": "r_doubt",
+     "stage": 1
+    },
+    "node": "r_doubt_1_wait"
+   },
+   {
+    "if": {
+     "quest": "r_interpret",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "r_interpret_0"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "r_doubt_0": {
+    "text": "Good. Now the stone, up the track. Expect nothing. That is not the same as expecting there is nothing.",
+    "options": [
+     {
+      "text": "Very well.",
+      "do": [
+       [
+        "advance",
+        "r_doubt"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "r_doubt_0_wait": {
+    "text": "East of the path. The one that smells of itself.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_doubt_1": {
+    "text": "You have the look. Do not tell me yet what it meant. Tell me what you saw.",
+    "options": [
+     {
+      "text": "Listen.",
+      "do": [
+       [
+        "vision",
+        "vision_first"
+       ],
+       [
+        "advance",
+        "r_doubt"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "r_doubt_1_wait": {
+    "text": "Up the track. Sit.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_r_doubt": {
+    "text": "You copy her hymns well, Moshe, and believe none of them. No, do not apologise. Bring me rivermint for my chest, and then go and be bored at the standing stone.",
+    "options": [
+     {
+      "text": "I'll go.",
+      "do": [
+       [
+        "start_quest",
+        "r_doubt"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "r_interpret_0_flood": {
+    "text": "Then warn them, and be ready to be wrong out loud.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_interpret_0_coming": {
+    "text": "Vaguer, and safer for you. Would it move anyone to act? Go and see.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_interpret_0_unknown": {
+    "text": "Best thing you have said this year. Now go and say it to a miller with a family.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_interpret_0": {
+    "text": "What was it?",
+    "options": [
+     {
+      "text": "A flood is coming to Greenriver.",
+      "goto": "r_interpret_0_flood",
+      "do": [
+       [
+        "mark",
+        "r_interpret",
+        "flood"
+       ],
+       [
+        "advance",
+        "r_interpret"
+       ]
+      ]
+     },
+     {
+      "text": "Something is coming that we will have to meet.",
+      "goto": "r_interpret_0_coming",
+      "do": [
+       [
+        "mark",
+        "r_interpret",
+        "coming"
+       ],
+       [
+        "advance",
+        "r_interpret"
+       ]
+      ]
+     },
+     {
+      "text": "I do not know what it was.",
+      "goto": "r_interpret_0_unknown",
+      "do": [
+       [
+        "mark",
+        "r_interpret",
+        "unknown"
+       ],
+       [
+        "advance",
+        "r_interpret"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_r_interpret": {
+    "text": "Water, you say, rising. Faces at windows. Something tall and green who did not stop it. Well. Before you tell the village, decide what you think it was.",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "start_quest",
+        "r_interpret"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "I have talked to her for sixty years. I could not tell you what I have been talking to. I would do it again.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Sit, or sweep. Both help.",
+    "options": [
+     {
+      "text": "About: The Scribe's Doubt",
+      "goto": "offer_r_doubt",
+      "if": {
+       "all": [
+        {
+         "quest": "r_doubt",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: What Was Seen",
+      "goto": "offer_r_interpret",
+      "if": {
+       "all": [
+        {
+         "quest": "r_interpret",
+         "stage": "new"
+        },
+        {
+         "quest": "r_doubt",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Do you believe in her?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "miller_orrin": {
+  "entry": [
+   {
+    "if": {
+     "quest": "r_interpret",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "r_interpret_1"
+   },
+   {
+    "if": {
+     "quest": "r_flood",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "r_flood_0"
+   },
+   {
+    "if": {
+     "quest": "r_flood",
+     "stage": 0
+    },
+    "node": "r_flood_0_wait"
+   },
+   {
+    "if": {
+     "quest": "r_flood",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "r_flood_1"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "r_interpret_1": {
+    "text": "Water, is it. Well, I'm moving the grain up the hill. If you're wrong you can carry it down.",
+    "options": [
+     {
+      "text": "Agreed.",
+      "do": [
+       [
+        "advance",
+        "r_interpret"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "r_flood_0": {
+    "text": "That's them gone. Now. The river is where it always was. What do you say?",
+    "options": [
+     {
+      "text": "This.",
+      "do": [
+       [
+        "vision",
+        "vision_flood"
+       ],
+       [
+        "advance",
+        "r_flood"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "r_flood_0_wait": {
+    "text": "Over the bridge road, to the south-east.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_flood_1_admit": {
+    "text": "You will, too? ...All right. Come again if you see something. I'll listen, and I'll check.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_flood_1_reinterpret": {
+    "text": "Convenient flood. Folk will like the sound of that. I'm not sure I do.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_flood_1_silent": {
+    "text": "He watches you for a long while, then hands you the second sack.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_flood_1": {
+    "text": "Well?",
+    "options": [
+     {
+      "text": "I was wrong. I will carry your grain down.",
+      "goto": "r_flood_1_admit",
+      "do": [
+       [
+        "mark",
+        "r_flood",
+        "admit"
+       ],
+       [
+        "rep",
+        "free_merchants",
+        80
+       ],
+       [
+        "advance",
+        "r_flood"
+       ]
+      ]
+     },
+     {
+      "text": "It meant something else: the goblins were the flood.",
+      "goto": "r_flood_1_reinterpret",
+      "do": [
+       [
+        "mark",
+        "r_flood",
+        "reinterpret"
+       ],
+       [
+        "advance",
+        "r_flood"
+       ]
+      ]
+     },
+     {
+      "text": "Say nothing, and carry the grain.",
+      "goto": "r_flood_1_silent",
+      "do": [
+       [
+        "mark",
+        "r_flood",
+        "silent"
+       ],
+       [
+        "rep",
+        "free_merchants",
+        40
+       ],
+       [
+        "advance",
+        "r_flood"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_r_flood": {
+    "text": "No rain in nine days. And while we hauled sacks, the goblins came over the river to an empty mill. Help me drive them off, prophet.",
+    "options": [
+     {
+      "text": "I'll help.",
+      "do": [
+       [
+        "start_quest",
+        "r_flood"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Grain first, gods after.",
+    "options": [
+     {
+      "text": "About: The Flood That Did Not Come",
+      "goto": "offer_r_flood",
+      "if": {
+       "all": [
+        {
+         "quest": "r_flood",
+         "stage": "new"
+        },
+        {
+         "quest": "r_interpret",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "novice_ysolde": {
+  "entry": [
+   {
+    "if": {
+     "quest": "r_shrines",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "r_shrines_0"
+   },
+   {
+    "if": {
+     "quest": "r_shrines",
+     "stage": 0
+    },
+    "node": "r_shrines_0_wait"
+   },
+   {
+    "if": {
+     "quest": "r_covenant",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "r_covenant_2"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "offer_r_prince": {
+    "text": "Hathra sent word of you. There is a prince in Aurelheim who has asked whether any god is worth an oath. I think you should not answer him. I think you should go.",
+    "options": [
+     {
+      "text": "I'll go north.",
+      "do": [
+       [
+        "start_quest",
+        "r_prince"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "offer_r_student": {
+    "text": "In Nefershal a student called Sean takes arguments apart for amusement. Take him your best one. You will learn whether you have one.",
+    "options": [
+     {
+      "text": "I'll go south.",
+      "do": [
+       [
+        "start_quest",
+        "r_student"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "r_shrines_0": {
+    "text": "Did she speak? No? You sat at all of them anyway. Keep this staff; it was waiting for someone to lean on it.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "r_shrines"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "r_shrines_0_wait": {
+    "text": "Seven, in the garden.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_r_shrines": {
+    "text": "Nobody has sat at all seven since before the black banner. I have swept them. Sweeping is not sitting.",
+    "options": [
+     {
+      "text": "I'll sit at each.",
+      "do": [
+       [
+        "start_quest",
+        "r_shrines"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "r_covenant_2_counsel": {
+    "text": "Then they can dismiss you. Good. I will remind you that you said it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_covenant_2_voice": {
+    "text": "Carefully. A voice nobody may question is the thing we are leaving.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_covenant_2_needed": {
+    "text": "And who says what is needed? Ask them. Keep asking.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_covenant_2": {
+    "text": "They ask what you are to them. What will you be?",
+    "options": [
+     {
+      "text": "A counsellor, never a ruler.",
+      "goto": "r_covenant_2_counsel",
+      "do": [
+       [
+        "mark",
+        "r_covenant",
+        "counsel"
+       ],
+       [
+        "rep",
+        "covenant",
+        100
+       ],
+       [
+        "advance",
+        "r_covenant"
+       ],
+       [
+        "vision",
+        "vision_traveller"
+       ]
+      ]
+     },
+     {
+      "text": "Her voice among them.",
+      "goto": "r_covenant_2_voice",
+      "do": [
+       [
+        "mark",
+        "r_covenant",
+        "voice"
+       ],
+       [
+        "rep",
+        "covenant",
+        60
+       ],
+       [
+        "advance",
+        "r_covenant"
+       ],
+       [
+        "vision",
+        "vision_traveller"
+       ]
+      ]
+     },
+     {
+      "text": "Whatever is needed, and no more.",
+      "goto": "r_covenant_2_needed",
+      "do": [
+       [
+        "mark",
+        "r_covenant",
+        "needed"
+       ],
+       [
+        "rep",
+        "covenant",
+        80
+       ],
+       [
+        "advance",
+        "r_covenant"
+       ],
+       [
+        "vision",
+        "vision_traveller"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_r_covenant": {
+    "text": "A prince who will not kneel and a student who will not agree. You want them to stand together. Ask them, and ask them to bring nothing they would mind losing.",
+    "options": [
+     {
+      "text": "I'll ask.",
+      "do": [
+       [
+        "start_quest",
+        "r_covenant"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Mind the wet floor.",
+    "options": [
+     {
+      "text": "About: The Prince in the North",
+      "goto": "offer_r_prince",
+      "if": {
+       "all": [
+        {
+         "quest": "r_prince",
+         "stage": "new"
+        },
+        {
+         "quest": "r_flood",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Student in the South",
+      "goto": "offer_r_student",
+      "if": {
+       "all": [
+        {
+         "quest": "r_student",
+         "stage": "new"
+        },
+        {
+         "quest": "r_flood",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Seven Cold Shrines",
+      "goto": "offer_r_shrines",
+      "if": {
+       "all": [
+        {
+         "quest": "r_shrines",
+         "stage": "new"
+        },
+        {
+         "quest": "r_prince",
+         "stage": "done"
+        },
+        {
+         "quest": "r_student",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Two Crowns and a Doubtful Prophet",
+      "goto": "offer_r_covenant",
+      "if": {
+       "all": [
+        {
+         "quest": "r_covenant",
+         "stage": "new"
+        },
+        {
+         "quest": "r_shrines",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "prince_jacob": {
+  "entry": [
+   {
+    "if": {
+     "quest": "r_prince",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "r_prince_0"
+   },
+   {
+    "if": {
+     "quest": "r_prince",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "r_prince_1"
+   },
+   {
+    "if": {
+     "quest": "r_prince",
+     "stage": 1
+    },
+    "node": "r_prince_1_wait"
+   },
+   {
+    "if": {
+     "quest": "r_prince",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "r_prince_2"
+   },
+   {
+    "if": {
+     "quest": "r_covenant",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "r_covenant_0"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "r_prince_0": {
+    "text": "Another holy man. Wolves killed two of my watch last night. Has your goddess an opinion?",
+    "options": [
+     {
+      "text": "Show me the wolves.",
+      "do": [
+       [
+        "advance",
+        "r_prince"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "r_prince_1": {
+    "text": "You fight like a clerk, but you stayed. So: why should a king kneel?",
+    "options": [
+     {
+      "text": "Hear me.",
+      "do": [
+       [
+        "advance",
+        "r_prince"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "r_prince_1_wait": {
+    "text": "North-west. Do not go hungry.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_prince_2_watch": {
+    "text": "Huh. That I can do tonight.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_prince_2_bargain": {
+    "text": "A bargain I understand. And when a man of hers dies anyway?",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_prince_2_water": {
+    "text": "That is the oddest thing anyone has said in this hall. Sit. Tell me.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_prince_2": {
+    "text": "Why?",
+    "options": [
+     {
+      "text": "He need not. Keep faith with your watch first.",
+      "goto": "r_prince_2_watch",
+      "do": [
+       [
+        "mark",
+        "r_prince",
+        "watch"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        80
+       ],
+       [
+        "advance",
+        "r_prince"
+       ]
+      ]
+     },
+     {
+      "text": "Because she protects those who honour her.",
+      "goto": "r_prince_2_bargain",
+      "do": [
+       [
+        "mark",
+        "r_prince",
+        "bargain"
+       ],
+       [
+        "rep",
+        "covenant",
+        40
+       ],
+       [
+        "advance",
+        "r_prince"
+       ]
+      ]
+     },
+     {
+      "text": "I cannot say. I came because I saw water.",
+      "goto": "r_prince_2_water",
+      "do": [
+       [
+        "mark",
+        "r_prince",
+        "water"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        40
+       ],
+       [
+        "rep",
+        "covenant",
+        40
+       ],
+       [
+        "advance",
+        "r_prince"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "r_covenant_0": {
+    "text": "Stand beside a librarian? Beside, not behind. Very well.",
+    "options": [
+     {
+      "text": "Beside.",
+      "do": [
+       [
+        "advance",
+        "r_covenant"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "hello": {
+    "text": "State your business.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "student_sean": {
+  "entry": [
+   {
+    "if": {
+     "quest": "r_student",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "r_student_0"
+   },
+   {
+    "if": {
+     "quest": "r_student",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "r_student_1"
+   },
+   {
+    "if": {
+     "quest": "r_student",
+     "stage": 1
+    },
+    "node": "r_student_1_wait"
+   },
+   {
+    "if": {
+     "quest": "r_student",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "r_student_2"
+   },
+   {
+    "if": {
+     "quest": "r_covenant",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "r_covenant_1"
+   },
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "r_student_0": {
+    "text": "You see things. Good: so do the feverish. What tells yours apart?",
+    "options": [
+     {
+      "text": "Let me study.",
+      "do": [
+       [
+        "advance",
+        "r_student"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "r_student_1": {
+    "text": "And what tells yours apart?",
+    "options": [
+     {
+      "text": "This.",
+      "do": [
+       [
+        "advance",
+        "r_student"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "r_student_1_wait": {
+    "text": "The draft on the east lectern is yours, you said? The principles are in your Sanctuary. Read both.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_student_2_fruit": {
+    "text": "A test I can run. I will, you know.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_student_2_nobody": {
+    "text": "Then what use are you? No, wait. That is interesting.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_student_2_felt": {
+    "text": "So does the fever. But you came here to be asked, which the fever does not.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "r_student_2": {
+    "text": "Well?",
+    "options": [
+     {
+      "text": "Nothing I can prove. Judge it by what it makes me do.",
+      "goto": "r_student_2_fruit",
+      "do": [
+       [
+        "mark",
+        "r_student",
+        "fruit"
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        80
+       ],
+       [
+        "advance",
+        "r_student"
+       ]
+      ]
+     },
+     {
+      "text": "Nothing. Which is why nobody should obey it.",
+      "goto": "r_student_2_nobody",
+      "do": [
+       [
+        "mark",
+        "r_student",
+        "nobody"
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        80
+       ],
+       [
+        "advance",
+        "r_student"
+       ]
+      ]
+     },
+     {
+      "text": "It felt true.",
+      "goto": "r_student_2_felt",
+      "do": [
+       [
+        "mark",
+        "r_student",
+        "felt"
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        40
+       ],
+       [
+        "advance",
+        "r_student"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "r_covenant_1": {
+    "text": "With a soldier? If either of us may walk away, yes. A covenant you cannot leave is a siege.",
+    "options": [
+     {
+      "text": "You may.",
+      "do": [
+       [
+        "advance",
+        "r_covenant"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Ask me something difficult.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
  "captain_rhaz": {
   "entry": [
    {

@@ -23,4 +23,16 @@
 | Wat | Miner of Ironvale | Working clothes | Worried |
 | The Obsidian High Priest | Keeps a splinter of the Cube | Crimson robes, staff | Wards himself, style by style |
 
-Planned: a story campaign in which Moshe Reed is playable.
+## The Prophet's Road
+
+A single-player campaign played as Moshe Reed, before the main story. It unlocks
+on the title screen once the main story first brings you to him, and keeps its
+own save. Its cast:
+
+| Character | Role |
+| --- | --- |
+| Hathra | The old keeper at the hermitage who taught him |
+| Orrin | A miller who moves his grain on Reed's word |
+| Ysolde | A novice sweeping seven cold shrines |
+| Prince Jacob | Before the crown |
+| Sean | A student who takes arguments apart |

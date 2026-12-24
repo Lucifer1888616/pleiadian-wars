@@ -33,11 +33,18 @@ var rng := RandomNumberGenerator.new()
 var pvp_enabled := true
 var xp_rate := 1.0
 var offline := false
+var campaign := "main"  # "reed" is Moshe Reed's own story, played alone
 var _next_id := 1
 ## Set when items moved between characters, so the server saves them together.
 var needs_save := false
 
-func _init(seed_value: int = 0) -> void:
+## Each story has its own people: Reed's meets everyone before they met him.
+static func cast_for(npc: String, story: String) -> bool:
+	var def: Dictionary = DB.table("npcs")[npc]
+	return def.hostile or def.get("only", "main") == story or npc == "merchant_tilda"
+
+func _init(seed_value: int = 0, story: String = "main") -> void:
+	campaign = story
 	if seed_value:
 		rng.seed = seed_value
 	else:
@@ -46,6 +53,8 @@ func _init(seed_value: int = 0) -> void:
 		var map := GameMap.new(map_id)
 		maps[map_id] = map
 		for entry in map.def.npcs:
+			if not cast_for(entry[0], campaign):
+				continue
 			var def: Dictionary = DB.table("npcs")[entry[0]]
 			var home := Vector2i(int(entry[1]), int(entry[2]))
 			var n := {"id": _next(), "type": entry[0], "map": map_id, "home": home, "pos": home,
@@ -65,6 +74,11 @@ func _next() -> int:
 func add_player(id: int, player_name: String, save: Dictionary = {}) -> PlayerState:
 	var p := PlayerState.create(id, player_name)
 	p.xp_rate = xp_rate
+	if campaign == "reed" and save.is_empty():
+		_as_reed(p)
+		players[id] = p
+		p.message("You are Moshe Reed, a copyist at the hermitage. You are not yet anyone's prophet.")
+		return p
 	if not save.is_empty():
 		p.load_save(save)
 	else:
@@ -77,6 +91,21 @@ func add_player(id: int, player_name: String, save: Dictionary = {}) -> PlayerSt
 			_drop(pile.map, Vector2i(int(pile.x), int(pile.y)), pile.item, int(pile.qty), p.name, int(pile.ticks), true)
 	p.message("Welcome to The Pleiadian Wars.")
 	return p
+
+## Reed arrives fully formed: he is a particular man, not a blank character.
+func _as_reed(p: PlayerState) -> void:
+	p.name = "Moshe Reed"
+	p.created = true
+	p.look = {"hair": 0, "skin": 2, "tunic": 1}
+	p.map_id = "hermitage"
+	p.pos = maps.hermitage.spawn
+	for skill in ["attack", "strength", "defense"]:
+		p.xp[skill] = Skills.xp_for_level(12)
+	p.xp.vitality = Skills.xp_for_level(20)
+	p.xp.devotion = Skills.xp_for_level(8)
+	p.hp = p.level("vitality")
+	p.devotion = p.max_devotion()
+	p.equip = {"weapon": "ash_quarterstaff", "head": "prophetic_head", "body": "prophetic_body", "legs": "prophetic_legs", "neck": "seven_amulet"}
 
 ## The save for a player, including their unclaimed death pile.
 func save_of(id: int) -> Dictionary:
@@ -706,6 +735,8 @@ func _die(p: PlayerState, killer: PlayerState = null) -> void:
 	p.renewal = 0
 	p.pvp_timer = 0
 	p.map_id = "sanctuary" if p.quests.get("journey", {}).get("done", false) else START_MAP
+	if campaign == "reed":
+		p.map_id = "hermitage"
 	p.pos = maps[p.map_id].spawn
 	p.steps = []
 	p.hp = p.level("vitality")
@@ -808,6 +839,15 @@ func _move_to(p: PlayerState, map_id: String, at: Vector2i) -> void:
 
 func _use_gate(p: PlayerState, def: Dictionary) -> void:
 	var need: Dictionary = def.get("require", {})
+	if need.has("campaign") and need.campaign != campaign:
+		p.message("An overgrown track. It is not yours to walk.")
+		return
+	if campaign == "reed":
+		# His story keeps to the old roads; the war's places come later.
+		if def.dest not in ["hermitage", "greenriver", "sanctuary", "aurelheim", "nefershal"]:
+			p.message("That road belongs to a later day.")
+			return
+		need = {}
 	if need.has("quest") and not p.quests.get(need.quest, {}).get("done", false):
 		p.message("The road is watched. Complete %s first." % DB.table("quests")[need.quest].name)
 		return
@@ -1178,6 +1218,9 @@ func _choose(p: PlayerState, choice: int) -> void:
 				_advance(p, act[1])
 			"mark":
 				p.marks[act[1]] = act[2]
+			"vision":
+				_open_book(p, act[1])
+				p.ui = {"type": "book", "book": act[1]}
 			"rep":
 				p.faction[act[1]] = p.faction.get(act[1], 0) + int(act[2])
 				p.message("Your standing with the %s rises." % DB.table("factions")[act[1]].name)
@@ -1371,7 +1414,7 @@ func snapshot(id: int) -> Dictionary:
 		"run": p.run, "energy": p.energy, "active": p.active, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
 		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
-		"look": p.look.duplicate(), "pvp": in_pvp(p), "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
+		"look": p.look.duplicate(), "pvp": in_pvp(p), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
 	s.events = p.events.duplicate()
 	return s
 

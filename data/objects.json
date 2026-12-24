@@ -899,5 +899,42 @@
    8
   ],
   "require": {}
+ },
+ "seer_stone": {
+  "name": "Standing stone",
+  "model": "obelisk",
+  "color": "#8fa090",
+  "action": "Sit at",
+  "kind": "station",
+  "task": true,
+  "done": "You sit until the stone is warm, or you are cold. It is hard to say which."
+ },
+ "road_hermitage": {
+  "name": "Track to the hermitage",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Climb",
+  "kind": "station",
+  "dest": "hermitage",
+  "arrive": [
+   18,
+   30
+  ],
+  "require": {
+   "campaign": "reed"
+  }
+ },
+ "road_from_hermitage": {
+  "name": "Path down to Greenriver",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "greenriver",
+  "arrive": [
+   24,
+   5
+  ],
+  "require": {}
  }
 }

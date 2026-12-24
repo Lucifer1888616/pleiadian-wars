@@ -15,6 +15,7 @@ const THEMES := {
 	"marches": [47, [0, 1, 3, 6, 7], 0.5, 79],     # the black banner: tense
 	"ironvale": [50, [0, 2, 3, 5, 7], 0.3, 83],    # siege: quick and low
 	"cube_temple": [40, [0, 1, 4, 6, 8], 0.85, 89],
+	"hermitage": [59, [0, 2, 4, 7, 9], 0.74, 97],  # high and quiet
 	"veil": [64, [0, 2, 6, 7, 11], 0.8, 67],        # between the rivers: still and strange
 }
 
