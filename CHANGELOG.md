@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Quieter, earthier colour. Item icons redrawn as shaded sprites with their own
+  shape for each kind of weapon; figures have fuller faces and smoother bodies.
 - The gold marker no longer vanishes when you are asked to bring something. It
   leads to the tree, rock or water, then to the bench, then back.
 

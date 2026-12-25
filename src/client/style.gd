@@ -1,30 +1,30 @@
 class_name Style
 extends RefCounted
-## The look of the world: flat facets, few sides and loud colour. Everything
+## The look of the world: flat facets and quiet, earthy colour. Everything
 ## that decides it is here, so it can be turned up or down in one place.
 
-## How much richer and brighter than the colour written in the data.
-const SATURATION := 1.4
-const BRIGHTNESS := 1.08
+## How the colour written in the data is richened or quietened.
+const SATURATION := 0.98
+const BRIGHTNESS := 0.99
 ## How far one facet may differ from its neighbour, in light and in hue.
-const FACET := 0.08
-const HUE := 0.012
+const FACET := 0.06
+const HUE := 0.005
 const GROUND := 0.035
 ## How much of each texture's grain is left (1 is all of it).
-const GRAIN := 0.3
+const GRAIN := 0.42
 ## Share of the sides a rounded shape keeps.
-const SIDES := 0.5
+const SIDES := 0.66
 ## Heads are drawn large, as in a carved figure.
 const HEAD := 1.15
 ## How far each ground tile keeps its own colour, not its neighbours'.
 const PATCHWORK := 0.4
-const SUN := Color("#fff0cc")
-const SHADOW := Color("#b0a8ec")
+const SUN := Color("#fbf0da")
+const SHADOW := Color("#b6bac8")
 
 static func vivid(c: Color) -> Color:
 	# Greys stay grey: stone and steel should not turn into sweets.
-	var rich := c.s if c.s < 0.08 else minf(c.s * SATURATION + 0.05, 1.0)
-	return Color.from_hsv(c.h, rich, minf(c.v * BRIGHTNESS + 0.03, 1.0), c.a)
+	var rich := c.s if c.s < 0.08 else minf(c.s * SATURATION, 0.86)
+	return Color.from_hsv(c.h, rich, minf(c.v * BRIGHTNESS + 0.01, 0.95), c.a)
 
 static func sides(n: int) -> int:
 	return n if n <= 5 else maxi(int(round(n * SIDES)) + 1, 5)
@@ -55,4 +55,4 @@ static func ground(c: Color, at: Vector3) -> Color:
 ## The sky, deeper than the data has it.
 static func sky(c: Color) -> Color:
 	var rich := vivid(c)
-	return Color.from_hsv(rich.h, minf(rich.s * 1.05, 1.0), rich.v)
+	return Color.from_hsv(rich.h, rich.s * 0.85, rich.v * 0.96)
