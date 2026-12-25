@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.36.1: A gentler first fight
 
 - The first fight no longer kills most newcomers. Goblins hit for 1 and have 6
   health; before, a new character who did not eat died 176 times in 200. The
