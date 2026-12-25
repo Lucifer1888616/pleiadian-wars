@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1771,3 +1771,52 @@ func _suggestions() -> void:
 	check(hard.slice(0, Hud.OFFERED).all(func(h): return not h), "a newcomer is not offered a hard fight")
 	check(hard.find(true) >= 0 and hard.slice(hard.find(true)).all(func(h): return h), "hard fights come last")
 	check(Wayfinder.danger("moor_watch") > 40 and Wayfinder.danger("crown_fit") == 0, "danger is read from what is to be fought")
+
+func _training() -> void:
+	# Every skill that is gathered, made or practised has something better to
+	# move on to.
+	var top := {}
+	for o in DB.table("objects").values():
+		if o.has("skill"):
+			top[o.skill] = maxi(top.get(o.skill, 0), int(o.level))
+	for station in DB.table("recipes").values():
+		for r in station:
+			top[r.skill] = maxi(top.get(r.skill, 0), int(r.level))
+	for skill in ["woodcutting", "fishing", "hunting", "farming", "herbalism", "archaeology", "cooking", "alchemy", "fletching",
+			"construction", "tailoring", "agility", "stealth", "discernment", "beast_lore", "dimensional_studies"]:
+		check(top.get(skill, 0) >= 55, "%s goes beyond the beginner (%d)" % [skill, top.get(skill, 0)])
+	# And each new thing can be worked by someone able to.
+	var sim := Sim.new(107)
+	var p := sim.add_player(1, "Grinder")
+	set_level(p, Skills.names(), 90)
+	p.hp = 90
+	for type in ["ironwood_tree", "sunwood_tree", "moonwort_patch", "starbloom_patch", "wheat_field", "sunfruit_vine", "deep_trail", "old_trail",
+			"barrow_dig", "elder_dig", "strongbox_iron", "strongbox_gold", "rope_walk", "high_ledge", "bear_signs", "golem_tracks",
+			"forged_stele", "false_oracle", "narrow_rift", "deep_rift"]:
+		var def: Dictionary = DB.table("objects")[type]
+		var found := false
+		for map_id in sim.maps:
+			for o in sim.maps[map_id].objects:
+				if o.type != type or found:
+					continue
+				found = true
+				p.map_id = map_id
+				p.pos = beside(sim.maps[map_id], o.pos)
+				p.inv.fill(null)
+				p.add_item("hatchet", 1)
+				var before: int = p.xp[def.skill]
+				sim.command(1, {"t": "interact", "kind": "object", "id": o.id})
+				for i in 80:
+					p.hp = 90
+					sim.tick()
+					if p.action.is_empty():
+						sim.command(1, {"t": "interact", "kind": "object", "id": o.id})
+				check(p.xp[def.skill] > before, "%s teaches %s" % [type, def.skill])
+		check(found, type + " is somewhere to be found")
+	p.venom = 40
+	p.inv.fill(null)
+	p.add_item("great_draught", 1)
+	p.hp = 10
+	p.eat_cooldown = 0
+	sim.command(1, {"t": "item", "slot": 0, "action": "eat"})
+	check(p.venom == 0 and p.hp == 40, "the greater draughts heal more and still cure")

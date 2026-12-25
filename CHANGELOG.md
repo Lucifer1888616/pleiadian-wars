@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.35: Room to train
 
+- Higher tiers for woodcutting, herbalism, farming, hunting, archaeology,
+  stealth, agility, beast lore, discernment and dimensional studies, in the
+  newer lands, with new logs, herbs, crops, food, stronger healing draughts,
+  arrows, two cloaks and two building works. Protocol 33.
 - A search box in the bank: by name, by where a thing is worn, or "food".
 - The quest journal offers six quests at a time: the story first, then what you
   can manage nearest to you, with the level of each fight shown.

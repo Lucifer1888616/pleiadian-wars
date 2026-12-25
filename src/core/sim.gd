@@ -1408,7 +1408,7 @@ func _item_action(p: PlayerState, slot: int, verb: String) -> void:
 				p.inv[slot] = null
 				p.hp = mini(p.hp + int(def.heal), p.level("vitality"))
 				p.message("You eat the %s." % def.name.to_lower())
-				if item == "healing_draught" and p.venom > 0:
+				if DB.item(item).get("cures", item == "healing_draught") and p.venom > 0:
 					p.venom = 0
 					p.message("The poison is stopped.")
 		"drop":

@@ -5339,6 +5339,97 @@
   "req": {},
   "quest": true
  },
+ "ironwood_log": {
+  "name": "Ironwood logs",
+  "icon": "log",
+  "color": "#6a5a52",
+  "value": 34
+ },
+ "sunwood_log": {
+  "name": "Sunwood logs",
+  "icon": "log",
+  "color": "#e0a848",
+  "value": 110
+ },
+ "moonwort": {
+  "name": "Moonwort",
+  "icon": "herb",
+  "color": "#a8c8f0",
+  "value": 22
+ },
+ "starbloom": {
+  "name": "Starbloom",
+  "icon": "herb",
+  "color": "#f0c0f8",
+  "value": 70
+ },
+ "strong_draught": {
+  "name": "Strong healing draught",
+  "icon": "potion",
+  "color": "#c83a90",
+  "value": 120,
+  "heal": 20,
+  "cures": true
+ },
+ "great_draught": {
+  "name": "Great healing draught",
+  "icon": "potion",
+  "color": "#8a2ad8",
+  "value": 320,
+  "heal": 30,
+  "cures": true
+ },
+ "wheat": {
+  "name": "Wheat",
+  "icon": "herb",
+  "color": "#e8d060",
+  "value": 9
+ },
+ "sunfruit": {
+  "name": "Sunfruit",
+  "icon": "food",
+  "color": "#f08830",
+  "value": 30,
+  "heal": 4
+ },
+ "loaf": {
+  "name": "Country loaf",
+  "icon": "food",
+  "color": "#c8903c",
+  "value": 40,
+  "heal": 12
+ },
+ "sunfruit_pie": {
+  "name": "Sunfruit pie",
+  "icon": "food",
+  "color": "#e8a848",
+  "value": 120,
+  "heal": 21
+ },
+ "fen_cloak": {
+  "name": "Fenweave cloak",
+  "icon": "cape",
+  "color": "#6a9a80",
+  "value": 420,
+  "slot": "cape",
+  "defence": 10,
+  "devotion_bonus": 2,
+  "req": {
+   "defense": 30
+  }
+ },
+ "sun_cloak": {
+  "name": "Sunweave cloak",
+  "icon": "cape",
+  "color": "#e8b848",
+  "value": 1400,
+  "slot": "cape",
+  "defence": 14,
+  "devotion_bonus": 4,
+  "req": {
+   "defense": 55
+  }
+ },
  "presence_cloak": {
   "name": "Cloak of the Presence",
   "icon": "cape",

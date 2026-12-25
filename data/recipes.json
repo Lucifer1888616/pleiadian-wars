@@ -2717,6 +2717,31 @@
    "burn": true
   },
   {
+   "name": "Country loaf",
+   "skill": "cooking",
+   "level": 25,
+   "xp": 120,
+   "inputs": {
+    "wheat": 2
+   },
+   "output": "loaf",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Sunfruit pie",
+   "skill": "cooking",
+   "level": 55,
+   "xp": 300,
+   "inputs": {
+    "sunfruit": 2,
+    "wheat": 1
+   },
+   "output": "sunfruit_pie",
+   "qty": 1,
+   "burn": true
+  },
+  {
    "name": "Cooked mackerel",
    "skill": "cooking",
    "level": 10,
@@ -2889,6 +2914,32 @@
    "output": "river_ring",
    "qty": 1,
    "burn": false
+  },
+  {
+   "name": "Ironwood arrows x45",
+   "skill": "fletching",
+   "level": 40,
+   "xp": 260,
+   "inputs": {
+    "ironwood_log": 1,
+    "feather": 8
+   },
+   "output": "arrows",
+   "qty": 45,
+   "burn": false
+  },
+  {
+   "name": "Sunwood arrows x60",
+   "skill": "fletching",
+   "level": 70,
+   "xp": 560,
+   "inputs": {
+    "sunwood_log": 1,
+    "feather": 10
+   },
+   "output": "arrows",
+   "qty": 60,
+   "burn": false
   }
  ],
  "loom": [
@@ -2953,6 +3004,32 @@
    "output": "prophetic_head",
    "qty": 1,
    "burn": false
+  },
+  {
+   "name": "Fenweave cloak",
+   "skill": "tailoring",
+   "level": 40,
+   "xp": 380,
+   "inputs": {
+    "linen": 6,
+    "moonwort": 3
+   },
+   "output": "fen_cloak",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sunweave cloak",
+   "skill": "tailoring",
+   "level": 60,
+   "xp": 700,
+   "inputs": {
+    "linen": 8,
+    "starbloom": 4
+   },
+   "output": "sun_cloak",
+   "qty": 1,
+   "burn": false
   }
  ],
  "cauldron": [
@@ -2965,6 +3042,30 @@
     "river_herb": 2
    },
    "output": "healing_draught",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Strong healing draught",
+   "skill": "alchemy",
+   "level": 25,
+   "xp": 130,
+   "inputs": {
+    "moonwort": 2
+   },
+   "output": "strong_draught",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Great healing draught",
+   "skill": "alchemy",
+   "level": 55,
+   "xp": 330,
+   "inputs": {
+    "starbloom": 2
+   },
+   "output": "great_draught",
    "qty": 1,
    "burn": false
   }
@@ -3059,6 +3160,32 @@
     "bronze_bar": 1
    },
    "output": "glyph_rubbing",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mend the old wall",
+   "skill": "construction",
+   "level": 30,
+   "xp": 190,
+   "inputs": {
+    "ironwood_log": 2,
+    "steel_bar": 1
+   },
+   "output": "",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Raise a watch beacon",
+   "skill": "construction",
+   "level": 60,
+   "xp": 430,
+   "inputs": {
+    "sunwood_log": 2,
+    "mithralite_bar": 1
+   },
+   "output": "",
    "qty": 1,
    "burn": false
   }

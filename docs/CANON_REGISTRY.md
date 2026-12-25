@@ -100,6 +100,9 @@ Eastwold, Red Hark and the Brood Mother.
 
 Added with sea fishing (new): the moonray, and Old Cask's quest.
 
+Added with the higher training tiers (new): ironwood, sunwood, moonwort,
+starbloom and sunfruit, and the things made from them.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

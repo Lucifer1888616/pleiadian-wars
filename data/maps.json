@@ -3173,6 +3173,16 @@
     "mine_mouth_out",
     28,
     52
+   ],
+   [
+    "golem_tracks",
+    34,
+    10
+   ],
+   [
+    "golem_tracks",
+    44,
+    12
    ]
   ],
   "npcs": [
@@ -4518,6 +4528,31 @@
     "glow_mouth_out",
     28,
     52
+   ],
+   [
+    "starbloom_patch",
+    24,
+    9
+   ],
+   [
+    "starbloom_patch",
+    26,
+    9
+   ],
+   [
+    "starbloom_patch",
+    30,
+    9
+   ],
+   [
+    "narrow_rift",
+    40,
+    30
+   ],
+   [
+    "narrow_rift",
+    12,
+    35
    ]
   ],
   "npcs": [
@@ -5845,6 +5880,41 @@
     "crypt_stair_out",
     24,
     60
+   ],
+   [
+    "elder_dig",
+    15,
+    6
+   ],
+   [
+    "elder_dig",
+    22,
+    6
+   ],
+   [
+    "elder_dig",
+    29,
+    6
+   ],
+   [
+    "false_oracle",
+    9,
+    40
+   ],
+   [
+    "false_oracle",
+    38,
+    40
+   ],
+   [
+    "deep_rift",
+    36,
+    23
+   ],
+   [
+    "deep_rift",
+    12,
+    23
    ]
   ],
   "npcs": [
@@ -6947,6 +7017,16 @@
     "hold_door_out",
     22,
     44
+   ],
+   [
+    "strongbox_gold",
+    18,
+    5
+   ],
+   [
+    "strongbox_gold",
+    25,
+    5
    ]
   ],
   "npcs": [
@@ -9323,6 +9403,16 @@
     "sewer_grate_out",
     26,
     40
+   ],
+   [
+    "forged_stele",
+    20,
+    12
+   ],
+   [
+    "forged_stele",
+    30,
+    12
    ]
   ],
   "npcs": [
@@ -19293,6 +19383,61 @@
     114
    ],
    [
+    "ironwood_tree",
+    300,
+    130
+   ],
+   [
+    "ironwood_tree",
+    303,
+    130
+   ],
+   [
+    "ironwood_tree",
+    306,
+    130
+   ],
+   [
+    "ironwood_tree",
+    309,
+    130
+   ],
+   [
+    "deep_trail",
+    328,
+    98
+   ],
+   [
+    "deep_trail",
+    336,
+    98
+   ],
+   [
+    "deep_trail",
+    338,
+    98
+   ],
+   [
+    "old_trail",
+    334,
+    134
+   ],
+   [
+    "old_trail",
+    340,
+    134
+   ],
+   [
+    "bear_signs",
+    340,
+    132
+   ],
+   [
+    "bear_signs",
+    304,
+    134
+   ],
+   [
     "bronze_rock",
     294,
     160
@@ -19603,6 +19748,31 @@
     168
    ],
    [
+    "barrow_dig",
+    296,
+    192
+   ],
+   [
+    "barrow_dig",
+    301,
+    192
+   ],
+   [
+    "barrow_dig",
+    306,
+    192
+   ],
+   [
+    "high_ledge",
+    344,
+    190
+   ],
+   [
+    "high_ledge",
+    346,
+    194
+   ],
+   [
     "herb_patch",
     314,
     270
@@ -19706,6 +19876,26 @@
     "glow_mouth",
     320,
     238
+   ],
+   [
+    "moonwort_patch",
+    312,
+    254
+   ],
+   [
+    "moonwort_patch",
+    315,
+    254
+   ],
+   [
+    "moonwort_patch",
+    318,
+    254
+   ],
+   [
+    "moonwort_patch",
+    322,
+    254
    ],
    [
     "barley_field",
@@ -20183,6 +20373,66 @@
     306
    ],
    [
+    "wheat_field",
+    80,
+    306
+   ],
+   [
+    "wheat_field",
+    82,
+    306
+   ],
+   [
+    "wheat_field",
+    84,
+    306
+   ],
+   [
+    "wheat_field",
+    86,
+    306
+   ],
+   [
+    "wheat_field",
+    88,
+    306
+   ],
+   [
+    "wheat_field",
+    90,
+    306
+   ],
+   [
+    "sunfruit_vine",
+    122,
+    306
+   ],
+   [
+    "sunfruit_vine",
+    124,
+    306
+   ],
+   [
+    "sunfruit_vine",
+    126,
+    306
+   ],
+   [
+    "sunfruit_vine",
+    128,
+    306
+   ],
+   [
+    "sunfruit_vine",
+    130,
+    306
+   ],
+   [
+    "site",
+    102,
+    326
+   ],
+   [
     "locked_coffer",
     196,
     290
@@ -20200,6 +20450,21 @@
    [
     "hold_door",
     207,
+    290
+   ],
+   [
+    "strongbox_iron",
+    200,
+    290
+   ],
+   [
+    "strongbox_iron",
+    205,
+    290
+   ],
+   [
+    "strongbox_iron",
+    212,
     290
    ],
    [
@@ -20236,6 +20501,36 @@
     "keep_door",
     301,
     316
+   ],
+   [
+    "sunwood_tree",
+    274,
+    314
+   ],
+   [
+    "sunwood_tree",
+    277,
+    314
+   ],
+   [
+    "sunwood_tree",
+    279,
+    314
+   ],
+   [
+    "rope_walk",
+    322,
+    332
+   ],
+   [
+    "rope_walk",
+    322,
+    339
+   ],
+   [
+    "site",
+    290,
+    350
    ],
    [
     "barley_field",
