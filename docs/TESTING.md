@@ -106,3 +106,11 @@ time.
 Follows the route of every quest in a playtest log and lists aggressive
 creatures far above the walker's level. It should report none.
 
+## The packaged build
+
+    GODOT=/path/to/godot tools/check_build.sh build/linux/pleiadian-wars.x86_64
+
+Starts the exported game's title screen, then runs it as a server and joins it
+with the network test's clients. The build workflow runs this after exporting.
+Only the Linux build is checked: nobody has run the Windows or macOS builds.
+

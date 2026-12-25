@@ -48,6 +48,8 @@ jobs:
           test -s build/linux/pleiadian-wars.x86_64
           test -s build/windows/pleiadian-wars.exe
           test -s build/macos/pleiadian-wars.zip
+          # Non-empty is not the same as working: start it and join it.
+          tools/check_build.sh build/linux/pleiadian-wars.x86_64
           # A tar keeps the executable bit, which artifact zips would drop.
           tar -C build/linux -czf build/pleiadian-wars-linux.tar.gz pleiadian-wars.x86_64
 

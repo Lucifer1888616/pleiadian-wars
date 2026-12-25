@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The build workflow now starts the exported Linux game, hosts with it and
+  joins it, instead of only checking that the files exist.
+
 ## 0.24: Kinder to newcomers
 
 - One-time hints in the chat: following the marker, combat stances, eating,

@@ -44,6 +44,12 @@ title screen lets you play his own story, set before yours, with a separate save
 GODOT=/path/to/godot tools/run_server.sh 7777
 ```
 
+The downloaded Linux build can host without Godot or the source:
+
+```bash
+./pleiadian-wars.x86_64 --headless -- --server --port=7777
+```
+
 Open **UDP** port 7777. A new name and password creates a character. Back up the
 save folder the server prints. Options after `--`: `--port=`, `--max-players=`,
 `--save-dir=`. Server rules, bans, mods and security notes are in
