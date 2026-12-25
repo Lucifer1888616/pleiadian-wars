@@ -635,16 +635,11 @@ static func _head(b: Builder, look: String, neck: float, skin: Color, hair: Colo
 				[at.call(0, 0.14, 0.0), 0.126, 0.128], [at.call(0, 0.2, -0.006), 0.128, 0.132], [at.call(0, 0.252, -0.014), 0.103, 0.11],
 				[at.call(0, 0.282, -0.018), 0.05, 0.056]], 12, skin)
 			var iris := Color("#ffcf3a") if goblin else (Color("#3d5bd8") if look == "pleiadian" else eyes)
-			# eyes with their whites, brows over them, a nose and a mouth
+			# a carved face: two bold marks and a wedge
 			for x in [-1, 1]:
-				b.box(at.call(x * 0.048, 0.138, 0.126), Vector3(0.044, 0.024, 0.012), Color("#e8e2d8"))
-				b.box(at.call(x * 0.044, 0.138, 0.133), Vector3(0.019, 0.022, 0.006), iris.darkened(0.25) if not goblin else iris)
-				b.rod(at.call(x * 0.018, 0.168, 0.135), at.call(x * 0.082, 0.165, 0.118), 0.011, 0.007, 4, hair.darkened(0.25) if not goblin else skin.darkened(0.4))
-				if not goblin:
-					b.blob(at.call(x * 0.128, 0.122, -0.006), Vector3(0.016, 0.036, 0.024), skin.darkened(0.08), 6, 0.0)
+				b.box(at.call(x * 0.048, 0.14, 0.128), Vector3(0.042, 0.026, 0.012), iris.darkened(0.35) if not goblin else iris)
 			var long := 0.03 if goblin else 0.0
-			b.rod(at.call(0, 0.15, 0.127), at.call(0, 0.09, 0.156 + long), 0.009, 0.024, 4, skin.lightened(0.05))
-			b.box(at.call(0, 0.058, 0.113), Vector3(0.052, 0.012, 0.01), skin.darkened(0.38))
+			b.rod(at.call(0, 0.158, 0.126), at.call(0, 0.082, 0.158 + long), 0.008, 0.028, 3, skin.lightened(0.08))
 			if goblin:
 				for x in [-1, 1]:
 					b.rod(at.call(x * 0.11, 0.14, -0.01), at.call(x * 0.34, 0.23, -0.07), 0.05, 0.003, 5, skin.darkened(0.08))

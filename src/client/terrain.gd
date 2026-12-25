@@ -204,7 +204,7 @@ func water(rect: Rect2i) -> MeshInstance3D:
 			any = true
 			for i in [0, 1, 2, 0, 2, 3]:
 				var c: Vector2i = t + [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)][i]
-				st.set_color(Color("#4a7c9c").darkened(0.1 if hash(c) % 3 == 0 else 0.0))
+				st.set_color(Color("#3e8ab0").darkened(0.12 if hash(c) % 3 == 0 else 0.0))
 				st.set_normal(Vector3.UP)
 				st.add_vertex(Vector3(c.x, WATER_LEVEL, c.y))
 	if not any:

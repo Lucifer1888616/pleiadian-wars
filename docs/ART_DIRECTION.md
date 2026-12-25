@@ -5,11 +5,11 @@ taken from RuneScape**: no models, textures, icons, sounds or interface images.
 
 ## The look
 
-Carved and painted rather than photographed, in quiet earthy colour.
+Abstract: carved and painted rather than photographed, in lightly vivid colour.
 Every face is flat with its own shade, rounded shapes keep about half their
-sides and rings, colours are held a little under full strength, grey
+sides and rings, colours are pushed a little richer, grey
 things stay grey, textures are a light grain, sunlight is warm and shadows
-soft grey. The settings are in `src/client/style.gd`.
+soft violet. The settings are in `src/client/style.gd`.
 
 ## World
 
@@ -23,7 +23,7 @@ soft grey. The settings are in `src/client/style.gd`.
 
 ## Figures
 
-Angular, with heads a little large, faces with eyes, brows, a nose and a mouth,
+Angular, with heads a little large, faces cut as two marks and a wedge,
 and hands as single blades. Bodies are shaped from elliptical rings
 (`Builder.loft`), with knees and elbows. Limbs stride, breathe, swing by weapon
 type and act out each craft, with the tool in hand.
