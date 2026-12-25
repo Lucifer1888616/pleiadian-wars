@@ -85,6 +85,13 @@ static func create(player_id: int, player_name: String) -> PlayerState:
 func level(skill: String) -> int:
 	return Skills.level_for_xp(xp.get(skill, 0))
 
+## Whether an arm's power has been taken further by its second chapter.
+func deep(power: String) -> bool:
+	for id in quests:
+		if quests[id].done and DB.table("quests").get(id, {}).get("deepens", "") == power:
+			return true
+	return false
+
 func max_devotion() -> int:
 	return 10 + level("devotion") + equipment_bonus("devotion_bonus")
 
@@ -98,7 +105,7 @@ func message(text: String) -> void:
 func gain(skill: String, amount: int) -> void:
 	if amount <= 0:
 		return
-	amount = maxi(1, int(amount * xp_rate * (1.1 if active == "lamp_of_wisdom" else 1.0)))
+	amount = maxi(1, int(amount * xp_rate * ((1.0 + (1.0 / 6.0 if deep("lamp_of_wisdom") else 0.1)) if active == "lamp_of_wisdom" else 1.0)))
 	var before := level(skill)
 	xp[skill] = mini(xp[skill] + amount, Skills.MAX_XP)
 	events.append({"t": "xp", "skill": skill, "amount": amount})

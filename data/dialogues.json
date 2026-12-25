@@ -383,6 +383,23 @@
      }
     ]
    },
+   "offer_arm2_compassion": {
+    "text": "Vesh has been packing and unpacking a sack for three days. He will not say he wants to go, because nobody has ordered him to want it. Go to him.",
+    "options": [
+     {
+      "text": "I'll go.",
+      "do": [
+       [
+        "start_quest",
+        "arm2_compassion"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "Oaks and ore to the west and north-west, trout in the river, fields to the south. The strongbox keeps what you leave in it.",
     "options": [
@@ -483,6 +500,22 @@
          "quest": "tale_emerald_crown_2",
          "stage": 1,
          "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Arm of Compassion: Letting Go of Vesh",
+      "goto": "offer_arm2_compassion",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_compassion",
+         "stage": "new"
+        },
+        {
+         "quest": "arm_compassion",
+         "stage": "done"
         }
        ]
       }
@@ -2370,6 +2403,125 @@
      }
     ]
    },
+   "arm2_liberation_0": {
+    "text": "Well? What did you get?",
+    "options": [
+     {
+      "text": "Nothing.",
+      "do": [
+       [
+        "advance",
+        "arm2_liberation"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm2_liberation_0_wait": {
+    "text": "All seven. Nothing is at the end of it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_liberation_1_knees": {
+    "text": "Ha! The only report I have ever believed.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_liberation_1_quiet": {
+    "text": "Don't describe it further. You'll start keeping it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_liberation_1_nothing": {
+    "text": "Then I have nothing to add, which for me is a discipline.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_liberation_1": {
+    "text": "Are you sure?",
+    "options": [
+     {
+      "text": "Sore knees.",
+      "goto": "arm2_liberation_1_knees",
+      "do": [
+       [
+        "mark",
+        "arm2_liberation",
+        "knees"
+       ],
+       [
+        "advance",
+        "arm2_liberation"
+       ]
+      ]
+     },
+     {
+      "text": "A quiet I did not have to keep.",
+      "goto": "arm2_liberation_1_quiet",
+      "do": [
+       [
+        "mark",
+        "arm2_liberation",
+        "quiet"
+       ],
+       [
+        "advance",
+        "arm2_liberation"
+       ]
+      ]
+     },
+     {
+      "text": "Nothing, and I did not mind.",
+      "goto": "arm2_liberation_1_nothing",
+      "do": [
+       [
+        "mark",
+        "arm2_liberation",
+        "nothing"
+       ],
+       [
+        "advance",
+        "arm2_liberation"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_arm2_liberation": {
+    "text": "People who are given a ring for letting go tend to hold the ring very tightly. I did. Sit at all seven shrines once more, for nothing.",
+    "options": [
+     {
+      "text": "For nothing, then.",
+      "do": [
+       [
+        "start_quest",
+        "arm2_liberation"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "It did. That should frighten us more than if it had failed.",
     "options": [
@@ -2708,6 +2860,61 @@
         },
         {
          "quest": "revelation",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Liberation: After the Ring",
+      "goto": "arm2_liberation_0",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_liberation",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Arm of Liberation: After the Ring",
+      "goto": "arm2_liberation_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_liberation",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Liberation: After the Ring",
+      "goto": "arm2_liberation_1",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_liberation",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Arm of Liberation: After the Ring",
+      "goto": "offer_arm2_liberation",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_liberation",
+         "stage": "new"
+        },
+        {
+         "quest": "arm_liberation",
          "stage": "done"
         }
        ]
@@ -4731,6 +4938,40 @@
      }
     ]
    },
+   "arm2_courage_2": {
+    "text": "Hm. I would have stopped you. Which is why you weren't to ask.",
+    "options": [
+     {
+      "text": "I didn't.",
+      "do": [
+       [
+        "advance",
+        "arm2_courage"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_arm2_courage": {
+    "text": "My men cheer when a legionary falls. I did too. Drive them off the road once more, and afterwards go to their wounded with the Abbess, before anyone can tell you not to.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "arm2_courage"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "The Crown arms those who stand for it.",
     "options": [
@@ -4900,6 +5141,35 @@
           "emerald_crown",
           50
          ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Courage: The Ones Left on the Field",
+      "goto": "arm2_courage_2",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_courage",
+         "stage": 2,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Arm of Courage: The Ones Left on the Field",
+      "goto": "offer_arm2_courage",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_courage",
+         "stage": "new"
+        },
+        {
+         "quest": "arm_courage",
+         "stage": "done"
         }
        ]
       }
@@ -5211,6 +5481,23 @@
      }
     ]
    },
+   "offer_arm2_discernment": {
+    "text": "They say the oasis spring has begun to speak, that it says it is the Lady, and that it asks for everything people own. Sennu keeps it. Find out what you can.",
+    "options": [
+     {
+      "text": "I'll listen.",
+      "do": [
+       [
+        "start_quest",
+        "arm2_discernment"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Mind the scrolls.",
     "options": [
@@ -5360,6 +5647,22 @@
           "sapphire_crown",
           50
          ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Arm of Discernment: The Voice in the Spring",
+      "goto": "offer_arm2_discernment",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_discernment",
+         "stage": "new"
+        },
+        {
+         "quest": "arm_discernment",
+         "stage": "done"
         }
        ]
       }
@@ -8483,6 +8786,77 @@
      }
     ]
    },
+   "arm2_wisdom_2_admit": {
+    "text": "In front of them. Yes. That will cost me, which is how I know it is right.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_wisdom_2_away": {
+    "text": "To one who disagrees with me. I shall write the letter before I can think better of it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_wisdom_2": {
+    "text": "What shall I tell the child?",
+    "options": [
+     {
+      "text": "Say 'I don't know' to them, often.",
+      "goto": "arm2_wisdom_2_admit",
+      "do": [
+       [
+        "mark",
+        "arm2_wisdom",
+        "admit"
+       ],
+       [
+        "advance",
+        "arm2_wisdom"
+       ]
+      ]
+     },
+     {
+      "text": "Send them away to another teacher.",
+      "goto": "arm2_wisdom_2_away",
+      "do": [
+       [
+        "mark",
+        "arm2_wisdom",
+        "away"
+       ],
+       [
+        "advance",
+        "arm2_wisdom"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_arm2_wisdom": {
+    "text": "A novice has learned every sentence I ever said and says them back in my own voice. I am horrified. Ask two people who never studied with me what they do when they do not know.",
+    "options": [
+     {
+      "text": "I'll ask them.",
+      "do": [
+       [
+        "start_quest",
+        "arm2_wisdom"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "Something is honoured here. Whether 'there' and 'is' are the right words for it, I decline to say, and I decline to say it is nothing.",
     "options": [
@@ -8552,6 +8926,35 @@
          "quest": "tale_radiant_path_1",
          "stage": 1,
          "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Wisdom: The Lamp Turned Down",
+      "goto": "arm2_wisdom_2",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_wisdom",
+         "stage": 2,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Arm of Wisdom: The Lamp Turned Down",
+      "goto": "offer_arm2_wisdom",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_wisdom",
+         "stage": "new"
+        },
+        {
+         "quest": "arm_wisdom",
+         "stage": "done"
         }
        ]
       }
@@ -8731,6 +9134,102 @@
      }
     ]
    },
+   "arm2_compassion_0": {
+    "text": "'There are others. In the east. Not told they may stop.' A long silence. 'It is not permitted to want this.'",
+    "options": [
+     {
+      "text": "Who would forbid it?",
+      "do": [
+       [
+        "advance",
+        "arm2_compassion"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm2_compassion_1": {
+    "text": "He takes them, and then does not know how to stand.",
+    "options": [
+     {
+      "text": "One more thing.",
+      "do": [
+       [
+        "advance",
+        "arm2_compassion"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm2_compassion_1_wait": {
+    "text": "He waits.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_compassion_2_choose": {
+    "text": "'If I choose.' He says it twice. He does not leave today. He leaves tomorrow, early.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_compassion_2_miss": {
+    "text": "He had no order for this. He puts his hand flat on your chest, briefly, as the legion never would.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_compassion_2": {
+    "text": "'State... say what you want me to do.'",
+    "options": [
+     {
+      "text": "Go, and come back only if you choose.",
+      "goto": "arm2_compassion_2_choose",
+      "do": [
+       [
+        "mark",
+        "arm2_compassion",
+        "choose"
+       ],
+       [
+        "advance",
+        "arm2_compassion"
+       ]
+      ]
+     },
+     {
+      "text": "I will miss you. Go all the same.",
+      "goto": "arm2_compassion_2_miss",
+      "do": [
+       [
+        "mark",
+        "arm2_compassion",
+        "miss"
+       ],
+       [
+        "advance",
+        "arm2_compassion"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "topic_0": {
     "text": "That is not a report I know how to give.",
     "options": [
@@ -8782,6 +9281,58 @@
    "hello": {
     "text": "Awaiting instruction.",
     "options": [
+     {
+      "text": "Report: The Arm of Compassion: Letting Go of Vesh",
+      "goto": "arm2_compassion_0",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_compassion",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Compassion: Letting Go of Vesh",
+      "goto": "arm2_compassion_1",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_compassion",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Arm of Compassion: Letting Go of Vesh",
+      "goto": "arm2_compassion_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_compassion",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Compassion: Letting Go of Vesh",
+      "goto": "arm2_compassion_2",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_compassion",
+         "stage": 2,
+         "ready": true
+        }
+       ]
+      }
+     },
      {
       "text": "Are you well?",
       "goto": "topic_0",
@@ -9130,6 +9681,125 @@
      }
     ]
    },
+   "arm2_sovereignty_0": {
+    "text": "Well. Did you free them, or only stop them?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "arm2_sovereignty"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm2_sovereignty_0_wait": {
+    "text": "Crush them. They will not start it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_sovereignty_1_stopped": {
+    "text": "Yes. Remember that the next time you free someone with a weapon.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_sovereignty_1_freed": {
+    "text": "Perhaps. Be slower to decide it for someone who can answer back.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_sovereignty_1_unknown": {
+    "text": "No. Nor can the ones giving orders, which ought to trouble them more.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_sovereignty_1": {
+    "text": "Which was it?",
+    "options": [
+     {
+      "text": "Only stopped them.",
+      "goto": "arm2_sovereignty_1_stopped",
+      "do": [
+       [
+        "mark",
+        "arm2_sovereignty",
+        "stopped"
+       ],
+       [
+        "advance",
+        "arm2_sovereignty"
+       ]
+      ]
+     },
+     {
+      "text": "Freed them: an order with no end is a prison.",
+      "goto": "arm2_sovereignty_1_freed",
+      "do": [
+       [
+        "mark",
+        "arm2_sovereignty",
+        "freed"
+       ],
+       [
+        "advance",
+        "arm2_sovereignty"
+       ]
+      ]
+     },
+     {
+      "text": "I cannot tell from outside.",
+      "goto": "arm2_sovereignty_1_unknown",
+      "do": [
+       [
+        "mark",
+        "arm2_sovereignty",
+        "unknown"
+       ],
+       [
+        "advance",
+        "arm2_sovereignty"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_arm2_sovereignty": {
+    "text": "In the Pale there are guardians of crystal still keeping a door for masters long gone. They cannot leave off. Break some, and then tell me whether that freed anything.",
+    "options": [
+     {
+      "text": "I'll go north.",
+      "do": [
+       [
+        "start_quest",
+        "arm2_sovereignty"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "I follow the road. I have sat with her people and with those who have other gods, or none. The good ones share food.",
     "options": [
@@ -9318,6 +9988,61 @@
           "nameless_wanderers",
           150
          ]
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Sovereignty: Orders From Nobody",
+      "goto": "arm2_sovereignty_0",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_sovereignty",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Arm of Sovereignty: Orders From Nobody",
+      "goto": "arm2_sovereignty_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_sovereignty",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Sovereignty: Orders From Nobody",
+      "goto": "arm2_sovereignty_1",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_sovereignty",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Arm of Sovereignty: Orders From Nobody",
+      "goto": "offer_arm2_sovereignty",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_sovereignty",
+         "stage": "new"
+        },
+        {
+         "quest": "arm_sovereignty",
+         "stage": "done"
         }
        ]
       }
@@ -14838,6 +15563,56 @@
      }
     ]
    },
+   "arm2_courage_0": {
+    "text": "You did the first part. The second is harder and nobody will sing about it.",
+    "options": [
+     {
+      "text": "What do you need?",
+      "do": [
+       [
+        "advance",
+        "arm2_courage"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm2_courage_0_wait": {
+    "text": "In the Marches. The Abbess waits in Aurelheim.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_courage_1": {
+    "text": "We will carry these out tonight. Some of them will try to bite.",
+    "options": [
+     {
+      "text": "I expect so.",
+      "do": [
+       [
+        "advance",
+        "arm2_courage"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm2_courage_1_wait": {
+    "text": "Draughts from the cauldron.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Come in out of the wind, whatever you believe.",
     "options": [
@@ -14888,6 +15663,58 @@
         {
          "quest": "place_abbey",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Courage: The Ones Left on the Field",
+      "goto": "arm2_courage_0",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_courage",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Arm of Courage: The Ones Left on the Field",
+      "goto": "arm2_courage_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_courage",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Courage: The Ones Left on the Field",
+      "goto": "arm2_courage_1",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_courage",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Arm of Courage: The Ones Left on the Field",
+      "goto": "arm2_courage_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_courage",
+         "stage": 1,
+         "ready": false
         }
        ]
       }
@@ -15114,6 +15941,23 @@
      }
     ]
    },
+   "arm2_wisdom_1": {
+    "text": "On water you don't know? Slowly, with a pole, and you don't pretend to the passengers.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "arm2_wisdom"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "hello": {
     "text": "No ferry today. The bridge has ruined me.",
     "options": [
@@ -15138,6 +15982,19 @@
         {
          "quest": "place_city_river",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Wisdom: The Lamp Turned Down",
+      "goto": "arm2_wisdom_1",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_wisdom",
+         "stage": 1,
+         "ready": true
         }
        ]
       }
@@ -15325,6 +16182,192 @@
      }
     ]
    },
+   "arm2_discernment_0": {
+    "text": "I hear it too, at dusk. It is kind until you hesitate. What she said before, as I have it, never minded hesitation.",
+    "options": [
+     {
+      "text": "What did she say?",
+      "do": [
+       [
+        "advance",
+        "arm2_discernment"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm2_discernment_1": {
+    "text": "You have it fresh. Now tell me what to tell the village.",
+    "options": [
+     {
+      "text": "Here it is.",
+      "do": [
+       [
+        "advance",
+        "arm2_discernment"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm2_discernment_1_wait": {
+    "text": "It lies beneath the statue.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_discernment_2_fruits": {
+    "text": "Then it does not matter whose voice it is, to refuse it. Good. That I can say to a frightened man.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_discernment_2_doubt": {
+    "text": "A rule short enough to remember at dusk. I will paint it by the water.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_discernment_2_listen": {
+    "text": "And if it is her, she will not mind. If it minds, we learn something.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_discernment_2": {
+    "text": "What do I say to them?",
+    "options": [
+     {
+      "text": "Judge it by what it asks, whoever it is.",
+      "goto": "arm2_discernment_2_fruits",
+      "do": [
+       [
+        "mark",
+        "arm2_discernment",
+        "fruits"
+       ],
+       [
+        "advance",
+        "arm2_discernment"
+       ]
+      ]
+     },
+     {
+      "text": "Give nothing to a voice that punishes doubt.",
+      "goto": "arm2_discernment_2_doubt",
+      "do": [
+       [
+        "mark",
+        "arm2_discernment",
+        "doubt"
+       ],
+       [
+        "advance",
+        "arm2_discernment"
+       ]
+      ]
+     },
+     {
+      "text": "Listen, and keep your purse shut.",
+      "goto": "arm2_discernment_2_listen",
+      "do": [
+       [
+        "mark",
+        "arm2_discernment",
+        "listen"
+       ],
+       [
+        "advance",
+        "arm2_discernment"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm2_regeneration_0": {
+    "text": "Good. Now the ground needs something back.",
+    "options": [
+     {
+      "text": "What?",
+      "do": [
+       [
+        "advance",
+        "arm2_regeneration"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm2_regeneration_0_wait": {
+    "text": "In the sour ground south of the village. They will not come for you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "arm2_regeneration_1": {
+    "text": "It will not be the field it was. It may be a good one.",
+    "options": [
+     {
+      "text": "That will do.",
+      "do": [
+       [
+        "advance",
+        "arm2_regeneration"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "arm2_regeneration_1_wait": {
+    "text": "Seed and mint.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_arm2_regeneration": {
+    "text": "Little black things with red seams are in the soil south of Greenriver. They came with the banner and stayed. Nothing you sow will hold while they drink.",
+    "options": [
+     {
+      "text": "I'll clear them.",
+      "do": [
+       [
+        "start_quest",
+        "arm2_regeneration"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Drink. Talk after.",
     "options": [
@@ -15362,6 +16405,126 @@
         {
          "quest": "place_oasis",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Discernment: The Voice in the Spring",
+      "goto": "arm2_discernment_0",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_discernment",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Discernment: The Voice in the Spring",
+      "goto": "arm2_discernment_1",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_discernment",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Arm of Discernment: The Voice in the Spring",
+      "goto": "arm2_discernment_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_discernment",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Discernment: The Voice in the Spring",
+      "goto": "arm2_discernment_2",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_discernment",
+         "stage": 2,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Regeneration: What Feeds on the Field",
+      "goto": "arm2_regeneration_0",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_regeneration",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Arm of Regeneration: What Feeds on the Field",
+      "goto": "arm2_regeneration_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_regeneration",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Regeneration: What Feeds on the Field",
+      "goto": "arm2_regeneration_1",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_regeneration",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Arm of Regeneration: What Feeds on the Field",
+      "goto": "arm2_regeneration_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_regeneration",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Arm of Regeneration: What Feeds on the Field",
+      "goto": "offer_arm2_regeneration",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_regeneration",
+         "stage": "new"
+        },
+        {
+         "quest": "arm_regeneration",
+         "stage": "done"
         }
        ]
       }
@@ -15611,6 +16774,23 @@
      }
     ]
    },
+   "arm2_wisdom_0": {
+    "text": "When I don't know whose face it was? I stand it up anyway, and I don't carve a name.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "arm2_wisdom"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "hello": {
     "text": "Gods come down like anyone. Somebody has to pick them up.",
     "options": [
@@ -15661,6 +16841,19 @@
         {
          "quest": "place_valley",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Arm of Wisdom: The Lamp Turned Down",
+      "goto": "arm2_wisdom_0",
+      "if": {
+       "all": [
+        {
+         "quest": "arm2_wisdom",
+         "stage": 0,
+         "ready": true
         }
        ]
       }

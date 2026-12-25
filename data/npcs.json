@@ -2943,5 +2943,79 @@
   "hp": 1,
   "beard": "#e8e4d0",
   "staff": "#8a6a40"
+ },
+ "crystal_guardian": {
+  "name": "Crystal guardian",
+  "look": "crystal",
+  "level": 38,
+  "hp": 58,
+  "attack": 30,
+  "defence": 36,
+  "max_hit": 7,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "resonance_crystal",
+    "chance": 0.35,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 40,
+    "max": 120
+   },
+   {
+    "item": "relic",
+    "chance": 0.06,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 40,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#8fd8e8",
+   "cloth": "#d8f4ff"
+  },
+  "weak": "crush"
+ },
+ "cube_parasite": {
+  "name": "Cube parasite",
+  "look": "scarab",
+  "level": 20,
+  "hp": 26,
+  "attack": 18,
+  "defence": 12,
+  "max_hit": 4,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 0.8,
+    "min": 10,
+    "max": 40
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.4,
+    "min": 4,
+    "max": 10
+   }
+  ],
+  "aggro": 0,
+  "respawn": 25,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#5a1420"
+  },
+  "scale": 0.6,
+  "weak": "slash"
  }
 }

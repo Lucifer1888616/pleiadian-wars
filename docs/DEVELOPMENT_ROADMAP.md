@@ -27,13 +27,12 @@ and load.
 
 - Royal courts, advisers,
   commanders, personal storylines, and longer faction storylines than the two chapters each has.
-- Longer questlines for the seven arms: each is one short quest today.
+- Longer questlines for the seven arms: each has two short chapters today.
 - A longer Prophet's Road: it is seven quests. Visions are few.
 - In Act III, *The Six Faces of Dominion* is six monuments, not the
   six Guardians as bosses.
 - Species-specific animations and backgrounds.
-- Monsters not yet in: crystal guardians and
-  dimensional parasites.
+- Dimensional parasites as such: the Cube parasites are the only parasite.
 - Festivals, hymns, pilgrimages, offerings, religious debates.
 - Silver and gold currency, auction house, caravans, houses, estates, guild halls.
 - guild window, settings window.

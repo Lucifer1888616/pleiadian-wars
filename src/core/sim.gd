@@ -587,10 +587,12 @@ func _combat_xp(p: PlayerState, dmg: int) -> void:
 	p.gain("vitality", dmg * 5)
 
 static func _guard_level(p: PlayerState) -> int:
-	return p.level("defense") + (6 if p.stance == "defensive" else 0) + (8 if p.active == "harmonic_accord" else 0) + (8 if _standing(p) else 0)
+	return p.level("defense") + (6 if p.stance == "defensive" else 0) + (8 if p.active == "harmonic_accord" else 0) + (8 if _standing(p) else 0) \
+		+ (6 if p.active == "unbowed" and p.deep("unbowed") else 0)
 
 static func _standing(p: PlayerState) -> bool:
-	return p.active == "stand_between" and p.hp * 2 < p.level("vitality")
+	var line := 3 if p.deep("stand_between") else 2  # quarters of full health
+	return p.active == "stand_between" and p.hp * 4 < p.level("vitality") * line
 
 ## How much of a blow of `style` gets through an active ward.
 static func _warded(p: PlayerState, style: String, share: float) -> float:
@@ -903,8 +905,9 @@ func _slam(n: Dictionary, slam: Dictionary, target: PlayerState) -> void:
 					tiles.append(t)
 	if tiles.is_empty():
 		return
-	n.next_slam = tick_count + int(slam.every) + (2 if target.active == "true_sight" else 0)
-	var warning := int(slam.delay) + (2 if target.active == "true_sight" else 0)
+	var sight: int = 0 if target.active != "true_sight" else (3 if target.deep("true_sight") else 2)
+	n.next_slam = tick_count + int(slam.every) + sight
+	var warning := int(slam.delay) + sight
 	hazards.append({"map": n.map, "tiles": tiles, "at": tick_count + warning, "damage": int(slam.damage), "source": n.id})
 	target.message("%s %s" % [DB.table("npcs")[n.type].name, warn])
 
@@ -1198,10 +1201,13 @@ func _use_ability(p: PlayerState, id: String) -> void:
 		else:
 			p.active = id
 		return
-	if p.devotion < int(a.cost):
-		p.message("You need %d devotion for %s." % [int(a.cost), a.name])
+	var cost := int(a.cost)
+	if id == "seventh_arm" and p.deep(id):
+		cost /= 2
+	if p.devotion < cost:
+		p.message("You need %d devotion for %s." % [cost, a.name])
 		return
-	p.devotion -= int(a.cost)
+	p.devotion -= cost
 	if id == "compassionate_restoration":
 		p.hp = mini(p.hp + p.level("vitality") / 4, p.level("vitality"))
 	elif id == "sevenfold_liberation":
@@ -1210,22 +1216,24 @@ func _use_ability(p: PlayerState, id: String) -> void:
 	elif id == "unbound_step":
 		p.energy = 100
 	elif id == "open_hand":
+		var reach := 6 if p.deep(id) else 3
+		var part := 3 if p.deep(id) else 4
 		for other in players.values():
-			if other.map_id == p.map_id and _distance(other.pos, p.pos) <= 3:
-				other.hp = mini(other.hp + other.level("vitality") / 4, other.level("vitality"))
+			if other.map_id == p.map_id and _distance(other.pos, p.pos) <= reach:
+				other.hp = mini(other.hp + other.level("vitality") / part, other.level("vitality"))
 				if other != p:
 					other.message("%s's open hand restores you." % p.name)
 	elif id == "green_rising":
-		p.renewal = RENEWAL_TICKS
+		p.renewal = RENEWAL_TICKS * 3 / 2 if p.deep(id) else RENEWAL_TICKS
 	elif id == "seventh_arm":
 		if p.pvp_timer > 0:
-			p.devotion += int(a.cost)
+			p.devotion += cost
 			p.message("Not in the middle of a fight.")
 			return
 		_interrupt(p)
 		_move_to(p, "world", region_spawn("sanctuary"))
 	p.message("%s answers." % a.name)
-	p.gain("devotion", int(a.cost) * 6)
+	p.gain("devotion", cost * 6)
 
 ## Devotion is spent while a power is held and returns on its own otherwise.
 ## Running out ends the power and costs nothing more.
@@ -1504,6 +1512,9 @@ func _advance(p: PlayerState, quest: String) -> void:
 	state.done = true
 	p.events.append({"t": "quest"})
 	p.message("Quest complete: %s!" % def.name)
+	if def.has("deepens"):
+		var power: Dictionary = DB.table("abilities")[def.deepens]
+		p.message("%s deepens. %s" % [power.name, power.deeper])
 	for skill in def.reward.xp:
 		p.gain(skill, int(def.reward.xp[skill]))
 	if def.get("repeat", false):

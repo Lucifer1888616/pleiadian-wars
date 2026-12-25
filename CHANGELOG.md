@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.25: The arms, continued
 
+- A second chapter for each of the seven arms, each deepening that arm's power.
+- Crystal guardians in the Pale Wilderness and Cube parasites south of
+  Greenriver. Protocol 26.
 - The build workflow now starts the exported Linux game, hosts with it and
   joins it, instead of only checking that the files exist.
 

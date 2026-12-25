@@ -48,6 +48,11 @@ func _init() -> void:
 		for id in DB.table("quests"):
 			if id.begins_with("place_") and id != "place_city":
 				steps.append(id)
+	# ARMS=1 also plays each arm's second chapter.
+	if story == "main" and OS.get_environment("ARMS") != "":
+		for id in DB.table("quests"):
+			if id.begins_with("arm2_"):
+				steps.append(id)
 	# BOUNTIES=1 also hunts the four great beasts after the main story.
 	if story == "main" and OS.get_environment("BOUNTIES") != "":
 		steps.append_array(["bounty_giant", "bounty_serpent", "bounty_pharaoh", "bounty_dragon"])
@@ -58,7 +63,7 @@ func _init() -> void:
 		if step.begins_with("tale_"):
 			# The bot does not grind contracts: it is handed the standing.
 			p.faction[DB.table("quests")[step].faction] = maxi(p.faction.get(DB.table("quests")[step].faction, 0), 150)
-		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("beyond_") or step in ["seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"] or step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step.begins_with("bounty_") or step.begins_with("place_") or step.begins_with("war_") or step in ["impossible_tower", "forgotten_lab", "river_defense", "seven_bridges", "marches_freed", "black_citadel"] or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
+		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("beyond_") or step in ["seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"] or step.begins_with("arm_") or step.begins_with("arm2_") or step.begins_with("r_") or step.begins_with("pale_") or step.begins_with("bounty_") or step.begins_with("place_") or step.begins_with("war_") or step in ["impossible_tower", "forgotten_lab", "river_defense", "seven_bridges", "marches_freed", "black_citadel"] or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
 			arm(step)
 		else:
 			call(step)
@@ -239,13 +244,13 @@ func rearm() -> void:
 	dress()
 
 ## Banks what isn't food, tools, money or wearable.
-func tidy(keep: String = "") -> void:
+func tidy(keep: String = "", food_too: bool = false) -> void:
 	travel("greenriver")
 	until(func(): return p.ui.type == "bank", func(): use("bank"), 800)
 	for i in p.inv.size():
 		if p.inv[i] != null:
 			var def := DB.item(p.inv[i][0])
-			if not (def.has("heal") or p.inv[i][0] in ["arrows", "sigil_stone", "copper_coin", "hatchet", "pickaxe", "fishing_net", "emerald_seal", "sapphire_seal", keep]):
+			if not ((def.has("heal") and not food_too) or p.inv[i][0] in ["arrows", "sigil_stone", "copper_coin", "hatchet", "pickaxe", "fishing_net", "emerald_seal", "sapphire_seal", keep]):
 				sim.command(1, {"t": "bank", "op": "deposit", "slot": i, "qty": 1000000})
 	sim.command(1, {"t": "close"})
 
@@ -621,12 +626,9 @@ func fetch(item: String, amount: int) -> void:
 func make_room(items: Dictionary) -> void:
 	var needed := 6
 	for item in items:
-		needed += int(items[item])
+		# A draught takes two herbs to brew.
+		needed += int(items[item]) * (2 if item == "healing_draught" else 1)
 	tidy()
 	if p.free_slots() < needed:
 		# Spare food goes to the bank as well.
-		until(func(): return p.ui.type == "bank", func(): use("bank"), 800)
-		for i in p.inv.size():
-			if p.inv[i] != null and p.inv[i][0] in [FOOD, "bread"]:
-				sim.command(1, {"t": "bank", "op": "deposit", "slot": i, "qty": 1})
-		sim.command(1, {"t": "close"})
+		tidy("", true)

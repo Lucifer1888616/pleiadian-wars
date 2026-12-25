@@ -900,3 +900,63 @@
 - Step 1: Raise the three fallen images in the valley.
 - Step 2: Answer Old Paser.
 - Reward: Archaeology 1200 xp; Contemplation 600 xp; Old relic x1
+
+## The Arm of Wisdom: The Lamp Turned Down
+
+- Given by: Brother Ilan
+- After: The Arm of Wisdom: The Lamp
+- Step 1: Ask Old Paser, in the Valley of the Ancient Gods.
+- Step 2: Ask Ahset the ferrywoman, in the City of the Sacred River.
+- Step 3: Tell Brother Ilan what the novice should hear.
+- Reward: Discernment 2500 xp; Contemplation 1500 xp; Devotion 2000 xp; Covenant of Min-Hapi +40
+
+## The Arm of Sovereignty: Orders From Nobody
+
+- Given by: A nameless wanderer
+- After: The Arm of Sovereignty: The Mantle
+- Step 1: Break 4 crystal guardians in the south of the Pale Wilderness.
+- Step 2: Answer the Wanderer.
+- Reward: Defense 5000 xp; Discernment 1500 xp; Devotion 2000 xp; Covenant of Min-Hapi +40
+
+## The Arm of Compassion: Letting Go of Vesh
+
+- Given by: Elder Maren
+- After: The Arm of Compassion: The Open Hand
+- Step 1: Speak with Vesh in the Sanctuary.
+- Step 2: Bring Vesh 6 cooked trout and 2 healing draughts for the road.
+- Step 3: Say goodbye to Vesh.
+- Reward: Cooking 2000 xp; Herbalism 2000 xp; Devotion 2000 xp; Covenant of Min-Hapi +40
+
+## The Arm of Discernment: The Voice in the Spring
+
+- Given by: Scholar Nefret
+- After: The Arm of Discernment: The Circlet
+- Step 1: Ask Sennu at the Oasis of Regeneration.
+- Step 2: Read 'The Book of the Seven Arms' in the Sanctuary.
+- Step 3: Advise Sennu.
+- Reward: Discernment 4000 xp; Devotion 2000 xp; Covenant of Min-Hapi +40
+
+## The Arm of Courage: The Ones Left on the Field
+
+- Given by: Captain Aldric
+- After: The Arm of Courage: The Shield
+- Step 1: Drive back 6 Obsidian legionaries in the Marches.
+- Step 2: Bring Abbess Ymma 4 healing draughts.
+- Step 3: Tell Captain Aldric where the draughts went.
+- Reward: Attack 3000 xp; Defense 3000 xp; Devotion 2000 xp; Covenant of Min-Hapi +40
+
+## The Arm of Regeneration: What Feeds on the Field
+
+- Given by: Sennu of the oasis
+- After: The Arm of Regeneration: The Steps
+- Step 1: Clear out 8 Cube parasites south of Greenriver.
+- Step 2: Bring Sennu 10 barley and 4 rivermint.
+- Reward: Farming 3000 xp; Herbalism 2000 xp; Devotion 2000 xp; Covenant of Min-Hapi +40
+
+## The Arm of Liberation: After the Ring
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Arm of Liberation: The Ring
+- Step 1: Meditate at each of the seven shrines in the Sanctuary.
+- Step 2: Answer Moshe Reed.
+- Reward: Contemplation 5000 xp; Devotion 2000 xp; Covenant of Min-Hapi +40

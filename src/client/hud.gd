@@ -818,6 +818,8 @@ func _refresh_tab() -> void:
 				var b := _button("%s%s%s" % ["> " if you.active == id else "", a.name, "" if a.has("quest") else " (%d%s)" % [a.level, " res." if a.has("skill") else ""]],
 					func(): command.emit({"t": "ability", "id": key}))
 				b.tooltip_text = a.text + (" Costs %d devotion." % a.cost if a.has("cost") else " Drains devotion while held.")
+				if a.has("quest") and you.quests.get(a.quest.replace("arm_", "arm2_"), {}).get("done", false):
+					b.tooltip_text += "\nDeepened: " + a.deeper
 				var locked: bool = a.has("quest") and not you.quests.get(a.quest, {}).get("done", false)
 				b.disabled = level < int(a.level) or locked
 				if locked:

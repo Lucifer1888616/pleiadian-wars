@@ -75,6 +75,11 @@ Added with the named places (the names of the places are from the development
 brief; their residents and tasks are new): Hollin, Pim, Oda, Abbess Ymma, Teti,
 Ahset, Anu, Sennu, Meri and Old Paser.
 
+Added with the arms' second chapters (all new, awaiting the author's review):
+the chapters themselves, the voice in the oasis spring (the game does not say
+whose it is), Vesh leaving to find others of the legion, crystal guardians and
+Cube parasites.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

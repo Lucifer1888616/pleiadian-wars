@@ -5468,6 +5468,36 @@
     109
    ],
    [
+    "cube_parasite",
+    140,
+    130
+   ],
+   [
+    "cube_parasite",
+    144,
+    133
+   ],
+   [
+    "cube_parasite",
+    136,
+    133
+   ],
+   [
+    "cube_parasite",
+    142,
+    136
+   ],
+   [
+    "cube_parasite",
+    133,
+    131
+   ],
+   [
+    "cube_parasite",
+    134,
+    128
+   ],
+   [
     "old_hathra",
     188,
     80
@@ -5748,6 +5778,31 @@
     198
    ],
    [
+    "crystal_guardian",
+    173,
+    188
+   ],
+   [
+    "crystal_guardian",
+    179,
+    186
+   ],
+   [
+    "crystal_guardian",
+    190,
+    194
+   ],
+   [
+    "crystal_guardian",
+    168,
+    196
+   ],
+   [
+    "crystal_guardian",
+    182,
+    199
+   ],
+   [
     "frost_dragon",
     195,
     14
@@ -5865,12 +5920,12 @@
    [
     "sheep",
     139,
-    137
+    146
    ],
    [
     "sheep",
-    139,
-    146
+    138,
+    137
    ],
    [
     "sheep",

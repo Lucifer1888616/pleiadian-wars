@@ -11,6 +11,7 @@ from lore import BOOKS
 from world import compose
 from stories import tell
 from places import settle
+from arms import deepen
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data"
 
@@ -1625,6 +1626,8 @@ TOPICS = {
 }
 
 settle(globals())
+gfields = g
+deepen(globals())
 
 # who bothers whom (see Sim.notices)
 for k in ("archon_soldier", "archon_archer"):

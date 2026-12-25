@@ -5583,5 +5583,413 @@
   },
   "campaign": "main",
   "optional": true
+ },
+ "arm2_wisdom": {
+  "name": "The Arm of Wisdom: The Lamp Turned Down",
+  "giver": "brother_ilan",
+  "requires": "arm_wisdom",
+  "offer": "A novice has learned every sentence I ever said and says them back in my own voice. I am horrified. Ask two people who never studied with me what they do when they do not know.",
+  "accept": "I'll ask them.",
+  "stages": [
+   {
+    "journal": "Ask Old Paser, in the Valley of the Ancient Gods.",
+    "to": "old_paser",
+    "done": "When I don't know whose face it was? I stand it up anyway, and I don't carve a name.",
+    "reply": "Thank you.",
+    "working": "When I don't know whose face it was? I stand it up anyway, and I don't carve a name.",
+    "give": {}
+   },
+   {
+    "journal": "Ask Ahset the ferrywoman, in the City of the Sacred River.",
+    "to": "ferrywoman_ahset",
+    "done": "On water you don't know? Slowly, with a pole, and you don't pretend to the passengers.",
+    "reply": "Thank you.",
+    "working": "On water you don't know? Slowly, with a pole, and you don't pretend to the passengers.",
+    "give": {}
+   },
+   {
+    "journal": "Tell Brother Ilan what the novice should hear.",
+    "to": "brother_ilan",
+    "done": "What shall I tell the child?",
+    "working": "What shall I tell the child?",
+    "choices": [
+     {
+      "reply": "Say 'I don't know' to them, often.",
+      "value": "admit",
+      "answer": "In front of them. Yes. That will cost me, which is how I know it is right.",
+      "rep": {}
+     },
+     {
+      "reply": "Send them away to another teacher.",
+      "value": "away",
+      "answer": "To one who disagrees with me. I shall write the letter before I can think better of it.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "discernment": 2500,
+    "contemplation": 1500,
+    "devotion": 2000
+   },
+   "items": {},
+   "rep": {
+    "covenant": 40
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "deepens": "lamp_of_wisdom"
+ },
+ "arm2_sovereignty": {
+  "name": "The Arm of Sovereignty: Orders From Nobody",
+  "giver": "nameless_wanderer",
+  "requires": "arm_sovereignty",
+  "offer": "In the Pale there are guardians of crystal still keeping a door for masters long gone. They cannot leave off. Break some, and then tell me whether that freed anything.",
+  "accept": "I'll go north.",
+  "stages": [
+   {
+    "journal": "Break 4 crystal guardians in the south of the Pale Wilderness.",
+    "kill": {
+     "npc": "crystal_guardian",
+     "count": 4
+    },
+    "to": "nameless_wanderer",
+    "working": "Crush them. They will not start it.",
+    "done": "Well. Did you free them, or only stop them?",
+    "reply": "Let me think."
+   },
+   {
+    "journal": "Answer the Wanderer.",
+    "to": "nameless_wanderer",
+    "done": "Which was it?",
+    "working": "Which was it?",
+    "choices": [
+     {
+      "reply": "Only stopped them.",
+      "value": "stopped",
+      "answer": "Yes. Remember that the next time you free someone with a weapon.",
+      "rep": {}
+     },
+     {
+      "reply": "Freed them: an order with no end is a prison.",
+      "value": "freed",
+      "answer": "Perhaps. Be slower to decide it for someone who can answer back.",
+      "rep": {}
+     },
+     {
+      "reply": "I cannot tell from outside.",
+      "value": "unknown",
+      "answer": "No. Nor can the ones giving orders, which ought to trouble them more.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 5000,
+    "discernment": 1500,
+    "devotion": 2000
+   },
+   "items": {},
+   "rep": {
+    "covenant": 40
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "deepens": "unbowed"
+ },
+ "arm2_compassion": {
+  "name": "The Arm of Compassion: Letting Go of Vesh",
+  "giver": "elder_maren",
+  "requires": "arm_compassion",
+  "offer": "Vesh has been packing and unpacking a sack for three days. He will not say he wants to go, because nobody has ordered him to want it. Go to him.",
+  "accept": "I'll go.",
+  "stages": [
+   {
+    "journal": "Speak with Vesh in the Sanctuary.",
+    "to": "vesh",
+    "done": "'There are others. In the east. Not told they may stop.' A long silence. 'It is not permitted to want this.'",
+    "reply": "Who would forbid it?",
+    "working": "'There are others. In the east. Not told they may stop.' A long silence. 'It is not permitted to want this.'",
+    "give": {}
+   },
+   {
+    "journal": "Bring Vesh 6 cooked trout and 2 healing draughts for the road.",
+    "bring": {
+     "cooked_trout": 6,
+     "healing_draught": 2
+    },
+    "to": "vesh",
+    "working": "He waits.",
+    "done": "He takes them, and then does not know how to stand.",
+    "reply": "One more thing."
+   },
+   {
+    "journal": "Say goodbye to Vesh.",
+    "to": "vesh",
+    "done": "'State... say what you want me to do.'",
+    "working": "'State... say what you want me to do.'",
+    "choices": [
+     {
+      "reply": "Go, and come back only if you choose.",
+      "value": "choose",
+      "answer": "'If I choose.' He says it twice. He does not leave today. He leaves tomorrow, early.",
+      "rep": {}
+     },
+     {
+      "reply": "I will miss you. Go all the same.",
+      "value": "miss",
+      "answer": "He had no order for this. He puts his hand flat on your chest, briefly, as the legion never would.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "cooking": 2000,
+    "herbalism": 2000,
+    "devotion": 2000
+   },
+   "items": {},
+   "rep": {
+    "covenant": 40
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "deepens": "open_hand"
+ },
+ "arm2_discernment": {
+  "name": "The Arm of Discernment: The Voice in the Spring",
+  "giver": "scholar_nefret",
+  "requires": "arm_discernment",
+  "offer": "They say the oasis spring has begun to speak, that it says it is the Lady, and that it asks for everything people own. Sennu keeps it. Find out what you can.",
+  "accept": "I'll listen.",
+  "stages": [
+   {
+    "journal": "Ask Sennu at the Oasis of Regeneration.",
+    "to": "oasis_sennu",
+    "done": "I hear it too, at dusk. It is kind until you hesitate. What she said before, as I have it, never minded hesitation.",
+    "reply": "What did she say?",
+    "working": "I hear it too, at dusk. It is kind until you hesitate. What she said before, as I have it, never minded hesitation.",
+    "give": {}
+   },
+   {
+    "journal": "Read 'The Book of the Seven Arms' in the Sanctuary.",
+    "read": [
+     "seven_arms"
+    ],
+    "to": "oasis_sennu",
+    "working": "It lies beneath the statue.",
+    "done": "You have it fresh. Now tell me what to tell the village.",
+    "reply": "Here it is."
+   },
+   {
+    "journal": "Advise Sennu.",
+    "to": "oasis_sennu",
+    "done": "What do I say to them?",
+    "working": "What do I say to them?",
+    "choices": [
+     {
+      "reply": "Judge it by what it asks, whoever it is.",
+      "value": "fruits",
+      "answer": "Then it does not matter whose voice it is, to refuse it. Good. That I can say to a frightened man.",
+      "rep": {}
+     },
+     {
+      "reply": "Give nothing to a voice that punishes doubt.",
+      "value": "doubt",
+      "answer": "A rule short enough to remember at dusk. I will paint it by the water.",
+      "rep": {}
+     },
+     {
+      "reply": "Listen, and keep your purse shut.",
+      "value": "listen",
+      "answer": "And if it is her, she will not mind. If it minds, we learn something.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "discernment": 4000,
+    "devotion": 2000
+   },
+   "items": {},
+   "rep": {
+    "covenant": 40
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "deepens": "true_sight"
+ },
+ "arm2_courage": {
+  "name": "The Arm of Courage: The Ones Left on the Field",
+  "giver": "captain_aldric",
+  "requires": "arm_courage",
+  "offer": "My men cheer when a legionary falls. I did too. Drive them off the road once more, and afterwards go to their wounded with the Abbess, before anyone can tell you not to.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Drive back 6 Obsidian legionaries in the Marches.",
+    "kill": {
+     "npc": "obsidian_legionary",
+     "count": 6
+    },
+    "to": "abbess_ymma",
+    "working": "In the Marches. The Abbess waits in Aurelheim.",
+    "done": "You did the first part. The second is harder and nobody will sing about it.",
+    "reply": "What do you need?"
+   },
+   {
+    "journal": "Bring Abbess Ymma 4 healing draughts.",
+    "bring": {
+     "healing_draught": 4
+    },
+    "to": "abbess_ymma",
+    "working": "Draughts from the cauldron.",
+    "done": "We will carry these out tonight. Some of them will try to bite.",
+    "reply": "I expect so."
+   },
+   {
+    "journal": "Tell Captain Aldric where the draughts went.",
+    "to": "captain_aldric",
+    "done": "Hm. I would have stopped you. Which is why you weren't to ask.",
+    "reply": "I didn't.",
+    "working": "Hm. I would have stopped you. Which is why you weren't to ask.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 3000,
+    "defense": 3000,
+    "devotion": 2000
+   },
+   "items": {},
+   "rep": {
+    "covenant": 40
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "deepens": "stand_between"
+ },
+ "arm2_regeneration": {
+  "name": "The Arm of Regeneration: What Feeds on the Field",
+  "giver": "oasis_sennu",
+  "requires": "arm_regeneration",
+  "offer": "Little black things with red seams are in the soil south of Greenriver. They came with the banner and stayed. Nothing you sow will hold while they drink.",
+  "accept": "I'll clear them.",
+  "stages": [
+   {
+    "journal": "Clear out 8 Cube parasites south of Greenriver.",
+    "kill": {
+     "npc": "cube_parasite",
+     "count": 8
+    },
+    "to": "oasis_sennu",
+    "working": "In the sour ground south of the village. They will not come for you.",
+    "done": "Good. Now the ground needs something back.",
+    "reply": "What?"
+   },
+   {
+    "journal": "Bring Sennu 10 barley and 4 rivermint.",
+    "bring": {
+     "barley": 10,
+     "river_herb": 4
+    },
+    "to": "oasis_sennu",
+    "working": "Seed and mint.",
+    "done": "It will not be the field it was. It may be a good one.",
+    "reply": "That will do."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "farming": 3000,
+    "herbalism": 2000,
+    "devotion": 2000
+   },
+   "items": {},
+   "rep": {
+    "covenant": 40
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "deepens": "green_rising"
+ },
+ "arm2_liberation": {
+  "name": "The Arm of Liberation: After the Ring",
+  "giver": "moshe_reed",
+  "requires": "arm_liberation",
+  "offer": "People who are given a ring for letting go tend to hold the ring very tightly. I did. Sit at all seven shrines once more, for nothing.",
+  "accept": "For nothing, then.",
+  "stages": [
+   {
+    "journal": "Meditate at each of the seven shrines in the Sanctuary.",
+    "visit": [
+     "shrine_wisdom",
+     "shrine_sovereignty",
+     "shrine_compassion",
+     "shrine_discernment",
+     "shrine_courage",
+     "shrine_regeneration",
+     "shrine_liberation"
+    ],
+    "to": "moshe_reed",
+    "working": "All seven. Nothing is at the end of it.",
+    "done": "Well? What did you get?",
+    "reply": "Nothing."
+   },
+   {
+    "journal": "Answer Moshe Reed.",
+    "to": "moshe_reed",
+    "done": "Are you sure?",
+    "working": "Are you sure?",
+    "choices": [
+     {
+      "reply": "Sore knees.",
+      "value": "knees",
+      "answer": "Ha! The only report I have ever believed.",
+      "rep": {}
+     },
+     {
+      "reply": "A quiet I did not have to keep.",
+      "value": "quiet",
+      "answer": "Don't describe it further. You'll start keeping it.",
+      "rep": {}
+     },
+     {
+      "reply": "Nothing, and I did not mind.",
+      "value": "nothing",
+      "answer": "Then I have nothing to add, which for me is a discipline.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 5000,
+    "devotion": 2000
+   },
+   "items": {},
+   "rep": {
+    "covenant": 40
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "deepens": "seventh_arm"
  }
 }

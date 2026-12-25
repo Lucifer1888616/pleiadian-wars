@@ -65,14 +65,16 @@
   "level": 1,
   "quest": "arm_wisdom",
   "kind": "aura",
-  "text": "You learn a tenth faster."
+  "text": "You learn a tenth faster.",
+  "deeper": "You learn faster still: a sixth again."
  },
  "unbowed": {
   "name": "Unbowed",
   "level": 1,
   "quest": "arm_sovereignty",
   "kind": "aura",
-  "text": "Creatures will not start a fight with you."
+  "text": "Creatures will not start a fight with you.",
+  "deeper": "While unbowed you are also harder to strike."
  },
  "open_hand": {
   "name": "Open Hand",
@@ -80,21 +82,24 @@
   "quest": "arm_compassion",
   "kind": "instant",
   "cost": 8,
-  "text": "Heals you and everyone within three tiles."
+  "text": "Heals you and everyone within three tiles.",
+  "deeper": "The open hand reaches further and restores more."
  },
  "true_sight": {
   "name": "True Sight",
   "level": 1,
   "quest": "arm_discernment",
   "kind": "aura",
-  "text": "The ground warns you two ticks sooner."
+  "text": "The ground warns you two ticks sooner.",
+  "deeper": "The ground warns you a tick sooner again."
  },
  "stand_between": {
   "name": "Stand Between",
   "level": 1,
   "quest": "arm_courage",
   "kind": "aura",
-  "text": "Below half health you hit harder and are harder to hit."
+  "text": "Below half health you hit harder and are harder to hit.",
+  "deeper": "Stand Between wakes sooner: below three quarters of your health."
  },
  "green_rising": {
   "name": "Green Rising",
@@ -102,7 +107,8 @@
   "quest": "arm_regeneration",
   "kind": "instant",
   "cost": 9,
-  "text": "Restores health steadily for a while."
+  "text": "Restores health steadily for a while.",
+  "deeper": "Green Rising lasts half as long again."
  },
  "seventh_arm": {
   "name": "The Seventh Arm",
@@ -110,7 +116,8 @@
   "quest": "arm_liberation",
   "kind": "instant",
   "cost": 10,
-  "text": "Carries you back to the Sanctuary."
+  "text": "Carries you back to the Sanctuary.",
+  "deeper": "The Seventh Arm costs half the devotion."
  },
  "sevenfold_liberation": {
   "name": "Sevenfold Liberation",

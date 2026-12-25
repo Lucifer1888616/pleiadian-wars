@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1350,3 +1350,35 @@ func _hints() -> void:
 	hints.toggle()
 	check(hints.check(sim.snapshot(1)) != "", "and start again")
 	DirAccess.remove_absolute(path)
+
+func _second_chapters() -> void:
+	var sim := Sim.new(71)
+	var p := sim.add_player(1, "Adept")
+	set_level(p, ["devotion", "vitality"], 60)
+	var quests := DB.table("quests")
+	var chapters := quests.keys().filter(func(id): return id.begins_with("arm2_"))
+	check(chapters.size() == 7, "every arm has a second chapter")
+	for id in chapters:
+		var def: Dictionary = quests[id]
+		var power: String = def.deepens
+		check(DB.table("abilities")[power].quest == def.requires and DB.table("abilities")[power].has("deeper"), "%s deepens its own arm" % id)
+		p.quests[def.requires] = {"stage": 0, "kills": 0, "done": true}
+		check(not p.deep(power), power + " starts shallow")
+		p.inv.fill(null)
+		for n in sim.npcs.values():
+			if n.type == def.giver:
+				p.map_id = n.map
+				p.pos = beside(sim.maps[n.map], n.pos)
+		sim.command(1, {"t": "close"})
+		talk(sim, p, def.giver, ["About: " + def.name, def.accept])
+		finish(sim, p, id)
+		check(p.quests[id].done and p.deep(power), "finished " + id)
+	p.devotion = 40
+	p.pvp_timer = 0
+	sim.command(1, {"t": "ability", "id": "seventh_arm"})
+	check(p.devotion == 35, "the seventh arm costs half")
+	p.hp = 40
+	p.active = "stand_between"
+	check(Sim._standing(p), "stands between from three quarters")
+	p.hp = 50
+	check(not Sim._standing(p), "but not above")

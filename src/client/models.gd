@@ -307,6 +307,8 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 			return _wraith(Color(colors.get("skin", "#dbe4ee")), Color(colors.get("cloth", "#8c9ab0")))
 		"troll":
 			return _troll(Color(colors.get("skin", "#93a8b8")), Color(colors.get("cloth", "#4c4a52")))
+		"crystal":
+			return _crystal(Color(colors.get("skin", "#8fd8e8")), Color(colors.get("cloth", "#d8f4ff")))
 		"crocodile":
 			return _crocodile(Color(colors.get("skin", "#4a6a3a")), Color(colors.get("cloth", "#c8c890")))
 		"serpent":
@@ -1447,6 +1449,37 @@ static func _dragon(scales: Color, frost: Color) -> Node3D:
 			for t in [-0.07, 0.0, 0.07]:
 				b.tube([[foot, 0.04, 0.035], [foot + Vector3(t, -0.05, 0.13), 0.025, 0.02]], 6, scales.darkened(0.2))
 				b.rod(foot + Vector3(t, -0.05, 0.13), foot + Vector3(t * 1.2, -0.075, 0.2), 0.016, 0.001, 4, Color("#e8e4d8")))
+	return root
+
+## A standing figure grown out of clear stone.
+static func _crystal(body: Color, heart: Color) -> Node3D:
+	var root := Node3D.new()
+	var shard := func(b: Builder, from: Vector3, to: Vector3, wide: float, color: Color):
+		var mid := from.lerp(to, 0.7)
+		b.rod(from, mid, wide * 0.7, wide, 5, color)
+		b.rod(mid, to, wide, 0.004, 5, color.lightened(0.2))
+	var torso := _part(root, Vector3(0, 0.85, 0), "torso", func(b: Builder):
+		b.fixed = "metal"
+		shard.call(b, Vector3(0, -0.1, 0), Vector3(0, 0.62, 0), 0.23, body)
+		for x in [-1, 1]:
+			shard.call(b, Vector3(x * 0.1, 0.18, -0.02), Vector3(x * 0.4, 0.6, -0.08), 0.09, body.darkened(0.15))
+			shard.call(b, Vector3(x * 0.05, 0.0, -0.1), Vector3(x * 0.18, 0.5, -0.34), 0.07, body.darkened(0.25))
+		b.blob(Vector3(0, 0.2, 0.2), Vector3(0.08, 0.11, 0.05), heart, 6, 0.0))
+	_part(torso, Vector3(0, 0.66, 0.02), "head", func(b: Builder):
+		b.fixed = "metal"
+		shard.call(b, Vector3(0, -0.06, 0), Vector3(0, 0.3, 0), 0.12, body.lightened(0.1))
+		for x in [-0.05, 0.05]:
+			b.blob(Vector3(x, 0.08, 0.11), Vector3(0.022, 0.014, 0.012), Color("#203048"), 5, 0.0))
+	for side in [["arm_l", -1], ["arm_r", 1]]:
+		_part(root, Vector3(side[1] * 0.33, 1.28, 0), side[0], func(b: Builder):
+			b.fixed = "metal"
+			shard.call(b, Vector3.ZERO, Vector3(side[1] * 0.14, -0.4, 0.02), 0.1, body)
+			shard.call(b, Vector3(side[1] * 0.12, -0.34, 0.02), Vector3(side[1] * 0.1, -0.82, 0.12), 0.08, body.lightened(0.1)))
+	for side in [["leg_l", -0.15], ["leg_r", 0.15]]:
+		_part(root, Vector3(side[1], 0.8, 0), side[0], func(b: Builder):
+			b.fixed = "metal"
+			b.rod(Vector3.ZERO, Vector3(side[1] * 0.3, -0.45, 0.02), 0.11, 0.09, 5, body.darkened(0.15))
+			b.rod(Vector3(side[1] * 0.3, -0.45, 0.02), Vector3(side[1] * 0.4, -0.8, 0.04), 0.09, 0.13, 5, body.darkened(0.3)))
 	return root
 
 ## Long, low and armoured, with a great deal of jaw.
