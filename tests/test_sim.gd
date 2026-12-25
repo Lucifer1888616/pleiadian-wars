@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1299,3 +1299,54 @@ func _places() -> void:
 		talk(sim, p, def.giver, ["About: " + def.name, def.accept])
 		finish(sim, p, id)
 		check(p.quests[id].done, "finished " + id)
+
+func _notice() -> void:
+	var sim := Sim.new(61)
+	var p := sim.add_player(1, "Walker")
+	set_level(p, ["vitality"], 60)
+	var soldier := {}
+	for n in sim.npcs.values():
+		if n.type == "archon_soldier" and n.map == "world":
+			soldier = n
+			break
+	p.map_id = "world"
+	p.pos = beside(sim.maps.world, soldier.pos)
+	run(sim, 3)
+	check(soldier.target == 0, "a war leaves strangers to it alone")
+	p.quests.pale_warden = {"stage": 0, "kills": 1, "done": true}
+	run(sim, 3)
+	check(soldier.target == 1, "and finds those who have joined")
+	var knight := {}
+	for n in sim.npcs.values():
+		if n.type == "black_knight":
+			knight = n
+	p.map_id = "abbey"
+	p.pos = beside(sim.maps.abbey, knight.pos)
+	p.quests.beneath_abbey = {"stage": 0, "kills": 1, "done": true}
+	p.hp = p.level("vitality")
+	run(sim, 3)
+	check(knight.target == 0, "a beaten enemy does not start again")
+	sim.command(1, {"t": "interact", "kind": "npc", "id": knight.id, "action": "attack"})
+	run(sim, 30)
+	check(knight.hp < int(DB.table("npcs").black_knight.hp), "but can still be fought")
+
+func _hints() -> void:
+	var path := "user://hints_test.json"
+	DirAccess.remove_absolute(path)
+	var sim := Sim.new(67)
+	var p := sim.add_player(1, "Fresh")
+	sim.command(1, {"t": "create", "species": "human"})
+	var hints := Hints.new(path)
+	check(hints.check(sim.snapshot(1)).begins_with("Follow"), "the first hint points the way")
+	check(not hints.check(sim.snapshot(1)).begins_with("Follow"), "and is said once")
+	p.hp = 1
+	p.add_item("bread", 1)
+	check(hints.check(sim.snapshot(1)) == Hints.TEXT.eat, "low health with food")
+	p.inv.fill(null)
+	check(hints.check(sim.snapshot(1)) == Hints.TEXT.hungry, "low health without")
+	check(Hints.new(path).seen.has("eat"), "what was said is remembered")
+	hints.toggle()
+	check(hints.check(sim.snapshot(1)) == "", "hints can be turned off")
+	hints.toggle()
+	check(hints.check(sim.snapshot(1)) != "", "and start again")
+	DirAccess.remove_absolute(path)

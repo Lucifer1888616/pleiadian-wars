@@ -756,7 +756,7 @@ func _tick_npc(n: Dictionary) -> void:
 		n.erase("summoned")
 	if target == null and int(def.aggro) > 0:
 		for p in players.values():
-			if p.map_id == n.map and p.active != "unbowed" and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \
+			if p.map_id == n.map and p.active != "unbowed" and notices(def, p.quests) and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \
 					and _distance(n.home, p.pos) <= 11 and map.line_of_sight(n.pos, p.pos):
 				n.target = p.id
 				target = p
@@ -840,6 +840,14 @@ func _dismiss_minions() -> void:
 ## Those called to a side fight alongside: not one at a time.
 static func _kin(a: Dictionary, b: Dictionary) -> bool:
 	return a.get("owner", a.id) == b.get("owner", b.id)
+
+## Whether a creature starts on someone of its own accord: soldiers of a war
+## only on those who are in it, and a story's enemy no longer on those who have
+## already beaten it. Either can still be attacked.
+static func notices(def: Dictionary, quests: Dictionary) -> bool:
+	if def.has("wakes_after") and not quests.get(def.wakes_after, {}).get("done", false):
+		return false
+	return not (def.has("rests_after") and quests.get(def.rests_after, {}).get("done", false))
 
 ## A boss turns aside one style at a time; its styles come round in order.
 func _raise_ward(n: Dictionary, def: Dictionary) -> void:

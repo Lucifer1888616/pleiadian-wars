@@ -304,7 +304,8 @@
    "legs": "obsidian_legion_legs",
    "weapon": "obsidian_dominion",
    "cape": "sapphire_cape"
-  }
+  },
+  "rests_after": "beneath_abbey"
  },
  "obsidian_legionary": {
   "name": "Obsidian legionary",
@@ -574,7 +575,8 @@
    "every": 11,
    "delay": 3,
    "damage": 11
-  }
+  },
+  "rests_after": "ironvale"
  },
  "high_priest": {
   "name": "The Obsidian High Priest",
@@ -633,7 +635,8 @@
     "archery",
     "sorcery"
    ]
-  }
+  },
+  "rests_after": "high_priest"
  },
  "pale_wraith": {
   "name": "Unremembered wraith",
@@ -845,7 +848,8 @@
     "melee",
     "archery"
    ]
-  }
+  },
+  "rests_after": "pale_warden"
  },
  "clock_drone": {
   "name": "Clockwork drone",
@@ -1044,7 +1048,8 @@
     "sorcery",
     "melee"
    ]
-  }
+  },
+  "rests_after": "depths_regulator"
  },
  "star_husk": {
   "name": "Star husk",
@@ -1191,7 +1196,8 @@
     "archery",
     "melee"
    ]
-  }
+  },
+  "rests_after": "frontier_throne"
  },
  "residue": {
   "name": "Residue of the harvest",
@@ -1286,7 +1292,8 @@
     "sorcery",
     "archery"
    ]
-  }
+  },
+  "rests_after": "beyond_samael"
  },
  "false_herald": {
   "name": "Herald of the First",
@@ -1394,7 +1401,8 @@
    "legs": "obsidian_legion_legs",
    "weapon": "obsidian_dominion",
    "cape": "mantle_of_sovereignty"
-  }
+  },
+  "rests_after": "revelation"
  },
  "pale_wolf": {
   "name": "White wolf",
@@ -1559,7 +1567,8 @@
    "weapon": "steel_longsword",
    "shield": "steel_shield"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "wakes_after": "pale_warden"
  },
  "archon_archer": {
   "name": "Archonic bowman",
@@ -1603,7 +1612,8 @@
    "body": "obsidian_legion_body",
    "weapon": "ash_shortbow"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "wakes_after": "pale_warden"
  },
  "archon_marshal": {
   "name": "Marshal of the Black Citadel",
@@ -1666,7 +1676,8 @@
    "legs": "obsidian_legion_legs",
    "weapon": "obsidian_dominion",
    "cape": "sapphire_cape"
-  }
+  },
+  "rests_after": "black_citadel"
  },
  "hill_giant": {
   "name": "Grum, the hill giant",

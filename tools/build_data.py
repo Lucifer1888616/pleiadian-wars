@@ -1626,6 +1626,15 @@ TOPICS = {
 
 settle(globals())
 
+# who bothers whom (see Sim.notices)
+for k in ("archon_soldier", "archon_archer"):
+    N[k]["wakes_after"] = "pale_warden"
+for beast, quest_id in {"black_knight": "beneath_abbey", "siege_captain": "ironvale", "high_priest": "high_priest", "gate_warden": "pale_warden",
+        "archon_marshal": "black_citadel", "regulator": "depths_regulator", "administrator": "frontier_throne", "samael_echo": "beyond_samael",
+        "archonic_king": "revelation"}.items():
+    assert beast in N and quest_id in Q
+    N[beast]["rests_after"] = quest_id
+
 def needs(q):
     r = q["requires"]
     return r if isinstance(r, list) else ([r] if r else [])

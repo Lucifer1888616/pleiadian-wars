@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.24: Kinder to newcomers
+
+- One-time hints in the chat: following the marker, combat stances, eating,
+  a full pack, death, and the three combat styles. They can be turned off in
+  the settings tab.
+- Soldiers of the war attack only those who have joined it, and a story boss no
+  longer attacks those who have already beaten it. Both can still be attacked.
+- `tools/audit.gd` walks every story route and lists creatures far above the
+  walker's strength. Protocol 25.
+
 ## 0.23: The named places
 
 - Thirteen named places in Aurelheim and Nefershal, ten of them new, each

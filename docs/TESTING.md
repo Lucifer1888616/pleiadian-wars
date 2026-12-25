@@ -98,3 +98,11 @@ Measured from four characters at the levels the story leaves them. The "plain"
 figures move by ten or twenty points with the gear and levels of the characters
 sampled, so treat them as rough. Ordinary creatures are meant to be won every
 time.
+
+## Dangers on the way
+
+    godot --headless --path . -s res://tools/audit.gd -- <playtest log>
+
+Follows the route of every quest in a playtest log and lists aggressive
+creatures far above the walker's level. It should report none.
+

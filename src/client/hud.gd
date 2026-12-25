@@ -15,6 +15,7 @@ const INK := Color("#2a1a10")
 
 var minimap: Minimap
 var tracked := ""  # the quest the markers lead to; "" picks one
+var hints := Hints.new()
 var _show_done := false
 var _way := {}  # {text, map, pos} of the tracked quest's next step
 var _objective: Label
@@ -585,6 +586,9 @@ func apply(s: Dictionary) -> void:
 				_banner = {"text": "Level up!  %s %d" % [Skills.title(event.skill), event.level], "life": 3.0}
 			"hit":
 				_hits.append({"tile": Vector2i(event.x, event.y), "dmg": event.dmg, "life": 0.9})
+	var hint := hints.check(s)
+	if hint != "":
+		log_line("Hint: " + hint, Color("#7a4a08"))
 	_point_the_way(s, me.get("pos", minimap.centre))
 	minimap.view = view
 	minimap.snapshot = s
@@ -680,7 +684,7 @@ func _refresh_tab() -> void:
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
 		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks, tracked, _show_done], "combat": [you.stance, you.retaliate, you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
-		"sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, online, you.friends]}[tab]
+		"sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, hints.enabled, online, you.friends]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
 		return
@@ -783,6 +787,7 @@ func _refresh_tab() -> void:
 				audio.cycle_detail()
 				view.set_detail(audio.detail)))
 			_tab_box.add_child(_button("Quest markers: %s" % ("on" if audio.markers_on else "off"), func(): audio.toggle_markers()))
+			_tab_box.add_child(_button("Hints: %s" % ("on" if hints.enabled else "off"), func(): hints.toggle()))
 			_tab_box.add_child(_label("Choose Low detail if the game is slow. It draws less far and leaves out small plants.", Color("#d8ccae"), 200))
 		"combat":
 			_tab_box.add_child(_label("Melee stance", GOLD))
