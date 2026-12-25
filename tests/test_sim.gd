@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1820,3 +1820,22 @@ func _training() -> void:
 	p.eat_cooldown = 0
 	sim.command(1, {"t": "item", "slot": 0, "action": "eat"})
 	check(p.venom == 0 and p.hp == 40, "the greater draughts heal more and still cure")
+
+func _regions() -> void:
+	# The quick region lookup answers as a search of every region would.
+	var map := GameMap.new("world")
+	var wrong := 0
+	for x in range(-12, map.size.x + 12, 3):
+		for y in range(-12, map.size.y + 12, 3):
+			for near in [0, 6, 8]:
+				var best := ""
+				var best_d: int = near + 1
+				for id in map.def.areas:
+					var rect := map.area_rect(id)
+					var d := maxi(maxi(rect.position.x - x, x - rect.end.x + 1), maxi(rect.position.y - y, y - rect.end.y + 1))
+					if d < best_d:
+						best = id
+						best_d = maxi(d, 0)
+				if map.area_at(Vector2i(x, y), near) != best:
+					wrong += 1
+	check(wrong == 0, "%d region lookups differ" % wrong)

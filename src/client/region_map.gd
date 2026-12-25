@@ -21,6 +21,11 @@ func _init(region: GameMap, at: Vector2i, room: Vector2 = Vector2(760, 540)) -> 
 	scale_of = minf(9.0, minf(room.x / map.size.x, room.y / map.size.y))
 	custom_minimum_size = Vector2(map.size) * scale_of
 	mouse_filter = MOUSE_FILTER_STOP
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# The ground does not change, so it is painted once for each map.
+	if map.has_meta("picture"):
+		_image = map.get_meta("picture")
+		return
 	var img := Image.create(map.size.x, map.size.y, false, Image.FORMAT_RGB8)
 	for x in map.size.x:
 		for y in map.size.y:
@@ -41,7 +46,7 @@ func _init(region: GameMap, at: Vector2i, room: Vector2 = Vector2(760, 540)) -> 
 				c = c.lerp(Color("#c0283a"), 0.5)
 			img.set_pixel(x, y, c)
 	_image = ImageTexture.create_from_image(img)
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	map.set_meta("picture", _image)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

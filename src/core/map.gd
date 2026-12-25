@@ -130,13 +130,35 @@ func area_rect(id_of: String) -> Rect2i:
 func area_at(p: Vector2i, near: int = 0) -> String:
 	var best := ""
 	var best_d := near + 1
-	for id_of in def.get("areas", {}):
-		var rect := area_rect(id_of)
+	# Only the regions that reach this square of the map need asking.
+	var candidates: Array = _areas_near(p) if near <= REACH else _all_areas()
+	for entry in candidates:
+		var id_of: String = entry[0]
+		var rect: Rect2i = entry[1]
 		var d := maxi(maxi(rect.position.x - p.x, p.x - rect.end.x + 1), maxi(rect.position.y - p.y, p.y - rect.end.y + 1))
 		if d < best_d:
 			best = id_of
 			best_d = maxi(d, 0)
 	return best
+
+const BUCKET := 16  # tiles to a side of the squares regions are sorted into
+const REACH := 8  # how far outside a region a lookup may ask and still be quick
+
+var _every_area: Array = []  # [id, rect], in the data's order
+var _bucketed := {}  # square -> the entries of _every_area that reach it
+
+func _all_areas() -> Array:
+	if _every_area.is_empty():
+		for id_of in def.get("areas", {}):
+			_every_area.append([id_of, area_rect(id_of)])
+	return _every_area
+
+func _areas_near(p: Vector2i) -> Array:
+	var square := Vector2i(floori(float(p.x) / BUCKET), floori(float(p.y) / BUCKET))
+	if not _bucketed.has(square):
+		var ground := Rect2i(square * BUCKET, Vector2i(BUCKET, BUCKET)).grow(REACH + 1)
+		_bucketed[square] = _all_areas().filter(func(entry): return ground.intersects(entry[1]))
+	return _bucketed[square]
 
 ## The look of a spot: its region's colours and scenery, else the map's own.
 func style_at(p: Vector2i, near: int = 6) -> Dictionary:

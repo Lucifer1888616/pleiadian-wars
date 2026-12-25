@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A game starts several seconds sooner, and opening the world map no longer
+  freezes it for a few seconds: looking up which region a tile is in was slow.
 - Training rates measured and retuned: the new practice spots were several times
   too generous, sunfruit and sea fish were high, and mining above adamantine
   taught about half as much as adamantine itself. `tools/rates.gd` measures
