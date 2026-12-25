@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.29: Eased back
+
+- Less abstract and less vivid: about halfway between 0.27 and 0.28.
+
 ## 0.28: Further
 
 - Gem-like shapes from fewer sides and rings, broad-shouldered figures with

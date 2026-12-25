@@ -395,7 +395,7 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 				[Vector3(0, -shin + 0.062, 0.026), 0.05 * fat, 0.092], [Vector3(0, -shin + 0.1, 0.0), 0.042 * fat, 0.05]], 8, boot)
 			b.loft([[Vector3(0, -shin - 0.002, 0.038), 0.06 * fat, 0.124], [Vector3(0, -shin + 0.018, 0.038), 0.06 * fat, 0.124]], 8, boot.darkened(0.45)))
 
-		var arm := _part(root, Vector3(side * (0.24 * clampf(thin, 0.85, 1.2) + 0.012), hip + 0.43 * tall, 0), "arm_l" if side < 0 else "arm_r", func(b: Builder):
+		var arm := _part(root, Vector3(side * (0.215 * clampf(thin, 0.85, 1.2) + 0.012), hip + 0.43 * tall, 0), "arm_l" if side < 0 else "arm_r", func(b: Builder):
 			if bony:
 				_bone(b, Vector3.ZERO, Vector3(side * 0.02, -upper, 0), skin)
 				return
@@ -485,9 +485,9 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 			b.loft([[Vector3(0, -0.09, 0), 0.11 * thin, 0.08 * thin], [Vector3(0, -0.03, -0.004), 0.155 * thin, 0.108 * thin],
 				[Vector3(0, 0.05, 0), 0.135 * thin, 0.092 * thin]], 10, leg_colour)
 			# waist, ribs, chest and the slope of the shoulders
-			b.loft([[Vector3(0, 0.03, 0), 0.14 * thin, 0.098 * thin], [Vector3(0, 0.13 * y, 0), 0.105 * thin, 0.082 * thin],
-				[Vector3(0, 0.3 * y, 0.008), 0.2 * thin, 0.125 * thin], [Vector3(0, 0.4 * y, 0.004), 0.255 * thin, 0.118 * thin],
-				[Vector3(0, 0.47 * y, -0.004), 0.235 * thin, 0.096 * thin], [Vector3(0, 0.515 * y, -0.006), 0.085 * thin, 0.072 * thin],
+			b.loft([[Vector3(0, 0.03, 0), 0.14 * thin, 0.098 * thin], [Vector3(0, 0.13 * y, 0), 0.12 * thin, 0.087 * thin],
+				[Vector3(0, 0.3 * y, 0.008), 0.188 * thin, 0.12 * thin], [Vector3(0, 0.4 * y, 0.004), 0.222 * thin, 0.116 * thin],
+				[Vector3(0, 0.47 * y, -0.004), 0.2 * thin, 0.096 * thin], [Vector3(0, 0.515 * y, -0.006), 0.085 * thin, 0.072 * thin],
 				[Vector3(0, 0.535 * y, -0.006), 0.05 * thin, 0.052 * thin]], 10, chest)
 			b.loft([[Vector3(0, neck - 0.04, -0.004), 0.05 * maxf(thin, 0.8), 0.052 * maxf(thin, 0.8)], [Vector3(0, neck + 0.075, 0.004), 0.044 * maxf(thin, 0.8), 0.046 * maxf(thin, 0.8)]], 8, skin)
 			b.loft([[Vector3(0, neck - 0.015, -0.004), 0.072 * thin, 0.068 * thin], [Vector3(0, neck + 0.012, -0.002), 0.058 * thin, 0.058 * thin]], 10, chest.darkened(0.3))

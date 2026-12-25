@@ -4,22 +4,22 @@ extends RefCounted
 ## that decides it is here, so it can be turned up or down in one place.
 
 ## How much richer and brighter than the colour written in the data.
-const SATURATION := 1.8
-const BRIGHTNESS := 1.18
+const SATURATION := 1.4
+const BRIGHTNESS := 1.08
 ## How far one facet may differ from its neighbour, in light and in hue.
-const FACET := 0.14
-const HUE := 0.035
-const GROUND := 0.05
+const FACET := 0.08
+const HUE := 0.012
+const GROUND := 0.035
 ## How much of each texture's grain is left (1 is all of it).
-const GRAIN := 0.08
+const GRAIN := 0.3
 ## Share of the sides a rounded shape keeps.
-const SIDES := 0.36
+const SIDES := 0.5
 ## Heads are drawn large, as in a carved figure.
-const HEAD := 1.3
+const HEAD := 1.15
 ## How far each ground tile keeps its own colour, not its neighbours'.
-const PATCHWORK := 0.6
-const SUN := Color("#ffe6b0")
-const SHADOW := Color("#9a80ff")
+const PATCHWORK := 0.4
+const SUN := Color("#fff0cc")
+const SHADOW := Color("#b0a8ec")
 
 static func vivid(c: Color) -> Color:
 	# Greys stay grey: stone and steel should not turn into sweets.
@@ -27,12 +27,12 @@ static func vivid(c: Color) -> Color:
 	return Color.from_hsv(c.h, rich, minf(c.v * BRIGHTNESS + 0.03, 1.0), c.a)
 
 static func sides(n: int) -> int:
-	return n if n <= 4 else maxi(int(round(n * SIDES)) + 1, 4)
+	return n if n <= 5 else maxi(int(round(n * SIDES)) + 1, 5)
 
 ## Which of a shape's rings to keep: the ends, and every other one between, so
 ## that a limb or a trunk becomes a few long planes.
 static func rings(all: Array) -> Array:
-	if all.size() <= 3:
+	if all.size() <= 5:
 		return all
 	var kept: Array = [all[0]]
 	for i in range(1, all.size() - 1, 2):
@@ -55,4 +55,4 @@ static func ground(c: Color, at: Vector3) -> Color:
 ## The sky, deeper than the data has it.
 static func sky(c: Color) -> Color:
 	var rich := vivid(c)
-	return Color.from_hsv(rich.h, minf(rich.s * 1.25 + 0.08, 1.0), rich.v * 0.96)
+	return Color.from_hsv(rich.h, minf(rich.s * 1.05, 1.0), rich.v)
