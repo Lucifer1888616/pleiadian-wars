@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Training rates measured and retuned: the new practice spots were several times
+  too generous, sunfruit and sea fish were high, and mining above adamantine
+  taught about half as much as adamantine itself. `tools/rates.gd` measures
+  every gathering and practice spot. Protocol 34.
+
 ## 0.35: Room to train
 
 - Higher tiers for woodcutting, herbalism, farming, hunting, archaeology,

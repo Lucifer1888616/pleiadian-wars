@@ -117,3 +117,12 @@ Only the Linux build is checked: nobody has run the Windows or macOS builds.
 `tools/test.sh` first loads every script (`tools/compile.gd`), since the rule
 tests never touch the drawing code.
 
+## Training rates
+
+    godot --headless --path . -s res://tools/rates.gd
+
+Works the best cluster of each gathering and practice spot for half an hour of
+game time and prints experience an hour, flagging any spot that teaches less
+than one that opens earlier. It does not measure making things, and counts no
+banking.
+

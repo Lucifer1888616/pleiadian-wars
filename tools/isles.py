@@ -113,16 +113,16 @@ def settle_isles(g):
 
     # ------------------------------------------------------- out on the water
     res, recipe = g["res"], g["recipe"]
-    for raw, cooked, name, lvl, cook, value, heal, color in [
-            ("raw_mackerel", "cooked_mackerel", "mackerel", 10, 10, 12, 9, "#5a8aa8"),
-            ("raw_tuna", "cooked_tuna", "tuna", 40, 40, 45, 18, "#3a5a88"),
-            ("raw_moonray", "cooked_moonray", "moonray", 65, 65, 110, 24, "#a8a0e8")]:
+    for raw, cooked, name, lvl, cook, value, heal, color, xp in [
+            ("raw_mackerel", "cooked_mackerel", "mackerel", 10, 10, 12, 9, "#5a8aa8", 35),
+            ("raw_tuna", "cooked_tuna", "tuna", 40, 40, 45, 18, "#3a5a88", 100),
+            ("raw_moonray", "cooked_moonray", "moonray", 65, 65, 110, 24, "#a8a0e8", 135)]:
         item(raw, f"Raw {name}", "fish", color, value)
         item(cooked, f"Cooked {name}", "fish", "#d8a060", value * 2, heal=heal)
         recipe("range", f"Cooked {name}", "cooking", cook, 40 + cook * 3, {raw: 1}, cooked, burn=True)
-        res(f"{name}_shoal", f"{name.capitalize()} shoal", "shoal", color, "fishing", lvl, 20 + lvl * 3, raw, "Net", 0,
+        res(f"{name}_shoal", f"{name.capitalize()} shoal", "shoal", color, "fishing", lvl, xp, raw, "Net", 0,
             0.45 if lvl < 40 else 0.32, "fishing_net", afloat=True)
-    res("shipwreck", "Shipwreck", "wreck", "#6a4a30", "archaeology", 15, 70, "oak_log", "Salvage", 40, 0.4, afloat=True, amount=[1, 3], bonus="copper_coin")
+    res("shipwreck", "Shipwreck", "wreck", "#6a4a30", "archaeology", 15, 85, "oak_log", "Salvage", 40, 0.4, afloat=True, amount=[1, 3], bonus="copper_coin")
 
     def afloat(name, *spots):
         world["objects"] += [[name, x, y] for x, y in spots]

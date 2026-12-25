@@ -40,7 +40,7 @@ def train(g):
     item("strong_draught", "Strong healing draught", "potion", "#c83a90", 120, heal=20, cures=True)
     item("great_draught", "Great healing draught", "potion", "#8a2ad8", 320, heal=30, cures=True)
     res("moonwort_patch", "Moonwort", like("herb_patch"), "#a8c8f0", "herbalism", 25, 90, "moonwort", "Pick", 18, 0.5)
-    res("starbloom_patch", "Starbloom", like("herb_patch"), "#f0c0f8", "herbalism", 55, 210, "starbloom", "Pick", 30, 0.35)
+    res("starbloom_patch", "Starbloom", like("herb_patch"), "#f0c0f8", "herbalism", 55, 280, "starbloom", "Pick", 30, 0.35)
     recipe("cauldron", "Strong healing draught", "alchemy", 25, 130, {"moonwort": 2}, "strong_draught")
     recipe("cauldron", "Great healing draught", "alchemy", 55, 330, {"starbloom": 2}, "great_draught")
     place("marrowfen", "moonwort_patch", 24, 24, 4)
@@ -51,8 +51,8 @@ def train(g):
     item("sunfruit", "Sunfruit", "food", "#f08830", 30, heal=4)
     item("loaf", "Country loaf", "food", "#c8903c", 40, heal=12)
     item("sunfruit_pie", "Sunfruit pie", "food", "#e8a848", 120, heal=21)
-    res("wheat_field", "Wheat", like("barley_field"), "#e8d060", "farming", 30, 100, "wheat", "Harvest", 14, 0.6)
-    res("sunfruit_vine", "Sunfruit vine", like("flax_field"), "#f08830", "farming", 60, 230, "sunfruit", "Harvest", 25, 0.4)
+    res("wheat_field", "Wheat", like("barley_field"), "#e8d060", "farming", 30, 78, "wheat", "Harvest", 14, 0.6)
+    res("sunfruit_vine", "Sunfruit vine", like("flax_field"), "#f08830", "farming", 60, 150, "sunfruit", "Harvest", 25, 0.4)
     recipe("range", "Country loaf", "cooking", 25, 120, {"wheat": 2}, "loaf", burn=True)
     recipe("range", "Sunfruit pie", "cooking", 55, 300, {"sunfruit": 2, "wheat": 1}, "sunfruit_pie", burn=True)
     place("goldmere", "wheat_field", 8, 24, 6, 2)
@@ -70,7 +70,7 @@ def train(g):
 
     # ------------------------------------------------------------- quiet hands
     res("strongbox_iron", "Bandit strongbox", like("locked_coffer"), "#8a8f96", "stealth", 30, 110, "copper_coin", "Pick", 30, 0.35, amount=[30, 120])
-    res("strongbox_gold", "Lord's coffer", like("locked_coffer"), "#e0b83a", "stealth", 60, 240, "copper_coin", "Pick", 40, 0.3, amount=[90, 320])
+    res("strongbox_gold", "Lord's coffer", like("locked_coffer"), "#e0b83a", "stealth", 60, 340, "copper_coin", "Pick", 40, 0.3, amount=[90, 320])
     place("blackmoor", "strongbox_iron", 28, 10, 3, 6)
     place("bandit_hold", "strongbox_gold", 14, 5, 2, 14)
 
@@ -82,17 +82,17 @@ def train(g):
                 place(region, key, x, y)
 
     tiers("agility", "Cross", "balance_beam", [
-        ("rope_walk", "Rope walk", 25, 60, "#c8b070", [("highcrown", 56, 26), ("highcrown", 56, 32)]),
-        ("high_ledge", "High ledge", 55, 130, "#d8d0c0", [("downs", 56, 36), ("downs", 58, 40)])])
+        ("rope_walk", "Rope walk", 25, 33, "#c8b070", [("highcrown", 56, 26), ("highcrown", 56, 32)]),
+        ("high_ledge", "High ledge", 55, 48, "#d8d0c0", [("downs", 56, 36), ("downs", 58, 40)])])
     tiers("beast_lore", "Observe", "beast_den", [
-        ("bear_signs", "Bear signs", 35, 75, "#8a5a32", [("eastwold", 52, 58), ("eastwold", 16, 60)]),
-        ("golem_tracks", "Golem scorings", 65, 165, "#b0a898", [("delve_mine", 34, 10), ("delve_mine", 44, 12)])])
+        ("bear_signs", "Bear signs", 35, 34, "#8a5a32", [("eastwold", 52, 58), ("eastwold", 16, 60)]),
+        ("golem_tracks", "Golem scorings", 65, 48, "#b0a898", [("delve_mine", 34, 10), ("delve_mine", 44, 12)])])
     tiers("discernment", "Weigh", "lore_stone", [
-        ("forged_stele", "Disputed stele", 30, 70, "#a8a8c0", [("undercity", 20, 12), ("undercity", 30, 12)]),
-        ("false_oracle", "Silent oracle", 60, 150, "#d8c0f0", [("sunken_crypt", 10, 40), ("sunken_crypt", 36, 40)])])
+        ("forged_stele", "Disputed stele", 30, 20, "#a8a8c0", [("undercity", 20, 12), ("undercity", 30, 12)]),
+        ("false_oracle", "Silent oracle", 60, 32, "#d8c0f0", [("sunken_crypt", 10, 40), ("sunken_crypt", 36, 40)])])
     tiers("dimensional_studies", "Study", "veil_rift", [
-        ("narrow_rift", "Narrow rift", 35, 80, "#70d8f0", [("glowcave", 40, 30), ("glowcave", 12, 36)]),
-        ("deep_rift", "Deep rift", 65, 170, "#f070c0", [("sunken_crypt", 36, 24), ("sunken_crypt", 10, 24)])])
+        ("narrow_rift", "Narrow rift", 35, 36, "#70d8f0", [("glowcave", 40, 30), ("glowcave", 12, 36)]),
+        ("deep_rift", "Deep rift", 65, 50, "#f070c0", [("sunken_crypt", 36, 24), ("sunken_crypt", 10, 24)])])
 
     # ------------------------------------------------------------- building and weaving
     recipe("site", "Mend the old wall", "construction", 30, 190, {"ironwood_log": 2, "steel_bar": 1}, "")

@@ -270,7 +270,9 @@ def res(k, name, model, color, skill, level, xp, gives, verb, respawn=10, chance
     O[k] = dict(name=name, model=model, color=color, skill=skill, level=level, xp=xp, gives=gives, action=verb,
                 respawn=respawn, chance=chance, tool=tool, kind="resource", **kw)
 for n, (tid, metal, lvl, color, *_) in enumerate(TIERS):
-    res(f"{tid}_rock", f"{metal} vein", "rock", color, "mining", lvl, 22 + n * 24, f"{tid}_ore", "Mine", 8 + n * 3, max(0.25, 0.7 - n * 0.05), "pickaxe")
+    # The veins above adamantine are few and slow to return: each teaches more.
+    rich = 1.0 if n < 6 else 2.0 + 0.3 * (n - 6)
+    res(f"{tid}_rock", f"{metal} vein", "rock", color, "mining", lvl, int((22 + n * 24) * rich), f"{tid}_ore", "Mine", 8 + n * 3, max(0.25, 0.7 - n * 0.05), "pickaxe")
 res("oak_tree", "Oak", "oak", "#3f8a42", "woodcutting", 1, 25, "oak_log", "Chop", 12, 0.6, "hatchet")
 res("yew_tree", "Old yew", "yew", "#2c5a3a", "woodcutting", 20, 90, "yew_log", "Chop", 25, 0.35, "hatchet")
 res("trout_water", "River pool", "pool", "#bff3ff", "fishing", 1, 24, "raw_trout", "Net", 0, 0.45, "fishing_net")
