@@ -44,9 +44,9 @@ faction tales and contracts, dungeons, bosses, save and load.
 
 ## Not checked by any person
 
-Bots and tests play the game; no person has reported playing it. The Windows and
-macOS builds have never been run, and nothing has been seen on real graphics
-hardware.
+The owner reports that the released v0.36.0 Linux build starts. No person has
+reported playing it through: bots and tests have. The Windows and macOS builds
+have never been run.
 
 ## Suggested next steps
 
