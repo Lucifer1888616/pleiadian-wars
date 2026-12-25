@@ -123,6 +123,7 @@ func _on_snapshot(s: Dictionary) -> void:
 			"xp":
 				if event.skill not in ["attack", "strength", "defense", "vitality", "archery", "sorcery", "devotion", "navigation"]:
 					audio.play("gain")
+	view.set_detail(audio.detail)
 	hud.apply(s)
 	# Each region of the world has its own tune.
 	for p in s.players:
@@ -150,6 +151,7 @@ func _process(delta: float) -> void:
 	var shift := right * (Hud.PANEL_W / 2.0) * (distance * 0.83 / get_viewport().get_visible_rect().size.y)
 	camera.position = _focus + shift + dir * distance + Vector3(0, 0.6, 0)
 	camera.look_at(_focus + shift + Vector3(0, 0.6, 0))
+	view.see_from(distance, camera)
 	hud.minimap.yaw = yaw
 	hud.compass.yaw = yaw
 	hud.minimap.queue_redraw()

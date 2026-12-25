@@ -47,9 +47,15 @@ func mark(tile: Vector2i) -> void:
 	_marker_time = 1.2
 
 const CHUNK := 24
-const NEAR := 2  # chunks built around the player in each direction
-const KEEP := 3  # and how far behind before they are thrown away
-const LITTER_DISTANCE := 34.0
+## Per detail level: chunks built around the player, how far past the player the
+## air stays clear and then closes, and how far ground litter is drawn (0 leaves
+## it out). Nothing beyond the fog is drawn at all.
+const DETAIL := [
+	{"near": 1, "clear": 5.0, "gone": 17.0, "litter": 0.0},
+	{"near": 2, "clear": 9.0, "gone": 27.0, "litter": 22.0},
+	{"near": 2, "clear": 11.0, "gone": 37.0, "litter": 34.0},
+]
+var detail := 2
 
 var _chunks := {}  # chunk -> Node3D
 var _sorted := {}  # chunk -> {walls, structures, props, objects}
@@ -91,9 +97,28 @@ func load_map(map_id: String) -> void:
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_DEPTH
 	env.fog_light_color = Color(map.def.sky)
-	env.fog_depth_begin = 24.0
-	env.fog_depth_end = 50.0
+	see_from(13.0, null)
 	env.fog_density = 1.0
+
+## Keeps the fog and the far plane in step with how far back the camera sits.
+func see_from(distance: float, camera: Camera3D) -> void:
+	var level: Dictionary = DETAIL[detail]
+	_env.environment.fog_depth_begin = distance + level.clear
+	_env.environment.fog_depth_end = distance + level.gone
+	if camera:
+		# The starry places keep their sky.
+		camera.far = 200.0 if _stars else distance + level.gone + 4.0
+
+## Rebuilds the scenery around the player at a new level of detail.
+func set_detail(level: int) -> void:
+	if level == detail:
+		return
+	detail = level
+	if map:
+		var id := map.id
+		map = null
+		load_map(id)
+		stream(_around, _spent, true)
 
 static func chunk_of(t: Vector2i) -> Vector2i:
 	return Vector2i(floori(float(t.x) / CHUNK), floori(float(t.y) / CHUNK))
@@ -119,8 +144,9 @@ func _sort_into_chunks() -> void:
 ## the first ring is in place, so walking never stutters for long.
 func stream(around: Vector2i, spent: Array, at_once: bool = false) -> void:
 	var here := chunk_of(around)
+	var near: int = DETAIL[detail].near
 	for key in _chunks.keys():
-		if maxi(absi(key.x - here.x), absi(key.y - here.y)) > KEEP:
+		if maxi(absi(key.x - here.x), absi(key.y - here.y)) > near + 1:
 			for obj in _sorted.get(key, {}).get("objects", []):
 				objects.erase(obj.id)
 			_roofs = _roofs.filter(func(r): return r.chunk != key)
@@ -129,8 +155,8 @@ func stream(around: Vector2i, spent: Array, at_once: bool = false) -> void:
 	var missing: Array = []
 	var low := chunk_of(Vector2i(-Terrain.MARGIN, -Terrain.MARGIN))
 	var high := chunk_of(map.size + Vector2i(Terrain.MARGIN, Terrain.MARGIN))
-	for dx in range(-NEAR, NEAR + 1):
-		for dy in range(-NEAR, NEAR + 1):
+	for dx in range(-near, near + 1):
+		for dy in range(-near, near + 1):
 			var key := here + Vector2i(dx, dy)
 			if key.x >= low.x and key.y >= low.y and key.x <= high.x and key.y <= high.y and not _chunks.has(key):
 				missing.append(key)
@@ -222,7 +248,7 @@ func _build_chunk(key: Vector2i, spent: Array) -> void:
 		if not woods.parts.is_empty():
 			root.add_child(woods.node())])
 	# Ground litter, in two halves; it stops being drawn at a distance.
-	for half in 2:
+	for half in (2 if DETAIL[detail].litter > 0.0 else 0):
 		var strip := Rect2i(rect.position + Vector2i(half * (rect.size.x / 2), 0), Vector2i(rect.size.x / 2 + half * (rect.size.x % 2), rect.size.y))
 		_jobs.append([root, func():
 			var litter := Models.Builder.new()
@@ -238,7 +264,7 @@ func _build_chunk(key: Vector2i, spent: Array) -> void:
 				var centre: Vector3 = node.mesh.get_aabb().get_center()
 				node.mesh = _recentred(node.mesh, centre)
 				node.position = centre
-				node.visibility_range_end = LITTER_DISTANCE
+				node.visibility_range_end = DETAIL[detail].litter
 				root.add_child(node)])
 	# Objects appear with the ground they stand on.
 	_jobs.append([root, func():

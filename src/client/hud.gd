@@ -14,6 +14,10 @@ const PARCHMENT := Color("#e8d8b0")
 const INK := Color("#2a1a10")
 
 var minimap: Minimap
+var tracked := ""  # the quest the markers lead to; "" picks one
+var _show_done := false
+var _way := {}  # {text, map, pos} of the tracked quest's next step
+var _objective: Label
 var audio: GameAudio
 var snapshot := {}
 var view: WorldView
@@ -125,6 +129,14 @@ func _ready() -> void:
 	minimap.size_flags_horizontal = SIZE_EXPAND | SIZE_SHRINK_END
 	minimap.walk_to.connect(func(t): command.emit({"t": "walk", "x": t.x, "y": t.y}))
 	top.add_child(minimap)
+	_objective = Label.new()
+	_objective.position = Vector2(8, 30)
+	_objective.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_objective.add_theme_font_size_override("font_size", 13)
+	_objective.add_theme_color_override("font_color", GOLD)
+	_objective.add_theme_color_override("font_outline_color", Color.BLACK)
+	_objective.add_theme_constant_override("outline_size", 4)
+	add_child(_objective)
 	_area = _label("", GOLD)
 	_area.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_area.clip_text = true
@@ -138,7 +150,7 @@ func _ready() -> void:
 	tabs.add_theme_constant_override("v_separation", 2)
 	col.add_child(tabs)
 	for entry in [["combat", "Combat"], ["skills", "Skills"], ["quests", "Quests"], ["inventory", "Items"],
-			["equipment", "Worn"], ["devotion", "Devotion"], ["sound", "Audio"]]:
+			["equipment", "Worn"], ["devotion", "Devotion"], ["sound", "Settings"]]:
 		var key: String = entry[0]
 		var b := Widgets.IconButton.new("audio" if key == "sound" else key, entry[1])
 		b.pressed.connect(func():
@@ -317,6 +329,9 @@ func toggle_map() -> void:
 	var pile: Dictionary = snapshot.get("pile", {})
 	if not pile.is_empty() and pile.map == view.map.id:
 		region.pile = pile.pos
+	if not _way.is_empty():
+		region.goal = _way.tile
+		region.goal_text = _way.label
 	region.walk_to.connect(func(t): command.emit({"t": "walk", "x": t.x, "y": t.y}))
 	_open_info("map", view.map.def.name, region)
 
@@ -361,6 +376,67 @@ func show_guide(skill: String) -> void:
 		var color := Color("#f3e7c9") if level >= entry[0] else Color("#9a8f7a")
 		list.add_child(_label("%2d   %s" % [entry[0], entry[1]], color, 420))
 	_open_info("skill:" + skill, "%s (level %d)" % [Skills.title(skill), level], scroll)
+
+## What is in hand, what can be taken up and where, and what is behind you.
+func _journal(you: Dictionary) -> void:
+	var quests := DB.table("quests")
+	_tab_box.add_child(_label("Click a quest to be led to it.", Color("#a89c80"), 200))
+	var active := Wayfinder.active(you)
+	if not active.is_empty():
+		_tab_box.add_child(_label("In progress", GOLD))
+		for id in active:
+			_quest_line(id, GOLD, _progress(you, id))
+	var open := Wayfinder.available(you)
+	if not open.is_empty():
+		_tab_box.add_child(_label("You can start", GOLD))
+		for id in open:
+			var giver: String = quests[id].giver
+			var at := Wayfinder.step(you, id, "world", Vector2i.ZERO)
+			var where: String = " in %s" % Wayfinder.place(at.map, at.pos) if at.has("map") else ""
+			_quest_line(id, Color("#ff9a7a"), "%s%s" % [DB.table("npcs")[giver].name, where])
+	var done: Array = you.quests.keys().filter(func(id): return quests.has(id) and you.quests[id].done and quests[id].campaign == you.campaign and not quests[id].get("repeat", false))
+	if not done.is_empty():
+		var toggle := _button("%s %d completed" % ["Hide" if _show_done else "Show", done.size()], func():
+			_show_done = not _show_done
+			_tab_stamp = ""
+			_refresh_tab())
+		_tab_box.add_child(toggle)
+		if _show_done:
+			for id in done:
+				_tab_box.add_child(_label(quests[id].name, Color("#5ee06a"), 200))
+
+func _quest_line(id: String, color: Color, text: String) -> void:
+	var key := id
+	var b := _button(("> " if tracked == id else "") + DB.table("quests")[id].name, func():
+		tracked = "" if tracked == key else key
+		_tab_stamp = ""
+		_refresh_tab())
+	b.clip_text = true
+	b.custom_minimum_size.x = 200
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.tooltip_text = DB.table("quests")[id].name
+	b.add_theme_color_override("font_color", color)
+	_tab_box.add_child(b)
+	_tab_box.add_child(_label(text, Color("#d8ccae"), 200))
+
+## The journal entry for a quest in hand, with its counts.
+func _progress(you: Dictionary, id: String) -> String:
+	var state: Dictionary = you.quests[id]
+	var stage: Dictionary = DB.table("quests")[id].stages[state.stage]
+	var text: String = stage.journal
+	if stage.has("kill"):
+		text += " (%d/%d)" % [state.kills, stage.kill.count]
+	for item in stage.get("bring", {}):
+		var have := 0
+		for held in you.inv:
+			if held != null and held[0] == item:
+				have += held[1]
+		text += "\n%s: %d/%d" % [DB.item(item).name, mini(have, stage.bring[item]), stage.bring[item]]
+	if stage.has("visit"):
+		text += "\nDone %d of %d" % [stage.visit.filter(func(m): return you.marks.has(m)).size(), stage.visit.size()]
+	for book in stage.get("read", []):
+		text += "\n%s %s" % ["[x]" if you.lore.has(book) else "[ ]", DB.table("books")[book].title]
+	return text
 
 ## A line saying who has a story to tell, once standing and earlier chapters allow.
 func _tale_waiting(you: Dictionary, faction: String) -> String:
@@ -460,6 +536,7 @@ func apply(s: Dictionary) -> void:
 				_banner = {"text": "Level up!  %s %d" % [Skills.title(event.skill), event.level], "life": 3.0}
 			"hit":
 				_hits.append({"tile": Vector2i(event.x, event.y), "dmg": event.dmg, "life": 0.9})
+	_point_the_way(s, me.get("pos", minimap.centre))
 	minimap.view = view
 	minimap.snapshot = s
 	minimap.centre = me.get("pos", minimap.centre)
@@ -470,6 +547,44 @@ func apply(s: Dictionary) -> void:
 		_show_creator()
 	elif you.created and _creator.visible:
 		_creator.visible = false
+
+## Finds the tracked quest's next step and says it, with a marker to follow.
+func _point_the_way(s: Dictionary, here: Vector2i) -> void:
+	var you: Dictionary = s.you
+	var quests := DB.table("quests")
+	var state: Dictionary = you.quests.get(tracked, {})
+	if tracked != "" and (not quests.has(tracked) or quests[tracked].campaign != you.campaign or state.get("done", false)):
+		tracked = ""
+	var id := tracked
+	if id == "":
+		var open: Array = Wayfinder.active(you) + Wayfinder.available(you)
+		id = open[0] if not open.is_empty() else ""
+	_way = {}
+	_objective.text = ""
+	minimap.goal = Minimap.NOWHERE
+	if id == "" or not audio.markers_on:
+		return
+	var step := Wayfinder.step(you, id, s.map, here)
+	if step.is_empty():
+		return
+	var line: String = "%s: %s" % [quests[id].name, step.text]
+	var way := Wayfinder.towards(s.map, here, step)
+	if not way.is_empty():
+		var label: String = step.text if way.door == "" else way.door
+		if Wayfinder.place(s.map, here) != Wayfinder.place(step.map, step.pos):
+			line += "  (%s)" % Wayfinder.place(step.map, step.pos)
+		line += "\n" + (_bearing(here, way.pos) if way.door == "" else "Through: %s, %s" % [way.door, _bearing(here, way.pos)])
+		_way = {"tile": way.pos, "label": label}
+		minimap.goal = way.pos
+	_objective.text = line
+
+static func _bearing(from: Vector2i, to: Vector2i) -> String:
+	var d := to - from
+	var far := maxi(absi(d.x), absi(d.y))
+	if far <= 3:
+		return "right here"
+	var words := ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"]
+	return "%d paces %s" % [far, words[posmod(roundi(Vector2(d).angle() / (PI / 4.0)), 8)]]
 
 func _add_drop(skill: String, amount: int) -> void:
 	for drop in _drops:
@@ -515,8 +630,8 @@ func _refresh_tab() -> void:
 		_tab_buttons[key].queue_redraw()
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
-		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks], "combat": [you.stance, you.retaliate], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
-		"sound": [audio.music_on, audio.sound_on]}[tab]
+		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks, tracked, _show_done], "combat": [you.stance, you.retaliate], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
+		"sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
 		return
@@ -578,37 +693,7 @@ func _refresh_tab() -> void:
 					grid.add_child(l)
 			_tab_box.add_child(_label("Total level: %d" % total, GOLD))
 		"quests":
-			_tab_box.add_child(_label("Journal", GOLD))
-			for id in DB.table("quests"):
-				var q: Dictionary = DB.table("quests")[id]
-				var state: Dictionary = you.quests.get(id, {})
-				# Faction work is listed once taken; contracts only while in hand.
-				if q.campaign != snapshot.you.campaign or (q.get("optional", false) and state.is_empty()) or (q.get("repeat", false) and state.done):
-					continue
-				var color := Color("#ff6a5a")
-				var text := "Not started."
-				if not state.is_empty():
-					if state.done:
-						color = Color("#5ee06a")
-						text = "Complete."
-					else:
-						color = GOLD
-						var stage: Dictionary = q.stages[state.stage]
-						text = stage.journal
-						if stage.has("kill"):
-							text += " (%d/%d)" % [state.kills, stage.kill.count]
-						for item in stage.get("bring", {}):
-							var have := 0
-							for held in you.inv:
-								if held != null and held[0] == item:
-									have += held[1]
-							text += "\n%s: %d/%d" % [DB.item(item).name, mini(have, stage.bring[item]), stage.bring[item]]
-						if stage.has("visit"):
-							text += "\nDone %d of %d" % [stage.visit.filter(func(m): return you.marks.has(m)).size(), stage.visit.size()]
-						for book in stage.get("read", []):
-							text += "\n%s %s" % ["[x]" if you.lore.has(book) else "[ ]", DB.table("books")[book].title]
-				_tab_box.add_child(_label(q.name, color, 200))
-				_tab_box.add_child(_label(text, Color("#d8ccae"), 200))
+			_journal(you)
 			if not you.lore.is_empty():
 				_tab_box.add_child(_label("Library", GOLD))
 				for id in you.lore:
@@ -634,6 +719,12 @@ func _refresh_tab() -> void:
 		"sound":
 			_tab_box.add_child(_button("Music: %s" % ("on" if audio.music_on else "off"), func(): audio.toggle_music()))
 			_tab_box.add_child(_button("Sounds: %s" % ("on" if audio.sound_on else "off"), func(): audio.toggle_sound()))
+			_tab_box.add_child(_button("Volume: %s" % audio.VOLUMES[audio.volume], func(): audio.cycle_volume()))
+			_tab_box.add_child(_button("Detail: %s" % audio.DETAILS[audio.detail], func():
+				audio.cycle_detail()
+				view.set_detail(audio.detail)))
+			_tab_box.add_child(_button("Quest markers: %s" % ("on" if audio.markers_on else "off"), func(): audio.toggle_markers()))
+			_tab_box.add_child(_label("Choose Low detail if the game is slow. It draws less far and leaves out small plants.", Color("#d8ccae"), 200))
 		"combat":
 			_tab_box.add_child(_label("Melee stance", GOLD))
 			for entry in [["accurate", "Accurate: Attack"], ["aggressive", "Aggressive: Strength"], ["defensive", "Defensive: Defense"], ["balanced", "Balanced: all three"]]:

@@ -1,0 +1,122 @@
+class_name Wayfinder
+extends RefCounted
+## "Where do I go next?", worked out from the game data: what each quest wants
+## now, where that is, and which door leads towards it.
+
+## The quests a character could take up today, in story order.
+static func available(you: Dictionary) -> Array:
+	var out: Array = []
+	var quests := DB.table("quests")
+	for id in quests:
+		var q: Dictionary = quests[id]
+		if you.quests.has(id) or q.campaign != you.get("campaign", "main") or q.get("repeat", false):
+			continue
+		if not needs(q).all(func(n): return you.quests.get(n, {}).get("done", false)):
+			continue
+		if q.has("standing") and int(you.faction.get(q.faction, 0)) < int(q.standing):
+			continue
+		out.append(id)
+	return out
+
+## Quests in hand, contracts after the rest.
+static func active(you: Dictionary) -> Array:
+	var quests := DB.table("quests")
+	var out: Array = you.quests.keys().filter(func(id): return quests.has(id) and not you.quests[id].done and quests[id].campaign == you.get("campaign", "main"))
+	var order := quests.keys()
+	out.sort_custom(func(a, b):
+		var ca: bool = quests[a].get("optional", false)
+		var cb: bool = quests[b].get("optional", false)
+		return cb and not ca if ca != cb else order.find(a) < order.find(b))
+	return out
+
+static func needs(q: Dictionary) -> Array:
+	if q.requires is Array:
+		return q.requires
+	return [] if q.requires == "" else [q.requires]
+
+## What a quest wants now: {text, map, pos}, or {} if nothing can be pointed to.
+## `from` is where the character stands, to choose the nearest of several.
+static func step(you: Dictionary, id: String, map: String, from: Vector2i) -> Dictionary:
+	var q: Dictionary = DB.table("quests")[id]
+	var state: Dictionary = you.quests.get(id, {})
+	if state.is_empty():
+		return _person(q.giver, "Speak with %s" % _name(q.giver), map, from)
+	if state.done:
+		return {}
+	var stage: Dictionary = q.stages[state.stage]
+	if stage.has("kill") and int(state.kills) < int(stage.kill.count):
+		var foe: String = stage.kill.npc
+		return _person(foe, "%s (%d/%d)" % [_name(foe), state.kills, stage.kill.count], map, from)
+	for mark in stage.get("visit", []):
+		if not you.marks.has(mark):
+			return _thing(mark, "%s the %s" % [DB.table("objects")[mark].action, DB.table("objects")[mark].name.to_lower()], map, from)
+	for book in stage.get("read", []):
+		if not you.lore.has(book):
+			return _thing("lectern_" + book, "Read %s" % DB.table("books")[book].title, map, from)
+	for item in stage.get("bring", {}):
+		var have := 0
+		for held in you.inv:
+			if held != null and held[0] == item:
+				have += held[1]
+		if have < int(stage.bring[item]) and not DB.item(item).get("quest", false):
+			return {"text": "Get %s (%d/%d)" % [DB.item(item).name, have, stage.bring[item]]}
+	return _person(stage.to, "Speak with %s" % _name(stage.to), map, from)
+
+static func _name(npc: String) -> String:
+	return DB.table("npcs")[npc].name
+
+static func _person(npc: String, text: String, map: String, from: Vector2i) -> Dictionary:
+	return _nearest("npcs", npc, text, map, from)
+
+static func _thing(type: String, text: String, map: String, from: Vector2i) -> Dictionary:
+	return _nearest("objects", type, text, map, from)
+
+static func _nearest(list: String, type: String, text: String, map: String, from: Vector2i) -> Dictionary:
+	var best := {"text": text}
+	var score := INF
+	var maps := DB.table("maps")
+	for id in maps:
+		for entry in maps[id][list]:
+			if entry[0] != type:
+				continue
+			var at := Vector2i(int(entry[1]), int(entry[2]))
+			# Anything on this map beats anything elsewhere.
+			var cost := float(from.distance_squared_to(at)) if id == map else 1e12
+			if cost < score:
+				score = cost
+				best = {"text": text, "map": id, "pos": at}
+	return best
+
+## The tile on `map` to head for in order to reach a target: the target itself,
+## or the door that starts the shortest way there. {pos, door} or {}.
+static func towards(map: String, from: Vector2i, target: Dictionary) -> Dictionary:
+	if not target.has("map"):
+		return {}
+	if target.map == map:
+		return {"pos": target.pos, "door": ""}
+	var maps := DB.table("maps")
+	var objects := DB.table("objects")
+	var first := {}  # map reached -> the door in `map` that started there
+	var queue: Array = [map]
+	while not queue.is_empty():
+		var here: String = queue.pop_front()
+		for entry in maps[here].objects:
+			var dest: String = objects[entry[0]].get("dest", "")
+			if dest == "" or dest == map:
+				continue
+			var at := Vector2i(int(entry[1]), int(entry[2]))
+			var door: Dictionary = {"pos": at, "door": objects[entry[0]].name} if here == map else first[here]
+			if not first.has(dest) or (here == map and first[dest].door != "" and from.distance_squared_to(at) < from.distance_squared_to(first[dest].pos)):
+				if not first.has(dest):
+					queue.append(dest)
+				first[dest] = door
+	return first.get(target.map, {})
+
+## The name of the place a spot is in, for saying where to go.
+static func place(map: String, at: Vector2i) -> String:
+	var def: Dictionary = DB.table("maps")[map]
+	for id in def.get("areas", {}):
+		var area: Dictionary = def.areas[id]
+		if Rect2i(int(area.at[0]), int(area.at[1]), int(area.size[0]), int(area.size[1])).has_point(at):
+			return area.name
+	return "the wild country" if def.has("areas") else def.name

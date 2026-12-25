@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.17: Finding your way
+
+- The journal shows what is in hand, what can be started and who gives it, with
+  finished quests folded away. Click a quest to be led to it.
+- The next step is written over the game, and marked with a gold diamond on the
+  minimap and world map, by way of whichever door leads there.
+- Settings: music, sounds, volume, three levels of detail, and markers on or
+  off. Lower detail now stops drawing past the fog.
+
 ## 0.16: Acts IV to VI in full
 
 - Each now has the six quests the brief listed, under its titles. New: the Pale

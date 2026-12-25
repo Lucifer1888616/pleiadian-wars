@@ -4,6 +4,8 @@ Godot 4.7, GDScript, Compatibility renderer.
 
 - Content lives in `tools/build_data.py` (with `lore.py`, `world.py`, `stories.py`). Run `python3 tools/build_data.py`
   after editing it; never edit `data/*.json` by hand.
+- `src/core/wayfinder.gd` says where each quest step is; a test checks every step
+  of every quest can be pointed to and reached from any map.
 - Only `src/core/sim.gd` changes game state. Treat every command field as
   untrusted.
 - All art and audio is generated in code. Do not add third-party assets without

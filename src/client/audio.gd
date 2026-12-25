@@ -28,8 +28,14 @@ const THEMES := {
 	"veil": [64, [0, 2, 6, 7, 11], 0.8, 67],        # between the rivers: still and strange
 }
 
+## The player's settings live here, beside the sound they mostly concern.
+const VOLUMES := ["quiet", "normal", "loud"]
+const DETAILS := ["low", "medium", "high"]
 var music_on := true
 var sound_on := true
+var volume := 1
+var detail := 2
+var markers_on := true
 var _music := AudioStreamPlayer.new()
 var _voices: Array[AudioStreamPlayer] = []
 var _next := 0
@@ -41,16 +47,37 @@ func _ready() -> void:
 	var s := Store.read(SETTINGS)
 	music_on = bool(s.get("music", true))
 	sound_on = bool(s.get("sound", true))
-	_music.volume_db = -16.0
+	volume = clampi(int(s.get("volume", 1)), 0, VOLUMES.size() - 1)
+	detail = clampi(int(s.get("detail", 2)), 0, DETAILS.size() - 1)
+	markers_on = bool(s.get("markers", true))
 	add_child(_music)
 	for i in 6:
 		var v := AudioStreamPlayer.new()
-		v.volume_db = -8.0
 		add_child(v)
 		_voices.append(v)
+	_set_volume()
 
 func _save() -> void:
-	Store.write(SETTINGS, {"music": music_on, "sound": sound_on})
+	Store.write(SETTINGS, {"music": music_on, "sound": sound_on, "volume": volume, "detail": detail, "markers": markers_on})
+
+func _set_volume() -> void:
+	var shift: float = [-10.0, 0.0, 6.0][volume]
+	_music.volume_db = -16.0 + shift
+	for v in _voices:
+		v.volume_db = -8.0 + shift
+
+func cycle_volume() -> void:
+	volume = (volume + 1) % VOLUMES.size()
+	_set_volume()
+	_save()
+
+func cycle_detail() -> void:
+	detail = (detail + 1) % DETAILS.size()
+	_save()
+
+func toggle_markers() -> void:
+	markers_on = not markers_on
+	_save()
 
 func toggle_music() -> void:
 	music_on = not music_on

@@ -6,6 +6,9 @@ signal walk_to(tile: Vector2i)
 
 const SCALE := 4.0
 const RADIUS := 76.0
+const NOWHERE := Vector2i(-1000, -1000)
+
+var goal := NOWHERE  # where the tracked quest leads, on this map
 
 var view: WorldView
 var centre := Vector2i.ZERO
@@ -78,6 +81,12 @@ func _draw() -> void:
 		_dot(n.pos, Color("#ffff30"))
 	for p in snapshot.players:
 		_dot(p.pos, Color.WHITE)
+	if goal != NOWHERE:
+		# A gold diamond, held at the rim while it is out of range.
+		var at: Vector2 = _screen(goal).limit_length(RADIUS - 7.0)
+		var diamond := PackedVector2Array([at + Vector2(0, -6), at + Vector2(6, 0), at + Vector2(0, 6), at + Vector2(-6, 0)])
+		draw_colored_polygon(diamond, Color("#ffd23a"))
+		draw_polyline(diamond + PackedVector2Array([diamond[0]]), Color.BLACK, 1.5)
 	var pile: Dictionary = snapshot.get("pile", {})
 	if not pile.is_empty() and pile.map == map.id:
 		# Held at the rim when it is out of range.

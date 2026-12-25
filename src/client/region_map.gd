@@ -7,6 +7,8 @@ signal walk_to(tile: Vector2i)
 var map: GameMap
 var me := Vector2i.ZERO
 var pile := Vector2i(-1, -1)  # where your dropped items lie, if on this map
+var goal := Vector2i(-1, -1)  # where the tracked quest leads
+var goal_text := ""
 var scale_of := 9.0
 var _image: ImageTexture
 
@@ -86,4 +88,13 @@ func _draw() -> void:
 			draw_line(at - d, at + d, Color("#ff30ff"), 3.0)
 		draw_string_outline(font, at + Vector2(8, 4), "Your items", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color.BLACK)
 		draw_string(font, at + Vector2(8, 4), "Your items", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#ff80ff"))
+	if goal.x >= 0:
+		var at := (Vector2(goal) + Vector2(0.5, 0.5)) * scale_of
+		var diamond := PackedVector2Array([at + Vector2(0, -8), at + Vector2(8, 0), at + Vector2(0, 8), at + Vector2(-8, 0)])
+		draw_colored_polygon(diamond, Color("#ffd23a"))
+		draw_polyline(diamond + PackedVector2Array([diamond[0]]), Color.BLACK, 2.0)
+		var w := font.get_string_size(goal_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+		var where := Vector2(clampf(at.x - w / 2.0, 0, size.x - w), at.y + 20 if at.y < size.y - 24 else at.y - 12)
+		draw_string_outline(font, where, goal_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 5, Color.BLACK)
+		draw_string(font, where, goal_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#ffd23a"))
 	draw_circle((Vector2(me) + Vector2(0.5, 0.5)) * scale_of, 5.0, Color("#ff30ff"))

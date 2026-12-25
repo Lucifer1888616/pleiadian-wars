@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1072,3 +1072,29 @@ func _havens() -> void:
 	p.pos = sim.maps.abbey.spawn
 	sim._die(p)
 	check(p.map_id == "world", "nearer places still send you home")
+
+func _wayfinder() -> void:
+	var quests := DB.table("quests")
+	var maps := DB.table("maps")
+	var fresh := {"quests": {}, "marks": {}, "lore": {}, "inv": [], "faction": {}, "campaign": "main"}
+	check(Wayfinder.available(fresh)[0] == "stranger", "a newcomer is pointed to the first quest")
+	check(not Wayfinder.available(fresh).any(func(id): return quests[id].get("repeat", false)), "contracts are not suggested")
+	# Every step of every quest can be pointed to, from anywhere.
+	for id in quests:
+		var q: Dictionary = quests[id]
+		var you: Dictionary = fresh.duplicate(true)
+		you.campaign = q.campaign
+		var giver := Wayfinder.step(you, id, "world", Vector2i(130, 110))
+		check(giver.has("map"), "where to take up " + id)
+		for i in q.stages.size():
+			you.quests[id] = {"stage": i, "kills": 0, "done": false}
+			you.marks = {}
+			you.lore = {}
+			var next := Wayfinder.step(you, id, "world", Vector2i(130, 110))
+			check(next.get("text", "") != "" and (next.has("map") or q.stages[i].has("bring")), "a way on for %s step %d" % [id, i])
+			if next.has("map"):
+				for from in maps:
+					var way := Wayfinder.towards(from, Vector2i(5, 5), next)
+					check(way.has("pos"), "a route from %s to %s" % [from, next.map])
+	var way := Wayfinder.towards("world", Vector2i(130, 110), {"map": "temple_time", "pos": Vector2i(1, 1)})
+	check(way.door == "Door outside time", "the right door")

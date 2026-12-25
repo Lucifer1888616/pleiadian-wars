@@ -22,6 +22,8 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Right-click | All options |
 | Arrow keys / middle-drag, wheel | Turn and zoom the camera |
 | M, or the globe tab | World map; click it to walk |
+| Quests tab | Click a quest to be led to it (gold diamond) |
+| Speaker tab | Settings: sound, detail level, quest markers |
 | Compass | Face north again |
 | Boot orb | Run on or off |
 | Shift-click an item | Drop it |
