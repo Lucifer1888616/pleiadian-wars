@@ -1,8 +1,10 @@
-"""Sailing, the four islands and their four religions. New canon, listed in
-docs/CANON_REGISTRY.md. Called by build_data.py once the continent is in the sea.
+"""Sailing, the four islands and the four schools of Min-Hapi that keep them.
+New canon, listed in docs/CANON_REGISTRY.md. Called by build_data.py once the
+continent is in the sea.
 
-None of these faiths claims to be the only way or to have made the world. A
-character may hold one at a time and may set it down whenever they like."""
+All four honour her and none makes her the first cause or claims the whole of
+her. They differ in how she is to be known. A character may follow one at a
+time, may set it down whenever they like, and needs none to honour her."""
 from sea import isle_spot
 
 def settle_isles(g):
@@ -26,19 +28,19 @@ def settle_isles(g):
         on(isle, "objects", f"shrine_of_{k}", (0, 0))
         item(f"{k}_cloak", f"Cloak of {name}", "cape", color, 800, slot="cape", defence=8, accuracy=3, power=2, devotion_bonus=2, req={})
 
-    faith("tidekeepers", "the Tidekeepers", "tide", "#1fa0b8",
-        "Nothing that moves can be owned. We keep the tide only by letting it go out.",
-        "Your boat makes one more tile a tick, and fish come to the net a little more often.", "tide_rite",
+    faith("presence", "the Presence", "tide", "#1fa0b8",
+        "She is someone. Speak to her, and leave her room to answer, or not to.",
+        "She shares a name with a river that brings plenty: your boat makes one more tile a tick, and fish come a little more often.", "tide_rite",
         sail=1, gather={"fishing": 0.1})
-    faith("lantern_quiet", "the Lantern Quiet", "lantern", "#e8c050",
-        "Say what you can. Then say that you have not finished.",
+    faith("unsaid", "the Unsaid", "lantern", "#e8c050",
+        "Say what you can of her. Then say that you have not finished.",
         "Devotion held in a power is spent a third more slowly.", "lantern_rite", calm=True)
-    faith("ember_hearth", "the Ember Hearth", "ember", "#d8582a",
-        "Work made with care is a prayer that does not need to be heard.",
+    faith("mending_hand", "the Mending Hand", "ember", "#d8582a",
+        "She is honoured wherever something broken is made whole, whether or not anyone names her.",
         "A tenth more experience in smithing, cooking, crafting and construction.", "ember_rite",
         xp={"smithing": 1.1, "cooking": 1.1, "crafting": 1.1, "construction": 1.1})
-    faith("reckoners", "the Reckoners of Oru", "oru", "#4a68c8",
-        "Look. Write it down. Let tomorrow correct you.",
+    faith("open_question", "the Open Question", "oru", "#4a68c8",
+        "Ask how she arose, too. What arises through conditions is not insulted by the question.",
         "A seventh more experience in sailing, navigation and archaeology.", "oru_rite",
         xp={"sailing": 1.15, "navigation": 1.15, "archaeology": 1.15})
 
@@ -76,13 +78,13 @@ def settle_isles(g):
         on(isle, "objects", "spring", (4, 3))
 
     # ------------------------------------------------------------- people
-    person("nerea", "Nerea, who keeps the tide", skin="#b07a54", cloth="#1fa0b8", hair="#e8e4d0", robe=True)
+    person("nerea", "Nerea of the Presence", skin="#b07a54", cloth="#1fa0b8", hair="#e8e4d0", robe=True)
     person("old_cask", "Old Cask", skin="#d8ad88", cloth="#5a6a5a", hair="#8a8478", beard="#c8c4bc")
-    person("aumery", "Aumery of the Lantern", skin="#e8c8a8", cloth="#c8a040", hair="#3a2618", hood="#8a6a28", robe=True)
+    person("aumery", "Aumery of the Unsaid", skin="#e8c8a8", cloth="#c8a040", hair="#3a2618", hood="#8a6a28", robe=True)
     person("novice_wren", "Wren, a novice", skin="#c89878", cloth="#6a5a88", hair="#7a2418", robe=True)
-    person("mother_sabet", "Mother Sabet", skin="#8a5638", cloth="#b84a24", hair="#141018", apron="#4a2a1a", robe=True)
+    person("mother_sabet", "Mother Sabet, a mender", skin="#8a5638", cloth="#b84a24", hair="#141018", apron="#4a2a1a", robe=True)
     person("tongsman_ferro", "Ferro the tongsman", skin="#a06a48", cloth="#4a3a30", hair="#2a2a30", apron="#6a4426", beard="#2a2a30")
-    person("clerk_ibi", "Ibi, star-clerk", skin="#a87048", cloth="#3a50a8", hair="#e8e4d0", beard="#e8e4d0", staff="#8a6a40", robe=True)
+    person("clerk_ibi", "Ibi, who asks", skin="#a87048", cloth="#3a50a8", hair="#e8e4d0", beard="#e8e4d0", staff="#8a6a40", robe=True)
     person("sighter_mela", "Mela the sighter", skin="#c89070", cloth="#d8c890", hair="#2a1c14")
     on("tide", "npcs", "nerea", (2, -1))
     on("tide", "npcs", "old_cask", (8, 3))
@@ -93,10 +95,10 @@ def settle_isles(g):
     on("oru", "npcs", "clerk_ibi", (2, -1))
     on("oru", "npcs", "sighter_mela", (-2, -9))
     HELLO.update({
-        "nerea": "You came over water. Sit until you stop feeling it move.", "old_cask": "Boats. Ask me about boats.",
-        "aumery": "Speak softly, or loudly. Only say when you're unsure.", "novice_wren": "I've lit this lamp four hundred times. I still watch it.",
-        "mother_sabet": "Wipe your feet and show me your hands.", "tongsman_ferro": "If it's hot, it's mine. If it's cold, it was.",
-        "clerk_ibi": "Yesterday I was wrong about a star. It was a good day.", "sighter_mela": "Hold still. You're in front of the horizon.",
+        "nerea": "Come in off the water. She and I were just talking; I did most of it.", "old_cask": "Boats. Ask me about boats. The other thing, ask Nerea.",
+        "aumery": "I was about to say something of her. I have thought better of it.", "novice_wren": "I've lit this lamp four hundred times. I still don't know what to call what I mean by it.",
+        "mother_sabet": "Show me your hands before you show me your opinions.", "tongsman_ferro": "Broken things to the left. Mended to the right. Arguments outside.",
+        "clerk_ibi": "Yesterday I was wrong about a star. A good day. Ask me anything, and then ask me how I know.", "sighter_mela": "Hold still. You're in front of the horizon.",
     })
 
     for i in (1, 2, 3):
@@ -119,25 +121,32 @@ def settle_isles(g):
         [bring("Bring Anu 6 oak logs.", {"oak_log": 6}, "harbour_anu", "Any oak will do. Your hatchet is not for show.",
             "There. She is not pretty. Board her at any mooring: west, east, north or south of the land.", "Thank you.")],
         {"woodcutting": 300, "sailing": 600, "construction": 200}, {}, marks=["boat"])
-    errand("tide_rite", "What the Tide Takes", "nerea",
-        "The crabs have the low shelf and the old ones cannot gather. Thin them, then feed the ones who cannot.",
-        [kill("Drive off 6 reef crabs on the Isle of Tides.", "reef_crab", 6, "nerea", "They only fight if you do.", "The shelf is ours until the water wants it back. Now the old ones.", "What do they need?"),
-         bring("Bring Nerea 5 cooked trout.", {"cooked_trout": 5}, "nerea", "Cooked, mind. Their teeth are not young.", "Kneel at the shrine if you like. Or don't. The tide will not notice, which is the point.", "I'll think.")],
-        {"fishing": 1500, "sailing": 1200, "devotion": 600}, {"tidekeepers_cloak": 1})
-    errand("lantern_rite", "Three Lamps", "aumery",
-        "Three lamps stand at the edges of the island. Light them, then tell me what the light showed. There is a wrong answer, and it is 'everything'.",
-        [visit("Light the three lamps on Lantern Isle.", ["quiet_lamp_1", "quiet_lamp_2", "quiet_lamp_3"], "aumery", "North-west, north-east, south-east.", "Well? What did they show you?", "Let me think."),
-         choose("Answer Aumery.", "aumery", "What did the light show?",
-            ("A little ground, clearly.", "ground", "Then you have seen what a lamp is for. Come to the shrine when you wish.", {}),
-            ("How much was still dark.", "dark", "Yes. And you did not mind? Good. Come to the shrine when you wish.", {}))],
-        {"contemplation": 2500, "devotion": 1500}, {"lantern_quiet_cloak": 1})
-    errand("ember_rite", "A Thing Made Well", "mother_sabet",
-        "The salamanders sleep in our charcoal. Move six along, then bring wood for the fire. We judge people by how they stack it.",
-        [kill("Move along 6 cinder salamanders on Emberholm.", "cinder_salamander", 6, "mother_sabet", "Point first. Their backs turn an edge.", "Quiet in the charcoal. Now the fire.", "How much?"),
-         bring("Bring Mother Sabet 8 oak logs.", {"oak_log": 8}, "mother_sabet", "Oak, from the mainland. Nothing grows here that burns twice.", "Stacked bark down. Someone taught you, or you were paying attention. The shrine is open to you.", "Thank you.")],
-        {"smithing": 3000, "defense": 3000}, {"ember_hearth_cloak": 1})
-    errand("oru_rite", "Where the Sun Stood", "clerk_ibi",
-        "Sight along the three stones and bring me what you marked. The clay walkers were set to guard the stones and nobody told them they could stop.",
+    errand("tide_rite", "A Place Set for Her", "nerea",
+        "We set a place for her at supper. She may sit, or she may not. Either way the plate goes to whoever is hungry. Clear the shelf so the old can gather, then bring the meal.",
+        [kill("Drive off 6 reef crabs on the Isle of Tides.", "reef_crab", 6, "nerea", "They only fight if you do.", "The shelf is safe to walk. Now the supper.", "What shall I bring?"),
+         bring("Bring Nerea 5 cooked trout.", {"cooked_trout": 5}, "nerea", "Cooked, mind. Their teeth are not young.", "One plate for her place. Old Cask ate it. I have decided she approves.", "Have you?"),
+         choose("Answer Nerea.", "nerea", "If you speak and nothing answers, what then?",
+            ("Then I have still said it to someone.", "someone", "Yes. That is the whole of what we hold, and on some nights it is hard. The shrine is open to you.", {}),
+            ("Then I wait, and do not invent a reply.", "wait", "Better still. Those who invent her answers soon give her orders. The shrine is open to you.", {}))],
+        {"devotion": 2000, "fishing": 1000, "sailing": 800}, {"presence_cloak": 1})
+    errand("lantern_rite", "What the Lamps Do Not Show", "aumery",
+        "Three lamps stand at the edges of the island. Light them, look, and tell me what she is. There are many honest answers and one I will not take, which is a complete one.",
+        [visit("Light the three lamps on Lantern Isle.", ["quiet_lamp_1", "quiet_lamp_2", "quiet_lamp_3"], "aumery", "North-west, north-east, south-east.", "Well. What is she?", "Let me think."),
+         choose("Answer Aumery.", "aumery", "What is she?",
+            ("Green, seven-armed, and more than that.", "more", "You kept the image and did not mistake it for her. Come to the shrine when you wish.", {}),
+            ("I cannot say, and I honour her still.", "cannot", "Both halves. People drop one or the other. Come to the shrine when you wish.", {}),
+            ("Not this, and not that either.", "neither", "Careful, or you will grow proud of your noes. But yes. Come to the shrine.", {}))],
+        {"contemplation": 2500, "devotion": 1500}, {"unsaid_cloak": 1})
+    errand("ember_rite", "Made Whole", "mother_sabet",
+        "We do not argue about what she is. We mend. Salamanders are cracking our kilns: move them along, then bring wood so we can fire what can be saved.",
+        [kill("Move along 6 cinder salamanders on Emberholm.", "cinder_salamander", 6, "mother_sabet", "Point first. Their backs turn an edge.", "The kilns are quiet. Now the fire.", "How much?"),
+         bring("Bring Mother Sabet 8 oak logs.", {"oak_log": 8}, "mother_sabet", "Oak, from the mainland. Nothing grows here that burns twice.", "That will mend a season's pots. Did you honour her just now? Say what you like. The pots hold water. The shrine is open to you.", "Thank you.")],
+        {"smithing": 3000, "defense": 3000}, {"mending_hand_cloak": 1})
+    errand("oru_rite", "The Makers of the Maker", "clerk_ibi",
+        "We ask of her what we ask of a star: from what conditions? Sight along the three stones, then still the clay walkers, which some maker set here and forgot.",
         [visit("Sight along the three stones on the Reading Stones.", ["sighting_1", "sighting_2", "sighting_3"], "clerk_ibi", "West, east and south.", "Good marks. Two agree and one does not.", "Which is wrong?"),
-         kill("Still 5 clay walkers so the stones can be read in peace.", "clay_walker", 5, "clerk_ibi", "Crush them. They are pots with opinions.", "I have read the third stone myself. You were right and my table was wrong. What a fine day.", "A fine day.")],
-        {"archaeology": 4000, "navigation": 4000}, {"reckoners_cloak": 1})
+         kill("Still 5 clay walkers so the stones can be read in peace.", "clay_walker", 5, "clerk_ibi", "Crush them. Someone made them, and someone made that someone.", "My table was wrong. So was my teacher's. Which leaves me a last question for you.", "Ask it."),
+         choose("Answer Ibi.", "clerk_ibi", "If she too arose from conditions, is she less?",
+            ("No. A river has sources and is still a river.", "river", "So say I. Some mornings. The shrine is open to you, and so is the question.", {}),
+            ("I do not know, and will keep asking.", "asking", "Then you are one of us already, whether you kneel or not. The shrine is open.", {}))],
+        {"archaeology": 4000, "navigation": 4000}, {"open_question_cloak": 1})

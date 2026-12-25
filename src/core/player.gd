@@ -18,6 +18,9 @@ const OLD_SKILLS := {
 	"navigation": ["navigation"], "contemplation": ["contemplation"], "archaeology": ["archaeology"], "infiltration": ["stealth"],
 }
 const MAX_STACK := 1_000_000_000
+## The island faiths became schools of Min-Hapi: what a save holds keeps its worth.
+const RENAMED := {"tidekeepers": "presence", "lantern_quiet": "unsaid", "ember_hearth": "mending_hand", "reckoners": "open_question",
+	"tidekeepers_cloak": "presence_cloak", "lantern_quiet_cloak": "unsaid_cloak", "ember_hearth_cloak": "mending_hand_cloak", "reckoners_cloak": "open_question_cloak"}
 const STANCES := ["accurate", "aggressive", "defensive", "balanced"]
 const LOOKS := {
 	"hair": ["#4a3426", "#c87a38", "#e8d090", "#141018", "#c8c4bc", "#7a2418"],
@@ -257,8 +260,27 @@ static func _onto_the_continent(d: Dictionary) -> Dictionary:
 	return out
 
 ## Restores a save, dropping anything the current data no longer knows.
+## The save with any old names, wherever items or a faith are kept, made new.
+static func _renamed(saved: Dictionary) -> Dictionary:
+	var d := saved.duplicate(true)
+	var now := func(v: Variant) -> Variant: return RENAMED.get(v, v) if v is String else v
+	if d.has("faith"):
+		d.faith = now.call(d.faith)
+	for slot in as_list(d.get("inv")):
+		if slot is Array and slot.size() == 2:
+			slot[0] = now.call(slot[0])
+	var worn := as_dict(d.get("equip"))
+	for slot in worn:
+		worn[slot] = now.call(worn[slot])
+	var stored := as_dict(d.get("bank"))
+	for item in stored.keys():
+		if RENAMED.has(item):
+			stored[RENAMED[item]] = stored[item]
+			stored.erase(item)
+	return d
+
 func load_save(saved_game: Dictionary) -> void:
-	var d := migrate(saved_game)
+	var d := _renamed(migrate(saved_game))
 	var items := DB.table("items")
 	var where := as_str(d.get("map"))
 	if DB.table("maps").has(where):

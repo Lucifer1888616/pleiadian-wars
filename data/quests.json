@@ -6065,10 +6065,10 @@
   "optional": true
  },
  "tide_rite": {
-  "name": "What the Tide Takes",
+  "name": "A Place Set for Her",
   "giver": "nerea",
   "requires": "",
-  "offer": "The crabs have the low shelf and the old ones cannot gather. Thin them, then feed the ones who cannot.",
+  "offer": "We set a place for her at supper. She may sit, or she may not. Either way the plate goes to whoever is hungry. Clear the shelf so the old can gather, then bring the meal.",
   "accept": "I'll do it.",
   "stages": [
    {
@@ -6079,8 +6079,8 @@
     },
     "to": "nerea",
     "working": "They only fight if you do.",
-    "done": "The shelf is ours until the water wants it back. Now the old ones.",
-    "reply": "What do they need?"
+    "done": "The shelf is safe to walk. Now the supper.",
+    "reply": "What shall I bring?"
    },
    {
     "journal": "Bring Nerea 5 cooked trout.",
@@ -6089,18 +6089,38 @@
     },
     "to": "nerea",
     "working": "Cooked, mind. Their teeth are not young.",
-    "done": "Kneel at the shrine if you like. Or don't. The tide will not notice, which is the point.",
-    "reply": "I'll think."
+    "done": "One plate for her place. Old Cask ate it. I have decided she approves.",
+    "reply": "Have you?"
+   },
+   {
+    "journal": "Answer Nerea.",
+    "to": "nerea",
+    "done": "If you speak and nothing answers, what then?",
+    "working": "If you speak and nothing answers, what then?",
+    "choices": [
+     {
+      "reply": "Then I have still said it to someone.",
+      "value": "someone",
+      "answer": "Yes. That is the whole of what we hold, and on some nights it is hard. The shrine is open to you.",
+      "rep": {}
+     },
+     {
+      "reply": "Then I wait, and do not invent a reply.",
+      "value": "wait",
+      "answer": "Better still. Those who invent her answers soon give her orders. The shrine is open to you.",
+      "rep": {}
+     }
+    ]
    }
   ],
   "reward": {
    "xp": {
-    "fishing": 1500,
-    "sailing": 1200,
-    "devotion": 600
+    "devotion": 2000,
+    "fishing": 1000,
+    "sailing": 800
    },
    "items": {
-    "tidekeepers_cloak": 1
+    "presence_cloak": 1
    },
    "rep": {}
   },
@@ -6108,10 +6128,10 @@
   "optional": true
  },
  "lantern_rite": {
-  "name": "Three Lamps",
+  "name": "What the Lamps Do Not Show",
   "giver": "aumery",
   "requires": "",
-  "offer": "Three lamps stand at the edges of the island. Light them, then tell me what the light showed. There is a wrong answer, and it is 'everything'.",
+  "offer": "Three lamps stand at the edges of the island. Light them, look, and tell me what she is. There are many honest answers and one I will not take, which is a complete one.",
   "accept": "I'll do it.",
   "stages": [
    {
@@ -6123,25 +6143,31 @@
     ],
     "to": "aumery",
     "working": "North-west, north-east, south-east.",
-    "done": "Well? What did they show you?",
+    "done": "Well. What is she?",
     "reply": "Let me think."
    },
    {
     "journal": "Answer Aumery.",
     "to": "aumery",
-    "done": "What did the light show?",
-    "working": "What did the light show?",
+    "done": "What is she?",
+    "working": "What is she?",
     "choices": [
      {
-      "reply": "A little ground, clearly.",
-      "value": "ground",
-      "answer": "Then you have seen what a lamp is for. Come to the shrine when you wish.",
+      "reply": "Green, seven-armed, and more than that.",
+      "value": "more",
+      "answer": "You kept the image and did not mistake it for her. Come to the shrine when you wish.",
       "rep": {}
      },
      {
-      "reply": "How much was still dark.",
-      "value": "dark",
-      "answer": "Yes. And you did not mind? Good. Come to the shrine when you wish.",
+      "reply": "I cannot say, and I honour her still.",
+      "value": "cannot",
+      "answer": "Both halves. People drop one or the other. Come to the shrine when you wish.",
+      "rep": {}
+     },
+     {
+      "reply": "Not this, and not that either.",
+      "value": "neither",
+      "answer": "Careful, or you will grow proud of your noes. But yes. Come to the shrine.",
       "rep": {}
      }
     ]
@@ -6153,7 +6179,7 @@
     "devotion": 1500
    },
    "items": {
-    "lantern_quiet_cloak": 1
+    "unsaid_cloak": 1
    },
    "rep": {}
   },
@@ -6161,10 +6187,10 @@
   "optional": true
  },
  "ember_rite": {
-  "name": "A Thing Made Well",
+  "name": "Made Whole",
   "giver": "mother_sabet",
   "requires": "",
-  "offer": "The salamanders sleep in our charcoal. Move six along, then bring wood for the fire. We judge people by how they stack it.",
+  "offer": "We do not argue about what she is. We mend. Salamanders are cracking our kilns: move them along, then bring wood so we can fire what can be saved.",
   "accept": "I'll do it.",
   "stages": [
    {
@@ -6175,7 +6201,7 @@
     },
     "to": "mother_sabet",
     "working": "Point first. Their backs turn an edge.",
-    "done": "Quiet in the charcoal. Now the fire.",
+    "done": "The kilns are quiet. Now the fire.",
     "reply": "How much?"
    },
    {
@@ -6185,7 +6211,7 @@
     },
     "to": "mother_sabet",
     "working": "Oak, from the mainland. Nothing grows here that burns twice.",
-    "done": "Stacked bark down. Someone taught you, or you were paying attention. The shrine is open to you.",
+    "done": "That will mend a season's pots. Did you honour her just now? Say what you like. The pots hold water. The shrine is open to you.",
     "reply": "Thank you."
    }
   ],
@@ -6195,7 +6221,7 @@
     "defense": 3000
    },
    "items": {
-    "ember_hearth_cloak": 1
+    "mending_hand_cloak": 1
    },
    "rep": {}
   },
@@ -6203,10 +6229,10 @@
   "optional": true
  },
  "oru_rite": {
-  "name": "Where the Sun Stood",
+  "name": "The Makers of the Maker",
   "giver": "clerk_ibi",
   "requires": "",
-  "offer": "Sight along the three stones and bring me what you marked. The clay walkers were set to guard the stones and nobody told them they could stop.",
+  "offer": "We ask of her what we ask of a star: from what conditions? Sight along the three stones, then still the clay walkers, which some maker set here and forgot.",
   "accept": "I'll do it.",
   "stages": [
    {
@@ -6228,9 +6254,29 @@
      "count": 5
     },
     "to": "clerk_ibi",
-    "working": "Crush them. They are pots with opinions.",
-    "done": "I have read the third stone myself. You were right and my table was wrong. What a fine day.",
-    "reply": "A fine day."
+    "working": "Crush them. Someone made them, and someone made that someone.",
+    "done": "My table was wrong. So was my teacher's. Which leaves me a last question for you.",
+    "reply": "Ask it."
+   },
+   {
+    "journal": "Answer Ibi.",
+    "to": "clerk_ibi",
+    "done": "If she too arose from conditions, is she less?",
+    "working": "If she too arose from conditions, is she less?",
+    "choices": [
+     {
+      "reply": "No. A river has sources and is still a river.",
+      "value": "river",
+      "answer": "So say I. Some mornings. The shrine is open to you, and so is the question.",
+      "rep": {}
+     },
+     {
+      "reply": "I do not know, and will keep asking.",
+      "value": "asking",
+      "answer": "Then you are one of us already, whether you kneel or not. The shrine is open.",
+      "rep": {}
+     }
+    ]
    }
   ],
   "reward": {
@@ -6239,7 +6285,7 @@
     "navigation": 4000
    },
    "items": {
-    "reckoners_cloak": 1
+    "open_question_cloak": 1
    },
    "rep": {}
   },

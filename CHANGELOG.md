@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.31: Schools of Min-Hapi
+
+- The four island religions are now four schools of Min-Hapi: the Presence, the
+  Unsaid, the Mending Hand and the Open Question, with new rites. Bonuses are
+  unchanged, and saves keep what they had. Protocol 29.
+
 ## 0.30: The island and the faiths
 
 - The continent is now an island with sea on every side.

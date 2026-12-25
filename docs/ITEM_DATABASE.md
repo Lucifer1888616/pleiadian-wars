@@ -402,7 +402,7 @@
 | A stone from every road | feet | defence 7 |  | quest: A Name, Offered |
 | Cartographer's ring | ring | power 3, accuracy 5, defence 3 |  | **not yet obtainable** |
 | Seal of the Unruled | neck | power 6, accuracy 7, defence 6 |  | quest: The Six Guardians |
-| Cloak of the Tidekeepers | cape | power 2, accuracy 3, defence 8 |  | quest: What the Tide Takes |
-| Cloak of the Lantern Quiet | cape | power 2, accuracy 3, defence 8 |  | quest: Three Lamps |
-| Cloak of the Ember Hearth | cape | power 2, accuracy 3, defence 8 |  | quest: A Thing Made Well |
-| Cloak of the Reckoners of Oru | cape | power 2, accuracy 3, defence 8 |  | quest: Where the Sun Stood |
+| Cloak of the Presence | cape | power 2, accuracy 3, defence 8 |  | quest: A Place Set for Her |
+| Cloak of the Unsaid | cape | power 2, accuracy 3, defence 8 |  | quest: What the Lamps Do Not Show |
+| Cloak of the Mending Hand | cape | power 2, accuracy 3, defence 8 |  | quest: Made Whole |
+| Cloak of the Open Question | cape | power 2, accuracy 3, defence 8 |  | quest: The Makers of the Maker |

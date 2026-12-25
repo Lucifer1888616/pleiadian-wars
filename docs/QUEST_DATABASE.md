@@ -975,34 +975,36 @@
 - Step 1: Bring Anu 6 oak logs.
 - Reward: Woodcutting 300 xp; Sailing 600 xp; Construction 200 xp
 
-## What the Tide Takes
+## A Place Set for Her
 
-- Given by: Nerea, who keeps the tide
+- Given by: Nerea of the Presence
 - After: nothing
 - Step 1: Drive off 6 reef crabs on the Isle of Tides.
 - Step 2: Bring Nerea 5 cooked trout.
-- Reward: Fishing 1500 xp; Sailing 1200 xp; Devotion 600 xp; Cloak of the Tidekeepers x1
+- Step 3: Answer Nerea.
+- Reward: Devotion 2000 xp; Fishing 1000 xp; Sailing 800 xp; Cloak of the Presence x1
 
-## Three Lamps
+## What the Lamps Do Not Show
 
-- Given by: Aumery of the Lantern
+- Given by: Aumery of the Unsaid
 - After: nothing
 - Step 1: Light the three lamps on Lantern Isle.
 - Step 2: Answer Aumery.
-- Reward: Contemplation 2500 xp; Devotion 1500 xp; Cloak of the Lantern Quiet x1
+- Reward: Contemplation 2500 xp; Devotion 1500 xp; Cloak of the Unsaid x1
 
-## A Thing Made Well
+## Made Whole
 
-- Given by: Mother Sabet
+- Given by: Mother Sabet, a mender
 - After: nothing
 - Step 1: Move along 6 cinder salamanders on Emberholm.
 - Step 2: Bring Mother Sabet 8 oak logs.
-- Reward: Smithing 3000 xp; Defense 3000 xp; Cloak of the Ember Hearth x1
+- Reward: Smithing 3000 xp; Defense 3000 xp; Cloak of the Mending Hand x1
 
-## Where the Sun Stood
+## The Makers of the Maker
 
-- Given by: Ibi, star-clerk
+- Given by: Ibi, who asks
 - After: nothing
 - Step 1: Sight along the three stones on the Reading Stones.
 - Step 2: Still 5 clay walkers so the stones can be read in peace.
-- Reward: Archaeology 4000 xp; Navigation 4000 xp; Cloak of the Reckoners of Oru x1
+- Step 3: Answer Ibi.
+- Reward: Archaeology 4000 xp; Navigation 4000 xp; Cloak of the Open Question x1

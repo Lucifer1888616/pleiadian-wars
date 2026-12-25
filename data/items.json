@@ -5339,8 +5339,8 @@
   "req": {},
   "quest": true
  },
- "tidekeepers_cloak": {
-  "name": "Cloak of the Tidekeepers",
+ "presence_cloak": {
+  "name": "Cloak of the Presence",
   "icon": "cape",
   "color": "#1fa0b8",
   "value": 800,
@@ -5351,8 +5351,8 @@
   "devotion_bonus": 2,
   "req": {}
  },
- "lantern_quiet_cloak": {
-  "name": "Cloak of the Lantern Quiet",
+ "unsaid_cloak": {
+  "name": "Cloak of the Unsaid",
   "icon": "cape",
   "color": "#e8c050",
   "value": 800,
@@ -5363,8 +5363,8 @@
   "devotion_bonus": 2,
   "req": {}
  },
- "ember_hearth_cloak": {
-  "name": "Cloak of the Ember Hearth",
+ "mending_hand_cloak": {
+  "name": "Cloak of the Mending Hand",
   "icon": "cape",
   "color": "#d8582a",
   "value": 800,
@@ -5375,8 +5375,8 @@
   "devotion_bonus": 2,
   "req": {}
  },
- "reckoners_cloak": {
-  "name": "Cloak of the Reckoners of Oru",
+ "open_question_cloak": {
+  "name": "Cloak of the Open Question",
   "icon": "cape",
   "color": "#4a68c8",
   "value": 800,

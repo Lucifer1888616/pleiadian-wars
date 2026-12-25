@@ -445,7 +445,7 @@ func _walk(p: PlayerState) -> void:
 ## Tiles a boat makes in one tick: better hands get more from the wind.
 static func boat_speed(p: PlayerState) -> int:
 	var sailing := p.level("sailing")
-	return 2 + (1 if sailing >= 20 else 0) + (1 if sailing >= 50 else 0) + (1 if p.faith == "tidekeepers" else 0)
+	return 2 + (1 if sailing >= 20 else 0) + (1 if sailing >= 50 else 0) + int(DB.table("faiths").get(p.faith, {}).get("sail", 0))
 
 static func _adjacent(a: Vector2i, b: Vector2i) -> bool:
 	return absi(a.x - b.x) + absi(a.y - b.y) == 1

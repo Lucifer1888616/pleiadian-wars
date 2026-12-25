@@ -1527,21 +1527,21 @@ func _sailing() -> void:
 	check(q.aboard and q.pos == p.pos, "loads back into the boat")
 	go.call(there, 3)
 	# A faith is taken at its shrine after its rite, and set down freely.
-	var shrine: Dictionary = map.objects.filter(func(o): return o.type == "shrine_of_tidekeepers")[0]
+	var shrine: Dictionary = map.objects.filter(func(o): return o.type == "shrine_of_presence")[0]
 	p.pos = beside(map, shrine.pos)
 	go.call(shrine, 2)
 	check(p.ui.type == "faith", "the shrine speaks")
-	sim.command(1, {"t": "faith", "id": "tidekeepers"})
+	sim.command(1, {"t": "faith", "id": "presence"})
 	check(p.faith == "", "not before the rite")
 	var pace := Sim.boat_speed(p)
 	p.quests.tide_rite = {"stage": 0, "kills": 0, "done": true}
-	sim.command(1, {"t": "faith", "id": "ember_hearth"})
+	sim.command(1, {"t": "faith", "id": "mending_hand"})
 	check(p.faith == "", "only the faith whose shrine this is")
-	sim.command(1, {"t": "faith", "id": "tidekeepers"})
-	check(p.faith == "tidekeepers" and Sim.boat_speed(p) == pace + 1, "the tide is taken up")
+	sim.command(1, {"t": "faith", "id": "presence"})
+	check(p.faith == "presence" and Sim.boat_speed(p) == pace + 1, "the school is taken up")
 	sim.command(1, {"t": "faith", "id": ""})
 	check(p.faith == "", "and set down")
-	p.faith = "ember_hearth"
+	p.faith = "mending_hand"
 	var before: int = p.xp.smithing
 	p.gain("smithing", 100)
 	check(p.xp.smithing - before == 110, "the hearth teaches its crafts")
@@ -1571,3 +1571,6 @@ func _sailing() -> void:
 	var old := {"version": 5, "name": "Old", "map": "world", "x": 134, "y": 108}
 	var moved := Sim.new(79).add_player(1, "Old", old)
 	check(moved.pos == Vector2i(194, 168), "old saves move with the land")
+	var kept := Sim.new(79).add_player(1, "Old", {"version": 6, "name": "Old", "faith": "tidekeepers",
+		"inv": [["tidekeepers_cloak", 1]], "equip": {"cape": "reckoners_cloak"}, "bank": {"ember_hearth_cloak": 1}})
+	check(kept.faith == "presence" and kept.count("presence_cloak") == 1 and kept.equip.cape == "open_question_cloak" and kept.bank.mending_hand_cloak == 1, "renamed faiths keep their gifts")

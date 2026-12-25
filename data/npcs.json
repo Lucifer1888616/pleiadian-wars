@@ -3507,7 +3507,7 @@
   "weak": "crush"
  },
  "nerea": {
-  "name": "Nerea, who keeps the tide",
+  "name": "Nerea of the Presence",
   "look": "human",
   "hostile": false,
   "colors": {
@@ -3539,7 +3539,7 @@
   "beard": "#c8c4bc"
  },
  "aumery": {
-  "name": "Aumery of the Lantern",
+  "name": "Aumery of the Unsaid",
   "look": "human",
   "hostile": false,
   "colors": {
@@ -3572,7 +3572,7 @@
   "robe": true
  },
  "mother_sabet": {
-  "name": "Mother Sabet",
+  "name": "Mother Sabet, a mender",
   "look": "human",
   "hostile": false,
   "colors": {
@@ -3606,7 +3606,7 @@
   "beard": "#2a2a30"
  },
  "clerk_ibi": {
-  "name": "Ibi, star-clerk",
+  "name": "Ibi, who asks",
   "look": "human",
   "hostile": false,
   "colors": {

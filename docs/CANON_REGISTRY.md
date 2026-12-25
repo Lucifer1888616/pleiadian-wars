@@ -85,8 +85,10 @@ from the development brief.
 
 Added with the sea (all new, awaiting the author's review): that the continent
 is an island; the Isle of Tides, Lantern Isle, Emberholm and the Reading Stones;
-the four faiths, their tenets and people (Nerea, Old Cask, Aumery, Wren, Mother
-Sabet, Ferro, Ibi, Mela).
+the four schools of Min-Hapi (the Presence, the Unsaid, the Mending Hand and
+the Open Question), their tenets, rites and people (Nerea, Old Cask, Aumery,
+Wren, Mother Sabet, Ferro, Ibi, Mela). The author asked for schools of Min-Hapi;
+which schools, and what they hold, is new.
 
 ## Theological framework (added by the author, after the slice was begun)
 

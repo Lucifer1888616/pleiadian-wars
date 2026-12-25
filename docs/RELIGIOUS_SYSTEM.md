@@ -56,15 +56,20 @@ afterwards.
 Monastic orders, sung hymns, religious debates between players, and shrine
 restoration beyond the first quest.
 
-## The island faiths
+## The four schools
 
-A character may hold one at a time, takes it up at its shrine after its rite,
-and may set it down there whenever they like. None claims to be the only way or
-to have made the world, and holding one does not bar honouring Min-Hapi.
+Each keeps one of the islands. All honour Min-Hapi; none makes her the first
+cause or claims the whole of her. A character may follow one at a time, takes it
+up at its shrine after its rite, sets it down there whenever they like, and
+needs none of them to honour her.
 
-| Faith | Isle | Tenet | What it gives |
+| School | Isle | Holds | What it gives |
 | --- | --- | --- | --- |
-| The Tidekeepers | Isle of Tides | Nothing that moves can be owned | A faster boat, better fishing |
-| The Lantern Quiet | Lantern Isle | Say what you can, then say you have not finished | Devotion lasts longer |
-| The Ember Hearth | Emberholm | Work made with care is a prayer | More experience at crafts |
-| The Reckoners of Oru | The Reading Stones | Look, write it down, let tomorrow correct you | More experience in exploration |
+| The Presence | Isle of Tides | She is someone; speak, and leave room for an answer or none | A faster boat, better fishing |
+| The Unsaid | Lantern Isle | Say what you can of her, then say you have not finished | Devotion lasts longer |
+| The Mending Hand | Emberholm | She is honoured wherever something broken is made whole | More experience at crafts |
+| The Open Question | The Reading Stones | Ask how she arose too | More experience in exploration |
+
+The Presence and the Unsaid are the theistic and apophatic ways of
+`MIN_HAPI_THEOLOGY.md`, which are compatible. The game settles none of the
+schools' differences.

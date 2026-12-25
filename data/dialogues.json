@@ -17037,10 +17037,10 @@
   ],
   "nodes": {
    "tide_rite_0": {
-    "text": "The shelf is ours until the water wants it back. Now the old ones.",
+    "text": "The shelf is safe to walk. Now the supper.",
     "options": [
      {
-      "text": "What do they need?",
+      "text": "What shall I bring?",
       "do": [
        [
         "advance",
@@ -17062,10 +17062,10 @@
     ]
    },
    "tide_rite_1": {
-    "text": "Kneel at the shrine if you like. Or don't. The tide will not notice, which is the point.",
+    "text": "One plate for her place. Old Cask ate it. I have decided she approves.",
     "options": [
      {
-      "text": "I'll think.",
+      "text": "Have you?",
       "do": [
        [
         "advance",
@@ -17086,8 +17086,62 @@
      }
     ]
    },
+   "tide_rite_2_someone": {
+    "text": "Yes. That is the whole of what we hold, and on some nights it is hard. The shrine is open to you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tide_rite_2_wait": {
+    "text": "Better still. Those who invent her answers soon give her orders. The shrine is open to you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tide_rite_2": {
+    "text": "If you speak and nothing answers, what then?",
+    "options": [
+     {
+      "text": "Then I have still said it to someone.",
+      "goto": "tide_rite_2_someone",
+      "do": [
+       [
+        "mark",
+        "tide_rite",
+        "someone"
+       ],
+       [
+        "advance",
+        "tide_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Then I wait, and do not invent a reply.",
+      "goto": "tide_rite_2_wait",
+      "do": [
+       [
+        "mark",
+        "tide_rite",
+        "wait"
+       ],
+       [
+        "advance",
+        "tide_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "offer_tide_rite": {
-    "text": "The crabs have the low shelf and the old ones cannot gather. Thin them, then feed the ones who cannot.",
+    "text": "We set a place for her at supper. She may sit, or she may not. Either way the plate goes to whoever is hungry. Clear the shelf so the old can gather, then bring the meal.",
     "options": [
      {
       "text": "I'll do it.",
@@ -17104,10 +17158,10 @@
     ]
    },
    "hello": {
-    "text": "You came over water. Sit until you stop feeling it move.",
+    "text": "Come in off the water. She and I were just talking; I did most of it.",
     "options": [
      {
-      "text": "Report: What the Tide Takes",
+      "text": "Report: A Place Set for Her",
       "goto": "tide_rite_0",
       "if": {
        "all": [
@@ -17120,7 +17174,7 @@
       }
      },
      {
-      "text": "About the work: What the Tide Takes",
+      "text": "About the work: A Place Set for Her",
       "goto": "tide_rite_0_wait",
       "if": {
        "all": [
@@ -17133,7 +17187,7 @@
       }
      },
      {
-      "text": "Report: What the Tide Takes",
+      "text": "Report: A Place Set for Her",
       "goto": "tide_rite_1",
       "if": {
        "all": [
@@ -17146,7 +17200,7 @@
       }
      },
      {
-      "text": "About the work: What the Tide Takes",
+      "text": "About the work: A Place Set for Her",
       "goto": "tide_rite_1_wait",
       "if": {
        "all": [
@@ -17159,7 +17213,20 @@
       }
      },
      {
-      "text": "About: What the Tide Takes",
+      "text": "Report: A Place Set for Her",
+      "goto": "tide_rite_2",
+      "if": {
+       "all": [
+        {
+         "quest": "tide_rite",
+         "stage": 2,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: A Place Set for Her",
       "goto": "offer_tide_rite",
       "if": {
        "all": [
@@ -17185,7 +17252,7 @@
   ],
   "nodes": {
    "hello": {
-    "text": "Boats. Ask me about boats.",
+    "text": "Boats. Ask me about boats. The other thing, ask Nerea.",
     "options": [
      {
       "text": "Farewell."
@@ -17202,7 +17269,7 @@
   ],
   "nodes": {
    "lantern_rite_0": {
-    "text": "Well? What did they show you?",
+    "text": "Well. What is she?",
     "options": [
      {
       "text": "Let me think.",
@@ -17226,16 +17293,24 @@
      }
     ]
    },
-   "lantern_rite_1_ground": {
-    "text": "Then you have seen what a lamp is for. Come to the shrine when you wish.",
+   "lantern_rite_1_more": {
+    "text": "You kept the image and did not mistake it for her. Come to the shrine when you wish.",
     "options": [
      {
       "text": "Farewell."
      }
     ]
    },
-   "lantern_rite_1_dark": {
-    "text": "Yes. And you did not mind? Good. Come to the shrine when you wish.",
+   "lantern_rite_1_cannot": {
+    "text": "Both halves. People drop one or the other. Come to the shrine when you wish.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "lantern_rite_1_neither": {
+    "text": "Careful, or you will grow proud of your noes. But yes. Come to the shrine.",
     "options": [
      {
       "text": "Farewell."
@@ -17243,16 +17318,16 @@
     ]
    },
    "lantern_rite_1": {
-    "text": "What did the light show?",
+    "text": "What is she?",
     "options": [
      {
-      "text": "A little ground, clearly.",
-      "goto": "lantern_rite_1_ground",
+      "text": "Green, seven-armed, and more than that.",
+      "goto": "lantern_rite_1_more",
       "do": [
        [
         "mark",
         "lantern_rite",
-        "ground"
+        "more"
        ],
        [
         "advance",
@@ -17261,13 +17336,28 @@
       ]
      },
      {
-      "text": "How much was still dark.",
-      "goto": "lantern_rite_1_dark",
+      "text": "I cannot say, and I honour her still.",
+      "goto": "lantern_rite_1_cannot",
       "do": [
        [
         "mark",
         "lantern_rite",
-        "dark"
+        "cannot"
+       ],
+       [
+        "advance",
+        "lantern_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not this, and not that either.",
+      "goto": "lantern_rite_1_neither",
+      "do": [
+       [
+        "mark",
+        "lantern_rite",
+        "neither"
        ],
        [
         "advance",
@@ -17281,7 +17371,7 @@
     ]
    },
    "offer_lantern_rite": {
-    "text": "Three lamps stand at the edges of the island. Light them, then tell me what the light showed. There is a wrong answer, and it is 'everything'.",
+    "text": "Three lamps stand at the edges of the island. Light them, look, and tell me what she is. There are many honest answers and one I will not take, which is a complete one.",
     "options": [
      {
       "text": "I'll do it.",
@@ -17298,10 +17388,10 @@
     ]
    },
    "hello": {
-    "text": "Speak softly, or loudly. Only say when you're unsure.",
+    "text": "I was about to say something of her. I have thought better of it.",
     "options": [
      {
-      "text": "Report: Three Lamps",
+      "text": "Report: What the Lamps Do Not Show",
       "goto": "lantern_rite_0",
       "if": {
        "all": [
@@ -17314,7 +17404,7 @@
       }
      },
      {
-      "text": "About the work: Three Lamps",
+      "text": "About the work: What the Lamps Do Not Show",
       "goto": "lantern_rite_0_wait",
       "if": {
        "all": [
@@ -17327,7 +17417,7 @@
       }
      },
      {
-      "text": "Report: Three Lamps",
+      "text": "Report: What the Lamps Do Not Show",
       "goto": "lantern_rite_1",
       "if": {
        "all": [
@@ -17340,7 +17430,7 @@
       }
      },
      {
-      "text": "About: Three Lamps",
+      "text": "About: What the Lamps Do Not Show",
       "goto": "offer_lantern_rite",
       "if": {
        "all": [
@@ -17366,7 +17456,7 @@
   ],
   "nodes": {
    "hello": {
-    "text": "I've lit this lamp four hundred times. I still watch it.",
+    "text": "I've lit this lamp four hundred times. I still don't know what to call what I mean by it.",
     "options": [
      {
       "text": "Farewell."
@@ -17383,7 +17473,7 @@
   ],
   "nodes": {
    "ember_rite_0": {
-    "text": "Quiet in the charcoal. Now the fire.",
+    "text": "The kilns are quiet. Now the fire.",
     "options": [
      {
       "text": "How much?",
@@ -17408,7 +17498,7 @@
     ]
    },
    "ember_rite_1": {
-    "text": "Stacked bark down. Someone taught you, or you were paying attention. The shrine is open to you.",
+    "text": "That will mend a season's pots. Did you honour her just now? Say what you like. The pots hold water. The shrine is open to you.",
     "options": [
      {
       "text": "Thank you.",
@@ -17433,7 +17523,7 @@
     ]
    },
    "offer_ember_rite": {
-    "text": "The salamanders sleep in our charcoal. Move six along, then bring wood for the fire. We judge people by how they stack it.",
+    "text": "We do not argue about what she is. We mend. Salamanders are cracking our kilns: move them along, then bring wood so we can fire what can be saved.",
     "options": [
      {
       "text": "I'll do it.",
@@ -17450,10 +17540,10 @@
     ]
    },
    "hello": {
-    "text": "Wipe your feet and show me your hands.",
+    "text": "Show me your hands before you show me your opinions.",
     "options": [
      {
-      "text": "Report: A Thing Made Well",
+      "text": "Report: Made Whole",
       "goto": "ember_rite_0",
       "if": {
        "all": [
@@ -17466,7 +17556,7 @@
       }
      },
      {
-      "text": "About the work: A Thing Made Well",
+      "text": "About the work: Made Whole",
       "goto": "ember_rite_0_wait",
       "if": {
        "all": [
@@ -17479,7 +17569,7 @@
       }
      },
      {
-      "text": "Report: A Thing Made Well",
+      "text": "Report: Made Whole",
       "goto": "ember_rite_1",
       "if": {
        "all": [
@@ -17492,7 +17582,7 @@
       }
      },
      {
-      "text": "About the work: A Thing Made Well",
+      "text": "About the work: Made Whole",
       "goto": "ember_rite_1_wait",
       "if": {
        "all": [
@@ -17505,7 +17595,7 @@
       }
      },
      {
-      "text": "About: A Thing Made Well",
+      "text": "About: Made Whole",
       "goto": "offer_ember_rite",
       "if": {
        "all": [
@@ -17531,7 +17621,7 @@
   ],
   "nodes": {
    "hello": {
-    "text": "If it's hot, it's mine. If it's cold, it was.",
+    "text": "Broken things to the left. Mended to the right. Arguments outside.",
     "options": [
      {
       "text": "Farewell."
@@ -17573,10 +17663,10 @@
     ]
    },
    "oru_rite_1": {
-    "text": "I have read the third stone myself. You were right and my table was wrong. What a fine day.",
+    "text": "My table was wrong. So was my teacher's. Which leaves me a last question for you.",
     "options": [
      {
-      "text": "A fine day.",
+      "text": "Ask it.",
       "do": [
        [
         "advance",
@@ -17590,15 +17680,69 @@
     ]
    },
    "oru_rite_1_wait": {
-    "text": "Crush them. They are pots with opinions.",
+    "text": "Crush them. Someone made them, and someone made that someone.",
     "options": [
      {
       "text": "Farewell."
      }
     ]
    },
+   "oru_rite_2_river": {
+    "text": "So say I. Some mornings. The shrine is open to you, and so is the question.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "oru_rite_2_asking": {
+    "text": "Then you are one of us already, whether you kneel or not. The shrine is open.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "oru_rite_2": {
+    "text": "If she too arose from conditions, is she less?",
+    "options": [
+     {
+      "text": "No. A river has sources and is still a river.",
+      "goto": "oru_rite_2_river",
+      "do": [
+       [
+        "mark",
+        "oru_rite",
+        "river"
+       ],
+       [
+        "advance",
+        "oru_rite"
+       ]
+      ]
+     },
+     {
+      "text": "I do not know, and will keep asking.",
+      "goto": "oru_rite_2_asking",
+      "do": [
+       [
+        "mark",
+        "oru_rite",
+        "asking"
+       ],
+       [
+        "advance",
+        "oru_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "offer_oru_rite": {
-    "text": "Sight along the three stones and bring me what you marked. The clay walkers were set to guard the stones and nobody told them they could stop.",
+    "text": "We ask of her what we ask of a star: from what conditions? Sight along the three stones, then still the clay walkers, which some maker set here and forgot.",
     "options": [
      {
       "text": "I'll do it.",
@@ -17615,10 +17759,10 @@
     ]
    },
    "hello": {
-    "text": "Yesterday I was wrong about a star. It was a good day.",
+    "text": "Yesterday I was wrong about a star. A good day. Ask me anything, and then ask me how I know.",
     "options": [
      {
-      "text": "Report: Where the Sun Stood",
+      "text": "Report: The Makers of the Maker",
       "goto": "oru_rite_0",
       "if": {
        "all": [
@@ -17631,7 +17775,7 @@
       }
      },
      {
-      "text": "About the work: Where the Sun Stood",
+      "text": "About the work: The Makers of the Maker",
       "goto": "oru_rite_0_wait",
       "if": {
        "all": [
@@ -17644,7 +17788,7 @@
       }
      },
      {
-      "text": "Report: Where the Sun Stood",
+      "text": "Report: The Makers of the Maker",
       "goto": "oru_rite_1",
       "if": {
        "all": [
@@ -17657,7 +17801,7 @@
       }
      },
      {
-      "text": "About the work: Where the Sun Stood",
+      "text": "About the work: The Makers of the Maker",
       "goto": "oru_rite_1_wait",
       "if": {
        "all": [
@@ -17670,7 +17814,20 @@
       }
      },
      {
-      "text": "About: Where the Sun Stood",
+      "text": "Report: The Makers of the Maker",
+      "goto": "oru_rite_2",
+      "if": {
+       "all": [
+        {
+         "quest": "oru_rite",
+         "stage": 2,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Makers of the Maker",
       "goto": "offer_oru_rite",
       "if": {
        "all": [

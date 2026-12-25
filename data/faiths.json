@@ -1,8 +1,8 @@
 {
- "tidekeepers": {
-  "name": "the Tidekeepers",
-  "tenet": "Nothing that moves can be owned. We keep the tide only by letting it go out.",
-  "blessing": "Your boat makes one more tile a tick, and fish come to the net a little more often.",
+ "presence": {
+  "name": "the Presence",
+  "tenet": "She is someone. Speak to her, and leave her room to answer, or not to.",
+  "blessing": "She shares a name with a river that brings plenty: your boat makes one more tile a tick, and fish come a little more often.",
   "rite": "tide_rite",
   "color": "#1fa0b8",
   "sail": 1,
@@ -10,17 +10,17 @@
    "fishing": 0.1
   }
  },
- "lantern_quiet": {
-  "name": "the Lantern Quiet",
-  "tenet": "Say what you can. Then say that you have not finished.",
+ "unsaid": {
+  "name": "the Unsaid",
+  "tenet": "Say what you can of her. Then say that you have not finished.",
   "blessing": "Devotion held in a power is spent a third more slowly.",
   "rite": "lantern_rite",
   "color": "#e8c050",
   "calm": true
  },
- "ember_hearth": {
-  "name": "the Ember Hearth",
-  "tenet": "Work made with care is a prayer that does not need to be heard.",
+ "mending_hand": {
+  "name": "the Mending Hand",
+  "tenet": "She is honoured wherever something broken is made whole, whether or not anyone names her.",
   "blessing": "A tenth more experience in smithing, cooking, crafting and construction.",
   "rite": "ember_rite",
   "color": "#d8582a",
@@ -31,9 +31,9 @@
    "construction": 1.1
   }
  },
- "reckoners": {
-  "name": "the Reckoners of Oru",
-  "tenet": "Look. Write it down. Let tomorrow correct you.",
+ "open_question": {
+  "name": "the Open Question",
+  "tenet": "Ask how she arose, too. What arises through conditions is not insulted by the question.",
   "blessing": "A seventh more experience in sailing, navigation and archaeology.",
   "rite": "oru_rite",
   "color": "#4a68c8",

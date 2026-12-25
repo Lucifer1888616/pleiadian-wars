@@ -1534,37 +1534,37 @@
   "action": "Board / go ashore",
   "kind": "mooring"
  },
- "shrine_of_tidekeepers": {
-  "name": "Shrine of the Tidekeepers",
+ "shrine_of_presence": {
+  "name": "Shrine of the Presence",
   "model": "faith_shrine",
   "color": "#1fa0b8",
   "action": "Kneel at",
   "kind": "station",
-  "faith": "tidekeepers"
+  "faith": "presence"
  },
- "shrine_of_lantern_quiet": {
-  "name": "Shrine of the Lantern Quiet",
+ "shrine_of_unsaid": {
+  "name": "Shrine of the Unsaid",
   "model": "faith_shrine",
   "color": "#e8c050",
   "action": "Kneel at",
   "kind": "station",
-  "faith": "lantern_quiet"
+  "faith": "unsaid"
  },
- "shrine_of_ember_hearth": {
-  "name": "Shrine of the Ember Hearth",
+ "shrine_of_mending_hand": {
+  "name": "Shrine of the Mending Hand",
   "model": "faith_shrine",
   "color": "#d8582a",
   "action": "Kneel at",
   "kind": "station",
-  "faith": "ember_hearth"
+  "faith": "mending_hand"
  },
- "shrine_of_reckoners": {
-  "name": "Shrine of the Reckoners of Oru",
+ "shrine_of_open_question": {
+  "name": "Shrine of the Open Question",
   "model": "faith_shrine",
   "color": "#4a68c8",
   "action": "Kneel at",
   "kind": "station",
-  "faith": "reckoners"
+  "faith": "open_question"
  },
  "quiet_lamp_1": {
   "name": "Unlit lamp",
