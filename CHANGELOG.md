@@ -3,6 +3,8 @@
 ## Unreleased
 
 - A search box in the bank: by name, by where a thing is worn, or "food".
+- A larger, readable world map: region names kept on their regions; places,
+  ways in, strongboxes and moorings are markers named when pointed at.
 
 ## 0.34: Something out there
 

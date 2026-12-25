@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1737,3 +1737,25 @@ func _bank_search() -> void:
 	check(Hud.bank_match("bronze_head", "head") and not Hud.bank_match("bronze_body", "head"), "found by where it is worn")
 	check(Hud.bank_match("cooked_trout", "food") and not Hud.bank_match("raw_trout", "food"), "food is what can be eaten")
 	check(not Hud.bank_match("bread", "sword"), "and the rest is hidden")
+
+func _world_map() -> void:
+	var sim := Sim.new(1)
+	for id in sim.maps:
+		var map: GameMap = sim.maps[id]
+		var region := RegionMap.new(map, map.spawn)
+		var extent := Vector2(map.size) * region.scale_of
+		var placed := region.layout(ThemeDB.fallback_font)
+		for i in placed.size():
+			var box: Rect2 = placed[i][3]
+			check(box.position.x >= 0 and box.position.y >= 0 and box.end.x <= extent.x + 1 and box.end.y <= extent.y + 1, "%s: %s is on the map" % [id, placed[i][0]])
+		if id == "world":
+			var labels := region.labels()
+			for i in placed.size():
+				var spot := Vector2(labels[i][1]) * region.scale_of
+				check(placed[i][3].get_center().distance_to(spot) < 60.0, "%s is written by its own region" % placed[i][0])
+				for j in i:
+					check(not placed[i][3].intersects(placed[j][3]), "%s and %s do not overlap" % [placed[i][0], placed[j][0]])
+			var marks := region.markers()
+			check(marks.size() >= 15, "ways in, strongboxes and moorings are marked")
+			check(region.marker_at((Vector2(marks[0][1]) + Vector2(0.5, 0.5)) * region.scale_of) >= 0, "pointing at a marker finds it")
+		region.free()

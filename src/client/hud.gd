@@ -375,7 +375,7 @@ func toggle_map() -> void:
 	if snapshot.is_empty():
 		return
 	var at := minimap.centre
-	var region := RegionMap.new(view.map, at)
+	var region := RegionMap.new(view.map, at, get_viewport().get_visible_rect().size - Vector2(PANEL_W + 60, 110))
 	for mark in snapshot.you.marks:
 		if mark.begins_with("place:"):
 			region.found[mark.substr(6)] = true

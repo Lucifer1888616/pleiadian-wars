@@ -12,11 +12,13 @@ var goal_text := ""
 var found := {}  # names of the places already seen
 var scale_of := 9.0
 var _image: ImageTexture
+var _marks: Array = []  # [name, tile, colour] drawn small, named on pointing
+var _hover := -1
 
-func _init(region: GameMap, at: Vector2i) -> void:
+func _init(region: GameMap, at: Vector2i, room: Vector2 = Vector2(760, 540)) -> void:
 	map = region
 	me = at
-	scale_of = minf(9.0, minf(640.0 / map.size.x, 430.0 / map.size.y))
+	scale_of = minf(9.0, minf(room.x / map.size.x, room.y / map.size.y))
 	custom_minimum_size = Vector2(map.size) * scale_of
 	mouse_filter = MOUSE_FILTER_STOP
 	var img := Image.create(map.size.x, map.size.y, false, Image.FORMAT_RGB8)
@@ -44,22 +46,51 @@ func _init(region: GameMap, at: Vector2i) -> void:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		walk_to.emit(Vector2i((event.position / scale_of).floor()))
+	elif event is InputEventMouseMotion:
+		var under := marker_at(event.position)
+		if under != _hover:
+			_hover = under
+			queue_redraw()
+
+## Small things worth finding: places seen, ways in, strongboxes and moorings.
+## Indoors the names are few, and are written out instead.
+func markers() -> Array:
+	var out: Array = []
+	if not map.def.has("areas"):
+		return out
+	for obj in map.objects:
+		var def: Dictionary = DB.table("objects")[obj.type]
+		if def.has("dest"):
+			out.append([def.name, obj.pos, Color("#8dffc0")])
+		elif obj.type in ["bank", "mooring"]:
+			out.append([def.name, obj.pos, Color("#ffd23a") if obj.type == "bank" else Color("#d8a060")])
+	for place in map.def.get("places", []):
+		if found.has(place.name):
+			var r: Array = place.rect
+			out.append([place.name, Vector2i(int(r[0]) + int(r[2]) / 2, int(r[1]) + int(r[3]) / 2), Color("#e8c8ff")])
+	return out
+
+## The marker under a point on the map, or -1.
+func marker_at(point: Vector2) -> int:
+	if _marks.is_empty():
+		_marks = markers()
+	var best := -1
+	var near := 9.0
+	for i in _marks.size():
+		var d := point.distance_to((Vector2(_marks[i][1]) + Vector2(0.5, 0.5)) * scale_of)
+		if d < near:
+			best = i
+			near = d
+	return best
 
 ## Region names on the continent; one label per kind of thing indoors.
 func labels() -> Array:
 	var out: Array = []
 	if map.def.has("areas"):
-		for place in map.def.get("places", []):
-			if found.has(place.name):
-				var r: Array = place.rect
-				out.append([place.name, Vector2i(int(r[0]) + int(r[2]) / 2, int(r[1]) + int(r[3]) / 2), Color("#e8c8ff")])
 		for id in map.def.areas:
 			var rect := map.area_rect(id)
-			out.append([map.def.areas[id].name, rect.position + rect.size / 2, Color("#ffffd0")])
-		for obj in map.objects:
-			var def: Dictionary = DB.table("objects")[obj.type]
-			if def.has("dest"):
-				out.append([def.name, obj.pos, Color("#8dffc0")])
+			var name: String = map.def.areas[id].name
+			out.append([name.trim_prefix("The ").trim_prefix("Kingdom of "), rect.position + rect.size / 2, Color("#ffffd0")])
 		return out
 	var seen := {}
 	for obj in map.objects:
@@ -70,22 +101,40 @@ func labels() -> Array:
 			out.append(["Manuscript" if kind == "book" else def.name, obj.pos, Color.WHITE])
 	return out
 
-func _draw() -> void:
-	draw_texture_rect(_image, Rect2(Vector2.ZERO, Vector2(map.size) * scale_of), false)
-	for obj in map.objects:
-		draw_rect(Rect2(Vector2(obj.pos) * scale_of, Vector2.ONE * maxf(2.0, scale_of * 0.8)), Color(DB.table("objects")[obj.type].color))
-	var font := get_theme_default_font()
-	var used: Array[Rect2] = []
+## Where each label goes, as [text, baseline, colour, box]: as near its spot as
+## can be without covering another, and never off the map.
+func layout(font: Font) -> Array:
+	var extent := Vector2(map.size) * scale_of
+	var out: Array = []
 	for label in labels():
 		var w := font.get_string_size(label[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
-		var at := Vector2(label[1]) * scale_of + Vector2(-w / 2.0, -2)
-		at.x = clampf(at.x, 0, size.x - w)
-		at.y = maxf(at.y, 11)
-		while used.any(func(r): return r.intersects(Rect2(at - Vector2(0, 10), Vector2(w, 11)))):
-			at.y += 11
-		used.append(Rect2(at - Vector2(0, 10), Vector2(w, 11)))
-		draw_string_outline(font, at, label[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color.BLACK)
-		draw_string(font, at, label[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, label[2])
+		var home := Vector2(label[1]) * scale_of + Vector2(-w / 2.0, 4)
+		var at := Vector2.ZERO
+		for nudge in [Vector2(0, 0), Vector2(0, -13), Vector2(0, 13), Vector2(-0.4 * w, 0), Vector2(0.4 * w, 0), Vector2(0, -26), Vector2(0, 26)]:
+			at = home + nudge
+			at = Vector2(clampf(at.x, 1, maxf(extent.x - w - 1, 1)), clampf(at.y, 11, extent.y - 2))
+			var box := Rect2(at - Vector2(0, 10), Vector2(w, 12))
+			if not out.any(func(o): return o[3].intersects(box)):
+				break
+		out.append([label[0], at, label[2], Rect2(at - Vector2(0, 10), Vector2(w, 12))])
+	return out
+
+func _draw() -> void:
+	draw_texture_rect(_image, Rect2(Vector2.ZERO, Vector2(map.size) * scale_of), false)
+	var font := get_theme_default_font()
+	if map.def.has("areas"):
+		if _marks.is_empty():
+			_marks = markers()
+		for mark in _marks:
+			var at := (Vector2(mark[1]) + Vector2(0.5, 0.5)) * scale_of
+			draw_rect(Rect2(at - Vector2(2.5, 2.5), Vector2(5, 5)), Color.BLACK)
+			draw_rect(Rect2(at - Vector2(1.5, 1.5), Vector2(3, 3)), mark[2])
+	else:
+		for obj in map.objects:
+			draw_rect(Rect2(Vector2(obj.pos) * scale_of, Vector2.ONE * maxf(2.0, scale_of * 0.8)), Color(DB.table("objects")[obj.type].color))
+	for label in layout(font):
+		draw_string_outline(font, label[1], label[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, 4, Color.BLACK)
+		draw_string(font, label[1], label[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 11, label[2])
 	if pile.x >= 0:
 		var at := (Vector2(pile) + Vector2(0.5, 0.5)) * scale_of
 		for d in [Vector2(6, 6), Vector2(6, -6)]:
@@ -103,3 +152,10 @@ func _draw() -> void:
 		draw_string_outline(font, where, goal_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 5, Color.BLACK)
 		draw_string(font, where, goal_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#ffd23a"))
 	draw_circle((Vector2(me) + Vector2(0.5, 0.5)) * scale_of, 5.0, Color("#ff30ff"))
+	if _hover >= 0 and _hover < _marks.size():
+		var mark: Array = _marks[_hover]
+		var at := (Vector2(mark[1]) + Vector2(0.5, 0.5)) * scale_of
+		var w := font.get_string_size(mark[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+		var where := Vector2(clampf(at.x - w / 2.0, 2, maxf(size.x - w - 2, 2)), at.y - 10 if at.y > 26 else at.y + 20)
+		draw_rect(Rect2(where - Vector2(3, 12), Vector2(w + 6, 16)), Color(0, 0, 0, 0.85))
+		draw_string(font, where, mark[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 12, mark[2])
