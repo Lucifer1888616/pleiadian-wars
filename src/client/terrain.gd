@@ -109,7 +109,7 @@ func _tile_colour(t: Vector2i) -> Color:
 			break
 	if map.in_pvp(t):
 		base = base.lerp(Color("#8c2f3f"), 0.3)
-	return base
+	return Style.facet(Style.vivid(base), Vector3(t.x, 0, t.y))
 
 func _corner_colour(c: Vector2i) -> Color:
 	var sum := Color(0, 0, 0)
@@ -131,7 +131,8 @@ func _quad(surfaces: Dictionary, colours: Dictionary, t: Vector2i, kind: String,
 		var c: Vector2i = corners[i]
 		if not colours.has(c):
 			colours[c] = _corner_colour(c)
-		st.set_color(colours[c])
+		# Mostly each tile's own colour, so the ground reads as a patchwork.
+		st.set_color(colours[c].lerp(_tile_colour(t), 0.55))
 		st.set_normal(_corner_normal(c))
 		st.add_vertex(Vector3(c.x, 0.0 if level else corner(c), c.y))
 

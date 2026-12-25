@@ -16,7 +16,15 @@ static func material(kind: String) -> StandardMaterial3D:
 		var m := StandardMaterial3D.new()
 		m.vertex_color_use_as_albedo = true
 		m.vertex_color_is_srgb = true
-		m.albedo_texture = ImageTexture.create_from_image(image(kind))
+		var picture := image(kind)
+		# Colour carries the look now; the grain is only a whisper.
+		var keep := 1.0 if kind == "water" else Style.GRAIN
+		for y in picture.get_height():
+			for x in picture.get_width():
+				var was := picture.get_pixel(x, y)
+				picture.set_pixel(x, y, Color.WHITE.lerp(was, keep) if was.a == 1.0 else was)
+		picture.generate_mipmaps()
+		m.albedo_texture = ImageTexture.create_from_image(picture)
 		m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
 		m.uv1_triplanar = true
 		m.uv1_scale = Vector3.ONE / float(SPAN.get(kind, 1.0))

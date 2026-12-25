@@ -24,7 +24,7 @@ func _backdrop() -> void:
 	env.environment.background_mode = Environment.BG_COLOR
 	env.environment.background_color = Color("#16283a")
 	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.environment.ambient_light_color = Color("#b8c8d8")
+	env.environment.ambient_light_color = Style.SHADOW
 	env.environment.ambient_light_energy = 0.55
 	viewport.add_child(env)
 	var sun := DirectionalLight3D.new()

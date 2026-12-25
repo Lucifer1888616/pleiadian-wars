@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.27: Carved and painted
+
+- A new look: flat angular shapes, simpler faces and hands, slightly larger
+  heads, much richer colour, faint textures, patchwork ground, warm light and
+  violet shadows. Only the client changed; servers need no update.
+
 ## 0.26: The six Guardians
 
 - Six optional boss fights in the Obsidian Marches, one for each Face of

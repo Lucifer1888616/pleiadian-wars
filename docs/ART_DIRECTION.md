@@ -3,24 +3,30 @@
 The look of a 2007 online role-playing game, made with our own art. **Nothing is
 taken from RuneScape**: no models, textures, icons, sounds or interface images.
 
+## The look
+
+Abstract and vivid: the world reads as carved and painted, not photographed.
+Every face is flat with its own shade, rounded shapes keep about half their
+sides, colours are pushed richer and brighter than the data gives them, grey
+things stay grey, textures are only a faint grain, sunlight is warm and shadows
+violet. The settings are in `src/client/style.gd`.
+
 ## World
 
-- Rolling terrain, level under buildings and roads, with colours blended from
-  corner to corner and hills closing off the edges. Height is only for show: the
-  game is played on a flat grid.
-- Generated 64-pixel textures with nearest-neighbour filtering: grass, dirt,
-  cobble, sand, water, brick, plank, shingle, leaf, skin, cloth, metal, rock.
+- Rolling terrain, level under buildings and roads, mostly one colour to a
+  tile so the ground reads as a patchwork, with hills closing off the edges.
+  Height is only for show: the game is played on a flat grid.
+- Generated 64-pixel textures with nearest-neighbour filtering.
 - Tufts, flowers, reeds, pebbles, ferns, mushrooms, chosen by region.
 - Trees built from clumps of leaves; boulders lumpy; water rippling.
 - Distance fades into the sky. Roofs lift when they would hide you.
 
 ## Figures
 
-Low-poly and smoothly shaded, at near-real proportions (about seven heads
-tall). Bodies are shaped from elliptical rings (`Builder.loft`), with modelled
-faces, fingers, knees and elbows. One material to a body part keeps a person to
-about a dozen draw calls and 2,500 triangles. Limbs stride, breathe, swing by
-weapon type and act out each craft, with the tool in hand.
+Angular, with heads a little large, faces cut as two marks and a wedge, and
+hands as single blades. Bodies are shaped from elliptical rings
+(`Builder.loft`), with knees and elbows. Limbs stride, breathe, swing by weapon
+type and act out each craft, with the tool in hand.
 
 ## Interface
 

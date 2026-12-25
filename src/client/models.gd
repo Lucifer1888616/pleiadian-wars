@@ -46,21 +46,17 @@ class Builder:
 			n = -n
 		n = n.normalized()
 		var st := _surface()
-		# Flat things vary a little face to face; rounded ones don't.
-		var shade := color.darkened(0.0 if axis != null else rng.randf_range(0.0, 0.05))
+		# Every face is flat and shows its own shade.
+		var shade := Style.facet(Style.vivid(color), (a + b + c) / 3.0)
 		for v in [a, b, c]:
-			var normal := n
-			if axis != null:
-				var radial: Vector3 = v - Vector3(axis.x, v.y, axis.z)
-				if radial.length_squared() > 1e-6:
-					normal = (radial.normalized() + Vector3(0, n.y, 0)).normalized()
 			# Baked ambient occlusion: things darken a little near the ground.
-			st.set_color(shade.darkened(clampf(0.16 - v.y * 0.22, 0.0, 0.16)))
-			st.set_normal(normal)
+			st.set_color(shade.darkened(clampf(0.12 - v.y * 0.22, 0.0, 0.12)))
+			st.set_normal(n)
 			st.add_vertex(v)
 
 	## A lumpy low-poly ball, for leaf clumps, boulders and heads.
 	func blob(centre: Vector3, radius: Vector3, color: Color, sides: int = 7, lumpy: float = 0.14) -> void:
+		sides = Style.sides(sides)
 		var rings := [[-1.0, 0.0], [-0.62, 0.78], [0.05, 1.0], [0.68, 0.73], [1.0, 0.0]]
 		var turn := rng.randf() * TAU
 		var grid: Array = []
@@ -82,6 +78,7 @@ class Builder:
 	## z radius], from one end to the other. Faces pointing further forward
 	## than `front` are left open (2 closes it all round).
 	func loft(rings: Array, sides: int, color: Color, front: float = 2.0, caps: bool = true) -> void:
+		sides = Style.sides(sides)
 		var grid: Array = []
 		for ring in rings:
 			var row: Array = []
@@ -106,6 +103,7 @@ class Builder:
 	## A smooth tube along a path of [centre, half width, half height], in any
 	## direction. `belly` colours the underside.
 	func tube(path: Array, sides: int, color: Color, belly: Variant = null, caps: bool = true, back: Variant = null, patches: Variant = null) -> void:
+		sides = Style.sides(sides)
 		var under: Color = color if belly == null else belly
 		var rings: Array = []
 		for k in path.size():
@@ -148,9 +146,12 @@ class Builder:
 			return
 		var corners := [a, c, b] if n.dot(a[1] + b[1] + c[1]) > 0.0 else [a, b, c]
 		var st := _surface()
+		var middle: Vector3 = (a[0] + b[0] + c[0]) / 3.0
+		var flat := Style.facet(Style.vivid((a[2] as Color).lerp(b[2], 0.5).lerp(c[2], 0.33)), middle)
+		var face: Vector3 = (corners[2][0] - corners[0][0]).cross(corners[1][0] - corners[0][0]).normalized()
 		for v in corners:
-			st.set_color((v[2] as Color).darkened(clampf(0.16 - v[0].y * 0.22, 0.0, 0.16)))
-			st.set_normal(v[1])
+			st.set_color(flat.darkened(clampf(0.12 - v[0].y * 0.22, 0.0, 0.12)))
+			st.set_normal(face)
 			st.add_vertex(v[0])
 
 	func quad(a: Vector3, b: Vector3, c: Vector3, d: Vector3, color: Color, inside: Vector3) -> void:
@@ -159,6 +160,7 @@ class Builder:
 
 	## A prism or cone: `sides` faces from radius r0 (bottom) to r1 (top).
 	func frustum(base: Vector3, r0: float, r1: float, h: float, sides: int, color: Color, turn: float = 0.0, squash: float = 1.0) -> void:
+		sides = Style.sides(sides)
 		var mid := base + Vector3(0, h / 2.0, 0)
 		var lo: Array[Vector3] = []
 		var hi: Array[Vector3] = []
@@ -274,6 +276,8 @@ static func _part(parent: Node3D, pivot: Vector3, part: String, build: Callable)
 	var holder := Node3D.new()
 	holder.name = part
 	holder.position = pivot
+	if part == "head":
+		holder.scale = Vector3.ONE * Style.HEAD
 	var b := Builder.new()
 	b.smooth = true
 	b.fixed = "skin" if part == "head" else "cloth"
@@ -613,24 +617,11 @@ static func _head(b: Builder, look: String, neck: float, skin: Color, hair: Colo
 				[at.call(0, 0.14, 0.0), 0.126, 0.128], [at.call(0, 0.2, -0.006), 0.128, 0.132], [at.call(0, 0.252, -0.014), 0.103, 0.11],
 				[at.call(0, 0.282, -0.018), 0.05, 0.056]], 12, skin)
 			var iris := Color("#ffcf3a") if goblin else (Color("#3d5bd8") if look == "pleiadian" else eyes)
+			# a carved face: two bold marks and a wedge
 			for x in [-1, 1]:
-				# eye, iris, lid and brow
-				b.blob(at.call(x * 0.046, 0.14, 0.119), Vector3(0.022, 0.0125, 0.012), Color("#eee8e0"), 8, 0.0)
-				b.blob(at.call(x * 0.045, 0.14, 0.131), Vector3(0.0095, 0.0105, 0.004), iris, 8, 0.0)
-				b.box(at.call(x * 0.045, 0.14, 0.1355), Vector3(0.007, 0.008, 0.002), Color("#141010"))
-				b.rod(at.call(x * 0.022, 0.151, 0.131), at.call(x * 0.071, 0.152, 0.121), 0.0055, 0.0045, 4, skin.darkened(0.16))
-				b.rod(at.call(x * 0.018, 0.166, 0.136), at.call(x * 0.08, 0.17, 0.118), 0.0085, 0.005, 4, hair.darkened(0.15) if not goblin else skin.darkened(0.3))
-				if not goblin:
-					b.blob(at.call(x * 0.129, 0.125, -0.006), Vector3(0.014, 0.036, 0.024), skin.darkened(0.05), 8, 0.0)
-					b.blob(at.call(x * 0.14, 0.125, 0.0), Vector3(0.005, 0.019, 0.011), skin.darkened(0.25), 6, 0.0)
-			# the nose: bridge, tip and wings
+				b.box(at.call(x * 0.048, 0.14, 0.128), Vector3(0.042, 0.026, 0.012), iris.darkened(0.35) if not goblin else iris)
 			var long := 0.03 if goblin else 0.0
-			b.rod(at.call(0, 0.153, 0.126), at.call(0, 0.098, 0.151 + long), 0.009, 0.017, 6, skin.darkened(0.03))
-			b.blob(at.call(0, 0.097, 0.145 + long), Vector3(0.024, 0.013, 0.015), skin.darkened(0.06), 8, 0.0)
-			# lips
-			b.rod(at.call(-0.032, 0.064, 0.112), at.call(0, 0.067, 0.127), 0.004, 0.0065, 4, skin.darkened(0.3))
-			b.rod(at.call(0, 0.067, 0.127), at.call(0.032, 0.064, 0.112), 0.0065, 0.004, 4, skin.darkened(0.3))
-			b.blob(at.call(0, 0.053, 0.115), Vector3(0.024, 0.008, 0.01), skin.darkened(0.14), 8, 0.0)
+			b.rod(at.call(0, 0.158, 0.126), at.call(0, 0.082, 0.158 + long), 0.008, 0.028, 3, skin.lightened(0.08))
 			if goblin:
 				for x in [-1, 1]:
 					b.rod(at.call(x * 0.11, 0.14, -0.01), at.call(x * 0.34, 0.23, -0.07), 0.05, 0.003, 5, skin.darkened(0.08))
@@ -1647,13 +1638,10 @@ static func _lady_fore(b: Builder, skin: Color, gold: Color, band: Color) -> voi
 
 ## A hand below a wrist at height `wrist`: palm, four fingers and a thumb.
 static func _hand(b: Builder, side: float, wrist: float, fat: float, color: Color) -> void:
-	b.loft([[Vector3(0, wrist + 0.012, 0), 0.022 * fat, 0.03 * fat], [Vector3(0, wrist - 0.03, 0), 0.026 * fat, 0.044 * fat],
-		[Vector3(0, wrist - 0.058, 0), 0.02 * fat, 0.042 * fat]], 8, color)
-	for i in 4:
-		var z := (i - 1.5) * 0.021 * fat
-		var long := 0.052 if i == 1 or i == 2 else 0.042
-		b.rod(Vector3(0, wrist - 0.052, z), Vector3(-side * 0.012, wrist - 0.052 - long, z), 0.0115 * fat, 0.008 * fat, 4, color.darkened(0.04 * (i % 2)))
-	b.rod(Vector3(-side * 0.012, wrist - 0.015, 0.03 * fat), Vector3(-side * 0.03, wrist - 0.065, 0.055 * fat), 0.015 * fat, 0.009 * fat, 4, color)
+	# a single blade of a hand, and the thumb
+	b.loft([[Vector3(0, wrist + 0.012, 0), 0.026 * fat, 0.034 * fat], [Vector3(0, wrist - 0.055, 0), 0.032 * fat, 0.058 * fat],
+		[Vector3(-side * 0.012, wrist - 0.125, 0), 0.01 * fat, 0.022 * fat]], 4, color)
+	b.rod(Vector3(-side * 0.012, wrist - 0.015, 0.03 * fat), Vector3(-side * 0.03, wrist - 0.075, 0.065 * fat), 0.02 * fat, 0.008 * fat, 3, color)
 
 # ----------------------------------------------------------------- objects
 
