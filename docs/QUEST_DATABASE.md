@@ -968,6 +968,103 @@
 - Step 1: Overcome the six Guardians beside the fallen Faces in the Obsidian Marches, in any order.
 - Reward: Attack 12000 xp; Strength 12000 xp; Defense 9000 xp; Seal of the Unruled x1; Covenant of Min-Hapi +120
 
+## Rats Under the King's Feet
+
+- Given by: Nim, the ratcatcher
+- After: nothing
+- Step 1: Kill 8 giant rats under Aurelheim.
+- Reward: Attack 500 xp; Strength 500 xp; Copper coin x150; Iron dagger x1
+
+## Boar on the Paths
+
+- Given by: Ashby, forest warden
+- After: nothing
+- Step 1: Drive off 6 wild boar in Eastwold.
+- Reward: Hunting 1200 xp; Attack 800 xp; Oak shortbow x1; Ash arrows x100
+
+## What Lies Under Eastwold
+
+- Given by: Ashby, forest warden
+- After: Boar on the Paths
+- Step 1: Lay 4 barrow wights to rest in the Sunken Crypt.
+- Step 2: End the Lord Under Eastwold.
+- Reward: Defense 9000 xp; Strength 9000 xp; Mithralite shield x1; Copper coin x1500
+
+## Iron for the Winches
+
+- Given by: Dun, mine foreman
+- After: nothing
+- Step 1: Bring Dun 6 iron ore.
+- Reward: Mining 1500 xp; Smithing 500 xp; Copper coin x300
+
+## Sitting on the Good Seam
+
+- Given by: Dun, mine foreman
+- After: nothing
+- Step 1: Break 4 rock golems in the Deepdelve Mine.
+- Reward: Mining 5000 xp; Defense 4000 xp; Mithralite ore x8; Adamantine ore x2
+
+## Fen Remedies
+
+- Given by: Moll, fen herbwife
+- After: nothing
+- Step 1: Kill 5 fen adders in Marrowfen.
+- Step 2: Bring Moll 6 rivermint.
+- Reward: Herbalism 2500 xp; Alchemy 1500 xp; Healing draught x6
+
+## The Mother in the Moss
+
+- Given by: Moll, fen herbwife
+- After: Fen Remedies
+- Step 1: Kill 6 cave spiders in Glowmoss Cavern.
+- Step 2: Kill the Brood Mother.
+- Reward: Vitality 7000 xp; Herbalism 4000 xp; Healing draught x6; Copper coin x1200
+
+## The Toll Road
+
+- Given by: Corbin, a robbed trader
+- After: nothing
+- Step 1: Defeat 6 Blackmoor bandits.
+- Step 2: Defeat 4 bandit archers.
+- Reward: Defense 2500 xp; Agility 1000 xp; Copper coin x600; Steel helm x1
+
+## Red Hark
+
+- Given by: Corbin, a robbed trader
+- After: The Toll Road
+- Step 1: Defeat Red Hark in Blackmoor Keep.
+- Step 2: Say what should become of the hoard.
+- Reward: Attack 5000 xp; Strength 5000 xp; Steel shield x1; Copper coin x800
+
+## The Black Watch
+
+- Given by: Dame Aveline of the gate
+- After: nothing
+- Step 1: Defeat 4 black sentries on Blackmoor.
+- Reward: Attack 7000 xp; Defense 7000 xp; Mithralite helm x1; Copper coin x1000
+
+## Fitted for the Gate
+
+- Given by: Hode, castle armourer
+- After: nothing
+- Step 1: Bring Hode 3 iron bars.
+- Reward: Smithing 1200 xp; Steel helm x1
+
+## Harvest Home
+
+- Given by: Goodwife Tibb
+- After: nothing
+- Step 1: Bring Tibb 8 barley and 6 flax.
+- Reward: Farming 2000 xp; Barley bread x8; Copper coin x200
+
+## A Piece for the Hall
+
+- Given by: Ostrec, master artificer
+- After: Harvest Home
+- Step 1: Bring Ostrec 4 steel bars.
+- Step 2: Show Hode at Highcrown what a good bar looks like.
+- Reward: Smithing 6000 xp; Crafting 3000 xp; Steel platebody x1
+
 ## The First Voyage
 
 - Given by: Anu, harbourmaster

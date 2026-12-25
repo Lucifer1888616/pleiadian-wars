@@ -6031,6 +6031,501 @@
   "campaign": "main",
   "optional": true
  },
+ "under_rats": {
+  "name": "Rats Under the King's Feet",
+  "giver": "ratcatcher_nim",
+  "requires": "",
+  "offer": "There is a whole city of them under the real one. I used to manage. Thin them out, will you? The grate is just there.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Kill 8 giant rats under Aurelheim.",
+    "kill": {
+     "npc": "giant_rat",
+     "count": 8
+    },
+    "to": "ratcatcher_nim",
+    "working": "Down the grate, any of the chambers.",
+    "done": "I can hear myself think down there again. Here.",
+    "reply": "Glad to."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 500,
+    "strength": 500
+   },
+   "items": {
+    "copper_coin": 150,
+    "iron_dagger": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "wood_boar": {
+  "name": "Boar on the Paths",
+  "giver": "warden_ashby",
+  "requires": "",
+  "offer": "Charcoal burners will not walk the east path. Boar. Big ones. I have my hands full and one of them is bitten.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Drive off 6 wild boar in Eastwold.",
+    "kill": {
+     "npc": "wild_boar",
+     "count": 6
+    },
+    "to": "warden_ashby",
+    "working": "West side of the forest.",
+    "done": "The burners are back at their mounds. Take these.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "hunting": 1200,
+    "attack": 800
+   },
+   "items": {
+    "oak_shortbow": 1,
+    "arrows": 100
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "wood_crypt": {
+  "name": "What Lies Under Eastwold",
+  "giver": "warden_ashby",
+  "requires": "wood_boar",
+  "offer": "The old stair has been warm at night. Something down there is giving orders, and things that should be still are taking them.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Lay 4 barrow wights to rest in the Sunken Crypt.",
+    "kill": {
+     "npc": "barrow_wight",
+     "count": 4
+    },
+    "to": "warden_ashby",
+    "working": "Down the stair in the west of the wood. Crush them.",
+    "done": "Four. And still warm? Then it is him.",
+    "reply": "Who?"
+   },
+   {
+    "journal": "End the Lord Under Eastwold.",
+    "kill": {
+     "npc": "crypt_lord",
+     "count": 1
+    },
+    "to": "warden_ashby",
+    "working": "At the far end of the crypt. Watch his arms.",
+    "done": "Cold at last. Nobody will thank you who knows what he was, because nobody does. I will.",
+    "reply": "Good enough."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 9000,
+    "strength": 9000
+   },
+   "items": {
+    "mithralite_shield": 1,
+    "copper_coin": 1500
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "delve_ore": {
+  "name": "Iron for the Winches",
+  "giver": "foreman_dun",
+  "requires": "",
+  "offer": "Winch is down, pawl has sheared. I need iron out of the ground and my diggers will not go past the bats.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring Dun 6 iron ore.",
+    "bring": {
+     "iron_ore": 6
+    },
+    "to": "foreman_dun",
+    "working": "North-west rocks or the upper mine. A pickaxe and mining 10.",
+    "done": "That'll do it. Keep the change.",
+    "reply": "You're welcome."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "mining": 1500,
+    "smithing": 500
+   },
+   "items": {
+    "copper_coin": 300
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "delve_golem": {
+  "name": "Sitting on the Good Seam",
+  "giver": "foreman_dun",
+  "requires": "",
+  "offer": "The best seam we ever opened got up and sat on us. Break a few of them and the lads can work.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Break 4 rock golems in the Deepdelve Mine.",
+    "kill": {
+     "npc": "rock_golem",
+     "count": 4
+    },
+    "to": "foreman_dun",
+    "working": "At the far end of the mine. Hammers, not edges.",
+    "done": "You broke my seam's lodgers. Have the first of what comes out.",
+    "reply": "I will."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "mining": 5000,
+    "defense": 4000
+   },
+   "items": {
+    "mithralite_ore": 8,
+    "adamantine_ore": 2
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "fen_remedy": {
+  "name": "Fen Remedies",
+  "giver": "herbwife_moll",
+  "requires": "",
+  "offer": "Adders got two of the reed cutters. I can brew for them if someone quiets the beds and fetches me mint.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Kill 5 fen adders in Marrowfen.",
+    "kill": {
+     "npc": "swamp_adder",
+     "count": 5
+    },
+    "to": "herbwife_moll",
+    "working": "They lie in the long grass.",
+    "done": "The beds are safe to cut. Now the mint.",
+    "reply": "How much?"
+   },
+   {
+    "journal": "Bring Moll 6 rivermint.",
+    "bring": {
+     "river_herb": 6
+    },
+    "to": "herbwife_moll",
+    "working": "It grows by the pools.",
+    "done": "They'll keep their legs. Take some of the brew.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "herbalism": 2500,
+    "alchemy": 1500
+   },
+   "items": {
+    "healing_draught": 6
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "fen_mother": {
+  "name": "The Mother in the Moss",
+  "giver": "herbwife_moll",
+  "requires": "fen_remedy",
+  "offer": "The cavern lights are going out one patch at a time. Spiders eat in the dark, and something is feeding a great many of them.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Kill 6 cave spiders in Glowmoss Cavern.",
+    "kill": {
+     "npc": "cave_spider",
+     "count": 6
+    },
+    "to": "herbwife_moll",
+    "working": "Carry healing draughts. They bite deep.",
+    "done": "Six, and more behind them? Then find what lays them.",
+    "reply": "Where?"
+   },
+   {
+    "journal": "Kill the Brood Mother.",
+    "kill": {
+     "npc": "brood_mother",
+     "count": 1
+    },
+    "to": "herbwife_moll",
+    "working": "At the very back of the cavern. She calls her young when hurt.",
+    "done": "The moss will come back. Slowly, which is the only way it does anything.",
+    "reply": "I'll wait."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "vitality": 7000,
+    "herbalism": 4000
+   },
+   "items": {
+    "healing_draught": 6,
+    "copper_coin": 1200
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "moor_toll": {
+  "name": "The Toll Road",
+  "giver": "trader_corbin",
+  "requires": "",
+  "offer": "They call it a toll. A toll leaves you your boots. Make the road dear to them.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Defeat 6 Blackmoor bandits.",
+    "kill": {
+     "npc": "bandit",
+     "count": 6
+    },
+    "to": "trader_corbin",
+    "working": "Camped about the castle.",
+    "done": "That is the swords. Now the bows.",
+    "reply": "Right."
+   },
+   {
+    "journal": "Defeat 4 bandit archers.",
+    "kill": {
+     "npc": "bandit_archer",
+     "count": 4
+    },
+    "to": "trader_corbin",
+    "working": "They stand back. Close on them.",
+    "done": "Word is they'll not work this road for a week. A week is money.",
+    "reply": "Spend it well."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 2500,
+    "agility": 1000
+   },
+   "items": {
+    "copper_coin": 600,
+    "steel_head": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "moor_hark": {
+  "name": "Red Hark",
+  "giver": "trader_corbin",
+  "requires": "moor_toll",
+  "offer": "He sits in the keep on everything they ever took. My cart's wheels are probably his footstool.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Defeat Red Hark in Blackmoor Keep.",
+    "kill": {
+     "npc": "bandit_captain",
+     "count": 1
+    },
+    "to": "trader_corbin",
+    "working": "Through the door inside the castle walls.",
+    "done": "He's down? Then there is a hall full of other people's goods.",
+    "reply": "What of it?"
+   },
+   {
+    "journal": "Say what should become of the hoard.",
+    "to": "trader_corbin",
+    "done": "You won it. What happens to it?",
+    "working": "You won it. What happens to it?",
+    "choices": [
+     {
+      "reply": "Give it back to whoever can name it.",
+      "value": "return",
+      "answer": "That will take all winter and I shall hate every day. All right.",
+      "rep": {
+       "free_merchants": 80
+      }
+     },
+     {
+      "reply": "Share it with the fen and forest folk.",
+      "value": "share",
+      "answer": "Not a soul will name anything, and all will eat. I can live with it.",
+      "rep": {
+       "nameless_wanderers": 80
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 5000,
+    "strength": 5000
+   },
+   "items": {
+    "steel_shield": 1,
+    "copper_coin": 800
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "moor_watch": {
+  "name": "The Black Watch",
+  "giver": "dame_aveline",
+  "requires": "",
+  "offer": "Four in black stand east of Blackmoor keeping a post for a lord who no longer exists. Relieve them.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Defeat 4 black sentries on Blackmoor.",
+    "kill": {
+     "npc": "castle_sentry",
+     "count": 4
+    },
+    "to": "dame_aveline",
+    "working": "North-east of the bandits' camp. They hit very hard.",
+    "done": "Relieved. I will write their names down, if I can ever learn them.",
+    "reply": "I hope you do."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 7000,
+    "defense": 7000
+   },
+   "items": {
+    "mithralite_head": 1,
+    "copper_coin": 1000
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "crown_fit": {
+  "name": "Fitted for the Gate",
+  "giver": "armourer_hode",
+  "requires": "",
+  "offer": "Aveline wants a new guard kitted and I am out of metal. Three iron bars and there's a helm in it for you too.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring Hode 3 iron bars.",
+    "bring": {
+     "iron_bar": 3
+    },
+    "to": "armourer_hode",
+    "working": "Any furnace. Two ore a bar.",
+    "done": "Good bars. Yours is the helm on the left.",
+    "reply": "It fits."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "smithing": 1200
+   },
+   "items": {
+    "steel_head": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "gold_harvest": {
+  "name": "Harvest Home",
+  "giver": "farmer_tibb",
+  "requires": "",
+  "offer": "Rain by the week's end and half the field standing. Bring in what you can.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring Tibb 8 barley and 6 flax.",
+    "bring": {
+     "barley": 8,
+     "flax": 6
+    },
+    "to": "farmer_tibb",
+    "working": "The fields north of the house.",
+    "done": "Under a roof before the rain. Sit and eat something.",
+    "reply": "Gladly."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "farming": 2000
+   },
+   "items": {
+    "bread": 8,
+    "copper_coin": 200
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "gold_masterwork": {
+  "name": "A Piece for the Hall",
+  "giver": "master_ostrec",
+  "requires": "gold_harvest",
+  "offer": "Anyone may use these benches. To have your name on the wall you make something that will outlast you, or at least the week.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring Ostrec 4 steel bars.",
+    "bring": {
+     "steel_bar": 4
+    },
+    "to": "master_ostrec",
+    "working": "Steel ore from the Deepdelve, smelted at smithing 20.",
+    "done": "Square, clean, no slag. Your name goes up.",
+    "reply": "Where?"
+   },
+   {
+    "journal": "Show Hode at Highcrown what a good bar looks like.",
+    "to": "armourer_hode",
+    "done": "Ostrec sent you to gloat at me. They are very fine bars. Tell Ostrec nothing.",
+    "reply": "Not a word.",
+    "working": "Ostrec sent you to gloat at me. They are very fine bars. Tell Ostrec nothing.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "smithing": 6000,
+    "crafting": 3000
+   },
+   "items": {
+    "steel_body": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
  "first_voyage": {
   "name": "The First Voyage",
   "giver": "harbour_anu",

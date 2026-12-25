@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1600,3 +1600,36 @@ func _doors() -> void:
 	var ember := Sim.new(83).add_player(1, "Old", {"version": 6, "name": "Old", "map": "world", "x": 296, "y": 156})  # by the jetty
 	var oru := Sim.new(83).add_player(1, "Old", {"version": 6, "name": "Old", "map": "world", "x": 164, "y": 293})
 	check(Wayfinder.island_at(ember.pos) == "ember" and Wayfinder.island_at(oru.pos) == "oru", "old saves stay on their islands")
+
+func _deeds() -> void:
+	var sim := Sim.new(89)
+	var p := sim.add_player(1, "Doer")
+	set_level(p, ["vitality"], 70)
+	var quests := DB.table("quests")
+	var ids: Array = quests.keys().filter(func(id): return ["under_", "wood_", "delve_", "fen_", "moor_", "crown_", "gold_"].any(func(x): return id.begins_with(x)))
+	check(ids.size() >= 12, "the new lands have their quests")
+	for id in ids:
+		var def: Dictionary = quests[id]
+		p.inv.fill(null)
+		for n in sim.npcs.values():
+			if n.type == def.giver:
+				p.map_id = n.map
+				p.pos = beside(sim.maps[n.map], n.pos)
+		for need in Wayfinder.needs(def):
+			p.quests[need] = {"stage": 0, "kills": 0, "done": true}
+		sim.command(1, {"t": "close"})
+		talk(sim, p, def.giver, ["About: " + def.name, def.accept])
+		finish(sim, p, id)
+		check(p.quests[id].done, "finished " + id)
+	# No creature is written and then left out of the world.
+	var present := {}
+	for map in sim.maps.values():
+		for entry in map.def.npcs:
+			present[entry[0]] = true
+	var npcs := DB.table("npcs")
+	for type in npcs:
+		if npcs[type].has("summon"):
+			present[npcs[type].summon.type] = true
+	for type in npcs:
+		if npcs[type].hostile:
+			check(present.has(type), type + " is somewhere to be met")

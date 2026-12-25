@@ -56,6 +56,10 @@ func _init() -> void:
 	# ISLES=1 also gets a boat and does the rite on each island.
 	if story == "main" and OS.get_environment("ISLES") != "":
 		steps.append_array(["first_voyage", "tide_rite", "lantern_rite", "ember_rite", "oru_rite"])
+	# DEEDS=1 also does the fighting quests of the eastern and southern lands
+	# (the rest ask for mining and smithing the bot has not learned).
+	if story == "main" and OS.get_environment("DEEDS") != "":
+		steps.append_array(["under_rats", "wood_boar", "wood_crypt", "delve_golem", "fen_remedy", "fen_mother", "moor_toll", "moor_hark", "moor_watch"])
 	# GUARDIANS=1 also fights the six Guardians.
 	if story == "main" and OS.get_environment("GUARDIANS") != "":
 		steps.append("guardians")
@@ -69,7 +73,7 @@ func _init() -> void:
 		if step.begins_with("tale_"):
 			# The bot does not grind contracts: it is handed the standing.
 			p.faction[DB.table("quests")[step].faction] = maxi(p.faction.get(DB.table("quests")[step].faction, 0), 150)
-		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("beyond_") or step in ["seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"] or step.begins_with("arm_") or step.begins_with("arm2_") or step == "guardians" or step == "first_voyage" or step.ends_with("_rite") or step.begins_with("r_") or step.begins_with("pale_") or step.begins_with("bounty_") or step.begins_with("place_") or step.begins_with("war_") or step in ["impossible_tower", "forgotten_lab", "river_defense", "seven_bridges", "marches_freed", "black_citadel"] or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
+		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("beyond_") or step in ["seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"] or step.begins_with("arm_") or step.begins_with("arm2_") or step == "guardians" or step.begins_with("under_") or step.begins_with("wood_") or step.begins_with("delve_") or step.begins_with("fen_") or step.begins_with("moor_") or step == "first_voyage" or step.ends_with("_rite") or step.begins_with("r_") or step.begins_with("pale_") or step.begins_with("bounty_") or step.begins_with("place_") or step.begins_with("war_") or step in ["impossible_tower", "forgotten_lab", "river_defense", "seven_bridges", "marches_freed", "black_citadel"] or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
 			arm(step)
 		else:
 			call(step)

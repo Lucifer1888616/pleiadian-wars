@@ -40,8 +40,7 @@ and load.
 - Sailing is travel only: no sea creatures, deep-sea fishing, ship fighting or
   larger vessels, and one can land only at a mooring.
 - The island faiths have one rite each and no further ranks or festivals.
-- The new lands and places have no quests of their own, and their people say
-  little.
+- The new lands have short quests only, none tied into the main story.
 
 ## Suggested next steps
 

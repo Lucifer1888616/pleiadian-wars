@@ -8419,7 +8419,13 @@
     30
    ]
   ],
-  "npcs": [],
+  "npcs": [
+   [
+    "master_ostrec",
+    19,
+    16
+   ]
+  ],
   "haven": true,
   "wall_style": "brick",
   "islands": [
@@ -21049,6 +21055,11 @@
     127
    ],
    [
+    "ratcatcher_nim",
+    136,
+    108
+   ],
+   [
     "emerald_knight",
     78,
     100
@@ -21824,6 +21835,11 @@
     270
    ],
    [
+    "herbwife_moll",
+    317,
+    266
+   ],
+   [
     "cow",
     122,
     332
@@ -21949,6 +21965,31 @@
     332
    ],
    [
+    "trader_corbin",
+    205,
+    332
+   ],
+   [
+    "castle_sentry",
+    230,
+    288
+   ],
+   [
+    "castle_sentry",
+    234,
+    292
+   ],
+   [
+    "castle_sentry",
+    230,
+    298
+   ],
+   [
+    "castle_sentry",
+    236,
+    300
+   ],
+   [
     "emerald_knight",
     296,
     339
@@ -21957,6 +21998,11 @@
     "emerald_knight",
     306,
     339
+   ],
+   [
+    "dame_aveline",
+    304,
+    346
    ],
    [
     "hill_giant",

@@ -15,6 +15,7 @@ from arms import deepen
 from guardians import guard
 from isles import settle_isles
 from lands import open_lands
+from deeds import do_deeds
 FAITHS = {}
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data"
@@ -1648,6 +1649,7 @@ folk(fp, "frost_dragon", [(22, 10)])
 build(fp, "ruin_house", [(9, 8), (33, 22)]); build(fp, "obelisk_tall", [(17, 4), (27, 4)])
 put(fp, "mithralite_rock", [(6, 6), (8, 4), (34, 8)])
 open_lands(globals())
+do_deeds(globals())
 compose(M, O)
 settle_isles(globals())
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.33: Work in the new lands
+
+- Thirteen quests in the eastern and southern lands, their caves and keeps and
+  under Aurelheim, with five new people.
+- Black sentries, written in 0.32 but never placed, now stand on Blackmoor.
+  Protocol 31.
+
 ## 0.32: The wider land
 
 - The continent has grown east and south: Eastwold Forest, the Deepdelve Hills,

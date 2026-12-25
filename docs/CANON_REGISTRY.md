@@ -94,6 +94,10 @@ Added with the wider land (all new, awaiting the author's review): Eastwold, the
 Deepdelve Hills, Marrowfen, Goldmere, Blackmoor, Highcrown, the places beneath
 and inside them, their creatures and bosses, and Hode, Ashby, Dun and Tibb.
 
+Added with the new lands' quests (all new, awaiting the author's review): Nim,
+Moll, Corbin, Dame Aveline and Ostrec, their thirteen quests, the Lord Under
+Eastwold, Red Hark and the Brood Mother.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

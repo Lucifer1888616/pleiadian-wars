@@ -17036,9 +17036,119 @@
    }
   ],
   "nodes": {
+   "crown_fit_0": {
+    "text": "Good bars. Yours is the helm on the left.",
+    "options": [
+     {
+      "text": "It fits.",
+      "do": [
+       [
+        "advance",
+        "crown_fit"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "crown_fit_0_wait": {
+    "text": "Any furnace. Two ore a bar.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_crown_fit": {
+    "text": "Aveline wants a new guard kitted and I am out of metal. Three iron bars and there's a helm in it for you too.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "crown_fit"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "gold_masterwork_1": {
+    "text": "Ostrec sent you to gloat at me. They are very fine bars. Tell Ostrec nothing.",
+    "options": [
+     {
+      "text": "Not a word.",
+      "do": [
+       [
+        "advance",
+        "gold_masterwork"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "hello": {
     "text": "Full helm, platebody, legs and a kite to hide behind. Try it on in your head first.",
     "options": [
+     {
+      "text": "Report: Fitted for the Gate",
+      "goto": "crown_fit_0",
+      "if": {
+       "all": [
+        {
+         "quest": "crown_fit",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Fitted for the Gate",
+      "goto": "crown_fit_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "crown_fit",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Fitted for the Gate",
+      "goto": "offer_crown_fit",
+      "if": {
+       "all": [
+        {
+         "quest": "crown_fit",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: A Piece for the Hall",
+      "goto": "gold_masterwork_1",
+      "if": {
+       "all": [
+        {
+         "quest": "gold_masterwork",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
      {
       "text": "Show me the armoury.",
       "do": [
@@ -17062,9 +17172,224 @@
    }
   ],
   "nodes": {
+   "wood_boar_0": {
+    "text": "The burners are back at their mounds. Take these.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "wood_boar"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "wood_boar_0_wait": {
+    "text": "West side of the forest.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_wood_boar": {
+    "text": "Charcoal burners will not walk the east path. Boar. Big ones. I have my hands full and one of them is bitten.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "wood_boar"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "wood_crypt_0": {
+    "text": "Four. And still warm? Then it is him.",
+    "options": [
+     {
+      "text": "Who?",
+      "do": [
+       [
+        "advance",
+        "wood_crypt"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "wood_crypt_0_wait": {
+    "text": "Down the stair in the west of the wood. Crush them.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "wood_crypt_1": {
+    "text": "Cold at last. Nobody will thank you who knows what he was, because nobody does. I will.",
+    "options": [
+     {
+      "text": "Good enough.",
+      "do": [
+       [
+        "advance",
+        "wood_crypt"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "wood_crypt_1_wait": {
+    "text": "At the far end of the crypt. Watch his arms.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_wood_crypt": {
+    "text": "The old stair has been warm at night. Something down there is giving orders, and things that should be still are taking them.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "wood_crypt"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Boar by the paths, bear past the stream. The crypt stair I leave alone.",
     "options": [
+     {
+      "text": "Report: Boar on the Paths",
+      "goto": "wood_boar_0",
+      "if": {
+       "all": [
+        {
+         "quest": "wood_boar",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Boar on the Paths",
+      "goto": "wood_boar_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "wood_boar",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Boar on the Paths",
+      "goto": "offer_wood_boar",
+      "if": {
+       "all": [
+        {
+         "quest": "wood_boar",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: What Lies Under Eastwold",
+      "goto": "wood_crypt_0",
+      "if": {
+       "all": [
+        {
+         "quest": "wood_crypt",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: What Lies Under Eastwold",
+      "goto": "wood_crypt_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "wood_crypt",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: What Lies Under Eastwold",
+      "goto": "wood_crypt_1",
+      "if": {
+       "all": [
+        {
+         "quest": "wood_crypt",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: What Lies Under Eastwold",
+      "goto": "wood_crypt_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "wood_crypt",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: What Lies Under Eastwold",
+      "goto": "offer_wood_crypt",
+      "if": {
+       "all": [
+        {
+         "quest": "wood_crypt",
+         "stage": "new"
+        },
+        {
+         "quest": "wood_boar",
+         "stage": "done"
+        }
+       ]
+      }
+     },
      {
       "text": "What do you sell?",
       "do": [
@@ -17088,9 +17413,169 @@
    }
   ],
   "nodes": {
+   "delve_ore_0": {
+    "text": "That'll do it. Keep the change.",
+    "options": [
+     {
+      "text": "You're welcome.",
+      "do": [
+       [
+        "advance",
+        "delve_ore"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "delve_ore_0_wait": {
+    "text": "North-west rocks or the upper mine. A pickaxe and mining 10.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_delve_ore": {
+    "text": "Winch is down, pawl has sheared. I need iron out of the ground and my diggers will not go past the bats.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "delve_ore"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "delve_golem_0": {
+    "text": "You broke my seam's lodgers. Have the first of what comes out.",
+    "options": [
+     {
+      "text": "I will.",
+      "do": [
+       [
+        "advance",
+        "delve_golem"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "delve_golem_0_wait": {
+    "text": "At the far end of the mine. Hammers, not edges.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_delve_golem": {
+    "text": "The best seam we ever opened got up and sat on us. Break a few of them and the lads can work.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "delve_golem"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Soft ore by the road, good ore underground, best ore where the golems sit.",
     "options": [
+     {
+      "text": "Report: Iron for the Winches",
+      "goto": "delve_ore_0",
+      "if": {
+       "all": [
+        {
+         "quest": "delve_ore",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Iron for the Winches",
+      "goto": "delve_ore_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "delve_ore",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Iron for the Winches",
+      "goto": "offer_delve_ore",
+      "if": {
+       "all": [
+        {
+         "quest": "delve_ore",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Sitting on the Good Seam",
+      "goto": "delve_golem_0",
+      "if": {
+       "all": [
+        {
+         "quest": "delve_golem",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Sitting on the Good Seam",
+      "goto": "delve_golem_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "delve_golem",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Sitting on the Good Seam",
+      "goto": "offer_delve_golem",
+      "if": {
+       "all": [
+        {
+         "quest": "delve_golem",
+         "stage": "new"
+        }
+       ]
+      }
+     },
      {
       "text": "I need supplies.",
       "do": [
@@ -17114,9 +17599,976 @@
    }
   ],
   "nodes": {
+   "gold_harvest_0": {
+    "text": "Under a roof before the rain. Sit and eat something.",
+    "options": [
+     {
+      "text": "Gladly.",
+      "do": [
+       [
+        "advance",
+        "gold_harvest"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "gold_harvest_0_wait": {
+    "text": "The fields north of the house.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_gold_harvest": {
+    "text": "Rain by the week's end and half the field standing. Bring in what you can.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "gold_harvest"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Barley on the left, flax on the right, and shut the gate on your way.",
     "options": [
+     {
+      "text": "Report: Harvest Home",
+      "goto": "gold_harvest_0",
+      "if": {
+       "all": [
+        {
+         "quest": "gold_harvest",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Harvest Home",
+      "goto": "gold_harvest_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "gold_harvest",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Harvest Home",
+      "goto": "offer_gold_harvest",
+      "if": {
+       "all": [
+        {
+         "quest": "gold_harvest",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "ratcatcher_nim": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "under_rats_0": {
+    "text": "I can hear myself think down there again. Here.",
+    "options": [
+     {
+      "text": "Glad to.",
+      "do": [
+       [
+        "advance",
+        "under_rats"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "under_rats_0_wait": {
+    "text": "Down the grate, any of the chambers.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_under_rats": {
+    "text": "There is a whole city of them under the real one. I used to manage. Thin them out, will you? The grate is just there.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "under_rats"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Mind where you step. Mind what steps on you.",
+    "options": [
+     {
+      "text": "Report: Rats Under the King's Feet",
+      "goto": "under_rats_0",
+      "if": {
+       "all": [
+        {
+         "quest": "under_rats",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Rats Under the King's Feet",
+      "goto": "under_rats_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "under_rats",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Rats Under the King's Feet",
+      "goto": "offer_under_rats",
+      "if": {
+       "all": [
+        {
+         "quest": "under_rats",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "herbwife_moll": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "fen_remedy_0": {
+    "text": "The beds are safe to cut. Now the mint.",
+    "options": [
+     {
+      "text": "How much?",
+      "do": [
+       [
+        "advance",
+        "fen_remedy"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "fen_remedy_0_wait": {
+    "text": "They lie in the long grass.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "fen_remedy_1": {
+    "text": "They'll keep their legs. Take some of the brew.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "fen_remedy"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "fen_remedy_1_wait": {
+    "text": "It grows by the pools.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_fen_remedy": {
+    "text": "Adders got two of the reed cutters. I can brew for them if someone quiets the beds and fetches me mint.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "fen_remedy"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "fen_mother_0": {
+    "text": "Six, and more behind them? Then find what lays them.",
+    "options": [
+     {
+      "text": "Where?",
+      "do": [
+       [
+        "advance",
+        "fen_mother"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "fen_mother_0_wait": {
+    "text": "Carry healing draughts. They bite deep.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "fen_mother_1": {
+    "text": "The moss will come back. Slowly, which is the only way it does anything.",
+    "options": [
+     {
+      "text": "I'll wait.",
+      "do": [
+       [
+        "advance",
+        "fen_mother"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "fen_mother_1_wait": {
+    "text": "At the very back of the cavern. She calls her young when hurt.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_fen_mother": {
+    "text": "The cavern lights are going out one patch at a time. Spiders eat in the dark, and something is feeding a great many of them.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "fen_mother"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "If it grows here it either mends you or it doesn't.",
+    "options": [
+     {
+      "text": "Report: Fen Remedies",
+      "goto": "fen_remedy_0",
+      "if": {
+       "all": [
+        {
+         "quest": "fen_remedy",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Fen Remedies",
+      "goto": "fen_remedy_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "fen_remedy",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Fen Remedies",
+      "goto": "fen_remedy_1",
+      "if": {
+       "all": [
+        {
+         "quest": "fen_remedy",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Fen Remedies",
+      "goto": "fen_remedy_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "fen_remedy",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Fen Remedies",
+      "goto": "offer_fen_remedy",
+      "if": {
+       "all": [
+        {
+         "quest": "fen_remedy",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Mother in the Moss",
+      "goto": "fen_mother_0",
+      "if": {
+       "all": [
+        {
+         "quest": "fen_mother",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Mother in the Moss",
+      "goto": "fen_mother_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "fen_mother",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Mother in the Moss",
+      "goto": "fen_mother_1",
+      "if": {
+       "all": [
+        {
+         "quest": "fen_mother",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Mother in the Moss",
+      "goto": "fen_mother_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "fen_mother",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Mother in the Moss",
+      "goto": "offer_fen_mother",
+      "if": {
+       "all": [
+        {
+         "quest": "fen_mother",
+         "stage": "new"
+        },
+        {
+         "quest": "fen_remedy",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "trader_corbin": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "moor_toll_0": {
+    "text": "That is the swords. Now the bows.",
+    "options": [
+     {
+      "text": "Right.",
+      "do": [
+       [
+        "advance",
+        "moor_toll"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "moor_toll_0_wait": {
+    "text": "Camped about the castle.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "moor_toll_1": {
+    "text": "Word is they'll not work this road for a week. A week is money.",
+    "options": [
+     {
+      "text": "Spend it well.",
+      "do": [
+       [
+        "advance",
+        "moor_toll"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "moor_toll_1_wait": {
+    "text": "They stand back. Close on them.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_moor_toll": {
+    "text": "They call it a toll. A toll leaves you your boots. Make the road dear to them.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "moor_toll"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "moor_hark_0": {
+    "text": "He's down? Then there is a hall full of other people's goods.",
+    "options": [
+     {
+      "text": "What of it?",
+      "do": [
+       [
+        "advance",
+        "moor_hark"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "moor_hark_0_wait": {
+    "text": "Through the door inside the castle walls.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "moor_hark_1_return": {
+    "text": "That will take all winter and I shall hate every day. All right.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "moor_hark_1_share": {
+    "text": "Not a soul will name anything, and all will eat. I can live with it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "moor_hark_1": {
+    "text": "You won it. What happens to it?",
+    "options": [
+     {
+      "text": "Give it back to whoever can name it.",
+      "goto": "moor_hark_1_return",
+      "do": [
+       [
+        "mark",
+        "moor_hark",
+        "return"
+       ],
+       [
+        "rep",
+        "free_merchants",
+        80
+       ],
+       [
+        "advance",
+        "moor_hark"
+       ]
+      ]
+     },
+     {
+      "text": "Share it with the fen and forest folk.",
+      "goto": "moor_hark_1_share",
+      "do": [
+       [
+        "mark",
+        "moor_hark",
+        "share"
+       ],
+       [
+        "rep",
+        "nameless_wanderers",
+        80
+       ],
+       [
+        "advance",
+        "moor_hark"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_moor_hark": {
+    "text": "He sits in the keep on everything they ever took. My cart's wheels are probably his footstool.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "moor_hark"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "I had a cart once. It was a good cart.",
+    "options": [
+     {
+      "text": "Report: The Toll Road",
+      "goto": "moor_toll_0",
+      "if": {
+       "all": [
+        {
+         "quest": "moor_toll",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Toll Road",
+      "goto": "moor_toll_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "moor_toll",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Toll Road",
+      "goto": "moor_toll_1",
+      "if": {
+       "all": [
+        {
+         "quest": "moor_toll",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Toll Road",
+      "goto": "moor_toll_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "moor_toll",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Toll Road",
+      "goto": "offer_moor_toll",
+      "if": {
+       "all": [
+        {
+         "quest": "moor_toll",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Red Hark",
+      "goto": "moor_hark_0",
+      "if": {
+       "all": [
+        {
+         "quest": "moor_hark",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Red Hark",
+      "goto": "moor_hark_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "moor_hark",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Red Hark",
+      "goto": "moor_hark_1",
+      "if": {
+       "all": [
+        {
+         "quest": "moor_hark",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Red Hark",
+      "goto": "offer_moor_hark",
+      "if": {
+       "all": [
+        {
+         "quest": "moor_hark",
+         "stage": "new"
+        },
+        {
+         "quest": "moor_toll",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "dame_aveline": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "moor_watch_0": {
+    "text": "Relieved. I will write their names down, if I can ever learn them.",
+    "options": [
+     {
+      "text": "I hope you do.",
+      "do": [
+       [
+        "advance",
+        "moor_watch"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "moor_watch_0_wait": {
+    "text": "North-east of the bandits' camp. They hit very hard.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_moor_watch": {
+    "text": "Four in black stand east of Blackmoor keeping a post for a lord who no longer exists. Relieve them.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "moor_watch"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Highcrown is open. Behave as if it could close.",
+    "options": [
+     {
+      "text": "Report: The Black Watch",
+      "goto": "moor_watch_0",
+      "if": {
+       "all": [
+        {
+         "quest": "moor_watch",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Black Watch",
+      "goto": "moor_watch_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "moor_watch",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Black Watch",
+      "goto": "offer_moor_watch",
+      "if": {
+       "all": [
+        {
+         "quest": "moor_watch",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "master_ostrec": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "gold_masterwork_0": {
+    "text": "Square, clean, no slag. Your name goes up.",
+    "options": [
+     {
+      "text": "Where?",
+      "do": [
+       [
+        "advance",
+        "gold_masterwork"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "gold_masterwork_0_wait": {
+    "text": "Steel ore from the Deepdelve, smelted at smithing 20.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_gold_masterwork": {
+    "text": "Anyone may use these benches. To have your name on the wall you make something that will outlast you, or at least the week.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "gold_masterwork"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Every bench in this room has taught somebody patience.",
+    "options": [
+     {
+      "text": "Report: A Piece for the Hall",
+      "goto": "gold_masterwork_0",
+      "if": {
+       "all": [
+        {
+         "quest": "gold_masterwork",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: A Piece for the Hall",
+      "goto": "gold_masterwork_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "gold_masterwork",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: A Piece for the Hall",
+      "goto": "offer_gold_masterwork",
+      "if": {
+       "all": [
+        {
+         "quest": "gold_masterwork",
+         "stage": "new"
+        },
+        {
+         "quest": "gold_harvest",
+         "stage": "done"
+        }
+       ]
+      }
+     },
      {
       "text": "Farewell."
      }

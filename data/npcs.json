@@ -4127,6 +4127,93 @@
   "hp": 1,
   "apron": "#e0d8c0"
  },
+ "ratcatcher_nim": {
+  "name": "Nim, the ratcatcher",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#c89878",
+   "cloth": "#5a5a3a",
+   "hair": "#7a2418",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "weapon": "bronze_dagger"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "herbwife_moll": {
+  "name": "Moll, fen herbwife",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#b07850",
+   "cloth": "#4a6a3a",
+   "hair": "#e8e4d0",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "hood": "#3a5030",
+  "robe": true
+ },
+ "trader_corbin": {
+  "name": "Corbin, a robbed trader",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#6a4a7a",
+   "hair": "#3a2618",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "beard": "#3a2618",
+  "pouch": "#8a5a2a"
+ },
+ "dame_aveline": {
+  "name": "Dame Aveline of the gate",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#1f7a52",
+   "hair": "#c87a38",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "body": "steel_body",
+   "legs": "steel_legs",
+   "weapon": "steel_longsword"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "master_ostrec": {
+  "name": "Ostrec, master artificer",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#a06a48",
+   "cloth": "#8a4a24",
+   "hair": "#c8c4bc",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "beard": "#c8c4bc",
+  "apron": "#4a2a1a"
+ },
  "reef_crab": {
   "name": "Reef crab",
   "look": "crab",
