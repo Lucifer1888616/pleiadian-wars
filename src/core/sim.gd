@@ -793,6 +793,22 @@ func _hit_event(map_id: String, at: Vector2i, dmg: int, from: Vector2i, style: S
 		if p.map_id == map_id and _distance(p.pos, at) <= VIEW:
 			p.events.append({"t": "hit", "x": at.x, "y": at.y, "dmg": dmg, "fx": from.x, "fy": from.y, "style": style})
 
+## Near enough to its ground to be worth fighting.
+func _within_reach(n: Dictionary, p: PlayerState) -> bool:
+	return p.map_id == n.map and not p.aboard and _distance(n.home, p.pos) <= 11
+
+## Of those who have hurt it and are still there, the one who has hurt it most.
+func _next_foe(n: Dictionary) -> PlayerState:
+	var best: PlayerState = null
+	var most := 0
+	var by: Dictionary = n.get("wounds", {})
+	for id in by:
+		var other: PlayerState = players.get(id)
+		if other != null and by[id] > most and _within_reach(n, other):
+			best = other
+			most = by[id]
+	return best
+
 func _tick_npc(n: Dictionary) -> void:
 	n.steps = []
 	var def: Dictionary = DB.table("npcs")[n.type]
@@ -810,15 +826,20 @@ func _tick_npc(n: Dictionary) -> void:
 	var map: GameMap = maps[n.map]
 	n.cooldown = maxi(n.cooldown - 1, 0)
 	var target: PlayerState = players.get(n.target)
-	if target != null and (target.map_id != n.map or target.aboard or _distance(n.home, target.pos) > 11):
-		n.target = 0
-		target = null
-		n.hp = int(def.hp)
-		n.erase("ward")
-		n.erase("ward_turn")
-		n.erase("summoned")
-		n.erase("risen")
-		n.erase("wounds")
+	if target != null and not _within_reach(n, target):
+		# Someone else may still be at it: turn to them, and heal nothing.
+		target = _next_foe(n)
+		if target != null:
+			n.target = target.id
+			_engage(target, n)
+		else:
+			n.target = 0
+			n.hp = int(def.hp)
+			n.erase("ward")
+			n.erase("ward_turn")
+			n.erase("summoned")
+			n.erase("risen")
+			n.erase("wounds")
 	if target == null and int(def.aggro) > 0:
 		for p in players.values():
 			if p.map_id == n.map and not p.aboard and p.active != "unbowed" and notices(def, p.quests) and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \

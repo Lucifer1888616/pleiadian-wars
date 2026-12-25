@@ -4,6 +4,8 @@
 
 - Fixed: when players fought a creature together, only the one who struck last
   had it count for their quest. Everyone who did a tenth of the damage now does.
+- Fixed: a creature healed to full when the player it was fighting stepped away,
+  even while a friend was still fighting it. It now turns to them.
 - Everyone has something to talk about: 47 people who had only a greeting now
   answer questions, many of them saying where things are. Protocol 36.
 - Craftable longbows at 72 and 90 and sceptres at 70 and 90, made from ironwood

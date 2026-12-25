@@ -1942,3 +1942,24 @@ func _fellowship() -> void:
 	sim._kill_npc(who[0], rat)
 	check(who[0].quests.under_rats.kills == 1 and who[1].quests.under_rats.kills == 1, "both count the kill")
 	check(who[3].quests.under_rats.kills == 0, "one who has gone does not")
+	# One who walks away cannot take the fight from the other.
+	var knight := {}
+	for n in sim.npcs.values():
+		if n.type == "corrupted_knight" and n.map == "world":
+			knight = n
+	for p in who:
+		p.map_id = knight.map
+		p.pos = beside(sim.maps.world, knight.pos)
+		set_level(p, ["vitality"], 99)
+		p.hp = 99
+		p.retaliate = false
+	knight.hp = 20
+	knight.target = 1
+	sim._wound(who[0], knight, 10)
+	sim._wound(who[1], knight, 20)
+	who[0].pos = knight.home + Vector2i(30, 0)
+	sim._tick_npc(knight)
+	check(knight.target == 2 and knight.hp == 20 and knight.has("wounds"), "it turns to the one still there and heals nothing")
+	who[1].pos = knight.home + Vector2i(30, 0)
+	sim._tick_npc(knight)
+	check(knight.target != 2 and knight.hp == int(DB.table("npcs")[knight.type].hp) and not knight.has("wounds"), "with everyone gone it recovers")
