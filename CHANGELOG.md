@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.36.2: Clearer guidance and new sprites
 
 - Item icons redrawn as shaded sprites with their own shape for each kind of
   weapon. The abstract figures, with colour only slightly vivid.
