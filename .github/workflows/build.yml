@@ -94,7 +94,14 @@ jobs:
           cp artifacts/pleiadian-wars-windows/pleiadian-wars.exe dist/pleiadian-wars-windows.exe
           cp artifacts/pleiadian-wars-macos/pleiadian-wars.zip dist/pleiadian-wars-macos.zip
           cp artifacts/pleiadian-wars-licences/GODOT_LICENSE.txt LICENSE LICENSE-LORE.md dist/
-          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --prerelease \
-            --title "The Pleiadian Wars $GITHUB_REF_NAME (early test)" \
-            --notes-file "docs/releases/$GITHUB_REF_NAME.md"
+          title="The Pleiadian Wars $GITHUB_REF_NAME (early test)"
+          notes="docs/releases/$GITHUB_REF_NAME.md"
+          # A release made on the website is given its files and notes; a bare
+          # tag gets a release made for it.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$title" --notes-file "$notes" --prerelease
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --prerelease --title "$title" --notes-file "$notes"
+          fi
 
