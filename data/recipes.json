@@ -2940,6 +2940,58 @@
    "output": "arrows",
    "qty": 60,
    "burn": false
+  },
+  {
+   "name": "Ironwood longbow",
+   "skill": "fletching",
+   "level": 69,
+   "xp": 616,
+   "inputs": {
+    "ironwood_log": 6,
+    "sapphiresteel_bar": 2
+   },
+   "output": "ironwood_longbow",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sunwood longbow",
+   "skill": "fletching",
+   "level": 87,
+   "xp": 760,
+   "inputs": {
+    "sunwood_log": 6,
+    "resonance_bar": 2
+   },
+   "output": "sunwood_longbow",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Ironwood sceptre",
+   "skill": "fletching",
+   "level": 67,
+   "xp": 600,
+   "inputs": {
+    "ironwood_log": 4,
+    "resonance_crystal": 20
+   },
+   "output": "ironwood_scepter",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sunwood sceptre",
+   "skill": "fletching",
+   "level": 87,
+   "xp": 760,
+   "inputs": {
+    "sunwood_log": 4,
+    "resonance_crystal": 30
+   },
+   "output": "sunwood_scepter",
+   "qty": 1,
+   "burn": false
   }
  ],
  "loom": [

@@ -103,3 +103,16 @@ def train(g):
     item("sun_cloak", "Sunweave cloak", "cape", "#e8b848", 1400, slot="cape", defence=14, devotion_bonus=4, req={"defense": 55})
     recipe("loom", "Fenweave cloak", "tailoring", 40, 380, {"linen": 6, "moonwort": 3}, "fen_cloak")
     recipe("loom", "Sunweave cloak", "tailoring", 60, 700, {"linen": 8, "starbloom": 4}, "sun_cloak")
+
+    # ------------------------------------------------------------- bows and sceptres
+    # The craftable ones went no further than the fifties; these carry on, below
+    # the legendary weapons and, level for level, a little under the sword.
+    for k, name, icon, lvl, color, power, fam, style, inputs in [
+            ("ironwood_longbow", "Ironwood longbow", "bow", 72, "#6a7a78", 44, "longbow", "archery", {"ironwood_log": 6, "sapphiresteel_bar": 2}),
+            ("sunwood_longbow", "Sunwood longbow", "bow", 90, "#f0b040", 56, "longbow", "archery", {"sunwood_log": 6, "resonance_bar": 2}),
+            ("ironwood_scepter", "Ironwood sceptre", "staff", 70, "#88a8a0", 33, "scepter", "sorcery", {"ironwood_log": 4, "resonance_crystal": 20}),
+            ("sunwood_scepter", "Sunwood sceptre", "staff", 90, "#ffd060", 46, "scepter", "sorcery", {"sunwood_log": 4, "resonance_crystal": 30})]:
+        bow = style == "archery"
+        item(k, name, icon, color, 30 + lvl * 16, slot="weapon", style=style, family=fam, power=power, accuracy=power + (10 if bow else 6),
+             speed=5, damage="pierce" if bow else "sorcery", two_handed=bow, range=7, ammo="arrows" if bow else "sigil_stone", req={style: lvl})
+        recipe("workbench", name, "fletching", lvl - 3, 40 + lvl * 8, inputs, k)

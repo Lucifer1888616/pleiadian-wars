@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1855,3 +1855,33 @@ func _revisit() -> void:
 	view.load_map("world")
 	check(view.map == first and view._sorted.size() == filled, "the continent is kept, not built again")
 	view.free()
+
+func _ladders() -> void:
+	# At each height, what a bow or sceptre does a second stays in step with a
+	# sword: never more, and never under a third of it.
+	var sim := Sim.new(109)
+	var p := sim.add_player(1, "Scales")
+	var items := DB.table("items")
+	for level in [30, 50, 72, 90]:
+		set_level(p, ["attack", "strength", "archery", "sorcery"], level)
+		var harm := {}
+		for style in ["melee", "archery", "sorcery"]:
+			var best := ""
+			for id in items:
+				var d: Dictionary = items[id]
+				if d.get("slot", "") != "weapon" or d.get("style", "") != style or d.get("quest", false) or d.get("legendary", false):
+					continue
+				if style == "melee" and d.family != "longsword":
+					continue
+				var need: int = int(d.req.get("attack" if style == "melee" else style, 1))
+				if need <= level and (best == "" or d.power > items[best].power):
+					best = id
+			p.equip = {"weapon": best}
+			var total := 0
+			for i in 20000:
+				total += sim._damage(p, level, int(level * 0.6), "melee" if style == "melee" else "sorcery" if style == "sorcery" else "archery")
+			harm[style] = float(total) / 20000.0 / float(items[best].speed)
+		for style in ["archery", "sorcery"]:
+			var share: float = harm[style] / harm.melee
+			print("  level %d %s does %d%% of a sword's harm a second" % [level, style, share * 100.0])
+			check(share > 0.33 and share < 1.0, "%s at %d is in step with the sword (%d%%)" % [style, level, share * 100.0])

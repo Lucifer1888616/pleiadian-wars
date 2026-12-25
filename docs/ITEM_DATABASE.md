@@ -414,6 +414,10 @@
 | Sunfruit pie |  | heal 21 |  | made (cooking 55) |
 | Fenweave cloak | cape | defence 10 | Defense 30 | made (tailoring 40) |
 | Sunweave cloak | cape | defence 14 | Defense 55 | made (tailoring 60) |
+| Ironwood longbow | weapon | power 44, accuracy 54, speed 5 | Archery 72 | made (fletching 69) |
+| Sunwood longbow | weapon | power 56, accuracy 66, speed 5 | Archery 90 | made (fletching 87) |
+| Ironwood sceptre | weapon | power 33, accuracy 39, speed 5 | Sorcery 70 | made (fletching 67) |
+| Sunwood sceptre | weapon | power 46, accuracy 52, speed 5 | Sorcery 90 | made (fletching 87) |
 | Cloak of the Presence | cape | power 2, accuracy 3, defence 8 |  | quest: A Place Set for Her |
 | Cloak of the Unsaid | cape | power 2, accuracy 3, defence 8 |  | quest: What the Lamps Do Not Show |
 | Cloak of the Mending Hand | cape | power 2, accuracy 3, defence 8 |  | quest: Made Whole |

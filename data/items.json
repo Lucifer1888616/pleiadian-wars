@@ -5430,6 +5430,82 @@
    "defense": 55
   }
  },
+ "ironwood_longbow": {
+  "name": "Ironwood longbow",
+  "icon": "bow",
+  "color": "#6a7a78",
+  "value": 1182,
+  "slot": "weapon",
+  "style": "archery",
+  "family": "longbow",
+  "power": 44,
+  "accuracy": 54,
+  "speed": 5,
+  "damage": "pierce",
+  "two_handed": true,
+  "range": 7,
+  "ammo": "arrows",
+  "req": {
+   "archery": 72
+  }
+ },
+ "sunwood_longbow": {
+  "name": "Sunwood longbow",
+  "icon": "bow",
+  "color": "#f0b040",
+  "value": 1470,
+  "slot": "weapon",
+  "style": "archery",
+  "family": "longbow",
+  "power": 56,
+  "accuracy": 66,
+  "speed": 5,
+  "damage": "pierce",
+  "two_handed": true,
+  "range": 7,
+  "ammo": "arrows",
+  "req": {
+   "archery": 90
+  }
+ },
+ "ironwood_scepter": {
+  "name": "Ironwood sceptre",
+  "icon": "staff",
+  "color": "#88a8a0",
+  "value": 1150,
+  "slot": "weapon",
+  "style": "sorcery",
+  "family": "scepter",
+  "power": 33,
+  "accuracy": 39,
+  "speed": 5,
+  "damage": "sorcery",
+  "two_handed": false,
+  "range": 7,
+  "ammo": "sigil_stone",
+  "req": {
+   "sorcery": 70
+  }
+ },
+ "sunwood_scepter": {
+  "name": "Sunwood sceptre",
+  "icon": "staff",
+  "color": "#ffd060",
+  "value": 1470,
+  "slot": "weapon",
+  "style": "sorcery",
+  "family": "scepter",
+  "power": 46,
+  "accuracy": 52,
+  "speed": 5,
+  "damage": "sorcery",
+  "two_handed": false,
+  "range": 7,
+  "ammo": "sigil_stone",
+  "req": {
+   "sorcery": 90
+  }
+ },
  "presence_cloak": {
   "name": "Cloak of the Presence",
   "icon": "cape",

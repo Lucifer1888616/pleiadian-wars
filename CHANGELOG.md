@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Craftable longbows at 72 and 90 and sceptres at 70 and 90, made from ironwood
+  and sunwood. They stopped at 58 and 48. Protocol 35.
 - A game starts several seconds sooner, and opening the world map no longer
   freezes it for a few seconds: looking up which region a tile is in was slow.
 - Coming out of a door no longer freezes the game for seconds, and the minimap
