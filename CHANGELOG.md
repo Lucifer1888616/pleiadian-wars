@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- The first fight no longer kills most newcomers. Goblins hit for 1 and have 6
+  health; before, a new character who did not eat died 176 times in 200. The
+  eating hint comes at 60% health, and Elder Maren mentions the bread.
+  Protocol 37.
+
 ## 0.36: First release
 
 - The previous save of each character is kept, and used if the current one

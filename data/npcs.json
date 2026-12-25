@@ -3,10 +3,10 @@
   "name": "Goblin",
   "look": "goblin",
   "level": 3,
-  "hp": 9,
+  "hp": 6,
   "attack": 2,
   "defence": 1,
-  "max_hit": 2,
+  "max_hit": 1,
   "style": "melee",
   "drops": [
    {

@@ -57,7 +57,7 @@ func _applies(key: String, s: Dictionary) -> bool:
 		"fight":
 			return s.events.any(func(e): return e.t == "hit")
 		"eat", "hungry":
-			var low: bool = s.players.any(func(p): return p.id == you.id and p.hp * 5 <= p.max_hp * 2)
+			var low: bool = s.players.any(func(p): return p.id == you.id and p.hp * 5 <= p.max_hp * 3)
 			var food := inv.any(func(slot): return DB.item(slot[0]).has("heal"))
 			return low and food == (key == "eat")
 		"full":

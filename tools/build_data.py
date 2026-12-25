@@ -658,7 +658,7 @@ def foe(k, name, look, level, hp, attack, defence, hit, style, drops, aggro=0, r
     N[k] = dict(name=name, look=look, level=level, hp=hp, attack=attack, defence=defence, max_hit=hit, style=style, drops=drops,
                 aggro=aggro, respawn=respawn, wander=3, hostile=True, range=1 if style == "melee" else 5, colors=colors or {}, **kw)
 coins = lambda c, a, b: drop("copper_coin", c, a, b)
-foe("goblin", "Goblin", "goblin", 3, 9, 2, 1, 2, "melee", [coins(1, 3, 14), drop("bone", 1), drop("bronze_dagger", 0.06), drop("arrows", 0.2, 4, 10)], colors={"skin": "#6fa04a", "cloth": "#6a4a30"})
+foe("goblin", "Goblin", "goblin", 3, 6, 2, 1, 1, "melee", [coins(1, 3, 14), drop("bone", 1), drop("bronze_dagger", 0.06), drop("arrows", 0.2, 4, 10)], colors={"skin": "#6fa04a", "cloth": "#6a4a30"})
 foe("cultist_scout", "Obsidian scout", "cultist", 7, 16, 6, 4, 2, "melee", [coins(1, 8, 25), drop("sigil_stone", 0.4, 3, 8), drop("iron_dagger", 0.05)], colors={"skin": "#8a7a6a", "cloth": "#2a1c26"})
 foe("dire_wolf", "Dire wolf", "wolf", 14, 30, 13, 10, 4, "melee", [drop("hide", 1), drop("bone", 0.6), drop("raw_venison", 0.4)], aggro=3, colors={"skin": "#6a6a72"})
 foe("scarab", "Giant scarab", "scarab", 16, 26, 14, 24, 4, "melee", [coins(0.8, 10, 40), drop("resonance_crystal", 0.25), drop("relic", 0.08)], aggro=3, colors={"skin": "#1f6a6a"}, weak="crush")
@@ -928,7 +928,7 @@ def choose(journal, to, ask, *choices):
     return dict(journal=journal, to=to, done=ask, working=ask, choices=[dict(reply=r, value=v, answer=a, rep=p) for r, v, a, p in choices])
 
 quest("stranger", "The Stranger at Greenriver", "elder_maren",
-  "Goblins have grown bold since the lights appeared over the hills. And a stranger came with them, asking after shrines. Will you help us?",
+  "Goblins have grown bold since the lights appeared over the hills. And a stranger came with them, asking after shrines. Will you help us? Eat the bread in your pack if they hurt you.",
   "I'll help Greenriver.",
   [kill("Drive off 3 goblins across the eastern river.", "goblin", 3, "elder_maren", "The goblins are across the river, south of the bridge road.",
         "Quieter already. The stranger waits by the old stones to the north. Speak with her.", "I'll find her."),

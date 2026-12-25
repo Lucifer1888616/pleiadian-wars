@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1987,3 +1987,32 @@ func _backups() -> void:
 	check(Store.read_save(path).is_empty() and FileAccess.file_exists(path), "with no backup it is left where it was")
 	for suffix in ["", ".bak", ".damaged"]:
 		DirAccess.remove_absolute(path + suffix)
+
+func _first_fight() -> void:
+	# Someone who has not yet learned to eat should still get through the first
+	# quest's fight, nearly always.
+	var won := 0
+	const TRIES := 40
+	for seed_value in TRIES:
+		var sim := Sim.new(seed_value)
+		var p := sim.add_player(1, "New")
+		sim.command(1, {"t": "create", "species": "human"})
+		p.quests.stranger = {"stage": 0, "kills": 0, "done": false}
+		p.pos = Vector2i(209, 169)
+		var died := false
+		for t in 900:
+			if p.action.is_empty():
+				var best := {}
+				for n in sim.npcs.values():
+					if n.type == "goblin" and n.map == "world" and n.alive and (best.is_empty() or Sim._distance(n.pos, p.pos) < Sim._distance(best.pos, p.pos)):
+						best = n
+				if not best.is_empty():
+					sim.command(1, {"t": "interact", "kind": "npc", "id": best.id, "action": "attack"})
+			sim.tick()
+			died = died or p.events.any(func(e): return e.t == "msg" and e.text.begins_with("You wake"))
+			sim.clear_events()
+			if died or p.quests.stranger.kills >= 3:
+				break
+		if not died and p.quests.stranger.kills >= 3:
+			won += 1
+	check(won >= TRIES * 9 / 10, "a newcomer who never eats wins the first fight (%d of %d)" % [won, TRIES])

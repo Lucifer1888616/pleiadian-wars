@@ -3,7 +3,7 @@
   "name": "The Stranger at Greenriver",
   "giver": "elder_maren",
   "requires": "",
-  "offer": "Goblins have grown bold since the lights appeared over the hills. And a stranger came with them, asking after shrines. Will you help us?",
+  "offer": "Goblins have grown bold since the lights appeared over the hills. And a stranger came with them, asking after shrines. Will you help us? Eat the bread in your pack if they hurt you.",
   "accept": "I'll help Greenriver.",
   "stages": [
    {
