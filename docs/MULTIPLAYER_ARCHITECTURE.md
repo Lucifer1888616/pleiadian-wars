@@ -6,7 +6,7 @@ commands and draw snapshots.
 
 - Transport: ENet over UDP with DTLS. The certificate is self-signed and not
   verified by clients.
-- Protocol version 20. Snapshots are zstd-compressed, one per player per tick,
+- Protocol version 21. Snapshots are zstd-compressed, one per player per tick,
   and hold only what is within `Sim.VIEW` (32) tiles of that player, and at most
   the `Sim.CROWD` (60) nearest other players.
 - Creatures farther than `Sim.AWAKE` (40) tiles from every player do not move.
@@ -38,3 +38,15 @@ same mods.
 
 Guilds, friends list, private messages, auction house, group quests and co-op
 dungeons, faction warfare.
+
+## Private messages and friends
+
+Private messages are delivered only to their recipient and are not written to
+the server log (ordinary chat is). Anyone who adds a name can see whether that
+player is online.
+
+A command larger than 2 KB, or 300 beyond the per-tick budget in one tick, ends
+the connection. Packets are decoded before they can be measured, so a very large
+one still costs memory once; there is no defence yet against many addresses
+doing this at once.
+

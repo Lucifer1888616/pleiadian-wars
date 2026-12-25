@@ -238,8 +238,49 @@ func command(id: int, c: Dictionary) -> void:
 				p.chat_cooldown = 2
 				for other in players.values():
 					other.events.append({"t": "chat", "from": p.name, "text": text})
+		"friend":
+			_friend(p, _str(c, "op"), _str(c, "name").strip_edges())
+		"whisper":
+			_whisper(p, _str(c, "to").strip_edges(), _str(c, "text").strip_edges().left(120))
 		"close":
 			_interrupt(p)
+
+func _online(name: String) -> PlayerState:
+	for other in players.values():
+		if other.name.to_lower() == name.to_lower():
+			return other
+	return null
+
+func _friend(p: PlayerState, op: String, name: String) -> void:
+	var at := -1
+	for i in p.friends.size():
+		if p.friends[i].to_lower() == name.to_lower():
+			at = i
+	if op == "remove" and at >= 0:
+		p.message("%s is no longer on your friends list." % p.friends[at])
+		p.friends.remove_at(at)
+		needs_save = true
+	elif op == "add" and at < 0:
+		if name.length() < 2 or name.length() > 12 or name.to_lower() == p.name.to_lower():
+			p.message("That is not a name you can add.")
+		elif p.friends.size() >= PlayerState.MAX_FRIENDS:
+			p.message("Your friends list is full.")
+		else:
+			p.friends.append(name)
+			needs_save = true
+			p.message("%s is now on your friends list." % name)
+
+## A message only its two ends see.
+func _whisper(p: PlayerState, to: String, text: String) -> void:
+	if text == "" or p.chat_cooldown > 0:
+		return
+	p.chat_cooldown = 2
+	var other := _online(to)
+	if other == null or other == p:
+		p.message("%s is not here to hear you." % to.left(12))
+		return
+	other.events.append({"t": "whisper", "from": p.name, "text": text})
+	p.events.append({"t": "whispered", "to": other.name, "text": text})
 
 ## Species, appearance and (offline only) name, chosen once.
 func _create(p: PlayerState, c: Dictionary) -> void:
@@ -1605,7 +1646,7 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 		"run": p.run, "energy": p.energy, "active": p.active, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
 		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
-		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
+		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
 	s.events = p.events.duplicate()
 	return s
 

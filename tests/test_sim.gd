@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1175,3 +1175,28 @@ func _crowds() -> void:
 		var shared := sim.snapshot(i, views)
 		check(alone.players.size() == Sim.CROWD + 1 and alone.players[0].id == i, "a crowd is trimmed, never the player")
 		check(shared.players == alone.players and shared.npcs == alone.npcs, "sharing views changes nothing")
+
+func _friends() -> void:
+	var sim := Sim.new(43)
+	var a := sim.add_player(1, "Anna")
+	var b := sim.add_player(2, "Ben")
+	sim.command(1, {"t": "friend", "op": "add", "name": "ben"})
+	sim.command(1, {"t": "friend", "op": "add", "name": "BEN"})
+	sim.command(1, {"t": "friend", "op": "add", "name": "Anna"})
+	sim.command(1, {"t": "friend", "op": "add", "name": "x"})
+	check(a.friends == ["ben"], "one friend, not twice, not oneself")
+	check(sim.snapshot(1).you.friends == [{"name": "ben", "online": true}], "here")
+	sim.command(1, {"t": "whisper", "to": "Ben", "text": "hello"})
+	check(b.events.any(func(e): return e.t == "whisper" and e.from == "Anna") and a.events.any(func(e): return e.t == "whispered"), "private both ways")
+	var third := sim.add_player(3, "Cal")
+	check(not third.events.any(func(e): return e.t == "whisper"), "nobody else hears")
+	var saved := sim.remove_player(1)
+	check(Sim.new(1).add_player(9, "Anna", saved).friends == ["ben"], "friends are saved")
+	var older := saved.duplicate(true)
+	older.version = 3
+	older.erase("friends")
+	var moved := Sim.new(1).add_player(9, "Anna", older)
+	check(moved.map_id == a.map_id and moved.pos == a.pos and moved.xp == a.xp and moved.friends == [], "a version 3 save keeps its place")
+	check(Hud.parse_chat("/w Big Ben, see you, soon", "") == {"t": "whisper", "to": "Big Ben", "text": "see you, soon"}, "names with spaces")
+	check(Hud.parse_chat("/r yes", "Ben").to == "Ben" and Hud.parse_chat("/r yes", "").has("help"), "reply")
+	check(Hud.parse_chat("/friend Ben", "").op == "add" and Hud.parse_chat("/dance", "").has("help") and Hud.parse_chat("hi", "").t == "chat", "other lines")

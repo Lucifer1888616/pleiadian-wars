@@ -65,9 +65,9 @@ func junk(depth: int = 0) -> Variant:
 		_: return {"t": junk(depth + 1), "x": junk(depth + 1)}
 
 const VERBS := ["walk", "interact", "run", "stance", "retaliate", "look", "ability", "create", "item", "drop_all",
-	"swap", "unequip", "dialogue", "bank", "shop", "craft", "trade", "chat", "close"]
+	"swap", "unequip", "dialogue", "bank", "shop", "craft", "trade", "chat", "friend", "whisper", "close"]
 const FIELDS := ["x", "y", "kind", "id", "action", "on", "style", "part", "index", "species", "name", "slot", "a", "b",
-	"choice", "op", "item", "qty", "stage", "text", "hair", "skin", "tunic"]
+	"choice", "op", "item", "qty", "stage", "text", "to", "hair", "skin", "tunic"]
 
 func nonsense() -> Dictionary:
 	var c := {"t": pick(VERBS) if rng.randf() < 0.9 else junk()}

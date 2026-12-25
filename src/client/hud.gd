@@ -51,6 +51,8 @@ var _ui_stamp := ""
 var _hits: Array = []
 var _says: Array = []
 var ignored := {}  # lower-case names whose chat is hidden, this session only
+var online := false  # playing on a server
+var _reply_to := ""  # who last wrote privately
 var _drops: Array = []  # floating experience gains
 var _banner := {"text": "", "life": 0.0}
 
@@ -196,8 +198,11 @@ func _ready() -> void:
 	_chat.placeholder_text = "Press Enter to chat"
 	_chat.max_length = 120
 	_chat.text_submitted.connect(func(text):
-		if text.strip_edges() != "":
-			command.emit({"t": "chat", "text": text})
+		var cmd := parse_chat(text, _reply_to)
+		if cmd.has("help"):
+			log_line(cmd.help)
+		elif not cmd.is_empty():
+			command.emit(cmd)
 		_chat.clear()
 		_chat.release_focus())
 	chat_col.add_child(_chat)
@@ -230,6 +235,36 @@ func _ready() -> void:
 	_menu.add_theme_color_override("font_separator_color", Color("#c8b888"))
 	_menu.id_pressed.connect(func(i): _menu_actions[i].call())
 	add_child(_menu)
+
+const CHAT_HELP := "/w Name, message   /r reply   /friend Name   /unfriend Name"
+
+## What a typed line asks for: a command, {"help": text}, or nothing.
+static func parse_chat(text: String, reply_to: String) -> Dictionary:
+	var line := text.strip_edges()
+	if line == "":
+		return {}
+	if not line.begins_with("/"):
+		return {"t": "chat", "text": line}
+	var word := line.get_slice(" ", 0).to_lower()
+	var rest := line.substr(word.length()).strip_edges()
+	match word:
+		"/w":
+			var comma := rest.find(",")
+			if comma > 0 and rest.substr(comma + 1).strip_edges() != "":
+				return {"t": "whisper", "to": rest.left(comma).strip_edges(), "text": rest.substr(comma + 1).strip_edges()}
+		"/r":
+			if reply_to != "" and rest != "":
+				return {"t": "whisper", "to": reply_to, "text": rest}
+		"/friend", "/unfriend":
+			if rest != "":
+				return {"t": "friend", "op": "add" if word == "/friend" else "remove", "name": rest}
+	return {"help": CHAT_HELP}
+
+## Puts the start of a private message in the chat box.
+func start_message(who: String) -> void:
+	_chat.text = "/w %s, " % who
+	_chat.grab_focus()
+	_chat.caret_column = _chat.text.length()
 
 func typing() -> bool:
 	return _chat.has_focus()
@@ -532,6 +567,13 @@ func apply(s: Dictionary) -> void:
 					continue
 				log_line("%s: %s" % [event.from, event.text], Color("#0f4a8a"))
 				_says.append({"name": event.from, "text": event.text, "life": 4.0})
+			"whisper":
+				if ignored.has(event.from.to_lower()):
+					continue
+				_reply_to = event.from
+				log_line("From %s: %s" % [event.from, event.text], Color("#8a2a7a"))
+			"whispered":
+				log_line("To %s: %s" % [event.to, event.text], Color("#8a2a7a"))
 			"xp":
 				_add_drop(event.skill, event.amount)
 			"level":
@@ -633,7 +675,7 @@ func _refresh_tab() -> void:
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
 		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks, tracked, _show_done], "combat": [you.stance, you.retaliate], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
-		"sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on]}[tab]
+		"sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, online, you.friends]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
 		return
@@ -719,6 +761,16 @@ func _refresh_tab() -> void:
 				if waiting != "":
 					_tab_box.add_child(_label(waiting, GOLD, 200))
 		"sound":
+			if online:
+				_tab_box.add_child(_label("Friends", GOLD))
+				for friend in you.friends:
+					var who: String = friend.name
+					var b := _button("%s  %s" % [who, "(here)" if friend.online else "(away)"], func(): start_message(who))
+					b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+					b.add_theme_color_override("font_color", Color("#5ee06a") if friend.online else Color("#a89c80"))
+					_tab_box.add_child(b)
+				_tab_box.add_child(_label(CHAT_HELP, Color("#d8ccae"), 200))
+				_tab_box.add_child(_label("Settings", GOLD))
 			_tab_box.add_child(_button("Music: %s" % ("on" if audio.music_on else "off"), func(): audio.toggle_music()))
 			_tab_box.add_child(_button("Sounds: %s" % ("on" if audio.sound_on else "off"), func(): audio.toggle_sound()))
 			_tab_box.add_child(_button("Volume: %s" % audio.VOLUMES[audio.volume], func(): audio.cycle_volume()))

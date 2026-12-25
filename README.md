@@ -28,6 +28,8 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Boot orb | Run on or off |
 | Shift-click an item | Drop it |
 | Enter / Escape | Chat / close a window |
+| `/w Name, message`, `/r` | Private message and reply (online) |
+| `/friend Name` | Add to your friends list, shown under Settings |
 
 Choose a species, then talk to **Elder Maren** just north-west of where you
 start. The **Quests** tab keeps your journal; click a skill to see what it

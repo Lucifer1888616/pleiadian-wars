@@ -59,6 +59,7 @@ func _build_game() -> void:
 	add_child(camera)
 	camera.current = true
 	hud = Hud.new()
+	hud.online = not _offline
 	hud.view = view
 	hud.camera = camera
 	hud.audio = audio
@@ -221,6 +222,10 @@ func _pick(mouse: Vector2) -> Array:
 			var trade: Callable = send.call({"t": "interact", "kind": "player", "id": id})
 			var who: String = m.data.name
 			var key_name := who.to_lower()
+			if id != hud.snapshot.you.id:
+				var known: bool = hud.snapshot.you.friends.any(func(f): return f.name.to_lower() == key_name)
+				extra.append(["Message %s" % who, func(): hud.start_message(who)])
+				extra.append(["%s friend %s" % ["Remove" if known else "Add", who], send.call({"t": "friend", "op": "remove" if known else "add", "name": who})])
 			extra.append(["%s %s" % ["Stop ignoring" if hud.ignored.has(key_name) else "Ignore", who], func():
 				if hud.ignored.erase(key_name):
 					hud.log_line("You will see %s's messages again." % who)

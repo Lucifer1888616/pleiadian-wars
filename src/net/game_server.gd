@@ -6,6 +6,8 @@ const LOGIN_TIMEOUT := 10.0
 const COMMANDS_PER_TICK := 12
 const HASH_ROUNDS := 20000
 const LOGINS_PER_MINUTE := 10  # per address; each one costs a password hash
+const MAX_COMMAND_BYTES := 2048  # real commands are far smaller
+const FLOOD := 300  # commands beyond the budget in one tick before we hang up
 
 var net: Net
 var sim := Sim.new()
@@ -131,10 +133,11 @@ func login(id: int, protocol: Variant, player_name: Variant, password: Variant) 
 	var save: Dictionary = account.save
 	if not save.is_empty() and int(save.get("version", 1)) < PlayerState.SAVE_VERSION:
 		# Keep the old character file before converting it.
-		Store.write(_account_path(key) + ".v1", account)
+		Store.write(_account_path(key) + ".v%d" % int(save.get("version", 1)), account)
 	sim.add_player(id, account.name, save)
 	net.s_login.rpc_id(id, true, "")
 	_send_snapshot(id)
+	sim.players[id].events.clear()  # sent; not to be sent again with the next tick
 	print("login: %s from %s (%d online)" % [account.name, link.get_remote_address(), sim.players.size()])
 
 func _refuse(id: int, why: String) -> void:
@@ -144,13 +147,26 @@ func _refuse(id: int, why: String) -> void:
 			multiplayer.multiplayer_peer.disconnect_peer(id))
 
 func command(id: int, cmd: Variant) -> void:
-	if not sim.players.has(id) or not cmd is Dictionary or sessions[id].budget <= 0:
+	if not sim.players.has(id) or not cmd is Dictionary:
+		return
+	if sessions[id].budget <= 0:
+		sessions[id].flood = sessions[id].get("flood", 0) + 1
+		if sessions[id].flood == FLOOD:
+			_drop_peer(id, "flooding")
+		return
+	if var_to_bytes(cmd).size() > MAX_COMMAND_BYTES:
+		_drop_peer(id, "an oversized command")
 		return
 	sessions[id].budget -= 1
 	var kind = cmd.get("t")
 	if kind is String and kind == "chat" and cmd.get("text") is String:
 		print("chat %s: %s" % [sessions[id].name, cmd.text.left(120).strip_escapes()])
 	sim.command(id, cmd)
+
+## Hangs up on a client that no honest build could be.
+func _drop_peer(id: int, why: String) -> void:
+	print("dropped %s for %s" % [sessions[id].name, why])
+	multiplayer.multiplayer_peer.disconnect_peer(id)
 
 func _process(delta: float) -> void:
 	for id in sessions.keys():
@@ -167,6 +183,7 @@ func _process(delta: float) -> void:
 		for id in sim.players:
 			_send_snapshot(id, views)
 			sessions[id].budget = COMMANDS_PER_TICK
+			sessions[id].flood = 0
 		sim.clear_events()
 		if sim.needs_save or sim.tick_count % 50 == 0:
 			save_all()

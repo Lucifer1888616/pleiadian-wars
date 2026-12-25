@@ -11,7 +11,7 @@
 | 5 Equipment, combat, gathering, crafting, devotion | Working; content above the early tiers is thin |
 | 6 Opening story and factions | Acts I to VIII, 12 of 13 factions (the thirteenth is the enemy) |
 | 7 Marches, Pale Wilderness, Saturnian Depths | All regions in the brief built, plus an anchorage and a temple |
-| 8 Multiplayer and security | Core works; social features not started |
+| 8 Multiplayer and security | Core works; friends and private messages; no guilds |
 | 9 Endgame, bosses, dimensional travel | 13 bosses, four of them optional, plus a siege captain |
 | 10 Optimise and polish | Ongoing |
 
@@ -36,7 +36,7 @@ and load.
   dimensional parasites.
 - Festivals, hymns, pilgrimages, offerings, religious debates.
 - Silver and gold currency, auction house, caravans, houses, estates, guild halls.
-- Spellbook, friends list, guild window, settings window.
+- Spellbook, guild window, settings window.
 - Resonance, sorcery and discernment content beyond one source each.
 
 ## Items you cannot yet obtain

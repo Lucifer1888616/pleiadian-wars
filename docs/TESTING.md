@@ -39,8 +39,9 @@ while every item is counted. The arguments are a seed and a number of ticks.
 commands) found no fault, and about 1,900 completed trades made or lost
 nothing.
 
-It drives the rules directly, not the network, so it says nothing about
-malformed packets.
+It drives the rules directly. The network is attacked separately, at the end of
+`tests/net_bots.gd`: junk logins and commands, 3,000 random datagrams, an
+oversized command and a flood, after which the server must still serve.
 
 ## Load
 

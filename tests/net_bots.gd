@@ -17,7 +17,8 @@ func check(ok: bool, what: String) -> void:
 	if not ok:
 		failures += 1
 
-func make(tag: String, player_name: String, password: String) -> Bot:
+## `silent` connects without ever logging in.
+func make(tag: String, player_name: String, password: String, silent: bool = false) -> Bot:
 	var bot := Bot.new()
 	bot.branch = Node.new()
 	bot.branch.name = tag
@@ -37,6 +38,8 @@ func make(tag: String, player_name: String, password: String) -> Bot:
 		bot.seen.append_array(s.events))
 	bot.session.failed.connect(func(why): bot.failed = why)
 	bot.session.start("127.0.0.1", port, player_name, password)
+	if silent:
+		bot.session.multiplayer.connected_to_server.disconnect(bot.session._on_connected)
 	return bot
 
 func drop(bot: Bot) -> void:
@@ -71,11 +74,19 @@ func _init() -> void:
 func _run() -> void:
 	var a := make("A", "Alpha", "secret-a")
 	check(await wait(func(): return not a.last.is_empty()), "first client logs in")
+	await wait(func(): return false, 1.5)
+	check(a.seen.filter(func(e): return e.t == "msg" and e.text.begins_with("Welcome to The")).size() == 1, "welcomed once")
 	var b := make("B", "Bravo", "secret-b")
 	check(await wait(func(): return not b.last.is_empty() and a.last.players.size() == 2), "both see each other")
 
 	a.session.send({"t": "chat", "text": "hello from Alpha"})
 	check(await wait(func(): return b.seen.any(func(e): return e.t == "chat" and e.text == "hello from Alpha")), "chat arrives")
+
+	a.session.send({"t": "friend", "op": "add", "name": "bravo"})
+	check(await wait(func(): return a.last.you.friends.size() == 1 and a.last.you.friends[0].online), "a friend shows as here")
+	await wait(func(): return false, 1.5)  # past the chat cooldown
+	a.session.send({"t": "whisper", "to": "Bravo", "text": "just us"})
+	check(await wait(func(): return b.seen.any(func(e): return e.t == "whisper" and e.text == "just us" and e.from == "Alpha")), "a private message arrives")
 
 	var thief := make("C", "Alpha", "guess")
 	check(await wait(func(): return thief.failed != ""), "second login to a live character refused: " + thief.failed)
@@ -100,6 +111,7 @@ func _run() -> void:
 
 	drop(b)
 	check(await wait(func(): return a.last.players.size() == 1), "logout removes the player")
+	check(await wait(func(): return not a.last.you.friends[0].online), "a friend who leaves shows as away")
 	var bad := make("D", "Bravo", "wrong-password")
 	check(await wait(func(): return bad.failed != ""), "wrong password refused: " + bad.failed)
 	drop(bad)
@@ -108,5 +120,56 @@ func _run() -> void:
 	check(not again.last.is_empty() and total(again, "copper_coin") == 175, "character was saved on the server")
 	drop(again)
 	drop(a)
+	await _attack()
 	print("network failures: %d" % failures)
 	quit(1 if failures else 0)
+
+## A hostile client: nonsense before and after logging in, raw datagrams, floods.
+## Afterwards the server must still be serving.
+func _attack() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var junk: Array = [null, 7, -9223372036854775807, NAN, "", "A".repeat(5000), [], [[1, [2]]], {}, {"t": null},
+		{"t": "walk", "x": "far"}, {"t": []}, Vector2i(3, 4), true, PackedByteArray([1, 2, 3])]
+	# Speaking before being asked who you are.
+	for i in 6:
+		var raw := make("R%d" % i, "Raider", "raider-pass", true)
+		check(await wait(func(): return raw.session.multiplayer.multiplayer_peer.get_connection_status() == MultiplayerPeer.CONNECTION_CONNECTED), "raider %d connects" % i)
+		for value in junk:
+			raw.net.c_login.rpc_id(1, value, value, value)
+			raw.net.c_cmd.rpc_id(1, value)
+		await wait(func(): return raw.failed != "", 2.0)
+		check(raw.last.is_empty(), "nonsense lets nobody in")
+		drop(raw)
+	# Datagrams that are not the protocol at all.
+	var udp := PacketPeerUDP.new()
+	udp.connect_to_host("127.0.0.1", port)
+	for i in 3000:
+		var bytes := PackedByteArray()
+		bytes.resize(rng.randi_range(1, 600))
+		for k in bytes.size():
+			bytes[k] = rng.randi() % 256
+		udp.put_packet(bytes)
+	udp.close()
+	# A real account that then misbehaves.
+	var rogue := make("X", "Rogue", "secret-x")
+	check(await wait(func(): return not rogue.last.is_empty()), "a client logs in after the junk")
+	for value in junk:
+		if value != null and not (value is String and value.length() > 2000):
+			rogue.net.c_cmd.rpc_id(1, value)
+	await wait(func(): return false, 1.5)
+	check(rogue.failed == "", "odd but small commands are only ignored")
+	rogue.net.c_cmd.rpc_id(1, {"t": "chat", "text": "A".repeat(200000)})
+	check(await wait(func(): return rogue.failed != ""), "an oversized command ends the connection")
+	drop(rogue)
+	var spam := make("Y", "Spammer", "secret-y")
+	check(await wait(func(): return not spam.last.is_empty()), "another logs in")
+	for i in 2000:
+		spam.net.c_cmd.rpc_id(1, {"t": "close"})
+	check(await wait(func(): return spam.failed != ""), "a flood ends the connection")
+	drop(spam)
+	var honest := make("Z", "Honest", "secret-z")
+	check(await wait(func(): return not honest.last.is_empty()), "the server still serves")
+	honest.session.send({"t": "chat", "text": "still here"})
+	check(await wait(func(): return honest.seen.any(func(e): return e.t == "chat" and e.text == "still here")), "and still answers")
+	drop(honest)

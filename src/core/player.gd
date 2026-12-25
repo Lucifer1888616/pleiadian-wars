@@ -4,7 +4,7 @@ extends RefCounted
 
 const INV_SIZE := 28
 const EQUIP_SLOTS := ["head", "neck", "cape", "body", "weapon", "shield", "legs", "hands", "feet", "ring"]
-const SAVE_VERSION := 3
+const SAVE_VERSION := 4
 const SPECIES := {
 	"human": "Amentharan Human", "pleiadian": "Pleiadian", "amphibinoid": "Amphibinoid Reptilian",
 	"mantid": "Mantid", "machine": "Awakened Machine", "emerald_kin": "Emerald Kin",
@@ -29,6 +29,8 @@ var name: String
 var map_id := "world"
 var region := ""  # where they were last tick; not saved
 var venom := 0  # ticks of poison left; not saved
+var friends: Array = []  # names, as typed
+const MAX_FRIENDS := 50
 var pos := Vector2i(134, 108)
 var species := "human"
 var created := false
@@ -169,7 +171,7 @@ func to_save() -> Dictionary:
 	return {"version": SAVE_VERSION, "map": map_id, "x": pos.x, "y": pos.y, "xp": xp.duplicate(), "hp": hp,
 		"devotion": devotion, "run": run, "energy": energy, "inv": inv.duplicate(true), "species": species,
 		"created": created, "faction": faction.duplicate(), "lore": lore.duplicate(), "marks": marks.duplicate(), "equip": equip.duplicate(), "look": look.duplicate(),
-		"stance": stance, "retaliate": retaliate, "bank": bank.duplicate(), "quests": quests.duplicate(true)}
+		"stance": stance, "retaliate": retaliate, "bank": bank.duplicate(), "quests": quests.duplicate(true), "friends": friends.duplicate()}
 
 ## Turns a version 1 (science-fiction) save into this one: experience carries
 ## over to the matching skills; items and quests of that world do not exist here.
@@ -200,6 +202,11 @@ static func migrate(d: Dictionary) -> Dictionary:
 		return d
 	if version == 2:
 		return _onto_the_continent(d)
+	if version == 3:
+		# Version 4 added the friends list, which starts empty.
+		var same := d.duplicate(true)
+		same.version = SAVE_VERSION
+		return same
 	var out := d.duplicate(true)
 	var moved := {}
 	var old := as_dict(d.get("xp"))
@@ -265,6 +272,11 @@ func load_save(saved_game: Dictionary) -> void:
 	var chosen := as_str(d.get("stance"), "accurate")
 	stance = chosen if chosen in STANCES else "accurate"
 	retaliate = as_flag(d.get("retaliate"), true)
+	friends = []
+	for entry in as_list(d.get("friends")):
+		var friend := as_str(entry)
+		if friend.length() >= 2 and friend.length() <= 12 and friends.size() < MAX_FRIENDS:
+			friends.append(friend)
 	faction = {}
 	var standing := as_dict(d.get("faction"))
 	for f in standing:

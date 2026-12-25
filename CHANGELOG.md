@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.20: Friends
+
+- A friends list that shows who is online, and private messages: right-click a
+  player, or type `/w Name, message`, `/r`, `/friend` and `/unfriend`.
+- The server hangs up on oversized commands and floods. The tests now attack a
+  running server.
+- Fixed: online, a new arrival's first messages were shown twice.
+- Protocol 21, save version 4.
+
 ## 0.19: Sturdier
 
 - A damaged save now loses only its damaged parts; before, loading could stop
