@@ -6526,6 +6526,38 @@
   "campaign": "main",
   "optional": true
  },
+ "cask_catch": {
+  "name": "Ask Me About Boats",
+  "giver": "old_cask",
+  "requires": "",
+  "offer": "A boat that only goes from here to there is a cart that leaks. Take mine out past the shelf and bring me what a boat is for.",
+  "accept": "I'll go fishing.",
+  "stages": [
+   {
+    "journal": "Bring Old Cask 6 raw mackerel.",
+    "bring": {
+     "raw_mackerel": 6
+    },
+    "to": "old_cask",
+    "working": "Shoals off the west coast. Fishing 10, and a net. Cast from the boat.",
+    "done": "Fat ones. Now you know why I never settled ashore.",
+    "reply": "I see it."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "fishing": 2500,
+    "sailing": 2000
+   },
+   "items": {
+    "cooked_tuna": 6,
+    "copper_coin": 300
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
  "first_voyage": {
   "name": "The First Voyage",
   "giver": "harbour_anu",

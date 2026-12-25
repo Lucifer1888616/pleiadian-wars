@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.34: Something out there
 
+- Deep-sea fishing from your boat: mackerel (fishing 10), tuna (40) and moonray
+  (65), which cook into better food. Shipwrecks to salvage (archaeology 15).
+- A quest from Old Cask on the Isle of Tides. Protocol 32.
 - Fixed: dying in a boat woke you on land still aboard, unable to move.
 - Fixed: things dropped or lost at sea lay on the water where nobody could
   reach them. You can no longer drop from a boat, and what you lose by dying at

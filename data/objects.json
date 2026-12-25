@@ -1801,5 +1801,70 @@
   "kind": "station",
   "task": true,
   "done": "You line the notch up with the horizon and mark where the sun sits."
+ },
+ "mackerel_shoal": {
+  "name": "Mackerel shoal",
+  "model": "shoal",
+  "color": "#5a8aa8",
+  "skill": "fishing",
+  "level": 10,
+  "xp": 50,
+  "gives": "raw_mackerel",
+  "action": "Net",
+  "respawn": 0,
+  "chance": 0.45,
+  "tool": "fishing_net",
+  "kind": "resource",
+  "afloat": true
+ },
+ "tuna_shoal": {
+  "name": "Tuna shoal",
+  "model": "shoal",
+  "color": "#3a5a88",
+  "skill": "fishing",
+  "level": 40,
+  "xp": 140,
+  "gives": "raw_tuna",
+  "action": "Net",
+  "respawn": 0,
+  "chance": 0.32,
+  "tool": "fishing_net",
+  "kind": "resource",
+  "afloat": true
+ },
+ "moonray_shoal": {
+  "name": "Moonray shoal",
+  "model": "shoal",
+  "color": "#a8a0e8",
+  "skill": "fishing",
+  "level": 65,
+  "xp": 215,
+  "gives": "raw_moonray",
+  "action": "Net",
+  "respawn": 0,
+  "chance": 0.32,
+  "tool": "fishing_net",
+  "kind": "resource",
+  "afloat": true
+ },
+ "shipwreck": {
+  "name": "Shipwreck",
+  "model": "wreck",
+  "color": "#6a4a30",
+  "skill": "archaeology",
+  "level": 15,
+  "xp": 70,
+  "gives": "oak_log",
+  "action": "Salvage",
+  "respawn": 40,
+  "chance": 0.4,
+  "tool": "",
+  "kind": "resource",
+  "afloat": true,
+  "amount": [
+   1,
+   3
+  ],
+  "bonus": "copper_coin"
  }
 }

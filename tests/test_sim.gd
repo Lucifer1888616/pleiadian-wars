@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -209,6 +209,8 @@ func _maps() -> void:
 		for e in map.def.npcs:
 			targets.append([e[0], Vector2i(int(e[1]), int(e[2]))])
 		for t in targets:
+			if DB.table("objects").get(t[0], {}).get("afloat", false):
+				continue  # reached by boat: tested with the sailing
 			check(GameMap.DIRS.slice(0, 4).any(func(d): return seen.has(t[1] + d)), "%s: %s at %s reachable" % [id, t[0], t[1]])
 		for region in map.def.get("areas", {}):
 			check(seen.has(sim.region_spawn(region)), "can walk to " + region)
@@ -1685,3 +1687,46 @@ func _at_sea() -> void:
 	var from := p.pos
 	run(sim, 6)
 	check(p.pos != from, "and can walk again")
+
+func _fishing_at_sea() -> void:
+	var sim := Sim.new(103)
+	var p := sim.add_player(1, "Fisher")
+	set_level(p, ["fishing", "archaeology", "cooking"], 90)
+	var map: GameMap = sim.maps.world
+	var mooring: Dictionary = map.objects.filter(func(o): return o.type == "mooring")[0]
+	var berth := mooring.pos as Vector2i
+	for d in GameMap.DIRS:
+		if map.sailable(mooring.pos + d):
+			berth = mooring.pos + d
+	var count := 0
+	for o in map.objects:
+		if not DB.table("objects")[o.type].get("afloat", false):
+			continue
+		count += 1
+		var path := map.find_path(berth, func(t): return Sim._adjacent(t, o.pos), o.pos, true)
+		check(map.water.has(o.pos) and not map.sailable(o.pos) and not path.is_empty() and Sim._adjacent(path.back(), o.pos), "a boat can reach the %s at %s" % [o.type, o.pos])
+	check(count >= 15, "there is something out there")
+	var work := func(type: String, gives: String, aboard: bool) -> int:
+		var o: Dictionary = map.objects.filter(func(x): return x.type == type)[0]
+		p.inv.fill(null)
+		p.add_item("fishing_net", 1)
+		p.aboard = aboard
+		p.pos = berth
+		if aboard:
+			p.pos = map.find_path(berth, func(t): return Sim._adjacent(t, o.pos), o.pos, true).back()
+		sim.command(1, {"t": "interact", "kind": "object", "id": o.id})
+		run(sim, 60)
+		return p.count(gives)
+	for pair in [["mackerel_shoal", "raw_mackerel"], ["tuna_shoal", "raw_tuna"], ["moonray_shoal", "raw_moonray"], ["shipwreck", "oak_log"]]:
+		check(work.call(pair[0], pair[1], false) == 0, "%s cannot be worked from the land" % pair[0])
+		check(work.call(pair[0], pair[1], true) > 0, "%s is worked from a boat" % pair[0])
+	p.aboard = false
+	for n in sim.npcs.values():
+		if n.type == "old_cask":
+			p.map_id = n.map
+			p.pos = beside(map, n.pos)
+	p.inv.fill(null)
+	sim.command(1, {"t": "close"})
+	talk(sim, p, "old_cask", ["About: Ask Me About Boats", "I'll go fishing."])
+	finish(sim, p, "cask_catch")
+	check(p.quests.cask_catch.done, "Old Cask is fed")

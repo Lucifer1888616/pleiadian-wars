@@ -1065,6 +1065,13 @@
 - Step 2: Show Hode at Highcrown what a good bar looks like.
 - Reward: Smithing 6000 xp; Crafting 3000 xp; Steel platebody x1
 
+## Ask Me About Boats
+
+- Given by: Old Cask
+- After: nothing
+- Step 1: Bring Old Cask 6 raw mackerel.
+- Reward: Fishing 2500 xp; Sailing 2000 xp; Cooked tuna x6; Copper coin x300
+
 ## The First Voyage
 
 - Given by: Anu, harbourmaster

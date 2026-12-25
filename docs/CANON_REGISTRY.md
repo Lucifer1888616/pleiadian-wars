@@ -98,6 +98,8 @@ Added with the new lands' quests (all new, awaiting the author's review): Nim,
 Moll, Corbin, Dame Aveline and Ostrec, their thirteen quests, the Lord Under
 Eastwold, Red Hark and the Brood Mother.
 
+Added with sea fishing (new): the moonray, and Old Cask's quest.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

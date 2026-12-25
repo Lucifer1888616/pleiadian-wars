@@ -485,7 +485,7 @@ func _weapon(p: PlayerState) -> Dictionary:
 
 func _act(p: PlayerState) -> void:
 	var a := p.action
-	if p.aboard and a.kind != "tile" and not (a.kind == "object" and maps[p.map_id].objects[a.id].type == "mooring"):
+	if p.aboard and a.kind != "tile" and not (a.kind == "object" and _from_boat(maps[p.map_id].objects[a.id].type)):
 		p.message("Not from a boat. Put in at a mooring first.")
 		p.action = {}
 		return
@@ -1055,6 +1055,10 @@ func _sees(p: PlayerState, g: Dictionary) -> bool:
 
 func _use_object(p: PlayerState, obj: Dictionary) -> void:
 	var def: Dictionary = DB.table("objects")[obj.type]
+	if def.get("afloat", false) and not p.aboard:
+		p.message("That is out on the water. You need to be in your boat.")
+		p.action = {}
+		return
 	if not _approach(p, obj.pos, 1):
 		return
 	if def.kind == "mooring":
@@ -1161,6 +1165,11 @@ func _choose_faith(p: PlayerState, id: String) -> void:
 	var before := p.faith
 	p.faith = here
 	p.message("You take up the way of %s.%s" % [faiths[here].name, "" if before == "" else " You leave %s as a friend." % faiths[before].name])
+
+## What can be worked without going ashore.
+static func _from_boat(type: String) -> bool:
+	var def: Dictionary = DB.table("objects")[type]
+	return def.kind == "mooring" or def.get("afloat", false)
 
 ## Somewhere to stand beside the mooring nearest a boat.
 func _ashore(p: PlayerState) -> Vector2i:

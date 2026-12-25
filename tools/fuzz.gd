@@ -75,6 +75,8 @@ const FIELDS := ["x", "y", "kind", "id", "action", "on", "style", "part", "index
 func launch(p: PlayerState) -> void:
 	var moorings: Array = sim.maps.world.objects.filter(func(o): return o.type == "mooring")
 	var at: Vector2i = pick(moorings).pos
+	if rng.randf() < 0.5:
+		at = pick(sim.maps.world.objects.filter(func(o): return DB.table("objects")[o.type].get("afloat", false))).pos
 	for d in GameMap.DIRS:
 		if sim.maps.world.sailable(at + d):
 			p.map_id = "world"
@@ -114,9 +116,9 @@ func sensible(id: int) -> Dictionary:
 	if p.ui.type == "faith" and rng.randf() < 0.7:
 		return {"t": "faith", "id": pick(DB.table("faiths").keys() + [""])}
 	if p.aboard and rng.randf() < 0.5:
-		var moorings: Array = map.objects.filter(func(o): return o.type == "mooring" and Sim._distance(o.pos, p.pos) < 30)
+		var moorings: Array = map.objects.filter(func(o): return (o.type == "mooring" or DB.table("objects")[o.type].get("afloat", false)) and Sim._distance(o.pos, p.pos) < 30)
 		var m: Variant = pick(moorings)
-		if m and rng.randf() < 0.3:
+		if m and rng.randf() < 0.4:
 			return {"t": "interact", "kind": "object", "id": m.id}
 		return {"t": "walk", "x": p.pos.x + rng.randi_range(-12, 12), "y": p.pos.y + rng.randi_range(-12, 12)}
 	match rng.randi() % 10:
@@ -152,7 +154,6 @@ func shuffle_about(id: int) -> void:
 	var p: PlayerState = sim.players[id]
 	if sim.trades.has(id):
 		return
-	p.aboard = false
 	if rng.randf() < 0.5:
 		# Beside another player, so they can trade and fight.
 		var other: PlayerState = sim.players[pick(sim.players.keys())]
@@ -167,6 +168,7 @@ func shuffle_about(id: int) -> void:
 		var target: Vector2i = pick(map.objects.map(func(o): return o.pos) + map.def.npcs.map(func(e): return Vector2i(int(e[1]), int(e[2]))))
 		for d in GameMap.DIRS:
 			if map.walkable(target + d):
+				p.aboard = false
 				p.map_id = map_id
 				p.pos = target + d
 				break

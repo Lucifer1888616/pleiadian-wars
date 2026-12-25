@@ -2715,6 +2715,42 @@
    "output": "cooked_sturgeon",
    "qty": 1,
    "burn": true
+  },
+  {
+   "name": "Cooked mackerel",
+   "skill": "cooking",
+   "level": 10,
+   "xp": 70,
+   "inputs": {
+    "raw_mackerel": 1
+   },
+   "output": "cooked_mackerel",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Cooked tuna",
+   "skill": "cooking",
+   "level": 40,
+   "xp": 160,
+   "inputs": {
+    "raw_tuna": 1
+   },
+   "output": "cooked_tuna",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Cooked moonray",
+   "skill": "cooking",
+   "level": 65,
+   "xp": 235,
+   "inputs": {
+    "raw_moonray": 1
+   },
+   "output": "cooked_moonray",
+   "qty": 1,
+   "burn": true
   }
  ],
  "workbench": [

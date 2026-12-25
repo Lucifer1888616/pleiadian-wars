@@ -1931,6 +1931,27 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 				b.box(Vector3(0, y, 0.06), Vector3(0.8, 0.07, 0.04), Color("#3a3a42"))
 			b.blob(Vector3(0.24, 0.65, 0.09), Vector3(0.05, 0.05, 0.03), Color("#d8b13c"), 6, 0.0)
 			b.emblem(Vector3(0, 1.47, 0.2), 0.11, color)
+		"shoal":
+			# rings on the water and the backs of fish breaking it
+			for i in 3:
+				var a := TAU * i / 3.0 + 0.4
+				var at := Vector3(sin(a) * 0.3, 0.02, cos(a) * 0.3)
+				b.blob(at, Vector3(0.07, 0.05, 0.2), color, 6, 0.0)
+				b.tri(at + Vector3(0, 0.03, -0.08), at + Vector3(0, 0.03, 0.06), at + Vector3(0, 0.2, -0.02), color.lightened(0.2), at + Vector3(0.1, 0, 0))
+				b.tri(at + Vector3(0, 0.03, -0.08), at + Vector3(0, 0.03, 0.06), at + Vector3(0, 0.2, -0.02), color.lightened(0.2), at - Vector3(0.1, 0, 0))
+			for i in 10:
+				var a := TAU * i / 10.0
+				b.blob(Vector3(sin(a) * 0.52, 0.01, cos(a) * 0.52), Vector3(0.05, 0.012, 0.05), Color("#d8f4ff"), 5, 0.0)
+		"wreck":
+			# a broken hull lying over, its mast still standing
+			b.tube([[Vector3(-0.55, -0.05, 0.0), 0.12, 0.08], [Vector3(-0.1, 0.0, 0.05), 0.34, 0.2], [Vector3(0.5, -0.1, 0.1), 0.16, 0.1]], 7, wood.darkened(0.2))
+			for i in 4:
+				var x := -0.34 + i * 0.22
+				b.rod(Vector3(x, 0.05, -0.22), Vector3(x - 0.05, 0.42 - i * 0.05, -0.34), 0.035, 0.02, 4, wood.darkened(0.35))
+			b.rod(Vector3(-0.05, 0.1, 0.05), Vector3(0.22, 1.35, -0.05), 0.05, 0.03, 5, wood)
+			b.rod(Vector3(0.0, 0.95, -0.02), Vector3(0.42, 0.88, -0.03), 0.02, 0.02, 4, wood)
+			b.tri(Vector3(0.04, 0.93, -0.02), Vector3(0.4, 0.87, -0.03), Vector3(0.12, 0.5, -0.01), Color("#c8c0a8"), Vector3(0.2, 0.8, 1.0))
+			b.tri(Vector3(0.04, 0.93, -0.02), Vector3(0.4, 0.87, -0.03), Vector3(0.12, 0.5, -0.01), Color("#c8c0a8"), Vector3(0.2, 0.8, -1.0))
 		"mooring":
 			# two posts, a coil of rope and a lantern
 			for x in [-0.32, 0.32]:

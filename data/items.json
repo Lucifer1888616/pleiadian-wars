@@ -5386,5 +5386,44 @@
   "power": 2,
   "devotion_bonus": 2,
   "req": {}
+ },
+ "raw_mackerel": {
+  "name": "Raw mackerel",
+  "icon": "fish",
+  "color": "#5a8aa8",
+  "value": 12
+ },
+ "cooked_mackerel": {
+  "name": "Cooked mackerel",
+  "icon": "fish",
+  "color": "#d8a060",
+  "value": 24,
+  "heal": 9
+ },
+ "raw_tuna": {
+  "name": "Raw tuna",
+  "icon": "fish",
+  "color": "#3a5a88",
+  "value": 45
+ },
+ "cooked_tuna": {
+  "name": "Cooked tuna",
+  "icon": "fish",
+  "color": "#d8a060",
+  "value": 90,
+  "heal": 18
+ },
+ "raw_moonray": {
+  "name": "Raw moonray",
+  "icon": "fish",
+  "color": "#a8a0e8",
+  "value": 110
+ },
+ "cooked_moonray": {
+  "name": "Cooked moonray",
+  "icon": "fish",
+  "color": "#d8a060",
+  "value": 220,
+  "heal": 24
  }
 }

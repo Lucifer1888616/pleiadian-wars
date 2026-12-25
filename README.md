@@ -27,6 +27,7 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Compass | Face north again |
 | Boot orb | Run on or off |
 | A mooring | Board your boat, or go ashore; click water to sail |
+| Shoals and wrecks | Click them from your boat to fish or salvage (fishing needs a net) |
 | Shift-click an item | Drop it |
 | Enter / Escape | Chat / close a window |
 | `/w Name, message`, `/r` | Private message and reply (online) |

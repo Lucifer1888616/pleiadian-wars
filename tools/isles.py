@@ -111,6 +111,36 @@ def settle_isles(g):
     on("oru", "objects", "sighting_2", (12, 4))
     on("oru", "objects", "sighting_3", (3, 11))
 
+    # ------------------------------------------------------- out on the water
+    res, recipe = g["res"], g["recipe"]
+    for raw, cooked, name, lvl, cook, value, heal, color in [
+            ("raw_mackerel", "cooked_mackerel", "mackerel", 10, 10, 12, 9, "#5a8aa8"),
+            ("raw_tuna", "cooked_tuna", "tuna", 40, 40, 45, 18, "#3a5a88"),
+            ("raw_moonray", "cooked_moonray", "moonray", 65, 65, 110, 24, "#a8a0e8")]:
+        item(raw, f"Raw {name}", "fish", color, value)
+        item(cooked, f"Cooked {name}", "fish", "#d8a060", value * 2, heal=heal)
+        recipe("range", f"Cooked {name}", "cooking", cook, 40 + cook * 3, {raw: 1}, cooked, burn=True)
+        res(f"{name}_shoal", f"{name.capitalize()} shoal", "shoal", color, "fishing", lvl, 20 + lvl * 3, raw, "Net", 0,
+            0.45 if lvl < 40 else 0.32, "fishing_net", afloat=True)
+    res("shipwreck", "Shipwreck", "wreck", "#6a4a30", "archaeology", 15, 70, "oak_log", "Salvage", 40, 0.4, afloat=True, amount=[1, 3], bonus="copper_coin")
+
+    def afloat(name, *spots):
+        world["objects"] += [[name, x, y] for x, y in spots]
+
+    # near the coasts for a beginner, further out for those who have learned
+    afloat("mackerel_shoal", (26, 182), (31, 185), (50, 172), (130, 40), (134, 36), (380, 196))
+    afloat("tuna_shoal", (222, 26), (227, 29), (400, 210), (403, 214), (30, 300))
+    afloat("moonray_shoal", (40, 410), (45, 414), (380, 30), (386, 34))
+    afloat("shipwreck", (30, 60), (392, 80), (300, 420), (100, 425))
+
+    quest("cask_catch", "Ask Me About Boats", "old_cask",
+        "A boat that only goes from here to there is a cart that leaks. Take mine out past the shelf and bring me what a boat is for.",
+        "I'll go fishing.",
+        [bring("Bring Old Cask 6 raw mackerel.", {"raw_mackerel": 6}, "old_cask", "Shoals off the west coast. Fishing 10, and a net. Cast from the boat.",
+            "Fat ones. Now you know why I never settled ashore.", "I see it.")],
+        dict(xp={"fishing": 2500, "sailing": 2000}, items={"cooked_tuna": 6, "copper_coin": 300}, rep={}))
+    Q["cask_catch"].update(optional=True)
+
     # ------------------------------------------------------------- quests
     def errand(key, name, giver, offer, stages, xp, items, **extra):
         quest(key, name, giver, offer, "I'll do it.", stages, dict(xp=xp, items=items, rep={}, **extra))

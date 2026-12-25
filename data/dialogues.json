@@ -18798,9 +18798,89 @@
    }
   ],
   "nodes": {
+   "cask_catch_0": {
+    "text": "Fat ones. Now you know why I never settled ashore.",
+    "options": [
+     {
+      "text": "I see it.",
+      "do": [
+       [
+        "advance",
+        "cask_catch"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "cask_catch_0_wait": {
+    "text": "Shoals off the west coast. Fishing 10, and a net. Cast from the boat.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_cask_catch": {
+    "text": "A boat that only goes from here to there is a cart that leaks. Take mine out past the shelf and bring me what a boat is for.",
+    "options": [
+     {
+      "text": "I'll go fishing.",
+      "do": [
+       [
+        "start_quest",
+        "cask_catch"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Boats. Ask me about boats. The other thing, ask Nerea.",
     "options": [
+     {
+      "text": "Report: Ask Me About Boats",
+      "goto": "cask_catch_0",
+      "if": {
+       "all": [
+        {
+         "quest": "cask_catch",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Ask Me About Boats",
+      "goto": "cask_catch_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "cask_catch",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Ask Me About Boats",
+      "goto": "offer_cask_catch",
+      "if": {
+       "all": [
+        {
+         "quest": "cask_catch",
+         "stage": "new"
+        }
+       ]
+      }
+     },
      {
       "text": "Farewell."
      }

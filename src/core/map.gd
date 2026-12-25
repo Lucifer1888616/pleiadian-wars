@@ -24,6 +24,7 @@ var walls := {}
 var void_tiles := {}  # open sky: nothing to stand on, nothing drawn
 var path_tiles := {}
 var sea := false  # beyond the edge there is only water
+var reefs := {}  # water a boat goes round: shoals and wrecks
 var props: Array[Vector2i] = []
 var structures: Array = []  # {type, pos}
 var objects: Array = []  # {id, type, pos}
@@ -58,7 +59,9 @@ func _init(map_id: String) -> void:
 		var pos := Vector2i(int(entry[1]), int(entry[2]))
 		objects.append({"id": objects.size(), "type": entry[0], "pos": pos})
 		blocked[pos] = true
-		if DB.table("objects")[entry[0]].model != "pool":
+		if DB.table("objects")[entry[0]].get("afloat", false):
+			reefs[pos] = true
+		if not DB.table("objects")[entry[0]].model in ["pool", "shoal", "wreck"]:
 			water.erase(pos)
 		keep.append(pos)
 	for entry in def.npcs:
@@ -158,7 +161,7 @@ func walkable(p: Vector2i) -> bool:
 
 ## Open water a boat can be on.
 func sailable(p: Vector2i) -> bool:
-	return p.x >= 1 and p.y >= 1 and p.x < size.x - 1 and p.y < size.y - 1 and water.has(p)
+	return p.x >= 1 and p.y >= 1 and p.x < size.x - 1 and p.y < size.y - 1 and water.has(p) and not reefs.has(p)
 
 func _open(p: Vector2i, boat: bool) -> bool:
 	return sailable(p) if boat else walkable(p)
