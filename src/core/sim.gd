@@ -378,8 +378,26 @@ func _warn_of_danger(p: PlayerState) -> void:
 
 const VENOM_EVERY := 4
 
+## Coming upon a named place for the first time teaches a traveller something,
+## and whoever has seen them all has earned a ring.
+func _discover(p: PlayerState) -> void:
+	var map: GameMap = maps[p.map_id]
+	var name := map.place_at(p.pos)
+	if name == "" or p.marks.has("place:" + name):
+		return
+	p.marks["place:" + name] = "found"
+	var all: Array = map.def.places
+	var found := all.filter(func(place): return p.marks.has("place:" + place.name)).size()
+	p.message("You have found %s. (%d of %d)" % [name, found, all.size()])
+	p.gain("navigation", 250)
+	if found == all.size():
+		if p.add_item("cartographers_ring", 1) == 0:
+			p.bank.cartographers_ring = 1
+		p.message("You have walked every named place. A ring for the cartographer.")
+
 func _tick_player(p: PlayerState) -> void:
 	_warn_of_danger(p)
+	_discover(p)
 	if p.venom > 0:
 		p.venom -= 1
 		if p.venom % VENOM_EVERY == 0:

@@ -5301,5 +5301,17 @@
   "quest": true,
   "defence": 7,
   "devotion_bonus": 4
+ },
+ "cartographers_ring": {
+  "name": "Cartographer's ring",
+  "icon": "ring",
+  "color": "#d8c060",
+  "value": 1200,
+  "slot": "ring",
+  "power": 3,
+  "accuracy": 5,
+  "defence": 3,
+  "req": {},
+  "quest": true
  }
 }

@@ -19,7 +19,10 @@ ROADS = [
 ]
 LAKES = [[8, 92, 14, 9], [176, 128, 16, 10], [124, 160, 12, 12], [14, 176, 11, 8]]
 # Where the great beasts keep, clear of everything else.
-LAIRS = [("hill_giant", 18, 104), ("seven_eyed_serpent", 118, 166), ("clockwork_pharaoh", 20, 160)]
+LAIRS = [("hill_giant", 18, 104), ("seven_eyed_serpent", 118, 166), ("clockwork_pharaoh", 20, 160),
+         # the war camp on the river road, well away from where anyone lives
+         ("archon_soldier", 110, 186), ("archon_soldier", 116, 189), ("archon_soldier", 112, 194),
+         ("archon_soldier", 120, 184), ("archon_soldier", 118, 196), ("archon_soldier", 108, 199)]
 
 def inside(x, y, rect, grow=0):
     return rect[0] - grow <= x < rect[0] + rect[2] + grow and rect[1] - grow <= y < rect[1] + rect[3] + grow
@@ -49,6 +52,9 @@ def compose(M, O):
             world[key] += [[x + ox, y + oy, w, h] for x, y, w, h in m[key]]
         for key in ("structures", "objects", "npcs"):
             world[key] += [[kind, x + ox, y + oy] for kind, x, y in m[key]]
+        for place in m.get("places", []):
+            px, py, pw, ph = place["rect"]
+            world.setdefault("places", []).append(dict(name=place["name"], rect=[px + ox, py + oy, pw, ph], clear=place["clear"]))
         if "pvp" in m:
             x, y, w, h = m["pvp"]
             world["pvp"].append([x + ox, y + oy, w, h])

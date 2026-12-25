@@ -1472,5 +1472,59 @@
   "kind": "station",
   "task": true,
   "done": "A small flame. Whoever comes after will see it."
+ },
+ "brazier_1": {
+  "name": "Signal brazier",
+  "model": "altar",
+  "color": "#e8782a",
+  "action": "Light",
+  "kind": "station",
+  "task": true,
+  "done": "It catches. Far off, somebody will be glad to see it."
+ },
+ "fallen_god_1": {
+  "name": "Fallen image",
+  "model": "obelisk",
+  "color": "#c8b078",
+  "action": "Raise",
+  "kind": "station",
+  "task": true,
+  "done": "You stand it upright. The face is too worn to say whose it was."
+ },
+ "brazier_2": {
+  "name": "Signal brazier",
+  "model": "altar",
+  "color": "#e8782a",
+  "action": "Light",
+  "kind": "station",
+  "task": true,
+  "done": "It catches. Far off, somebody will be glad to see it."
+ },
+ "fallen_god_2": {
+  "name": "Fallen image",
+  "model": "obelisk",
+  "color": "#c8b078",
+  "action": "Raise",
+  "kind": "station",
+  "task": true,
+  "done": "You stand it upright. The face is too worn to say whose it was."
+ },
+ "brazier_3": {
+  "name": "Signal brazier",
+  "model": "altar",
+  "color": "#e8782a",
+  "action": "Light",
+  "kind": "station",
+  "task": true,
+  "done": "It catches. Far off, somebody will be glad to see it."
+ },
+ "fallen_god_3": {
+  "name": "Fallen image",
+  "model": "obelisk",
+  "color": "#c8b078",
+  "action": "Raise",
+  "kind": "station",
+  "task": true,
+  "done": "You stand it upright. The face is too worn to say whose it was."
  }
 }

@@ -2174,13 +2174,13 @@
   "accept": "I'll hold the river.",
   "stages": [
    {
-    "journal": "Turn back 6 Archonic soldiers along the southern river.",
+    "journal": "Turn back 6 Archonic soldiers camped east of Nefershal.",
     "kill": {
      "npc": "archon_soldier",
      "count": 6
     },
     "to": "warden_hapu",
-    "working": "South bank. Crush them; the plate is thick.",
+    "working": "East of the kingdom, across open country. Crush them; the plate is thick.",
     "done": "The water runs clean. For today, which is how water runs.",
     "reply": "For today."
    }
@@ -5196,5 +5196,392 @@
    }
   },
   "campaign": "reed"
+ },
+ "place_city": {
+  "name": "Nails for the New Roofs",
+  "giver": "steward_hollin",
+  "requires": "",
+  "offer": "Three roofs open to the sky and not a nail between them. Iron bars will do; the smith owes me.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring Hollin 3 iron bars.",
+    "bring": {
+     "iron_bar": 3
+    },
+    "to": "steward_hollin",
+    "working": "The furnace and the rocks south-east of the court.",
+    "done": "Dry by nightfall. I could kiss you, and will not.",
+    "reply": "Here they are."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "construction": 900,
+    "smithing": 300
+   },
+   "items": {
+    "copper_coin": 250
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "place_citadel": {
+  "name": "The Squire's Turn",
+  "giver": "squire_pim",
+  "requires": "",
+  "offer": "Wolves took a lamb from under the wall on my watch. I am forbidden to go after them. You are not.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Drive off 4 dire wolves.",
+    "kill": {
+     "npc": "dire_wolf",
+     "count": 4
+    },
+    "to": "squire_pim",
+    "working": "In the pinewood.",
+    "done": "I'll say I watched you do it. I did watch, from here.",
+    "reply": "Keep watching."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 1200,
+    "defense": 800
+   },
+   "items": {
+    "copper_coin": 200
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "place_watch": {
+  "name": "Three Fires",
+  "giver": "watcher_oda",
+  "requires": "",
+  "offer": "If something comes over the north, three braziers warn three towns. All three are cold, and my knees are not what they were.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Light the three signal braziers around the pinewood.",
+    "visit": [
+     "brazier_1",
+     "brazier_2",
+     "brazier_3"
+    ],
+    "to": "watcher_oda",
+    "working": "Two in the west, one in the east.",
+    "done": "I can see all of them. I'll sleep tonight, which a watcher should not say.",
+    "reply": "Your secret's safe."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "agility": 900,
+    "navigation": 600
+   },
+   "items": {
+    "arrows": 200,
+    "copper_coin": 100
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "place_abbey": {
+  "name": "What We Sing and Why",
+  "giver": "abbess_ymma",
+  "requires": "",
+  "offer": "A novice asked why there are seven arms and not six. I gave an answer I have given for thirty years and did not like it. Read the book and give me yours.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Read 'The Book of the Seven Arms' in the Sanctuary.",
+    "read": [
+     "seven_arms"
+    ],
+    "to": "abbess_ymma",
+    "working": "It lies open beneath the statue.",
+    "done": "And why seven?",
+    "reply": "Because one reaches out."
+   },
+   {
+    "journal": "Stay and hear the Abbess's answer.",
+    "to": "abbess_ymma",
+    "done": "'Because one reaches out.' Better than mine. I shall pretend I thought of it, and then confess it.",
+    "reply": "Please do.",
+    "working": "'Because one reaches out.' Better than mine. I shall pretend I thought of it, and then confess it.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "devotion": 900,
+    "contemplation": 600
+   },
+   "items": {
+    "healing_draught": 2
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "place_library": {
+  "name": "Two Books, One Argument",
+  "giver": "copyist_teti",
+  "requires": "",
+  "offer": "The Charter and 'The Monad as Vessel' were shelved together by someone with a sense of humour. Read both and tell me if they quarrel.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Read the Charter in Aurelheim and 'The Monad as Vessel' in Nefershal.",
+    "read": [
+     "kings_charter",
+     "monad_vessel"
+    ],
+    "to": "copyist_teti",
+    "working": "One in each royal hall.",
+    "done": "Well? Do they?",
+    "reply": "Politely."
+   },
+   {
+    "journal": "Tell Teti what you found.",
+    "to": "copyist_teti",
+    "done": "Politely is how the worst quarrels in this library go. I will move them a shelf apart.",
+    "reply": "Wise.",
+    "working": "Politely is how the worst quarrels in this library go. I will move them a shelf apart.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 900,
+    "discernment": 600
+   },
+   "items": {
+    "copper_coin": 200
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "place_city_river": {
+  "name": "The Ferry That Was",
+  "giver": "ferrywoman_ahset",
+  "requires": "",
+  "offer": "The harbourmaster says my mooring is his. Speak to him, will you? If I go we only shout.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Speak with Anu at Sapphire Harbour.",
+    "to": "harbour_anu",
+    "done": "Her mooring? She has not tied up there in four years. ...I suppose I could say she may.",
+    "reply": "Say it to her.",
+    "working": "Her mooring? She has not tied up there in four years. ...I suppose I could say she may.",
+    "give": {}
+   },
+   {
+    "journal": "Settle the mooring with Ahset.",
+    "to": "ferrywoman_ahset",
+    "done": "What did the old goat say?",
+    "working": "What did the old goat say?",
+    "choices": [
+     {
+      "reply": "It's yours when you want it.",
+      "value": "hers",
+      "answer": "Hm. Now I shall have to get a boat.",
+      "rep": {
+       "free_merchants": 40
+      }
+     },
+     {
+      "reply": "Share it, turn about.",
+      "value": "share",
+      "answer": "Turn about with him. Well. We were married once; we can manage a post.",
+      "rep": {
+       "sapphire_crown": 40
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "navigation": 900,
+    "discernment": 400
+   },
+   "items": {
+    "copper_coin": 200
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "place_harbour": {
+  "name": "A Harbour Must Eat",
+  "giver": "harbour_anu",
+  "requires": "",
+  "offer": "My two dockhands and I have had barley for nine days. Fish. Cooked. Please.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring Anu 5 cooked trout.",
+    "bring": {
+     "cooked_trout": 5
+    },
+    "to": "harbour_anu",
+    "working": "The river and any range.",
+    "done": "You have saved the sapphire navy, such as it is.",
+    "reply": "All three of you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "cooking": 800,
+    "fishing": 600
+   },
+   "items": {
+    "copper_coin": 180
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "place_oasis": {
+  "name": "What the Water Needs",
+  "giver": "oasis_sennu",
+  "requires": "",
+  "offer": "The spring mends people and nobody asks what mends the spring. Rivermint holds the bank together.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring Sennu 3 rivermint.",
+    "bring": {
+     "river_herb": 3
+    },
+    "to": "oasis_sennu",
+    "working": "South of Greenriver.",
+    "done": "They will root by the new moon. Sit a while before you go.",
+    "reply": "Gladly."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "herbalism": 900
+   },
+   "items": {
+    "healing_draught": 3
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "place_tombs": {
+  "name": "Back to Sleep",
+  "giver": "tombwarden_meri",
+  "requires": "",
+  "offer": "Something has them walking. They were kings, or said they were. Either way they deserve to lie down.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Lay 5 tomb guardians to rest.",
+    "kill": {
+     "npc": "tomb_guardian",
+     "count": 5
+    },
+    "to": "tombwarden_meri",
+    "working": "Among the tombs. Crush them; blades slide off.",
+    "done": "Five lie quiet. I will say the words over them, and mean some of them.",
+    "reply": "Which ones?"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "strength": 1500,
+    "defense": 1000
+   },
+   "items": {
+    "copper_coin": 300
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "place_valley": {
+  "name": "Picking Up Gods",
+  "giver": "old_paser",
+  "requires": "",
+  "offer": "Three images down in the valley. I am too old to lift them and too fond to leave them.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Raise the three fallen images in the valley.",
+    "visit": [
+     "fallen_god_1",
+     "fallen_god_2",
+     "fallen_god_3"
+    ],
+    "to": "old_paser",
+    "working": "Spread along the valley floor.",
+    "done": "Up they are. Now: do we name them?",
+    "reply": "Let me think."
+   },
+   {
+    "journal": "Answer Old Paser.",
+    "to": "old_paser",
+    "done": "Whose names go under them?",
+    "working": "Whose names go under them?",
+    "choices": [
+     {
+      "reply": "None. Let them be worn smooth.",
+      "value": "none",
+      "answer": "A god with no name takes what is offered and asks for nothing. Yes.",
+      "rep": {
+       "nameless_wanderers": 40
+      }
+     },
+     {
+      "reply": "Hers. Min-Hapi's.",
+      "value": "hers",
+      "answer": "She'd say they were not her. I'll carve 'perhaps' beside it.",
+      "rep": {
+       "covenant": 40
+      }
+     },
+     {
+      "reply": "Ask those who pass.",
+      "value": "ask",
+      "answer": "Then they'll have a hundred names by midsummer. Good company for them.",
+      "rep": {
+       "free_merchants": 40
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "archaeology": 1200,
+    "contemplation": 600
+   },
+   "items": {
+    "relic": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
  }
 }

@@ -34,3 +34,14 @@ Architects understood.
 | Frostpeak | The north-east snows, where the forgotten dragon keeps |
 
 The Hermitage above Greenriver appears only in *The Prophet's Road*.
+
+## Named places
+
+Aurelheim: the Royal City, the Emerald Knights' Citadel, the Northern
+Watchtower, the Abbey of the Seven Arms and the Northern Pinewood.
+
+Nefershal: the Sapphire Crown Palace, the Great Temple of Min-Hapi, the Royal
+Library, the City of the Sacred River, the Golden Desert, the Oasis of
+Regeneration, Sapphire Harbour, the Necropolis of the Forgotten Kings and the
+Valley of the Ancient Gods.
+

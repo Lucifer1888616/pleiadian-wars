@@ -2634,5 +2634,303 @@
   "hp": 1,
   "hood": "#b89a58",
   "robe": true
+ },
+ "sand_serpent": {
+  "name": "Desert serpent",
+  "look": "serpent",
+  "level": 18,
+  "hp": 30,
+  "attack": 15,
+  "defence": 12,
+  "max_hit": 4,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 0.8,
+    "min": 10,
+    "max": 45
+   },
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "hide",
+    "chance": 0.6,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 35,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c8a860",
+   "cloth": "#f0e0a8"
+  },
+  "scale": 0.55,
+  "weak": "slash"
+ },
+ "river_crocodile": {
+  "name": "Sacred crocodile",
+  "look": "crocodile",
+  "level": 22,
+  "hp": 40,
+  "attack": 18,
+  "defence": 18,
+  "max_hit": 4,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "hide",
+    "chance": 1,
+    "min": 1,
+    "max": 2
+   },
+   {
+    "item": "raw_beef",
+    "chance": 0.4,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 0.4,
+    "min": 10,
+    "max": 30
+   }
+  ],
+  "aggro": 2,
+  "respawn": 50,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#4a6a3a",
+   "cloth": "#c8c890"
+  },
+  "weak": "stab"
+ },
+ "tomb_guardian": {
+  "name": "Tomb guardian",
+  "look": "skeleton",
+  "level": 20,
+  "hp": 32,
+  "attack": 17,
+  "defence": 16,
+  "max_hit": 4,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 15,
+    "max": 55
+   },
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "relic",
+    "chance": 0.08,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "arrows",
+    "chance": 0.4,
+    "min": 6,
+    "max": 18
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.4,
+    "min": 6,
+    "max": 18
+   }
+  ],
+  "aggro": 3,
+  "respawn": 40,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#d8c8a0",
+   "cloth": "#2257b8"
+  },
+  "weak": "crush"
+ },
+ "steward_hollin": {
+  "name": "Hollin, steward of the city",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#2f6a48",
+   "hair": "#8a8478",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "apron": "#d8c8a0",
+  "pouch": "#8a5a2a"
+ },
+ "squire_pim": {
+  "name": "Pim, a squire",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#1f9a62",
+   "hair": "#c87a38",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "watcher_oda": {
+  "name": "Oda of the watch",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#5a6a5a",
+   "hair": "#2a1c14",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "body": "iron_body",
+   "weapon": "ash_shortbow"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "abbess_ymma": {
+  "name": "Abbess Ymma",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#e9e4cf",
+   "hair": "#e8e4d0",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "hood": "#e9e4cf",
+  "trim": "#1f9a62",
+  "robe": true
+ },
+ "copyist_teti": {
+  "name": "Teti, a copyist",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#b88058",
+   "cloth": "#e9e0c8",
+   "hair": "#141018",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "robe": true
+ },
+ "ferrywoman_ahset": {
+  "name": "Ahset the ferrywoman",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#a87048",
+   "cloth": "#2257b8",
+   "hair": "#141018",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "harbour_anu": {
+  "name": "Anu, harbourmaster",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#b88058",
+   "cloth": "#3a4a78",
+   "hair": "#2a2a30",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "beard": "#2a2a30"
+ },
+ "oasis_sennu": {
+  "name": "Sennu of the oasis",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#a87048",
+   "cloth": "#3f8a5a",
+   "hair": "#e8e4d0",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "robe": true
+ },
+ "tombwarden_meri": {
+  "name": "Meri, warden of the tombs",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#b88058",
+   "cloth": "#4a3a6a",
+   "hair": "#141018",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "hood": "#2a2244",
+  "robe": true
+ },
+ "old_paser": {
+  "name": "Old Paser",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#a87048",
+   "cloth": "#b89a68",
+   "hair": "#e8e4d0",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "beard": "#e8e4d0",
+  "staff": "#8a6a40"
  }
 }

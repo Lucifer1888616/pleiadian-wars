@@ -361,6 +361,9 @@ func toggle_map() -> void:
 		return
 	var at := minimap.centre
 	var region := RegionMap.new(view.map, at)
+	for mark in snapshot.you.marks:
+		if mark.begins_with("place:"):
+			region.found[mark.substr(6)] = true
 	var pile: Dictionary = snapshot.get("pile", {})
 	if not pile.is_empty() and pile.map == view.map.id:
 		region.pile = pile.pos
@@ -548,7 +551,9 @@ func apply(s: Dictionary) -> void:
 	_run.set_value(you.energy, 100)
 	_run.lit = you.run
 	_run.queue_redraw()
-	_area.text = view.map.style_at(minimap.centre).name
+	var here := view.map.place_at(minimap.centre)
+	_area.text = here if here != "" else view.map.style_at(minimap.centre).name
+	_area.tooltip_text = _area.text
 	_status.text = "Combat level: %d" % you.level
 	if you.get("venom", false):
 		_status.text += "\nPoisoned: drink a healing draught"

@@ -307,6 +307,8 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 			return _wraith(Color(colors.get("skin", "#dbe4ee")), Color(colors.get("cloth", "#8c9ab0")))
 		"troll":
 			return _troll(Color(colors.get("skin", "#93a8b8")), Color(colors.get("cloth", "#4c4a52")))
+		"crocodile":
+			return _crocodile(Color(colors.get("skin", "#4a6a3a")), Color(colors.get("cloth", "#c8c890")))
 		"serpent":
 			return _serpent(Color(colors.get("skin", "#3a7a4a")), Color(colors.get("cloth", "#d8c878")))
 		"pharaoh":
@@ -1447,6 +1449,37 @@ static func _dragon(scales: Color, frost: Color) -> Node3D:
 				b.rod(foot + Vector3(t, -0.05, 0.13), foot + Vector3(t * 1.2, -0.075, 0.2), 0.016, 0.001, 4, Color("#e8e4d8")))
 	return root
 
+## Long, low and armoured, with a great deal of jaw.
+static func _crocodile(hide: Color, belly: Color) -> Node3D:
+	var root := Node3D.new()
+	root.set_meta("beast", true)
+	var torso := _part(root, Vector3(0, 0.25, 0), "torso", func(b: Builder):
+		b.tube([[Vector3(0, 0.0, -0.42), 0.12, 0.11], [Vector3(0, 0.02, -0.15), 0.23, 0.15], [Vector3(0, 0.02, 0.18), 0.22, 0.15],
+			[Vector3(0, 0.0, 0.42), 0.14, 0.11]], 12, hide, belly, true, hide.darkened(0.3))
+		b.tube([[Vector3(0, 0.0, -0.4), 0.12, 0.11], [Vector3(0.06, -0.06, -0.8), 0.07, 0.08], [Vector3(-0.08, -0.12, -1.15), 0.035, 0.05],
+			[Vector3(-0.02, -0.15, -1.38), 0.004, 0.004]], 10, hide, belly, true, hide.darkened(0.3))
+		for i in 11:
+			for x in [-0.07, 0.07]:
+				var z := -0.34 + i * 0.07
+				b.rod(Vector3(x, 0.13, z), Vector3(x * 1.1, 0.2, z - 0.02), 0.028, 0.002, 4, hide.darkened(0.25)))
+	_part(torso, Vector3(0, 0.02, 0.42), "head", func(b: Builder):
+		b.tube([[Vector3(0, 0.0, -0.04), 0.14, 0.11], [Vector3(0, 0.03, 0.1), 0.13, 0.085], [Vector3(0, 0.02, 0.28), 0.07, 0.045], [Vector3(0, 0.02, 0.52), 0.055, 0.035]], 10, hide, belly)
+		b.tube([[Vector3(0, -0.05, 0.05), 0.11, 0.04], [Vector3(0, -0.05, 0.5), 0.045, 0.02]], 8, belly)
+		for i in 7:
+			for x in [-1, 1]:
+				b.rod(Vector3(x * (0.085 - i * 0.008), 0.0, 0.18 + i * 0.05), Vector3(x * (0.085 - i * 0.008), -0.045, 0.18 + i * 0.05), 0.011, 0.001, 3, Color("#f4f0e0"))
+		for x in [-0.065, 0.065]:
+			b.blob(Vector3(x, 0.11, 0.08), Vector3(0.034, 0.03, 0.035), hide.darkened(0.1), 8, 0.0)
+			b.blob(Vector3(x, 0.125, 0.105), Vector3(0.015, 0.012, 0.01), Color("#e8c830"), 6, 0.0)
+		b.blob(Vector3(0, 0.055, 0.52), Vector3(0.045, 0.025, 0.035), hide.darkened(0.2), 7, 0.0))
+	for leg in [["leg_l", -0.2, 0.22], ["leg_r", 0.2, 0.22], ["arm_l", -0.2, -0.24], ["arm_r", 0.2, -0.24]]:
+		var out := signf(leg[1])
+		_part(root, Vector3(leg[1], 0.23, leg[2]), leg[0], func(b: Builder):
+			b.tube([[Vector3.ZERO, 0.075, 0.07], [Vector3(out * 0.11, -0.08, 0.02), 0.05, 0.05], [Vector3(out * 0.13, -0.2, 0.05), 0.035, 0.035]], 8, hide.darkened(0.08))
+			for t in [-0.04, 0.0, 0.04]:
+				b.rod(Vector3(out * 0.13 + t, -0.21, 0.06), Vector3(out * 0.13 + t * 1.6, -0.225, 0.14), 0.016, 0.002, 4, hide.darkened(0.2)))
+	return root
+
 ## The Lady: green, gold-eyed, in white linen, with exactly seven arms.
 static func minhapi() -> Node3D:
 	var root := Node3D.new()
@@ -2251,6 +2284,18 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 			b.blob(at + Vector3(0, lift + 0.5, 0), Vector3(0.3, 0.45, 0.3), Color("#e8dcff"), 10, 0.0)
 			b.tex = "plank"
 			b.box(at + Vector3(0, 0.45, 1.3), Vector3(0.6, 0.9, 0.12), Color("#3a2a4a"))
+		"tomb":
+			# a low flat-topped house for the dead, its door sealed
+			var sand := Color("#d8c090")
+			var c := at + Vector3(0.5, 0, 0.5)
+			b.tex = "brick"
+			b.frustum(c, 1.3, 1.02, 0.8, 4, sand, PI / 4.0)
+			b.frustum(c + Vector3(0, 0.8, 0), 1.1, 1.1, 0.12, 4, sand.darkened(0.15), PI / 4.0)
+			b.tex = "grain"
+			b.box(c + Vector3(0, 0.3, 0.82), Vector3(0.46, 0.6, 0.1), Color("#4a3a28"))
+			b.box(c + Vector3(0, 0.64, 0.82), Vector3(0.64, 0.1, 0.14), Color("#2257b8"))
+			b.tex = "metal"
+			b.blob(c + Vector3(0, 0.35, 0.88), Vector3(0.08, 0.08, 0.02), Color("#f2c84a"), 10, 0.0)
 		"great_gear":
 			# a wheel as tall as a house, half sunk in its pit, meshed with a smaller
 			_masonry(b, at + Vector3(0, 0.12, 0), Vector3(3.0, 0.24, 1.6), Color("#5a5048"), 0.24)

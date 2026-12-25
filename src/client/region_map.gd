@@ -9,6 +9,7 @@ var me := Vector2i.ZERO
 var pile := Vector2i(-1, -1)  # where your dropped items lie, if on this map
 var goal := Vector2i(-1, -1)  # where the tracked quest leads
 var goal_text := ""
+var found := {}  # names of the places already seen
 var scale_of := 9.0
 var _image: ImageTexture
 
@@ -48,6 +49,10 @@ func _gui_input(event: InputEvent) -> void:
 func labels() -> Array:
 	var out: Array = []
 	if map.def.has("areas"):
+		for place in map.def.get("places", []):
+			if found.has(place.name):
+				var r: Array = place.rect
+				out.append([place.name, Vector2i(int(r[0]) + int(r[2]) / 2, int(r[1]) + int(r[3]) / 2), Color("#e8c8ff")])
 		for id in map.def.areas:
 			var rect := map.area_rect(id)
 			out.append([map.def.areas[id].name, rect.position + rect.size / 2, Color("#ffffd0")])

@@ -6,7 +6,11 @@ cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 saves="user://test-server-$$"
 "$GODOT" --headless --path . --import >/dev/null 2>&1
-"$GODOT" --headless --path . -s res://tests/test_sim.gd
+test_log="$(mktemp)"
+"$GODOT" --headless --path . -s res://tests/test_sim.gd 2>&1 | tee "$test_log"
+# A script error abandons a test without failing it.
+if grep -q "SCRIPT ERROR" "$test_log"; then echo "tests: script errors"; exit 1; fi
+rm -f "$test_log"
 # Script errors do not change Godot's exit code, so they are looked for.
 fuzz_log="$(mktemp)"
 "$GODOT" --headless --path . -s res://tools/fuzz.gd -- 1 300 2>&1 | tee "$fuzz_log"

@@ -71,6 +71,10 @@ Added with the great beasts (names from the development brief; all else new):
 Grum, the serpent of the southern lake, the Pharaoh's beetles, Frostpeak and
 the dragon's shed scale.
 
+Added with the named places (the names of the places are from the development
+brief; their residents and tasks are new): Hollin, Pim, Oda, Abbess Ymma, Teti,
+Ahset, Anu, Sennu, Meri and Old Paser.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

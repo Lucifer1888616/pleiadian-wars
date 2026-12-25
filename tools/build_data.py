@@ -10,6 +10,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from lore import BOOKS
 from world import compose
 from stories import tell
+from places import settle
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data"
 
@@ -623,7 +624,6 @@ road("citadel", "citadel_out", "Back to the Marches", "marches", [34, 10], {}, 2
 
 # the war reaches the old lands
 put(n_, "muster_1", [(46, 24)]); put(a, "muster_2", [(24, 28)]); put(g, "muster_3", [(20, 30)])
-folk(n_, "archon_soldier", [(6, 46), (14, 48), (22, 46), (30, 48), (38, 46), (46, 48)])
 folk(m, "archon_soldier", [(16, 24), (30, 45), (45, 20)])
 put(m, "archon_standard_1", [(15, 27)]); put(m, "archon_standard_2", [(33, 49)]); put(m, "archon_standard_3", [(46, 12)])
 
@@ -1268,7 +1268,7 @@ quest("war_legions", "The Sapphire Legions", "master_sean",
 quest("river_defense", "Defense of the Sacred River", "warden_hapu",
   "They are across the southern water in Nefershal. If they foul the river the granaries go and then the city. Put them back.",
   "I'll hold the river.",
-  [kill("Turn back 6 Archonic soldiers along the southern river.", "archon_soldier", 6, "warden_hapu", "South bank. Crush them; the plate is thick.",
+  [kill("Turn back 6 Archonic soldiers camped east of Nefershal.", "archon_soldier", 6, "warden_hapu", "East of the kingdom, across open country. Crush them; the plate is thick.",
         "The water runs clean. For today, which is how water runs.", "For today.")],
   dict(xp={"defense": 6000, "strength": 4000}, items={"silversteel_shield": 1}, rep={"sapphire_crown": 80}), requires="war_legions")
 quest("seven_bridges", "The Battle of the Seven Bridges", "sir_jacob",
@@ -1623,6 +1623,8 @@ TOPICS = {
                  ("Tell me of Nefershal.", "Libraries, temples, the river, and smiths who read. Alliance with the north is partnership, not surrender.")],
  "elder_maren": [("Where can I find things here?", "Oaks and ore to the west and north-west, trout in the river, fields to the south. The strongbox keeps what you leave in it.")],
 }
+
+settle(globals())
 
 def needs(q):
     r = q["requires"]

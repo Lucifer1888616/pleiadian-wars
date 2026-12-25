@@ -10986,7 +10986,7 @@
     ]
    },
    "river_defense_0_wait": {
-    "text": "South bank. Crush them; the plate is thick.",
+    "text": "East of the kingdom, across open country. Crush them; the plate is thick.",
     "options": [
      {
       "text": "Farewell."
@@ -14470,6 +14470,1197 @@
         {
          "quest": "last_warden",
          "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "steward_hollin": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "place_city_0": {
+    "text": "Dry by nightfall. I could kiss you, and will not.",
+    "options": [
+     {
+      "text": "Here they are.",
+      "do": [
+       [
+        "advance",
+        "place_city"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "place_city_0_wait": {
+    "text": "The furnace and the rocks south-east of the court.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_place_city": {
+    "text": "Three roofs open to the sky and not a nail between them. Iron bars will do; the smith owes me.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "place_city"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Mind the gutters. I have only just had them dug.",
+    "options": [
+     {
+      "text": "Report: Nails for the New Roofs",
+      "goto": "place_city_0",
+      "if": {
+       "all": [
+        {
+         "quest": "place_city",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Nails for the New Roofs",
+      "goto": "place_city_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "place_city",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Nails for the New Roofs",
+      "goto": "offer_place_city",
+      "if": {
+       "all": [
+        {
+         "quest": "place_city",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "squire_pim": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "place_citadel_0": {
+    "text": "I'll say I watched you do it. I did watch, from here.",
+    "options": [
+     {
+      "text": "Keep watching.",
+      "do": [
+       [
+        "advance",
+        "place_citadel"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "place_citadel_0_wait": {
+    "text": "In the pinewood.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_place_citadel": {
+    "text": "Wolves took a lamb from under the wall on my watch. I am forbidden to go after them. You are not.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "place_citadel"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "I'm not allowed to fight yet. Ask me anything else.",
+    "options": [
+     {
+      "text": "Report: The Squire's Turn",
+      "goto": "place_citadel_0",
+      "if": {
+       "all": [
+        {
+         "quest": "place_citadel",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Squire's Turn",
+      "goto": "place_citadel_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "place_citadel",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Squire's Turn",
+      "goto": "offer_place_citadel",
+      "if": {
+       "all": [
+        {
+         "quest": "place_citadel",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "watcher_oda": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "place_watch_0": {
+    "text": "I can see all of them. I'll sleep tonight, which a watcher should not say.",
+    "options": [
+     {
+      "text": "Your secret's safe.",
+      "do": [
+       [
+        "advance",
+        "place_watch"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "place_watch_0_wait": {
+    "text": "Two in the west, one in the east.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_place_watch": {
+    "text": "If something comes over the north, three braziers warn three towns. All three are cold, and my knees are not what they were.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "place_watch"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Quiet up here. That's how I like it, and how I don't trust it.",
+    "options": [
+     {
+      "text": "Report: Three Fires",
+      "goto": "place_watch_0",
+      "if": {
+       "all": [
+        {
+         "quest": "place_watch",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Three Fires",
+      "goto": "place_watch_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "place_watch",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Three Fires",
+      "goto": "offer_place_watch",
+      "if": {
+       "all": [
+        {
+         "quest": "place_watch",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "abbess_ymma": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "place_abbey_0": {
+    "text": "And why seven?",
+    "options": [
+     {
+      "text": "Because one reaches out.",
+      "do": [
+       [
+        "advance",
+        "place_abbey"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "place_abbey_0_wait": {
+    "text": "It lies open beneath the statue.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "place_abbey_1": {
+    "text": "'Because one reaches out.' Better than mine. I shall pretend I thought of it, and then confess it.",
+    "options": [
+     {
+      "text": "Please do.",
+      "do": [
+       [
+        "advance",
+        "place_abbey"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_place_abbey": {
+    "text": "A novice asked why there are seven arms and not six. I gave an answer I have given for thirty years and did not like it. Read the book and give me yours.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "place_abbey"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Come in out of the wind, whatever you believe.",
+    "options": [
+     {
+      "text": "Report: What We Sing and Why",
+      "goto": "place_abbey_0",
+      "if": {
+       "all": [
+        {
+         "quest": "place_abbey",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: What We Sing and Why",
+      "goto": "place_abbey_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "place_abbey",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: What We Sing and Why",
+      "goto": "place_abbey_1",
+      "if": {
+       "all": [
+        {
+         "quest": "place_abbey",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: What We Sing and Why",
+      "goto": "offer_place_abbey",
+      "if": {
+       "all": [
+        {
+         "quest": "place_abbey",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "copyist_teti": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "place_library_0": {
+    "text": "Well? Do they?",
+    "options": [
+     {
+      "text": "Politely.",
+      "do": [
+       [
+        "advance",
+        "place_library"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "place_library_0_wait": {
+    "text": "One in each royal hall.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "place_library_1": {
+    "text": "Politely is how the worst quarrels in this library go. I will move them a shelf apart.",
+    "options": [
+     {
+      "text": "Wise.",
+      "do": [
+       [
+        "advance",
+        "place_library"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_place_library": {
+    "text": "The Charter and 'The Monad as Vessel' were shelved together by someone with a sense of humour. Read both and tell me if they quarrel.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "place_library"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "If you must touch, wash first.",
+    "options": [
+     {
+      "text": "Report: Two Books, One Argument",
+      "goto": "place_library_0",
+      "if": {
+       "all": [
+        {
+         "quest": "place_library",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Two Books, One Argument",
+      "goto": "place_library_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "place_library",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Two Books, One Argument",
+      "goto": "place_library_1",
+      "if": {
+       "all": [
+        {
+         "quest": "place_library",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Two Books, One Argument",
+      "goto": "offer_place_library",
+      "if": {
+       "all": [
+        {
+         "quest": "place_library",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "ferrywoman_ahset": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "place_city_river_1_hers": {
+    "text": "Hm. Now I shall have to get a boat.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "place_city_river_1_share": {
+    "text": "Turn about with him. Well. We were married once; we can manage a post.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "place_city_river_1": {
+    "text": "What did the old goat say?",
+    "options": [
+     {
+      "text": "It's yours when you want it.",
+      "goto": "place_city_river_1_hers",
+      "do": [
+       [
+        "mark",
+        "place_city_river",
+        "hers"
+       ],
+       [
+        "rep",
+        "free_merchants",
+        40
+       ],
+       [
+        "advance",
+        "place_city_river"
+       ]
+      ]
+     },
+     {
+      "text": "Share it, turn about.",
+      "goto": "place_city_river_1_share",
+      "do": [
+       [
+        "mark",
+        "place_city_river",
+        "share"
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        40
+       ],
+       [
+        "advance",
+        "place_city_river"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_place_city_river": {
+    "text": "The harbourmaster says my mooring is his. Speak to him, will you? If I go we only shout.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "place_city_river"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "No ferry today. The bridge has ruined me.",
+    "options": [
+     {
+      "text": "Report: The Ferry That Was",
+      "goto": "place_city_river_1",
+      "if": {
+       "all": [
+        {
+         "quest": "place_city_river",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Ferry That Was",
+      "goto": "offer_place_city_river",
+      "if": {
+       "all": [
+        {
+         "quest": "place_city_river",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "harbour_anu": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "place_city_river_0": {
+    "text": "Her mooring? She has not tied up there in four years. ...I suppose I could say she may.",
+    "options": [
+     {
+      "text": "Say it to her.",
+      "do": [
+       [
+        "advance",
+        "place_city_river"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "place_harbour_0": {
+    "text": "You have saved the sapphire navy, such as it is.",
+    "options": [
+     {
+      "text": "All three of you.",
+      "do": [
+       [
+        "advance",
+        "place_harbour"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "place_harbour_0_wait": {
+    "text": "The river and any range.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_place_harbour": {
+    "text": "My two dockhands and I have had barley for nine days. Fish. Cooked. Please.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "place_harbour"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Tie up wherever. Nothing's come in since spring.",
+    "options": [
+     {
+      "text": "Report: The Ferry That Was",
+      "goto": "place_city_river_0",
+      "if": {
+       "all": [
+        {
+         "quest": "place_city_river",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: A Harbour Must Eat",
+      "goto": "place_harbour_0",
+      "if": {
+       "all": [
+        {
+         "quest": "place_harbour",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: A Harbour Must Eat",
+      "goto": "place_harbour_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "place_harbour",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: A Harbour Must Eat",
+      "goto": "offer_place_harbour",
+      "if": {
+       "all": [
+        {
+         "quest": "place_harbour",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "oasis_sennu": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "place_oasis_0": {
+    "text": "They will root by the new moon. Sit a while before you go.",
+    "options": [
+     {
+      "text": "Gladly.",
+      "do": [
+       [
+        "advance",
+        "place_oasis"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "place_oasis_0_wait": {
+    "text": "South of Greenriver.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_place_oasis": {
+    "text": "The spring mends people and nobody asks what mends the spring. Rivermint holds the bank together.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "place_oasis"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Drink. Talk after.",
+    "options": [
+     {
+      "text": "Report: What the Water Needs",
+      "goto": "place_oasis_0",
+      "if": {
+       "all": [
+        {
+         "quest": "place_oasis",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: What the Water Needs",
+      "goto": "place_oasis_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "place_oasis",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: What the Water Needs",
+      "goto": "offer_place_oasis",
+      "if": {
+       "all": [
+        {
+         "quest": "place_oasis",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "tombwarden_meri": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "place_tombs_0": {
+    "text": "Five lie quiet. I will say the words over them, and mean some of them.",
+    "options": [
+     {
+      "text": "Which ones?",
+      "do": [
+       [
+        "advance",
+        "place_tombs"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "place_tombs_0_wait": {
+    "text": "Among the tombs. Crush them; blades slide off.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_place_tombs": {
+    "text": "Something has them walking. They were kings, or said they were. Either way they deserve to lie down.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "place_tombs"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "They are resting. Mostly.",
+    "options": [
+     {
+      "text": "Report: Back to Sleep",
+      "goto": "place_tombs_0",
+      "if": {
+       "all": [
+        {
+         "quest": "place_tombs",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Back to Sleep",
+      "goto": "place_tombs_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "place_tombs",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Back to Sleep",
+      "goto": "offer_place_tombs",
+      "if": {
+       "all": [
+        {
+         "quest": "place_tombs",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "old_paser": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "place_valley_0": {
+    "text": "Up they are. Now: do we name them?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "place_valley"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "place_valley_0_wait": {
+    "text": "Spread along the valley floor.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "place_valley_1_none": {
+    "text": "A god with no name takes what is offered and asks for nothing. Yes.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "place_valley_1_hers": {
+    "text": "She'd say they were not her. I'll carve 'perhaps' beside it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "place_valley_1_ask": {
+    "text": "Then they'll have a hundred names by midsummer. Good company for them.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "place_valley_1": {
+    "text": "Whose names go under them?",
+    "options": [
+     {
+      "text": "None. Let them be worn smooth.",
+      "goto": "place_valley_1_none",
+      "do": [
+       [
+        "mark",
+        "place_valley",
+        "none"
+       ],
+       [
+        "rep",
+        "nameless_wanderers",
+        40
+       ],
+       [
+        "advance",
+        "place_valley"
+       ]
+      ]
+     },
+     {
+      "text": "Hers. Min-Hapi's.",
+      "goto": "place_valley_1_hers",
+      "do": [
+       [
+        "mark",
+        "place_valley",
+        "hers"
+       ],
+       [
+        "rep",
+        "covenant",
+        40
+       ],
+       [
+        "advance",
+        "place_valley"
+       ]
+      ]
+     },
+     {
+      "text": "Ask those who pass.",
+      "goto": "place_valley_1_ask",
+      "do": [
+       [
+        "mark",
+        "place_valley",
+        "ask"
+       ],
+       [
+        "rep",
+        "free_merchants",
+        40
+       ],
+       [
+        "advance",
+        "place_valley"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_place_valley": {
+    "text": "Three images down in the valley. I am too old to lift them and too fond to leave them.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "place_valley"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Gods come down like anyone. Somebody has to pick them up.",
+    "options": [
+     {
+      "text": "Report: Picking Up Gods",
+      "goto": "place_valley_0",
+      "if": {
+       "all": [
+        {
+         "quest": "place_valley",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Picking Up Gods",
+      "goto": "place_valley_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "place_valley",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Picking Up Gods",
+      "goto": "place_valley_1",
+      "if": {
+       "all": [
+        {
+         "quest": "place_valley",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Picking Up Gods",
+      "goto": "offer_place_valley",
+      "if": {
+       "all": [
+        {
+         "quest": "place_valley",
+         "stage": "new"
         }
        ]
       }

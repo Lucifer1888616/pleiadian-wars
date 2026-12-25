@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.23: The named places
+
+- Thirteen named places in Aurelheim and Nefershal, ten of them new, each
+  resident with a task. Finding places teaches Navigation; finding them all
+  earns a ring.
+- Desert serpents, sacred crocodiles and tomb guardians.
+- Fixed: level-42 war soldiers stood by Nefershal's river from the start of the
+  game. Their camp is now well east of the kingdom. Protocol 24.
+
 ## 0.22: A fair start for archers and sorcerers
 
 - Arrows and sigil stones cost 1 coin, and stay with you when a creature kills

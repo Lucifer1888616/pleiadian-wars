@@ -2098,6 +2098,18 @@
     5
    ],
    [
+    44,
+    178,
+    4,
+    3
+   ],
+   [
+    45,
+    177,
+    2,
+    1
+   ],
+   [
     11,
     92,
     7,
@@ -2364,6 +2376,30 @@
     1
    ],
    [
+    58,
+    57,
+    6,
+    1
+   ],
+   [
+    68,
+    57,
+    6,
+    1
+   ],
+   [
+    58,
+    57,
+    1,
+    10
+   ],
+   [
+    73,
+    57,
+    1,
+    10
+   ],
+   [
     148,
     26,
     19,
@@ -2612,6 +2648,12 @@
     40
    ],
    [
+    67,
+    178,
+    2,
+    10
+   ],
+   [
     169,
     142,
     3,
@@ -2695,6 +2737,71 @@
     "statue_small",
     74,
     21
+   ],
+   [
+    "house",
+    64,
+    49
+   ],
+   [
+    "house",
+    70,
+    49
+   ],
+   [
+    "house",
+    76,
+    49
+   ],
+   [
+    "well",
+    73,
+    54
+   ],
+   [
+    "banner_emerald",
+    67,
+    46
+   ],
+   [
+    "banner_emerald",
+    79,
+    46
+   ],
+   [
+    "tent",
+    61,
+    64
+   ],
+   [
+    "tent",
+    70,
+    64
+   ],
+   [
+    "banner_emerald",
+    64,
+    58
+   ],
+   [
+    "banner_emerald",
+    67,
+    58
+   ],
+   [
+    "tower",
+    95,
+    13
+   ],
+   [
+    "monastery",
+    48,
+    63
+   ],
+   [
+    "statue_small",
+    53,
+    66
    ],
    [
     "palisade",
@@ -3227,6 +3334,101 @@
     164
    ],
    [
+    "column",
+    43,
+    166
+   ],
+   [
+    "column",
+    51,
+    166
+   ],
+   [
+    "column",
+    43,
+    172
+   ],
+   [
+    "column",
+    51,
+    172
+   ],
+   [
+    "house",
+    95,
+    168
+   ],
+   [
+    "well",
+    86,
+    169
+   ],
+   [
+    "banner_sapphire",
+    63,
+    179
+   ],
+   [
+    "banner_sapphire",
+    71,
+    179
+   ],
+   [
+    "tomb",
+    44,
+    192
+   ],
+   [
+    "tomb",
+    50,
+    192
+   ],
+   [
+    "tomb",
+    44,
+    198
+   ],
+   [
+    "tomb",
+    50,
+    198
+   ],
+   [
+    "obelisk_tall",
+    54,
+    195
+   ],
+   [
+    "statue_small",
+    80,
+    193
+   ],
+   [
+    "statue_small",
+    85,
+    199
+   ],
+   [
+    "statue_small",
+    90,
+    192
+   ],
+   [
+    "column",
+    78,
+    198
+   ],
+   [
+    "column",
+    94,
+    190
+   ],
+   [
+    "column",
+    97,
+    199
+   ],
+   [
     "tent",
     157,
     151
@@ -3347,44 +3549,29 @@
     150
    ],
    [
-    "ruin_house",
-    116,
-    198
-   ],
-   [
-    "ruin_house",
-    118,
-    193
-   ],
-   [
-    "ruin_house",
-    105,
-    200
+    "statue_small",
+    103,
+    102
    ],
    [
     "statue_small",
+    64,
+    135
+   ],
+   [
+    "statue_small",
+    102,
+    44
+   ],
+   [
+    "tower",
     104,
-    104
-   ],
-   [
-    "statue_small",
-    63,
-    136
-   ],
-   [
-    "statue_small",
-    101,
-    39
+    139
    ],
    [
     "tower",
-    94,
-    136
-   ],
-   [
-    "tower",
-    168,
-    91
+    170,
+    94
    ]
   ],
   "objects": [
@@ -3587,6 +3774,21 @@
     "cairn_3",
     46,
     27
+   ],
+   [
+    "brazier_1",
+    50,
+    32
+   ],
+   [
+    "brazier_2",
+    64,
+    37
+   ],
+   [
+    "brazier_3",
+    96,
+    26
    ],
    [
     "iron_rock",
@@ -4314,6 +4516,26 @@
     181
    ],
    [
+    "spring",
+    50,
+    180
+   ],
+   [
+    "fallen_god_1",
+    83,
+    195
+   ],
+   [
+    "fallen_god_2",
+    91,
+    198
+   ],
+   [
+    "fallen_god_3",
+    96,
+    194
+   ],
+   [
     "range",
     163,
     156
@@ -4545,33 +4767,13 @@
    ],
    [
     "oak_tree",
-    101,
-    180
-   ],
-   [
-    "oak_tree",
-    101,
-    177
-   ],
-   [
-    "oak_tree",
     105,
     172
-   ],
-   [
-    "oak_tree",
-    105,
-    185
    ],
    [
     "oak_tree",
     102,
     172
-   ],
-   [
-    "oak_tree",
-    103,
-    186
    ],
    [
     "oak_tree",
@@ -4580,18 +4782,8 @@
    ],
    [
     "oak_tree",
-    109,
-    181
-   ],
-   [
-    "oak_tree",
     101,
     170
-   ],
-   [
-    "oak_tree",
-    107,
-    183
    ],
    [
     "oak_tree",
@@ -4599,59 +4791,69 @@
     176
    ],
    [
-    "yew_tree",
-    18,
-    87
+    "oak_tree",
+    103,
+    170
+   ],
+   [
+    "oak_tree",
+    106,
+    170
+   ],
+   [
+    "oak_tree",
+    107,
+    166
+   ],
+   [
+    "oak_tree",
+    104,
+    176
+   ],
+   [
+    "oak_tree",
+    101,
+    166
+   ],
+   [
+    "oak_tree",
+    106,
+    168
    ],
    [
     "yew_tree",
-    23,
-    74
+    13,
+    77
+   ],
+   [
+    "yew_tree",
+    13,
+    72
+   ],
+   [
+    "yew_tree",
+    18,
+    78
    ],
    [
     "yew_tree",
     11,
-    81
+    75
    ],
    [
     "yew_tree",
-    24,
-    88
-   ],
-   [
-    "yew_tree",
-    26,
-    83
-   ],
-   [
-    "yew_tree",
-    26,
+    18,
     74
    ],
    [
     "yew_tree",
-    26,
-    86
+    23,
+    78
    ],
    [
     "yew_tree",
-    203,
-    130
-   ],
-   [
-    "yew_tree",
-    202,
-    136
-   ],
-   [
-    "yew_tree",
-    200,
-    140
-   ],
-   [
-    "yew_tree",
-    199,
-    132
+    22,
+    74
    ],
    [
     "yew_tree",
@@ -4660,213 +4862,208 @@
    ],
    [
     "yew_tree",
-    197,
+    200,
     130
    ],
    [
-    "oak_tree",
-    100,
-    73
+    "yew_tree",
+    199,
+    138
    ],
    [
-    "oak_tree",
-    104,
-    70
+    "yew_tree",
+    205,
+    134
+   ],
+   [
+    "yew_tree",
+    206,
+    139
+   ],
+   [
+    "yew_tree",
+    202,
+    136
    ],
    [
     "oak_tree",
     106,
-    58
-   ],
-   [
-    "oak_tree",
-    103,
-    64
-   ],
-   [
-    "oak_tree",
-    102,
-    60
-   ],
-   [
-    "oak_tree",
-    107,
-    72
+    61
    ],
    [
     "oak_tree",
     90,
+    72
+   ],
+   [
+    "oak_tree",
+    106,
+    71
+   ],
+   [
+    "oak_tree",
+    93,
     76
    ],
    [
     "oak_tree",
-    92,
-    75
+    103,
+    71
+   ],
+   [
+    "oak_tree",
+    106,
+    65
    ],
    [
     "oak_tree",
     102,
-    189
+    67
    ],
    [
     "oak_tree",
-    108,
-    186
+    103,
+    61
    ],
    [
     "oak_tree",
-    104,
+    98,
+    205
+   ],
+   [
+    "oak_tree",
+    96,
+    205
+   ],
+   [
+    "oak_tree",
+    97,
     203
    ],
    [
     "oak_tree",
-    107,
-    194
+    95,
+    203
    ],
    [
     "oak_tree",
-    113,
-    190
-   ],
-   [
-    "oak_tree",
-    114,
-    195
-   ],
-   [
-    "oak_tree",
-    110,
-    192
-   ],
-   [
-    "oak_tree",
-    103,
-    200
-   ],
-   [
-    "oak_tree",
-    102,
-    197
-   ],
-   [
-    "oak_tree",
-    110,
-    201
+    94,
+    205
    ],
    [
     "game_trail",
-    31,
-    118
+    26,
+    116
    ],
    [
     "game_trail",
-    34,
-    108
+    27,
+    114
    ],
    [
     "game_trail",
-    32,
+    28,
     109
    ],
    [
     "game_trail",
-    17,
-    115
+    28,
+    111
    ],
    [
     "game_trail",
-    105,
-    177
+    108,
+    174
    ],
    [
     "game_trail",
-    105,
-    169
+    104,
+    161
    ],
    [
     "game_trail",
-    107,
-    171
+    106,
+    176
    ],
    [
     "game_trail",
-    103,
+    110,
     176
    ],
    [
     "bronze_rock",
-    83,
+    84,
     72
    ],
    [
     "bronze_rock",
-    87,
-    75
-   ],
-   [
-    "bronze_rock",
-    84,
+    95,
     76
    ],
    [
     "bronze_rock",
-    94,
-    73
+    84,
+    75
    ],
    [
-    "iron_rock",
-    15,
-    68
-   ],
-   [
-    "iron_rock",
-    20,
-    68
-   ],
-   [
-    "iron_rock",
-    9,
-    60
+    "bronze_rock",
+    97,
+    71
    ],
    [
     "iron_rock",
     8,
-    70
+    67
    ],
    [
     "iron_rock",
-    9,
+    6,
     65
    ],
    [
     "iron_rock",
-    13,
-    69
+    12,
+    63
+   ],
+   [
+    "iron_rock",
+    14,
+    67
+   ],
+   [
+    "iron_rock",
+    16,
+    70
+   ],
+   [
+    "iron_rock",
+    10,
+    68
    ],
    [
     "steel_rock",
-    207,
-    116
-   ],
-   [
-    "steel_rock",
-    192,
+    202,
     109
    ],
    [
     "steel_rock",
-    192,
-    119
+    206,
+    118
    ],
    [
     "steel_rock",
-    201,
-    108
+    200,
+    111
    ],
    [
     "steel_rock",
-    205,
-    115
+    196,
+    114
+   ],
+   [
+    "steel_rock",
+    206,
+    111
    ],
    [
     "trout_water",
@@ -4922,16 +5119,6 @@
     "trout_water",
     22,
     175
-   ],
-   [
-    "locked_coffer",
-    109,
-    189
-   ],
-   [
-    "locked_coffer",
-    105,
-    198
    ]
   ],
   "npcs": [
@@ -4989,6 +5176,26 @@
     "prince_jacob",
     82,
     24
+   ],
+   [
+    "steward_hollin",
+    67,
+    53
+   ],
+   [
+    "squire_pim",
+    65,
+    62
+   ],
+   [
+    "watcher_oda",
+    94,
+    17
+   ],
+   [
+    "abbess_ymma",
+    48,
+    67
    ],
    [
     "emerald_knight",
@@ -5311,39 +5518,104 @@
     172
    ],
    [
-    "archon_soldier",
-    46,
-    188
-   ],
-   [
-    "archon_soldier",
-    54,
-    190
-   ],
-   [
-    "archon_soldier",
-    62,
-    188
-   ],
-   [
-    "archon_soldier",
-    70,
-    190
-   ],
-   [
-    "archon_soldier",
-    78,
-    188
-   ],
-   [
-    "archon_soldier",
-    86,
-    190
-   ],
-   [
     "student_sean",
     62,
     158
+   ],
+   [
+    "sand_serpent",
+    80,
+    147
+   ],
+   [
+    "sand_serpent",
+    88,
+    146
+   ],
+   [
+    "sand_serpent",
+    95,
+    151
+   ],
+   [
+    "sand_serpent",
+    85,
+    155
+   ],
+   [
+    "river_crocodile",
+    63,
+    190
+   ],
+   [
+    "river_crocodile",
+    68,
+    191
+   ],
+   [
+    "river_crocodile",
+    73,
+    190
+   ],
+   [
+    "tomb_guardian",
+    47,
+    194
+   ],
+   [
+    "tomb_guardian",
+    47,
+    199
+   ],
+   [
+    "tomb_guardian",
+    53,
+    191
+   ],
+   [
+    "tomb_guardian",
+    42,
+    195
+   ],
+   [
+    "tomb_guardian",
+    53,
+    199
+   ],
+   [
+    "tomb_guardian",
+    48,
+    190
+   ],
+   [
+    "copyist_teti",
+    47,
+    169
+   ],
+   [
+    "ferrywoman_ahset",
+    91,
+    172
+   ],
+   [
+    "harbour_anu",
+    64,
+    181
+   ],
+   [
+    "oasis_sennu",
+    51,
+    176
+   ],
+   [
+    "tombwarden_meri",
+    55,
+    192
+   ],
+   [
+    "old_paser",
+    78,
+    192
    ],
    [
     "tzira",
@@ -5496,6 +5768,36 @@
     160
    ],
    [
+    "archon_soldier",
+    110,
+    186
+   ],
+   [
+    "archon_soldier",
+    116,
+    189
+   ],
+   [
+    "archon_soldier",
+    112,
+    194
+   ],
+   [
+    "archon_soldier",
+    120,
+    184
+   ],
+   [
+    "archon_soldier",
+    118,
+    196
+   ],
+   [
+    "archon_soldier",
+    108,
+    199
+   ],
+   [
     "cow",
     108,
     135
@@ -5617,158 +5919,158 @@
    ],
    [
     "goblin",
-    123,
-    184
+    134,
+    179
    ],
    [
     "goblin",
-    119,
-    191
+    135,
+    185
    ],
    [
     "goblin",
-    136,
-    183
+    138,
+    174
    ],
    [
     "goblin",
-    137,
+    133,
+    181
+   ],
+   [
+    "goblin",
+    135,
+    190
+   ],
+   [
+    "goblin",
+    139,
     185
    ],
    [
     "goblin",
     133,
-    182
+    191
    ],
    [
     "goblin",
     132,
-    179
-   ],
-   [
-    "goblin",
-    138,
-    176
-   ],
-   [
-    "goblin",
-    123,
-    180
+    189
    ],
    [
     "dire_wolf",
-    33,
+    30,
+    120
+   ],
+   [
+    "dire_wolf",
+    30,
     124
    ],
    [
     "dire_wolf",
-    14,
-    116
+    23,
+    123
    ],
    [
     "dire_wolf",
-    12,
-    124
+    15,
+    120
    ],
    [
     "dire_wolf",
-    33,
-    112
-   ],
-   [
-    "dire_wolf",
-    31,
-    116
-   ],
-   [
-    "dire_wolf",
-    26,
-    125
-   ],
-   [
-    "goblin",
-    21,
-    149
-   ],
-   [
-    "goblin",
     19,
+    124
+   ],
+   [
+    "dire_wolf",
+    11,
+    127
+   ],
+   [
+    "goblin",
+    28,
     145
    ],
    [
     "goblin",
-    14,
-    148
-   ],
-   [
-    "goblin",
-    25,
-    150
-   ],
-   [
-    "goblin",
-    31,
-    150
-   ],
-   [
-    "goblin",
     21,
+    143
+   ],
+   [
+    "goblin",
+    22,
+    147
+   ],
+   [
+    "goblin",
+    34,
+    141
+   ],
+   [
+    "goblin",
+    17,
+    150
+   ],
+   [
+    "goblin",
+    22,
     141
    ],
    [
     "cultist_scout",
-    202,
+    194,
     54
    ],
    [
     "cultist_scout",
-    198,
-    52
+    203,
+    47
    ],
    [
     "cultist_scout",
-    195,
-    54
-   ],
-   [
-    "cultist_scout",
-    204,
-    50
-   ],
-   [
-    "cultist_scout",
-    190,
+    196,
     53
    ],
    [
-    "scarab",
-    131,
-    188
+    "cultist_scout",
+    206,
+    51
+   ],
+   [
+    "cultist_scout",
+    201,
+    49
    ],
    [
     "scarab",
-    135,
-    204
-   ],
-   [
-    "scarab",
-    120,
-    185
+    128,
+    203
    ],
    [
     "scarab",
     138,
-    200
+    204
+   ],
+   [
+    "scarab",
+    140,
+    195
+   ],
+   [
+    "scarab",
+    137,
+    186
+   ],
+   [
+    "scarab",
+    140,
+    204
    ],
    [
     "scarab",
     136,
-    197
-   ],
-   [
-    "scarab",
-    132,
-    202
+    204
    ]
   ],
   "pvp": [
@@ -5784,6 +6086,148 @@
     22,
     16
    ]
+  ],
+  "places": [
+   {
+    "name": "The Royal City of Aurelheim",
+    "rect": [
+     62,
+     46,
+     18,
+     10
+    ],
+    "clear": true
+   },
+   {
+    "name": "The Emerald Knights' Citadel",
+    "rect": [
+     58,
+     57,
+     16,
+     11
+    ],
+    "clear": true
+   },
+   {
+    "name": "The Northern Watchtower",
+    "rect": [
+     91,
+     11,
+     8,
+     8
+    ],
+    "clear": true
+   },
+   {
+    "name": "The Abbey of the Seven Arms",
+    "rect": [
+     43,
+     60,
+     13,
+     9
+    ],
+    "clear": true
+   },
+   {
+    "name": "The Northern Pinewood",
+    "rect": [
+     43,
+     28,
+     24,
+     12
+    ],
+    "clear": false
+   },
+   {
+    "name": "The Sapphire Crown Palace",
+    "rect": [
+     48,
+     150,
+     22,
+     14
+    ],
+    "clear": true
+   },
+   {
+    "name": "The Great Temple of Min-Hapi",
+    "rect": [
+     71,
+     158,
+     11,
+     9
+    ],
+    "clear": true
+   },
+   {
+    "name": "The Royal Library of Nefershal",
+    "rect": [
+     42,
+     165,
+     11,
+     9
+    ],
+    "clear": true
+   },
+   {
+    "name": "The City of the Sacred River",
+    "rect": [
+     80,
+     165,
+     19,
+     9
+    ],
+    "clear": true
+   },
+   {
+    "name": "The Golden Desert",
+    "rect": [
+     76,
+     144,
+     23,
+     13
+    ],
+    "clear": false
+   },
+   {
+    "name": "The Oasis of Regeneration",
+    "rect": [
+     42,
+     175,
+     12,
+     8
+    ],
+    "clear": true
+   },
+   {
+    "name": "Sapphire Harbour",
+    "rect": [
+     60,
+     179,
+     15,
+     5
+    ],
+    "clear": true
+   },
+   {
+    "name": "The Necropolis of the Forgotten Kings",
+    "rect": [
+     42,
+     190,
+     15,
+     11
+    ],
+    "clear": true
+   },
+   {
+    "name": "The Valley of the Ancient Gods",
+    "rect": [
+     76,
+     190,
+     23,
+     11
+    ],
+    "clear": true
+   }
   ],
   "areas": {
    "aurelheim": {

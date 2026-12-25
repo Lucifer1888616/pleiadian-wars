@@ -374,7 +374,7 @@
 
 - Given by: Hapu, Sapphire Guardian
 - After: The Sapphire Legions
-- Step 1: Turn back 6 Archonic soldiers along the southern river.
+- Step 1: Turn back 6 Archonic soldiers camped east of Nefershal.
 - Reward: Defense 6000 xp; Strength 4000 xp; Silversteel shield x1; Sapphire Crown +80
 
 ## The Battle of the Seven Bridges
@@ -826,3 +826,77 @@
 - Step 2: Ask Sean in Nefershal.
 - Step 3: Return to the Sanctuary and seal the covenant.
 - Reward: Devotion 3000 xp; Contemplation 1500 xp; Cape of the Open March x1
+
+## Nails for the New Roofs
+
+- Given by: Hollin, steward of the city
+- After: nothing
+- Step 1: Bring Hollin 3 iron bars.
+- Reward: Construction 900 xp; Smithing 300 xp; Copper coin x250
+
+## The Squire's Turn
+
+- Given by: Pim, a squire
+- After: nothing
+- Step 1: Drive off 4 dire wolves.
+- Reward: Attack 1200 xp; Defense 800 xp; Copper coin x200
+
+## Three Fires
+
+- Given by: Oda of the watch
+- After: nothing
+- Step 1: Light the three signal braziers around the pinewood.
+- Reward: Agility 900 xp; Navigation 600 xp; Ash arrows x200; Copper coin x100
+
+## What We Sing and Why
+
+- Given by: Abbess Ymma
+- After: nothing
+- Step 1: Read 'The Book of the Seven Arms' in the Sanctuary.
+- Step 2: Stay and hear the Abbess's answer.
+- Reward: Devotion 900 xp; Contemplation 600 xp; Healing draught x2
+
+## Two Books, One Argument
+
+- Given by: Teti, a copyist
+- After: nothing
+- Step 1: Read the Charter in Aurelheim and 'The Monad as Vessel' in Nefershal.
+- Step 2: Tell Teti what you found.
+- Reward: Contemplation 900 xp; Discernment 600 xp; Copper coin x200
+
+## The Ferry That Was
+
+- Given by: Ahset the ferrywoman
+- After: nothing
+- Step 1: Speak with Anu at Sapphire Harbour.
+- Step 2: Settle the mooring with Ahset.
+- Reward: Navigation 900 xp; Discernment 400 xp; Copper coin x200
+
+## A Harbour Must Eat
+
+- Given by: Anu, harbourmaster
+- After: nothing
+- Step 1: Bring Anu 5 cooked trout.
+- Reward: Cooking 800 xp; Fishing 600 xp; Copper coin x180
+
+## What the Water Needs
+
+- Given by: Sennu of the oasis
+- After: nothing
+- Step 1: Bring Sennu 3 rivermint.
+- Reward: Herbalism 900 xp; Healing draught x3
+
+## Back to Sleep
+
+- Given by: Meri, warden of the tombs
+- After: nothing
+- Step 1: Lay 5 tomb guardians to rest.
+- Reward: Strength 1500 xp; Defense 1000 xp; Copper coin x300
+
+## Picking Up Gods
+
+- Given by: Old Paser
+- After: nothing
+- Step 1: Raise the three fallen images in the valley.
+- Step 2: Answer Old Paser.
+- Reward: Archaeology 1200 xp; Contemplation 600 xp; Old relic x1

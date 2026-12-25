@@ -8,7 +8,7 @@ const STRUCTURES := {
 	"column": Vector2i(1, 1), "banner_emerald": Vector2i(1, 1), "banner_sapphire": Vector2i(1, 1),
 	"throne": Vector2i(1, 1), "pylon": Vector2i(2, 1), "obelisk_tall": Vector2i(1, 1), "minhapi_statue": Vector2i(3, 2),
 	"statue_small": Vector2i(1, 1), "tent": Vector2i(3, 2), "ruin_house": Vector2i(3, 3), "palisade": Vector2i(1, 1),
-	"black_cube": Vector2i(3, 3), "great_gear": Vector2i(3, 2), "star_arch": Vector2i(1, 1), "impossible_tower": Vector2i(3, 3), "pipe_stack": Vector2i(1, 1), "clockface": Vector2i(5, 1), "last_gate": Vector2i(5, 1), "banner_black": Vector2i(1, 1), "temple": Vector2i(7, 2), "monastery": Vector2i(5, 3),
+	"black_cube": Vector2i(3, 3), "great_gear": Vector2i(3, 2), "star_arch": Vector2i(1, 1), "tomb": Vector2i(2, 2), "impossible_tower": Vector2i(3, 3), "pipe_stack": Vector2i(1, 1), "clockface": Vector2i(5, 1), "last_gate": Vector2i(5, 1), "banner_black": Vector2i(1, 1), "temple": Vector2i(7, 2), "monastery": Vector2i(5, 3),
 }
 
 const DIRS: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0),
@@ -97,8 +97,24 @@ func _scatter(keep: Array[Vector2i]) -> void:
 				continue
 			if plan[2] == "wild" and not area_at(p, 0).is_empty():
 				continue
+			if plan[2] != "" and plan[2] != "wild" and _tidied(p):
+				continue
 			blocked[p] = true
 			props.append(p)
+
+## The named place at a spot, or "".
+func place_at(p: Vector2i) -> String:
+	for place in def.get("places", []):
+		if _rect(place.rect).has_point(p):
+			return place.name
+	return ""
+
+## Streets and courtyards are kept free of trees and rocks.
+func _tidied(p: Vector2i) -> bool:
+	return def.get("places", []).any(func(place): return place.clear and _rect(place.rect).has_point(p))
+
+static func _rect(r: Array) -> Rect2i:
+	return Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3]))
 
 func area_rect(id_of: String) -> Rect2i:
 	var area: Dictionary = def.areas[id_of]

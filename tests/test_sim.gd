@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -722,6 +722,13 @@ func _theology() -> void:
 	var again := Sim.new(1).add_player(2, "Seeker", save)
 	check(again.lore == p.lore and again.marks == p.marks, "reading and choices are saved")
 
+## A tile to stand on next to something.
+func beside(map: GameMap, at: Vector2i) -> Vector2i:
+	for d in GameMap.DIRS:
+		if map.walkable(at + d):
+			return at + d
+	return at
+
 ## Satisfies whatever the current stage asks for, then speaks to whoever ends it.
 func finish(sim: Sim, p: PlayerState, quest: String) -> void:
 	var def: Dictionary = DB.table("quests")[quest]
@@ -740,7 +747,7 @@ func finish(sim: Sim, p: PlayerState, quest: String) -> void:
 		for n in sim.npcs.values():
 			if n.type == who:
 				p.map_id = n.map
-				p.pos = sim.maps[n.map].find_path(n.pos + Vector2i(0, 6), func(t): return Sim._adjacent(t, n.pos), n.pos).back()
+				p.pos = beside(sim.maps[n.map], n.pos)
 		var reply: String = stage.choices[0].reply if stage.has("choices") else stage.reply
 		sim.command(p.id, {"t": "close"})
 		talk(sim, p, who, ["Report: " + def.name, reply] if def.get("optional", false) else [reply])
@@ -981,7 +988,7 @@ func _factions() -> void:
 		for n in sim.npcs.values():
 			if n.type == who:
 				p.map_id = n.map
-				p.pos = sim.maps[n.map].find_path(n.pos + Vector2i(0, 6), func(t): return Sim._adjacent(t, n.pos), n.pos).back()
+				p.pos = beside(sim.maps[n.map], n.pos)
 		for need in (def.requires if def.requires is Array else [def.requires]):
 			if need != "":
 				p.quests[need] = {"stage": 0, "kills": 0, "done": true}
@@ -1007,7 +1014,7 @@ func _factions() -> void:
 	for n in sim.npcs.values():
 		if n.type == "dame_ysara":
 			p.map_id = n.map
-			p.pos = sim.maps[n.map].find_path(n.pos + Vector2i(0, 6), func(t): return Sim._adjacent(t, n.pos), n.pos).back()
+			p.pos = beside(sim.maps[n.map], n.pos)
 	p.inv.fill(null)
 	p.add_item("copper_coin", 5000)
 	p.faction.emerald_knights = 80
@@ -1039,7 +1046,7 @@ func _tales() -> void:
 			for n in sim.npcs.values():
 				if n.type == def.giver:
 					p.map_id = n.map
-					p.pos = sim.maps[n.map].find_path(n.pos + Vector2i(0, 6), func(t): return Sim._adjacent(t, n.pos), n.pos).back()
+					p.pos = beside(sim.maps[n.map], n.pos)
 			# Not before the standing is there.
 			p.faction[f] = int(def.standing) - 1
 			sim.command(1, {"t": "close"})
@@ -1248,3 +1255,47 @@ func _ammunition() -> void:
 	check(p.count("arrows") == 500 and p.count("sigil_stone") == 70, "a creature's victim keeps the shots")
 	sim._die(p, other)
 	check(p.count("arrows") < 500, "a player's victim does not")
+
+func _places() -> void:
+	var sim := Sim.new(59)
+	var p := sim.add_player(1, "Surveyor")
+	var map: GameMap = sim.maps.world
+	var places: Array = map.def.places
+	check(places.size() >= 13, "the kingdoms have their places")
+	var spots: Array = []
+	for place in places:
+		var rect := GameMap._rect(place.rect)
+		var spot := Vector2i(-1, -1)
+		for x in range(rect.position.x, rect.end.x):
+			for y in range(rect.position.y, rect.end.y):
+				if spot.x < 0 and map.walkable(Vector2i(x, y)) and map.place_at(Vector2i(x, y)) == place.name:
+					spot = Vector2i(x, y)
+		check(spot.x >= 0, "one can stand in " + place.name)
+		check(not map.find_path(sim.region_spawn("greenriver"), func(t): return t == spot, spot).is_empty(), "and walk there: " + place.name)
+		spots.append(spot)
+	var navigation: int = p.xp.navigation
+	for spot in spots:
+		p.pos = spot
+		sim._discover(p)
+		sim._discover(p)
+	check(p.xp.navigation > navigation and p.count("cartographers_ring") == 1, "finding them all earns the ring, once")
+	# Nothing far above a newcomer's strength waits in the named places.
+	for n in sim.npcs.values():
+		if n.map == "world" and DB.table("npcs")[n.type].hostile and map.place_at(n.home) != "":
+			check(int(DB.table("npcs")[n.type].level) <= 25, "%s does not belong in %s" % [n.type, map.place_at(n.home)])
+	# Every resident's task, asked for and finished in conversation.
+	set_level(p, ["vitality"], 60)
+	var quests := DB.table("quests")
+	for id in quests:
+		if not id.begins_with("place_"):
+			continue
+		var def: Dictionary = quests[id]
+		p.inv.fill(null)
+		for n in sim.npcs.values():
+			if n.type == def.giver:
+				p.map_id = n.map
+				p.pos = beside(sim.maps[n.map], n.pos)
+		sim.command(1, {"t": "close"})
+		talk(sim, p, def.giver, ["About: " + def.name, def.accept])
+		finish(sim, p, id)
+		check(p.quests[id].done, "finished " + id)
