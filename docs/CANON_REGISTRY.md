@@ -103,6 +103,9 @@ Added with sea fishing (new): the moonray, and Old Cask's quest.
 Added with the higher training tiers (new): ironwood, sunwood, moonwort,
 starbloom and sunfruit, and the things made from them.
 
+Added with the conversations (new, awaiting the author's review): what 47
+people say of themselves, in `tools/talk.py`.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

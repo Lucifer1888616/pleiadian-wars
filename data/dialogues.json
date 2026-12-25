@@ -677,6 +677,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Because sitting still I think I know what she is. On the road I remember that I don't.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Eat before you are hungry and turn back before you must. Food can be taken in the middle of a fight; pride cannot.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Walk gently. The stones remember.",
     "options": [
@@ -713,6 +737,14 @@
       }
      },
      {
+      "text": "Why do you walk?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Any advice for the road?",
+      "goto": "topic_1"
+     },
+     {
       "text": "Farewell."
      }
     ]
@@ -726,9 +758,41 @@
    }
   ],
   "nodes": {
+   "topic_0": {
+    "text": "Two lumps of ore to a bar at the furnace, then bars to the anvil. Bronze first. Everyone wants to start at the other end.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "The Deepdelve Hills, far to the east, and the mine under them. Take a pickaxe and something to hit bats with.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Ore to the furnace, bar to the anvil. That's the whole of my philosophy.",
     "options": [
+     {
+      "text": "How do I work metal?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Where is better ore?",
+      "goto": "topic_1"
+     },
      {
       "text": "Farewell."
      }
@@ -992,6 +1056,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Bread, a blade and somewhere to put your coins. The strongbox does not lose things. You do.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "That there is good timber in Eastwold and bad people on Blackmoor, and somebody will pay for one and be robbed by the other.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Copper's copper. What'll it be?",
     "options": [
@@ -1169,6 +1257,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What should a beginner carry?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Heard anything lately?",
+      "goto": "topic_1"
      },
      {
       "text": "Show me your goods.",
@@ -5056,6 +5152,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Blades beat bows, bows beat sorcery, sorcery beats blades. Know which you face before you choose which you are.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "When the ground lights under you, move. I have buried strong men who thought that was advice for others.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "The Crown arms those who stand for it.",
     "options": [
@@ -5257,6 +5377,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "How should I fight?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "And the big ones?",
+      "goto": "topic_1"
      },
      {
       "text": "Show me the armoury.",
@@ -5582,6 +5710,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Who said what, when, and who wished they had. It is mostly the last.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Inscriptions here to begin. There is a disputed stele under Aurelheim, and in the Sunken Crypt an oracle that says nothing, which is harder.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Mind the scrolls.",
     "options": [
@@ -5752,6 +5904,14 @@
       }
      },
      {
+      "text": "What do you study?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Where can I learn discernment?",
+      "goto": "topic_1"
+     },
+     {
       "text": "What can the library spare?",
       "do": [
        [
@@ -5774,9 +5934,41 @@
    }
   ],
   "nodes": {
+   "topic_0": {
+    "text": "Stand where the harm would come through. The rest is polishing.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "North and east of here things grow stronger. The road will tell you so before the wolves do; listen to it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "The King's peace be on you.",
     "options": [
+     {
+      "text": "What is the knights' duty?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Anything to watch for?",
+      "goto": "topic_1"
+     },
      {
       "text": "Farewell."
      }
@@ -5791,9 +5983,41 @@
    }
   ],
   "nodes": {
+   "topic_0": {
+    "text": "Wet at one end and dry at the other, as ever. The crown is well.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Serpents in the sand, crocodiles in the river, and tombs that should be quieter than they are.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "The river watches.",
     "options": [
+     {
+      "text": "How is the kingdom?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Anything beyond the walls?",
+      "goto": "topic_1"
+     },
      {
       "text": "Farewell."
      }
@@ -6682,6 +6906,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "The wheel turns when the water likes. I have stopped taking it personally.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Goldmere, south of everything. Barley any fool can cut. Wheat takes a farmer who knows what they are about.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Grain first, gods after.",
     "options": [
@@ -6700,6 +6948,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "How goes the mill?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Where is there grain to spare?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -6935,6 +7191,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "I have learned to sit for a quarter hour without improving anything. My teacher calls it a beginning.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Sitting. You will want them to be for more, and that wanting is what you sit with.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Mind the wet floor.",
     "options": [
@@ -7005,6 +7285,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "How is your study?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What are the shrines for?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -7215,9 +7503,41 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Right more often than I like and wrong in ways he cannot hear. I expect my own child will say the same.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "I would have fewer oaths and more that people did without swearing to it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "State your business.",
     "options": [
+     {
+      "text": "How do you find your father?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What would you change?",
+      "goto": "topic_1"
+     },
      {
       "text": "Farewell."
      }
@@ -7422,9 +7742,41 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "That I should check him. I checked that too, and he was pleased, which spoiled it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "It never argues. I find that restful and, for study, useless.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Ask me something difficult.",
     "options": [
+     {
+      "text": "What does your master teach?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Do you like the river?",
+      "goto": "topic_1"
+     },
      {
       "text": "Farewell."
      }
@@ -8324,9 +8676,41 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "One order, then the next. None of them was large. That is the whole of it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "I am learning what the word is for. Do not hurry me.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Are you here to give the order?",
     "options": [
+     {
+      "text": "How did you come to this?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Do you regret it?",
+      "goto": "topic_1"
+     },
      {
       "text": "Farewell."
      }
@@ -11472,6 +11856,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Service before reward. The stores open to those who have given it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Where it is hard and not yet hopeless. The level of a thing is no secret; look before you swing.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Stand straight. There, you see, you can.",
     "options": [
@@ -11665,6 +12073,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What do the Knights ask?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Where should a knight train?",
+      "goto": "topic_1"
      },
      {
       "text": "Open the Knights' stores.",
@@ -12027,6 +12443,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "The river, the road and the sleep of people who will never know my name.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "A healing draught stops poison. Carry one into any place where things crawl.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "The river, the grain, the gate. In that order.",
     "options": [
@@ -12236,6 +12676,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What do you guard?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Any counsel?",
+      "goto": "topic_1"
      },
      {
       "text": "Open the Guardians' stores.",
@@ -12484,6 +12932,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Seven arms, one at a time. Anyone who masters all seven at once is lying or very tired.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Anyone. Belief is not collected at the door.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Wash your hands, then tell me what hurts.",
     "options": [
@@ -12661,6 +13133,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What is your order's rule?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "May anyone come?",
+      "goto": "topic_1"
      },
      {
       "text": "May I see the vestry?",
@@ -12884,6 +13364,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "A way of being glad on purpose. It is harder than it sounds and we do not always manage.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Back here, usually, with better questions.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Light is not a place you arrive at.",
     "options": [
@@ -13047,6 +13551,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What is the Radiant Path?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Where does the path lead?",
+      "goto": "topic_1"
      },
      {
       "text": "What does the Path share?",
@@ -13404,6 +13916,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "I hold a record of it. Whether a record is a memory is a question I have been permitted to keep open.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Instructions that arrive with no one behind them. I now ask who is speaking. It slows everything and I recommend it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "IDENTIFY. ...No. There is no one left to tell. Hello.",
     "options": [
@@ -13599,6 +14135,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "Do you remember being made?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What troubles you?",
+      "goto": "topic_1"
      },
      {
       "text": "Open the armoury.",
@@ -14939,6 +15483,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Some to help, some to look and a few to take. I am here partly to tell you which is which.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "It was built, and the people in it are not the less real for that. We are slow to learn it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Forgive the light. We are used to more of it.",
     "options": [
@@ -14989,6 +15557,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "Why have the Pleiadians come?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What do you make of this world?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -15101,6 +15677,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "The sky has an edge. You learn not to take it personally.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Out. Always out. But someone must mind the landing.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "You are the first visitor I did not have to imagine.",
     "options": [
@@ -15119,6 +15719,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What is it like to fly here?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Where would you go?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -15248,6 +15856,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Which of them? Here, late. In the hall behind me, not yet.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "It can be understood again. People mistake that for changing it, and are often improved.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "You are neither early nor late.",
     "options": [
@@ -15282,6 +15914,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What time is it?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Can the past be changed?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -15339,6 +15979,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Counts roofs, finds the holes, loses the argument about who pays.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Iron, chiefly, and people who finish what they start.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Mind the gutters. I have only just had them dug.",
     "options": [
@@ -15379,6 +16043,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What does a steward do?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What does the city need?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -15436,6 +16108,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "When I stop asking. So not yet.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "In the pinewood. From behind a wall. Very bravely.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "I'm not allowed to fight yet. Ask me anything else.",
     "options": [
@@ -15476,6 +16172,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "When will you be a knight?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Seen any wolves?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -15533,6 +16237,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Everything north, and not one thing that means to tell me its business.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "One may be an accident and two may be a feast. Three is a warning.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Quiet up here. That's how I like it, and how I don't trust it.",
     "options": [
@@ -15573,6 +16301,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What can you see from here?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Why three braziers?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -15697,6 +16433,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "One must not shout. Beyond that we are patient.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Old hymns, and one new one that is not very good. We sing it until it is.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Come in out of the wind, whatever you believe.",
     "options": [
@@ -15804,6 +16564,14 @@
       }
      },
      {
+      "text": "Must one believe to stay?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What do you sing?",
+      "goto": "topic_1"
+     },
+     {
       "text": "Farewell."
      }
     ]
@@ -15876,6 +16644,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "If I only copied what I agreed with, the library would be one shelf.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Scattered. Look for lecterns, in halls and crypts and under things.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "If you must touch, wash first.",
     "options": [
@@ -15929,6 +16721,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "Do you agree with what you copy?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Where are the rare books?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -16042,6 +16842,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Under a bridge, in a manner of speaking. Progress.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "I am thinking of getting a real boat. Anu at the harbour builds them, if you bring the wood.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "No ferry today. The bridge has ruined me.",
     "options": [
@@ -16082,6 +16906,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "Where did the ferry go?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Do you miss the water?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -16198,6 +17030,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Board at a mooring and click the water where you want to be. Click a mooring to go ashore. There are no other rules that will not drown you.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Four isles, fish worth catching and a few hulls that were less lucky than yours.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Tie up wherever. Nothing's come in since spring.",
     "options": [
@@ -16289,6 +17145,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "How do I sail?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What is out there?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -16532,6 +17396,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "It comes up from far down. Past that I do not know, and I have asked.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Mint here. The finer herbs want a fen and patience: try Marrowfen.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Drink. Talk after.",
     "options": [
@@ -16694,6 +17582,14 @@
       }
      },
      {
+      "text": "Why is the water sweet here?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What grows?",
+      "goto": "topic_1"
+     },
+     {
       "text": "Farewell."
      }
     ]
@@ -16749,6 +17645,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Something reminds them they had orders. I try to remind them they are dead, gently first.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Often. I bring a lamp and somebody's name to say.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "They are resting. Mostly.",
     "options": [
@@ -16789,6 +17709,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "Why do they wake?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Are you afraid down there?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -16955,6 +17883,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Somebody's. That is enough reason to stand them up straight.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Not in words. My back answers me every time I lift one.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Gods come down like anyone. Somebody has to pick them up.",
     "options": [
@@ -17021,6 +17973,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "Who were these gods?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Do they answer?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -17095,6 +18055,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "The best metal your Defence allows, head to shin, and a kite on your arm. Bronze to steel I sell; the finer you make or win.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "So the face that matters is the one you go home with.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Full helm, platebody, legs and a kite to hide behind. Try it on in your head first.",
     "options": [
@@ -17148,6 +18132,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What should I wear?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Why those great helms?",
+      "goto": "topic_1"
      },
      {
       "text": "Show me the armoury.",
@@ -17281,6 +18273,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Oak and yew for anyone. Ironwood to the south for a woodcutter of forty. Sunwood grows only at Highcrown, and wants seventy.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Trails by the road for a beginner. The deer runs want thirty, and the great stag's track sixty.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Boar by the paths, bear past the stream. The crypt stair I leave alone.",
     "options": [
@@ -17391,6 +18407,14 @@
       }
      },
      {
+      "text": "What grows in Eastwold?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Any good hunting?",
+      "goto": "topic_1"
+     },
+     {
       "text": "What do you sell?",
       "do": [
        [
@@ -17497,6 +18521,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Iron by the door, better the further in, and golems sitting on the best of it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Every common ore in the open, two furnaces and two anvils. There are old barrow diggings if you have the eye.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Soft ore by the road, good ore underground, best ore where the golems sit.",
     "options": [
@@ -17577,6 +18625,14 @@
       }
      },
      {
+      "text": "What is down the mine?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "And the hills?",
+      "goto": "topic_1"
+     },
+     {
       "text": "I need supplies.",
       "do": [
        [
@@ -17641,6 +18697,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Barley and flax today. Wheat at thirty, sunfruit at sixty, and both bake.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Badly, early and every day.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Barley on the left, flax on the right, and shut the gate on your way.",
     "options": [
@@ -17681,6 +18761,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What can I grow here?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "How do you manage it all?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -17738,6 +18826,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Rats, mostly. And an old stone people quarrel over, if quarrels are what you collect.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "I was quick and small and nobody else put their hand up.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Mind where you step. Mind what steps on you.",
     "options": [
@@ -17778,6 +18890,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "How bad is it down there?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "How did you come to this work?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -17927,6 +19047,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Mint for anyone, moonwort at twenty-five. Starbloom is down the cavern and wants fifty-five and a strong stomach.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Two moonwort make a strong draught, two starbloom a great one. Either stops poison.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "If it grows here it either mends you or it doesn't.",
     "options": [
@@ -18061,6 +19205,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What do you gather?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What can be brewed?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -18249,6 +19401,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Cloth, salt, a little hope. They took the first two.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Strongboxes, if your fingers are clever enough, and Red Hark sitting at the back of it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "I had a cart once. It was a good cart.",
     "options": [
@@ -18372,6 +19548,14 @@
       }
      },
      {
+      "text": "What did you trade?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What is in the bandit keep?",
+      "goto": "topic_1"
+     },
+     {
       "text": "Farewell."
      }
     ]
@@ -18427,6 +19611,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "So that there is one door on this coast that opens to anyone who is running.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Sunwood behind the hall, a rope walk for the nimble, and the armourer inside.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Highcrown is open. Behave as if it could close.",
     "options": [
@@ -18467,6 +19675,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What is Highcrown for?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Can I train here?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -18524,6 +19740,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Every bench a maker needs within twenty paces, and the strongbox. No excuses.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Doing the dull part as if somebody were watching. I usually am.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Every bench in this room has taught somebody patience.",
     "options": [
@@ -18568,6 +19808,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "What is in this hall?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What makes good work?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -18704,6 +19952,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "What happened today. Who is ill. Once, that I was angry with her. She took it quietly, as she takes everything.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "I have had answers and I have had weather. I try not to promote the one into the other.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Come in off the water. She and I were just talking; I did most of it.",
     "options": [
@@ -18785,6 +20057,14 @@
       }
      },
      {
+      "text": "What do you say to her?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Does she answer?",
+      "goto": "topic_1"
+     },
+     {
       "text": "Farewell."
      }
     ]
@@ -18840,6 +20120,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Mackerel close in off the west and north, tuna further out, moonray at the far corners. Your Fishing says which will look at your net.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Four that I know. Someone's loss is timber if you have an eye for it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Boats. Ask me about boats. The other thing, ask Nerea.",
     "options": [
@@ -18880,6 +20184,14 @@
         }
        ]
       }
+     },
+     {
+      "text": "Where do the fish run?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Any wrecks?",
+      "goto": "topic_1"
      },
      {
       "text": "Farewell."
@@ -19014,6 +20326,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "Describe her freely. Only do not stop as if you had finished.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Silence can be just as pleased with itself as speech. Watch it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "I was about to say something of her. I have thought better of it.",
     "options": [
@@ -19069,6 +20405,14 @@
       }
      },
      {
+      "text": "Why not describe her?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Is silence better, then?",
+      "goto": "topic_1"
+     },
+     {
       "text": "Farewell."
      }
     ]
@@ -19082,9 +20426,41 @@
    }
   ],
   "nodes": {
+   "topic_0": {
+    "text": "Trim the lamp, sweep, and try not to have insights.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Yes. I did not expect to be able to say something that simple.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "I've lit this lamp four hundred times. I still don't know what to call what I mean by it.",
     "options": [
+     {
+      "text": "What do you do all day?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Do you like it here?",
+      "goto": "topic_1"
+     },
      {
       "text": "Farewell."
      }
@@ -19166,6 +20542,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "After supper, outside. A cracked pot does not care who wins.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Not anything. The skill is in telling, and then in not giving up too early.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Show me your hands before you show me your opinions.",
     "options": [
@@ -19234,6 +20634,14 @@
       }
      },
      {
+      "text": "Do you never argue about her?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Can anything be mended?",
+      "goto": "topic_1"
+     },
+     {
       "text": "Farewell."
      }
     ]
@@ -19247,9 +20655,41 @@
    }
   ],
   "nodes": {
+   "topic_0": {
+    "text": "The same hinge as last week, better.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Few visitors. You are an exception I am putting up with.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Broken things to the left. Mended to the right. Arguments outside.",
     "options": [
+     {
+      "text": "What are you making?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Why work on an island?",
+      "goto": "topic_1"
+     },
      {
       "text": "Farewell."
      }
@@ -19385,6 +20825,30 @@
      }
     ]
    },
+   "topic_0": {
+    "text": "A star's rising, by a finger's width. Somebody will sail by the corrected table and never know. Lovely.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Unasked ones, a little.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Yesterday I was wrong about a star. A good day. Ask me anything, and then ask me how I know.",
     "options": [
@@ -19466,6 +20930,14 @@
       }
      },
      {
+      "text": "What did you get wrong?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Does no question offend you?",
+      "goto": "topic_1"
+     },
+     {
       "text": "Farewell."
      }
     ]
@@ -19479,9 +20951,41 @@
    }
   ],
   "nodes": {
+   "topic_0": {
+    "text": "Where the sun comes down against that stone. It has moved since my grandmother, or she was careless.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "I think I will look again next year.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
    "hello": {
     "text": "Hold still. You're in front of the horizon.",
     "options": [
+     {
+      "text": "What are you sighting?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Which do you think?",
+      "goto": "topic_1"
+     },
      {
       "text": "Farewell."
      }

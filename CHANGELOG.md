@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Everyone has something to talk about: 47 people who had only a greeting now
+  answer questions, many of them saying where things are. Protocol 36.
 - Craftable longbows at 72 and 90 and sceptres at 70 and 90, made from ironwood
   and sunwood. They stopped at 58 and 48. Protocol 35.
 - A game starts several seconds sooner, and opening the world map no longer

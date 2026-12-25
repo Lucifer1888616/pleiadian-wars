@@ -17,6 +17,7 @@ from isles import settle_isles
 from lands import open_lands
 from deeds import do_deeds
 from training import train
+from talk import TALK
 FAITHS = {}
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data"
@@ -1656,6 +1657,10 @@ do_deeds(globals())
 train(globals())
 compose(M, O)
 settle_isles(globals())
+
+for who, said in TALK.items():
+    assert who in N, who
+    TOPICS.setdefault(who, []).extend(said)
 
 def needs(q):
     r = q["requires"]

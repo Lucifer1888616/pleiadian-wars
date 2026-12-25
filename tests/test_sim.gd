@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1885,3 +1885,21 @@ func _ladders() -> void:
 			var share: float = harm[style] / harm.melee
 			print("  level %d %s does %d%% of a sword's harm a second" % [level, style, share * 100.0])
 			check(share > 0.33 and share < 1.0, "%s at %d is in step with the sword (%d%%)" % [style, level, share * 100.0])
+
+func _conversation() -> void:
+	# Everyone has something to talk about, and every topic can be asked and left.
+	var sim := Sim.new(113)
+	var p := sim.add_player(1, "Talker")
+	set_level(p, ["vitality"], 90)
+	p.hp = 90
+	var talked := {}
+	for n in sim.npcs.values():
+		if talked.has(n.type) or not DB.table("dialogues").has(n.type):
+			continue
+		talked[n.type] = true
+		var nodes: Dictionary = DB.table("dialogues")[n.type].nodes
+		var topics: Array = nodes.hello.options.filter(func(o): return o.get("goto", "").begins_with("topic_"))
+		check(not topics.is_empty(), n.type + " has something to say")
+		for option in topics:
+			var text: String = nodes[option.goto].text
+			check(text.length() > 10 and text.length() < 260, "%s: a reply that fits the window" % n.type)
