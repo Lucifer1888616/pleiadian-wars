@@ -31,5 +31,6 @@ Architects understood.
 | The Impossible Tower | Taller within than without; where someone worked, and left |
 | The Seven Bridges | North of Aurelheim, where the war is fought over water |
 | The Black Citadel | The last wall of those who call themselves the rightful order |
+| Frostpeak | The north-east snows, where the forgotten dragon keeps |
 
 The Hermitage above Greenriver appears only in *The Prophet's Road*.

@@ -1668,6 +1668,235 @@
    "cape": "sapphire_cape"
   }
  },
+ "hill_giant": {
+  "name": "Grum, the hill giant",
+  "look": "troll",
+  "level": 38,
+  "hp": 170,
+  "attack": 34,
+  "defence": 22,
+  "max_hit": 11,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 300,
+    "max": 600
+   },
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 3,
+    "max": 6
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 1,
+    "min": 2,
+    "max": 4
+   },
+   {
+    "item": "mithralite_bar",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 200,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#b89070",
+   "cloth": "#5a4a2a"
+  },
+  "scale": 2.2,
+  "boss": true,
+  "weak": "stab",
+  "slam": {
+   "every": 9,
+   "delay": 4,
+   "damage": 14,
+   "shape": "turns",
+   "warn": "lifts both fists. Get close, or get away!"
+  }
+ },
+ "seven_eyed_serpent": {
+  "name": "The Seven-Eyed Serpent",
+  "look": "serpent",
+  "level": 46,
+  "hp": 230,
+  "attack": 60,
+  "defence": 26,
+  "max_hit": 18,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 500,
+    "max": 900
+   },
+   {
+    "item": "healing_draught",
+    "chance": 1,
+    "min": 2,
+    "max": 4
+   },
+   {
+    "item": "resonance_crystal",
+    "chance": 1,
+    "min": 3,
+    "max": 8
+   }
+  ],
+  "aggro": 3,
+  "respawn": 220,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#3a7a4a",
+   "cloth": "#d8c878"
+  },
+  "scale": 1.3,
+  "boss": true,
+  "weak": "slash",
+  "venom": 24
+ },
+ "tomb_scarab": {
+  "name": "Tomb scarab",
+  "look": "scarab",
+  "level": 30,
+  "hp": 20,
+  "attack": 26,
+  "defence": 18,
+  "max_hit": 3,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 0.6,
+    "min": 10,
+    "max": 40
+   }
+  ],
+  "aggro": 4,
+  "respawn": 25,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#a88028"
+  },
+  "weak": "crush"
+ },
+ "clockwork_pharaoh": {
+  "name": "The Clockwork Pharaoh",
+  "look": "pharaoh",
+  "level": 56,
+  "hp": 190,
+  "attack": 42,
+  "defence": 30,
+  "max_hit": 10,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 900,
+    "max": 1600
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 1,
+    "min": 3,
+    "max": 5
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 1,
+    "min": 50,
+    "max": 120
+   }
+  ],
+  "aggro": 3,
+  "respawn": 240,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#d8a83a",
+   "cloth": "#2257b8"
+  },
+  "scale": 1.7,
+  "boss": true,
+  "weak": "crush",
+  "summon": {
+   "type": "tomb_scarab",
+   "count": 2,
+   "at": [
+    50
+   ]
+  },
+  "slam": {
+   "every": 11,
+   "delay": 3,
+   "damage": 12,
+   "warn": "points at the ground. Move!"
+  }
+ },
+ "frost_dragon": {
+  "name": "The Forgotten Dragon of Frostpeak",
+  "look": "dragon",
+  "level": 68,
+  "hp": 260,
+  "attack": 48,
+  "defence": 34,
+  "max_hit": 10,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 3000,
+    "max": 6000
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 1,
+    "min": 4,
+    "max": 8
+   },
+   {
+    "item": "sevenfold_bar",
+    "chance": 1,
+    "min": 1,
+    "max": 3
+   }
+  ],
+  "aggro": 4,
+  "respawn": 300,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#7ab0c8",
+   "cloth": "#e8f0f4"
+  },
+  "scale": 1.5,
+  "boss": true,
+  "weak": "stab",
+  "slam": {
+   "every": 9,
+   "delay": 3,
+   "damage": 16,
+   "shape": "line",
+   "warn": "draws a long breath. Out of its path!"
+  }
+ },
  "cow": {
   "name": "Cow",
   "look": "cow",

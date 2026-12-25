@@ -307,6 +307,12 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 			return _wraith(Color(colors.get("skin", "#dbe4ee")), Color(colors.get("cloth", "#8c9ab0")))
 		"troll":
 			return _troll(Color(colors.get("skin", "#93a8b8")), Color(colors.get("cloth", "#4c4a52")))
+		"serpent":
+			return _serpent(Color(colors.get("skin", "#3a7a4a")), Color(colors.get("cloth", "#d8c878")))
+		"pharaoh":
+			return _pharaoh(Color(colors.get("skin", "#d8a83a")), Color(colors.get("cloth", "#2257b8")))
+		"dragon":
+			return _dragon(Color(colors.get("skin", "#7ab0c8")), Color(colors.get("cloth", "#e8f0f4")))
 		"husk":
 			return _husk(Color(colors.get("skin", "#cfd8ff")), Color(colors.get("cloth", "#232850")))
 		"seraph":
@@ -1338,6 +1344,108 @@ static func starfield() -> Node3D:
 	node.mesh = st.commit()
 	node.material_override = glow
 	return node
+
+## Coils on the ground, a reared neck, and seven eyes.
+static func _serpent(scales: Color, belly: Color) -> Node3D:
+	var root := Node3D.new()
+	root.set_meta("beast", true)
+	var torso := _part(root, Vector3(0, 0.16, 0), "torso", func(b: Builder):
+		var coil: Array = []
+		for i in 40:
+			var t := i / 39.0
+			var a := t * TAU * 2.1 + 1.2
+			var r := 0.78 - t * 0.42
+			var thick := 0.035 + 0.15 * minf(t * 2.2, 1.0)
+			coil.append([Vector3(cos(a) * r, t * 0.2 - 0.02 + (thick - 0.15) * 0.5, sin(a) * r), thick, thick])
+		b.tube(coil, 10, scales, belly, true, scales.darkened(0.35))
+		# the rearing neck
+		b.tube([[coil[-1][0], 0.18, 0.18], [Vector3(0, 0.45, -0.05), 0.17, 0.16], [Vector3(0, 0.75, -0.02), 0.14, 0.13], [Vector3(0, 0.98, 0.14), 0.11, 0.1]], 12, scales, belly, true, scales.darkened(0.3))
+		for i in 7:
+			var y := 0.4 + i * 0.09
+			b.tube([[Vector3(0, y, -0.2 + i * i * 0.004), 0.012, 0.04], [Vector3(0, y + 0.09, -0.32 + i * i * 0.005), 0.002, 0.002]], 5, belly.darkened(0.2)))
+	_part(torso, Vector3(0, 0.98, 0.14), "head", func(b: Builder):
+		b.tube([[Vector3(0, 0, -0.04), 0.1, 0.09], [Vector3(0, 0.03, 0.12), 0.17, 0.09], [Vector3(0, 0.02, 0.26), 0.12, 0.065], [Vector3(0, 0.0, 0.4), 0.05, 0.035]], 12, scales, belly)
+		b.tube([[Vector3(0, -0.06, 0.06), 0.09, 0.03], [Vector3(0, -0.11, 0.34), 0.035, 0.015]], 8, belly)
+		for eye in [[0.0, 0.115, 0.16], [-0.07, 0.1, 0.19], [0.07, 0.1, 0.19], [-0.125, 0.065, 0.13], [0.125, 0.065, 0.13], [-0.085, 0.07, 0.29], [0.085, 0.07, 0.29]]:
+			var at := Vector3(eye[0], eye[1], eye[2])
+			b.blob(at, Vector3(0.027, 0.022, 0.024), Color("#ffd23a"), 8, 0.0)
+			b.blob(at + Vector3(0, 0.004, 0.022), Vector3(0.006, 0.016, 0.004), Color("#140a04"), 5, 0.0)
+		for x in [-0.045, 0.045]:
+			b.rod(Vector3(x, -0.02, 0.33), Vector3(x, -0.13, 0.34), 0.015, 0.002, 5, Color("#f0ead0"))
+		b.rod(Vector3(0, -0.06, 0.36), Vector3(0, -0.08, 0.52), 0.008, 0.006, 4, Color("#c8283a"))
+		for x in [-1, 1]:
+			b.rod(Vector3(0, -0.08, 0.52), Vector3(x * 0.04, -0.09, 0.58), 0.006, 0.001, 3, Color("#c8283a")))
+	return root
+
+## A king of brass in a striped headcloth, with crook and flail.
+static func _pharaoh(brass: Color, lapis: Color) -> Node3D:
+	var root := _automaton(brass, lapis)
+	var torso: Node3D = root.get_node("torso")
+	_part(torso, Vector3.ZERO, "regalia", func(b: Builder):
+		b.fixed = "metal"
+		# the headcloth, in bands, falling to the shoulders
+		for i in 9:
+			var y := 1.04 - i * 0.055
+			var w := 0.14 + i * 0.017
+			b.loft([[Vector3(0, y - 0.055, -0.03 - i * 0.008), w + 0.016, 0.12], [Vector3(0, y, -0.03 - i * 0.008), w, 0.115]], 12, lapis if i % 2 else brass, 0.35, false)
+		b.loft([[Vector3(0, 1.04, 0), 0.145, 0.135], [Vector3(0, 1.12, -0.01), 0.05, 0.05]], 12, brass)
+		b.tube([[Vector3(0, 0.99, 0.14), 0.016, 0.016], [Vector3(0, 1.1, 0.17), 0.028, 0.012], [Vector3(0, 1.15, 0.2), 0.008, 0.008]], 8, Color("#d8382a"))
+		b.tube([[Vector3(0, 0.7, 0.13), 0.035, 0.035], [Vector3(0, 0.5, 0.2), 0.022, 0.022]], 8, lapis)
+		b.loft([[Vector3(0, 0.66, 0.02), 0.3, 0.2], [Vector3(0, 0.72, 0.01), 0.18, 0.14]], 16, brass, 2.0, false))
+	return root
+
+## Four legs, a long neck and tail, and two great wings.
+static func _dragon(scales: Color, frost: Color) -> Node3D:
+	var root := Node3D.new()
+	root.set_meta("beast", true)
+	var torso := _part(root, Vector3(0, 0.95, 0), "torso", func(b: Builder):
+		b.tube([[Vector3(0, 0.0, -0.72), 0.17, 0.19], [Vector3(0, 0.0, -0.45), 0.36, 0.37], [Vector3(0, -0.03, -0.1), 0.34, 0.34],
+			[Vector3(0, 0.04, 0.3), 0.42, 0.45], [Vector3(0, 0.14, 0.58), 0.26, 0.3]], 14, scales, frost, true, scales.darkened(0.3))
+		b.tube([[Vector3(0, 0.0, -0.68), 0.18, 0.19], [Vector3(0, -0.12, -1.15), 0.12, 0.12], [Vector3(0.12, -0.42, -1.55), 0.075, 0.075],
+			[Vector3(0.4, -0.66, -1.75), 0.04, 0.04], [Vector3(0.72, -0.72, -1.72), 0.004, 0.004]], 10, scales, frost, true, scales.darkened(0.3))
+		for i in 13:
+			var z := -1.0 + i * 0.13
+			var h := 0.37 + 0.08 * sin(i * 0.5) if z > -0.6 else 0.16
+			b.tube([[Vector3(0, h - 0.06 if z > -0.6 else -0.02 + i * 0.03, z), 0.02, 0.07], [Vector3(0, (h if z > -0.6 else 0.06 + i * 0.03) + 0.18, z - 0.09), 0.002, 0.002]], 5, frost))
+	var head := _part(torso, Vector3(0, 0.2, 0.58), "head", func(b: Builder):
+		b.tube([[Vector3(0, -0.05, -0.08), 0.2, 0.22], [Vector3(0, 0.32, 0.2), 0.13, 0.15], [Vector3(0, 0.66, 0.34), 0.11, 0.12]], 12, scales, frost, true, scales.darkened(0.3))
+		b.tube([[Vector3(0, 0.66, 0.26), 0.12, 0.13], [Vector3(0, 0.72, 0.46), 0.17, 0.14], [Vector3(0, 0.66, 0.68), 0.1, 0.08], [Vector3(0, 0.63, 0.88), 0.07, 0.05]], 12, scales, frost)
+		b.tube([[Vector3(0, 0.56, 0.46), 0.11, 0.05], [Vector3(0, 0.49, 0.82), 0.05, 0.025]], 10, scales.darkened(0.15), frost)
+		for i in 5:
+			for x in [-1, 1]:
+				var z := 0.56 + i * 0.065
+				b.rod(Vector3(x * (0.095 - i * 0.012), 0.615, z), Vector3(x * (0.092 - i * 0.012), 0.55, z), 0.018, 0.001, 4, Color("#f4f0e4"))
+		for x in [-1, 1]:
+			b.blob(Vector3(x * 0.13, 0.76, 0.52), Vector3(0.033, 0.03, 0.035), Color("#9ff0ff"), 8, 0.0)
+			b.blob(Vector3(x * 0.155, 0.762, 0.535), Vector3(0.006, 0.02, 0.008), Color("#08141c"), 5, 0.0)
+			b.tube([[Vector3(x * 0.1, 0.82, 0.38), 0.05, 0.05], [Vector3(x * 0.22, 1.02, 0.16), 0.03, 0.03], [Vector3(x * 0.28, 1.1, -0.08), 0.003, 0.003]], 8, frost.darkened(0.15))
+			b.rod(Vector3(x * 0.04, 0.66, 0.89), Vector3(x * 0.05, 0.7, 0.9), 0.02, 0.012, 6, scales.darkened(0.4)))
+	head.name = "head"
+	for side in [-1, 1]:
+		_part(torso, Vector3(side * 0.3, 0.32, 0.18), "wing_%d" % side, func(b: Builder):
+			var elbow := Vector3(side * 0.7, 0.55, -0.15)
+			var wrist := Vector3(side * 1.35, 0.75, -0.35)
+			b.rod(Vector3.ZERO, elbow, 0.08, 0.055, 7, scales.darkened(0.2))
+			b.rod(elbow, wrist, 0.055, 0.035, 7, scales.darkened(0.2))
+			var tips: Array[Vector3] = [wrist + Vector3(side * 0.5, -0.05, -0.25), wrist + Vector3(side * 0.2, -0.55, -0.65),
+				elbow + Vector3(side * 0.15, -0.55, -0.7), Vector3(side * 0.1, -0.15, -0.65)]
+			for tip in tips.slice(0, 3):
+				b.rod(wrist if tip != tips[2] else elbow, tip, 0.025, 0.004, 5, scales.darkened(0.25))
+			var membrane := scales.lerp(frost, 0.45)
+			for tri in [[wrist, tips[0], tips[1]], [wrist, tips[1], elbow], [elbow, tips[1], tips[2]], [elbow, tips[2], tips[3]], [Vector3.ZERO, elbow, tips[3]]]:
+				b.tri(tri[0], tri[1], tri[2], membrane, tri[0] + Vector3(0, -1, 0))
+				b.tri(tri[0] + Vector3(0, -0.008, 0), tri[1] + Vector3(0, -0.008, 0), tri[2] + Vector3(0, -0.008, 0), membrane.darkened(0.25), tri[0] + Vector3(0, 1, 0)))
+	for leg in [["leg_l", -0.34, 0.34, false], ["leg_r", 0.34, 0.34, false], ["arm_l", -0.34, -0.45, true], ["arm_r", 0.34, -0.45, true]]:
+		var rear: bool = leg[3]
+		var upper := _part(root, Vector3(leg[1], 0.86, leg[2]), leg[0], func(b: Builder):
+			b.tube([[Vector3(0, 0.1, 0), 0.11, 0.18 if rear else 0.14], [Vector3(0, -0.2, 0.03 if rear else 0.0), 0.11, 0.15], [Vector3(0, -0.42, -0.14 if rear else 0.04), 0.07, 0.08]], 10, scales))
+		_part(upper, Vector3(0, -0.42, -0.14 if rear else 0.04), "knee", func(b: Builder):
+			var foot := Vector3(0, -0.36, 0.16 if rear else 0.02)
+			b.tube([[Vector3.ZERO, 0.075, 0.085], [foot, 0.055, 0.06]], 9, scales.darkened(0.1))
+			for t in [-0.07, 0.0, 0.07]:
+				b.tube([[foot, 0.04, 0.035], [foot + Vector3(t, -0.05, 0.13), 0.025, 0.02]], 6, scales.darkened(0.2))
+				b.rod(foot + Vector3(t, -0.05, 0.13), foot + Vector3(t * 1.2, -0.075, 0.2), 0.016, 0.001, 4, Color("#e8e4d8")))
+	return root
 
 ## The Lady: green, gold-eyed, in white linen, with exactly seven arms.
 static func minhapi() -> Node3D:

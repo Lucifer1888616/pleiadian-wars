@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1098,3 +1098,67 @@ func _wayfinder() -> void:
 					check(way.has("pos"), "a route from %s to %s" % [from, next.map])
 	var way := Wayfinder.towards("world", Vector2i(130, 110), {"map": "temple_time", "pos": Vector2i(1, 1)})
 	check(way.door == "Door outside time", "the right door")
+
+func _beasts() -> void:
+	var sim := Sim.new(37)
+	var p := sim.add_player(1, "Hunter")
+	set_level(p, ["vitality"], 80)
+	var find := func(type: String) -> Dictionary:
+		for n in sim.npcs.values():
+			if n.type == type and not n.has("owner"):
+				return n
+		return {}
+	var beside := func(n: Dictionary):
+		p.map_id = n.map
+		for d in GameMap.DIRS:
+			if sim.maps[n.map].walkable(n.pos + d):
+				p.pos = n.pos + d
+				break
+		p.hp = p.level("vitality")
+	# The quake falls around the giant, not beside it.
+	var giant: Dictionary = find.call("hill_giant")
+	beside.call(giant)
+	giant.target = p.id
+	giant.smashes = 1  # the smash underfoot has been; the ring is next
+	sim.tick()
+	var ring: Array = sim.hazards.filter(func(h): return h.source == giant.id)[0].tiles
+	check(not p.pos in ring and ring.all(func(t): return Sim._distance(t, giant.pos) >= 2), "a ring with a safe middle")
+	sim.hazards.clear()
+	# The breath runs out from the dragon through the hunter.
+	var dragon: Dictionary = find.call("frost_dragon")
+	beside.call(dragon)
+	dragon.target = p.id
+	sim.tick()
+	var line: Array = sim.hazards.filter(func(h): return h.source == dragon.id)[0].tiles
+	check(p.pos in line and line.size() > 8, "a line of breath")
+	sim.hazards.clear()
+	dragon.target = 0
+	# Venom goes on hurting until a draught stops it.
+	beside.call(find.call("seven_eyed_serpent"))
+	p.venom = 40
+	p.pos = sim.region_spawn("sanctuary")
+	var before := p.hp
+	run(sim, 16)
+	check(p.hp < before, "venom hurts")
+	p.inv.fill(null)
+	p.add_item("healing_draught", 1)
+	sim.command(1, {"t": "item", "slot": 0, "action": "eat"})
+	check(p.venom == 0 and sim.snapshot(1).you.venom == false, "a draught stops it")
+	# The pharaoh calls its beetles, and they leave with it.
+	var king: Dictionary = find.call("clockwork_pharaoh")
+	beside.call(king)
+	king.target = p.id
+	king.hp = int(DB.table("npcs").clockwork_pharaoh.hp) / 3
+	var count := sim.npcs.size()
+	sim.tick()
+	check(sim.npcs.size() == count + 2, "beetles called")
+	var beetle: Dictionary = sim.npcs.values().filter(func(n): return n.has("owner"))[0]
+	p.engaged_by = king.id
+	p.engaged_until = sim.tick_count + 20
+	check(not sim._engaged_elsewhere(p, beetle), "the called may be fought at once")
+	run(sim, 3)
+	check(sim.npcs.size() == count + 2, "not called twice")
+	king.alive = false
+	king.respawn_at = sim.tick_count + 500
+	sim.tick()
+	check(sim.npcs.size() == count, "they leave when their king falls")

@@ -28,6 +28,7 @@ var id: int
 var name: String
 var map_id := "world"
 var region := ""  # where they were last tick; not saved
+var venom := 0  # ticks of poison left; not saved
 var pos := Vector2i(134, 108)
 var species := "human"
 var created := false

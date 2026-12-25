@@ -515,6 +515,8 @@ func apply(s: Dictionary) -> void:
 	_run.queue_redraw()
 	_area.text = view.map.style_at(minimap.centre).name
 	_status.text = "Combat level: %d" % you.level
+	if you.get("venom", false):
+		_status.text += "\nPoisoned: drink a healing draught"
 	if s.get("festival", false):
 		_status.text += "\nFestival of the Rising River"
 	var pile: Dictionary = s.get("pile", {})

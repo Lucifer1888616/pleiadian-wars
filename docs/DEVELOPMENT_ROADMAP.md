@@ -12,7 +12,7 @@
 | 6 Opening story and factions | Acts I to VIII, 12 of 13 factions (the thirteenth is the enemy) |
 | 7 Marches, Pale Wilderness, Saturnian Depths | All regions in the brief built, plus an anchorage and a temple |
 | 8 Multiplayer and security | Core works; social features not started |
-| 9 Endgame, bosses, dimensional travel | 9 of 11 bosses, plus a siege captain |
+| 9 Endgame, bosses, dimensional travel | 13 bosses, four of them optional, plus a siege captain |
 | 10 Optimise and polish | Ongoing |
 
 ## The first vertical slice
@@ -32,8 +32,8 @@ and load.
 - In Act III, *The Six Faces of Dominion* is six monuments, not the
   six Guardians as bosses.
 - Species-specific animations and backgrounds.
-- Monsters: trolls, giants, spirits, corrupted knights, serpents, crocodilians,
-  dragons, legionaries, constructs, sentinels, wardens, parasites, guardians.
+- Monsters not yet in: crocodilians, desert serpents, crystal guardians and
+  dimensional parasites.
 - Festivals, hymns, pilgrimages, offerings, religious debates.
 - Silver and gold currency, auction house, caravans, houses, estates, guild halls.
 - Spellbook, friends list, guild window, settings window.

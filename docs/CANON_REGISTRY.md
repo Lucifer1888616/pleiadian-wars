@@ -67,6 +67,10 @@ Added with Acts IV–VI in full (titles from the development brief, particulars
 new): the whispering pines, the Impossible Tower and its notes, the tanks, the
 Archonic army, its standards and Marshal.
 
+Added with the great beasts (names from the development brief; all else new):
+Grum, the serpent of the southern lake, the Pharaoh's beetles, Frostpeak and
+the dragon's shed scale.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

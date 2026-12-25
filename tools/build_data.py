@@ -719,6 +719,25 @@ foe("archon_marshal", "Marshal of the Black Citadel", "knight", 54, 185, 45, 30,
     slam={"every": 11, "delay": 3, "damage": 15}, wards={"every": 16, "styles": ["archery", "sorcery", "melee"]},
     wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "legs": "obsidian_legion_legs", "weapon": "obsidian_dominion", "cape": "sapphire_cape"})
 
+# ------------------------------------------------- the great beasts of the wild
+item("giants_knuckle", "Giant's knucklebone", "ring", "#d8c8a0", 1800, slot="ring", power=6, defence=2, req={}, quest=True)
+item("serpent_eyes", "Necklace of the serpent's eyes", "amulet", "#7ad858", 2400, slot="neck", accuracy=8, power=3, req={}, quest=True)
+item("pharaoh_hands", "Gauntlets of the Clockwork Pharaoh", "gloves", "#e8b83a", 3200, slot="hands", defence=9, accuracy=5, power=4, req={}, quest=True)
+item("dragonscale_shield", "Dragonscale shield", "shield", "#8ad8e8", 6000, slot="shield", defence=34, power=2, req={"defense": 40}, quest=True)
+foe("hill_giant", "Grum, the hill giant", "troll", 38, 170, 34, 22, 11, "melee", [coins(1, 300, 600), drop("bone", 1, 3, 6), drop("cooked_sturgeon", 1, 2, 4), drop("mithralite_bar", 0.5)],
+    aggro=3, respawn=200, colors={"skin": "#b89070", "cloth": "#5a4a2a"}, scale=2.2, boss=True, weak="stab",
+    slam={"every": 9, "delay": 4, "damage": 14, "shape": "turns", "warn": "lifts both fists. Get close, or get away!"})
+foe("seven_eyed_serpent", "The Seven-Eyed Serpent", "serpent", 46, 230, 60, 26, 18, "melee", [coins(1, 500, 900), drop("healing_draught", 1, 2, 4), drop("resonance_crystal", 1, 3, 8)],
+    aggro=3, respawn=220, colors={"skin": "#3a7a4a", "cloth": "#d8c878"}, scale=1.3, boss=True, weak="slash", venom=24)
+foe("tomb_scarab", "Tomb scarab", "scarab", 30, 20, 26, 18, 3, "melee", [coins(0.6, 10, 40)], aggro=4, colors={"skin": "#a88028"}, weak="crush")
+foe("clockwork_pharaoh", "The Clockwork Pharaoh", "pharaoh", 56, 190, 42, 30, 10, "sorcery", [coins(1, 900, 1600), drop("cooked_sturgeon", 1, 3, 5), drop("sigil_stone", 1, 50, 120)],
+    aggro=3, respawn=240, colors={"skin": "#d8a83a", "cloth": "#2257b8"}, scale=1.7, boss=True, weak="crush",
+    summon={"type": "tomb_scarab", "count": 2, "at": [50]},
+    slam={"every": 11, "delay": 3, "damage": 12, "warn": "points at the ground. Move!"})
+foe("frost_dragon", "The Forgotten Dragon of Frostpeak", "dragon", 68, 260, 48, 34, 10, "melee", [coins(1, 3000, 6000), drop("cooked_sturgeon", 1, 4, 8), drop("sevenfold_bar", 1, 1, 3)],
+    aggro=4, respawn=300, colors={"skin": "#7ab0c8", "cloth": "#e8f0f4"}, scale=1.5, boss=True, weak="stab",
+    slam={"every": 9, "delay": 3, "damage": 16, "shape": "line", "warn": "draws a long breath. Out of its path!"})
+
 foe("cow", "Cow", "cow", 2, 8, 1, 1, 1, "melee", [drop("raw_beef", 1), drop("hide", 1), drop("bone", 1)], colors={"skin": "#8a5a3a"})
 foe("sheep", "Sheep", "sheep", 1, 7, 1, 1, 1, "melee", [drop("wool", 1), drop("bone", 1)], colors={"skin": "#ece6d8"})
 foe("chicken", "Chicken", "chicken", 1, 3, 1, 1, 1, "melee", [drop("raw_fowl", 1), drop("feather", 1, 5, 15), drop("bone", 1)], colors={"skin": "#f4f0e6"})
@@ -1412,6 +1431,25 @@ quest("impermanent_kingdom", "The Impermanent Kingdom", "moshe_reed",
         ("I don't know.", "unknown", "Nor I. I have been a prophet a long while and that is the best thing anyone has said to me.", {"nameless_wanderers": 100}))],
   dict(xp={"devotion": 20000, "cooking": 5000, "farming": 5000}, items={"copper_coin": 20000}, rep={"covenant": 200}), requires="revelation")
 
+# ------------------------------------------------------- bounties on the beasts
+def bounty(key, beast, giver, name, offer, done, trophy, xp, requires):
+    quest(key, name, giver, offer, "I'll hunt it.", [kill(f"Defeat {N[beast]['name']}.", beast, 1, giver, "Carry food. It will not come to you.", done, "Done.")],
+          dict(xp=xp, items={trophy: 1, "copper_coin": 2000}, rep={}), requires=requires)
+    Q[key].update(optional=True)
+
+bounty("bounty_giant", "hill_giant", "captain_aldric", "Bounty: The Hill Giant",
+    "Something in the western hills throws carts. Its name is Grum, it says so often. When it lifts its fists, be next to it or be elsewhere.",
+    "The carters will buy you a drink and ask you to describe it, twice.", "giants_knuckle", {"attack": 5000, "strength": 5000}, "beneath_abbey")
+bounty("bounty_serpent", "seven_eyed_serpent", "warden_hapu", "Bounty: The Seven-Eyed Serpent",
+    "In the southern lake there is a serpent with one eye too many, or six. Its bite keeps biting. Take healing draughts.",
+    "Seven eyes, and it did not see you coming. My grandmother would have enjoyed saying that.", "serpent_eyes", {"agility": 4000, "defense": 6000}, "black_banner")
+bounty("bounty_pharaoh", "clockwork_pharaoh", "scholar_nefret", "Bounty: The Clockwork Pharaoh",
+    "In the desert west of the city a king of brass is still giving orders. When it is hurt it calls its beetles. Do not let them distract you for long.",
+    "It was built to rule a people who had left. I find that sadder than I expected. Take these; they were its hands.", "pharaoh_hands", {"sorcery": 6000, "archaeology": 8000}, "high_priest")
+bounty("bounty_dragon", "frost_dragon", "dame_ysara", "Bounty: The Forgotten Dragon",
+    "North-east, where the snow does not melt, is the old one. Forgotten means nobody has come back to remind us. When it draws breath, do not stand in front of it.",
+    "You came back. I will have to remember it now. Here: it shed this, long ago, and we have kept it for whoever did.", "dragonscale_shield", {"attack": 15000, "defense": 15000, "vitality": 10000}, "black_citadel")
+
 tell(globals())
 
 def early_quest(*args, **kw):
@@ -1638,6 +1676,11 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
     nodes["hello"] = dict(text=HELLO[npc], options=options + [bye])
     entry.append({"node": "hello"})
     D[npc] = dict(entry=entry, nodes=nodes)
+
+fp = area("frostpeak", "Frostpeak", [38, 42], [4, 38], ["#d4dae4", "#c8d0dc", "#e0e6ee"], "#9aa4b4", "#788498", "#c8d4e4", "snow_pine", "#44606a", 271, 45, level=55)
+folk(fp, "frost_dragon", [(22, 10)])
+build(fp, "ruin_house", [(9, 8), (33, 22)]); build(fp, "obelisk_tall", [(17, 4), (27, 4)])
+put(fp, "mithralite_rock", [(6, 6), (8, 4), (34, 8)])
 
 compose(M, O)
 

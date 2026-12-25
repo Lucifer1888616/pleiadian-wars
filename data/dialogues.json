@@ -4647,6 +4647,48 @@
      }
     ]
    },
+   "bounty_giant_0": {
+    "text": "The carters will buy you a drink and ask you to describe it, twice.",
+    "options": [
+     {
+      "text": "Done.",
+      "do": [
+       [
+        "advance",
+        "bounty_giant"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "bounty_giant_0_wait": {
+    "text": "Carry food. It will not come to you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_bounty_giant": {
+    "text": "Something in the western hills throws carts. Its name is Grum, it says so often. When it lifts its fists, be next to it or be elsewhere.",
+    "options": [
+     {
+      "text": "I'll hunt it.",
+      "do": [
+       [
+        "start_quest",
+        "bounty_giant"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "tale_emerald_crown_1_0": {
     "text": "So the law binds him, and binds the King. He will like the first half.",
     "options": [
@@ -4771,6 +4813,48 @@
         },
         {
          "quest": "black_banner",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Bounty: The Hill Giant",
+      "goto": "bounty_giant_0",
+      "if": {
+       "all": [
+        {
+         "quest": "bounty_giant",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Bounty: The Hill Giant",
+      "goto": "bounty_giant_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "bounty_giant",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Bounty: The Hill Giant",
+      "goto": "offer_bounty_giant",
+      "if": {
+       "all": [
+        {
+         "quest": "bounty_giant",
+         "stage": "new"
+        },
+        {
+         "quest": "beneath_abbey",
          "stage": "done"
         }
        ]
@@ -5043,6 +5127,48 @@
      }
     ]
    },
+   "bounty_pharaoh_0": {
+    "text": "It was built to rule a people who had left. I find that sadder than I expected. Take these; they were its hands.",
+    "options": [
+     {
+      "text": "Done.",
+      "do": [
+       [
+        "advance",
+        "bounty_pharaoh"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "bounty_pharaoh_0_wait": {
+    "text": "Carry food. It will not come to you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_bounty_pharaoh": {
+    "text": "In the desert west of the city a king of brass is still giving orders. When it is hurt it calls its beetles. Do not let them distract you for long.",
+    "options": [
+     {
+      "text": "I'll hunt it.",
+      "do": [
+       [
+        "start_quest",
+        "bounty_pharaoh"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "tale_sapphire_crown_1_0": {
     "text": "The missing page is the one that says makers have makers. Now who would rather we forgot that?",
     "options": [
@@ -5148,6 +5274,48 @@
         {
          "quest": "contract_sapphire_crown",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Bounty: The Clockwork Pharaoh",
+      "goto": "bounty_pharaoh_0",
+      "if": {
+       "all": [
+        {
+         "quest": "bounty_pharaoh",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Bounty: The Clockwork Pharaoh",
+      "goto": "bounty_pharaoh_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "bounty_pharaoh",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Bounty: The Clockwork Pharaoh",
+      "goto": "offer_bounty_pharaoh",
+      "if": {
+       "all": [
+        {
+         "quest": "bounty_pharaoh",
+         "stage": "new"
+        },
+        {
+         "quest": "high_priest",
+         "stage": "done"
         }
        ]
       }
@@ -10287,6 +10455,48 @@
      }
     ]
    },
+   "bounty_dragon_0": {
+    "text": "You came back. I will have to remember it now. Here: it shed this, long ago, and we have kept it for whoever did.",
+    "options": [
+     {
+      "text": "Done.",
+      "do": [
+       [
+        "advance",
+        "bounty_dragon"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "bounty_dragon_0_wait": {
+    "text": "Carry food. It will not come to you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_bounty_dragon": {
+    "text": "North-east, where the snow does not melt, is the old one. Forgotten means nobody has come back to remind us. When it draws breath, do not stand in front of it.",
+    "options": [
+     {
+      "text": "I'll hunt it.",
+      "do": [
+       [
+        "start_quest",
+        "bounty_dragon"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "tale_emerald_knights_1_0": {
     "text": "Alys, Rowan, and Big Hob. Hob owed me two silver.",
     "options": [
@@ -10496,6 +10706,48 @@
         {
          "quest": "contract_emerald_knights",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Bounty: The Forgotten Dragon",
+      "goto": "bounty_dragon_0",
+      "if": {
+       "all": [
+        {
+         "quest": "bounty_dragon",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Bounty: The Forgotten Dragon",
+      "goto": "bounty_dragon_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "bounty_dragon",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Bounty: The Forgotten Dragon",
+      "goto": "offer_bounty_dragon",
+      "if": {
+       "all": [
+        {
+         "quest": "bounty_dragon",
+         "stage": "new"
+        },
+        {
+         "quest": "black_citadel",
+         "stage": "done"
         }
        ]
       }
@@ -10758,6 +11010,48 @@
      }
     ]
    },
+   "bounty_serpent_0": {
+    "text": "Seven eyes, and it did not see you coming. My grandmother would have enjoyed saying that.",
+    "options": [
+     {
+      "text": "Done.",
+      "do": [
+       [
+        "advance",
+        "bounty_serpent"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "bounty_serpent_0_wait": {
+    "text": "Carry food. It will not come to you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_bounty_serpent": {
+    "text": "In the southern lake there is a serpent with one eye too many, or six. Its bite keeps biting. Take healing draughts.",
+    "options": [
+     {
+      "text": "I'll hunt it.",
+      "do": [
+       [
+        "start_quest",
+        "bounty_serpent"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "tale_sapphire_guardians_1_0": {
     "text": "The eastern one is the liar. It has been optimistic since my grandmother.",
     "options": [
@@ -10983,6 +11277,48 @@
         {
          "quest": "contract_sapphire_guardians",
          "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Bounty: The Seven-Eyed Serpent",
+      "goto": "bounty_serpent_0",
+      "if": {
+       "all": [
+        {
+         "quest": "bounty_serpent",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Bounty: The Seven-Eyed Serpent",
+      "goto": "bounty_serpent_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "bounty_serpent",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Bounty: The Seven-Eyed Serpent",
+      "goto": "offer_bounty_serpent",
+      "if": {
+       "all": [
+        {
+         "quest": "bounty_serpent",
+         "stage": "new"
+        },
+        {
+         "quest": "black_banner",
+         "stage": "done"
         }
        ]
       }

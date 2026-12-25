@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18: The great beasts
+
+- Four optional bosses with bounties: the hill giant Grum, the Seven-Eyed
+  Serpent, the Clockwork Pharaoh and the Forgotten Dragon of Frostpeak, each
+  with its own trophy. Frostpeak is a new corner of the continent.
+- New in fights: a ring-shaped quake, a line of breath, venom (cured by a
+  healing draught) and creatures that call others. Protocol 20.
+
 ## 0.17: Finding your way
 
 - The journal shows what is in hand, what can be started and who gives it, with

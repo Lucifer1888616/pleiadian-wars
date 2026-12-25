@@ -3372,6 +3372,139 @@
   },
   "campaign": "main"
  },
+ "bounty_giant": {
+  "name": "Bounty: The Hill Giant",
+  "giver": "captain_aldric",
+  "requires": "beneath_abbey",
+  "offer": "Something in the western hills throws carts. Its name is Grum, it says so often. When it lifts its fists, be next to it or be elsewhere.",
+  "accept": "I'll hunt it.",
+  "stages": [
+   {
+    "journal": "Defeat Grum, the hill giant.",
+    "kill": {
+     "npc": "hill_giant",
+     "count": 1
+    },
+    "to": "captain_aldric",
+    "working": "Carry food. It will not come to you.",
+    "done": "The carters will buy you a drink and ask you to describe it, twice.",
+    "reply": "Done."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 5000,
+    "strength": 5000
+   },
+   "items": {
+    "giants_knuckle": 1,
+    "copper_coin": 2000
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "bounty_serpent": {
+  "name": "Bounty: The Seven-Eyed Serpent",
+  "giver": "warden_hapu",
+  "requires": "black_banner",
+  "offer": "In the southern lake there is a serpent with one eye too many, or six. Its bite keeps biting. Take healing draughts.",
+  "accept": "I'll hunt it.",
+  "stages": [
+   {
+    "journal": "Defeat The Seven-Eyed Serpent.",
+    "kill": {
+     "npc": "seven_eyed_serpent",
+     "count": 1
+    },
+    "to": "warden_hapu",
+    "working": "Carry food. It will not come to you.",
+    "done": "Seven eyes, and it did not see you coming. My grandmother would have enjoyed saying that.",
+    "reply": "Done."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "agility": 4000,
+    "defense": 6000
+   },
+   "items": {
+    "serpent_eyes": 1,
+    "copper_coin": 2000
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "bounty_pharaoh": {
+  "name": "Bounty: The Clockwork Pharaoh",
+  "giver": "scholar_nefret",
+  "requires": "high_priest",
+  "offer": "In the desert west of the city a king of brass is still giving orders. When it is hurt it calls its beetles. Do not let them distract you for long.",
+  "accept": "I'll hunt it.",
+  "stages": [
+   {
+    "journal": "Defeat The Clockwork Pharaoh.",
+    "kill": {
+     "npc": "clockwork_pharaoh",
+     "count": 1
+    },
+    "to": "scholar_nefret",
+    "working": "Carry food. It will not come to you.",
+    "done": "It was built to rule a people who had left. I find that sadder than I expected. Take these; they were its hands.",
+    "reply": "Done."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "sorcery": 6000,
+    "archaeology": 8000
+   },
+   "items": {
+    "pharaoh_hands": 1,
+    "copper_coin": 2000
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "bounty_dragon": {
+  "name": "Bounty: The Forgotten Dragon",
+  "giver": "dame_ysara",
+  "requires": "black_citadel",
+  "offer": "North-east, where the snow does not melt, is the old one. Forgotten means nobody has come back to remind us. When it draws breath, do not stand in front of it.",
+  "accept": "I'll hunt it.",
+  "stages": [
+   {
+    "journal": "Defeat The Forgotten Dragon of Frostpeak.",
+    "kill": {
+     "npc": "frost_dragon",
+     "count": 1
+    },
+    "to": "dame_ysara",
+    "working": "Carry food. It will not come to you.",
+    "done": "You came back. I will have to remember it now. Here: it shed this, long ago, and we have kept it for whoever did.",
+    "reply": "Done."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 15000,
+    "defense": 15000,
+    "vitality": 10000
+   },
+   "items": {
+    "dragonscale_shield": 1,
+    "copper_coin": 2000
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
  "tale_covenant_1": {
   "name": "Lamps Along the Road",
   "giver": "keeper_ysolde",

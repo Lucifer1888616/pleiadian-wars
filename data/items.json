@@ -4838,6 +4838,53 @@
   "color": "#c8283a",
   "value": 120
  },
+ "giants_knuckle": {
+  "name": "Giant's knucklebone",
+  "icon": "ring",
+  "color": "#d8c8a0",
+  "value": 1800,
+  "slot": "ring",
+  "power": 6,
+  "defence": 2,
+  "req": {},
+  "quest": true
+ },
+ "serpent_eyes": {
+  "name": "Necklace of the serpent's eyes",
+  "icon": "amulet",
+  "color": "#7ad858",
+  "value": 2400,
+  "slot": "neck",
+  "accuracy": 8,
+  "power": 3,
+  "req": {},
+  "quest": true
+ },
+ "pharaoh_hands": {
+  "name": "Gauntlets of the Clockwork Pharaoh",
+  "icon": "gloves",
+  "color": "#e8b83a",
+  "value": 3200,
+  "slot": "hands",
+  "defence": 9,
+  "accuracy": 5,
+  "power": 4,
+  "req": {},
+  "quest": true
+ },
+ "dragonscale_shield": {
+  "name": "Dragonscale shield",
+  "icon": "shield",
+  "color": "#8ad8e8",
+  "value": 6000,
+  "slot": "shield",
+  "defence": 34,
+  "power": 2,
+  "req": {
+   "defense": 40
+  },
+  "quest": true
+ },
  "champion_covenant": {
   "name": "Champion's cloak of the Covenant of Min-Hapi",
   "icon": "cape",

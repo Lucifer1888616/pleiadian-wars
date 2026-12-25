@@ -6,7 +6,7 @@ import random
 
 SIZE = [214, 210]
 AT = {"aurelheim": (40, 10), "ironvale": (0, 14), "marches": (108, 4), "sanctuary": (42, 78),
-      "greenriver": (106, 78), "hermitage": (174, 62), "nefershal": (40, 142), "pale": (146, 142)}
+      "greenriver": (106, 78), "hermitage": (174, 62), "nefershal": (40, 142), "pale": (146, 142), "frostpeak": (173, 4)}
 # Roads through the wild, [x, y, width, height], meeting each region's own.
 ROADS = [
     [95, 111, 8, 3], [101, 106, 3, 8], [101, 106, 12, 3],        # Sanctuary to Greenriver
@@ -17,7 +17,9 @@ ROADS = [
     [133, 103, 60, 3], [191, 96, 3, 10],                         # Greenriver to the Hermitage
     [169, 105, 3, 38],                                           # south into the Pale Wilderness
 ]
-LAKES = [[8, 92, 14, 9], [176, 128, 16, 10], [124, 160, 12, 12], [14, 176, 11, 8], [176, 22, 10, 14]]
+LAKES = [[8, 92, 14, 9], [176, 128, 16, 10], [124, 160, 12, 12], [14, 176, 11, 8]]
+# Where the great beasts keep, clear of everything else.
+LAIRS = [("hill_giant", 18, 104), ("seven_eyed_serpent", 118, 166), ("clockwork_pharaoh", 20, 160)]
 
 def inside(x, y, rect, grow=0):
     return rect[0] - grow <= x < rect[0] + rect[2] + grow and rect[1] - grow <= y < rect[1] + rect[3] + grow
@@ -61,6 +63,9 @@ def wilderness(world, areas):
     taken = set()
     for kind, x, y in world["objects"] + world["npcs"] + world["structures"]:
         taken.update((x + dx, y + dy) for dx in range(-3, 4) for dy in range(-3, 4))
+    for beast, x, y in LAIRS:
+        world["npcs"].append([beast, x, y])
+        taken.update((x + dx, y + dy) for dx in range(-9, 10) for dy in range(-9, 10))
     for lake in LAKES:
         x, y, w, h = lake
         for i in range(h):  # ragged shores rather than a box

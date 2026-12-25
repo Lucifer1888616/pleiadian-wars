@@ -555,6 +555,34 @@
 - Step 3: Return to Moshe Reed.
 - Reward: Devotion 20000 xp; Cooking 5000 xp; Farming 5000 xp; Copper coin x20000; Covenant of Min-Hapi +200
 
+## Bounty: The Hill Giant
+
+- Given by: Captain Aldric
+- After: Beneath the Ruined Abbey
+- Step 1: Defeat Grum, the hill giant.
+- Reward: Attack 5000 xp; Strength 5000 xp; Giant's knucklebone x1; Copper coin x2000
+
+## Bounty: The Seven-Eyed Serpent
+
+- Given by: Hapu, Sapphire Guardian
+- After: The Black Banner
+- Step 1: Defeat The Seven-Eyed Serpent.
+- Reward: Agility 4000 xp; Defense 6000 xp; Necklace of the serpent's eyes x1; Copper coin x2000
+
+## Bounty: The Clockwork Pharaoh
+
+- Given by: Scholar Nefret
+- After: The Obsidian High Priest
+- Step 1: Defeat The Clockwork Pharaoh.
+- Reward: Sorcery 6000 xp; Archaeology 8000 xp; Gauntlets of the Clockwork Pharaoh x1; Copper coin x2000
+
+## Bounty: The Forgotten Dragon
+
+- Given by: Dame Ysara, Knight-Marshal
+- After: The Siege of the Black Citadel
+- Step 1: Defeat The Forgotten Dragon of Frostpeak.
+- Reward: Attack 15000 xp; Defense 15000 xp; Vitality 10000 xp; Dragonscale shield x1; Copper coin x2000
+
 ## Lamps Along the Road
 
 - Given by: Keeper Ysolde

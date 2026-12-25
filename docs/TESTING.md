@@ -51,6 +51,11 @@ tiles at once, which a person will not always manage. Both pack 12 fish.
 | The Echo of Samael | 25% | 100% |
 | The Archonic King | 15% | 100% |
 
+Optional beasts, at the point each bounty opens: the hill giant 43% plain and
+98% nimble, the Seven-Eyed Serpent 41% and 41% (it has no marked ground; a
+healing draught helps), the Clockwork Pharaoh 15% and 96%, the dragon 11% and
+100%. `BOUNTIES=1` has the playtest bot hunt them after the story.
+
 Measured from four characters at the levels the story leaves them. The "plain"
 figures move by ten or twenty points with the gear and levels of the characters
 sampled, so treat them as rough. Ordinary creatures are meant to be won every

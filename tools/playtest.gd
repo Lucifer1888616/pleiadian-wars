@@ -29,6 +29,9 @@ func _init() -> void:
 		for part in [1, 2]:
 			for faction in DB.table("factions"):
 				steps.append("tale_%s_%d" % [faction, part])
+	# BOUNTIES=1 also hunts the four great beasts after the main story.
+	if story == "main" and OS.get_environment("BOUNTIES") != "":
+		steps.append_array(["bounty_giant", "bounty_serpent", "bounty_pharaoh", "bounty_dragon"])
 	for step in steps:
 		goal = step
 		var from := sim.tick_count
@@ -36,7 +39,7 @@ func _init() -> void:
 		if step.begins_with("tale_"):
 			# The bot does not grind contracts: it is handed the standing.
 			p.faction[DB.table("quests")[step].faction] = maxi(p.faction.get(DB.table("quests")[step].faction, 0), 150)
-		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("beyond_") or step in ["seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"] or step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step.begins_with("war_") or step in ["impossible_tower", "forgotten_lab", "river_defense", "seven_bridges", "marches_freed", "black_citadel"] or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
+		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("beyond_") or step in ["seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"] or step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step.begins_with("bounty_") or step.begins_with("war_") or step in ["impossible_tower", "forgotten_lab", "river_defense", "seven_bridges", "marches_freed", "black_citadel"] or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
 			arm(step)
 		else:
 			call(step)

@@ -297,6 +297,7 @@ func tick() -> void:
 		if not watchers.has(p.map_id):
 			watchers[p.map_id] = []
 		watchers[p.map_id].append(p.pos)
+	_dismiss_minions()
 	for n in npcs.values():
 		# Respawns and pursuits carry on; idle creatures far from anyone wait.
 		if n.target == 0 and n.alive and not watchers.get(n.map, []).any(func(at): return _distance(at, n.pos) <= AWAKE):
@@ -320,8 +321,18 @@ func _warn_of_danger(p: PlayerState) -> void:
 	if p.combat_level() < level:
 		p.message("%s is dangerous. Things here are fought by people of combat level %d and more." % [place.name, level])
 
+const VENOM_EVERY := 4
+
 func _tick_player(p: PlayerState) -> void:
 	_warn_of_danger(p)
+	if p.venom > 0:
+		p.venom -= 1
+		if p.venom % VENOM_EVERY == 0:
+			p.hp = maxi(p.hp - 1, 0)
+			_hit_event(p.map_id, p.pos, 1, p.pos, MELEE)
+			if p.hp == 0:
+				_die(p)
+				return
 	p.steps = []
 	p.cooldown = maxi(p.cooldown - 1, 0)
 	p.eat_cooldown = maxi(p.eat_cooldown - 1, 0)
@@ -514,7 +525,7 @@ func _engaged_elsewhere(p: PlayerState, n: Dictionary) -> bool:
 	if p.engaged_by == n.id or tick_count >= p.engaged_until:
 		return false
 	var other: Dictionary = npcs.get(p.engaged_by, {})
-	return not other.is_empty() and other.alive and other.map == p.map_id and other.target == p.id
+	return not other.is_empty() and other.alive and other.map == p.map_id and other.target == p.id and not _kin(n, other)
 
 func _engage(p: PlayerState, n: Dictionary) -> void:
 	p.engaged_by = n.id
@@ -637,6 +648,7 @@ func _tick_npc(n: Dictionary) -> void:
 		n.hp = int(def.hp)
 		n.erase("ward")
 		n.erase("ward_turn")
+		n.erase("summoned")
 	if target == null and int(def.aggro) > 0:
 		for p in players.values():
 			if p.map_id == n.map and p.active != "unbowed" and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \
@@ -655,6 +667,8 @@ func _tick_npc(n: Dictionary) -> void:
 				n.pos = to
 				n.steps.append(to)
 		return
+	if def.has("summon"):
+		_summon(n, def.summon, target)
 	if def.has("wards") and tick_count >= n.get("next_ward", 0):
 		_raise_ward(n, def)
 	if def.has("slam") and tick_count >= n.get("next_slam", 0):
@@ -678,11 +692,49 @@ func _tick_npc(n: Dictionary) -> void:
 	target.hp -= dmg
 	_hit_event(n.map, target.pos, dmg, n.pos, def.style)
 	target.gain("defense", dmg * 4)
+	if dmg > 0 and def.has("venom"):
+		if target.venom == 0:
+			target.message("You are poisoned. A healing draught will stop it.")
+		target.venom = int(def.venom)
 	# Fight back if idle.
 	if target.retaliate and target.action.is_empty() and target.ui.type == "":
 		target.action = {"kind": "npc", "id": n.id, "verb": "attack", "wait": 0}
 	if target.hp <= 0:
 		_die(target)
+
+## At each mark of its strength spent, a creature calls others to its side.
+func _summon(n: Dictionary, summon: Dictionary, target: PlayerState) -> void:
+	var called: int = n.get("summoned", 0)
+	var marks: Array = summon.at
+	if called >= marks.size() or n.hp * 100 > int(DB.table("npcs")[n.type].hp) * int(marks[called]):
+		return
+	n.summoned = called + 1
+	var map: GameMap = maps[n.map]
+	var def: Dictionary = DB.table("npcs")[summon.type]
+	var placed := 0
+	for d in GameMap.DIRS:
+		var at: Vector2i = n.pos + d * 2
+		if placed >= int(summon.count):
+			break
+		if not map.walkable(at):
+			continue
+		var minion := {"id": _next(), "type": summon.type, "map": n.map, "home": at, "pos": at, "hp": int(def.hp), "alive": true,
+			"respawn_at": 0, "target": target.id, "cooldown": 3, "steps": [], "owner": n.id}
+		npcs[minion.id] = minion
+		placed += 1
+	target.message("%s calls for help!" % DB.table("npcs")[n.type].name)
+
+## Those who were called leave when slain, or when their caller has no quarrel.
+func _dismiss_minions() -> void:
+	for n in npcs.values():
+		if n.has("owner"):
+			var owner: Dictionary = npcs[n.owner]
+			if not n.alive or not owner.alive or owner.target == 0:
+				npcs.erase(n.id)
+
+## Those called to a side fight alongside: not one at a time.
+static func _kin(a: Dictionary, b: Dictionary) -> bool:
+	return a.get("owner", a.id) == b.get("owner", b.id)
 
 ## A boss turns aside one style at a time; its styles come round in order.
 func _raise_ward(n: Dictionary, def: Dictionary) -> void:
@@ -698,18 +750,50 @@ func _raise_ward(n: Dictionary, def: Dictionary) -> void:
 ## Marks the tiles under and around the target; they erupt a few ticks later.
 func _slam(n: Dictionary, slam: Dictionary, target: PlayerState) -> void:
 	var map: GameMap = maps[n.map]
-	var tiles: Array[Vector2i] = [target.pos]
-	for d in GameMap.DIRS.slice(0, 4):
-		if map.walkable(target.pos + d):
-			tiles.append(target.pos + d)
-	for i in 6:
-		var t: Vector2i = target.pos + Vector2i(rng.randi_range(-2, 2), rng.randi_range(-2, 2))
-		if map.walkable(t) and not t in tiles:
-			tiles.append(t)
+	var tiles: Array[Vector2i] = []
+	var shape: String = slam.get("shape", "burst")
+	var warn: String = slam.get("warn", "raises its weapon. Move!")
+	if shape == "turns":
+		# A smash underfoot, then the ring, and round again.
+		n.smashes = int(n.get("smashes", 0)) + 1
+		shape = "burst" if n.smashes % 2 == 1 else "ring"
+		if shape == "burst":
+			warn = "raises a fist over you. Move!"
+	match shape:
+		"ring":
+			# Everything a few paces out; beside the creature, or far off, is safe.
+			for x in range(-4, 5):
+				for y in range(-4, 5):
+					if maxi(absi(x), absi(y)) >= 2 and map.walkable(n.pos + Vector2i(x, y)):
+						tiles.append(n.pos + Vector2i(x, y))
+		"line":
+			# Three wide, from the creature out through whoever it is facing.
+			var way: Vector2i = (target.pos - n.pos).sign()
+			if way == Vector2i.ZERO:
+				way = Vector2i(0, 1)
+			var side: Vector2i = Vector2i(1, 0) if way.x == 0 else (Vector2i(0, 1) if way.y == 0 else Vector2i(way.x, 0))
+			for i in range(1, 9):
+				for across in [-1, 0, 1]:
+					var t: Vector2i = n.pos + way * i + side * across
+					if map.walkable(t) and not t in tiles:
+						tiles.append(t)
+			if not target.pos in tiles:
+				tiles.append(target.pos)
+		_:
+			tiles.append(target.pos)
+			for d in GameMap.DIRS.slice(0, 4):
+				if map.walkable(target.pos + d):
+					tiles.append(target.pos + d)
+			for i in 6:
+				var t: Vector2i = target.pos + Vector2i(rng.randi_range(-2, 2), rng.randi_range(-2, 2))
+				if map.walkable(t) and not t in tiles:
+					tiles.append(t)
+	if tiles.is_empty():
+		return
 	n.next_slam = tick_count + int(slam.every) + (2 if target.active == "true_sight" else 0)
 	var warning := int(slam.delay) + (2 if target.active == "true_sight" else 0)
 	hazards.append({"map": n.map, "tiles": tiles, "at": tick_count + warning, "damage": int(slam.damage), "source": n.id})
-	target.message("%s raises its weapon. Move!" % DB.table("npcs")[n.type].name)
+	target.message("%s %s" % [DB.table("npcs")[n.type].name, warn])
 
 func _resolve_hazards() -> void:
 	for h in hazards.duplicate():
@@ -769,6 +853,7 @@ func _die(p: PlayerState, killer: PlayerState = null) -> void:
 			n.target = 0
 	p.active = ""
 	p.renewal = 0
+	p.venom = 0
 	p.pvp_timer = 0
 	var home := "sanctuary" if p.quests.get("journey", {}).get("done", false) else "greenriver"
 	if campaign == "reed":
@@ -1075,6 +1160,9 @@ func _item_action(p: PlayerState, slot: int, verb: String) -> void:
 				p.inv[slot] = null
 				p.hp = mini(p.hp + int(def.heal), p.level("vitality"))
 				p.message("You eat the %s." % def.name.to_lower())
+				if item == "healing_draught" and p.venom > 0:
+					p.venom = 0
+					p.message("The poison is stopped.")
 		"drop":
 			if def.get("quest", false):
 				p.message("That belongs to your story. Keep it, or bank it.")
@@ -1477,7 +1565,7 @@ func snapshot(id: int) -> Dictionary:
 		"run": p.run, "energy": p.energy, "active": p.active, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
 		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
-		"look": p.look.duplicate(), "pvp": in_pvp(p), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
+		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
 	s.events = p.events.duplicate()
 	return s
 
