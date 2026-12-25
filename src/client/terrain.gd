@@ -98,7 +98,7 @@ func _tile_colour(t: Vector2i) -> Color:
 	var base := Color(ground[hash(t * 7) % ground.size()])
 	# Broad patches of lighter and darker ground.
 	var patch := _noise.get_noise_2d(t.x * 2.3 + 40.0, t.y * 2.3)
-	base = base.lightened(patch * 0.22) if patch > 0.0 else base.darkened(-patch * 0.28)
+	base = base.lightened(patch * 0.12) if patch > 0.0 else base.darkened(-patch * 0.14)
 	if map.path_tiles.has(t):
 		base = Color(map.style_at(t).path).darkened(rng * 0.1)
 	if map.water.has(t):
@@ -109,7 +109,7 @@ func _tile_colour(t: Vector2i) -> Color:
 			break
 	if map.in_pvp(t):
 		base = base.lerp(Color("#8c2f3f"), 0.3)
-	return Style.facet(Style.vivid(base), Vector3(t.x, 0, t.y))
+	return Style.ground(Style.vivid(base), Vector3(t.x, 0, t.y))
 
 func _corner_colour(c: Vector2i) -> Color:
 	var sum := Color(0, 0, 0)
@@ -132,7 +132,7 @@ func _quad(surfaces: Dictionary, colours: Dictionary, t: Vector2i, kind: String,
 		if not colours.has(c):
 			colours[c] = _corner_colour(c)
 		# Mostly each tile's own colour, so the ground reads as a patchwork.
-		st.set_color(colours[c].lerp(_tile_colour(t), 0.55))
+		st.set_color(colours[c].lerp(_tile_colour(t), Style.PATCHWORK))
 		st.set_normal(_corner_normal(c))
 		st.add_vertex(Vector3(c.x, 0.0 if level else corner(c), c.y))
 
@@ -197,7 +197,7 @@ func water(rect: Rect2i) -> MeshInstance3D:
 			any = true
 			for i in [0, 1, 2, 0, 2, 3]:
 				var c: Vector2i = t + [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)][i]
-				st.set_color(Color("#4a86b8").darkened(0.1 if hash(c) % 3 == 0 else 0.0))
+				st.set_color(Color("#10b4e8").darkened(0.18 if hash(c) % 3 == 0 else 0.0))
 				st.set_normal(Vector3.UP)
 				st.add_vertex(Vector3(c.x, WATER_LEVEL, c.y))
 	if not any:

@@ -93,11 +93,11 @@ func load_map(map_id: String) -> void:
 	if map.def.get("stars", false):
 		_stars = Models.starfield()
 		_static.add_child(_stars)
-	env.background_color = Style.vivid(Color(map.def.sky))
+	env.background_color = Style.sky(Color(map.def.sky))
 	# Distance fades into the sky, so the world has no visible edge.
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_DEPTH
-	env.fog_light_color = Style.vivid(Color(map.def.sky))
+	env.fog_light_color = Style.sky(Color(map.def.sky))
 	see_from(13.0, null)
 	env.fog_density = 1.0
 
@@ -483,7 +483,7 @@ func _process(delta: float) -> void:
 		Terrain.ripple().uv1_offset = Vector3(_clock * 0.035, 0, _clock * 0.02)
 		# The sky takes on the colour of the region you are walking into.
 		var env := _env.environment
-		var sky := env.background_color.lerp(Style.vivid(Color(map.style_at(_around).sky)), minf(delta * 1.2, 1.0))
+		var sky := env.background_color.lerp(Style.sky(Color(map.style_at(_around).sky)), minf(delta * 1.2, 1.0))
 		env.background_color = sky
 		env.fog_light_color = sky
 	for m in movers.values():

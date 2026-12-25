@@ -7,7 +7,7 @@ taken from RuneScape**: no models, textures, icons, sounds or interface images.
 
 Abstract and vivid: the world reads as carved and painted, not photographed.
 Every face is flat with its own shade, rounded shapes keep about half their
-sides, colours are pushed richer and brighter than the data gives them, grey
+sides and rings, colours are pushed richer and brighter than the data gives them, grey
 things stay grey, textures are only a faint grain, sunlight is warm and shadows
 violet. The settings are in `src/client/style.gd`.
 
@@ -23,7 +23,7 @@ violet. The settings are in `src/client/style.gd`.
 
 ## Figures
 
-Angular, with heads a little large, faces cut as two marks and a wedge, and
+Angular and broad-shouldered, with large heads, faces cut as two marks and a wedge, and
 hands as single blades. Bodies are shaped from elliptical rings
 (`Builder.loft`), with knees and elbows. Limbs stride, breathe, swing by weapon
 type and act out each craft, with the tool in hand.

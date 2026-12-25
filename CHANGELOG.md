@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.28: Further
+
+- Gem-like shapes from fewer sides and rings, broad-shouldered figures with
+  large heads, stronger colour that shifts in hue from face to face, almost no
+  texture grain, a deeper sky and bright water. Fixes 0.27, where people's heads
+  were meant to grow and did not.
+
 ## 0.27: Carved and painted
 
 - A new look: flat angular shapes, simpler faces and hands, slightly larger

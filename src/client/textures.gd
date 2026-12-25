@@ -18,7 +18,7 @@ static func material(kind: String) -> StandardMaterial3D:
 		m.vertex_color_is_srgb = true
 		var picture := image(kind)
 		# Colour carries the look now; the grain is only a whisper.
-		var keep := 1.0 if kind == "water" else Style.GRAIN
+		var keep := 0.55 if kind == "water" else Style.GRAIN
 		for y in picture.get_height():
 			for x in picture.get_width():
 				var was := picture.get_pixel(x, y)
