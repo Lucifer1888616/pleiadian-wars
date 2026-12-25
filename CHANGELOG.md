@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The previous save of each character is kept, and used if the current one
+  cannot be read.
 - Fixed: when players fought a creature together, only the one who struck last
   had it count for their quest. Everyone who did a tenth of the damage now does.
 - Fixed: a creature healed to full when the player it was fighting stepped away,

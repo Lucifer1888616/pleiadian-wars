@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1963,3 +1963,27 @@ func _fellowship() -> void:
 	who[1].pos = knight.home + Vector2i(30, 0)
 	sim._tick_npc(knight)
 	check(knight.target != 2 and knight.hp == int(DB.table("npcs")[knight.type].hp) and not knight.has("wounds"), "with everyone gone it recovers")
+
+func _backups() -> void:
+	var path := "user://backup_test.json"
+	for suffix in ["", ".bak", ".damaged"]:
+		DirAccess.remove_absolute(path + suffix)
+	var spoil := func():
+		var f := FileAccess.open(path, FileAccess.WRITE)
+		f.store_string("{ half a file")
+		f.close()
+	Store.write(path, {"n": 1}, true)
+	check(not FileAccess.file_exists(path + ".bak"), "nothing to keep the first time")
+	Store.write(path, {"n": 2}, true)
+	check(int(Store.read(path).n) == 2 and int(Store.read(path + ".bak").n) == 1, "the one before is kept")
+	spoil.call()
+	check(int(Store.read_save(path).get("n", 0)) == 1, "a damaged save falls back to it")
+	check(int(Store.read(path).get("n", 0)) == 1 and FileAccess.file_exists(path + ".damaged"), "which is put back, the damaged one set aside")
+	spoil.call()
+	Store.write(path, {"n": 3}, true)
+	check(int(Store.read(path + ".bak").n) == 1, "a damaged file never replaces a good backup")
+	spoil.call()
+	DirAccess.remove_absolute(path + ".bak")
+	check(Store.read_save(path).is_empty() and FileAccess.file_exists(path), "with no backup it is left where it was")
+	for suffix in ["", ".bak", ".damaged"]:
+		DirAccess.remove_absolute(path + suffix)

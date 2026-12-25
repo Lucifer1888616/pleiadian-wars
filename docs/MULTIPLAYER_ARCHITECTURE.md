@@ -24,6 +24,10 @@ commands and draw snapshots.
 | `rules.json` | `{"pvp": false, "xp_rate": 2.0}`, read at start |
 | `banned.json` | `{"names": [], "addresses": []}`, read at each login |
 
+Each account file has a `.bak` beside it, the copy from the save before. If an
+account cannot be read at login it is restored from that copy, and the damaged
+file is kept as `.damaged`. It is no substitute for backing up the folder.
+
 ## LAN and direct connection
 
 Players enter the server's address and UDP port. There is no server browser.

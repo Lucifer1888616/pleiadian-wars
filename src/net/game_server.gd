@@ -118,7 +118,7 @@ func login(id: int, protocol: Variant, player_name: Variant, password: Variant) 
 	for other in sessions.values():
 		if other.get("key", "") == key:
 			return _refuse(id, "That character is already logged in.")
-	var account := Store.read(_account_path(key))
+	var account := Store.read_save(_account_path(key))
 	if account.is_empty():
 		if FileAccess.file_exists(_account_path(key)):
 			return _refuse(id, "That account file is damaged. Ask the server owner.")
@@ -195,7 +195,7 @@ func _send_snapshot(id: int, views: Dictionary = {}) -> void:
 
 func _save(id: int, data: Dictionary) -> void:
 	sessions[id].account.save = data
-	Store.write(_account_path(sessions[id].key), sessions[id].account)
+	Store.write(_account_path(sessions[id].key), sessions[id].account, true)
 
 func save_all() -> void:
 	sim.needs_save = false

@@ -19,7 +19,8 @@ func start(continue_game: bool, story: String = "main") -> void:
 	sim.maps.world.prepare()
 	if story == "reed":
 		save_path = REED_PATH
-	var save := Store.read(save_path) if continue_game else {}
+	var damaged := continue_game and Store.read(save_path).is_empty() and FileAccess.file_exists(save_path)
+	var save := Store.read_save(save_path) if continue_game else {}
 	if continue_game and save.is_empty() and FileAccess.file_exists(save_path):
 		# Unreadable: keep it aside so autosave can't destroy it.
 		DirAccess.rename_absolute(save_path, save_path + ".damaged")
@@ -28,6 +29,8 @@ func start(continue_game: bool, story: String = "main") -> void:
 		DirAccess.copy_absolute(save_path, save_path + ".v1")
 	sim.offline = true
 	sim.add_player(ME, str(save.get("name", "Traveller")), save)
+	if damaged and not save.is_empty():
+		sim.players[ME].message("Your save could not be read, so the one before it was used.")
 	_publish()
 
 func send(cmd: Dictionary) -> void:
@@ -56,7 +59,7 @@ func save_game() -> void:
 	if sim != null and sim.players.has(ME):
 		var data := sim.save_of(ME)
 		data.name = sim.players[ME].name
-		Store.write(save_path, data)
+		Store.write(save_path, data, true)
 
 func _exit_tree() -> void:
 	save_game()
