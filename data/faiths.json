@@ -1,0 +1,46 @@
+{
+ "tidekeepers": {
+  "name": "the Tidekeepers",
+  "tenet": "Nothing that moves can be owned. We keep the tide only by letting it go out.",
+  "blessing": "Your boat makes one more tile a tick, and fish come to the net a little more often.",
+  "rite": "tide_rite",
+  "color": "#1fa0b8",
+  "sail": 1,
+  "gather": {
+   "fishing": 0.1
+  }
+ },
+ "lantern_quiet": {
+  "name": "the Lantern Quiet",
+  "tenet": "Say what you can. Then say that you have not finished.",
+  "blessing": "Devotion held in a power is spent a third more slowly.",
+  "rite": "lantern_rite",
+  "color": "#e8c050",
+  "calm": true
+ },
+ "ember_hearth": {
+  "name": "the Ember Hearth",
+  "tenet": "Work made with care is a prayer that does not need to be heard.",
+  "blessing": "A tenth more experience in smithing, cooking, crafting and construction.",
+  "rite": "ember_rite",
+  "color": "#d8582a",
+  "xp": {
+   "smithing": 1.1,
+   "cooking": 1.1,
+   "crafting": 1.1,
+   "construction": 1.1
+  }
+ },
+ "reckoners": {
+  "name": "the Reckoners of Oru",
+  "tenet": "Look. Write it down. Let tomorrow correct you.",
+  "blessing": "A seventh more experience in sailing, navigation and archaeology.",
+  "rite": "oru_rite",
+  "color": "#4a68c8",
+  "xp": {
+   "sailing": 1.15,
+   "navigation": 1.15,
+   "archaeology": 1.15
+  }
+ }
+}

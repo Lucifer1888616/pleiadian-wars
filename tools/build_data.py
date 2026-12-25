@@ -13,6 +13,8 @@ from stories import tell
 from places import settle
 from arms import deepen
 from guardians import guard
+from isles import settle_isles
+FAITHS = {}
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "data"
 
@@ -21,7 +23,7 @@ SKILLS = {
     "Combat": ["attack", "strength", "defense", "vitality", "archery", "sorcery", "devotion", "resonance"],
     "Gathering": ["mining", "woodcutting", "fishing", "hunting", "farming", "herbalism", "archaeology"],
     "Production": ["smithing", "crafting", "cooking", "alchemy", "fletching", "enchanting", "construction", "tailoring"],
-    "Exploration": ["agility", "stealth", "navigation", "contemplation", "discernment", "beast_lore", "dimensional_studies"],
+    "Exploration": ["agility", "stealth", "navigation", "contemplation", "discernment", "beast_lore", "dimensional_studies", "sailing"],
 }
 ALL_SKILLS = [s for group in SKILLS.values() for s in group]
 def title(s): return s.replace("_", " ").title()
@@ -1640,6 +1642,13 @@ for beast, quest_id in {"black_knight": "beneath_abbey", "siege_captain": "ironv
     assert beast in N and quest_id in Q
     N[beast]["rests_after"] = quest_id
 
+fp = area("frostpeak", "Frostpeak", [38, 42], [4, 38], ["#d4dae4", "#c8d0dc", "#e0e6ee"], "#9aa4b4", "#788498", "#c8d4e4", "snow_pine", "#44606a", 271, 45, level=55)
+folk(fp, "frost_dragon", [(22, 10)])
+build(fp, "ruin_house", [(9, 8), (33, 22)]); build(fp, "obelisk_tall", [(17, 4), (27, 4)])
+put(fp, "mithralite_rock", [(6, 6), (8, 4), (34, 8)])
+compose(M, O)
+settle_isles(globals())
+
 def needs(q):
     r = q["requires"]
     return r if isinstance(r, list) else ([r] if r else [])
@@ -1724,18 +1733,11 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
     entry.append({"node": "hello"})
     D[npc] = dict(entry=entry, nodes=nodes)
 
-fp = area("frostpeak", "Frostpeak", [38, 42], [4, 38], ["#d4dae4", "#c8d0dc", "#e0e6ee"], "#9aa4b4", "#788498", "#c8d4e4", "snow_pine", "#44606a", 271, 45, level=55)
-folk(fp, "frost_dragon", [(22, 10)])
-build(fp, "ruin_house", [(9, 8), (33, 22)]); build(fp, "obelisk_tall", [(17, 4), (27, 4)])
-put(fp, "mithralite_rock", [(6, 6), (8, 4), (34, 8)])
-
-compose(M, O)
-
 def dump(name, data):
     (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")
 
 for name, data in [("skills", SKILLS), ("items", I), ("objects", O), ("recipes", recipes), ("maps", M), ("npcs", N),
-                   ("shops", SHOPS), ("books", BOOKS), ("factions", FACTIONS), ("abilities", ABILITIES), ("spells", SPELLS), ("quests", Q), ("dialogues", D)]:
+                   ("shops", SHOPS), ("books", BOOKS), ("factions", FACTIONS), ("abilities", ABILITIES), ("spells", SPELLS), ("faiths", FAITHS), ("quests", Q), ("dialogues", D)]:
     dump(name, data)
 print(f"{len(I)} items, {sum(map(len, recipes.values()))} recipes, {len(M)} regions, {len(Q)} quests, {len(ALL_SKILLS)} skills")
 

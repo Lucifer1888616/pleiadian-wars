@@ -314,6 +314,8 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 			return _troll(Color(colors.get("skin", "#93a8b8")), Color(colors.get("cloth", "#4c4a52")))
 		"guardian":
 			return _guardian(colors)
+		"crab":
+			return _crab(Color(colors.get("skin", "#d8643a")))
 		"crystal":
 			return _crystal(Color(colors.get("skin", "#8fd8e8")), Color(colors.get("cloth", "#d8f4ff")))
 		"crocodile":
@@ -1466,6 +1468,50 @@ static func _guardian(colors: Dictionary) -> Node3D:
 		b.box(Vector3(0, 0.02, 0.05), Vector3(0.13, 0.025, 0.01), red))
 	return root
 
+## Broad, flat and sideways, with one claw bigger than the other.
+static func _crab(shell: Color) -> Node3D:
+	var root := Node3D.new()
+	root.set_meta("beast", true)
+	var torso := _part(root, Vector3(0, 0.28, 0), "torso", func(b: Builder):
+		b.blob(Vector3.ZERO, Vector3(0.42, 0.17, 0.3), shell, 9, 0.08)
+		for x in [-0.12, 0.12]:
+			b.rod(Vector3(x, 0.1, 0.22), Vector3(x * 1.3, 0.26, 0.3), 0.025, 0.018, 5, shell.darkened(0.2))
+			b.blob(Vector3(x * 1.3, 0.28, 0.3), Vector3(0.04, 0.04, 0.04), Color("#141010"), 6, 0.0))
+	for claw in [[-1, 0.15], [1, 0.22]]:
+		var side: int = claw[0]
+		var big: float = claw[1]
+		_part(torso, Vector3(side * 0.34, 0.0, 0.18), "arm_l" if side < 0 else "arm_r", func(b: Builder):
+			b.rod(Vector3.ZERO, Vector3(side * 0.16, 0.02, 0.18), 0.05, 0.06, 6, shell.darkened(0.1))
+			b.blob(Vector3(side * 0.18, 0.04, 0.3), Vector3(big * 0.7, big * 0.55, big), shell.lightened(0.1), 7, 0.0)
+			b.rod(Vector3(side * 0.18, 0.08, 0.34), Vector3(side * 0.1, 0.04, 0.34 + big * 1.3), 0.035, 0.002, 4, shell.lightened(0.3)))
+	for leg in [["leg_l", -1], ["leg_r", 1]]:
+		var side: int = leg[1]
+		_part(root, Vector3(side * 0.3, 0.26, -0.02), leg[0], func(b: Builder):
+			for i in 3:
+				var z := -0.18 + i * 0.13
+				b.rod(Vector3(0, 0, z), Vector3(side * 0.24, 0.07, z), 0.035, 0.028, 5, shell.darkened(0.15))
+				b.rod(Vector3(side * 0.24, 0.07, z), Vector3(side * 0.34, -0.25, z * 1.3), 0.028, 0.004, 5, shell.darkened(0.3)))
+	return root
+
+## A small open boat with one sail, to be set under whoever is aboard.
+static func skiff() -> MeshInstance3D:
+	var b := Builder.new()
+	var wood := Color("#8a5a34")
+	b.tex = "plank"
+	b.tube([[Vector3(0, 0.02, -0.95), 0.1, 0.04], [Vector3(0, 0.0, -0.55), 0.42, 0.14], [Vector3(0, 0.0, 0.35), 0.45, 0.14],
+		[Vector3(0, 0.05, 0.8), 0.24, 0.1], [Vector3(0, 0.12, 1.15), 0.01, 0.02]], 10, wood, wood.darkened(0.35), true, wood.lightened(0.18))
+	for side in [-1.0, 1.0]:
+		b.rod(Vector3(side * 0.4, 0.12, -0.6), Vector3(side * 0.43, 0.12, 0.35), 0.04, 0.04, 4, wood.darkened(0.2))
+		b.rod(Vector3(side * 0.43, 0.12, 0.35), Vector3(0, 0.18, 1.12), 0.04, 0.025, 4, wood.darkened(0.2))
+	b.tex = "cloth"
+	b.rod(Vector3(0, 0.1, 0.45), Vector3(0, 1.85, 0.45), 0.035, 0.025, 6, wood.darkened(0.25))
+	var sail := Color("#f0e8d0")
+	for side in [-1.0, 1.0]:  # seen from either hand
+		var lift := Vector3(side * 0.005, 0, 0)
+		b.tri(Vector3(0, 1.8, 0.45) + lift, Vector3(0, 0.7, 0.45) + lift, Vector3(0, 0.75, -0.45) + lift, sail, Vector3(-side, 1.0, 0.2))
+	b.box(Vector3(0, 1.88, 0.55), Vector3(0.02, 0.1, 0.22), Color("#1f9a62"))
+	return b.node()
+
 ## A standing figure grown out of clear stone.
 static func _crystal(body: Color, heart: Color) -> Node3D:
 	var root := Node3D.new()
@@ -1745,6 +1791,22 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 			b.box(Vector3(0, 0.3, 0.24), Vector3(0.12, 0.14, 0.04), Color("#e3b341"))
 			if spent:
 				b.blob(Vector3(0, 0.38, 0), Vector3(0.24, 0.07, 0.15), Color("#e3b341"), 7, 0.3)
+		"mooring":
+			# two posts, a coil of rope and a lantern
+			for x in [-0.32, 0.32]:
+				b.frustum(Vector3(x, -0.4, 0), 0.11, 0.09, 1.1, 8, wood.darkened(0.2))
+				b.frustum(Vector3(x, 0.45, 0), 0.12, 0.12, 0.08, 8, Color("#c8b070"))
+			b.rod(Vector3(-0.32, 0.55, 0), Vector3(0.32, 0.55, 0), 0.025, 0.025, 5, Color("#c8b070"))
+			b.rod(Vector3(0.32, 0.7, 0), Vector3(0.32, 1.25, 0), 0.025, 0.02, 4, wood.darkened(0.3))
+			b.blob(Vector3(0.32, 1.33, 0), Vector3(0.09, 0.12, 0.09), Color("#ffd23a"), 6, 0.0)
+		"faith_shrine":
+			# a ring of low stones about a tall one, in the faith's colour
+			for i in 7:
+				var a := TAU * i / 7.0
+				b.frustum(Vector3(sin(a) * 0.48, 0, cos(a) * 0.48), 0.09, 0.06, 0.28, 5, stone)
+			b.frustum(Vector3.ZERO, 0.22, 0.14, 0.9, 6, stone.darkened(0.1))
+			b.blob(Vector3(0, 1.18, 0), Vector3(0.2, 0.28, 0.2), color, 6, 0.0)
+			b.emblem(Vector3(0, 0.55, 0.19), 0.13, color.lightened(0.35))
 		"vault":
 			b.box(Vector3(0, 0.3, 0), Vector3(0.9, 0.56, 0.6), wood)
 			b.box(Vector3(0, 0.66, 0), Vector3(0.96, 0.18, 0.66), wood.darkened(0.2))

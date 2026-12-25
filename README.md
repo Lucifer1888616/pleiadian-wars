@@ -26,6 +26,7 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Speaker tab | Settings: sound, detail level, quest markers |
 | Compass | Face north again |
 | Boot orb | Run on or off |
+| A mooring | Board your boat, or go ashore; click water to sail |
 | Shift-click an item | Drop it |
 | Enter / Escape | Chat / close a window |
 | `/w Name, message`, `/r` | Private message and reply (online) |

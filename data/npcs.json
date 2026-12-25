@@ -3345,5 +3345,297 @@
    "shape": "ring",
    "warn": "turns like a wheel. Close in, or far off!"
   }
+ },
+ "reef_crab": {
+  "name": "Reef crab",
+  "look": "crab",
+  "level": 12,
+  "hp": 24,
+  "attack": 10,
+  "defence": 12,
+  "max_hit": 3,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 0.8,
+    "min": 8,
+    "max": 30
+   },
+   {
+    "item": "raw_trout",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "bone",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 25,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#d8643a"
+  },
+  "weak": "crush"
+ },
+ "mist_drifter": {
+  "name": "Mist drifter",
+  "look": "wraith",
+  "level": 24,
+  "hp": 36,
+  "attack": 20,
+  "defence": 16,
+  "max_hit": 5,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 0.8,
+    "min": 20,
+    "max": 70
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.6,
+    "min": 8,
+    "max": 20
+   },
+   {
+    "item": "resonance_crystal",
+    "chance": 0.15,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 35,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#f4e8b0",
+   "cloth": "#8a7ac8"
+  },
+  "weak": "stab"
+ },
+ "cinder_salamander": {
+  "name": "Cinder salamander",
+  "look": "crocodile",
+  "level": 36,
+  "hp": 56,
+  "attack": 30,
+  "defence": 26,
+  "max_hit": 7,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "hide",
+    "chance": 1,
+    "min": 1,
+    "max": 2
+   },
+   {
+    "item": "copper_coin",
+    "chance": 0.8,
+    "min": 40,
+    "max": 110
+   },
+   {
+    "item": "steel_ore",
+    "chance": 0.25,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 40,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c83a1a",
+   "cloth": "#f0a030"
+  },
+  "scale": 0.75,
+  "weak": "stab"
+ },
+ "clay_walker": {
+  "name": "Clay walker",
+  "look": "crystal",
+  "level": 48,
+  "hp": 80,
+  "attack": 38,
+  "defence": 36,
+  "max_hit": 9,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 80,
+    "max": 200
+   },
+   {
+    "item": "relic",
+    "chance": 0.12,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "arrows",
+    "chance": 0.4,
+    "min": 10,
+    "max": 30
+   }
+  ],
+  "aggro": 0,
+  "respawn": 45,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c09058",
+   "cloth": "#f0d898"
+  },
+  "weak": "crush"
+ },
+ "nerea": {
+  "name": "Nerea, who keeps the tide",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#b07a54",
+   "cloth": "#1fa0b8",
+   "hair": "#e8e4d0",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "robe": true
+ },
+ "old_cask": {
+  "name": "Old Cask",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#5a6a5a",
+   "hair": "#8a8478",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "beard": "#c8c4bc"
+ },
+ "aumery": {
+  "name": "Aumery of the Lantern",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#e8c8a8",
+   "cloth": "#c8a040",
+   "hair": "#3a2618",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "hood": "#8a6a28",
+  "robe": true
+ },
+ "novice_wren": {
+  "name": "Wren, a novice",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#c89878",
+   "cloth": "#6a5a88",
+   "hair": "#7a2418",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "robe": true
+ },
+ "mother_sabet": {
+  "name": "Mother Sabet",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#8a5638",
+   "cloth": "#b84a24",
+   "hair": "#141018",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "apron": "#4a2a1a",
+  "robe": true
+ },
+ "tongsman_ferro": {
+  "name": "Ferro the tongsman",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#a06a48",
+   "cloth": "#4a3a30",
+   "hair": "#2a2a30",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "apron": "#6a4426",
+  "beard": "#2a2a30"
+ },
+ "clerk_ibi": {
+  "name": "Ibi, star-clerk",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#a87048",
+   "cloth": "#3a50a8",
+   "hair": "#e8e4d0",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "beard": "#e8e4d0",
+  "staff": "#8a6a40",
+  "robe": true
+ },
+ "sighter_mela": {
+  "name": "Mela the sighter",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#c89070",
+   "cloth": "#d8c890",
+   "hair": "#2a1c14",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
  }
 }

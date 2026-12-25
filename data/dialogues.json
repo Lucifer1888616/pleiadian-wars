@@ -16156,6 +16156,48 @@
      }
     ]
    },
+   "first_voyage_0": {
+    "text": "There. She is not pretty. Board her at any mooring: west, east, north or south of the land.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "first_voyage"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "first_voyage_0_wait": {
+    "text": "Any oak will do. Your hatchet is not for show.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_first_voyage": {
+    "text": "Nothing has come in since spring because nothing floats. Bring me six oak logs and I will build you a skiff. Every mooring on the coast will know it.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "first_voyage"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "hello": {
     "text": "Tie up wherever. Nothing's come in since spring.",
     "options": [
@@ -16205,6 +16247,44 @@
        "all": [
         {
          "quest": "place_harbour",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The First Voyage",
+      "goto": "first_voyage_0",
+      "if": {
+       "all": [
+        {
+         "quest": "first_voyage",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The First Voyage",
+      "goto": "first_voyage_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "first_voyage",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The First Voyage",
+      "goto": "offer_first_voyage",
+      "if": {
+       "all": [
+        {
+         "quest": "first_voyage",
          "stage": "new"
         }
        ]
@@ -16942,6 +17022,682 @@
        ]
       }
      },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "nerea": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "tide_rite_0": {
+    "text": "The shelf is ours until the water wants it back. Now the old ones.",
+    "options": [
+     {
+      "text": "What do they need?",
+      "do": [
+       [
+        "advance",
+        "tide_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tide_rite_0_wait": {
+    "text": "They only fight if you do.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "tide_rite_1": {
+    "text": "Kneel at the shrine if you like. Or don't. The tide will not notice, which is the point.",
+    "options": [
+     {
+      "text": "I'll think.",
+      "do": [
+       [
+        "advance",
+        "tide_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "tide_rite_1_wait": {
+    "text": "Cooked, mind. Their teeth are not young.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_tide_rite": {
+    "text": "The crabs have the low shelf and the old ones cannot gather. Thin them, then feed the ones who cannot.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "tide_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "You came over water. Sit until you stop feeling it move.",
+    "options": [
+     {
+      "text": "Report: What the Tide Takes",
+      "goto": "tide_rite_0",
+      "if": {
+       "all": [
+        {
+         "quest": "tide_rite",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: What the Tide Takes",
+      "goto": "tide_rite_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tide_rite",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: What the Tide Takes",
+      "goto": "tide_rite_1",
+      "if": {
+       "all": [
+        {
+         "quest": "tide_rite",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: What the Tide Takes",
+      "goto": "tide_rite_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "tide_rite",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: What the Tide Takes",
+      "goto": "offer_tide_rite",
+      "if": {
+       "all": [
+        {
+         "quest": "tide_rite",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "old_cask": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "Boats. Ask me about boats.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "aumery": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "lantern_rite_0": {
+    "text": "Well? What did they show you?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "lantern_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "lantern_rite_0_wait": {
+    "text": "North-west, north-east, south-east.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "lantern_rite_1_ground": {
+    "text": "Then you have seen what a lamp is for. Come to the shrine when you wish.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "lantern_rite_1_dark": {
+    "text": "Yes. And you did not mind? Good. Come to the shrine when you wish.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "lantern_rite_1": {
+    "text": "What did the light show?",
+    "options": [
+     {
+      "text": "A little ground, clearly.",
+      "goto": "lantern_rite_1_ground",
+      "do": [
+       [
+        "mark",
+        "lantern_rite",
+        "ground"
+       ],
+       [
+        "advance",
+        "lantern_rite"
+       ]
+      ]
+     },
+     {
+      "text": "How much was still dark.",
+      "goto": "lantern_rite_1_dark",
+      "do": [
+       [
+        "mark",
+        "lantern_rite",
+        "dark"
+       ],
+       [
+        "advance",
+        "lantern_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_lantern_rite": {
+    "text": "Three lamps stand at the edges of the island. Light them, then tell me what the light showed. There is a wrong answer, and it is 'everything'.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "lantern_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Speak softly, or loudly. Only say when you're unsure.",
+    "options": [
+     {
+      "text": "Report: Three Lamps",
+      "goto": "lantern_rite_0",
+      "if": {
+       "all": [
+        {
+         "quest": "lantern_rite",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Three Lamps",
+      "goto": "lantern_rite_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "lantern_rite",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Lamps",
+      "goto": "lantern_rite_1",
+      "if": {
+       "all": [
+        {
+         "quest": "lantern_rite",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Three Lamps",
+      "goto": "offer_lantern_rite",
+      "if": {
+       "all": [
+        {
+         "quest": "lantern_rite",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "novice_wren": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "I've lit this lamp four hundred times. I still watch it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "mother_sabet": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "ember_rite_0": {
+    "text": "Quiet in the charcoal. Now the fire.",
+    "options": [
+     {
+      "text": "How much?",
+      "do": [
+       [
+        "advance",
+        "ember_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "ember_rite_0_wait": {
+    "text": "Point first. Their backs turn an edge.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "ember_rite_1": {
+    "text": "Stacked bark down. Someone taught you, or you were paying attention. The shrine is open to you.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "ember_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "ember_rite_1_wait": {
+    "text": "Oak, from the mainland. Nothing grows here that burns twice.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_ember_rite": {
+    "text": "The salamanders sleep in our charcoal. Move six along, then bring wood for the fire. We judge people by how they stack it.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "ember_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Wipe your feet and show me your hands.",
+    "options": [
+     {
+      "text": "Report: A Thing Made Well",
+      "goto": "ember_rite_0",
+      "if": {
+       "all": [
+        {
+         "quest": "ember_rite",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: A Thing Made Well",
+      "goto": "ember_rite_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "ember_rite",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: A Thing Made Well",
+      "goto": "ember_rite_1",
+      "if": {
+       "all": [
+        {
+         "quest": "ember_rite",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: A Thing Made Well",
+      "goto": "ember_rite_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "ember_rite",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: A Thing Made Well",
+      "goto": "offer_ember_rite",
+      "if": {
+       "all": [
+        {
+         "quest": "ember_rite",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "tongsman_ferro": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "If it's hot, it's mine. If it's cold, it was.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "clerk_ibi": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "oru_rite_0": {
+    "text": "Good marks. Two agree and one does not.",
+    "options": [
+     {
+      "text": "Which is wrong?",
+      "do": [
+       [
+        "advance",
+        "oru_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "oru_rite_0_wait": {
+    "text": "West, east and south.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "oru_rite_1": {
+    "text": "I have read the third stone myself. You were right and my table was wrong. What a fine day.",
+    "options": [
+     {
+      "text": "A fine day.",
+      "do": [
+       [
+        "advance",
+        "oru_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "oru_rite_1_wait": {
+    "text": "Crush them. They are pots with opinions.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_oru_rite": {
+    "text": "Sight along the three stones and bring me what you marked. The clay walkers were set to guard the stones and nobody told them they could stop.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "oru_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Yesterday I was wrong about a star. It was a good day.",
+    "options": [
+     {
+      "text": "Report: Where the Sun Stood",
+      "goto": "oru_rite_0",
+      "if": {
+       "all": [
+        {
+         "quest": "oru_rite",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Where the Sun Stood",
+      "goto": "oru_rite_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "oru_rite",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Where the Sun Stood",
+      "goto": "oru_rite_1",
+      "if": {
+       "all": [
+        {
+         "quest": "oru_rite",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Where the Sun Stood",
+      "goto": "oru_rite_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "oru_rite",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Where the Sun Stood",
+      "goto": "offer_oru_rite",
+      "if": {
+       "all": [
+        {
+         "quest": "oru_rite",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "sighter_mela": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "Hold still. You're in front of the horizon.",
+    "options": [
      {
       "text": "Farewell."
      }

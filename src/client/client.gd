@@ -122,7 +122,7 @@ func _on_snapshot(s: Dictionary) -> void:
 			"quest":
 				audio.play("quest")
 			"xp":
-				if event.skill not in ["attack", "strength", "defense", "vitality", "archery", "sorcery", "devotion", "navigation"]:
+				if event.skill not in ["attack", "strength", "defense", "vitality", "archery", "sorcery", "devotion", "navigation", "sailing"]:
 					audio.play("gain")
 	view.set_detail(audio.detail)
 	hud.apply(s)
@@ -183,7 +183,7 @@ func _tile_at(mouse: Vector2) -> Vector2i:
 		hit = Plane(Vector3.UP, level).intersects_ray(from, dir)
 		if hit == null:
 			return Vector2i(-1, -1)
-		level = view.terrain.height(hit.x, hit.z)
+		level = maxf(view.terrain.height(hit.x, hit.z), Terrain.WATER_LEVEL)
 	return Vector2i(floori(hit.x), floori(hit.z))
 
 ## Everything under the pointer as [[label, callable], ...], best first.

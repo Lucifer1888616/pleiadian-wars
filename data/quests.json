@@ -6030,5 +6030,220 @@
   },
   "campaign": "main",
   "optional": true
+ },
+ "first_voyage": {
+  "name": "The First Voyage",
+  "giver": "harbour_anu",
+  "requires": "",
+  "offer": "Nothing has come in since spring because nothing floats. Bring me six oak logs and I will build you a skiff. Every mooring on the coast will know it.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring Anu 6 oak logs.",
+    "bring": {
+     "oak_log": 6
+    },
+    "to": "harbour_anu",
+    "working": "Any oak will do. Your hatchet is not for show.",
+    "done": "There. She is not pretty. Board her at any mooring: west, east, north or south of the land.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "woodcutting": 300,
+    "sailing": 600,
+    "construction": 200
+   },
+   "items": {},
+   "rep": {},
+   "marks": [
+    "boat"
+   ]
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "tide_rite": {
+  "name": "What the Tide Takes",
+  "giver": "nerea",
+  "requires": "",
+  "offer": "The crabs have the low shelf and the old ones cannot gather. Thin them, then feed the ones who cannot.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Drive off 6 reef crabs on the Isle of Tides.",
+    "kill": {
+     "npc": "reef_crab",
+     "count": 6
+    },
+    "to": "nerea",
+    "working": "They only fight if you do.",
+    "done": "The shelf is ours until the water wants it back. Now the old ones.",
+    "reply": "What do they need?"
+   },
+   {
+    "journal": "Bring Nerea 5 cooked trout.",
+    "bring": {
+     "cooked_trout": 5
+    },
+    "to": "nerea",
+    "working": "Cooked, mind. Their teeth are not young.",
+    "done": "Kneel at the shrine if you like. Or don't. The tide will not notice, which is the point.",
+    "reply": "I'll think."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "fishing": 1500,
+    "sailing": 1200,
+    "devotion": 600
+   },
+   "items": {
+    "tidekeepers_cloak": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "lantern_rite": {
+  "name": "Three Lamps",
+  "giver": "aumery",
+  "requires": "",
+  "offer": "Three lamps stand at the edges of the island. Light them, then tell me what the light showed. There is a wrong answer, and it is 'everything'.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Light the three lamps on Lantern Isle.",
+    "visit": [
+     "quiet_lamp_1",
+     "quiet_lamp_2",
+     "quiet_lamp_3"
+    ],
+    "to": "aumery",
+    "working": "North-west, north-east, south-east.",
+    "done": "Well? What did they show you?",
+    "reply": "Let me think."
+   },
+   {
+    "journal": "Answer Aumery.",
+    "to": "aumery",
+    "done": "What did the light show?",
+    "working": "What did the light show?",
+    "choices": [
+     {
+      "reply": "A little ground, clearly.",
+      "value": "ground",
+      "answer": "Then you have seen what a lamp is for. Come to the shrine when you wish.",
+      "rep": {}
+     },
+     {
+      "reply": "How much was still dark.",
+      "value": "dark",
+      "answer": "Yes. And you did not mind? Good. Come to the shrine when you wish.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 2500,
+    "devotion": 1500
+   },
+   "items": {
+    "lantern_quiet_cloak": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "ember_rite": {
+  "name": "A Thing Made Well",
+  "giver": "mother_sabet",
+  "requires": "",
+  "offer": "The salamanders sleep in our charcoal. Move six along, then bring wood for the fire. We judge people by how they stack it.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Move along 6 cinder salamanders on Emberholm.",
+    "kill": {
+     "npc": "cinder_salamander",
+     "count": 6
+    },
+    "to": "mother_sabet",
+    "working": "Point first. Their backs turn an edge.",
+    "done": "Quiet in the charcoal. Now the fire.",
+    "reply": "How much?"
+   },
+   {
+    "journal": "Bring Mother Sabet 8 oak logs.",
+    "bring": {
+     "oak_log": 8
+    },
+    "to": "mother_sabet",
+    "working": "Oak, from the mainland. Nothing grows here that burns twice.",
+    "done": "Stacked bark down. Someone taught you, or you were paying attention. The shrine is open to you.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "smithing": 3000,
+    "defense": 3000
+   },
+   "items": {
+    "ember_hearth_cloak": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "oru_rite": {
+  "name": "Where the Sun Stood",
+  "giver": "clerk_ibi",
+  "requires": "",
+  "offer": "Sight along the three stones and bring me what you marked. The clay walkers were set to guard the stones and nobody told them they could stop.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Sight along the three stones on the Reading Stones.",
+    "visit": [
+     "sighting_1",
+     "sighting_2",
+     "sighting_3"
+    ],
+    "to": "clerk_ibi",
+    "working": "West, east and south.",
+    "done": "Good marks. Two agree and one does not.",
+    "reply": "Which is wrong?"
+   },
+   {
+    "journal": "Still 5 clay walkers so the stones can be read in peace.",
+    "kill": {
+     "npc": "clay_walker",
+     "count": 5
+    },
+    "to": "clerk_ibi",
+    "working": "Crush them. They are pots with opinions.",
+    "done": "I have read the third stone myself. You were right and my table was wrong. What a fine day.",
+    "reply": "A fine day."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "archaeology": 4000,
+    "navigation": 4000
+   },
+   "items": {
+    "reckoners_cloak": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
  }
 }

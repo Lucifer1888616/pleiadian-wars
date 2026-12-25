@@ -23,6 +23,7 @@ var water := {}
 var walls := {}
 var void_tiles := {}  # open sky: nothing to stand on, nothing drawn
 var path_tiles := {}
+var sea := false  # beyond the edge there is only water
 var props: Array[Vector2i] = []
 var structures: Array = []  # {type, pos}
 var objects: Array = []  # {id, type, pos}
@@ -38,6 +39,7 @@ func _init(map_id: String) -> void:
 	# Where a road crosses water there is a bridge.
 	for t in path_tiles:
 		water.erase(t)
+	sea = def.get("sea", false)
 	for t in water:
 		blocked[t] = true
 	for t in walls:
@@ -88,7 +90,8 @@ func _scatter(keep: Array[Vector2i]) -> void:
 			reserved[Vector2i(int(area.spawn[0]), int(area.spawn[1]))] = true
 			plans.append([rect.grow(-1), int(area.scatter), id_of])
 		# The open country between the regions.
-		plans.append([Rect2i(Vector2i.ONE, size - Vector2i(2, 2)), size.x * size.y / 22, "wild"])
+		var wild := _rect(def.wild) if def.has("wild") else Rect2i(Vector2i.ZERO, size)
+		plans.append([wild.grow(-1), wild.size.x * wild.size.y / 22, "wild"])
 	for plan in plans:
 		var rect: Rect2i = plan[0]
 		for i in plan[1]:
@@ -153,30 +156,39 @@ func in_pvp(p: Vector2i) -> bool:
 func walkable(p: Vector2i) -> bool:
 	return p.x >= 1 and p.y >= 1 and p.x < size.x - 1 and p.y < size.y - 1 and not blocked.has(p)
 
-func can_step(from: Vector2i, to: Vector2i) -> bool:
-	if not walkable(to):
+## Open water a boat can be on.
+func sailable(p: Vector2i) -> bool:
+	return p.x >= 1 and p.y >= 1 and p.x < size.x - 1 and p.y < size.y - 1 and water.has(p)
+
+func _open(p: Vector2i, boat: bool) -> bool:
+	return sailable(p) if boat else walkable(p)
+
+func can_step(from: Vector2i, to: Vector2i, boat: bool = false) -> bool:
+	if not _open(to, boat):
 		return false
 	var d := to - from
 	# No cutting corners diagonally.
 	if d.x != 0 and d.y != 0:
-		return walkable(from + Vector2i(d.x, 0)) and walkable(from + Vector2i(0, d.y))
+		return _open(from + Vector2i(d.x, 0), boat) and _open(from + Vector2i(0, d.y), boat)
 	return true
 
 const FAR := 20  # beyond this, the engine's A* finds the way
 const SEARCH_LIMIT := 2500
 
-var _grid: AStarGrid2D
+var _grids := {}  # boat? -> AStarGrid2D
 
-func _astar(from: Vector2i, toward: Vector2i) -> Array[Vector2i]:
+func _astar(from: Vector2i, toward: Vector2i, boat: bool) -> Array[Vector2i]:
+	var _grid: AStarGrid2D = _grids.get(boat)
 	if _grid == null:
 		_grid = AStarGrid2D.new()
+		_grids[boat] = _grid
 		_grid.region = Rect2i(Vector2i.ZERO, size)
 		# The same rule as can_step: no cutting corners.
 		_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 		_grid.update()
 		for x in size.x:
 			for y in size.y:
-				if not walkable(Vector2i(x, y)):
+				if not _open(Vector2i(x, y), boat):
 					_grid.set_point_solid(Vector2i(x, y))
 	var path: Array[Vector2i] = _grid.get_id_path(from, toward.clamp(Vector2i.ZERO, size - Vector2i.ONE), true)
 	if not path.is_empty():
@@ -186,9 +198,9 @@ func _astar(from: Vector2i, toward: Vector2i) -> Array[Vector2i]:
 ## The way to the first tile accepted by goal; if none is reachable, to the
 ## reachable tile nearest `toward`. Nearby targets are searched exactly;
 ## distant ones are first approached with A*.
-func find_path(from: Vector2i, goal: Callable, toward: Vector2i) -> Array[Vector2i]:
+func find_path(from: Vector2i, goal: Callable, toward: Vector2i, boat: bool = false) -> Array[Vector2i]:
 	if maxi(absi(toward.x - from.x), absi(toward.y - from.y)) > FAR:
-		return _astar(from, toward)
+		return _astar(from, toward, boat)
 	var parent := {from: from}
 	var queue: Array[Vector2i] = [from]
 	var best := from
@@ -208,11 +220,11 @@ func find_path(from: Vector2i, goal: Callable, toward: Vector2i) -> Array[Vector
 			best = cur
 		for dir in DIRS:
 			var next := cur + dir
-			if not parent.has(next) and can_step(cur, next):
+			if not parent.has(next) and can_step(cur, next, boat):
 				parent[next] = cur
 				queue.append(next)
 	if not found and head < queue.size():
-		return _astar(from, toward)  # a long way round
+		return _astar(from, toward, boat)  # a long way round
 	var path: Array[Vector2i] = []
 	while best != from:
 		path.push_front(best)

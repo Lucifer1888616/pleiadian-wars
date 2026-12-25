@@ -4,7 +4,8 @@ extends RefCounted
 
 const INV_SIZE := 28
 const EQUIP_SLOTS := ["head", "neck", "cape", "body", "weapon", "shield", "legs", "hands", "feet", "ring"]
-const SAVE_VERSION := 5
+const SAVE_VERSION := 6
+const SEA_MARGIN := 60  # how far the continent moved when the sea came round it
 const SPECIES := {
 	"human": "Amentharan Human", "pleiadian": "Pleiadian", "amphibinoid": "Amphibinoid Reptilian",
 	"mantid": "Mantid", "machine": "Awakened Machine", "emerald_kin": "Emerald Kin",
@@ -32,7 +33,9 @@ var venom := 0  # ticks of poison left; not saved
 var friends: Array = []  # names, as typed
 var spell := "spark"
 const MAX_FRIENDS := 50
-var pos := Vector2i(134, 108)
+var pos := Vector2i(194, 168)
+var aboard := false  # in a boat, on open water
+var faith := ""  # the religion held, if any
 var species := "human"
 var created := false
 var xp_rate := 1.0
@@ -105,7 +108,8 @@ func message(text: String) -> void:
 func gain(skill: String, amount: int) -> void:
 	if amount <= 0:
 		return
-	amount = maxi(1, int(amount * xp_rate * ((1.0 + (1.0 / 6.0 if deep("lamp_of_wisdom") else 0.1)) if active == "lamp_of_wisdom" else 1.0)))
+	var blessed: float = DB.table("faiths").get(faith, {}).get("xp", {}).get(skill, 1.0)
+	amount = maxi(1, int(amount * blessed * xp_rate * ((1.0 + (1.0 / 6.0 if deep("lamp_of_wisdom") else 0.1)) if active == "lamp_of_wisdom" else 1.0)))
 	var before := level(skill)
 	xp[skill] = mini(xp[skill] + amount, Skills.MAX_XP)
 	events.append({"t": "xp", "skill": skill, "amount": amount})
@@ -179,7 +183,7 @@ func to_save() -> Dictionary:
 	return {"version": SAVE_VERSION, "map": map_id, "x": pos.x, "y": pos.y, "xp": xp.duplicate(), "hp": hp,
 		"devotion": devotion, "run": run, "energy": energy, "inv": inv.duplicate(true), "species": species,
 		"created": created, "faction": faction.duplicate(), "lore": lore.duplicate(), "marks": marks.duplicate(), "equip": equip.duplicate(), "look": look.duplicate(),
-		"stance": stance, "retaliate": retaliate, "bank": bank.duplicate(), "quests": quests.duplicate(true), "friends": friends.duplicate(), "spell": spell}
+		"stance": stance, "retaliate": retaliate, "aboard": aboard, "faith": faith, "bank": bank.duplicate(), "quests": quests.duplicate(true), "friends": friends.duplicate(), "spell": spell}
 
 ## Turns a version 1 (science-fiction) save into this one: experience carries
 ## over to the matching skills; items and quests of that world do not exist here.
@@ -210,10 +214,17 @@ static func migrate(d: Dictionary) -> Dictionary:
 		return d
 	if version == 2:
 		return _onto_the_continent(d)
-	if version == 3 or version == 4:
+	if version >= 3:
 		# Versions 4 and 5 added the friends list and the chosen spell, which
-		# start empty.
+		# start empty. Version 6 put the sea round the continent.
 		var same := d.duplicate(true)
+		var shift := func(entry: Variant):
+			if entry is Dictionary and as_str(entry.get("map")) == "world":
+				entry.x = as_int(entry.get("x")) + SEA_MARGIN
+				entry.y = as_int(entry.get("y")) + SEA_MARGIN
+		shift.call(same)
+		for pile in as_list(same.get("piles")):
+			shift.call(pile)
 		same.version = SAVE_VERSION
 		return same
 	var out := d.duplicate(true)
@@ -280,6 +291,9 @@ func load_save(saved_game: Dictionary) -> void:
 		look[part] = clampi(as_int(looks.get(part)), 0, LOOKS[part].size() - 1)
 	var chosen := as_str(d.get("stance"), "accurate")
 	stance = chosen if chosen in STANCES else "accurate"
+	aboard = as_flag(d.get("aboard"), false)
+	var held := as_str(d.get("faith"))
+	faith = held if DB.table("faiths").has(held) else ""
 	retaliate = as_flag(d.get("retaliate"), true)
 	var known := as_str(d.get("spell"), "spark")
 	spell = known if DB.table("spells").has(known) else "spark"

@@ -12,6 +12,7 @@ const THEMES := {
 	"nefershal": [0.45, "sand", "desert"], "abbey": [0.08, "rock", "rubble"], "veil": [0.35, "grain", "glow"],
 	"hermitage": [0.8, "grass", "northern"], "marches": [0.6, "dirt", "blight"], "ironvale": [0.5, "dirt", "rubble"],
 	"cube_temple": [0.05, "rock", "rubble"], "depths": [0.0, "plate", "scrap"], "frontier": [0.0, "marble", "stardust"], "frostpeak": [1.3, "snow", "frost"], "tower": [0.0, "marble", "scrap"], "seven_bridges": [0.3, "grass", "northern"], "citadel": [0.0, "rock", "blight"], "anchorage": [0.0, "plate", "stardust"], "temple_time": [0.0, "marble", "stardust"], "pale": [0.7, "snow", "frost"], "world": [0.75, "grass", "meadow"],
+	"tide": [0.3, "sand", "meadow"], "lantern": [0.6, "grass", "frost"], "ember": [0.8, "dirt", "blight"], "oru": [0.5, "sand", "desert"],
 }
 
 var map: GameMap
@@ -67,6 +68,8 @@ func corner(c: Vector2i) -> float:
 		level = level or _flat.has(t)
 	# How far beyond the playable area: the land rises to close off the view.
 	var out := maxf(maxf(1.0 - c.x, c.x - (map.size.x - 1.0)), maxf(1.0 - c.y, c.y - (map.size.y - 1.0)))
+	if map.sea and out > -1.0:
+		wet = true
 	if wet:
 		h = WATER_LEVEL - 0.14
 	elif level:
@@ -191,8 +194,8 @@ func water(rect: Rect2i) -> MeshInstance3D:
 	for x in range(rect.position.x, rect.end.x):
 		for y in range(rect.position.y, rect.end.y):
 			var t := Vector2i(x, y)
-			# Under bridges too.
-			if not (map.water.has(t) or (map.path_tiles.has(t) and _beside_water(t))):
+			# Under bridges too, and out past the edge of an island world.
+			if not (map.water.has(t) or (map.path_tiles.has(t) and _beside_water(t)) or (map.sea and not _inside(t))):
 				continue
 			any = true
 			for i in [0, 1, 2, 0, 2, 3]:
@@ -218,7 +221,7 @@ func decorate(rect: Rect2i, patch: Callable) -> void:
 	for x in range(rect.position.x, rect.end.x):
 		for y in range(rect.position.y, rect.end.y):
 			var t := Vector2i(x, y)
-			if open_sky(t) or map.water.has(t) or map.path_tiles.has(t) or map.walls.has(t) or taken.has(t) or (_inside(t) and map.blocked.has(t)):
+			if open_sky(t) or (map.sea and not _inside(t)) or map.water.has(t) or map.path_tiles.has(t) or map.walls.has(t) or taken.has(t) or (_inside(t) and map.blocked.has(t)):
 				continue
 			# Seeded by the spot, so a patch looks the same every time it returns.
 			rng.seed = hash(t) + int(map.def.seed)

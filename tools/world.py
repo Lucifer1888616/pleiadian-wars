@@ -3,6 +3,7 @@
 Each region is still authored on its own small grid; here it is moved to its
 place, joined to its neighbours by road, and the country between is filled."""
 import random
+from sea import surround, MARGIN
 
 SIZE = [214, 210]
 AT = {"aurelheim": (40, 10), "ironvale": (0, 14), "marches": (108, 4), "sanctuary": (42, 78),
@@ -61,6 +62,11 @@ def compose(M, O):
     world["areas"] = areas
     world["spawn"] = areas["greenriver"]["spawn"]
     wilderness(world, areas)
+    # Ways in from elsewhere arrive on the moved continent.
+    for o in O.values():
+        if o.get("dest") == "world":
+            o["arrive"] = [o["arrive"][0] + MARGIN, o["arrive"][1] + MARGIN]
+    surround(world, areas, SIZE)
     M["world"] = world
 
 def wilderness(world, areas):

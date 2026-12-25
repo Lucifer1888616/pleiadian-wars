@@ -967,3 +967,42 @@
 - After: The Six Faces of Dominion
 - Step 1: Overcome the six Guardians beside the fallen Faces in the Obsidian Marches, in any order.
 - Reward: Attack 12000 xp; Strength 12000 xp; Defense 9000 xp; Seal of the Unruled x1; Covenant of Min-Hapi +120
+
+## The First Voyage
+
+- Given by: Anu, harbourmaster
+- After: nothing
+- Step 1: Bring Anu 6 oak logs.
+- Reward: Woodcutting 300 xp; Sailing 600 xp; Construction 200 xp
+
+## What the Tide Takes
+
+- Given by: Nerea, who keeps the tide
+- After: nothing
+- Step 1: Drive off 6 reef crabs on the Isle of Tides.
+- Step 2: Bring Nerea 5 cooked trout.
+- Reward: Fishing 1500 xp; Sailing 1200 xp; Devotion 600 xp; Cloak of the Tidekeepers x1
+
+## Three Lamps
+
+- Given by: Aumery of the Lantern
+- After: nothing
+- Step 1: Light the three lamps on Lantern Isle.
+- Step 2: Answer Aumery.
+- Reward: Contemplation 2500 xp; Devotion 1500 xp; Cloak of the Lantern Quiet x1
+
+## A Thing Made Well
+
+- Given by: Mother Sabet
+- After: nothing
+- Step 1: Move along 6 cinder salamanders on Emberholm.
+- Step 2: Bring Mother Sabet 8 oak logs.
+- Reward: Smithing 3000 xp; Defense 3000 xp; Cloak of the Ember Hearth x1
+
+## Where the Sun Stood
+
+- Given by: Ibi, star-clerk
+- After: nothing
+- Step 1: Sight along the three stones on the Reading Stones.
+- Step 2: Still 5 clay walkers so the stones can be read in peace.
+- Reward: Archaeology 4000 xp; Navigation 4000 xp; Cloak of the Reckoners of Oru x1

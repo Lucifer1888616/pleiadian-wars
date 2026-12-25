@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.30: The island and the faiths
+
+- The continent is now an island with sea on every side.
+- Sailing, the thirty-first skill: Anu at Sapphire Harbour builds you a skiff;
+  board at any of four moorings and click the water to steer.
+- Four islands reached only by boat, each with its own religion, rite, people
+  and creatures. A faith is taken up at its shrine and set down freely.
+- Old saves are moved with the land (save version 6). Protocol 28.
+
 ## 0.29: Eased back
 
 - Less abstract and less vivid: about halfway between 0.27 and 0.28.

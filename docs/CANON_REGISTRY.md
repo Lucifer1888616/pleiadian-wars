@@ -83,6 +83,11 @@ Cube parasites.
 The six Guardians and how each behaves are new; the Six Faces of Dominion come
 from the development brief.
 
+Added with the sea (all new, awaiting the author's review): that the continent
+is an island; the Isle of Tides, Lantern Isle, Emberholm and the Reading Stones;
+the four faiths, their tenets and people (Nerea, Old Cask, Aumery, Wren, Mother
+Sabet, Ferro, Ibi, Mela).
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

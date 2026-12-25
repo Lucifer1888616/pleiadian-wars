@@ -96,7 +96,8 @@ func add_player(id: int, player_name: String, save: Dictionary = {}) -> PlayerSt
 		p.load_save(save)
 	else:
 		p.pos = maps[p.map_id].spawn
-	if not maps[p.map_id].walkable(p.pos):
+	p.aboard = p.aboard and maps[p.map_id].sailable(p.pos)
+	if not p.aboard and not maps[p.map_id].walkable(p.pos):
 		p.pos = maps[p.map_id].spawn
 	players[id] = p
 	for entry in PlayerState.as_list(save.get("piles")):
@@ -185,6 +186,8 @@ func command(id: int, c: Dictionary) -> void:
 		"stance":
 			if _str(c, "style") in PlayerState.STANCES:
 				p.stance = c.style
+		"faith":
+			_choose_faith(p, _str(c, "id"))
 		"retaliate":
 			p.retaliate = c.get("on") is bool and c.on
 		"look":
@@ -427,13 +430,22 @@ func _tick_player(p: PlayerState) -> void:
 func _walk(p: PlayerState) -> void:
 	var count := 2 if p.run and p.energy > 0 else 1
 	var map: GameMap = maps[p.map_id]
+	if p.aboard:
+		count = boat_speed(p)
 	for i in count:
-		if p.path.is_empty() or not map.can_step(p.pos, p.path[0]):
+		if p.path.is_empty() or not map.can_step(p.pos, p.path[0], p.aboard):
 			break
 		p.pos = p.path.pop_front()
 		p.steps.append(p.pos)
-	if p.steps.size() == 2:
+		if p.aboard:
+			p.gain("sailing", 3)
+	if p.steps.size() == 2 and not p.aboard:
 		p.energy -= 1
+
+## Tiles a boat makes in one tick: better hands get more from the wind.
+static func boat_speed(p: PlayerState) -> int:
+	var sailing := p.level("sailing")
+	return 2 + (1 if sailing >= 20 else 0) + (1 if sailing >= 50 else 0) + (1 if p.faith == "tidekeepers" else 0)
 
 static func _adjacent(a: Vector2i, b: Vector2i) -> bool:
 	return absi(a.x - b.x) + absi(a.y - b.y) == 1
@@ -454,7 +466,7 @@ func _approach(p: PlayerState, target: Vector2i, reach: int) -> bool:
 	if there.call(p.pos):
 		p.path.clear()
 		return true
-	p.path = map.find_path(p.pos, there, target)
+	p.path = map.find_path(p.pos, there, target, p.aboard)
 	if p.path.is_empty():
 		p.message("You can't reach that.")
 		p.action = {}
@@ -470,12 +482,16 @@ func _weapon(p: PlayerState) -> Dictionary:
 
 func _act(p: PlayerState) -> void:
 	var a := p.action
+	if p.aboard and a.kind != "tile" and not (a.kind == "object" and maps[p.map_id].objects[a.id].type == "mooring"):
+		p.message("Not from a boat. Put in at a mooring first.")
+		p.action = {}
+		return
 	match a.kind:
 		"tile":
 			var map: GameMap = maps[p.map_id]
 			var to: Vector2i = a.pos
 			if p.path.is_empty():
-				p.path = map.find_path(p.pos, func(t): return t == to, to)
+				p.path = map.find_path(p.pos, func(t): return t == to, to, p.aboard)
 			_walk(p)
 			if p.path.is_empty():
 				p.action = {}
@@ -766,7 +782,7 @@ func _tick_npc(n: Dictionary) -> void:
 	var map: GameMap = maps[n.map]
 	n.cooldown = maxi(n.cooldown - 1, 0)
 	var target: PlayerState = players.get(n.target)
-	if target != null and (target.map_id != n.map or _distance(n.home, target.pos) > 11):
+	if target != null and (target.map_id != n.map or target.aboard or _distance(n.home, target.pos) > 11):
 		n.target = 0
 		target = null
 		n.hp = int(def.hp)
@@ -776,7 +792,7 @@ func _tick_npc(n: Dictionary) -> void:
 		n.erase("risen")
 	if target == null and int(def.aggro) > 0:
 		for p in players.values():
-			if p.map_id == n.map and p.active != "unbowed" and notices(def, p.quests) and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \
+			if p.map_id == n.map and not p.aboard and p.active != "unbowed" and notices(def, p.quests) and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \
 					and _distance(n.home, p.pos) <= 11 and map.line_of_sight(n.pos, p.pos):
 				n.target = p.id
 				target = p
@@ -1032,6 +1048,13 @@ func _use_object(p: PlayerState, obj: Dictionary) -> void:
 	var def: Dictionary = DB.table("objects")[obj.type]
 	if not _approach(p, obj.pos, 1):
 		return
+	if def.kind == "mooring":
+		_moor(p, obj)
+		return
+	if def.has("faith"):
+		p.ui = {"type": "faith", "faith": def.faith}
+		p.action = {}
+		return
 	if def.kind == "resource":
 		_gather(p, obj, def)
 		return
@@ -1100,12 +1123,56 @@ func _practise(p: PlayerState, skill: String, level: int, xp: int) -> void:
 
 func _move_to(p: PlayerState, map_id: String, at: Vector2i) -> void:
 	p.map_id = map_id
+	p.aboard = false
 	p.pos = at
 	p.steps = []
 	p.path.clear()
 	for n in npcs.values():
 		if n.target == p.id:
 			n.target = 0
+
+## A faith is taken up at its own shrine, by someone who has done its rite,
+## and set down as freely.
+func _choose_faith(p: PlayerState, id: String) -> void:
+	if p.ui.type != "faith":
+		return
+	var faiths := DB.table("faiths")
+	var here: String = p.ui.faith
+	if id == "":
+		if p.faith == here:
+			p.faith = ""
+			p.message("You set the way of %s down. No one will ask you why." % faiths[here].name)
+		return
+	if id != here or p.faith == here:
+		return
+	var rite: Dictionary = DB.table("quests")[faiths[here].rite]
+	if not p.quests.get(faiths[here].rite, {}).get("done", false):
+		p.message("First complete %s." % rite.name)
+		return
+	var before := p.faith
+	p.faith = here
+	p.message("You take up the way of %s.%s" % [faiths[here].name, "" if before == "" else " You leave %s as a friend." % faiths[before].name])
+
+## Into the boat from a jetty, or out of it onto one.
+func _moor(p: PlayerState, obj: Dictionary) -> void:
+	var map: GameMap = maps[p.map_id]
+	p.action = {}
+	if not p.aboard and not p.marks.has("boat"):
+		p.message("You have no boat. Anu, at Sapphire Harbour, builds them.")
+		return
+	for d in GameMap.DIRS:
+		var t: Vector2i = obj.pos + d
+		if map.walkable(t) if p.aboard else map.sailable(t):
+			p.aboard = not p.aboard
+			p.pos = t
+			p.path.clear()
+			p.steps = []
+			p.message("You cast off. Click the water to steer." if p.aboard else "You step ashore.")
+			# Whatever was after you stays behind.
+			for n in npcs.values():
+				if n.target == p.id:
+					n.target = 0
+			return
 
 func _use_gate(p: PlayerState, def: Dictionary) -> void:
 	var need: Dictionary = def.get("require", {})
@@ -1144,7 +1211,8 @@ func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
 	if p.action.wait % 3 != 0:
 		return
 	var blessing := 0.15 if p.active == "blessing_of_abundance" else 0.0
-	var chance := minf(0.95, float(def.chance) + (p.level(def.skill) - int(def.level)) * 0.01 + blessing)
+	var gift: float = DB.table("faiths").get(p.faith, {}).get("gather", {}).get(def.skill, 0.0)
+	var chance := minf(0.95, float(def.chance) + (p.level(def.skill) - int(def.level)) * 0.01 + blessing + gift)
 	if rng.randf() >= chance:
 		return
 	var span: Array = def.get("amount", [1, 1])
@@ -1260,6 +1328,8 @@ func _use_ability(p: PlayerState, id: String) -> void:
 func _drain(p: PlayerState) -> void:
 	if p.active != "":
 		var every := 2 if DB.table("abilities").get(p.active, {}).get("kind") == "ward" else 4
+		if DB.table("faiths").get(p.faith, {}).get("calm", false):
+			every += every / 2
 		if tick_count % every == 0:
 			p.devotion -= 1
 			p.gain("devotion", 2)
@@ -1541,6 +1611,8 @@ func _advance(p: PlayerState, quest: String) -> void:
 		state.times = int(state.get("times", 0)) + 1
 	for f in def.reward.get("rep", {}):
 		_raise_standing(p, f, int(def.reward.rep[f]))
+	for mark in def.reward.get("marks", []):
+		p.marks[mark] = "yes"
 	for item in def.reward.items:
 		var qty := int(def.reward.items[item])
 		var got := p.add_item(item, qty)
@@ -1709,7 +1781,7 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 		if view.is_empty():
 			view.merge({"id": other.id, "name": other.name, "pos": other.pos, "steps": other.steps,
 				"hp": other.hp, "max_hp": other.level("vitality"), "equip": other.equip,
-				"active": other.active, "species": other.species, "doing": _doing(other), "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
+				"active": other.active, "aboard": other.aboard, "species": other.species, "doing": _doing(other), "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
 		s.players.append(view)
 	for view in views.npcs.get(p.map_id, []):
 		if _distance(view.pos, p.pos) <= VIEW:
@@ -1748,7 +1820,7 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 		"run": p.run, "energy": p.energy, "active": p.active, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
 		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
-		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "spell": p.spell, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
+		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "aboard": p.aboard, "faith": p.faith, "spell": p.spell, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
 	s.events = p.events.duplicate()
 	return s
 

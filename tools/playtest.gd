@@ -53,6 +53,9 @@ func _init() -> void:
 		for id in DB.table("quests"):
 			if id.begins_with("arm2_"):
 				steps.append(id)
+	# ISLES=1 also gets a boat and does the rite on each island.
+	if story == "main" and OS.get_environment("ISLES") != "":
+		steps.append_array(["first_voyage", "tide_rite", "lantern_rite", "ember_rite", "oru_rite"])
 	# GUARDIANS=1 also fights the six Guardians.
 	if story == "main" and OS.get_environment("GUARDIANS") != "":
 		steps.append("guardians")
@@ -66,7 +69,7 @@ func _init() -> void:
 		if step.begins_with("tale_"):
 			# The bot does not grind contracts: it is handed the standing.
 			p.faction[DB.table("quests")[step].faction] = maxi(p.faction.get(DB.table("quests")[step].faction, 0), 150)
-		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("beyond_") or step in ["seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"] or step.begins_with("arm_") or step.begins_with("arm2_") or step == "guardians" or step.begins_with("r_") or step.begins_with("pale_") or step.begins_with("bounty_") or step.begins_with("place_") or step.begins_with("war_") or step in ["impossible_tower", "forgotten_lab", "river_defense", "seven_bridges", "marches_freed", "black_citadel"] or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
+		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("beyond_") or step in ["seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"] or step.begins_with("arm_") or step.begins_with("arm2_") or step == "guardians" or step == "first_voyage" or step.ends_with("_rite") or step.begins_with("r_") or step.begins_with("pale_") or step.begins_with("bounty_") or step.begins_with("place_") or step.begins_with("war_") or step in ["impossible_tower", "forgotten_lab", "river_defense", "seven_bridges", "marches_freed", "black_citadel"] or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
 			arm(step)
 		else:
 			call(step)
@@ -152,10 +155,33 @@ func travel(place: String) -> void:
 		until(func(): return p.map_id != was, func(): use(first[map_id]), 2500)
 		if p.map_id == was:
 			break
+	if map_id == "world" and p.map_id == "world":
+		cross(place)
 	if map_id == "world" and here() != place:
 		var goal := sim.region_spawn(place)
 		until(func(): return p.map_id == "world" and here() == place and Sim._distance(p.pos, goal) < 12,
 			func(): sim.command(1, {"t": "walk", "x": goal.x, "y": goal.y}), 2500)
+
+## By boat, when the sea lies between here and there.
+func cross(place: String) -> void:
+	var areas_of: Dictionary = DB.table("maps").world.areas
+	var there := place if areas_of.get(place, {}).get("island", false) else ""
+	var here_isle := Wayfinder.island_at(p.pos)
+	if not p.aboard and here_isle == there:
+		return
+	var moorings: Array = sim.maps.world.objects.filter(func(o): return o.type == "mooring")
+	var put_in := func(isle: String) -> Dictionary:
+		var best := {}
+		for o in moorings:
+			if Wayfinder.island_at(o.pos) == isle and (best.is_empty() or Sim._distance(o.pos, p.pos) < Sim._distance(best.pos, p.pos)):
+				best = o
+		return best
+	var use_it := func(o: Dictionary): return func(): sim.command(1, {"t": "interact", "kind": "object", "id": o.id})
+	if not p.aboard:
+		var near: Dictionary = put_in.call(here_isle)
+		until(func(): return p.aboard, use_it.call(near), 2500)
+	var far: Dictionary = put_in.call(there)
+	until(func(): return not p.aboard, use_it.call(far), 2500)
 
 func nearest_object(type: String) -> int:
 	var best := -1
@@ -627,6 +653,8 @@ func fetch(item: String, amount: int) -> void:
 			craft("cauldron", "Healing draught", "healing_draught", amount)
 		"barley":
 			gather("greenriver", "barley_field", "barley", amount)
+		"oak_log":
+			gather("greenriver", "oak_tree", "oak_log", amount)
 		"river_herb":
 			gather("greenriver", "herb_patch", "river_herb", amount)
 

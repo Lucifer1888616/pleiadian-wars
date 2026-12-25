@@ -37,6 +37,9 @@ and load.
 - Silver and gold currency, auction house, caravans, houses, estates, guild halls.
 - guild window, settings window.
 - Resonance, sorcery and discernment content beyond one source each.
+- Sailing is travel only: no sea creatures, deep-sea fishing, ship fighting or
+  larger vessels, and one can land only at a mooring.
+- The island faiths have one rite each and no further ranks or festivals.
 
 ## Suggested next steps
 

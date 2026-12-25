@@ -55,3 +55,16 @@ afterwards.
 
 Monastic orders, sung hymns, religious debates between players, and shrine
 restoration beyond the first quest.
+
+## The island faiths
+
+A character may hold one at a time, takes it up at its shrine after its rite,
+and may set it down there whenever they like. None claims to be the only way or
+to have made the world, and holding one does not bar honouring Min-Hapi.
+
+| Faith | Isle | Tenet | What it gives |
+| --- | --- | --- | --- |
+| The Tidekeepers | Isle of Tides | Nothing that moves can be owned | A faster boat, better fishing |
+| The Lantern Quiet | Lantern Isle | Say what you can, then say you have not finished | Devotion lasts longer |
+| The Ember Hearth | Emberholm | Work made with care is a prayer | More experience at crafts |
+| The Reckoners of Oru | The Reading Stones | Look, write it down, let tomorrow correct you | More experience in exploration |

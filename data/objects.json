@@ -655,8 +655,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   134,
-   83
+   194,
+   143
   ],
   "require": {}
  },
@@ -686,8 +686,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   92,
-   88
+   152,
+   148
   ],
   "require": {}
  },
@@ -795,8 +795,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   162,
-   12
+   222,
+   72
   ],
   "require": {}
  },
@@ -877,8 +877,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   177,
-   154
+   237,
+   214
   ],
   "require": {}
  },
@@ -1015,8 +1015,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   61,
-   87
+   121,
+   147
   ],
   "require": {}
  },
@@ -1241,8 +1241,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   194,
-   200
+   254,
+   260
   ],
   "require": {}
  },
@@ -1269,8 +1269,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   70,
-   39
+   130,
+   99
   ],
   "require": {}
  },
@@ -1297,8 +1297,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   142,
-   14
+   202,
+   74
   ],
   "require": {}
  },
@@ -1526,5 +1526,98 @@
   "kind": "station",
   "task": true,
   "done": "You stand it upright. The face is too worn to say whose it was."
+ },
+ "mooring": {
+  "name": "Mooring",
+  "model": "mooring",
+  "color": "#8a6a40",
+  "action": "Board / go ashore",
+  "kind": "mooring"
+ },
+ "shrine_of_tidekeepers": {
+  "name": "Shrine of the Tidekeepers",
+  "model": "faith_shrine",
+  "color": "#1fa0b8",
+  "action": "Kneel at",
+  "kind": "station",
+  "faith": "tidekeepers"
+ },
+ "shrine_of_lantern_quiet": {
+  "name": "Shrine of the Lantern Quiet",
+  "model": "faith_shrine",
+  "color": "#e8c050",
+  "action": "Kneel at",
+  "kind": "station",
+  "faith": "lantern_quiet"
+ },
+ "shrine_of_ember_hearth": {
+  "name": "Shrine of the Ember Hearth",
+  "model": "faith_shrine",
+  "color": "#d8582a",
+  "action": "Kneel at",
+  "kind": "station",
+  "faith": "ember_hearth"
+ },
+ "shrine_of_reckoners": {
+  "name": "Shrine of the Reckoners of Oru",
+  "model": "faith_shrine",
+  "color": "#4a68c8",
+  "action": "Kneel at",
+  "kind": "station",
+  "faith": "reckoners"
+ },
+ "quiet_lamp_1": {
+  "name": "Unlit lamp",
+  "model": "altar",
+  "color": "#e8c050",
+  "action": "Light",
+  "kind": "station",
+  "task": true,
+  "done": "It takes the flame and says nothing."
+ },
+ "sighting_1": {
+  "name": "Sighting stone",
+  "model": "obelisk",
+  "color": "#4a68c8",
+  "action": "Sight along",
+  "kind": "station",
+  "task": true,
+  "done": "You line the notch up with the horizon and mark where the sun sits."
+ },
+ "quiet_lamp_2": {
+  "name": "Unlit lamp",
+  "model": "altar",
+  "color": "#e8c050",
+  "action": "Light",
+  "kind": "station",
+  "task": true,
+  "done": "It takes the flame and says nothing."
+ },
+ "sighting_2": {
+  "name": "Sighting stone",
+  "model": "obelisk",
+  "color": "#4a68c8",
+  "action": "Sight along",
+  "kind": "station",
+  "task": true,
+  "done": "You line the notch up with the horizon and mark where the sun sits."
+ },
+ "quiet_lamp_3": {
+  "name": "Unlit lamp",
+  "model": "altar",
+  "color": "#e8c050",
+  "action": "Light",
+  "kind": "station",
+  "task": true,
+  "done": "It takes the flame and says nothing."
+ },
+ "sighting_3": {
+  "name": "Sighting stone",
+  "model": "obelisk",
+  "color": "#4a68c8",
+  "action": "Sight along",
+  "kind": "station",
+  "task": true,
+  "done": "You line the notch up with the horizon and mark where the sun sits."
  }
 }

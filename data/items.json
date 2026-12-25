@@ -4653,6 +4653,19 @@
   },
   "mastery": "dimensional_studies"
  },
+ "cape_sailing": {
+  "name": "Sailing mastery cape",
+  "icon": "cape",
+  "color": "#8c5adc",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "sailing": 99
+  },
+  "mastery": "sailing"
+ },
  "knights_cape": {
   "name": "Cloak of the Emerald Knights",
   "icon": "cape",
@@ -5325,5 +5338,53 @@
   "defence": 6,
   "req": {},
   "quest": true
+ },
+ "tidekeepers_cloak": {
+  "name": "Cloak of the Tidekeepers",
+  "icon": "cape",
+  "color": "#1fa0b8",
+  "value": 800,
+  "slot": "cape",
+  "defence": 8,
+  "accuracy": 3,
+  "power": 2,
+  "devotion_bonus": 2,
+  "req": {}
+ },
+ "lantern_quiet_cloak": {
+  "name": "Cloak of the Lantern Quiet",
+  "icon": "cape",
+  "color": "#e8c050",
+  "value": 800,
+  "slot": "cape",
+  "defence": 8,
+  "accuracy": 3,
+  "power": 2,
+  "devotion_bonus": 2,
+  "req": {}
+ },
+ "ember_hearth_cloak": {
+  "name": "Cloak of the Ember Hearth",
+  "icon": "cape",
+  "color": "#d8582a",
+  "value": 800,
+  "slot": "cape",
+  "defence": 8,
+  "accuracy": 3,
+  "power": 2,
+  "devotion_bonus": 2,
+  "req": {}
+ },
+ "reckoners_cloak": {
+  "name": "Cloak of the Reckoners of Oru",
+  "icon": "cape",
+  "color": "#4a68c8",
+  "value": 800,
+  "slot": "cape",
+  "defence": 8,
+  "accuracy": 3,
+  "power": 2,
+  "devotion_bonus": 2,
+  "req": {}
  }
 }

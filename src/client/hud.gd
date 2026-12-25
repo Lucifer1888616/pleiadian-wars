@@ -402,6 +402,28 @@ func show_book(id: String, page: int = 0) -> void:
 	row.add_child(on)
 	_open_info("book:%s:%d" % [id, page], book.title, sheet)
 
+## What a shrine's faith holds, what it gives, and the choice.
+func show_faith(id: String) -> void:
+	var faith: Dictionary = DB.table("faiths")[id]
+	var held: String = snapshot.you.faith
+	var col := VBoxContainer.new()
+	col.add_child(_label(faith.tenet, Color("#f3e7c9"), 430))
+	col.add_child(_label(faith.blessing, Color("#9df2d0"), 430))
+	var rite: Dictionary = DB.table("quests")[faith.rite]
+	var ready: bool = snapshot.you.quests.get(faith.rite, {}).get("done", false)
+	if held == id:
+		col.add_child(_label("You hold to this way.", Color("#ffd23a"), 430))
+		col.add_child(_button("Set it down", func(): command.emit({"t": "faith", "id": ""})))
+	else:
+		var take := _button("Take up this way", func(): command.emit({"t": "faith", "id": id}))
+		take.disabled = not ready
+		col.add_child(take)
+		if not ready:
+			col.add_child(_label("First complete %s: speak with %s." % [rite.name, DB.table("npcs")[rite.giver].name], Color("#c8b89a"), 430))
+		elif held != "":
+			col.add_child(_label("You would set down %s. None of them will hold it against you." % DB.table("faiths")[held].name, Color("#c8b89a"), 430))
+	_open_info("faith:%s:%s" % [id, held], faith.name.trim_prefix("the ").capitalize(), col)
+
 func _turn(id: String, page: int) -> void:
 	show_book.call_deferred(id, page)
 
@@ -556,6 +578,8 @@ func apply(s: Dictionary) -> void:
 	_area.text = here if here != "" else view.map.style_at(minimap.centre).name
 	_area.tooltip_text = _area.text
 	_status.text = "Combat level: %d" % you.level
+	if you.get("aboard", false):
+		_status.text += "\nSailing (click a mooring to go ashore)"
 	if you.get("venom", false):
 		_status.text += "\nPoisoned: drink a healing draught"
 	if s.get("festival", false):
@@ -835,6 +859,8 @@ func _refresh_windows() -> void:
 	var stamp := var_to_str(ui)
 	if ui.type != "book" and _info_key.begins_with("book:") and _ui_stamp.contains("\"book\""):
 		close_info()  # walked away from the lectern
+	if ui.type == "faith":
+		stamp += str(snapshot.you.faith)
 	if ui.type == "shop" or ui.type == "craft":
 		stamp += var_to_str(snapshot.you.inv)
 	if stamp == _ui_stamp:
@@ -845,6 +871,10 @@ func _refresh_windows() -> void:
 	_dialogue.visible = ui.type == "dialogue"
 	if ui.type == "book":
 		show_book.call_deferred(ui.book)
+	if _info_key.begins_with("faith:"):
+		close_info()  # walked off, or what is held has changed
+	if ui.type == "faith":
+		show_faith.call_deferred(ui.faith)
 	_window.visible = ui.type in ["bank", "shop", "craft", "trade"]
 	if _dialogue.visible:
 		var col := VBoxContainer.new()

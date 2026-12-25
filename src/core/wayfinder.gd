@@ -37,6 +37,42 @@ static func needs(q: Dictionary) -> Array:
 ## What a quest wants now: {text, map, pos}, or {} if nothing can be pointed to.
 ## `from` is where the character stands, to choose the nearest of several.
 static func step(you: Dictionary, id: String, map: String, from: Vector2i) -> Dictionary:
+	return by_sea(you, _step(you, id, map, from), map, from)
+
+## The island a spot on the continent map is on, or "" for the mainland.
+static func island_at(at: Vector2i) -> String:
+	var areas: Dictionary = DB.table("maps").world.areas
+	for id in areas:
+		var a: Dictionary = areas[id]
+		if a.get("island", false) and Rect2i(int(a.at[0]), int(a.at[1]), int(a.size[0]), int(a.size[1])).has_point(at):
+			return id
+	return ""
+
+## Turns a target across the water into the next thing to do about it: get a
+## boat, walk to a mooring, or steer for the right one.
+static func by_sea(you: Dictionary, target: Dictionary, map: String, from: Vector2i) -> Dictionary:
+	if map != "world" or not target.has("map"):
+		return target
+	var aboard: bool = you.get("aboard", false)
+	var here := island_at(from)
+	var there := island_at(target.pos) if target.map == "world" else ""
+	if not aboard and here == there:
+		return target
+	if not aboard and not you.marks.has("boat"):
+		return _person("harbour_anu", "You need a boat: see %s" % _name("harbour_anu"), map, from)
+	# Aboard, make for the far shore; ashore, for this one's mooring.
+	var shore := there if aboard else here
+	var near: Vector2i = target.pos if aboard and target.map == "world" else from
+	var best := {}
+	var score := INF
+	for entry in DB.table("maps").world.objects:
+		var at := Vector2i(int(entry[1]), int(entry[2]))
+		if entry[0] == "mooring" and island_at(at) == shore and float(near.distance_squared_to(at)) < score:
+			score = near.distance_squared_to(at)
+			best = {"text": "%s (%s)" % [target.text, "put in here" if aboard else "by boat"], "map": "world", "pos": at}
+	return best if not best.is_empty() else target
+
+static func _step(you: Dictionary, id: String, map: String, from: Vector2i) -> Dictionary:
 	var q: Dictionary = DB.table("quests")[id]
 	var state: Dictionary = you.quests.get(id, {})
 	if state.is_empty():

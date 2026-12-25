@@ -14,6 +14,10 @@ const THEMES := {
 	"nefershal": [52, [0, 1, 4, 7, 8], 0.52, 41],   # river kingdom: Kemetic-leaning mode
 	"abbey": [43, [0, 1, 5, 7, 8], 0.72, 53],       # dungeon
 	"marches": [47, [0, 1, 3, 6, 7], 0.5, 79],     # the black banner: tense
+	"tide": [60, [0, 2, 4, 7, 9], 0.7, 163],       # isles: a slow swell
+	"lantern": [57, [0, 2, 3, 7, 9], 1.0, 167],
+	"ember": [45, [0, 1, 4, 5, 7], 0.36, 173],     # hammers
+	"oru": [64, [0, 2, 4, 7, 11], 0.82, 179],
 	"anchorage": [62, [0, 2, 4, 7, 11], 0.6, 131],   # clear and hopeful
 	"temple_time": [55, [0, 2, 3, 7, 8], 1.1, 137],  # very slow
 	"frostpeak": [45, [0, 2, 3, 6, 7], 0.7, 157],  # thin air

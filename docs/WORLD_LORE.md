@@ -45,3 +45,9 @@ Library, the City of the Sacred River, the Golden Desert, the Oasis of
 Regeneration, Sapphire Harbour, the Necropolis of the Forgotten Kings and the
 Valley of the Ancient Gods.
 
+## The sea
+
+Amenthara's continent is an island. Four smaller isles lie off it: the Isle of
+Tides to the west, Lantern Isle to the north, Emberholm to the east and the
+Reading Stones to the south.
+

@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -107,7 +107,7 @@ func set_level(p: PlayerState, skills: Array, level: int) -> void:
 func _data() -> void:
 	var items := DB.table("items")
 	var skills := Skills.names()
-	check(skills.size() == 30, "30 skills")
+	check(skills.size() == 31, "31 skills")
 	for l in range(2, 100):
 		check(Skills.level_for_xp(Skills.xp_for_level(l)) == l and Skills.level_for_xp(Skills.xp_for_level(l) - 1) == l - 1, "threshold %d" % l)
 	var obtainable := {"copper_coin": true, "burnt_food": true}
@@ -164,7 +164,7 @@ func _data() -> void:
 		for skill in group:
 			check(items.has("cape_" + skill) and items["cape_" + skill].req[skill] == 99, "mastery cape for " + skill)
 	# Every skill has something a level 1 character can train on.
-	var combat := ["attack", "strength", "defense", "vitality", "archery", "sorcery", "navigation"]
+	var combat := ["attack", "strength", "defense", "vitality", "archery", "sorcery", "navigation", "sailing"]
 	for skill in skills:
 		var easy: bool = skill in combat
 		for o in DB.table("objects").values():
@@ -188,6 +188,12 @@ func _maps() -> void:
 		check(map.walkable(map.spawn), id + " spawn walkable")
 		var seen := {map.spawn: true}
 		var queue: Array[Vector2i] = [map.spawn]
+		# Islands are walked from their own landing; sailing is tested apart.
+		var areas: Dictionary = map.def.get("areas", {})
+		for region in areas:
+			if areas[region].get("island", false):
+				seen[sim.region_spawn(region)] = true
+				queue.append(sim.region_spawn(region))
 		var head := 0
 		while head < queue.size():
 			var cur := queue[head]
@@ -1202,6 +1208,8 @@ func _friends() -> void:
 	var older := saved.duplicate(true)
 	older.version = 3
 	older.erase("friends")
+	older.x -= PlayerState.SEA_MARGIN  # it was made before the sea came round the land
+	older.y -= PlayerState.SEA_MARGIN
 	var moved := Sim.new(1).add_player(9, "Anna", older)
 	check(moved.map_id == a.map_id and moved.pos == a.pos and moved.xp == a.xp and moved.friends == [], "a version 3 save keeps its place")
 	check(Hud.parse_chat("/w Big Ben, see you, soon", "") == {"t": "whisper", "to": "Big Ben", "text": "see you, soon"}, "names with spaces")
@@ -1466,3 +1474,100 @@ func _obtainable() -> void:
 			got[r.output] = true
 	for id in DB.table("items"):
 		check(got.has(id), "there is a way to get " + id)
+
+func _sailing() -> void:
+	var sim := Sim.new(79)
+	var p := sim.add_player(1, "Sailor")
+	set_level(p, ["vitality"], 60)
+	p.hp = 60
+	var map: GameMap = sim.maps.world
+	var moorings := map.objects.filter(func(o): return o.type == "mooring")
+	check(moorings.size() == 8, "four moorings on the continent and one to an island")
+	# The sea goes all the way round: every mooring can be sailed to from the first.
+	var berth := func(o: Dictionary) -> Vector2i:
+		for d in GameMap.DIRS:
+			if map.sailable(o.pos + d):
+				return o.pos + d
+		return Vector2i(-1, -1)
+	var start: Vector2i = berth.call(moorings[0])
+	for o in moorings:
+		var to: Vector2i = berth.call(o)
+		var path := map.find_path(start, func(t): return t == to, to, true)
+		check(to.x >= 0 and (to == start or (not path.is_empty() and path.back() == to)), "sail to the mooring at %s" % o.pos)
+	for x in map.size.x:
+		check(map.water.has(Vector2i(x, 1)) and map.water.has(Vector2i(x, map.size.y - 2)), "sea north and south") if x % 20 == 0 else null
+	# No boat, no voyage.
+	var home: Dictionary = moorings.filter(func(o): return Wayfinder.island_at(o.pos) == "")[0]
+	var go := func(o: Dictionary, ticks: int):
+		sim.command(1, {"t": "interact", "kind": "object", "id": o.id})
+		run(sim, ticks)
+	p.pos = beside(map, home.pos)
+	go.call(home, 3)
+	check(not p.aboard, "a boat is needed")
+	p.quests.clear()
+	finish(sim, p, "first_voyage")
+	check(p.marks.has("boat"), "Anu builds a skiff")
+	p.pos = beside(map, home.pos)
+	go.call(home, 3)
+	check(p.aboard and map.sailable(p.pos), "cast off")
+	var spot := p.pos
+	sim.command(1, {"t": "walk", "x": sim.region_spawn("greenriver").x, "y": sim.region_spawn("greenriver").y})
+	run(sim, 4)
+	check(p.aboard and map.sailable(p.pos), "a boat stays on the water")
+	p.pos = spot
+	var there: Dictionary = moorings.filter(func(o): return Wayfinder.island_at(o.pos) == "tide")[0]
+	var sailed: int = p.xp.sailing
+	go.call(there, 600)
+	check(not p.aboard and Wayfinder.island_at(p.pos) == "tide", "put in at the Isle of Tides")
+	check(p.xp.sailing > sailed, "sailing is learned by sailing")
+	# A boat survives a save.
+	go.call(there, 3)
+	var again := Sim.new(79)
+	var q := again.add_player(1, "Sailor", p.to_save())
+	check(q.aboard and q.pos == p.pos, "loads back into the boat")
+	go.call(there, 3)
+	# A faith is taken at its shrine after its rite, and set down freely.
+	var shrine: Dictionary = map.objects.filter(func(o): return o.type == "shrine_of_tidekeepers")[0]
+	p.pos = beside(map, shrine.pos)
+	go.call(shrine, 2)
+	check(p.ui.type == "faith", "the shrine speaks")
+	sim.command(1, {"t": "faith", "id": "tidekeepers"})
+	check(p.faith == "", "not before the rite")
+	var pace := Sim.boat_speed(p)
+	p.quests.tide_rite = {"stage": 0, "kills": 0, "done": true}
+	sim.command(1, {"t": "faith", "id": "ember_hearth"})
+	check(p.faith == "", "only the faith whose shrine this is")
+	sim.command(1, {"t": "faith", "id": "tidekeepers"})
+	check(p.faith == "tidekeepers" and Sim.boat_speed(p) == pace + 1, "the tide is taken up")
+	sim.command(1, {"t": "faith", "id": ""})
+	check(p.faith == "", "and set down")
+	p.faith = "ember_hearth"
+	var before: int = p.xp.smithing
+	p.gain("smithing", 100)
+	check(p.xp.smithing - before == 110, "the hearth teaches its crafts")
+	# Every rite can be done.
+	p.faith = ""
+	for id in ["tide_rite", "lantern_rite", "ember_rite", "oru_rite"]:
+		p.quests.erase(id)
+		p.inv.fill(null)
+		var def: Dictionary = DB.table("quests")[id]
+		for n in sim.npcs.values():
+			if n.type == def.giver:
+				p.map_id = n.map
+				p.pos = beside(map, n.pos)
+		sim.command(1, {"t": "close"})
+		talk(sim, p, def.giver, ["About: " + def.name, def.accept])
+		finish(sim, p, id)
+		check(p.quests[id].done, "finished " + id)
+	# The way there is pointed out.
+	var you := {"quests": {}, "marks": {}, "lore": {}, "inv": [], "faction": {}, "campaign": "main"}
+	var mainland := sim.region_spawn("greenriver")
+	check(Wayfinder.step(you, "tide_rite", "world", mainland).text.begins_with("You need a boat"), "first get a boat")
+	you.marks.boat = "yes"
+	check(Wayfinder.step(you, "tide_rite", "world", mainland).pos != Vector2i.ZERO and Wayfinder.island_at(Wayfinder.step(you, "tide_rite", "world", mainland).pos) == "", "then a mooring")
+	you.aboard = true
+	check(Wayfinder.island_at(Wayfinder.step(you, "tide_rite", "world", mainland).pos) == "tide", "then the island")
+	# A version 5 save is moved with the continent.
+	var old := {"version": 5, "name": "Old", "map": "world", "x": 134, "y": 108}
+	var moved := Sim.new(79).add_player(1, "Old", old)
+	check(moved.pos == Vector2i(194, 168), "old saves move with the land")

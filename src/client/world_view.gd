@@ -333,7 +333,7 @@ func apply(s: Dictionary) -> void:
 	for p in s.players:
 		var skin: String = Models.SPECIES_SKIN[p.species][p.look.skin] if Models.SPECIES_SKIN.has(p.species) else PlayerState.LOOKS.skin[p.look.skin]
 		var colors := {"cloth": PlayerState.LOOKS.tunic[p.look.tunic], "skin": skin, "hair": PlayerState.LOOKS.hair[p.look.hair]}
-		_mover("p%d" % p.id, p, p.species, colors, p.equip, {}, "%s%s%s" % [p.species, p.equip, p.look], seen)
+		_mover("p%d" % p.id, p, p.species, colors, p.equip, {}, "%s%s%s%s" % [p.species, p.equip, p.look, p.get("aboard", false)], seen)
 	for n in s.npcs:
 		var def: Dictionary = DB.table("npcs")[n.type]
 		var equip: Dictionary = def.get("wears", {})
@@ -435,13 +435,18 @@ func _show_hazards(list: Array) -> void:
 func _mover(key: String, data: Dictionary, look: String, colors: Dictionary, equip: Dictionary, extra: Dictionary, stamp: String, seen: Dictionary) -> void:
 	seen[key] = true
 	var m: Dictionary = movers.get(key, {})
-	var goal := ground_at(data.pos)
+	var aboard: bool = data.get("aboard", false)
+	var goal := _afloat(data.pos) if aboard else ground_at(data.pos)
 	if m.is_empty() or m.look != stamp:
 		var node := Models.character(look, colors, equip, extra)
 		node.position = goal if m.is_empty() else m.node.position
 		if not m.is_empty():
 			node.rotation.y = m.node.rotation.y
 			m.node.queue_free()
+		if aboard:
+			var boat := Models.skiff()
+			boat.position.y = -0.02
+			node.add_child(boat)
 		add_child(node)
 		m = {"node": node, "path": [], "t": 0.0, "swing": m.get("swing", 0.0), "walk": 0.0, "look": stamp,
 			"style": "", "tool": false, "tool_kind": ""}
@@ -449,12 +454,16 @@ func _mover(key: String, data: Dictionary, look: String, colors: Dictionary, equ
 	m.data = data
 	var path: Array = [m.node.position]
 	for step in data.steps:
-		path.append(ground_at(step))
+		path.append(_afloat(step) if aboard else ground_at(step))
 	if data.steps.is_empty() or m.node.position.distance_to(goal) > 5.0:
 		m.node.position = goal
 		path = []
 	m.path = path
 	m.t = 0.0
+
+## Where a boat rides.
+func _afloat(tile: Vector2i) -> Vector3:
+	return Vector3(tile.x + 0.5, Terrain.WATER_LEVEL, tile.y + 0.5)
 
 static func _face(node: Node3D, dir: Vector3) -> void:
 	if dir.length_squared() > 0.001:
@@ -516,7 +525,7 @@ func _animate(m: Dictionary, delta: float) -> void:
 		_face(node, m.path[i + 1] - m.path[i])
 		m.walk += delta * 11.0
 	m.swing = maxf(m.swing - delta, 0.0)
-	var stride: float = sin(m.walk) * 0.7 if moving else 0.0
+	var stride: float = sin(m.walk) * 0.7 if moving and not m.data.get("aboard", false) else 0.0
 	var breath := sin(_clock * 2.2 + node.position.x)
 	var pose := {"leg_l": Vector3(stride, 0, 0), "leg_r": Vector3(-stride, 0, 0),
 		"arm_l": Vector3(-stride * 0.8, 0, -0.06 - breath * 0.012), "arm_r": Vector3(stride * 0.8, 0, 0.06 + breath * 0.012)}
