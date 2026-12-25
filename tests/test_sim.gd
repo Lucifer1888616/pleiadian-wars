@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1200,3 +1200,40 @@ func _friends() -> void:
 	check(Hud.parse_chat("/w Big Ben, see you, soon", "") == {"t": "whisper", "to": "Big Ben", "text": "see you, soon"}, "names with spaces")
 	check(Hud.parse_chat("/r yes", "Ben").to == "Ben" and Hud.parse_chat("/r yes", "").has("help"), "reply")
 	check(Hud.parse_chat("/friend Ben", "").op == "add" and Hud.parse_chat("/dance", "").has("help") and Hud.parse_chat("hi", "").t == "chat", "other lines")
+
+func _spells() -> void:
+	var sim := Sim.new(47)
+	var p := sim.add_player(1, "Caster")
+	sim.command(1, {"t": "spell", "id": "starburst"})
+	check(p.spell == "spark", "not before its level")
+	set_level(p, ["sorcery", "vitality"], 60)
+	p.inv.fill(null)
+	p.add_item("reed_scepter", 1)
+	p.add_item("sigil_stone", 9)
+	sim.command(1, {"t": "item", "slot": slot(p, "reed_scepter"), "action": "equip"})
+	check(p.equip.weapon == "reed_scepter", "a sceptre to cast with")
+	sim.command(1, {"t": "spell", "id": "starburst"})
+	check(p.spell == "starburst" and sim._swing(p) and p.count("sigil_stone") == 5, "a greater spell costs more stones")
+	p.cooldown = 0
+	sim._swing(p)
+	p.cooldown = 0
+	check(not sim._swing(p) and p.count("sigil_stone") == 1, "too few stones: nothing spent")
+	var goblins: Array = sim.npcs.values().filter(func(n): return n.type == "goblin")
+	var first: Dictionary = goblins[0]
+	var second: Dictionary = goblins[1]
+	second.pos = first.pos + Vector2i(1, 0)
+	second.map = first.map
+	var hp: int = second.hp
+	sim._spell_effect(p, first, 10)
+	check(second.hp == hp - 5 and second.target == 1, "starburst strikes the one beside")
+	p.spell = "drink"
+	p.hp = 20
+	sim._spell_effect(p, first, 12)
+	check(p.hp == 23, "drink of light returns health")
+	p.spell = "frostbind"
+	first.cooldown = 1
+	for i in 9:
+		sim._spell_effect(p, first, 3)
+	check(first.cooldown == 6, "frostbind slows, but never stops")
+	var again := Sim.new(1).add_player(9, "Caster", sim.remove_player(1))
+	check(again.spell == "frostbind", "the chosen spell is saved")

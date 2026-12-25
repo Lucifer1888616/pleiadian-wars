@@ -82,6 +82,12 @@ tiles at once, which a person will not always manage. Both pack 12 fish.
 | The Echo of Samael | 25% | 100% |
 | The Archonic King | 15% | 100% |
 
+`STYLE=archery` or `STYLE=sorcery` (and `SPELL=frostbind`) re-arms the same
+characters. Measured this way: swords and sceptres take about as long, sceptres
+somewhat safer standing still; bows range from very strong against sorcerers to
+very weak against fighters, as the weapon triangle intends. All three win by
+dodging. The story itself has only been played through with swords.
+
 Optional beasts, at the point each bounty opens: the hill giant 43% plain and
 98% nimble, the Seven-Eyed Serpent 41% and 41% (it has no marked ground; a
 healing draught helps), the Clockwork Pharaoh 15% and 96%, the dragon 11% and

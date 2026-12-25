@@ -193,6 +193,14 @@ func command(id: int, c: Dictionary) -> void:
 				p.look[part] = posmod(_int(c, "index", 0), PlayerState.LOOKS[part].size())
 		"ability":
 			_use_ability(p, _str(c, "id"))
+		"spell":
+			var chosen := _str(c, "id")
+			var spells := DB.table("spells")
+			if spells.has(chosen):
+				if p.level("sorcery") >= int(spells[chosen].level):
+					p.spell = chosen
+				else:
+					p.message("You need sorcery %d for %s." % [int(spells[chosen].level), spells[chosen].name])
 		"create":
 			_create(p, c)
 		"item":
@@ -512,10 +520,14 @@ const SKILL_OF := {"melee": "attack", "archery": "archery", "sorcery": "sorcery"
 func _swing(p: PlayerState) -> bool:
 	var weapon := _weapon(p)
 	var ammo: String = weapon.get("ammo", "")
-	if ammo != "" and p.remove_item(ammo, 1) == 0:
-		p.message("You have no %s left." % DB.item(ammo).name.to_lower())
+	# A spell spends more stones than a plain bolt.
+	var cost := int(DB.table("spells")[p.spell].stones) if weapon.style == "sorcery" else 1
+	if ammo != "" and p.count(ammo) < cost:
+		p.message("You have not enough %s left." % DB.item(ammo).name.to_lower())
 		p.action = {}
 		return false
+	if ammo != "":
+		p.remove_item(ammo, cost)
 	p.cooldown = int(weapon.get("speed", 4))
 	return true
 
@@ -597,8 +609,36 @@ func _attack_npc(p: PlayerState, n: Dictionary) -> void:
 	if n.target == 0:
 		n.target = p.id
 		n.cooldown = 2
+	if weapon.style == "sorcery" and dmg > 0:
+		_spell_effect(p, n, dmg)
 	if n.hp <= 0:
 		_kill_npc(p, n)
+
+## What the chosen spell does beyond the harm of the bolt itself.
+func _spell_effect(p: PlayerState, n: Dictionary, dmg: int) -> void:
+	var spell: Dictionary = DB.table("spells")[p.spell]
+	if spell.has("slow"):
+		# Only ever this far behind, however often it is struck.
+		n.cooldown = mini(n.cooldown + int(spell.slow), 6)
+	if spell.has("drain"):
+		p.hp = mini(p.hp + maxi(dmg * int(spell.drain) / 100, 1), p.level("vitality"))
+	if spell.has("splash"):
+		var share := dmg * int(spell.splash) / 100
+		for other in npcs.values():
+			if other.id == n.id or other.map != n.map or not other.alive or not DB.table("npcs")[other.type].hostile or not _adjacent(other.pos, n.pos):
+				continue
+			var hurt := mini(share, other.hp)
+			other.hp -= hurt
+			_hit_event(p.map_id, other.pos, hurt, p.pos, "sorcery")
+			_combat_xp(p, hurt)
+			if other.target == 0:
+				other.target = p.id
+				other.cooldown = 3
+			if other.hp <= 0:
+				# The fight with the one aimed at goes on.
+				var still: Dictionary = p.action
+				_kill_npc(p, other)
+				p.action = still
 
 # ------------------------------------------------------- player versus player
 
@@ -1646,7 +1686,7 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 		"run": p.run, "energy": p.energy, "active": p.active, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
 		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
-		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
+		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "spell": p.spell, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
 	s.events = p.events.duplicate()
 	return s
 

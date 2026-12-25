@@ -3453,6 +3453,139 @@
    "archery": 30
   }
  },
+ "oak_shortbow": {
+  "name": "Oak shortbow",
+  "icon": "bow",
+  "color": "#9a7a4a",
+  "value": 170,
+  "slot": "weapon",
+  "style": "archery",
+  "family": "shortbow",
+  "power": 11,
+  "accuracy": 19,
+  "speed": 3,
+  "damage": "pierce",
+  "two_handed": true,
+  "range": 6,
+  "ammo": "arrows",
+  "req": {
+   "archery": 10
+  }
+ },
+ "horn_crossbow": {
+  "name": "Horn crossbow",
+  "icon": "bow",
+  "color": "#b8a890",
+  "value": 660,
+  "slot": "weapon",
+  "style": "archery",
+  "family": "crossbow",
+  "power": 29,
+  "accuracy": 37,
+  "speed": 5,
+  "damage": "pierce",
+  "two_handed": false,
+  "range": 7,
+  "ammo": "arrows",
+  "req": {
+   "archery": 45
+  }
+ },
+ "starwood_longbow": {
+  "name": "Starwood longbow",
+  "icon": "bow",
+  "color": "#8a7ab0",
+  "value": 842,
+  "slot": "weapon",
+  "style": "archery",
+  "family": "longbow",
+  "power": 36,
+  "accuracy": 44,
+  "speed": 5,
+  "damage": "pierce",
+  "two_handed": true,
+  "range": 7,
+  "ammo": "arrows",
+  "req": {
+   "archery": 58
+  }
+ },
+ "reed_scepter": {
+  "name": "Reedwood sceptre",
+  "icon": "staff",
+  "color": "#c8d890",
+  "value": 170,
+  "slot": "weapon",
+  "style": "sorcery",
+  "family": "scepter",
+  "power": 9,
+  "accuracy": 15,
+  "speed": 5,
+  "damage": "sorcery",
+  "two_handed": false,
+  "range": 7,
+  "ammo": "sigil_stone",
+  "req": {
+   "sorcery": 10
+  }
+ },
+ "crystal_scepter": {
+  "name": "Crystal sceptre",
+  "icon": "staff",
+  "color": "#9de0f8",
+  "value": 338,
+  "slot": "weapon",
+  "style": "sorcery",
+  "family": "scepter",
+  "power": 12,
+  "accuracy": 18,
+  "speed": 5,
+  "damage": "sorcery",
+  "two_handed": false,
+  "range": 7,
+  "ammo": "sigil_stone",
+  "req": {
+   "sorcery": 22
+  }
+ },
+ "moonsilver_scepter": {
+  "name": "Moonsilver sceptre",
+  "icon": "staff",
+  "color": "#d8e0f8",
+  "value": 506,
+  "slot": "weapon",
+  "style": "sorcery",
+  "family": "scepter",
+  "power": 15,
+  "accuracy": 21,
+  "speed": 5,
+  "damage": "sorcery",
+  "two_handed": false,
+  "range": 7,
+  "ammo": "sigil_stone",
+  "req": {
+   "sorcery": 34
+  }
+ },
+ "starglass_scepter": {
+  "name": "Starglass sceptre",
+  "icon": "staff",
+  "color": "#c0a8ff",
+  "value": 702,
+  "slot": "weapon",
+  "style": "sorcery",
+  "family": "scepter",
+  "power": 21,
+  "accuracy": 27,
+  "speed": 5,
+  "damage": "sorcery",
+  "two_handed": false,
+  "range": 7,
+  "ammo": "sigil_stone",
+  "req": {
+   "sorcery": 48
+  }
+ },
  "ash_quarterstaff": {
   "name": "Ash quarterstaff",
   "icon": "staff",

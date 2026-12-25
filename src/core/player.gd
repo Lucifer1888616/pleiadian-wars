@@ -4,7 +4,7 @@ extends RefCounted
 
 const INV_SIZE := 28
 const EQUIP_SLOTS := ["head", "neck", "cape", "body", "weapon", "shield", "legs", "hands", "feet", "ring"]
-const SAVE_VERSION := 4
+const SAVE_VERSION := 5
 const SPECIES := {
 	"human": "Amentharan Human", "pleiadian": "Pleiadian", "amphibinoid": "Amphibinoid Reptilian",
 	"mantid": "Mantid", "machine": "Awakened Machine", "emerald_kin": "Emerald Kin",
@@ -30,6 +30,7 @@ var map_id := "world"
 var region := ""  # where they were last tick; not saved
 var venom := 0  # ticks of poison left; not saved
 var friends: Array = []  # names, as typed
+var spell := "spark"
 const MAX_FRIENDS := 50
 var pos := Vector2i(134, 108)
 var species := "human"
@@ -171,7 +172,7 @@ func to_save() -> Dictionary:
 	return {"version": SAVE_VERSION, "map": map_id, "x": pos.x, "y": pos.y, "xp": xp.duplicate(), "hp": hp,
 		"devotion": devotion, "run": run, "energy": energy, "inv": inv.duplicate(true), "species": species,
 		"created": created, "faction": faction.duplicate(), "lore": lore.duplicate(), "marks": marks.duplicate(), "equip": equip.duplicate(), "look": look.duplicate(),
-		"stance": stance, "retaliate": retaliate, "bank": bank.duplicate(), "quests": quests.duplicate(true), "friends": friends.duplicate()}
+		"stance": stance, "retaliate": retaliate, "bank": bank.duplicate(), "quests": quests.duplicate(true), "friends": friends.duplicate(), "spell": spell}
 
 ## Turns a version 1 (science-fiction) save into this one: experience carries
 ## over to the matching skills; items and quests of that world do not exist here.
@@ -202,8 +203,9 @@ static func migrate(d: Dictionary) -> Dictionary:
 		return d
 	if version == 2:
 		return _onto_the_continent(d)
-	if version == 3:
-		# Version 4 added the friends list, which starts empty.
+	if version == 3 or version == 4:
+		# Versions 4 and 5 added the friends list and the chosen spell, which
+		# start empty.
 		var same := d.duplicate(true)
 		same.version = SAVE_VERSION
 		return same
@@ -272,6 +274,8 @@ func load_save(saved_game: Dictionary) -> void:
 	var chosen := as_str(d.get("stance"), "accurate")
 	stance = chosen if chosen in STANCES else "accurate"
 	retaliate = as_flag(d.get("retaliate"), true)
+	var known := as_str(d.get("spell"), "spark")
+	spell = known if DB.table("spells").has(known) else "spark"
 	friends = []
 	for entry in as_list(d.get("friends")):
 		var friend := as_str(entry)

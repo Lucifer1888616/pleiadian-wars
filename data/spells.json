@@ -1,0 +1,29 @@
+{
+ "spark": {
+  "name": "Spark",
+  "level": 1,
+  "stones": 1,
+  "text": "A plain bolt."
+ },
+ "frostbind": {
+  "name": "Frostbind",
+  "level": 20,
+  "stones": 2,
+  "slow": 1,
+  "text": "A hit slows the enemy's next blow."
+ },
+ "drink": {
+  "name": "Drink of Light",
+  "level": 35,
+  "stones": 3,
+  "drain": 25,
+  "text": "Returns a quarter of the harm done as health."
+ },
+ "starburst": {
+  "name": "Starburst",
+  "level": 50,
+  "stones": 4,
+  "splash": 50,
+  "text": "Also strikes hostile creatures beside the target, at half strength."
+ }
+}

@@ -674,7 +674,7 @@ func _refresh_tab() -> void:
 		_tab_buttons[key].queue_redraw()
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
-		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks, tracked, _show_done], "combat": [you.stance, you.retaliate], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
+		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks, tracked, _show_done], "combat": [you.stance, you.retaliate, you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
 		"sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, online, you.friends]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
@@ -788,6 +788,17 @@ func _refresh_tab() -> void:
 			_tab_box.add_child(_button("Auto-retaliate: %s" % ("on" if you.retaliate else "off"),
 				func(): command.emit({"t": "retaliate", "on": not snapshot.you.retaliate})))
 			_tab_box.add_child(_label("Melee beats archery, archery beats sorcery, sorcery beats melee.", Color("#d8ccae"), 200))
+			_tab_box.add_child(_label("Spellbook (with a sceptre)", GOLD))
+			var spells := DB.table("spells")
+			var sorcery := Skills.level_for_xp(you.xp.sorcery)
+			for id in spells:
+				var spell: Dictionary = spells[id]
+				var key: String = id
+				var b := _button("%s%s (%d)" % ["> " if you.spell == id else "", spell.name, spell.level], func(): command.emit({"t": "spell", "id": key}))
+				b.tooltip_text = "%s Uses %d sigil stone%s a cast." % [spell.text, spell.stones, "" if int(spell.stones) == 1 else "s"]
+				b.disabled = sorcery < int(spell.level)
+				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+				_tab_box.add_child(b)
 		"devotion":
 			var abilities := DB.table("abilities")
 			for id in abilities:

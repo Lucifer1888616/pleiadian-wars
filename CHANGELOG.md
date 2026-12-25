@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21: Bows and sorcery
+
+- Four sceptres between the starter and the legendary, three new bows, and a
+  spellbook: Spark, Frostbind, Drink of Light and Starburst.
+- Protocol 22, save version 5.
+
 ## 0.20: Friends
 
 - A friends list that shows who is online, and private messages: right-click a

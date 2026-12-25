@@ -36,7 +36,7 @@ and load.
   dimensional parasites.
 - Festivals, hymns, pilgrimages, offerings, religious debates.
 - Silver and gold currency, auction house, caravans, houses, estates, guild halls.
-- Spellbook, guild window, settings window.
+- guild window, settings window.
 - Resonance, sorcery and discernment content beyond one source each.
 
 ## Items you cannot yet obtain

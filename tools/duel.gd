@@ -51,9 +51,32 @@ func _trials(saves: Array, enemy: String, dodge: bool) -> Dictionary:
 			ticks += out.ticks
 	return {"wins": wins * 100 / TRIALS, "food": float(food) / maxi(wins, 1), "secs": ticks * Sim.TICK / maxi(wins, 1)}
 
+func _rearm(p: PlayerState, style: String) -> void:
+	p.xp[style] = p.xp.attack
+	var best := ""
+	for id in DB.table("items"):
+		var d := DB.item(id)
+		if d.get("style", "") != style or not d.has("slot") or d.get("quest", false):
+			continue
+		if int(d.req.get(style, 1)) <= p.level(style) and (best == "" or d.power + d.accuracy > DB.item(best).power + DB.item(best).accuracy):
+			best = id
+	p.equip.weapon = best
+	var spell := OS.get_environment("SPELL")
+	if style == "sorcery" and spell != "" and p.level("sorcery") >= int(DB.table("spells")[spell].level):
+		p.spell = spell
+	if DB.item(best).get("two_handed", false):
+		p.equip.erase("shield")
+	p.inv.fill(null)  # room for the ammunition and the food
+	p.add_item(DB.item(best).ammo, 100000)
+
 func _fight(seed_value: int, save: Dictionary, enemy: String, dodge: bool) -> Dictionary:
 	var sim := Sim.new(seed_value)
 	var p := sim.add_player(1, "x", save)
+	# STYLE=archery or STYLE=sorcery hands each character the best bow or
+	# sceptre they could use, their skill in it raised to their Attack.
+	var style := OS.get_environment("STYLE")
+	if style != "":
+		_rearm(p, style)
 	var foe := {}
 	for n in sim.npcs.values():
 		if n.type == enemy and foe.is_empty():

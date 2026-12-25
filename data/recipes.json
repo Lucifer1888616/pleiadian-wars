@@ -2719,6 +2719,44 @@
  ],
  "workbench": [
   {
+   "name": "Oak shortbow",
+   "skill": "fletching",
+   "level": 7,
+   "xp": 120,
+   "inputs": {
+    "oak_log": 3
+   },
+   "output": "oak_shortbow",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Horn crossbow",
+   "skill": "fletching",
+   "level": 42,
+   "xp": 400,
+   "inputs": {
+    "yew_log": 4,
+    "silversteel_bar": 2
+   },
+   "output": "horn_crossbow",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Starwood longbow",
+   "skill": "fletching",
+   "level": 55,
+   "xp": 504,
+   "inputs": {
+    "yew_log": 6,
+    "mithralite_bar": 3
+   },
+   "output": "starwood_longbow",
+   "qty": 1,
+   "burn": false
+  },
+  {
    "name": "Fletched arrows x30",
    "skill": "fletching",
    "level": 3,
@@ -2896,6 +2934,58 @@
   }
  ],
  "altar": [
+  {
+   "name": "Reedwood sceptre",
+   "skill": "enchanting",
+   "level": 7,
+   "xp": 120,
+   "inputs": {
+    "oak_log": 2,
+    "resonance_crystal": 2
+   },
+   "output": "reed_scepter",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Crystal sceptre",
+   "skill": "enchanting",
+   "level": 19,
+   "xp": 216,
+   "inputs": {
+    "yew_log": 2,
+    "resonance_crystal": 5
+   },
+   "output": "crystal_scepter",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Moonsilver sceptre",
+   "skill": "enchanting",
+   "level": 31,
+   "xp": 312,
+   "inputs": {
+    "silversteel_bar": 2,
+    "resonance_crystal": 8
+   },
+   "output": "moonsilver_scepter",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Starglass sceptre",
+   "skill": "enchanting",
+   "level": 45,
+   "xp": 424,
+   "inputs": {
+    "mithralite_bar": 3,
+    "resonance_crystal": 14
+   },
+   "output": "starglass_scepter",
+   "qty": 1,
+   "burn": false
+  },
   {
    "name": "Sigil stones x15",
    "skill": "enchanting",

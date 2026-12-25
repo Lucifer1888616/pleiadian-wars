@@ -65,7 +65,7 @@ func junk(depth: int = 0) -> Variant:
 		_: return {"t": junk(depth + 1), "x": junk(depth + 1)}
 
 const VERBS := ["walk", "interact", "run", "stance", "retaliate", "look", "ability", "create", "item", "drop_all",
-	"swap", "unequip", "dialogue", "bank", "shop", "craft", "trade", "chat", "friend", "whisper", "close"]
+	"swap", "unequip", "dialogue", "bank", "shop", "craft", "trade", "chat", "friend", "whisper", "spell", "close"]
 const FIELDS := ["x", "y", "kind", "id", "action", "on", "style", "part", "index", "species", "name", "slot", "a", "b",
 	"choice", "op", "item", "qty", "stage", "text", "to", "hair", "skin", "tunic"]
 
@@ -117,7 +117,7 @@ func sensible(id: int) -> Dictionary:
 		7:
 			return {"t": "swap", "a": slot, "b": rng.randi_range(0, p.INV_SIZE - 1)}
 		8:
-			return {"t": "ability", "id": pick(DB.table("abilities").keys())}
+			return {"t": "ability", "id": pick(DB.table("abilities").keys())} if rng.randf() < 0.7 else {"t": "spell", "id": pick(DB.table("spells").keys())}
 		_:
 			return {"t": "drop_all", "slot": slot} if rng.randf() < 0.2 else {"t": "stance", "style": pick(PlayerState.STANCES)}
 

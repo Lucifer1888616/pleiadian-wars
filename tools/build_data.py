@@ -103,6 +103,22 @@ for tid, name, lvl, color, power, speed, fam in [("ash_shortbow", "Ash shortbow"
         ("yew_longbow", "Yew longbow", 20, "#8a5a32", 17, 5, "longbow"), ("crossbow", "Watch crossbow", 30, "#6b5a48", 24, 5, "crossbow")]:
     item(tid, name, "bow", color, 30 + lvl * 8, slot="weapon", style="archery", family=fam, power=power, accuracy=power + 6,
          speed=speed, damage="pierce", two_handed=fam != "crossbow", range=7 if fam != "shortbow" else 5, ammo="arrows", req={"archery": lvl})
+# the bows and sceptres between the first and the legendary
+for k, name, lvl, color, power, speed, fam, station, logs in [
+        ("oak_shortbow", "Oak shortbow", 10, "#9a7a4a", 11, 3, "shortbow", "workbench", {"oak_log": 3}),
+        ("horn_crossbow", "Horn crossbow", 45, "#b8a890", 29, 5, "crossbow", "workbench", {"yew_log": 4, "silversteel_bar": 2}),
+        ("starwood_longbow", "Starwood longbow", 58, "#8a7ab0", 36, 5, "longbow", "workbench", {"yew_log": 6, "mithralite_bar": 3})]:
+    item(k, name, "bow", color, 30 + lvl * 14, slot="weapon", style="archery", family=fam, power=power, accuracy=power + 8,
+         speed=speed, damage="pierce", two_handed=fam != "crossbow", range=7 if fam != "shortbow" else 6, ammo="arrows", req={"archery": lvl})
+    recipe(station, name, "fletching", max(lvl - 3, 1), 40 + lvl * 8, logs, k)
+for k, name, lvl, color, power, stones, inputs in [
+        ("reed_scepter", "Reedwood sceptre", 10, "#c8d890", 9, 20, {"oak_log": 2, "resonance_crystal": 2}),
+        ("crystal_scepter", "Crystal sceptre", 22, "#9de0f8", 12, 40, {"yew_log": 2, "resonance_crystal": 5}),
+        ("moonsilver_scepter", "Moonsilver sceptre", 34, "#d8e0f8", 15, 60, {"silversteel_bar": 2, "resonance_crystal": 8}),
+        ("starglass_scepter", "Starglass sceptre", 48, "#c0a8ff", 21, 90, {"mithralite_bar": 3, "resonance_crystal": 14})]:
+    item(k, name, "staff", color, 30 + lvl * 14, slot="weapon", style="sorcery", family="scepter", power=power, accuracy=power + 6,
+         speed=5, damage="sorcery", two_handed=False, range=7, ammo="sigil_stone", req={"sorcery": lvl})
+    recipe("altar", name, "enchanting", max(lvl - 3, 1), 40 + lvl * 8, inputs, k)
 # staves and sceptres
 item("ash_quarterstaff", "Ash quarterstaff", "staff", "#a8855a", 20, slot="weapon", style="melee", family="quarterstaff",
      power=5, accuracy=8, speed=4, damage="crush", two_handed=True, req={})
@@ -835,7 +851,13 @@ for faction, (keeper, title_of, colour) in CHAMPIONS.items():
     item(f"champion_{faction}", f"Champion's cloak of the {title_of}", "cape", colour, 2500, slot="cape", defence=11, power=2, accuracy=2, devotion_bonus=2, req={})
     SHOPS[keeper]["stock"] += ranked(faction, 900, f"champion_{faction}")
 
-SHOP_LINE = {"dame_ysara": "Open the Knights' stores.", "warden_hapu": "Open the Guardians' stores.", "sister_neru": "May I see the vestry?",
+SHOPS["merchant_tilda"]["stock"] += ["oak_shortbow", "reed_scepter"]
+SHOPS["scholar_nefret"]["stock"] += ["crystal_scepter", "moonsilver_scepter"]
+SHOPS["captain_aldric"]["stock"] += ["yew_longbow", "crossbow"]
+SHOPS["warden_hapu"]["stock"] += ["horn_crossbow"]
+SHOPS["sela"] = dict(name="What the beacon-keeper has kept", stock=["starglass_scepter", "starwood_longbow", "sigil_stone", "arrows", "healing_draught"])
+
+SHOP_LINE = {"sela": "Is there anything here I could carry?", "dame_ysara": "Open the Knights' stores.", "warden_hapu": "Open the Guardians' stores.", "sister_neru": "May I see the vestry?",
     "aster": "What does the Path share?", "tzira": "Show me what was left behind.", "unit_seven": "Open the armoury.", "nameless_wanderer": "What is in your pack?", "captain_rhaz": "What can the Brotherhood spare?", "merchant_tilda": "Show me your goods.", "captain_aldric": "Show me the armoury.", "scholar_nefret": "What can the library spare?", "keeper_ysolde": "Show me the mastery capes."}
 
 # ---------------------------------------------------------------- factions
@@ -846,6 +868,14 @@ FACTIONS = {k: dict(name=n) for k, n in [("covenant", "Covenant of Min-Hapi"), (
             ("nameless_wanderers", "Nameless Wanderers")]}
 for f in FACTIONS.values():
     f["ranks"] = [[0, "Stranger"], [50, "Friend"], [150, "Trusted"], [400, "Sworn"], [900, "Champion"]]
+
+# ---------------------------------------------------------------- spellbook
+SPELLS = {
+    "spark": dict(name="Spark", level=1, stones=1, text="A plain bolt."),
+    "frostbind": dict(name="Frostbind", level=20, stones=2, slow=1, text="A hit slows the enemy's next blow."),
+    "drink": dict(name="Drink of Light", level=35, stones=3, drain=25, text="Returns a quarter of the harm done as health."),
+    "starburst": dict(name="Starburst", level=50, stones=4, splash=50, text="Also strikes hostile creatures beside the target, at half strength."),
+}
 
 # ------------------------------------------------------------------ devotion
 ABILITIES = {
@@ -1688,7 +1718,7 @@ def dump(name, data):
     (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")
 
 for name, data in [("skills", SKILLS), ("items", I), ("objects", O), ("recipes", recipes), ("maps", M), ("npcs", N),
-                   ("shops", SHOPS), ("books", BOOKS), ("factions", FACTIONS), ("abilities", ABILITIES), ("quests", Q), ("dialogues", D)]:
+                   ("shops", SHOPS), ("books", BOOKS), ("factions", FACTIONS), ("abilities", ABILITIES), ("spells", SPELLS), ("quests", Q), ("dialogues", D)]:
     dump(name, data)
 print(f"{len(I)} items, {sum(map(len, recipes.values()))} recipes, {len(M)} regions, {len(Q)} quests, {len(ALL_SKILLS)} skills")
 

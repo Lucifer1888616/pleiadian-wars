@@ -13867,6 +13867,15 @@
       "goto": "topic_1"
      },
      {
+      "text": "Is there anything here I could carry?",
+      "do": [
+       [
+        "shop",
+        "sela"
+       ]
+      ]
+     },
+     {
       "text": "Farewell."
      }
     ]

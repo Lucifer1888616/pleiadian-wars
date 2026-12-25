@@ -36,7 +36,9 @@
     "item": "champion_free_merchants",
     "faction": "free_merchants",
     "rep": 900
-   }
+   },
+   "oak_shortbow",
+   "reed_scepter"
   ]
  },
  "captain_aldric": {
@@ -73,7 +75,9 @@
     "item": "champion_emerald_crown",
     "faction": "emerald_crown",
     "rep": 900
-   }
+   },
+   "yew_longbow",
+   "crossbow"
   ]
  },
  "scholar_nefret": {
@@ -108,7 +112,9 @@
     "item": "champion_sapphire_crown",
     "faction": "sapphire_crown",
     "rep": 900
-   }
+   },
+   "crystal_scepter",
+   "moonsilver_scepter"
   ]
  },
  "keeper_ysolde": {
@@ -254,7 +260,8 @@
     "item": "champion_sapphire_guardians",
     "faction": "sapphire_guardians",
     "rep": 900
-   }
+   },
+   "horn_crossbow"
   ]
  },
  "sister_neru": {
@@ -384,6 +391,16 @@
     "faction": "nameless_wanderers",
     "rep": 900
    }
+  ]
+ },
+ "sela": {
+  "name": "What the beacon-keeper has kept",
+  "stock": [
+   "starglass_scepter",
+   "starwood_longbow",
+   "sigil_stone",
+   "arrows",
+   "healing_draught"
   ]
  }
 }
