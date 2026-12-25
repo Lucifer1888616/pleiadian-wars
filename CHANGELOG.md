@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A search box in the bank: by name, by where a thing is worn, or "food".
+
 ## 0.34: Something out there
 
 - Deep-sea fishing from your boat: mackerel (fishing 10), tuna (40) and moonray

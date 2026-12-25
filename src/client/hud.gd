@@ -267,8 +267,22 @@ func start_message(who: String) -> void:
 	_chat.grab_focus()
 	_chat.caret_column = _chat.text.length()
 
+## What is being looked for in the bank, kept while the window is redrawn.
+var _bank_search := ""
+var _bank_box: LineEdit
+
 func typing() -> bool:
-	return _chat.has_focus()
+	return _chat.has_focus() or (is_instance_valid(_bank_box) and _bank_box.has_focus())
+
+## Whether an item answers to what was typed: part of its name, or of the kind
+## of thing it is.
+static func bank_match(item: String, search: String) -> bool:
+	var wanted := search.strip_edges().to_lower()
+	if wanted == "":
+		return true
+	var def := DB.item(item)
+	var kinds: Array = [def.name, str(def.get("slot", "")), "food" if def.has("heal") else ""]
+	return kinds.any(func(k): return wanted in str(k).to_lower())
 
 func focus_chat() -> void:
 	_chat.grab_focus()
@@ -876,6 +890,8 @@ func _refresh_windows() -> void:
 	if ui.type == "faith":
 		show_faith.call_deferred(ui.faith)
 	_window.visible = ui.type in ["bank", "shop", "craft", "trade"]
+	if ui.type != "bank":
+		_bank_search = ""
 	if _dialogue.visible:
 		var col := VBoxContainer.new()
 		_dialogue.add_child(col)
@@ -906,6 +922,11 @@ func _refresh_windows() -> void:
 	match ui.type:
 		"bank":
 			title.text = "Pilgrims' strongbox"
+			_bank_box = LineEdit.new()
+			_bank_box.placeholder_text = "Search: a name, a slot such as head, or food"
+			_bank_box.text = _bank_search
+			_bank_box.max_length = 30
+			col.add_child(_bank_box)
 			var scroll := ScrollContainer.new()
 			scroll.custom_minimum_size = Vector2(440, 280)
 			col.add_child(scroll)
@@ -921,7 +942,13 @@ func _refresh_windows() -> void:
 						take.call(1).call()
 					else:
 						open_menu([["Withdraw 1", take.call(1)], ["Withdraw 10", take.call(10)], ["Withdraw All", take.call(1000000000)]]))
+				slot.name = id
+				slot.visible = bank_match(id, _bank_search)
 				grid.add_child(slot)
+			_bank_box.text_changed.connect(func(text: String):
+				_bank_search = text
+				for child in grid.get_children():
+					child.visible = bank_match(String(child.name), text))
 			col.add_child(_button("Deposit inventory", func(): command.emit({"t": "bank", "op": "deposit_all"})))
 			col.add_child(_label("Click to withdraw or deposit one; right-click for more."))
 		"shop":

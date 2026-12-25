@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1730,3 +1730,10 @@ func _fishing_at_sea() -> void:
 	talk(sim, p, "old_cask", ["About: Ask Me About Boats", "I'll go fishing."])
 	finish(sim, p, "cask_catch")
 	check(p.quests.cask_catch.done, "Old Cask is fed")
+
+func _bank_search() -> void:
+	check(Hud.bank_match("bronze_head", ""), "nothing typed shows everything")
+	check(Hud.bank_match("bronze_head", " Bronze ") and Hud.bank_match("bronze_head", "helm"), "found by name, any case")
+	check(Hud.bank_match("bronze_head", "head") and not Hud.bank_match("bronze_body", "head"), "found by where it is worn")
+	check(Hud.bank_match("cooked_trout", "food") and not Hud.bank_match("raw_trout", "food"), "food is what can be eaten")
+	check(not Hud.bank_match("bread", "sword"), "and the rest is hidden")
