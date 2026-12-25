@@ -1264,6 +1264,104 @@
    },
    {
     "if": {
+     "quest": "pale_forest",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "pale_forest_0"
+   },
+   {
+    "if": {
+     "quest": "pale_forest",
+     "stage": 0
+    },
+    "node": "pale_forest_0_wait"
+   },
+   {
+    "if": {
+     "quest": "pale_forest",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "pale_forest_1"
+   },
+   {
+    "if": {
+     "quest": "pale_forest",
+     "stage": 1
+    },
+    "node": "pale_forest_1_wait"
+   },
+   {
+    "if": {
+     "quest": "impossible_tower",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "impossible_tower_0"
+   },
+   {
+    "if": {
+     "quest": "impossible_tower",
+     "stage": 0
+    },
+    "node": "impossible_tower_0_wait"
+   },
+   {
+    "if": {
+     "quest": "impossible_tower",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "impossible_tower_1"
+   },
+   {
+    "if": {
+     "quest": "impossible_tower",
+     "stage": 1
+    },
+    "node": "impossible_tower_1_wait"
+   },
+   {
+    "if": {
+     "quest": "forgotten_lab",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "forgotten_lab_0"
+   },
+   {
+    "if": {
+     "quest": "forgotten_lab",
+     "stage": 0
+    },
+    "node": "forgotten_lab_0_wait"
+   },
+   {
+    "if": {
+     "quest": "forgotten_lab",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "forgotten_lab_1"
+   },
+   {
+    "if": {
+     "quest": "forgotten_lab",
+     "stage": 1
+    },
+    "node": "forgotten_lab_1_wait"
+   },
+   {
+    "if": {
+     "quest": "forgotten_lab",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "forgotten_lab_2"
+   },
+   {
+    "if": {
      "quest": "seven_rivers",
      "stage": 0,
      "ready": true
@@ -1769,8 +1867,301 @@
      }
     ]
    },
+   "pale_forest_0": {
+    "text": "Counting. Trees do not count. Something under them does.",
+    "options": [
+     {
+      "text": "Under them?",
+      "do": [
+       [
+        "advance",
+        "pale_forest"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "pale_forest_0_wait": {
+    "text": "West, south-west and south, in the snow.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "pale_forest_1": {
+    "text": "You saw it from the ridge as well: a tower that leans against nothing. I was hoping you had not.",
+    "options": [
+     {
+      "text": "I saw it.",
+      "do": [
+       [
+        "advance",
+        "pale_forest"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "pale_forest_1_wait": {
+    "text": "Among the trees.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_pale_forest": {
+    "text": "I have been seeing white trees. They are not dream trees: they are south-east, past Greenriver, and they make a noise. Listen to them and tell me it is only wind.",
+    "options": [
+     {
+      "text": "I'll listen.",
+      "do": [
+       [
+        "start_quest",
+        "pale_forest"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "impossible_tower_0": {
+    "text": "Batch nine. Batch ten. I have called this world a great many things. I never called it a batch.",
+    "options": [
+     {
+      "text": "Nor did we.",
+      "do": [
+       [
+        "advance",
+        "impossible_tower"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "impossible_tower_0_wait": {
+    "text": "The door is at the tower's foot. A lectern just inside.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "impossible_tower_1": {
+    "text": "The stair to the top is clear. I would rather you did not stop now.",
+    "options": [
+     {
+      "text": "I won't.",
+      "do": [
+       [
+        "advance",
+        "impossible_tower"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "impossible_tower_1_wait": {
+    "text": "North across the first bridge.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_impossible_tower": {
+    "text": "It is small outside. Two who went in say it is not small inside. Someone worked there, and people who work leave notes.",
+    "options": [
+     {
+      "text": "I'll go in.",
+      "do": [
+       [
+        "start_quest",
+        "impossible_tower"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "forgotten_lab_0": {
+    "text": "Empty of anyone living. And yet you closed their eyes, did you not?",
+    "options": [
+     {
+      "text": "I did what I could.",
+      "do": [
+       [
+        "advance",
+        "forgotten_lab"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "forgotten_lab_0_wait": {
+    "text": "Across the second bridge.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "forgotten_lab_1": {
+    "text": "Unfinished things, made to keep other unfinished things. What shall be done with this room?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "forgotten_lab"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "forgotten_lab_1_wait": {
+    "text": "Among the tanks.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "forgotten_lab_2_seal": {
+    "text": "A grave, then. We will say so over the door.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "forgotten_lab_2_show": {
+    "text": "Some will wish they had not asked. They will have asked.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "forgotten_lab_2_break": {
+    "text": "I understand. I would only say: keep the notes.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "forgotten_lab_2": {
+    "text": "Well?",
+    "options": [
+     {
+      "text": "Seal it, and remember it.",
+      "goto": "forgotten_lab_2_seal",
+      "do": [
+       [
+        "mark",
+        "forgotten_lab",
+        "seal"
+       ],
+       [
+        "rep",
+        "covenant",
+        60
+       ],
+       [
+        "advance",
+        "forgotten_lab"
+       ]
+      ]
+     },
+     {
+      "text": "Show it to whoever asks.",
+      "goto": "forgotten_lab_2_show",
+      "do": [
+       [
+        "mark",
+        "forgotten_lab",
+        "show"
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        60
+       ],
+       [
+        "advance",
+        "forgotten_lab"
+       ]
+      ]
+     },
+     {
+      "text": "Break it down entirely.",
+      "goto": "forgotten_lab_2_break",
+      "do": [
+       [
+        "mark",
+        "forgotten_lab",
+        "break"
+       ],
+       [
+        "rep",
+        "nameless_wanderers",
+        60
+       ],
+       [
+        "advance",
+        "forgotten_lab"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_forgotten_lab": {
+    "text": "At the top are the tanks. I have seen them. I do not know what is in them, and I find I cannot make myself look. Forgive me that, and look.",
+    "options": [
+     {
+      "text": "I'll look.",
+      "do": [
+       [
+        "start_quest",
+        "forgotten_lab"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "offer_pale_road": {
-    "text": "The splinter is dealt with, and still I dream of snow. South-east, past Greenriver, someone is waiting who says they helped to build the sky. I would not go alone on my account. Go on yours.",
+    "text": "The one who wrote those notes is alive. I have seen them in the snow, by a fire, waiting to be found or not. I would not go alone on my account. Go on yours.",
     "options": [
      {
       "text": "I'll go and look.",
@@ -2211,7 +2602,55 @@
       }
      },
      {
-      "text": "About: The Road Into White",
+      "text": "About: The Pale Forest",
+      "goto": "offer_pale_forest",
+      "if": {
+       "all": [
+        {
+         "quest": "pale_forest",
+         "stage": "new"
+        },
+        {
+         "quest": "high_priest",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Impossible Tower",
+      "goto": "offer_impossible_tower",
+      "if": {
+       "all": [
+        {
+         "quest": "impossible_tower",
+         "stage": "new"
+        },
+        {
+         "quest": "pale_forest",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Forgotten Laboratory",
+      "goto": "offer_forgotten_lab",
+      "if": {
+       "all": [
+        {
+         "quest": "forgotten_lab",
+         "stage": "new"
+        },
+        {
+         "quest": "impossible_tower",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Mantid Defector",
       "goto": "offer_pale_road",
       "if": {
        "all": [
@@ -2220,7 +2659,7 @@
          "stage": "new"
         },
         {
-         "quest": "high_priest",
+         "quest": "forgotten_lab",
          "stage": "done"
         }
        ]
@@ -2365,6 +2804,67 @@
      "ready": true
     },
     "node": "black_banner_2"
+   },
+   {
+    "if": {
+     "quest": "war_gathering",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "war_gathering_2"
+   },
+   {
+    "if": {
+     "quest": "seven_bridges",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "seven_bridges_0"
+   },
+   {
+    "if": {
+     "quest": "seven_bridges",
+     "stage": 0
+    },
+    "node": "seven_bridges_0_wait"
+   },
+   {
+    "if": {
+     "quest": "seven_bridges",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "seven_bridges_1"
+   },
+   {
+    "if": {
+     "quest": "seven_bridges",
+     "stage": 1
+    },
+    "node": "seven_bridges_1_wait"
+   },
+   {
+    "if": {
+     "quest": "black_citadel",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "black_citadel_0"
+   },
+   {
+    "if": {
+     "quest": "black_citadel",
+     "stage": 0
+    },
+    "node": "black_citadel_0_wait"
+   },
+   {
+    "if": {
+     "quest": "black_citadel",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "black_citadel_1"
    },
    {
     "if": {
@@ -2586,6 +3086,246 @@
        [
         "start_quest",
         "black_banner"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "war_gathering_2": {
+    "text": "Then we have half an army. Sean has the other half, and says it is the better one.",
+    "options": [
+     {
+      "text": "I'll see him.",
+      "do": [
+       [
+        "advance",
+        "war_gathering"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_war_gathering": {
+    "text": "Something that calls itself the rightful order is marching under gold eagles. The old administrators, or those who serve them. I am calling the knights. Help me make sure they hear.",
+    "options": [
+     {
+      "text": "I'll call them.",
+      "do": [
+       [
+        "start_quest",
+        "war_gathering"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "seven_bridges_0": {
+    "text": "I heard all three from my hall. So did Sean, who claims to have heard them first.",
+    "options": [
+     {
+      "text": "And the bowmen?",
+      "do": [
+       [
+        "advance",
+        "seven_bridges"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "seven_bridges_0_wait": {
+    "text": "Past the first water, past the third, and at the far end.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "seven_bridges_1": {
+    "text": "The bridges are ours. We have lost good people on them. Say their names with me later.",
+    "options": [
+     {
+      "text": "I will.",
+      "do": [
+       [
+        "advance",
+        "seven_bridges"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "seven_bridges_1_wait": {
+    "text": "A cutting edge, and close on them.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_seven_bridges": {
+    "text": "Seven bridges, north of Aurelheim. They hold them all. Sound the horns as you take them so both crowns know where to march.",
+    "options": [
+     {
+      "text": "I'll take them.",
+      "do": [
+       [
+        "start_quest",
+        "seven_bridges"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "black_citadel_0": {
+    "text": "He is taken. It is over, this time. And the citadel? Say what you would do with it.",
+    "options": [
+     {
+      "text": "Let me look at it.",
+      "do": [
+       [
+        "advance",
+        "black_citadel"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "black_citadel_0_wait": {
+    "text": "Through the gate at the north of the Marches. Watch the floor.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "black_citadel_1_raze": {
+    "text": "Then it cannot be used against anyone, including by us.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "black_citadel_1_garrison": {
+    "text": "Sean will want the better tower. He may have it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "black_citadel_1_give": {
+    "text": "A fortress with washing lines. I like that more than I can say in front of my knights.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "black_citadel_1": {
+    "text": "Stone does not care who holds it. We must.",
+    "options": [
+     {
+      "text": "Pull it down.",
+      "goto": "black_citadel_1_raze",
+      "do": [
+       [
+        "mark",
+        "black_citadel",
+        "raze"
+       ],
+       [
+        "rep",
+        "covenant",
+        80
+       ],
+       [
+        "advance",
+        "black_citadel"
+       ]
+      ]
+     },
+     {
+      "text": "Both crowns garrison it together.",
+      "goto": "black_citadel_1_garrison",
+      "do": [
+       [
+        "mark",
+        "black_citadel",
+        "garrison"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        60
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        60
+       ],
+       [
+        "advance",
+        "black_citadel"
+       ]
+      ]
+     },
+     {
+      "text": "Give it to those the war uprooted.",
+      "goto": "black_citadel_1_give",
+      "do": [
+       [
+        "mark",
+        "black_citadel",
+        "give"
+       ],
+       [
+        "rep",
+        "nameless_wanderers",
+        80
+       ],
+       [
+        "advance",
+        "black_citadel"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_black_citadel": {
+    "text": "Their marshal sits in the old citadel at the north of the Marches. Two crowns and the Current will hold the walls. Someone has to go in.",
+    "options": [
+     {
+      "text": "I'll go in.",
+      "do": [
+       [
+        "start_quest",
+        "black_citadel"
        ]
       ]
      },
@@ -2918,6 +3658,54 @@
       }
      },
      {
+      "text": "About: The Gathering of the Emerald Knights",
+      "goto": "offer_war_gathering",
+      "if": {
+       "all": [
+        {
+         "quest": "war_gathering",
+         "stage": "new"
+        },
+        {
+         "quest": "pale_warden",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Battle of the Seven Bridges",
+      "goto": "offer_seven_bridges",
+      "if": {
+       "all": [
+        {
+         "quest": "seven_bridges",
+         "stage": "new"
+        },
+        {
+         "quest": "river_defense",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Siege of the Black Citadel",
+      "goto": "offer_black_citadel",
+      "if": {
+       "all": [
+        {
+         "quest": "black_citadel",
+         "stage": "new"
+        },
+        {
+         "quest": "marches_freed",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
       "text": "About: The Two Kings' Decision",
       "goto": "offer_kings_decision",
       "if": {
@@ -3055,6 +3843,14 @@
      "ready": true
     },
     "node": "watch_oath_1"
+   },
+   {
+    "if": {
+     "quest": "war_legions",
+     "stage": 2,
+     "ready": true
+    },
+    "node": "war_legions_2"
    },
    {
     "if": {
@@ -3267,6 +4063,40 @@
      },
      {
       "text": "Not yet."
+     }
+    ]
+   },
+   "war_legions_2": {
+    "text": "Bridges. Then we take bridges, and we eat first.",
+    "options": [
+     {
+      "text": "Agreed.",
+      "do": [
+       [
+        "advance",
+        "war_legions"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_war_legions": {
+    "text": "My legions are clerks, bargemen and one retired astronomer. They will fight if they are not asked to die for nothing. Help me see that they are not.",
+    "options": [
+     {
+      "text": "What do they need?",
+      "do": [
+       [
+        "start_quest",
+        "war_legions"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
      }
     ]
    },
@@ -3501,6 +4331,22 @@
       }
      },
      {
+      "text": "About: The Sapphire Legions",
+      "goto": "offer_war_legions",
+      "if": {
+       "all": [
+        {
+         "quest": "war_legions",
+         "stage": "new"
+        },
+        {
+         "quest": "war_gathering",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
       "text": "Report: A Gap on the Shelf",
       "goto": "tale_sapphire_crown_1_1",
       "if": {
@@ -3631,6 +4477,21 @@
     "node": "ironvale_2"
    },
    {
+    "if": {
+     "quest": "war_gathering",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "war_gathering_0"
+   },
+   {
+    "if": {
+     "quest": "war_gathering",
+     "stage": 0
+    },
+    "node": "war_gathering_0_wait"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -3758,6 +4619,31 @@
      },
      {
       "text": "Not now."
+     }
+    ]
+   },
+   "war_gathering_0": {
+    "text": "They are coming. Some of them are even dressed.",
+    "options": [
+     {
+      "text": "And provisions?",
+      "do": [
+       [
+        "advance",
+        "war_gathering"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "war_gathering_0_wait": {
+    "text": "Three drums, three lands.",
+    "options": [
+     {
+      "text": "Farewell."
      }
     ]
    },
@@ -3976,6 +4862,14 @@
     "node": "arm_discernment_1"
    },
    {
+    "if": {
+     "quest": "war_legions",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "war_legions_1"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -4129,6 +5023,23 @@
      },
      {
       "text": "Not now."
+     }
+    ]
+   },
+   "war_legions_1": {
+    "text": "They fought this way once before. They hold the bridges and wait for you to tire. So do not come at them tired.",
+    "options": [
+     {
+      "text": "I'll tell the king.",
+      "do": [
+       [
+        "advance",
+        "war_legions"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
      }
     ]
    },
@@ -6001,6 +6912,29 @@
    },
    {
     "if": {
+     "quest": "marches_freed",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "marches_freed_0"
+   },
+   {
+    "if": {
+     "quest": "marches_freed",
+     "stage": 0
+    },
+    "node": "marches_freed_0_wait"
+   },
+   {
+    "if": {
+     "quest": "marches_freed",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "marches_freed_1"
+   },
+   {
+    "if": {
      "quest": "beyond_commonwealth",
      "stage": 1,
      "ready": true
@@ -6113,6 +7047,145 @@
        [
         "start_quest",
         "contract_open_current"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "marches_freed_0": {
+    "text": "Down. We have taken some of theirs alive. My fighters are looking at me.",
+    "options": [
+     {
+      "text": "And?",
+      "do": [
+       [
+        "advance",
+        "marches_freed"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "marches_freed_0_wait": {
+    "text": "West, south and north-east.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "marches_freed_1_home": {
+    "text": "Some will come back with new spears. Some will not come back. We will take that bargain.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "marches_freed_1_hold": {
+    "text": "And feed them. From our own pot. That will teach us both something.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "marches_freed_1_stay": {
+    "text": "That is what was done for me. Ha. Very well.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "marches_freed_1": {
+    "text": "What do we do with them?",
+    "options": [
+     {
+      "text": "Disarm them and send them home.",
+      "goto": "marches_freed_1_home",
+      "do": [
+       [
+        "mark",
+        "marches_freed",
+        "home"
+       ],
+       [
+        "rep",
+        "nameless_wanderers",
+        60
+       ],
+       [
+        "advance",
+        "marches_freed"
+       ]
+      ]
+     },
+     {
+      "text": "Hold them until the war ends.",
+      "goto": "marches_freed_1_hold",
+      "do": [
+       [
+        "mark",
+        "marches_freed",
+        "hold"
+       ],
+       [
+        "rep",
+        "emerald_crown",
+        40
+       ],
+       [
+        "rep",
+        "sapphire_crown",
+        40
+       ],
+       [
+        "advance",
+        "marches_freed"
+       ]
+      ]
+     },
+     {
+      "text": "Ask who of them wants to stay.",
+      "goto": "marches_freed_1_stay",
+      "do": [
+       [
+        "mark",
+        "marches_freed",
+        "stay"
+       ],
+       [
+        "rep",
+        "open_current",
+        80
+       ],
+       [
+        "advance",
+        "marches_freed"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_marches_freed": {
+    "text": "They have planted their eagles where the legion's stones stood. My people thought they were done with standards. Show them they can be done twice.",
+    "options": [
+     {
+      "text": "I'll pull them down.",
+      "do": [
+       [
+        "start_quest",
+        "marches_freed"
        ]
       ]
      },
@@ -6342,6 +7415,22 @@
         },
         {
          "quest": "black_banner",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Liberation of the Marches",
+      "goto": "offer_marches_freed",
+      "if": {
+       "all": [
+        {
+         "quest": "marches_freed",
+         "stage": "new"
+        },
+        {
+         "quest": "seven_bridges",
          "stage": "done"
         }
        ]
@@ -8882,7 +9971,7 @@
     "text": "Speak slowly. It has been a long while.",
     "options": [
      {
-      "text": "About: What the Machines Remember",
+      "text": "About: The Machinery Beneath Creation",
       "goto": "offer_pale_memory",
       "if": {
        "all": [
@@ -8898,7 +9987,7 @@
       }
      },
      {
-      "text": "About: The Warden of the Last Gate",
+      "text": "About: The World Beyond the Sky",
       "goto": "offer_pale_warden",
       "if": {
        "all": [
@@ -9121,6 +10210,21 @@
  "dame_ysara": {
   "entry": [
    {
+    "if": {
+     "quest": "war_gathering",
+     "stage": 1,
+     "ready": true
+    },
+    "node": "war_gathering_1"
+   },
+   {
+    "if": {
+     "quest": "war_gathering",
+     "stage": 1
+    },
+    "node": "war_gathering_1_wait"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -9155,6 +10259,31 @@
      },
      {
       "text": "Not now."
+     }
+    ]
+   },
+   "war_gathering_1": {
+    "text": "Knights march on their stomachs and complain with their mouths. Good.",
+    "options": [
+     {
+      "text": "Here they are.",
+      "do": [
+       [
+        "advance",
+        "war_gathering"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "war_gathering_1_wait": {
+    "text": "Any river and any range.",
+    "options": [
+     {
+      "text": "Farewell."
      }
     ]
    },
@@ -9495,6 +10624,36 @@
  "warden_hapu": {
   "entry": [
    {
+    "if": {
+     "quest": "war_legions",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "war_legions_0"
+   },
+   {
+    "if": {
+     "quest": "war_legions",
+     "stage": 0
+    },
+    "node": "war_legions_0_wait"
+   },
+   {
+    "if": {
+     "quest": "river_defense",
+     "stage": 0,
+     "ready": true
+    },
+    "node": "river_defense_0"
+   },
+   {
+    "if": {
+     "quest": "river_defense",
+     "stage": 0
+    },
+    "node": "river_defense_0_wait"
+   },
+   {
     "node": "hello"
    }
   ],
@@ -9524,6 +10683,73 @@
        [
         "start_quest",
         "contract_sapphire_guardians"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "war_legions_0": {
+    "text": "That is the surgeon's chest filled.",
+    "options": [
+     {
+      "text": "What next?",
+      "do": [
+       [
+        "advance",
+        "war_legions"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "war_legions_0_wait": {
+    "text": "Rivermint and a cauldron.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "river_defense_0": {
+    "text": "The water runs clean. For today, which is how water runs.",
+    "options": [
+     {
+      "text": "For today.",
+      "do": [
+       [
+        "advance",
+        "river_defense"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "river_defense_0_wait": {
+    "text": "South bank. Crush them; the plate is thick.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_river_defense": {
+    "text": "They are across the southern water in Nefershal. If they foul the river the granaries go and then the city. Put them back.",
+    "options": [
+     {
+      "text": "I'll hold the river.",
+      "do": [
+       [
+        "start_quest",
+        "river_defense"
        ]
       ]
      },
@@ -9701,6 +10927,22 @@
    "hello": {
     "text": "The river, the grain, the gate. In that order.",
     "options": [
+     {
+      "text": "About: Defense of the Sacred River",
+      "goto": "offer_river_defense",
+      "if": {
+       "all": [
+        {
+         "quest": "river_defense",
+         "stage": "new"
+        },
+        {
+         "quest": "war_legions",
+         "stage": "done"
+        }
+       ]
+      }
+     },
      {
       "text": "Report: What Stirs in the Sand",
       "goto": "contract_sapphire_guardians_0",
@@ -11021,7 +12263,7 @@
     "text": "IDENTIFY. ...No. There is no one left to tell. Hello.",
     "options": [
      {
-      "text": "About: Below the Snow",
+      "text": "About: The Clockwork Catacombs",
       "goto": "offer_depths_descent",
       "if": {
        "all": [
@@ -11030,7 +12272,7 @@
          "stage": "new"
         },
         {
-         "quest": "pale_warden",
+         "quest": "black_citadel",
          "stage": "done"
         }
        ]
@@ -11705,7 +12947,7 @@
     "text": "Hour noted. Visitor noted. Sit, if you have joints for it.",
     "options": [
      {
-      "text": "About: The Tally of Hours",
+      "text": "About: The Warden's Testament",
       "goto": "offer_depths_hours",
       "if": {
        "all": [
@@ -11721,7 +12963,7 @@
       }
      },
      {
-      "text": "About: The Regulator",
+      "text": "About: The Liberation Protocol",
       "goto": "offer_depths_regulator",
       "if": {
        "all": [
@@ -11737,7 +12979,7 @@
       }
      },
      {
-      "text": "About: The Sky Behind the Sky",
+      "text": "About: The Artificial Heaven",
       "goto": "offer_frontier_stair",
       "if": {
        "all": [
@@ -12181,7 +13423,7 @@
     ]
    },
    "beyond_gateway_0_wait": {
-    "text": "North-west, north-east, and east.",
+    "text": "The far west, the far east, and the middle island's corner.",
     "options": [
      {
       "text": "Farewell."
@@ -12233,7 +13475,7 @@
     "text": "Look up if you like. There is more of it here.",
     "options": [
      {
-      "text": "About: What the Stars Were Told",
+      "text": "About: The Prison of Memory",
       "goto": "offer_frontier_names",
       "if": {
        "all": [
@@ -12249,7 +13491,7 @@
       }
      },
      {
-      "text": "About: The Last Administrator",
+      "text": "About: The Chamber of False Eternity",
       "goto": "offer_frontier_throne",
       "if": {
        "all": [

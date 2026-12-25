@@ -207,26 +207,51 @@
 - Step 2: Decide what to do with the splinter of the Cube.
 - Reward: Attack 8000 xp; Defense 8000 xp; Vitality 6000 xp; Sorcery 4000 xp; Bow of the Seven Stars x1; Cape of the Open March x1; Covenant of Min-Hapi +200
 
-## The Road Into White
+## The Pale Forest
 
 - Given by: Moshe Reed, Prophet of Min-Hapi
 - After: The Obsidian High Priest
+- Step 1: Listen at the three whispering pines in the Pale Wilderness.
+- Step 2: Drive off 5 white wolves.
+- Reward: Defense 3000 xp; Vitality 3000 xp; Contemplation 1500 xp; Cooked sturgeon x4; Covenant of Min-Hapi +40
+
+## The Impossible Tower
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Pale Forest
+- Step 1: Enter the tower in the Pale Wilderness and read the notes by the door.
+- Step 2: Break 5 watchers on the tower's middle floor.
+- Reward: Sorcery 4000 xp; Dimensional Studies 3000 xp; Attack 3000 xp; Copper coin x1500; Covenant of Min-Hapi +40
+
+## The Forgotten Laboratory
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Impossible Tower
+- Step 1: Open the three sealed tanks at the top of the tower.
+- Step 2: Break 4 unfinished constructs that guard the floor.
+- Step 3: Say what should become of the laboratory.
+- Reward: Strength 4000 xp; Defense 3000 xp; Discernment 3000 xp; Cooked sturgeon x4; Covenant of Min-Hapi +60
+
+## The Mantid Defector
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Forgotten Laboratory
 - Step 1: Follow the road south-east into the Pale Wilderness and find the one who is waiting.
 - Step 2: Lay 5 unremembered wraiths to rest in the western snow.
 - Reward: Sorcery 6000 xp; Defense 5000 xp; Contemplation 2500 xp; Cooked sturgeon x4; Covenant of Min-Hapi +60
 
-## What the Machines Remember
+## The Machinery Beneath Creation
 
 - Given by: Tz'ira, the Architect who stayed
-- After: The Road Into White
+- After: The Mantid Defector
 - Step 1: Listen to the three memory stones: south-west, south-east and north-east.
 - Step 2: Break 4 Architect sentinels east of the road.
 - Reward: Attack 7000 xp; Strength 7000 xp; Dimensional Studies 3000 xp; Mantid Chitin cuirass x1; Open Current Brotherhood +60; Covenant of Min-Hapi +60
 
-## The Warden of the Last Gate
+## The World Beyond the Sky
 
 - Given by: Tz'ira, the Architect who stayed
-- After: What the Machines Remember
+- After: The Machinery Beneath Creation
 - Step 1: Defeat the Warden of the Last Gate.
 - Step 2: Decide what becomes of the Last Gate.
 - Reward: Attack 10000 xp; Defense 10000 xp; Vitality 8000 xp; Devotion 4000 xp; Mantid Chitin helm x1; Mantid Chitin greaves x1; Copper coin x3000; Covenant of Min-Hapi +200
@@ -307,7 +332,7 @@
 
 - Repeatable faction contract
 - Given by: Tz'ira, the Architect who stayed
-- After: The Road Into White
+- After: The Mantid Defector
 - Step 1: Defeat 4 Architect sentinels.
 - Reward: Attack 900 xp; Dimensional Studies 400 xp; Copper coin x420; Pale Architects +40
 
@@ -315,7 +340,7 @@
 
 - Repeatable faction contract
 - Given by: Unit Seven, last of the Saturnian Wardens
-- After: The Road Into White
+- After: The Mantid Defector
 - Step 1: Defeat 4 rime trolls in the southern snow.
 - Reward: Strength 900 xp; Defense 500 xp; Copper coin x420; Saturnian Wardens +40
 
@@ -327,53 +352,102 @@
 - Step 1: Bring 5 cooked trout to the nameless wanderer.
 - Reward: Cooking 250 xp; Copper coin x60; Nameless Wanderers +40
 
-## Below the Snow
+## The Gathering of the Emerald Knights
+
+- Given by: Sir Jacob, King of the Emerald Crown
+- After: The World Beyond the Sky
+- Step 1: Beat the muster drums in Greenriver, Aurelheim and Nefershal.
+- Step 2: Bring Dame Ysara 6 cooked trout for the column.
+- Step 3: Tell Sir Jacob the knights are gathered.
+- Reward: Attack 3000 xp; Strength 3000 xp; Defense 3000 xp; Copper coin x2000; Emerald Crown +80; Emerald Knights +60
+
+## The Sapphire Legions
+
+- Given by: Master Sean, King of the Sapphire Crown
+- After: The Gathering of the Emerald Knights
+- Step 1: Bring Warden Hapu 3 healing draughts.
+- Step 2: Ask Scholar Nefret what is known of the enemy.
+- Step 3: Report to Master Sean.
+- Reward: Contemplation 2000 xp; Herbalism 2000 xp; Vitality 3000 xp; Cooked sturgeon x6; Sapphire Crown +80; Sapphire Guardians +60
+
+## Defense of the Sacred River
+
+- Given by: Hapu, Sapphire Guardian
+- After: The Sapphire Legions
+- Step 1: Turn back 6 Archonic soldiers along the southern river.
+- Reward: Defense 6000 xp; Strength 4000 xp; Silversteel shield x1; Sapphire Crown +80
+
+## The Battle of the Seven Bridges
+
+- Given by: Sir Jacob, King of the Emerald Crown
+- After: Defense of the Sacred River
+- Step 1: Sound the three bridge horns, further and further north.
+- Step 2: Silence 5 Archonic bowmen on the bridges.
+- Reward: Attack 6000 xp; Defense 4000 xp; Vitality 4000 xp; Copper coin x3000; Emerald Crown +100
+
+## The Liberation of the Marches
+
+- Given by: Rhaz of the Open Current
+- After: The Battle of the Seven Bridges
+- Step 1: Pull down the three Archonic standards in the Marches.
+- Step 2: Say what should be done with the prisoners.
+- Reward: Strength 6000 xp; Discernment 4000 xp; Silversteel longsword x1; Open Current Brotherhood +100
+
+## The Siege of the Black Citadel
+
+- Given by: Sir Jacob, King of the Emerald Crown
+- After: The Liberation of the Marches
+- Step 1: Defeat the Marshal of the Black Citadel.
+- Step 2: Say what becomes of the Black Citadel.
+- Reward: Attack 8000 xp; Defense 8000 xp; Vitality 6000 xp; Radiant Path cuirass x1; Copper coin x4000; Emerald Crown +100; Sapphire Crown +100
+
+## The Clockwork Catacombs
 
 - Given by: Unit Seven, last of the Saturnian Wardens
-- After: The Warden of the Last Gate
+- After: The Siege of the Black Citadel
 - Step 1: Climb down the shaft in the Pale Wilderness and find who still works below.
 - Step 2: Break 6 clockwork drones in the western gallery.
 - Reward: Defense 8000 xp; Vitality 6000 xp; Construction 3000 xp; Cooked sturgeon x6; Saturnian Wardens +60
 
-## The Tally of Hours
+## The Warden's Testament
 
 - Given by: Tally, the counting-engine
-- After: Below the Snow
+- After: The Clockwork Catacombs
 - Step 1: Read 'The Tally of Hours', beside Tally.
 - Step 2: Wind the three stopped governors: west, east and north-west.
 - Step 3: Break 4 gear hounds in the eastern gallery.
 - Reward: Attack 9000 xp; Strength 9000 xp; Dimensional Studies 4000 xp; Saturnian Clockwork helm x1; Saturnian Wardens +80; Pale Architects +40
 
-## The Regulator
+## The Liberation Protocol
 
 - Given by: Tally, the counting-engine
-- After: The Tally of Hours
+- After: The Warden's Testament
 - Step 1: Break 4 Saturnian automatons that guard the upper hall.
 - Step 2: Defeat the Regulator beneath the great clock face.
 - Step 3: Tell Tally what the great wheel should do.
 - Reward: Attack 14000 xp; Defense 14000 xp; Vitality 10000 xp; Devotion 5000 xp; Spear of the Forgotten Architect x1; Saturnian Clockwork greaves x1; Copper coin x6000; Saturnian Wardens +200
 
-## The Sky Behind the Sky
+## The Artificial Heaven
 
 - Given by: Tally, the counting-engine
-- After: The Regulator
+- After: The Liberation Protocol
 - Step 1: Climb the stair in the deep hall and find who answers.
 - Step 2: Lay 5 star husks to rest on the middle island.
 - Reward: Defense 12000 xp; Vitality 10000 xp; Dimensional Studies 6000 xp; Cooked sturgeon x8; Order of the Radiant Path +60
 
-## What the Stars Were Told
+## The Prison of Memory
 
 - Given by: Sela, who keeps the last beacon
-- After: The Sky Behind the Sky
+- After: The Artificial Heaven
 - Step 1: Read 'The Last Ledger', beside the landing.
 - Step 2: Kindle the three dark beacons: west, east and on the middle island.
 - Step 3: Break 4 seraph engines on the outer islands.
 - Reward: Attack 13000 xp; Strength 13000 xp; Contemplation 6000 xp; Sevenfold Divine helm x1; Covenant of Min-Hapi +100; Order of the Radiant Path +80
 
-## The Last Administrator
+## The Chamber of False Eternity
 
 - Given by: Sela, who keeps the last beacon
-- After: What the Stars Were Told
+- After: The Prison of Memory
 - Step 1: Defeat the Last Administrator on the northern island.
 - Step 2: Tell Sela what becomes of the sky.
 - Reward: Attack 20000 xp; Defense 20000 xp; Vitality 15000 xp; Devotion 8000 xp; Scepter of Divine Regeneration x1; Copper coin x10000; Covenant of Min-Hapi +200
@@ -381,8 +455,8 @@
 ## The Celestial Gateway
 
 - Given by: Sela, who keeps the last beacon
-- After: The Last Administrator
-- Step 1: Turn the three gateway seals: two on the northern island, one on the eastern.
+- After: The Chamber of False Eternity
+- Step 1: Turn the three gateway seals: on the western, eastern and middle islands.
 - Reward: Contemplation 5000 xp; Dimensional Studies 6000 xp; Copper coin x3000; Order of the Radiant Path +60
 
 ## Visitors from the Seven Stars
@@ -625,14 +699,14 @@
 ## The Drawing
 
 - Given by: Tz'ira, the Architect who stayed
-- After: The Road Into White
+- After: The Mantid Defector
 - Step 1: Read the Architect's note, beyond the veil in the Sanctuary.
 - Reward: Dimensional Studies 3000 xp; Contemplation 1500 xp; Copper coin x400; Pale Architects +60
 
 ## The Count
 
 - Given by: Tz'ira, the Architect who stayed
-- After: The Drawing, The Road Into White
+- After: The Drawing, The Mantid Defector
 - Step 1: Defeat 6 Architect sentinels.
 - Step 2: Advise Tz'ira on the census.
 - Reward: Dimensional Studies 6000 xp; Attack 4000 xp; Shard of the census x1; Pale Architects +100
@@ -640,14 +714,14 @@
 ## Is Anyone There
 
 - Given by: Unit Seven, last of the Saturnian Wardens
-- After: The Road Into White
+- After: The Mantid Defector
 - Step 1: Restart the three warden relays in the Pale Wilderness.
 - Reward: Construction 2500 xp; Dimensional Studies 1500 xp; Copper coin x400; Saturnian Wardens +60
 
 ## Standing Down
 
 - Given by: Unit Seven, last of the Saturnian Wardens
-- After: Is Anyone There, The Road Into White
+- After: Is Anyone There, The Mantid Defector
 - Step 1: Defeat 6 rime trolls.
 - Step 2: Give Unit Seven its orders.
 - Reward: Defense 5000 xp; Strength 4000 xp; Warden's spare heart x1; Saturnian Wardens +100

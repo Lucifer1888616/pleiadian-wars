@@ -7,7 +7,7 @@ const GIVE_UP := 200000  # ticks, about 33 hours of play
 const FOOD := "cooked_trout"
 const STORY := ["stranger", "broken_shrine", "seven_armed", "summons", "journey", "pilgrimage", "unsayable",
 	"emerald_king", "sapphire_throne", "watch_oath", "covenant", "prison", "gods_born", "beneath_abbey", "arm_wisdom", "arm_sovereignty", "arm_compassion", "arm_discernment", "arm_courage",
-	"arm_regeneration", "arm_liberation", "black_banner", "captives", "six_faces", "ironvale", "high_priest", "pale_road", "pale_memory", "pale_warden", "depths_descent", "depths_hours", "depths_regulator", "frontier_stair", "frontier_names", "frontier_throne", "beyond_gateway", "beyond_visitors", "beyond_expedition", "beyond_samael", "beyond_architects", "beyond_commonwealth", "seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"]
+	"arm_regeneration", "arm_liberation", "black_banner", "captives", "six_faces", "ironvale", "high_priest", "pale_forest", "impossible_tower", "forgotten_lab", "pale_road", "pale_memory", "pale_warden", "war_gathering", "war_legions", "river_defense", "seven_bridges", "marches_freed", "black_citadel", "depths_descent", "depths_hours", "depths_regulator", "frontier_stair", "frontier_names", "frontier_throne", "beyond_gateway", "beyond_visitors", "beyond_expedition", "beyond_samael", "beyond_architects", "beyond_commonwealth", "seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"]
 
 const REED := ["r_doubt", "r_interpret", "r_flood", "r_prince", "r_student", "r_shrines", "r_covenant"]
 
@@ -36,7 +36,7 @@ func _init() -> void:
 		if step.begins_with("tale_"):
 			# The bot does not grind contracts: it is handed the standing.
 			p.faction[DB.table("quests")[step].faction] = maxi(p.faction.get(DB.table("quests")[step].faction, 0), 150)
-		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("beyond_") or step in ["seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"] or step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
+		if step.begins_with("tale_") or step.begins_with("depths_") or step.begins_with("frontier_") or step.begins_with("beyond_") or step in ["seven_rivers", "time_temple", "final_vision", "kings_decision", "last_warden", "revelation", "impermanent_kingdom"] or step.begins_with("arm_") or step.begins_with("r_") or step.begins_with("pale_") or step.begins_with("war_") or step in ["impossible_tower", "forgotten_lab", "river_defense", "seven_bridges", "marches_freed", "black_citadel"] or step in ["black_banner", "captives", "six_faces", "ironvale", "high_priest"]:
 			arm(step)
 		else:
 			call(step)

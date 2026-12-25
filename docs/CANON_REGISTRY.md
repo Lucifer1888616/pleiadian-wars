@@ -63,6 +63,10 @@ and **Min-Hapi's answer in *The Sevenfold Revelation*** (she arose, others are
 behind her, no first can be found, and she is not the maker). Check that answer
 against the framework before treating it as settled.
 
+Added with Acts IV–VI in full (titles from the development brief, particulars
+new): the whispering pines, the Impossible Tower and its notes, the tanks, the
+Archonic army, its standards and Marshal.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

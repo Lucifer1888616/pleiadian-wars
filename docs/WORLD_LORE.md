@@ -28,5 +28,8 @@ Architects understood.
 | The Celestial Frontier | Stone islands above the sky, where one still keeps the books |
 | The Commonwealth Anchorage | Where visitors from the Seven Stars land |
 | The Temple Outside Time | No hours pass here; a king claims to have been first |
+| The Impossible Tower | Taller within than without; where someone worked, and left |
+| The Seven Bridges | North of Aurelheim, where the war is fought over water |
+| The Black Citadel | The last wall of those who call themselves the rightful order |
 
 The Hermitage above Greenriver appears only in *The Prophet's Road*.

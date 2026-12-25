@@ -934,18 +934,18 @@
    ],
    [
     "gate_seal_1",
-    20,
-    4
+    3,
+    36
    ],
    [
     "gate_seal_2",
-    40,
-    4
+    56,
+    36
    ],
    [
     "gate_seal_3",
-    58,
-    36
+    43,
+    52
    ],
    [
     "sky_gate",
@@ -1436,6 +1436,623 @@
     13
    ]
   ]
+ },
+ "tower": {
+  "name": "The Impossible Tower",
+  "size": [
+   40,
+   58
+  ],
+  "spawn": [
+   20,
+   49
+  ],
+  "ground": [
+   "#b8bccc",
+   "#adb1c2",
+   "#c3c7d6"
+  ],
+  "path": "#7a7ea0",
+  "edge": "#4a4c66",
+  "sky": "#161830",
+  "prop": "star_crystal",
+  "prop_color": "#b8a8ff",
+  "seed": 251,
+  "scatter": 12,
+  "water": [],
+  "walls": [],
+  "paths": [
+   [
+    19,
+    37,
+    3,
+    8
+   ],
+   [
+    19,
+    15,
+    3,
+    8
+   ]
+  ],
+  "structures": [
+   [
+    "column",
+    8,
+    24
+   ],
+   [
+    "column",
+    8,
+    35
+   ],
+   [
+    "column",
+    31,
+    24
+   ],
+   [
+    "column",
+    31,
+    35
+   ],
+   [
+    "pipe_stack",
+    12,
+    5
+   ],
+   [
+    "pipe_stack",
+    27,
+    5
+   ]
+  ],
+  "objects": [
+   [
+    "bank",
+    14,
+    48
+   ],
+   [
+    "range",
+    26,
+    48
+   ],
+   [
+    "spring",
+    13,
+    52
+   ],
+   [
+    "lectern_tower_notes",
+    26,
+    52
+   ],
+   [
+    "tank_1",
+    13,
+    8
+   ],
+   [
+    "tank_2",
+    20,
+    5
+   ],
+   [
+    "tank_3",
+    26,
+    9
+   ],
+   [
+    "tower_out",
+    20,
+    53
+   ]
+  ],
+  "npcs": [
+   [
+    "tower_watcher",
+    11,
+    26
+   ],
+   [
+    "tower_watcher",
+    15,
+    31
+   ],
+   [
+    "tower_watcher",
+    26,
+    27
+   ],
+   [
+    "tower_watcher",
+    29,
+    33
+   ],
+   [
+    "tower_watcher",
+    24,
+    24
+   ],
+   [
+    "failed_construct",
+    13,
+    12
+   ],
+   [
+    "failed_construct",
+    18,
+    9
+   ],
+   [
+    "failed_construct",
+    23,
+    12
+   ],
+   [
+    "failed_construct",
+    27,
+    13
+   ],
+   [
+    "failed_construct",
+    16,
+    5
+   ]
+  ],
+  "haven": true,
+  "level": 34,
+  "stars": true,
+  "islands": [
+   [
+    10,
+    44,
+    20,
+    11
+   ],
+   [
+    6,
+    22,
+    28,
+    16
+   ],
+   [
+    10,
+    3,
+    20,
+    13
+   ]
+  ]
+ },
+ "seven_bridges": {
+  "name": "The Seven Bridges",
+  "size": [
+   48,
+   66
+  ],
+  "spawn": [
+   24,
+   60
+  ],
+  "ground": [
+   "#6a8a5a",
+   "#627f52",
+   "#739462"
+  ],
+  "path": "#9a9a94",
+  "edge": "#5a6a50",
+  "sky": "#9ab0c8",
+  "prop": "pine",
+  "prop_color": "#2a5a48",
+  "seed": 257,
+  "scatter": 50,
+  "water": [
+   [
+    1,
+    14,
+    46,
+    4
+   ],
+   [
+    1,
+    26,
+    46,
+    4
+   ],
+   [
+    1,
+    38,
+    46,
+    4
+   ],
+   [
+    1,
+    50,
+    46,
+    4
+   ]
+  ],
+  "walls": [],
+  "paths": [
+   [
+    12,
+    50,
+    3,
+    4
+   ],
+   [
+    34,
+    50,
+    3,
+    4
+   ],
+   [
+    23,
+    38,
+    3,
+    4
+   ],
+   [
+    8,
+    26,
+    3,
+    4
+   ],
+   [
+    37,
+    26,
+    3,
+    4
+   ],
+   [
+    15,
+    14,
+    3,
+    4
+   ],
+   [
+    30,
+    14,
+    3,
+    4
+   ],
+   [
+    12,
+    54,
+    25,
+    2
+   ],
+   [
+    23,
+    54,
+    3,
+    8
+   ]
+  ],
+  "structures": [
+   [
+    "banner_emerald",
+    19,
+    57
+   ],
+   [
+    "banner_emerald",
+    29,
+    57
+   ],
+   [
+    "tent",
+    10,
+    61
+   ],
+   [
+    "tent",
+    38,
+    61
+   ]
+  ],
+  "objects": [
+   [
+    "bank",
+    17,
+    61
+   ],
+   [
+    "range",
+    31,
+    61
+   ],
+   [
+    "spring",
+    29,
+    63
+   ],
+   [
+    "horn_1",
+    6,
+    45
+   ],
+   [
+    "horn_2",
+    40,
+    33
+   ],
+   [
+    "horn_3",
+    23,
+    8
+   ],
+   [
+    "bridges_back",
+    24,
+    64
+   ]
+  ],
+  "npcs": [
+   [
+    "archon_soldier",
+    10,
+    44
+   ],
+   [
+    "archon_soldier",
+    18,
+    46
+   ],
+   [
+    "archon_soldier",
+    32,
+    45
+   ],
+   [
+    "archon_soldier",
+    13,
+    33
+   ],
+   [
+    "archon_soldier",
+    30,
+    32
+   ],
+   [
+    "archon_soldier",
+    20,
+    20
+   ],
+   [
+    "archon_soldier",
+    33,
+    21
+   ],
+   [
+    "archon_archer",
+    39,
+    44
+   ],
+   [
+    "archon_archer",
+    6,
+    33
+   ],
+   [
+    "archon_archer",
+    41,
+    21
+   ],
+   [
+    "archon_archer",
+    10,
+    8
+   ],
+   [
+    "archon_archer",
+    36,
+    7
+   ]
+  ],
+  "haven": true,
+  "level": 40
+ },
+ "citadel": {
+  "name": "The Black Citadel",
+  "size": [
+   48,
+   62
+  ],
+  "spawn": [
+   24,
+   55
+  ],
+  "ground": [
+   "#2e2830",
+   "#27222a",
+   "#363038"
+  ],
+  "path": "#5a3a30",
+  "edge": "#2a2028",
+  "sky": "#140c12",
+  "prop": "black_spire",
+  "prop_color": "#241a20",
+  "seed": 263,
+  "scatter": 26,
+  "water": [],
+  "walls": [
+   [
+    6,
+    46,
+    16,
+    1
+   ],
+   [
+    27,
+    46,
+    15,
+    1
+   ],
+   [
+    6,
+    28,
+    16,
+    1
+   ],
+   [
+    27,
+    28,
+    15,
+    1
+   ],
+   [
+    6,
+    14,
+    16,
+    1
+   ],
+   [
+    27,
+    14,
+    15,
+    1
+   ],
+   [
+    6,
+    2,
+    1,
+    45
+   ],
+   [
+    41,
+    2,
+    1,
+    45
+   ]
+  ],
+  "paths": [
+   [
+    23,
+    6,
+    3,
+    52
+   ]
+  ],
+  "structures": [
+   [
+    "banner_black",
+    20,
+    48
+   ],
+   [
+    "banner_black",
+    28,
+    48
+   ],
+   [
+    "banner_black",
+    20,
+    16
+   ],
+   [
+    "banner_black",
+    28,
+    16
+   ],
+   [
+    "tower",
+    8,
+    48
+   ],
+   [
+    "tower",
+    38,
+    48
+   ],
+   [
+    "throne",
+    24,
+    3
+   ]
+  ],
+  "objects": [
+   [
+    "bank",
+    18,
+    55
+   ],
+   [
+    "range",
+    30,
+    55
+   ],
+   [
+    "spring",
+    18,
+    58
+   ],
+   [
+    "citadel_out",
+    24,
+    59
+   ]
+  ],
+  "npcs": [
+   [
+    "archon_soldier",
+    12,
+    40
+   ],
+   [
+    "archon_soldier",
+    19,
+    34
+   ],
+   [
+    "archon_soldier",
+    30,
+    38
+   ],
+   [
+    "archon_soldier",
+    35,
+    32
+   ],
+   [
+    "archon_soldier",
+    14,
+    22
+   ],
+   [
+    "archon_soldier",
+    33,
+    20
+   ],
+   [
+    "archon_archer",
+    10,
+    32
+   ],
+   [
+    "archon_archer",
+    37,
+    42
+   ],
+   [
+    "archon_archer",
+    19,
+    18
+   ],
+   [
+    "archon_archer",
+    30,
+    24
+   ],
+   [
+    "archon_marshal",
+    24,
+    6
+   ]
+  ],
+  "haven": true,
+  "level": 44
  },
  "world": {
   "name": "Amenthara",
@@ -2734,6 +3351,11 @@
     154
    ],
    [
+    "impossible_tower",
+    194,
+    196
+   ],
+   [
     "house",
     111,
     135
@@ -3006,6 +3628,16 @@
     60
    ],
    [
+    "bridges_road",
+    70,
+    37
+   ],
+   [
+    "muster_2",
+    64,
+    38
+   ],
+   [
     "cairn_1",
     46,
     16
@@ -3174,6 +3806,26 @@
     "river_5",
     118,
     60
+   ],
+   [
+    "citadel_gate",
+    142,
+    12
+   ],
+   [
+    "archon_standard_1",
+    123,
+    31
+   ],
+   [
+    "archon_standard_2",
+    141,
+    53
+   ],
+   [
+    "archon_standard_3",
+    154,
+    16
    ],
    [
     "standard_1",
@@ -3546,6 +4198,11 @@
     98
    ],
    [
+    "muster_3",
+    126,
+    108
+   ],
+   [
     "wagon_1",
     152,
     90
@@ -3701,6 +4358,11 @@
     185
    ],
    [
+    "muster_1",
+    86,
+    166
+   ],
+   [
     "gauge_1",
     46,
     181
@@ -3769,6 +4431,26 @@
     "river_7",
     154,
     194
+   ],
+   [
+    "white_pine_1",
+    150,
+    166
+   ],
+   [
+    "white_pine_2",
+    158,
+    187
+   ],
+   [
+    "white_pine_3",
+    176,
+    199
+   ],
+   [
+    "tower_door",
+    194,
+    199
    ],
    [
     "relay_1",
@@ -4533,6 +5215,21 @@
     60
    ],
    [
+    "archon_soldier",
+    124,
+    28
+   ],
+   [
+    "archon_soldier",
+    138,
+    49
+   ],
+   [
+    "archon_soldier",
+    153,
+    24
+   ],
+   [
     "moshe_reed",
     72,
     95
@@ -4688,6 +5385,36 @@
     172
    ],
    [
+    "archon_soldier",
+    46,
+    188
+   ],
+   [
+    "archon_soldier",
+    54,
+    190
+   ],
+   [
+    "archon_soldier",
+    62,
+    188
+   ],
+   [
+    "archon_soldier",
+    70,
+    190
+   ],
+   [
+    "archon_soldier",
+    78,
+    188
+   ],
+   [
+    "archon_soldier",
+    86,
+    190
+   ],
+   [
     "student_sean",
     62,
     158
@@ -4791,6 +5518,36 @@
     "unit_seven",
     174,
     156
+   ],
+   [
+    "pale_wolf",
+    152,
+    169
+   ],
+   [
+    "pale_wolf",
+    156,
+    175
+   ],
+   [
+    "pale_wolf",
+    149,
+    186
+   ],
+   [
+    "pale_wolf",
+    166,
+    188
+   ],
+   [
+    "pale_wolf",
+    170,
+    197
+   ],
+   [
+    "pale_wolf",
+    182,
+    198
    ],
    [
     "cow",

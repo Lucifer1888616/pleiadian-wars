@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.16: Acts IV to VI in full
+
+- Each now has the six quests the brief listed, under its titles. New: the Pale
+  Forest, the Impossible Tower and the Forgotten Laboratory, and all of Act V,
+  the War of the Two Crowns. The story runs 57 quests.
+- The Impossible Tower, the Seven Bridges and the Black Citadel; white wolves,
+  watchers, unfinished constructs, Archonic soldiers and their Marshal.
+- The gateway seals moved away from where the Administrator returns. Later
+  bosses re-measured. Protocol 19.
+
 ## 0.15: Acts VII and VIII
 
 - Thirteen quests under the titles in the development brief: the Celestial

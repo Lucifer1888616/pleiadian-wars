@@ -580,7 +580,7 @@
   "name": "The Obsidian High Priest",
   "look": "cultist",
   "level": 42,
-  "hp": 132,
+  "hp": 120,
   "attack": 32,
   "defence": 24,
   "max_hit": 6,
@@ -791,9 +791,9 @@
   "look": "sentinel",
   "level": 46,
   "hp": 190,
-  "attack": 38,
+  "attack": 36,
   "defence": 25,
-  "max_hit": 9,
+  "max_hit": 8,
   "style": "melee",
   "drops": [
    {
@@ -836,7 +836,7 @@
   "slam": {
    "every": 11,
    "delay": 3,
-   "damage": 13
+   "damage": 11
   },
   "wards": {
    "every": 16,
@@ -996,9 +996,9 @@
   "look": "automaton",
   "level": 56,
   "hp": 200,
-  "attack": 43,
+  "attack": 44,
   "defence": 30,
-  "max_hit": 9,
+  "max_hit": 12,
   "style": "melee",
   "drops": [
    {
@@ -1035,7 +1035,7 @@
   "slam": {
    "every": 10,
    "delay": 3,
-   "damage": 13
+   "damage": 14
   },
   "wards": {
    "every": 15,
@@ -1143,9 +1143,9 @@
   "look": "administrator",
   "level": 66,
   "hp": 190,
-  "attack": 46,
+  "attack": 45,
   "defence": 32,
-  "max_hit": 9,
+  "max_hit": 10,
   "style": "sorcery",
   "drops": [
    {
@@ -1244,9 +1244,9 @@
   "look": "husk",
   "level": 72,
   "hp": 200,
-  "attack": 48,
+  "attack": 50,
   "defence": 32,
-  "max_hit": 10,
+  "max_hit": 12,
   "style": "sorcery",
   "drops": [
    {
@@ -1338,10 +1338,10 @@
   "name": "The Archonic King",
   "look": "knight",
   "level": 80,
-  "hp": 230,
-  "attack": 50,
+  "hp": 250,
+  "attack": 53,
   "defence": 34,
-  "max_hit": 12,
+  "max_hit": 13,
   "style": "melee",
   "drops": [
    {
@@ -1379,7 +1379,7 @@
   "slam": {
    "every": 10,
    "delay": 3,
-   "damage": 13
+   "damage": 14
   },
   "wards": {
    "every": 14,
@@ -1394,6 +1394,278 @@
    "legs": "obsidian_legion_legs",
    "weapon": "obsidian_dominion",
    "cape": "mantle_of_sovereignty"
+  }
+ },
+ "pale_wolf": {
+  "name": "White wolf",
+  "look": "wolf",
+  "level": 30,
+  "hp": 44,
+  "attack": 26,
+  "defence": 18,
+  "max_hit": 5,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "hide",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "bone",
+    "chance": 0.6,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "raw_venison",
+    "chance": 0.4,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 25,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#dfe4ea"
+  },
+  "weak": "stab"
+ },
+ "tower_watcher": {
+  "name": "Tower watcher",
+  "look": "drone",
+  "level": 34,
+  "hp": 50,
+  "attack": 28,
+  "defence": 22,
+  "max_hit": 6,
+  "style": "archery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 40,
+    "max": 110
+   },
+   {
+    "item": "arrows",
+    "chance": 0.6,
+    "min": 10,
+    "max": 30
+   },
+   {
+    "item": "resonance_crystal",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 40,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#b8b0d8",
+   "cloth": "#4a4c66"
+  },
+  "weak": "crush"
+ },
+ "failed_construct": {
+  "name": "Unfinished construct",
+  "look": "sentinel",
+  "level": 36,
+  "hp": 56,
+  "attack": 29,
+  "defence": 24,
+  "max_hit": 6,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 50,
+    "max": 120
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.4,
+    "min": 6,
+    "max": 18
+   }
+  ],
+  "aggro": 3,
+  "respawn": 45,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#a898b0",
+   "cloth": "#4ab8a8"
+  },
+  "weak": "crush"
+ },
+ "archon_soldier": {
+  "name": "Archonic soldier",
+  "look": "knight",
+  "level": 42,
+  "hp": 62,
+  "attack": 36,
+  "defence": 28,
+  "max_hit": 8,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 60,
+    "max": 160
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.35,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "silversteel_bar",
+    "chance": 0.1,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 40,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c8a888",
+   "cloth": "#3a1418"
+  },
+  "wears": {
+   "head": "obsidian_legion_head",
+   "body": "obsidian_legion_body",
+   "weapon": "steel_longsword",
+   "shield": "steel_shield"
+  },
+  "weak": "crush"
+ },
+ "archon_archer": {
+  "name": "Archonic bowman",
+  "look": "human",
+  "level": 42,
+  "hp": 54,
+  "attack": 36,
+  "defence": 22,
+  "max_hit": 8,
+  "style": "archery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 60,
+    "max": 160
+   },
+   {
+    "item": "arrows",
+    "chance": 0.8,
+    "min": 20,
+    "max": 40
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 0.25,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 40,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#c8a888",
+   "cloth": "#3a1418"
+  },
+  "wears": {
+   "body": "obsidian_legion_body",
+   "weapon": "ash_shortbow"
+  },
+  "weak": "slash"
+ },
+ "archon_marshal": {
+  "name": "Marshal of the Black Citadel",
+  "look": "knight",
+  "level": 54,
+  "hp": 185,
+  "attack": 45,
+  "defence": 30,
+  "max_hit": 12,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 1500,
+    "max": 2500
+   },
+   {
+    "item": "cooked_sturgeon",
+    "chance": 1,
+    "min": 3,
+    "max": 5
+   },
+   {
+    "item": "silversteel_bar",
+    "chance": 1,
+    "min": 2,
+    "max": 4
+   }
+  ],
+  "aggro": 4,
+  "respawn": 180,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c8a888",
+   "cloth": "#3a1418"
+  },
+  "scale": 1.6,
+  "boss": true,
+  "weak": "crush",
+  "crown": "#e8b020",
+  "slam": {
+   "every": 11,
+   "delay": 3,
+   "damage": 15
+  },
+  "wards": {
+   "every": 16,
+   "styles": [
+    "archery",
+    "sorcery",
+    "melee"
+   ]
+  },
+  "wears": {
+   "head": "obsidian_legion_head",
+   "body": "obsidian_legion_body",
+   "legs": "obsidian_legion_legs",
+   "weapon": "obsidian_dominion",
+   "cape": "sapphire_cape"
   }
  },
  "cow": {

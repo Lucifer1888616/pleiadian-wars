@@ -616,6 +616,14 @@
   "kind": "station",
   "book": "last_vision"
  },
+ "lectern_tower_notes": {
+  "name": "Notes from the Impossible Tower",
+  "model": "lectern",
+  "color": "#e8d8b0",
+  "action": "Read",
+  "kind": "station",
+  "book": "tower_notes"
+ },
  "lectern_cube_ledger": {
   "name": "Ledger of Extraction",
   "model": "lectern",
@@ -1074,6 +1082,225 @@
   "kind": "station",
   "task": true,
   "done": "The water is cold, and going somewhere."
+ },
+ "white_pine_1": {
+  "name": "Whispering white pine",
+  "model": "oak",
+  "color": "#dfe8ee",
+  "action": "Listen at",
+  "kind": "station",
+  "task": true,
+  "done": "The needles move with no wind. It sounds like counting."
+ },
+ "tank_1": {
+  "name": "Sealed glass tank",
+  "model": "cage",
+  "color": "#4ab8a8",
+  "action": "Open",
+  "kind": "station",
+  "task": true,
+  "done": "Old water runs out across the floor. What was in it is long past waking."
+ },
+ "muster_1": {
+  "name": "Muster drum",
+  "model": "bench",
+  "color": "#2f9a6a",
+  "action": "Beat",
+  "kind": "station",
+  "task": true,
+  "done": "The sound goes out over the fields, and after a while another answers."
+ },
+ "horn_1": {
+  "name": "Bridge horn",
+  "model": "bench",
+  "color": "#3f7fe8",
+  "action": "Sound",
+  "kind": "station",
+  "task": true,
+  "done": "The note runs along the water to the next bridge."
+ },
+ "archon_standard_1": {
+  "name": "Archonic standard",
+  "model": "face",
+  "color": "#e8b020",
+  "action": "Pull down",
+  "kind": "station",
+  "task": true,
+  "done": "The gold eagle topples into the ash."
+ },
+ "white_pine_2": {
+  "name": "Whispering white pine",
+  "model": "oak",
+  "color": "#dfe8ee",
+  "action": "Listen at",
+  "kind": "station",
+  "task": true,
+  "done": "The needles move with no wind. It sounds like counting."
+ },
+ "tank_2": {
+  "name": "Sealed glass tank",
+  "model": "cage",
+  "color": "#4ab8a8",
+  "action": "Open",
+  "kind": "station",
+  "task": true,
+  "done": "Old water runs out across the floor. What was in it is long past waking."
+ },
+ "muster_2": {
+  "name": "Muster drum",
+  "model": "bench",
+  "color": "#2f9a6a",
+  "action": "Beat",
+  "kind": "station",
+  "task": true,
+  "done": "The sound goes out over the fields, and after a while another answers."
+ },
+ "horn_2": {
+  "name": "Bridge horn",
+  "model": "bench",
+  "color": "#3f7fe8",
+  "action": "Sound",
+  "kind": "station",
+  "task": true,
+  "done": "The note runs along the water to the next bridge."
+ },
+ "archon_standard_2": {
+  "name": "Archonic standard",
+  "model": "face",
+  "color": "#e8b020",
+  "action": "Pull down",
+  "kind": "station",
+  "task": true,
+  "done": "The gold eagle topples into the ash."
+ },
+ "white_pine_3": {
+  "name": "Whispering white pine",
+  "model": "oak",
+  "color": "#dfe8ee",
+  "action": "Listen at",
+  "kind": "station",
+  "task": true,
+  "done": "The needles move with no wind. It sounds like counting."
+ },
+ "tank_3": {
+  "name": "Sealed glass tank",
+  "model": "cage",
+  "color": "#4ab8a8",
+  "action": "Open",
+  "kind": "station",
+  "task": true,
+  "done": "Old water runs out across the floor. What was in it is long past waking."
+ },
+ "muster_3": {
+  "name": "Muster drum",
+  "model": "bench",
+  "color": "#2f9a6a",
+  "action": "Beat",
+  "kind": "station",
+  "task": true,
+  "done": "The sound goes out over the fields, and after a while another answers."
+ },
+ "horn_3": {
+  "name": "Bridge horn",
+  "model": "bench",
+  "color": "#3f7fe8",
+  "action": "Sound",
+  "kind": "station",
+  "task": true,
+  "done": "The note runs along the water to the next bridge."
+ },
+ "archon_standard_3": {
+  "name": "Archonic standard",
+  "model": "face",
+  "color": "#e8b020",
+  "action": "Pull down",
+  "kind": "station",
+  "task": true,
+  "done": "The gold eagle topples into the ash."
+ },
+ "tower_door": {
+  "name": "Door of the Impossible Tower",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "tower",
+  "arrive": [
+   20,
+   51
+  ],
+  "require": {
+   "quest": "pale_forest"
+  }
+ },
+ "tower_out": {
+  "name": "Down to the snow",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   194,
+   200
+  ],
+  "require": {}
+ },
+ "bridges_road": {
+  "name": "Road to the Seven Bridges",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "seven_bridges",
+  "arrive": [
+   24,
+   62
+  ],
+  "require": {
+   "quest": "river_defense"
+  }
+ },
+ "bridges_back": {
+  "name": "Road to Aurelheim",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   70,
+   39
+  ],
+  "require": {}
+ },
+ "citadel_gate": {
+  "name": "Gate of the Black Citadel",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "citadel",
+  "arrive": [
+   24,
+   57
+  ],
+  "require": {
+   "quest": "marches_freed"
+  }
+ },
+ "citadel_out": {
+  "name": "Back to the Marches",
+  "model": "waypost",
+  "color": "#d8b13c",
+  "action": "Travel to",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   142,
+   14
+  ],
+  "require": {}
  },
  "seer_stone": {
   "name": "Standing stone",

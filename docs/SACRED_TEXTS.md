@@ -243,6 +243,16 @@ There was none. It did not make her less. Her hands were warm.
   
 Then someone in a crown said: I am the one before all of them. And the water went round him, and did not stop to ask.
 
+## Notes from the Impossible Tower
+
+*Left on a desk, in a small and patient hand*
+
+The tower is taller within than without because it was not built upward. It was folded. I have stopped explaining this to the new assistants.
+
+Batch nine will not wake. Batch ten wakes and weeps. I was asked whether the weeping affects yield. I wrote that it does not. I did not ask whether it matters.  
+  
+I am leaving. If they call me a defector I will not correct them.
+
 ## Ledger of Extraction
 
 *Found in the Black Temple. Read it as a warning*

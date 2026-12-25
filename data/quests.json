@@ -1309,11 +1309,179 @@
   },
   "campaign": "main"
  },
- "pale_road": {
-  "name": "The Road Into White",
+ "pale_forest": {
+  "name": "The Pale Forest",
   "giver": "moshe_reed",
   "requires": "high_priest",
-  "offer": "The splinter is dealt with, and still I dream of snow. South-east, past Greenriver, someone is waiting who says they helped to build the sky. I would not go alone on my account. Go on yours.",
+  "offer": "I have been seeing white trees. They are not dream trees: they are south-east, past Greenriver, and they make a noise. Listen to them and tell me it is only wind.",
+  "accept": "I'll listen.",
+  "stages": [
+   {
+    "journal": "Listen at the three whispering pines in the Pale Wilderness.",
+    "visit": [
+     "white_pine_1",
+     "white_pine_2",
+     "white_pine_3"
+    ],
+    "to": "moshe_reed",
+    "working": "West, south-west and south, in the snow.",
+    "done": "Counting. Trees do not count. Something under them does.",
+    "reply": "Under them?"
+   },
+   {
+    "journal": "Drive off 5 white wolves.",
+    "kill": {
+     "npc": "pale_wolf",
+     "count": 5
+    },
+    "to": "moshe_reed",
+    "working": "Among the trees.",
+    "done": "You saw it from the ridge as well: a tower that leans against nothing. I was hoping you had not.",
+    "reply": "I saw it."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 3000,
+    "vitality": 3000,
+    "contemplation": 1500
+   },
+   "items": {
+    "cooked_sturgeon": 4
+   },
+   "rep": {
+    "covenant": 40
+   }
+  },
+  "campaign": "main"
+ },
+ "impossible_tower": {
+  "name": "The Impossible Tower",
+  "giver": "moshe_reed",
+  "requires": "pale_forest",
+  "offer": "It is small outside. Two who went in say it is not small inside. Someone worked there, and people who work leave notes.",
+  "accept": "I'll go in.",
+  "stages": [
+   {
+    "journal": "Enter the tower in the Pale Wilderness and read the notes by the door.",
+    "read": [
+     "tower_notes"
+    ],
+    "to": "moshe_reed",
+    "working": "The door is at the tower's foot. A lectern just inside.",
+    "done": "Batch nine. Batch ten. I have called this world a great many things. I never called it a batch.",
+    "reply": "Nor did we."
+   },
+   {
+    "journal": "Break 5 watchers on the tower's middle floor.",
+    "kill": {
+     "npc": "tower_watcher",
+     "count": 5
+    },
+    "to": "moshe_reed",
+    "working": "North across the first bridge.",
+    "done": "The stair to the top is clear. I would rather you did not stop now.",
+    "reply": "I won't."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "sorcery": 4000,
+    "dimensional_studies": 3000,
+    "attack": 3000
+   },
+   "items": {
+    "copper_coin": 1500
+   },
+   "rep": {
+    "covenant": 40
+   }
+  },
+  "campaign": "main"
+ },
+ "forgotten_lab": {
+  "name": "The Forgotten Laboratory",
+  "giver": "moshe_reed",
+  "requires": "impossible_tower",
+  "offer": "At the top are the tanks. I have seen them. I do not know what is in them, and I find I cannot make myself look. Forgive me that, and look.",
+  "accept": "I'll look.",
+  "stages": [
+   {
+    "journal": "Open the three sealed tanks at the top of the tower.",
+    "visit": [
+     "tank_1",
+     "tank_2",
+     "tank_3"
+    ],
+    "to": "moshe_reed",
+    "working": "Across the second bridge.",
+    "done": "Empty of anyone living. And yet you closed their eyes, did you not?",
+    "reply": "I did what I could."
+   },
+   {
+    "journal": "Break 4 unfinished constructs that guard the floor.",
+    "kill": {
+     "npc": "failed_construct",
+     "count": 4
+    },
+    "to": "moshe_reed",
+    "working": "Among the tanks.",
+    "done": "Unfinished things, made to keep other unfinished things. What shall be done with this room?",
+    "reply": "Let me think."
+   },
+   {
+    "journal": "Say what should become of the laboratory.",
+    "to": "moshe_reed",
+    "done": "Well?",
+    "working": "Well?",
+    "choices": [
+     {
+      "reply": "Seal it, and remember it.",
+      "value": "seal",
+      "answer": "A grave, then. We will say so over the door.",
+      "rep": {
+       "covenant": 60
+      }
+     },
+     {
+      "reply": "Show it to whoever asks.",
+      "value": "show",
+      "answer": "Some will wish they had not asked. They will have asked.",
+      "rep": {
+       "sapphire_crown": 60
+      }
+     },
+     {
+      "reply": "Break it down entirely.",
+      "value": "break",
+      "answer": "I understand. I would only say: keep the notes.",
+      "rep": {
+       "nameless_wanderers": 60
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "strength": 4000,
+    "defense": 3000,
+    "discernment": 3000
+   },
+   "items": {
+    "cooked_sturgeon": 4
+   },
+   "rep": {
+    "covenant": 60
+   }
+  },
+  "campaign": "main"
+ },
+ "pale_road": {
+  "name": "The Mantid Defector",
+  "giver": "moshe_reed",
+  "requires": "forgotten_lab",
+  "offer": "The one who wrote those notes is alive. I have seen them in the snow, by a fire, waiting to be found or not. I would not go alone on my account. Go on yours.",
   "accept": "I'll go and look.",
   "stages": [
    {
@@ -1352,7 +1520,7 @@
   "campaign": "main"
  },
  "pale_memory": {
-  "name": "What the Machines Remember",
+  "name": "The Machinery Beneath Creation",
   "giver": "tzira",
   "requires": "pale_road",
   "offer": "Three stones hold what this place was told to remember. Listen to each. Then break the sentinels that still enforce it.",
@@ -1399,7 +1567,7 @@
   "campaign": "main"
  },
  "pale_warden": {
-  "name": "The Warden of the Last Gate",
+  "name": "The World Beyond the Sky",
   "giver": "tzira",
   "requires": "pale_memory",
   "offer": "At the head of the eastern road stands a gate, and a warden that has never been told to stop. It wards against one manner of fighting, then another. When the ground lights, leave it.",
@@ -1890,10 +2058,329 @@
   "optional": true,
   "faction": "nameless_wanderers"
  },
- "depths_descent": {
-  "name": "Below the Snow",
-  "giver": "unit_seven",
+ "war_gathering": {
+  "name": "The Gathering of the Emerald Knights",
+  "giver": "sir_jacob",
   "requires": "pale_warden",
+  "offer": "Something that calls itself the rightful order is marching under gold eagles. The old administrators, or those who serve them. I am calling the knights. Help me make sure they hear.",
+  "accept": "I'll call them.",
+  "stages": [
+   {
+    "journal": "Beat the muster drums in Greenriver, Aurelheim and Nefershal.",
+    "visit": [
+     "muster_1",
+     "muster_2",
+     "muster_3"
+    ],
+    "to": "captain_aldric",
+    "working": "Three drums, three lands.",
+    "done": "They are coming. Some of them are even dressed.",
+    "reply": "And provisions?"
+   },
+   {
+    "journal": "Bring Dame Ysara 6 cooked trout for the column.",
+    "bring": {
+     "cooked_trout": 6
+    },
+    "to": "dame_ysara",
+    "working": "Any river and any range.",
+    "done": "Knights march on their stomachs and complain with their mouths. Good.",
+    "reply": "Here they are."
+   },
+   {
+    "journal": "Tell Sir Jacob the knights are gathered.",
+    "to": "sir_jacob",
+    "done": "Then we have half an army. Sean has the other half, and says it is the better one.",
+    "reply": "I'll see him.",
+    "working": "Then we have half an army. Sean has the other half, and says it is the better one.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 3000,
+    "strength": 3000,
+    "defense": 3000
+   },
+   "items": {
+    "copper_coin": 2000
+   },
+   "rep": {
+    "emerald_crown": 80,
+    "emerald_knights": 60
+   }
+  },
+  "campaign": "main"
+ },
+ "war_legions": {
+  "name": "The Sapphire Legions",
+  "giver": "master_sean",
+  "requires": "war_gathering",
+  "offer": "My legions are clerks, bargemen and one retired astronomer. They will fight if they are not asked to die for nothing. Help me see that they are not.",
+  "accept": "What do they need?",
+  "stages": [
+   {
+    "journal": "Bring Warden Hapu 3 healing draughts.",
+    "bring": {
+     "healing_draught": 3
+    },
+    "to": "warden_hapu",
+    "working": "Rivermint and a cauldron.",
+    "done": "That is the surgeon's chest filled.",
+    "reply": "What next?"
+   },
+   {
+    "journal": "Ask Scholar Nefret what is known of the enemy.",
+    "to": "scholar_nefret",
+    "done": "They fought this way once before. They hold the bridges and wait for you to tire. So do not come at them tired.",
+    "reply": "I'll tell the king.",
+    "working": "They fought this way once before. They hold the bridges and wait for you to tire. So do not come at them tired.",
+    "give": {}
+   },
+   {
+    "journal": "Report to Master Sean.",
+    "to": "master_sean",
+    "done": "Bridges. Then we take bridges, and we eat first.",
+    "reply": "Agreed.",
+    "working": "Bridges. Then we take bridges, and we eat first.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 2000,
+    "herbalism": 2000,
+    "vitality": 3000
+   },
+   "items": {
+    "cooked_sturgeon": 6
+   },
+   "rep": {
+    "sapphire_crown": 80,
+    "sapphire_guardians": 60
+   }
+  },
+  "campaign": "main"
+ },
+ "river_defense": {
+  "name": "Defense of the Sacred River",
+  "giver": "warden_hapu",
+  "requires": "war_legions",
+  "offer": "They are across the southern water in Nefershal. If they foul the river the granaries go and then the city. Put them back.",
+  "accept": "I'll hold the river.",
+  "stages": [
+   {
+    "journal": "Turn back 6 Archonic soldiers along the southern river.",
+    "kill": {
+     "npc": "archon_soldier",
+     "count": 6
+    },
+    "to": "warden_hapu",
+    "working": "South bank. Crush them; the plate is thick.",
+    "done": "The water runs clean. For today, which is how water runs.",
+    "reply": "For today."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 6000,
+    "strength": 4000
+   },
+   "items": {
+    "silversteel_shield": 1
+   },
+   "rep": {
+    "sapphire_crown": 80
+   }
+  },
+  "campaign": "main"
+ },
+ "seven_bridges": {
+  "name": "The Battle of the Seven Bridges",
+  "giver": "sir_jacob",
+  "requires": "river_defense",
+  "offer": "Seven bridges, north of Aurelheim. They hold them all. Sound the horns as you take them so both crowns know where to march.",
+  "accept": "I'll take them.",
+  "stages": [
+   {
+    "journal": "Sound the three bridge horns, further and further north.",
+    "visit": [
+     "horn_1",
+     "horn_2",
+     "horn_3"
+    ],
+    "to": "sir_jacob",
+    "working": "Past the first water, past the third, and at the far end.",
+    "done": "I heard all three from my hall. So did Sean, who claims to have heard them first.",
+    "reply": "And the bowmen?"
+   },
+   {
+    "journal": "Silence 5 Archonic bowmen on the bridges.",
+    "kill": {
+     "npc": "archon_archer",
+     "count": 5
+    },
+    "to": "sir_jacob",
+    "working": "A cutting edge, and close on them.",
+    "done": "The bridges are ours. We have lost good people on them. Say their names with me later.",
+    "reply": "I will."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 6000,
+    "defense": 4000,
+    "vitality": 4000
+   },
+   "items": {
+    "copper_coin": 3000
+   },
+   "rep": {
+    "emerald_crown": 100
+   }
+  },
+  "campaign": "main"
+ },
+ "marches_freed": {
+  "name": "The Liberation of the Marches",
+  "giver": "captain_rhaz",
+  "requires": "seven_bridges",
+  "offer": "They have planted their eagles where the legion's stones stood. My people thought they were done with standards. Show them they can be done twice.",
+  "accept": "I'll pull them down.",
+  "stages": [
+   {
+    "journal": "Pull down the three Archonic standards in the Marches.",
+    "visit": [
+     "archon_standard_1",
+     "archon_standard_2",
+     "archon_standard_3"
+    ],
+    "to": "captain_rhaz",
+    "working": "West, south and north-east.",
+    "done": "Down. We have taken some of theirs alive. My fighters are looking at me.",
+    "reply": "And?"
+   },
+   {
+    "journal": "Say what should be done with the prisoners.",
+    "to": "captain_rhaz",
+    "done": "What do we do with them?",
+    "working": "What do we do with them?",
+    "choices": [
+     {
+      "reply": "Disarm them and send them home.",
+      "value": "home",
+      "answer": "Some will come back with new spears. Some will not come back. We will take that bargain.",
+      "rep": {
+       "nameless_wanderers": 60
+      }
+     },
+     {
+      "reply": "Hold them until the war ends.",
+      "value": "hold",
+      "answer": "And feed them. From our own pot. That will teach us both something.",
+      "rep": {
+       "emerald_crown": 40,
+       "sapphire_crown": 40
+      }
+     },
+     {
+      "reply": "Ask who of them wants to stay.",
+      "value": "stay",
+      "answer": "That is what was done for me. Ha. Very well.",
+      "rep": {
+       "open_current": 80
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "strength": 6000,
+    "discernment": 4000
+   },
+   "items": {
+    "silversteel_longsword": 1
+   },
+   "rep": {
+    "open_current": 100
+   }
+  },
+  "campaign": "main"
+ },
+ "black_citadel": {
+  "name": "The Siege of the Black Citadel",
+  "giver": "sir_jacob",
+  "requires": "marches_freed",
+  "offer": "Their marshal sits in the old citadel at the north of the Marches. Two crowns and the Current will hold the walls. Someone has to go in.",
+  "accept": "I'll go in.",
+  "stages": [
+   {
+    "journal": "Defeat the Marshal of the Black Citadel.",
+    "kill": {
+     "npc": "archon_marshal",
+     "count": 1
+    },
+    "to": "sir_jacob",
+    "working": "Through the gate at the north of the Marches. Watch the floor.",
+    "done": "He is taken. It is over, this time. And the citadel? Say what you would do with it.",
+    "reply": "Let me look at it."
+   },
+   {
+    "journal": "Say what becomes of the Black Citadel.",
+    "to": "sir_jacob",
+    "done": "Stone does not care who holds it. We must.",
+    "working": "Stone does not care who holds it. We must.",
+    "choices": [
+     {
+      "reply": "Pull it down.",
+      "value": "raze",
+      "answer": "Then it cannot be used against anyone, including by us.",
+      "rep": {
+       "covenant": 80
+      }
+     },
+     {
+      "reply": "Both crowns garrison it together.",
+      "value": "garrison",
+      "answer": "Sean will want the better tower. He may have it.",
+      "rep": {
+       "emerald_crown": 60,
+       "sapphire_crown": 60
+      }
+     },
+     {
+      "reply": "Give it to those the war uprooted.",
+      "value": "give",
+      "answer": "A fortress with washing lines. I like that more than I can say in front of my knights.",
+      "rep": {
+       "nameless_wanderers": 80
+      }
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 8000,
+    "defense": 8000,
+    "vitality": 6000
+   },
+   "items": {
+    "radiant_path_body": 1,
+    "copper_coin": 4000
+   },
+   "rep": {
+    "emerald_crown": 100,
+    "sapphire_crown": 100
+   }
+  },
+  "campaign": "main"
+ },
+ "depths_descent": {
+  "name": "The Clockwork Catacombs",
+  "giver": "unit_seven",
+  "requires": "black_citadel",
   "offer": "DIRECTIVE: report faults. The floor is humming. It has not hummed since the other wardens left. With the gate's keeper stopped, the shaft will open. Go down.",
   "accept": "I'll go down.",
   "stages": [
@@ -1933,7 +2420,7 @@
   "campaign": "main"
  },
  "depths_hours": {
-  "name": "The Tally of Hours",
+  "name": "The Warden's Testament",
   "giver": "tally",
   "requires": "depths_descent",
   "offer": "Before you break anything further, read what I have counted. Then wind the three governors. They were how the wheel knew to slow.",
@@ -1990,7 +2477,7 @@
   "campaign": "main"
  },
  "depths_regulator": {
-  "name": "The Regulator",
+  "name": "The Liberation Protocol",
   "giver": "tally",
   "requires": "depths_hours",
   "offer": "It is at the head of the deep hall and it will not be argued with. It was given one instruction. It wards against one way of fighting, then another. Watch the floor.",
@@ -2070,7 +2557,7 @@
   "campaign": "main"
  },
  "frontier_stair": {
-  "name": "The Sky Behind the Sky",
+  "name": "The Artificial Heaven",
   "giver": "tally",
   "requires": "depths_regulator",
   "offer": "The wheel drove the lamps overhead. I have counted them and never seen one near. There is a stair. Someone up there still answers my signal, once in a great while.",
@@ -2112,7 +2599,7 @@
   "campaign": "main"
  },
  "frontier_names": {
-  "name": "What the Stars Were Told",
+  "name": "The Prison of Memory",
   "giver": "sela",
   "requires": "frontier_stair",
   "offer": "Read what the keeper of the books wrote. Then kindle the three beacons, so there is light here that nobody is counting.",
@@ -2169,7 +2656,7 @@
   "campaign": "main"
  },
  "frontier_throne": {
-  "name": "The Last Administrator",
+  "name": "The Chamber of False Eternity",
   "giver": "sela",
   "requires": "frontier_names",
   "offer": "One still keeps the books for a harvest that ended. It will not stop because we are right. It changes its defence as you change your attack. Carry everything you have.",
@@ -2247,14 +2734,14 @@
   "accept": "I'll turn them.",
   "stages": [
    {
-    "journal": "Turn the three gateway seals: two on the northern island, one on the eastern.",
+    "journal": "Turn the three gateway seals: on the western, eastern and middle islands.",
     "visit": [
      "gate_seal_1",
      "gate_seal_2",
      "gate_seal_3"
     ],
     "to": "sela",
-    "working": "North-west, north-east, and east.",
+    "working": "The far west, the far east, and the middle island's corner.",
     "done": "It is open. I can hear other people. I had forgotten how loud people are.",
     "reply": "I'll go through."
    }

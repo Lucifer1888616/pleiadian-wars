@@ -2125,6 +2125,24 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 					last = next
 			b.tex = "metal"
 			b.emblem(at + Vector3(0, 4.3, 0), 0.32, Color("#f2e4a8"))
+		"impossible_tower":
+			# floors that do not sit on one another, and a light inside
+			var pale := Color("#c8c4dc")
+			var lift := 0.0
+			for i in 6:
+				var r := 1.35 - i * 0.14
+				var off := Vector3(sin(i * 2.1) * 0.22, lift, cos(i * 1.7) * 0.18)
+				b.tex = "brick"
+				b.frustum(at + off, r * 0.92, r, 0.66, 8, pale.darkened(0.06 * (i % 3)), i * 0.4)
+				b.tex = "metal"
+				b.frustum(at + off + Vector3(0, 0.66, 0), r + 0.06, r + 0.06, 0.06, 8, Color("#8a7ad8"), i * 0.4)
+				for k in 4:
+					var a := TAU * k / 4.0 + i * 0.6
+					b.box(at + off + Vector3(sin(a) * r * 0.94, 0.33, cos(a) * r * 0.94), Vector3(0.12, 0.26, 0.12), Color("#d8c8ff"))
+				lift += 0.92 + i * 0.05
+			b.blob(at + Vector3(0, lift + 0.5, 0), Vector3(0.3, 0.45, 0.3), Color("#e8dcff"), 10, 0.0)
+			b.tex = "plank"
+			b.box(at + Vector3(0, 0.45, 1.3), Vector3(0.6, 0.9, 0.12), Color("#3a2a4a"))
 		"great_gear":
 			# a wheel as tall as a house, half sunk in its pit, meshed with a smaller
 			_masonry(b, at + Vector3(0, 0.12, 0), Vector3(3.0, 0.24, 1.6), Color("#5a5048"), 0.24)

@@ -530,7 +530,7 @@ road("frontier", "sky_down", "Stair down to the wheel", "depths", [40, 10], {}, 
 # ------------------------------------------------- beyond the sky, and outside time
 for n in (1, 2, 3):
     task(f"gate_seal_{n}", "Gateway seal", "obelisk", "#9fd8ff", "Turn", "The seal turns a quarter and holds.")
-put(cf, "gate_seal_1", [(20, 4)]); put(cf, "gate_seal_2", [(40, 4)]); put(cf, "gate_seal_3", [(58, 36)])
+put(cf, "gate_seal_1", [(3, 36)]); put(cf, "gate_seal_2", [(56, 36)]); put(cf, "gate_seal_3", [(43, 52)])
 an = area("anchorage", "The Commonwealth Anchorage", [48, 56], [24, 50], ["#b8c4d0", "#acb8c6", "#c4ced8"], "#7a8aa8", "#566a8a", "#0a1430", "star_crystal", "#8affd8", 229, 22, haven=True, level=50, stars=True)
 an["islands"] = [[12, 44, 24, 11], [4, 22, 40, 16], [14, 3, 20, 13]]
 an["paths"] = [[23, 37, 3, 8], [23, 15, 3, 8]]
@@ -560,6 +560,56 @@ RIVER_MARKS = [("greenriver", 38, 20), ("sanctuary", 12, 30), ("aurelheim", 30, 
 for n, (region, x, y) in enumerate(RIVER_MARKS, 1):
     task(f"river_{n}", "Riverhead stone", "spring", "#6ad8e8", "Wash at", "The water is cold, and going somewhere.")
     put(M[region], f"river_{n}", [(x, y)])
+
+# ------------------------------------------- the Impossible Tower, and the war
+for n in (1, 2, 3):
+    task(f"white_pine_{n}", "Whispering white pine", "oak", "#dfe8ee", "Listen at", "The needles move with no wind. It sounds like counting.")
+    task(f"tank_{n}", "Sealed glass tank", "cage", "#4ab8a8", "Open", "Old water runs out across the floor. What was in it is long past waking.")
+    task(f"muster_{n}", "Muster drum", "bench", "#2f9a6a", "Beat", "The sound goes out over the fields, and after a while another answers.")
+    task(f"horn_{n}", "Bridge horn", "bench", "#3f7fe8", "Sound", "The note runs along the water to the next bridge.")
+    task(f"archon_standard_{n}", "Archonic standard", "face", "#e8b020", "Pull down", "The gold eagle topples into the ash.")
+put(pw, "white_pine_1", [(4, 24)]); put(pw, "white_pine_2", [(12, 45)]); put(pw, "white_pine_3", [(30, 57)])
+folk(pw, "pale_wolf", [(6, 27), (10, 33), (3, 44), (20, 46), (24, 55), (36, 56)])
+build(pw, "impossible_tower", [(48, 54)])
+road("pale", "tower_door", "Door of the Impossible Tower", "tower", [20, 51], open_to("pale_forest"), 48, 57)
+
+tw = area("tower", "The Impossible Tower", [40, 58], [20, 49], ["#b8bccc", "#adb1c2", "#c3c7d6"], "#7a7ea0", "#4a4c66", "#161830", "star_crystal", "#b8a8ff", 251, 12, haven=True, level=34, stars=True)
+tw["islands"] = [[10, 44, 20, 11], [6, 22, 28, 16], [10, 3, 20, 13]]
+tw["paths"] = [[19, 37, 3, 8], [19, 15, 3, 8]]
+build(tw, "column", [(x, y) for x in (8, 31) for y in (24, 35)]); build(tw, "pipe_stack", [(12, 5), (27, 5)])
+put(tw, "bank", [(14, 48)]); put(tw, "range", [(26, 48)]); put(tw, "spring", [(13, 52)]); put(tw, "lectern_tower_notes", [(26, 52)])
+put(tw, "tank_1", [(13, 8)]); put(tw, "tank_2", [(20, 5)]); put(tw, "tank_3", [(26, 9)])
+folk(tw, "tower_watcher", [(11, 26), (15, 31), (26, 27), (29, 33), (24, 24)])
+folk(tw, "failed_construct", [(13, 12), (18, 9), (23, 12), (27, 13), (16, 5)])
+road("tower", "tower_out", "Down to the snow", "pale", [48, 58], {}, 20, 53)
+
+sb = area("seven_bridges", "The Seven Bridges", [48, 66], [24, 60], ["#6a8a5a", "#627f52", "#739462"], "#9a9a94", "#5a6a50", "#9ab0c8", "pine", "#2a5a48", 257, 50, haven=True, level=40)
+sb["water"] = [[1, y, 46, 4] for y in (14, 26, 38, 50)]
+sb["paths"] = [[x, y, 3, 4] for x, y in [(12, 50), (34, 50), (23, 38), (8, 26), (37, 26), (15, 14), (30, 14)]] + [[12, 54, 25, 2], [23, 54, 3, 8]]
+build(sb, "banner_emerald", [(19, 57), (29, 57)]); build(sb, "tent", [(10, 61), (38, 61)])
+put(sb, "bank", [(17, 61)]); put(sb, "range", [(31, 61)]); put(sb, "spring", [(29, 63)])
+put(sb, "horn_1", [(6, 45)]); put(sb, "horn_2", [(40, 33)]); put(sb, "horn_3", [(23, 8)])
+folk(sb, "archon_soldier", [(10, 44), (18, 46), (32, 45), (13, 33), (30, 32), (20, 20), (33, 21)])
+folk(sb, "archon_archer", [(39, 44), (6, 33), (41, 21), (10, 8), (36, 7)])
+road("aurelheim", "bridges_road", "Road to the Seven Bridges", "seven_bridges", [24, 62], open_to("river_defense"), 30, 27)
+road("seven_bridges", "bridges_back", "Road to Aurelheim", "aurelheim", [30, 29], {}, 24, 64)
+
+bc = area("citadel", "The Black Citadel", [48, 62], [24, 55], ["#2e2830", "#27222a", "#363038"], "#5a3a30", "#2a2028", "#140c12", "black_spire", "#241a20", 263, 26, haven=True, level=44)
+bc["paths"] = [[23, 6, 3, 52]]
+bc["walls"] = [[6, 46, 16, 1], [27, 46, 15, 1], [6, 28, 16, 1], [27, 28, 15, 1], [6, 14, 16, 1], [27, 14, 15, 1], [6, 2, 1, 45], [41, 2, 1, 45]]
+build(bc, "banner_black", [(20, 48), (28, 48), (20, 16), (28, 16)]); build(bc, "tower", [(8, 48), (38, 48)]); build(bc, "throne", [(24, 3)])
+put(bc, "bank", [(18, 55)]); put(bc, "range", [(30, 55)]); put(bc, "spring", [(18, 58)])
+folk(bc, "archon_soldier", [(12, 40), (19, 34), (30, 38), (35, 32), (14, 22), (33, 20)])
+folk(bc, "archon_archer", [(10, 32), (37, 42), (19, 18), (30, 24)])
+folk(bc, "archon_marshal", [(24, 6)])
+road("marches", "citadel_gate", "Gate of the Black Citadel", "citadel", [24, 57], open_to("marches_freed"), 34, 8)
+road("citadel", "citadel_out", "Back to the Marches", "marches", [34, 10], {}, 24, 59)
+
+# the war reaches the old lands
+put(n_, "muster_1", [(46, 24)]); put(a, "muster_2", [(24, 28)]); put(g, "muster_3", [(20, 30)])
+folk(n_, "archon_soldier", [(6, 46), (14, 48), (22, 46), (30, 48), (38, 46), (46, 48)])
+folk(m, "archon_soldier", [(16, 24), (30, 45), (45, 20)])
+put(m, "archon_standard_1", [(15, 27)]); put(m, "archon_standard_2", [(33, 49)]); put(m, "archon_standard_3", [(46, 12)])
 
 # ------------------------------------------------- the Prophet's own campaign
 task("seer_stone", "Standing stone", "obelisk", "#8fa090", "Sit at", "You sit until the stone is warm, or you are cold. It is hard to say which.")
@@ -607,7 +657,7 @@ foe("raider", "Siege raider", "amphibinoid", 22, 32, 25, 12, 6, "melee", [coins(
 foe("siege_captain", "Vrask, captain of the siege", "amphibinoid", 34, 90, 28, 20, 6, "melee", [coins(1, 200, 400), drop("cooked_sturgeon", 1, 2, 3)],
     aggro=3, respawn=120, colors=OB, scale=1.35, boss=True, wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "legs": "obsidian_legion_legs", "weapon": "steel_warhammer", "cape": "sapphire_cape"},
     slam={"every": 11, "delay": 3, "damage": 11})
-foe("high_priest", "The Obsidian High Priest", "cultist", 42, 132, 32, 24, 6, "sorcery", [coins(1, 500, 900), drop("sigil_stone", 1, 60, 120), drop("cooked_sturgeon", 1, 3, 5)],
+foe("high_priest", "The Obsidian High Priest", "cultist", 42, 120, 32, 24, 6, "sorcery", [coins(1, 500, 900), drop("sigil_stone", 1, 60, 120), drop("cooked_sturgeon", 1, 3, 5)],
     aggro=4, respawn=150, colors={"skin": "#a89880", "cloth": "#4a0c18"}, scale=1.6, boss=True, weak="stab",
     wears={"weapon": "staff_seven_mysteries", "neck": "seven_amulet"}, slam={"every": 10, "delay": 3, "damage": 9},
     wards={"every": 14, "styles": ["melee", "archery", "sorcery"]})
@@ -619,9 +669,9 @@ foe("rime_troll", "Rime troll", "troll", 38, 84, 37, 22, 10, "melee", [coins(1, 
 foe("architect_sentinel", "Architect sentinel", "sentinel", 40, 66, 41, 28, 11, "archery", [coins(1, 60, 180), drop("resonance_crystal", 0.5, 1, 3), drop("arrows", 0.6, 15, 40),
     drop("mantid_chitin_head", 0.04), drop("mantid_chitin_legs", 0.04), drop("mantid_chitin_body", 0.025)],
     aggro=3, respawn=50, colors={"skin": "#cfd8b0", "cloth": "#6fae8a"}, weak="crush")
-foe("gate_warden", "The Warden of the Last Gate", "sentinel", 46, 190, 38, 25, 9, "melee", [coins(1, 800, 1400), drop("cooked_sturgeon", 1, 3, 5), drop("mantid_chitin_head", 0.5), drop("mantid_chitin_legs", 0.5)],
+foe("gate_warden", "The Warden of the Last Gate", "sentinel", 46, 190, 36, 25, 8, "melee", [coins(1, 800, 1400), drop("cooked_sturgeon", 1, 3, 5), drop("mantid_chitin_head", 0.5), drop("mantid_chitin_legs", 0.5)],
     aggro=4, respawn=150, colors={"skin": "#e8ecd8", "cloth": "#3f8a9a"}, scale=1.75, boss=True, weak="crush",
-    slam={"every": 11, "delay": 3, "damage": 13}, wards={"every": 16, "styles": ["sorcery", "melee", "archery"]})
+    slam={"every": 11, "delay": 3, "damage": 11}, wards={"every": 16, "styles": ["sorcery", "melee", "archery"]})
 
 foe("clock_drone", "Clockwork drone", "drone", 38, 52, 40, 26, 8, "archery", [coins(1, 80, 200), drop("arrows", 0.6, 20, 50), drop("resonance_crystal", 0.3, 1, 3), drop("cooked_sturgeon", 0.3)],
     aggro=3, respawn=40, colors={"skin": "#b8924a", "cloth": "#5a6478"}, weak="crush")
@@ -630,29 +680,44 @@ foe("gear_hound", "Gear hound", "gearhound", 42, 62, 42, 24, 9, "melee", [coins(
 foe("saturnian_automaton", "Saturnian automaton", "automaton", 46, 84, 43, 34, 10, "melee", [coins(1, 120, 300), drop("cooked_sturgeon", 0.5), drop("mithralite_bar", 0.15),
     drop("saturnian_head", 0.03), drop("saturnian_legs", 0.03), drop("saturnian_body", 0.02)],
     aggro=3, respawn=50, colors={"skin": "#5a6478", "cloth": "#d8a83a"}, weak="crush")
-foe("regulator", "The Regulator", "automaton", 56, 200, 43, 30, 9, "melee", [coins(1, 2000, 3500), drop("cooked_sturgeon", 1, 4, 6), drop("saturnian_body", 0.5)],
+foe("regulator", "The Regulator", "automaton", 56, 200, 44, 30, 12, "melee", [coins(1, 2000, 3500), drop("cooked_sturgeon", 1, 4, 6), drop("saturnian_body", 0.5)],
     aggro=4, respawn=160, colors={"skin": "#c8a048", "cloth": "#8a2a20"}, scale=1.9, boss=True, weak="crush",
-    slam={"every": 10, "delay": 3, "damage": 13}, wards={"every": 15, "styles": ["archery", "sorcery", "melee"]})
+    slam={"every": 10, "delay": 3, "damage": 14}, wards={"every": 15, "styles": ["archery", "sorcery", "melee"]})
 
 foe("star_husk", "Star husk", "husk", 50, 64, 45, 30, 9, "sorcery", [coins(1, 150, 350), drop("sigil_stone", 0.6, 20, 50), drop("cooked_sturgeon", 0.4), drop("healing_draught", 0.3)],
     aggro=3, respawn=45, colors={"skin": "#cfd8ff", "cloth": "#232850"}, weak="slash")
 foe("seraph_engine", "Seraph engine", "seraph", 54, 86, 46, 36, 10, "archery", [coins(1, 180, 420), drop("arrows", 0.7, 30, 80), drop("cooked_sturgeon", 0.5), drop("mithralite_bar", 0.2)],
     aggro=3, respawn=50, colors={"skin": "#e8e4f4", "cloth": "#d8b13c"}, weak="crush")
-foe("administrator", "The Last Administrator", "administrator", 66, 190, 46, 32, 9, "sorcery", [coins(1, 4000, 7000), drop("cooked_sturgeon", 1, 5, 8), drop("sevenfold_bar", 0.5)],
+foe("administrator", "The Last Administrator", "administrator", 66, 190, 45, 32, 10, "sorcery", [coins(1, 4000, 7000), drop("cooked_sturgeon", 1, 5, 8), drop("sevenfold_bar", 0.5)],
     aggro=4, respawn=180, colors={"skin": "#c8d0b0", "cloth": "#141830"}, scale=1.8, boss=True, weak="stab",
     slam={"every": 10, "delay": 3, "damage": 11}, wards={"every": 14, "styles": ["sorcery", "archery", "melee"]})
 
 foe("residue", "Residue of the harvest", "husk", 60, 68, 47, 32, 9, "sorcery", [coins(1, 200, 450), drop("sigil_stone", 0.6, 30, 70), drop("cooked_sturgeon", 0.5), drop("healing_draught", 0.3)],
     aggro=3, respawn=45, colors={"skin": "#ff8a7a", "cloth": "#3a0c10"}, weak="slash")
-foe("samael_echo", "The Echo of Samael", "husk", 72, 200, 48, 32, 10, "sorcery", [coins(1, 6000, 9000), drop("cooked_sturgeon", 1, 5, 8)],
+foe("samael_echo", "The Echo of Samael", "husk", 72, 200, 50, 32, 12, "sorcery", [coins(1, 6000, 9000), drop("cooked_sturgeon", 1, 5, 8)],
     aggro=4, respawn=200, colors={"skin": "#ff5a4a", "cloth": "#14060a"}, scale=2.3, boss=True, weak="slash",
     slam={"every": 10, "delay": 3, "damage": 13}, wards={"every": 15, "styles": ["melee", "sorcery", "archery"]})
 foe("false_herald", "Herald of the First", "seraph", 64, 80, 48, 36, 9, "archery", [coins(1, 250, 500), drop("arrows", 0.7, 40, 90), drop("cooked_sturgeon", 0.5), drop("sevenfold_bar", 0.04)],
     aggro=3, respawn=50, colors={"skin": "#ffd8a0", "cloth": "#a81c2a"}, weak="crush")
-foe("archonic_king", "The Archonic King", "knight", 80, 230, 50, 34, 12, "melee", [coins(1, 9000, 14000), drop("cooked_sturgeon", 1, 6, 9), drop("sevenfold_bar", 1, 1, 2)],
+foe("archonic_king", "The Archonic King", "knight", 80, 250, 53, 34, 13, "melee", [coins(1, 9000, 14000), drop("cooked_sturgeon", 1, 6, 9), drop("sevenfold_bar", 1, 1, 2)],
     aggro=4, respawn=240, colors={"skin": "#d8c0a0", "cloth": "#4a0810"}, scale=1.9, boss=True, weak="crush", crown="#ff3a3a",
-    slam={"every": 10, "delay": 3, "damage": 13}, wards={"every": 14, "styles": ["archery", "melee", "sorcery"]},
+    slam={"every": 10, "delay": 3, "damage": 14}, wards={"every": 14, "styles": ["archery", "melee", "sorcery"]},
     wears={"body": "obsidian_legion_body", "legs": "obsidian_legion_legs", "weapon": "obsidian_dominion", "cape": "mantle_of_sovereignty"})
+
+foe("pale_wolf", "White wolf", "wolf", 30, 44, 26, 18, 5, "melee", [drop("hide", 1), drop("bone", 0.6), drop("raw_venison", 0.4)], aggro=3, colors={"skin": "#dfe4ea"}, weak="stab")
+foe("tower_watcher", "Tower watcher", "drone", 34, 50, 28, 22, 6, "archery", [coins(1, 40, 110), drop("arrows", 0.6, 10, 30), drop("resonance_crystal", 0.3)],
+    aggro=3, respawn=40, colors={"skin": "#b8b0d8", "cloth": "#4a4c66"}, weak="crush")
+foe("failed_construct", "Unfinished construct", "sentinel", 36, 56, 29, 24, 6, "melee", [coins(1, 50, 120), drop("cooked_sturgeon", 0.3), drop("sigil_stone", 0.4, 6, 18)],
+    aggro=3, respawn=45, colors={"skin": "#a898b0", "cloth": "#4ab8a8"}, weak="crush")
+ARCHON = dict(skin="#c8a888", cloth="#3a1418")
+foe("archon_soldier", "Archonic soldier", "knight", 42, 62, 36, 28, 8, "melee", [coins(1, 60, 160), drop("cooked_sturgeon", 0.35), drop("silversteel_bar", 0.1)],
+    aggro=3, respawn=40, colors=ARCHON, wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "weapon": "steel_longsword", "shield": "steel_shield"}, weak="crush")
+foe("archon_archer", "Archonic bowman", "human", 42, 54, 36, 22, 8, "archery", [coins(1, 60, 160), drop("arrows", 0.8, 20, 40), drop("cooked_sturgeon", 0.25)],
+    aggro=3, respawn=40, colors=ARCHON, wears={"body": "obsidian_legion_body", "weapon": "ash_shortbow"}, weak="slash")
+foe("archon_marshal", "Marshal of the Black Citadel", "knight", 54, 185, 45, 30, 12, "melee", [coins(1, 1500, 2500), drop("cooked_sturgeon", 1, 3, 5), drop("silversteel_bar", 1, 2, 4)],
+    aggro=4, respawn=180, colors=ARCHON, scale=1.6, boss=True, weak="crush", crown="#e8b020",
+    slam={"every": 11, "delay": 3, "damage": 15}, wards={"every": 16, "styles": ["archery", "sorcery", "melee"]},
+    wears={"head": "obsidian_legion_head", "body": "obsidian_legion_body", "legs": "obsidian_legion_legs", "weapon": "obsidian_dominion", "cape": "sapphire_cape"})
 
 foe("cow", "Cow", "cow", 2, 8, 1, 1, 1, "melee", [drop("raw_beef", 1), drop("hide", 1), drop("bone", 1)], colors={"skin": "#8a5a3a"})
 foe("sheep", "Sheep", "sheep", 1, 7, 1, 1, 1, "melee", [drop("wool", 1), drop("bone", 1)], colors={"skin": "#ece6d8"})
@@ -1044,15 +1109,40 @@ quest("high_priest", "The Obsidian High Priest", "moshe_reed",
   dict(xp={"attack": 8000, "defense": 8000, "vitality": 6000, "sorcery": 4000}, items={"bow_seven_stars": 1, "cape_mark_marches": 1}, rep={"covenant": 200}),
   requires=["six_faces", "ironvale", "captives"])
 
-quest("pale_road", "The Road Into White", "moshe_reed",
-  "The splinter is dealt with, and still I dream of snow. South-east, past Greenriver, someone is waiting who says they helped to build the sky. I would not go alone on my account. Go on yours.",
+quest("pale_forest", "The Pale Forest", "moshe_reed",
+  "I have been seeing white trees. They are not dream trees: they are south-east, past Greenriver, and they make a noise. Listen to them and tell me it is only wind.",
+  "I'll listen.",
+  [visit("Listen at the three whispering pines in the Pale Wilderness.", [f"white_pine_{n}" for n in (1, 2, 3)], "moshe_reed",
+        "West, south-west and south, in the snow.", "Counting. Trees do not count. Something under them does.", "Under them?"),
+   kill("Drive off 5 white wolves.", "pale_wolf", 5, "moshe_reed", "Among the trees.", "You saw it from the ridge as well: a tower that leans against nothing. I was hoping you had not.", "I saw it.")],
+  dict(xp={"defense": 3000, "vitality": 3000, "contemplation": 1500}, items={"cooked_sturgeon": 4}, rep={"covenant": 40}), requires="high_priest")
+quest("impossible_tower", "The Impossible Tower", "moshe_reed",
+  "It is small outside. Two who went in say it is not small inside. Someone worked there, and people who work leave notes.",
+  "I'll go in.",
+  [study("Enter the tower in the Pale Wilderness and read the notes by the door.", ["tower_notes"], "moshe_reed", "The door is at the tower's foot. A lectern just inside.",
+        "Batch nine. Batch ten. I have called this world a great many things. I never called it a batch.", "Nor did we."),
+   kill("Break 5 watchers on the tower's middle floor.", "tower_watcher", 5, "moshe_reed", "North across the first bridge.", "The stair to the top is clear. I would rather you did not stop now.", "I won't.")],
+  dict(xp={"sorcery": 4000, "dimensional_studies": 3000, "attack": 3000}, items={"copper_coin": 1500}, rep={"covenant": 40}), requires="pale_forest")
+quest("forgotten_lab", "The Forgotten Laboratory", "moshe_reed",
+  "At the top are the tanks. I have seen them. I do not know what is in them, and I find I cannot make myself look. Forgive me that, and look.",
+  "I'll look.",
+  [visit("Open the three sealed tanks at the top of the tower.", [f"tank_{n}" for n in (1, 2, 3)], "moshe_reed",
+        "Across the second bridge.", "Empty of anyone living. And yet you closed their eyes, did you not?", "I did what I could."),
+   kill("Break 4 unfinished constructs that guard the floor.", "failed_construct", 4, "moshe_reed", "Among the tanks.", "Unfinished things, made to keep other unfinished things. What shall be done with this room?", "Let me think."),
+   choose("Say what should become of the laboratory.", "moshe_reed", "Well?",
+        ("Seal it, and remember it.", "seal", "A grave, then. We will say so over the door.", {"covenant": 60}),
+        ("Show it to whoever asks.", "show", "Some will wish they had not asked. They will have asked.", {"sapphire_crown": 60}),
+        ("Break it down entirely.", "break", "I understand. I would only say: keep the notes.", {"nameless_wanderers": 60}))],
+  dict(xp={"strength": 4000, "defense": 3000, "discernment": 3000}, items={"cooked_sturgeon": 4}, rep={"covenant": 60}), requires="impossible_tower")
+quest("pale_road", "The Mantid Defector", "moshe_reed",
+  "The one who wrote those notes is alive. I have seen them in the snow, by a fire, waiting to be found or not. I would not go alone on my account. Go on yours.",
   "I'll go and look.",
   [speak("Follow the road south-east into the Pale Wilderness and find the one who is waiting.", "tzira",
         "You see a mantid and you think of engines. Good. I set stones in your sky. I will not ask you to forgive it. I ask you to thin what walks here.", "What walks here?"),
    kill("Lay 5 unremembered wraiths to rest in the western snow.", "pale_wraith", 5, "tzira", "West of the camp. A blade passes through less of them than you would think, and enough.",
         "They were records once, of people who lived here. Nobody has read them in a long age. Now they are quiet.", "Were they people?")],
-  dict(xp={"sorcery": 6000, "defense": 5000, "contemplation": 2500}, items={"cooked_sturgeon": 4}, rep={"covenant": 60}), requires="high_priest")
-quest("pale_memory", "What the Machines Remember", "tzira",
+  dict(xp={"sorcery": 6000, "defense": 5000, "contemplation": 2500}, items={"cooked_sturgeon": 4}, rep={"covenant": 60}), requires="forgotten_lab")
+quest("pale_memory", "The Machinery Beneath Creation", "tzira",
   "Three stones hold what this place was told to remember. Listen to each. Then break the sentinels that still enforce it.",
   "I'll listen first.",
   [visit("Listen to the three memory stones: south-west, south-east and north-east.", ["memory_first", "memory_kept", "memory_last"], "tzira",
@@ -1060,7 +1150,7 @@ quest("pale_memory", "What the Machines Remember", "tzira",
    kill("Break 4 Architect sentinels east of the road.", "architect_sentinel", 4, "tzira", "Strike to crush. Their shells turn an edge.",
         "I do not know who added them. One of us. That is the worst and the best thing I can tell you.", "It matters that they did.")],
   dict(xp={"attack": 7000, "strength": 7000, "dimensional_studies": 3000}, items={"mantid_chitin_body": 1}, rep={"open_current": 60, "covenant": 60}), requires="pale_road")
-quest("pale_warden", "The Warden of the Last Gate", "tzira",
+quest("pale_warden", "The World Beyond the Sky", "tzira",
   "At the head of the eastern road stands a gate, and a warden that has never been told to stop. It wards against one manner of fighting, then another. When the ground lights, leave it.",
   "I'll tell it to stop.",
   [kill("Defeat the Warden of the Last Gate.", "gate_warden", 1, "tzira", "North of the eastern road. Carry food, and a second way of fighting.",
@@ -1109,15 +1199,64 @@ contract("saturnian_wardens", "unit_seven", "Standing Order: Trolls", "DIRECTIVE
 contract("nameless_wanderers", "nameless_wanderer", "A Meal on the Road", "There are more of us than you see. We are mostly hungry.",
   supply("nameless_wanderer", {"cooked_trout": 5}, "5 cooked trout to the nameless wanderer", "No names, no thanks. Sit and eat one yourself."), {"cooking": 250}, 60)
 
-quest("depths_descent", "Below the Snow", "unit_seven",
+quest("war_gathering", "The Gathering of the Emerald Knights", "sir_jacob",
+  "Something that calls itself the rightful order is marching under gold eagles. The old administrators, or those who serve them. I am calling the knights. Help me make sure they hear.",
+  "I'll call them.",
+  [visit("Beat the muster drums in Greenriver, Aurelheim and Nefershal.", [f"muster_{n}" for n in (1, 2, 3)], "captain_aldric",
+        "Three drums, three lands.", "They are coming. Some of them are even dressed.", "And provisions?"),
+   bring("Bring Dame Ysara 6 cooked trout for the column.", {"cooked_trout": 6}, "dame_ysara", "Any river and any range.",
+        "Knights march on their stomachs and complain with their mouths. Good.", "Here they are."),
+   speak("Tell Sir Jacob the knights are gathered.", "sir_jacob", "Then we have half an army. Sean has the other half, and says it is the better one.", "I'll see him.")],
+  dict(xp={"attack": 3000, "strength": 3000, "defense": 3000}, items={"copper_coin": 2000}, rep={"emerald_crown": 80, "emerald_knights": 60}), requires="pale_warden")
+quest("war_legions", "The Sapphire Legions", "master_sean",
+  "My legions are clerks, bargemen and one retired astronomer. They will fight if they are not asked to die for nothing. Help me see that they are not.",
+  "What do they need?",
+  [bring("Bring Warden Hapu 3 healing draughts.", {"healing_draught": 3}, "warden_hapu", "Rivermint and a cauldron.", "That is the surgeon's chest filled.", "What next?"),
+   speak("Ask Scholar Nefret what is known of the enemy.", "scholar_nefret", "They fought this way once before. They hold the bridges and wait for you to tire. So do not come at them tired.", "I'll tell the king."),
+   speak("Report to Master Sean.", "master_sean", "Bridges. Then we take bridges, and we eat first.", "Agreed.")],
+  dict(xp={"contemplation": 2000, "herbalism": 2000, "vitality": 3000}, items={"cooked_sturgeon": 6}, rep={"sapphire_crown": 80, "sapphire_guardians": 60}), requires="war_gathering")
+quest("river_defense", "Defense of the Sacred River", "warden_hapu",
+  "They are across the southern water in Nefershal. If they foul the river the granaries go and then the city. Put them back.",
+  "I'll hold the river.",
+  [kill("Turn back 6 Archonic soldiers along the southern river.", "archon_soldier", 6, "warden_hapu", "South bank. Crush them; the plate is thick.",
+        "The water runs clean. For today, which is how water runs.", "For today.")],
+  dict(xp={"defense": 6000, "strength": 4000}, items={"silversteel_shield": 1}, rep={"sapphire_crown": 80}), requires="war_legions")
+quest("seven_bridges", "The Battle of the Seven Bridges", "sir_jacob",
+  "Seven bridges, north of Aurelheim. They hold them all. Sound the horns as you take them so both crowns know where to march.",
+  "I'll take them.",
+  [visit("Sound the three bridge horns, further and further north.", [f"horn_{n}" for n in (1, 2, 3)], "sir_jacob",
+        "Past the first water, past the third, and at the far end.", "I heard all three from my hall. So did Sean, who claims to have heard them first.", "And the bowmen?"),
+   kill("Silence 5 Archonic bowmen on the bridges.", "archon_archer", 5, "sir_jacob", "A cutting edge, and close on them.", "The bridges are ours. We have lost good people on them. Say their names with me later.", "I will.")],
+  dict(xp={"attack": 6000, "defense": 4000, "vitality": 4000}, items={"copper_coin": 3000}, rep={"emerald_crown": 100}), requires="river_defense")
+quest("marches_freed", "The Liberation of the Marches", "captain_rhaz",
+  "They have planted their eagles where the legion's stones stood. My people thought they were done with standards. Show them they can be done twice.",
+  "I'll pull them down.",
+  [visit("Pull down the three Archonic standards in the Marches.", [f"archon_standard_{n}" for n in (1, 2, 3)], "captain_rhaz", "West, south and north-east.",
+        "Down. We have taken some of theirs alive. My fighters are looking at me.", "And?"),
+   choose("Say what should be done with the prisoners.", "captain_rhaz", "What do we do with them?",
+        ("Disarm them and send them home.", "home", "Some will come back with new spears. Some will not come back. We will take that bargain.", {"nameless_wanderers": 60}),
+        ("Hold them until the war ends.", "hold", "And feed them. From our own pot. That will teach us both something.", {"emerald_crown": 40, "sapphire_crown": 40}),
+        ("Ask who of them wants to stay.", "stay", "That is what was done for me. Ha. Very well.", {"open_current": 80}))],
+  dict(xp={"strength": 6000, "discernment": 4000}, items={"silversteel_longsword": 1}, rep={"open_current": 100}), requires="seven_bridges")
+quest("black_citadel", "The Siege of the Black Citadel", "sir_jacob",
+  "Their marshal sits in the old citadel at the north of the Marches. Two crowns and the Current will hold the walls. Someone has to go in.",
+  "I'll go in.",
+  [kill("Defeat the Marshal of the Black Citadel.", "archon_marshal", 1, "sir_jacob", "Through the gate at the north of the Marches. Watch the floor.",
+        "He is taken. It is over, this time. And the citadel? Say what you would do with it.", "Let me look at it."),
+   choose("Say what becomes of the Black Citadel.", "sir_jacob", "Stone does not care who holds it. We must.",
+        ("Pull it down.", "raze", "Then it cannot be used against anyone, including by us.", {"covenant": 80}),
+        ("Both crowns garrison it together.", "garrison", "Sean will want the better tower. He may have it.", {"emerald_crown": 60, "sapphire_crown": 60}),
+        ("Give it to those the war uprooted.", "give", "A fortress with washing lines. I like that more than I can say in front of my knights.", {"nameless_wanderers": 80}))],
+  dict(xp={"attack": 8000, "defense": 8000, "vitality": 6000}, items={"radiant_path_body": 1, "copper_coin": 4000}, rep={"emerald_crown": 100, "sapphire_crown": 100}), requires="marches_freed")
+quest("depths_descent", "The Clockwork Catacombs", "unit_seven",
   "DIRECTIVE: report faults. The floor is humming. It has not hummed since the other wardens left. With the gate's keeper stopped, the shaft will open. Go down.",
   "I'll go down.",
   [speak("Climb down the shaft in the Pale Wilderness and find who still works below.", "tally",
         "A visitor. I have written it down. Forgive me; I write everything down. The wheel is running fast and the small ones have gone wrong.", "What can I do?"),
    kill("Break 6 clockwork drones in the western gallery.", "clock_drone", 6, "tally", "West, beyond the first wall. A mace does well.",
         "Six. The western gallery is quiet for the first time since hour ten million.", "What's next?")],
-  dict(xp={"defense": 8000, "vitality": 6000, "construction": 3000}, items={"cooked_sturgeon": 6}, rep={"saturnian_wardens": 60}), requires="pale_warden")
-quest("depths_hours", "The Tally of Hours", "tally",
+  dict(xp={"defense": 8000, "vitality": 6000, "construction": 3000}, items={"cooked_sturgeon": 6}, rep={"saturnian_wardens": 60}), requires="black_citadel")
+quest("depths_hours", "The Warden's Testament", "tally",
   "Before you break anything further, read what I have counted. Then wind the three governors. They were how the wheel knew to slow.",
   "I'll read it.",
   [study("Read 'The Tally of Hours', beside Tally.", ["tally_of_hours"], "tally", "The lectern at my side.",
@@ -1127,7 +1266,7 @@ quest("depths_hours", "The Tally of Hours", "tally",
    kill("Break 4 gear hounds in the eastern gallery.", "gear_hound", 4, "tally", "East, beyond the first wall. They are quick; stab between the teeth.",
         "You asked me nothing about the last entry. Thank you. I was not ready either.", "When you are.")],
   dict(xp={"attack": 9000, "strength": 9000, "dimensional_studies": 4000}, items={"saturnian_head": 1}, rep={"saturnian_wardens": 80, "pale_architects": 40}), requires="depths_descent")
-quest("depths_regulator", "The Regulator", "tally",
+quest("depths_regulator", "The Liberation Protocol", "tally",
   "It is at the head of the deep hall and it will not be argued with. It was given one instruction. It wards against one way of fighting, then another. Watch the floor.",
   "I'll stop it.",
   [kill("Break 4 Saturnian automatons that guard the upper hall.", "saturnian_automaton", 4, "tally", "North of the second wall. Their plate is thick.",
@@ -1140,7 +1279,7 @@ quest("depths_regulator", "The Regulator", "tally",
         ("That is for those who live under it.", "them", "Then I must go up and ask them. I have never been up. I have written that down.", {"covenant": 60}))],
   dict(xp={"attack": 14000, "defense": 14000, "vitality": 10000, "devotion": 5000}, items={"architect_spear": 1, "saturnian_legs": 1, "copper_coin": 6000}, rep={"saturnian_wardens": 200}), requires="depths_hours")
 
-quest("frontier_stair", "The Sky Behind the Sky", "tally",
+quest("frontier_stair", "The Artificial Heaven", "tally",
   "The wheel drove the lamps overhead. I have counted them and never seen one near. There is a stair. Someone up there still answers my signal, once in a great while.",
   "I'll climb.",
   [speak("Climb the stair in the deep hall and find who answers.", "sela",
@@ -1148,7 +1287,7 @@ quest("frontier_stair", "The Sky Behind the Sky", "tally",
    kill("Lay 5 star husks to rest on the middle island.", "star_husk", 5, "sela", "North across the long bridge. A cutting edge holds them together less.",
         "They were keepers once. They kept until there was nothing of them but the keeping.", "Who kept them at it?")],
   dict(xp={"defense": 12000, "vitality": 10000, "dimensional_studies": 6000}, items={"cooked_sturgeon": 8}, rep={"radiant_path": 60}), requires="depths_regulator")
-quest("frontier_names", "What the Stars Were Told", "sela",
+quest("frontier_names", "The Prison of Memory", "sela",
   "Read what the keeper of the books wrote. Then kindle the three beacons, so there is light here that nobody is counting.",
   "I'll do it.",
   [study("Read 'The Last Ledger', beside the landing.", ["last_ledger"], "sela", "The lectern on this island.",
@@ -1158,7 +1297,7 @@ quest("frontier_names", "What the Stars Were Told", "sela",
    kill("Break 4 seraph engines on the outer islands.", "seraph_engine", 4, "sela", "West and east. They shoot; close on them, and crush.",
         "The way to the last island is unguarded. The one who keeps the books is there.", "Then I'll go.")],
   dict(xp={"attack": 13000, "strength": 13000, "contemplation": 6000}, items={"sevenfold_divine_head": 1}, rep={"covenant": 100, "radiant_path": 80}), requires="frontier_stair")
-quest("frontier_throne", "The Last Administrator", "sela",
+quest("frontier_throne", "The Chamber of False Eternity", "sela",
   "One still keeps the books for a harvest that ended. It will not stop because we are right. It changes its defence as you change your attack. Carry everything you have.",
   "I'll face it.",
   [kill("Defeat the Last Administrator on the northern island.", "administrator", 1, "sela", "North, under the arch. Leave the lit ground at once.",
@@ -1173,8 +1312,8 @@ quest("frontier_throne", "The Last Administrator", "sela",
 quest("beyond_gateway", "The Celestial Gateway", "sela",
   "With the books open I can read what the northern arch is for. It goes out, past all of it. Three seals hold it. Turning them is easy. Deciding to is the work.",
   "I'll turn them.",
-  [visit("Turn the three gateway seals: two on the northern island, one on the eastern.", ["gate_seal_1", "gate_seal_2", "gate_seal_3"], "sela",
-        "North-west, north-east, and east.", "It is open. I can hear other people. I had forgotten how loud people are.", "I'll go through.")],
+  [visit("Turn the three gateway seals: on the western, eastern and middle islands.", ["gate_seal_1", "gate_seal_2", "gate_seal_3"], "sela",
+        "The far west, the far east, and the middle island's corner.", "It is open. I can hear other people. I had forgotten how loud people are.", "I'll go through.")],
   dict(xp={"contemplation": 5000, "dimensional_studies": 6000}, items={"copper_coin": 3000}, rep={"radiant_path": 60}), requires="frontier_throne")
 quest("beyond_visitors", "Visitors from the Seven Stars", "envoy_talia",
   "We saw your lamps change and came. I am to report what you are. I would prefer to ask you.",
