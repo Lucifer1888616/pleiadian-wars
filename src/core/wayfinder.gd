@@ -119,13 +119,68 @@ static func _step(you: Dictionary, id: String, map: String, from: Vector2i) -> D
 		if not you.lore.has(book):
 			return _thing("lectern_" + book, "Read %s" % DB.table("books")[book].title, map, from)
 	for item in stage.get("bring", {}):
-		var have := 0
-		for held in you.inv:
-			if held != null and held[0] == item:
-				have += held[1]
+		var have := _held(you, item)
 		if have < int(stage.bring[item]) and not DB.item(item).get("quest", false):
-			return {"text": "Get %s (%d/%d)" % [DB.item(item).name, have, stage.bring[item]]}
+			var tally := "%s %d/%d" % [DB.item(item).name, have, stage.bring[item]]
+			var way := _source(you, item, int(stage.bring[item]) - have, map, from, 0)
+			if way.is_empty():
+				return {"text": "Get %s" % tally}
+			way.text = "%s (%s)" % [way.text, tally]
+			return way
 	return _person(stage.to, "Speak with %s" % _name(stage.to), map, from)
+
+static func _held(you: Dictionary, item: String) -> int:
+	var have := 0
+	for slot in you.inv:
+		if slot != null and slot[0] == item:
+			have += slot[1]
+	return have
+
+## Where to go next for `count` more of an item: the thing that yields it, or
+## the bench that makes it, or first whatever that bench still wants; failing
+## those, someone who sells it or a creature that drops it. {} if nowhere.
+static func _source(you: Dictionary, item: String, count: int, map: String, from: Vector2i, depth: int) -> Dictionary:
+	var best := {}
+	var lowest := 1000
+	for type in DB.table("objects"):
+		var def: Dictionary = DB.table("objects")[type]
+		if def.get("gives", "") != item:
+			continue
+		var found := _thing(type, "%s the %s" % [def.action, def.name.to_lower()], map, from)
+		if found.has("map") and int(def.level) < lowest:
+			lowest = int(def.level)
+			best = found
+	if not best.is_empty():
+		return best
+	if depth < 3:
+		for station in DB.table("recipes"):
+			for r in DB.table("recipes")[station]:
+				if r.output != item:
+					continue
+				var batches := ceili(float(count) / maxi(int(r.qty), 1))
+				for input in r.inputs:
+					var short: int = int(r.inputs[input]) * batches - _held(you, input)
+					# Enough for one is enough to set to work.
+					if _held(you, input) < int(r.inputs[input]) and short > 0:
+						var first := _source(you, input, short, map, from, depth + 1)
+						if not first.is_empty():
+							first.text = "%s for %s" % [first.text, DB.item(item).name.to_lower()]
+							return first
+				var bench := _thing(station, "Make %s at the %s" % [DB.item(item).name.to_lower(), DB.table("objects")[station].name.to_lower()], map, from)
+				if bench.has("map"):
+					return bench
+	for seller in DB.table("shops"):
+		for entry in DB.table("shops")[seller].stock:
+			if (entry if entry is String else entry.item) == item:
+				var found := _person(seller, "Buy %s from %s" % [DB.item(item).name.to_lower(), _name(seller)], map, from)
+				if found.has("map"):
+					return found
+	for foe in DB.table("npcs"):
+		if DB.table("npcs")[foe].get("drops", []).any(func(d): return d.item == item):
+			var found := _person(foe, "Win %s from the %s" % [DB.item(item).name.to_lower(), _name(foe).to_lower()], map, from)
+			if found.has("map"):
+				return found
+	return {}
 
 static func _name(npc: String) -> String:
 	return DB.table("npcs")[npc].name

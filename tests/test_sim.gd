@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1106,7 +1106,7 @@ func _wayfinder() -> void:
 			you.marks = {}
 			you.lore = {}
 			var next := Wayfinder.step(you, id, "world", Vector2i(130, 110))
-			check(next.get("text", "") != "" and (next.has("map") or q.stages[i].has("bring")), "a way on for %s step %d" % [id, i])
+			check(next.get("text", "") != "" and next.has("map"), "a way on for %s step %d" % [id, i])
 			if next.has("map"):
 				for from in maps:
 					var way := Wayfinder.towards(from, Vector2i(5, 5), next)
@@ -2016,3 +2016,18 @@ func _first_fight() -> void:
 		if not died and p.quests.stranger.kills >= 3:
 			won += 1
 	check(won >= TRIES * 9 / 10, "a newcomer who never eats wins the first fight (%d of %d)" % [won, TRIES])
+
+func _bring_way() -> void:
+	# The second quest: the marker leads through every stage of the making.
+	var sim := Sim.new(1)
+	var you := {"quests": {"broken_shrine": {"stage": 0, "kills": 0, "done": false}}, "marks": {}, "lore": {}, "inv": [], "faction": {}, "campaign": "main"}
+	var from := sim.region_spawn("greenriver")
+	var step := func() -> String: return Wayfinder.step(you, "broken_shrine", "world", from).text
+	check(step.call().begins_with("Chop the oak"), "first the trees: " + step.call())
+	you.inv = [["oak_log", 3]]
+	check(step.call().begins_with("Mine the bronze"), "then the rock: " + step.call())
+	you.inv = [["oak_log", 3], ["bronze_ore", 2]]
+	check(step.call().begins_with("Make bronze bar at the furnace"), "then the furnace: " + step.call())
+	you.inv = [["oak_log", 3], ["bronze_bar", 1]]
+	check(step.call().begins_with("Speak with"), "and then back: " + step.call())
+	check(Wayfinder.step(you, "broken_shrine", "world", from).has("pos"), "always with somewhere to go")

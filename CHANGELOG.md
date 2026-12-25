@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The gold marker no longer vanishes when you are asked to bring something. It
+  leads to the tree, rock or water, then to the bench, then back.
+
 ## 0.36.1: A gentler first fight
 
 - The first fight no longer kills most newcomers. Goblins hit for 1 and have 6
