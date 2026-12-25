@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1839,3 +1839,19 @@ func _regions() -> void:
 				if map.area_at(Vector2i(x, y), near) != best:
 					wrong += 1
 	check(wrong == 0, "%d region lookups differ" % wrong)
+
+func _revisit() -> void:
+	# Going through a door and back must find the country as it was left.
+	var view := WorldView.new()
+	view._static = null
+	view._env = WorldEnvironment.new()
+	view._env.environment = Environment.new()
+	view.add_child(view._env)
+	view.load_map("world")
+	var first: GameMap = view.map
+	var filled := view._sorted.size()
+	view.load_map("delve_mine")
+	check(view.map.id == "delve_mine" and view._sorted.size() < filled, "the mine is its own place")
+	view.load_map("world")
+	check(view.map == first and view._sorted.size() == filled, "the continent is kept, not built again")
+	view.free()

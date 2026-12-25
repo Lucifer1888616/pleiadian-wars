@@ -64,6 +64,8 @@ var _stars: Node3D
 var _jobs: Array = []  # pieces of chunks still to build
 const BUDGET_USEC := 7000  # of each frame, for building scenery
 const TREES_AT_ONCE := 6
+const SIGHT := 16  # tiles about the player that a new view waits for
+var _known := {}  # map id -> [map, terrain, what stands in each chunk]
 
 func load_map(map_id: String) -> void:
 	if map != null and map.id == map_id:
@@ -83,9 +85,16 @@ func load_map(map_id: String) -> void:
 		_static.queue_free()
 	_static = Node3D.new()
 	add_child(_static)
-	map = GameMap.new(map_id)
-	terrain = Terrain.new(map)
-	_sort_into_chunks()
+	# A place once laid out is kept: coming back out of a door should not mean
+	# building the whole continent over again.
+	if not _known.has(map_id):
+		map = GameMap.new(map_id)
+		terrain = Terrain.new(map)
+		_sort_into_chunks()
+		_known[map_id] = [map, terrain, _sorted]
+	map = _known[map_id][0]
+	terrain = _known[map_id][1]
+	_sorted = _known[map_id][2]
 	var env := _env.environment
 	if _stars:
 		_stars.queue_free()
@@ -126,7 +135,7 @@ static func chunk_of(t: Vector2i) -> Vector2i:
 
 ## One pass over the map, so that building a chunk only looks at its own things.
 func _sort_into_chunks() -> void:
-	_sorted.clear()
+	_sorted = {}  # a new one: the old may be kept for another map
 	var into := func(at: Vector2i, kind: String, value: Variant):
 		var key := chunk_of(at)
 		if not _sorted.has(key):
@@ -162,9 +171,18 @@ func stream(around: Vector2i, spent: Array, at_once: bool = false) -> void:
 			if key.x >= low.x and key.y >= low.y and key.x <= high.x and key.y <= high.y and not _chunks.has(key):
 				missing.append(key)
 	missing.sort_custom(func(a, b): return (a - here).length_squared() < (b - here).length_squared())
+	if at_once:
+		# Only what is close is waited for. The rest fills in, out in the fog,
+		# over the next frames.
+		var seen := Rect2i(around - Vector2i(SIGHT, SIGHT), Vector2i(SIGHT, SIGHT) * 2)
+		var close := func(key: Vector2i) -> bool: return seen.intersects(Rect2i(key * CHUNK, Vector2i(CHUNK, CHUNK)))
+		for key in missing.filter(close):
+			_build_chunk(key, spent)
+		_work(true)
+		missing = missing.filter(func(key): return not close.call(key))
 	for key in missing:
 		_build_chunk(key, spent)
-	_work(at_once)
+	_work()
 
 ## Runs queued building until this frame's share is used, or all of it.
 func _work(everything: bool = false) -> void:

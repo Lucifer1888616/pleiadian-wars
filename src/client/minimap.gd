@@ -16,6 +16,7 @@ var snapshot := {}
 var yaw := 0.0  # degrees, the camera's
 
 func _init() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	custom_minimum_size = Vector2(RADIUS + 6, RADIUS + 6) * 2.0
 
 func _screen(tile: Vector2i) -> Vector2:
@@ -37,19 +38,20 @@ func _dot(tile: Vector2i, color: Color, r: float = 2.5) -> void:
 		draw_circle(_screen(tile), r + 0.8, Color.BLACK)
 		draw_circle(_screen(tile), r, color)
 
-func _draw() -> void:
-	var mid := size / 2.0
-	draw_circle(mid, RADIUS + 5.0, Color("#3a342c"))
-	draw_circle(mid, RADIUS, Color.BLACK)
-	if view == null or view.map == null or snapshot.is_empty():
-		return
-	var map := view.map
-	var half := Vector2(SCALE, SCALE) / 2.0
-	var reach := int(RADIUS / SCALE) + 1
-	draw_set_transform(mid, deg_to_rad(yaw))
+var _ground: ImageTexture
+var _close: Array = []  # the map's objects within reach of the middle
+var _painted_at := NOWHERE
+var _painted_map: GameMap
+
+## The ground and what stands fixed on it, painted again only after a move.
+func _repaint(map: GameMap, reach: int) -> void:
+	_painted_at = centre
+	_painted_map = map
+	var img := Image.create(reach * 2 + 1, reach * 2 + 1, false, Image.FORMAT_RGBA8)
 	for x in range(centre.x - reach, centre.x + reach + 1):
 		for y in range(centre.y - reach, centre.y + reach + 1):
 			var t := Vector2i(x, y)
+			# Round, so it can be turned with the camera.
 			if x < 0 or y < 0 or x >= map.size.x or y >= map.size.y or not _near(t, 2.0):
 				continue
 			var style := map.style_at(t)
@@ -66,11 +68,27 @@ func _draw() -> void:
 				c = c.darkened(0.32)
 			if map.in_pvp(t):
 				c = c.lerp(Color("#c0283a"), 0.5)
-			draw_rect(Rect2(_screen(t) - half, half * 2.0 + Vector2(0.4, 0.4)), c)
+			img.set_pixel(x - centre.x + reach, y - centre.y + reach, c)
+	_ground = ImageTexture.create_from_image(img)
+	_close = map.objects.filter(func(o): return _near(o.pos))
+
+func _draw() -> void:
+	var mid := size / 2.0
+	draw_circle(mid, RADIUS + 5.0, Color("#3a342c"))
+	draw_circle(mid, RADIUS, Color.BLACK)
+	if view == null or view.map == null or snapshot.is_empty():
+		return
+	var map := view.map
+	var reach := int(RADIUS / SCALE) + 1
+	if _painted_at != centre or _painted_map != map:
+		_repaint(map, reach)
+	draw_set_transform(mid, deg_to_rad(yaw))
+	var span := (reach * 2 + 1) * SCALE
+	draw_texture_rect(_ground, Rect2(Vector2.ONE * -(reach + 0.5) * SCALE, Vector2.ONE * span), false)
 	for s in map.structures:
 		if _near(s.pos):
 			draw_rect(Rect2(_screen(s.pos) - Vector2(4, 4), Vector2(8, 8)), Color("#2f9a6a") if s.type.ends_with("statue") or s.type == "minhapi_statue" else Color("#8a6a4a"))
-	for obj in map.objects:
+	for obj in _close:
 		if _near(obj.pos):
 			var def: Dictionary = DB.table("objects")[obj.type]
 			draw_rect(Rect2(_screen(obj.pos) - Vector2(2.5, 2.5), Vector2(5, 5)), Color(def.color))
