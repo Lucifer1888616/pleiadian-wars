@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1382,3 +1382,87 @@ func _second_chapters() -> void:
 	check(Sim._standing(p), "stands between from three quarters")
 	p.hp = 50
 	check(not Sim._standing(p), "but not above")
+
+func _guardians() -> void:
+	var sim := Sim.new(73)
+	var p := sim.add_player(1, "Unruled")
+	set_level(p, ["attack", "strength", "defense", "vitality"], 90)
+	p.hp = 90
+	var found := {}
+	for n in sim.npcs.values():
+		if n.type.begins_with("guardian_"):
+			found[n.type] = n
+	check(found.size() == 6, "six guardians stand in the marches")
+	var near := func(n: Dictionary):
+		p.map_id = n.map
+		p.pos = beside(sim.maps[n.map], n.pos)
+		p.hp = 90
+	var strike := func(n: Dictionary):
+		for i in 400:
+			if p.action.is_empty():
+				sim.command(1, {"t": "interact", "kind": "npc", "id": n.id, "action": "attack"})
+			p.hp = 90
+			sim.tick()
+			if p.marks.has(n.type):
+				return true
+		return false
+	var adaptive: Dictionary = found.guardian_assimilation
+	near.call(adaptive)
+	p.retaliate = false
+	sim.command(1, {"t": "interact", "kind": "npc", "id": adaptive.id, "action": "attack"})
+	run(sim, 3)
+	check(adaptive.get("ward", "") == "melee", "Assimilation wards against what strikes it")
+	p.action = {}
+	run(sim, 8)
+	check(adaptive.get("ward", "") == "", "and the ward fades")
+	p.retaliate = true
+	var drainer: Dictionary = found.guardian_sacrifice
+	drainer.hp = 10
+	p.retaliate = false
+	near.call(drainer)
+	p.action = {}
+	drainer.target = 1
+	for i in 60:
+		p.hp = 90
+		sim.tick()
+	check(drainer.hp > 10, "Sacrifice heals on what it takes")
+	p.retaliate = true
+	var undying: Dictionary = found.guardian_perpetuity
+	near.call(undying)
+	undying.hp = 1
+	for i in 40:
+		sim.command(1, {"t": "interact", "kind": "npc", "id": undying.id, "action": "attack"})
+		p.hp = 90
+		sim.tick()
+		if undying.get("risen", false):
+			break
+	check(undying.alive and undying.hp > 1 and not p.marks.has("guardian_perpetuity"), "Perpetuity rises once")
+	p.quests.six_faces = {"stage": 0, "kills": 0, "done": true}
+	p.quests.guardians = {"stage": 0, "kills": 0, "done": false}
+	for type in found:
+		near.call(found[type])
+		p.action = {}
+		check(strike.call(found[type]), "overcame " + type)
+	check(sim.stage_ready(p, "guardians"), "all six complete the task")
+
+func _obtainable() -> void:
+	var got := {"burnt_food": true, "cartographers_ring": true}  # made by failing; given in code
+	for n in DB.table("npcs").values():
+		for d in n.get("drops", []):
+			got[d.item] = true
+	for q in DB.table("quests").values():
+		got.merge(q.reward.get("items", {}))
+		for stage in q.stages:
+			got.merge(stage.get("give", {}))
+	for shop in DB.table("shops").values():
+		for entry in shop.stock:
+			got[entry if entry is String else entry.item] = true
+	for o in DB.table("objects").values():
+		for key in ["gives", "bonus"]:
+			if o.has(key):
+				got[o[key]] = true
+	for station in DB.table("recipes").values():
+		for r in station:
+			got[r.output] = true
+	for id in DB.table("items"):
+		check(got.has(id), "there is a way to get " + id)

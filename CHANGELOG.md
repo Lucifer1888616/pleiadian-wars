@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26: The six Guardians
+
+- Six optional boss fights in the Obsidian Marches, one for each Face of
+  Dominion, open to those who have toppled the Faces. Each fights differently.
+- A test checks that every item in the game can be obtained. Protocol 27.
+
 ## 0.25: The arms, continued
 
 - A second chapter for each of the seven arms, each deepening that arm's power.

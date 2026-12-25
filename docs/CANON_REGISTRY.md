@@ -80,6 +80,9 @@ the chapters themselves, the voice in the oasis spring (the game does not say
 whose it is), Vesh leaving to find others of the legion, crystal guardians and
 Cube parasites.
 
+The six Guardians and how each behaves are new; the Six Faces of Dominion come
+from the development brief.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

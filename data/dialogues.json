@@ -2522,6 +2522,48 @@
      }
     ]
    },
+   "guardians_0": {
+    "text": "All six. I notice you did not come back ruling anything. Keep this; it has no authority whatever.",
+    "options": [
+     {
+      "text": "Good.",
+      "do": [
+       [
+        "advance",
+        "guardians"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "guardians_0_wait": {
+    "text": "Six of them, each by its Face. Watch what each one does before you decide what to do.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_guardians": {
+    "text": "The Faces are down, and I hoped that was all. It is not. What each Face stood for has got up and is standing beside the rubble. You need not go. If you do, do not fight any two the same way.",
+    "options": [
+     {
+      "text": "I'll go.",
+      "do": [
+       [
+        "start_quest",
+        "guardians"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
    "topic_0": {
     "text": "It did. That should frighten us more than if it had failed.",
     "options": [
@@ -2915,6 +2957,48 @@
         },
         {
          "quest": "arm_liberation",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Six Guardians",
+      "goto": "guardians_0",
+      "if": {
+       "all": [
+        {
+         "quest": "guardians",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Six Guardians",
+      "goto": "guardians_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "guardians",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Six Guardians",
+      "goto": "offer_guardians",
+      "if": {
+       "all": [
+        {
+         "quest": "guardians",
+         "stage": "new"
+        },
+        {
+         "quest": "six_faces",
          "stage": "done"
         }
        ]

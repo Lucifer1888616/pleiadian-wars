@@ -631,6 +631,12 @@ func _attack_npc(p: PlayerState, n: Dictionary) -> void:
 		n.cooldown = 2
 	if weapon.style == "sorcery" and dmg > 0:
 		_spell_effect(p, n, dmg)
+	# Some take into themselves whatever is being used against them.
+	if def.has("adapts") and n.hp > 0 and tick_count >= n.get("next_ward", 0):
+		n.ward = weapon.style
+		n.next_ward = tick_count + int(def.adapts)
+		n.ward_until = tick_count + int(def.adapts) * 2 / 5
+		p.message("%s takes your %s into itself. Use something else, or wait." % [def.name, weapon.style])
 	if n.hp <= 0:
 		_kill_npc(p, n)
 
@@ -709,6 +715,14 @@ func _attack_player(p: PlayerState, other: PlayerState) -> void:
 
 func _kill_npc(p: PlayerState, n: Dictionary) -> void:
 	var def: Dictionary = DB.table("npcs")[n.type]
+	if def.get("rises", false) and not n.get("risen", false):
+		n.risen = true
+		n.hp = int(def.hp) / 2
+		p.message("%s will not accept that it has ended, and stands up again." % def.name)
+		return
+	n.erase("risen")
+	if def.has("mark"):
+		p.marks[def.mark] = "slain"
 	for other in players.values():
 		if other.map_id == n.map and _distance(other.pos, n.pos) <= VIEW:
 			other.events.append({"t": "fall", "x": n.pos.x, "y": n.pos.y})
@@ -746,6 +760,9 @@ func _tick_npc(n: Dictionary) -> void:
 		return
 	if not def.hostile:
 		return
+	if n.has("ward_until") and tick_count >= n.ward_until:
+		n.erase("ward_until")
+		n.erase("ward")
 	var map: GameMap = maps[n.map]
 	n.cooldown = maxi(n.cooldown - 1, 0)
 	var target: PlayerState = players.get(n.target)
@@ -756,6 +773,7 @@ func _tick_npc(n: Dictionary) -> void:
 		n.erase("ward")
 		n.erase("ward_turn")
 		n.erase("summoned")
+		n.erase("risen")
 	if target == null and int(def.aggro) > 0:
 		for p in players.values():
 			if p.map_id == n.map and p.active != "unbowed" and notices(def, p.quests) and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \
@@ -799,6 +817,8 @@ func _tick_npc(n: Dictionary) -> void:
 	target.hp -= dmg
 	_hit_event(n.map, target.pos, dmg, n.pos, def.style)
 	target.gain("defense", dmg * 4)
+	if dmg > 0 and def.has("drains"):
+		n.hp = mini(n.hp + dmg * int(def.drains), int(def.hp))
 	if dmg > 0 and def.has("venom"):
 		if target.venom == 0:
 			target.message("You are poisoned. A healing draught will stop it.")

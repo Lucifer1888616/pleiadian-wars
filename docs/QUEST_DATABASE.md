@@ -960,3 +960,10 @@
 - Step 1: Meditate at each of the seven shrines in the Sanctuary.
 - Step 2: Answer Moshe Reed.
 - Reward: Contemplation 5000 xp; Devotion 2000 xp; Covenant of Min-Hapi +40
+
+## The Six Guardians
+
+- Given by: Moshe Reed, Prophet of Min-Hapi
+- After: The Six Faces of Dominion
+- Step 1: Overcome the six Guardians beside the fallen Faces in the Obsidian Marches, in any order.
+- Reward: Attack 12000 xp; Strength 12000 xp; Defense 9000 xp; Seal of the Unruled x1; Covenant of Min-Hapi +120

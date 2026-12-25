@@ -3017,5 +3017,333 @@
   },
   "scale": 0.6,
   "weak": "slash"
+ },
+ "guardian_authority": {
+  "name": "Guardian of Authority",
+  "look": "guardian",
+  "level": 52,
+  "hp": 250,
+  "attack": 49,
+  "defence": 24,
+  "max_hit": 14,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 200,
+    "max": 420
+   },
+   {
+    "item": "relic",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.5,
+    "min": 10,
+    "max": 30
+   },
+   {
+    "item": "arrows",
+    "chance": 0.5,
+    "min": 10,
+    "max": 30
+   }
+  ],
+  "aggro": 0,
+  "respawn": 200,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c8a838",
+   "cloth": "#d8283a"
+  },
+  "boss": true,
+  "scale": 1.2,
+  "weak": "crush",
+  "mark": "guardian_authority",
+  "wards": {
+   "every": 9,
+   "styles": [
+    "melee",
+    "archery",
+    "sorcery"
+   ]
+  }
+ },
+ "guardian_hierarchy": {
+  "name": "Guardian of Hierarchy",
+  "look": "guardian",
+  "level": 53,
+  "hp": 216,
+  "attack": 48,
+  "defence": 24,
+  "max_hit": 13,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 200,
+    "max": 420
+   },
+   {
+    "item": "relic",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.5,
+    "min": 10,
+    "max": 30
+   },
+   {
+    "item": "arrows",
+    "chance": 0.5,
+    "min": 10,
+    "max": 30
+   }
+  ],
+  "aggro": 0,
+  "respawn": 200,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#8a7ac8",
+   "cloth": "#d8283a"
+  },
+  "boss": true,
+  "scale": 1.2,
+  "weak": "slash",
+  "mark": "guardian_hierarchy",
+  "summon": {
+   "type": "obsidian_legionary",
+   "count": 2,
+   "at": [
+    85,
+    55,
+    25
+   ]
+  }
+ },
+ "guardian_conquest": {
+  "name": "Guardian of Conquest",
+  "look": "guardian",
+  "level": 54,
+  "hp": 250,
+  "attack": 50,
+  "defence": 24,
+  "max_hit": 14,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 200,
+    "max": 420
+   },
+   {
+    "item": "relic",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.5,
+    "min": 10,
+    "max": 30
+   },
+   {
+    "item": "arrows",
+    "chance": 0.5,
+    "min": 10,
+    "max": 30
+   }
+  ],
+  "aggro": 0,
+  "respawn": 200,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#b84838",
+   "cloth": "#d8283a"
+  },
+  "boss": true,
+  "scale": 1.2,
+  "weak": "stab",
+  "mark": "guardian_conquest",
+  "slam": {
+   "every": 8,
+   "delay": 3,
+   "damage": 18,
+   "shape": "line",
+   "warn": "levels its spear. Out of its path!"
+  }
+ },
+ "guardian_assimilation": {
+  "name": "Guardian of Assimilation",
+  "look": "guardian",
+  "level": 55,
+  "hp": 260,
+  "attack": 51,
+  "defence": 25,
+  "max_hit": 14,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 200,
+    "max": 420
+   },
+   {
+    "item": "relic",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.5,
+    "min": 10,
+    "max": 30
+   },
+   {
+    "item": "arrows",
+    "chance": 0.5,
+    "min": 10,
+    "max": 30
+   }
+  ],
+  "aggro": 0,
+  "respawn": 200,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#3a9a78",
+   "cloth": "#d8283a"
+  },
+  "boss": true,
+  "scale": 1.2,
+  "weak": "crush",
+  "mark": "guardian_assimilation",
+  "adapts": 15
+ },
+ "guardian_sacrifice": {
+  "name": "Guardian of Sacrifice",
+  "look": "guardian",
+  "level": 57,
+  "hp": 265,
+  "attack": 52,
+  "defence": 25,
+  "max_hit": 14,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 200,
+    "max": 420
+   },
+   {
+    "item": "relic",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.5,
+    "min": 10,
+    "max": 30
+   },
+   {
+    "item": "arrows",
+    "chance": 0.5,
+    "min": 10,
+    "max": 30
+   }
+  ],
+  "aggro": 0,
+  "respawn": 200,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#d8d0c0",
+   "cloth": "#d8283a"
+  },
+  "boss": true,
+  "scale": 1.2,
+  "weak": "slash",
+  "mark": "guardian_sacrifice",
+  "drains": 2
+ },
+ "guardian_perpetuity": {
+  "name": "Guardian of Perpetuity",
+  "look": "guardian",
+  "level": 60,
+  "hp": 245,
+  "attack": 53,
+  "defence": 26,
+  "max_hit": 15,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 200,
+    "max": 420
+   },
+   {
+    "item": "relic",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.5,
+    "min": 10,
+    "max": 30
+   },
+   {
+    "item": "arrows",
+    "chance": 0.5,
+    "min": 10,
+    "max": 30
+   }
+  ],
+  "aggro": 0,
+  "respawn": 200,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#4a5a8a",
+   "cloth": "#d8283a"
+  },
+  "boss": true,
+  "scale": 1.2,
+  "weak": "crush",
+  "mark": "guardian_perpetuity",
+  "rises": true,
+  "slam": {
+   "every": 11,
+   "delay": 3,
+   "damage": 17,
+   "shape": "ring",
+   "warn": "turns like a wheel. Close in, or far off!"
+  }
  }
 }

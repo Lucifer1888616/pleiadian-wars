@@ -5313,5 +5313,17 @@
   "defence": 3,
   "req": {},
   "quest": true
+ },
+ "unruled_seal": {
+  "name": "Seal of the Unruled",
+  "icon": "amulet",
+  "color": "#f2e8c0",
+  "value": 3000,
+  "slot": "neck",
+  "power": 6,
+  "accuracy": 7,
+  "defence": 6,
+  "req": {},
+  "quest": true
  }
 }

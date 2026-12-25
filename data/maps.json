@@ -5363,6 +5363,36 @@
     24
    ],
    [
+    "guardian_authority",
+    127,
+    12
+   ],
+   [
+    "guardian_hierarchy",
+    136,
+    14
+   ],
+   [
+    "guardian_conquest",
+    155,
+    16
+   ],
+   [
+    "guardian_assimilation",
+    163,
+    37
+   ],
+   [
+    "guardian_sacrifice",
+    147,
+    54
+   ],
+   [
+    "guardian_perpetuity",
+    125,
+    57
+   ],
+   [
     "moshe_reed",
     72,
     95

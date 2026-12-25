@@ -49,6 +49,9 @@ static func step(you: Dictionary, id: String, map: String, from: Vector2i) -> Di
 		return _person(foe, "%s (%d/%d)" % [_name(foe), state.kills, stage.kill.count], map, from)
 	for mark in stage.get("visit", []):
 		if not you.marks.has(mark):
+			# A mark is left by using a thing, or by overcoming a creature.
+			if DB.table("npcs").has(mark):
+				return _person(mark, "Overcome the %s" % _name(mark), map, from)
 			return _thing(mark, "%s the %s" % [DB.table("objects")[mark].action, DB.table("objects")[mark].name.to_lower()], map, from)
 	for book in stage.get("read", []):
 		if not you.lore.has(book):

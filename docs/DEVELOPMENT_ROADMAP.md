@@ -12,7 +12,7 @@
 | 6 Opening story and factions | Acts I to VIII, 12 of 13 factions (the thirteenth is the enemy) |
 | 7 Marches, Pale Wilderness, Saturnian Depths | All regions in the brief built, plus an anchorage and a temple |
 | 8 Multiplayer and security | Core works; friends and private messages; no guilds |
-| 9 Endgame, bosses, dimensional travel | 13 bosses, four of them optional, plus a siege captain |
+| 9 Endgame, bosses, dimensional travel | 19 bosses, ten of them optional, plus a siege captain |
 | 10 Optimise and polish | Ongoing |
 
 ## The first vertical slice
@@ -29,19 +29,14 @@ and load.
   commanders, personal storylines, and longer faction storylines than the two chapters each has.
 - Longer questlines for the seven arms: each has two short chapters today.
 - A longer Prophet's Road: it is seven quests. Visions are few.
-- In Act III, *The Six Faces of Dominion* is six monuments, not the
-  six Guardians as bosses.
+- In Act III, *The Six Faces of Dominion* is still six monuments; the six
+  Guardians are optional fights afterwards.
 - Species-specific animations and backgrounds.
 - Dimensional parasites as such: the Cube parasites are the only parasite.
 - Festivals, hymns, pilgrimages, offerings, religious debates.
 - Silver and gold currency, auction house, caravans, houses, estates, guild halls.
 - guild window, settings window.
 - Resonance, sorcery and discernment content beyond one source each.
-
-## Items you cannot yet obtain
-
-See `ITEM_DATABASE.md`: Radiant Path,  Saturnian
-and Sevenfold Divine sets, and most legendary weapons.
 
 ## Suggested next steps
 

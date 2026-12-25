@@ -5991,5 +5991,44 @@
   "campaign": "main",
   "optional": true,
   "deepens": "seventh_arm"
+ },
+ "guardians": {
+  "name": "The Six Guardians",
+  "giver": "moshe_reed",
+  "requires": "six_faces",
+  "offer": "The Faces are down, and I hoped that was all. It is not. What each Face stood for has got up and is standing beside the rubble. You need not go. If you do, do not fight any two the same way.",
+  "accept": "I'll go.",
+  "stages": [
+   {
+    "journal": "Overcome the six Guardians beside the fallen Faces in the Obsidian Marches, in any order.",
+    "visit": [
+     "guardian_authority",
+     "guardian_hierarchy",
+     "guardian_conquest",
+     "guardian_assimilation",
+     "guardian_sacrifice",
+     "guardian_perpetuity"
+    ],
+    "to": "moshe_reed",
+    "working": "Six of them, each by its Face. Watch what each one does before you decide what to do.",
+    "done": "All six. I notice you did not come back ruling anything. Keep this; it has no authority whatever.",
+    "reply": "Good."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 12000,
+    "strength": 12000,
+    "defense": 9000
+   },
+   "items": {
+    "unruled_seal": 1
+   },
+   "rep": {
+    "covenant": 120
+   }
+  },
+  "campaign": "main",
+  "optional": true
  }
 }

@@ -307,6 +307,8 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 			return _wraith(Color(colors.get("skin", "#dbe4ee")), Color(colors.get("cloth", "#8c9ab0")))
 		"troll":
 			return _troll(Color(colors.get("skin", "#93a8b8")), Color(colors.get("cloth", "#4c4a52")))
+		"guardian":
+			return _guardian(colors)
 		"crystal":
 			return _crystal(Color(colors.get("skin", "#8fd8e8")), Color(colors.get("cloth", "#d8f4ff")))
 		"crocodile":
@@ -1449,6 +1451,27 @@ static func _dragon(scales: Color, frost: Color) -> Node3D:
 			for t in [-0.07, 0.0, 0.07]:
 				b.tube([[foot, 0.04, 0.035], [foot + Vector3(t, -0.05, 0.13), 0.025, 0.02]], 6, scales.darkened(0.2))
 				b.rod(foot + Vector3(t, -0.05, 0.13), foot + Vector3(t * 1.2, -0.075, 0.2), 0.016, 0.001, 4, Color("#e8e4d8")))
+	return root
+
+## A Face's champion: armoured, crowned with a broken wheel of red, and with no
+## face of its own.
+static func _guardian(colors: Dictionary) -> Node3D:
+	var skin := Color(colors.get("skin", "#8a7ac8"))
+	var red := Color(colors.get("cloth", "#d8283a"))
+	var root := character("knight", {"skin": skin.to_html(), "cloth": skin.darkened(0.5).to_html(), "hair": "#101014", "eyes": "#ff3040"},
+		{"body": "steel_body", "legs": "steel_legs", "hands": "steel_hands", "feet": "steel_feet", "weapon": "steel_longsword"}, {})
+	_part(root, Vector3(0, 1.95, -0.14), "crown", func(b: Builder):
+		b.fixed = "metal"
+		for i in 12:
+			if i == 7:
+				continue  # the wheel is broken
+			var a := TAU * i / 12.0
+			var out := Vector3(sin(a), cos(a), 0)
+			b.rod(out * 0.26, out * 0.3 + Vector3(cos(a), -sin(a), 0) * 0.14, 0.025, 0.025, 4, skin)
+			b.rod(out * 0.3, out * 0.48, 0.035, 0.002, 4, red))
+	_part(root, Vector3(0, 1.6, 0.16), "mask", func(b: Builder):
+		b.blob(Vector3.ZERO, Vector3(0.11, 0.14, 0.05), skin.lightened(0.35), 8, 0.0)
+		b.box(Vector3(0, 0.02, 0.05), Vector3(0.13, 0.025, 0.01), red))
 	return root
 
 ## A standing figure grown out of clear stone.
