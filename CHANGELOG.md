@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Fixed: dying in a boat woke you on land still aboard, unable to move.
+- Fixed: things dropped or lost at sea lay on the water where nobody could
+  reach them. You can no longer drop from a boat, and what you lose by dying at
+  sea washes up at the nearest mooring.
+- Players in boats cannot be attacked. The fuzzer now goes to sea.
 - Faster server: a tick with 200 players takes under half the time it did.
   Clicking something far off no longer searches the whole map, routes are kept
   until they go stale, and route tables are built at startup.

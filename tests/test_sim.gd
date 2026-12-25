@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1655,3 +1655,33 @@ func _routes() -> void:
 		sound = sound and map.can_step(last, step)
 		last = step
 	check(sound, "and every step of it can be taken")
+
+func _at_sea() -> void:
+	var sim := Sim.new(101)
+	sim.pvp_enabled = true
+	var p := sim.add_player(1, "Castaway")
+	var other := sim.add_player(2, "Shore")
+	var map: GameMap = sim.maps.world
+	var mooring: Dictionary = map.objects.filter(func(o): return o.type == "mooring")[0]
+	var afloat := func():
+		for d in GameMap.DIRS:
+			if map.sailable(mooring.pos + d):
+				p.pos = mooring.pos + d
+				p.aboard = true
+	afloat.call()
+	var slot_of := p.inv.find(["bread", 1])
+	sim.command(1, {"t": "item", "slot": slot_of, "action": "drop"})
+	sim.command(1, {"t": "drop_all", "slot": slot_of})
+	check(sim.ground.is_empty() and p.count("bread") == 5, "nothing is dropped overboard")
+	check(sim.pvp_refusal(other, p) == "Not across the water.", "a boat cannot be attacked")
+	p.venom = 40
+	p.hp = 1
+	run(sim, 10)
+	check(not p.aboard and map.walkable(p.pos) and p.hp > 1, "poison at sea wakes you ashore, out of the boat")
+	check(not sim.ground.is_empty(), "something fell")
+	for g in sim.ground.values():
+		check(map.walkable(g.pos) and Sim._distance(g.pos, mooring.pos) <= 2, "and washed up by the mooring")
+	sim.command(1, {"t": "walk", "x": p.pos.x + 3, "y": p.pos.y})
+	var from := p.pos
+	run(sim, 6)
+	check(p.pos != from, "and can walk again")

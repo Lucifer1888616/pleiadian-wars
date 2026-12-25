@@ -694,6 +694,8 @@ func in_pvp(p: PlayerState) -> bool:
 func pvp_refusal(p: PlayerState, other: PlayerState) -> String:
 	if not pvp_enabled:
 		return "This server does not allow player combat."
+	if p.aboard or other.aboard:
+		return "Not across the water."
 	if not in_pvp(p) or not in_pvp(other):
 		return "You can only fight other players in the contested zone."
 	if absi(p.combat_level() - other.combat_level()) > PVP_LEVEL_RANGE:
@@ -993,6 +995,8 @@ func _die(p: PlayerState, killer: PlayerState = null) -> void:
 	carried.sort_custom(func(a, b): return int(DB.item(a[0]).value) > int(DB.item(b[0]).value))
 	p.inv.fill(null)
 	p.equip = {}
+	# What falls from a boat washes up at the nearest mooring.
+	var fell := _ashore(p) if p.aboard else p.pos
 	for tool in tools:
 		p.add_item(tool, 1)
 	for stack in shots:
@@ -1005,9 +1009,9 @@ func _die(p: PlayerState, killer: PlayerState = null) -> void:
 			qty -= 1
 		if qty > 0:
 			if killer == null or DB.item(item).get("quest", false):
-				_drop(p.map_id, p.pos, item, qty, p.name, DEATH_PILE_LIFE, true)
+				_drop(p.map_id, fell, item, qty, p.name, DEATH_PILE_LIFE, true)
 			else:
-				_drop(p.map_id, p.pos, item, qty, killer.name, LOOT_LIFE, false)
+				_drop(p.map_id, fell, item, qty, killer.name, LOOT_LIFE, false)
 	for n in npcs.values():
 		if n.target == p.id:
 			n.target = 0
@@ -1015,6 +1019,8 @@ func _die(p: PlayerState, killer: PlayerState = null) -> void:
 	p.renewal = 0
 	p.venom = 0
 	p.pvp_timer = 0
+	p.aboard = false
+	p.path.clear()
 	var home := "sanctuary" if p.quests.get("journey", {}).get("done", false) else "greenriver"
 	if campaign == "reed":
 		home = "hermitage"
@@ -1155,6 +1161,20 @@ func _choose_faith(p: PlayerState, id: String) -> void:
 	var before := p.faith
 	p.faith = here
 	p.message("You take up the way of %s.%s" % [faiths[here].name, "" if before == "" else " You leave %s as a friend." % faiths[before].name])
+
+## Somewhere to stand beside the mooring nearest a boat.
+func _ashore(p: PlayerState) -> Vector2i:
+	var map: GameMap = maps[p.map_id]
+	var best := map.spawn
+	var best_d := INF
+	for o in map.objects:
+		if o.type == "mooring" and float(p.pos.distance_squared_to(o.pos)) < best_d:
+			for d in GameMap.DIRS:
+				if map.walkable(o.pos + d):
+					best = o.pos + d
+					best_d = p.pos.distance_squared_to(o.pos)
+					break
+	return best
 
 ## Into the boat from a jetty, or out of it onto one.
 func _moor(p: PlayerState, obj: Dictionary) -> void:
@@ -1383,6 +1403,9 @@ func _item_action(p: PlayerState, slot: int, verb: String) -> void:
 					p.venom = 0
 					p.message("The poison is stopped.")
 		"drop":
+			if p.aboard:
+				p.message("It would go to the bottom. Put in first.")
+				return
 			if def.get("quest", false):
 				p.message("That belongs to your story. Keep it, or bank it.")
 				return

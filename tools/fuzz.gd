@@ -30,7 +30,9 @@ func _init() -> void:
 	print("fuzz: %d commands, %d kinds of fault" % [sent, broken.size()])
 	quit(1 if broken.size() > 0 else 0)
 
-func fault(what: String) -> void:
+func fault(what: String, detail: String = "") -> void:
+	if not broken.has(what) and detail != "":
+		print("first ", what, ": ", detail)
 	broken[what] = broken.get(what, 0) + 1
 
 func note(p: PlayerState) -> void:
@@ -64,10 +66,25 @@ func junk(depth: int = 0) -> Variant:
 		10: return [junk(depth + 1), junk(depth + 1)]
 		_: return {"t": junk(depth + 1), "x": junk(depth + 1)}
 
-const VERBS := ["walk", "interact", "run", "stance", "retaliate", "look", "ability", "create", "item", "drop_all",
+const VERBS := ["faith", "walk", "interact", "run", "stance", "retaliate", "look", "ability", "create", "item", "drop_all",
 	"swap", "unequip", "dialogue", "bank", "shop", "craft", "trade", "chat", "friend", "whisper", "spell", "close"]
 const FIELDS := ["x", "y", "kind", "id", "action", "on", "style", "part", "index", "species", "name", "slot", "a", "b",
 	"choice", "op", "item", "qty", "stage", "text", "to", "hair", "skin", "tunic"]
+
+## Now and then somebody is put to sea with a boat of their own.
+func launch(p: PlayerState) -> void:
+	var moorings: Array = sim.maps.world.objects.filter(func(o): return o.type == "mooring")
+	var at: Vector2i = pick(moorings).pos
+	for d in GameMap.DIRS:
+		if sim.maps.world.sailable(at + d):
+			p.map_id = "world"
+			p.pos = at + d
+			p.aboard = true
+			p.path.clear()
+			p.action = {}
+			p.ui = {"type": ""}
+			reached.launched = reached.get("launched", 0) + 1
+			return
 
 func nonsense() -> Dictionary:
 	var c := {"t": pick(VERBS) if rng.randf() < 0.9 else junk()}
@@ -94,6 +111,14 @@ func sensible(id: int) -> Dictionary:
 	if p.ui.type == "trade" and rng.randf() < 0.8:
 		return {"t": "trade", "op": pick(["offer", "offer", "remove", "accept", "accept", "accept", "decline"]), "slot": slot,
 			"qty": pick([1, 3, 1000000000]), "item": "bread", "stage": sim.trades[id].stage if sim.trades.has(id) else 1}
+	if p.ui.type == "faith" and rng.randf() < 0.7:
+		return {"t": "faith", "id": pick(DB.table("faiths").keys() + [""])}
+	if p.aboard and rng.randf() < 0.5:
+		var moorings: Array = map.objects.filter(func(o): return o.type == "mooring" and Sim._distance(o.pos, p.pos) < 30)
+		var m: Variant = pick(moorings)
+		if m and rng.randf() < 0.3:
+			return {"t": "interact", "kind": "object", "id": m.id}
+		return {"t": "walk", "x": p.pos.x + rng.randi_range(-12, 12), "y": p.pos.y + rng.randi_range(-12, 12)}
 	match rng.randi() % 10:
 		0:
 			return {"t": "walk", "x": p.pos.x + rng.randi_range(-12, 12), "y": p.pos.y + rng.randi_range(-12, 12)}
@@ -127,11 +152,15 @@ func shuffle_about(id: int) -> void:
 	var p: PlayerState = sim.players[id]
 	if sim.trades.has(id):
 		return
+	p.aboard = false
 	if rng.randf() < 0.5:
 		# Beside another player, so they can trade and fight.
 		var other: PlayerState = sim.players[pick(sim.players.keys())]
 		p.map_id = other.map_id
 		p.pos = other.pos
+		p.aboard = other.aboard
+		if other.aboard:
+			p.marks.boat = "yes"
 	else:
 		var map_id: String = pick(sim.maps.keys())
 		var map: GameMap = sim.maps[map_id]
@@ -144,6 +173,12 @@ func shuffle_about(id: int) -> void:
 	p.path.clear()
 	p.action = {}
 	p.ui = {"type": ""}
+	p.marks.boat = "yes"
+	if rng.randf() < 0.25:
+		launch(p)
+	if rng.randf() < 0.15:
+		p.venom = 40
+		p.hp = rng.randi_range(1, 4)
 	for i in 4:
 		p.add_item(pick(DB.table("items").keys()), pick([1, 1, 5, 1000]))
 	p.add_item("copper_coin", 5000)
@@ -164,8 +199,11 @@ func check_player(p: PlayerState) -> void:
 	if not sim.maps.has(p.map_id):
 		fault("unknown map " + p.map_id)
 		return
-	if not sim.maps[p.map_id].walkable(p.pos):
-		fault("standing in something solid on " + p.map_id)
+	if p.aboard:
+		if not sim.maps[p.map_id].sailable(p.pos):
+			fault("a boat out of the water", "%s %s %s" % [p.pos, p.action, p.ui.type])
+	elif not sim.maps[p.map_id].walkable(p.pos):
+		fault("standing in something solid on " + p.map_id, "%s %s %s aboard=%s water=%s" % [p.pos, p.action, p.ui.type, p.aboard, sim.maps[p.map_id].water.has(p.pos)])
 	if p.hp < 0 or p.hp > p.level("vitality"):
 		fault("hit points out of range")
 	if p.energy < 0 or p.energy > 100:
@@ -200,6 +238,8 @@ func check_world() -> void:
 	for g in sim.ground.values():
 		if g.qty < 1 or not DB.table("items").has(g.item):
 			fault("bad thing on the ground")
+		if not sim.maps[g.map].walkable(g.pos) and sim.maps[g.map].water.has(g.pos):
+			fault("something lies on open water, out of reach", "%s %s death=%s owner=%s" % [g.pos, g.item, g.death, g.owner])
 	for n in sim.npcs.values():
 		if n.alive and n.hp <= 0:
 			fault("walking dead: " + n.type)
