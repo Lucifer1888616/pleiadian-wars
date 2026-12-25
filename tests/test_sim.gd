@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1903,3 +1903,42 @@ func _conversation() -> void:
 		for option in topics:
 			var text: String = nodes[option.goto].text
 			check(text.length() > 10 and text.length() < 260, "%s: a reply that fits the window" % n.type)
+
+func _fellowship() -> void:
+	var sim := Sim.new(127)
+	var names := ["Finisher", "Friend", "Toucher", "Watcher"]
+	var who: Array = []
+	for i in names.size():
+		who.append(sim.add_player(i + 1, names[i]))
+	var boss := {}
+	for n in sim.npcs.values():
+		if n.type == "guardian_authority":
+			boss = n
+	var full := int(DB.table("npcs")[boss.type].hp)
+	for p in who:
+		p.map_id = boss.map
+		p.pos = beside(sim.maps[boss.map], boss.pos)
+		p.quests.guardians = {"stage": 0, "kills": 0, "done": false}
+	who[0].quests.bounty = {"stage": 0, "kills": 0, "done": true}
+	sim._wound(who[0], boss, full / 2)
+	sim._wound(who[1], boss, full / 2)
+	sim._wound(who[2], boss, 1)
+	sim._kill_npc(who[0], boss)
+	check(who[0].marks.has("guardian_authority") and who[1].marks.has("guardian_authority"), "a fight won together counts for both")
+	check(not who[2].marks.has("guardian_authority") and not who[3].marks.has("guardian_authority"), "a scratch or a look does not")
+	check(not boss.has("wounds"), "and it is forgotten afterwards")
+	# Quest counts are shared too, but not with someone who has left.
+	var rat := {}
+	for n in sim.npcs.values():
+		if n.type == "giant_rat":
+			rat = n
+	for p in who:
+		p.map_id = rat.map
+		p.pos = beside(sim.maps[rat.map], rat.pos)
+		p.quests.under_rats = {"stage": 0, "kills": 0, "done": false}
+	sim._wound(who[1], rat, 5)
+	sim._wound(who[3], rat, 5)
+	who[3].map_id = "world"
+	sim._kill_npc(who[0], rat)
+	check(who[0].quests.under_rats.kills == 1 and who[1].quests.under_rats.kills == 1, "both count the kill")
+	check(who[3].quests.under_rats.kills == 0, "one who has gone does not")

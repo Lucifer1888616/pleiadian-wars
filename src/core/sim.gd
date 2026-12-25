@@ -643,6 +643,7 @@ func _attack_npc(p: PlayerState, n: Dictionary) -> void:
 		dealt = int(dealt * 0.2)
 	var dmg := mini(dealt, n.hp)
 	n.hp -= dmg
+	_wound(p, n, dmg)
 	_hit_event(p.map_id, n.pos, dmg, p.pos, weapon.style)
 	_combat_xp(p, dmg)
 	if n.target == 0:
@@ -674,6 +675,7 @@ func _spell_effect(p: PlayerState, n: Dictionary, dmg: int) -> void:
 				continue
 			var hurt := mini(share, other.hp)
 			other.hp -= hurt
+			_wound(p, other, hurt)
 			_hit_event(p.map_id, other.pos, hurt, p.pos, "sorcery")
 			_combat_xp(p, hurt)
 			if other.target == 0:
@@ -734,6 +736,23 @@ func _attack_player(p: PlayerState, other: PlayerState) -> void:
 	elif other.retaliate and other.action.is_empty() and other.ui.type == "":
 		other.action = {"kind": "player", "id": p.id, "verb": "attack", "wait": 0}
 
+## Keeps count of who has done how much to a creature.
+func _wound(p: PlayerState, n: Dictionary, hurt: int) -> void:
+	var by: Dictionary = n.get_or_add("wounds", {})
+	by[p.id] = by.get(p.id, 0) + hurt
+
+## Whoever struck the last blow, and everyone else still by who did a tenth of
+## the work: a fight won together counts for all who fought it.
+func _sharers(p: PlayerState, n: Dictionary) -> Array:
+	var out: Array = [p]
+	var tenth := maxi(int(DB.table("npcs")[n.type].hp) / 10, 1)
+	var by: Dictionary = n.get("wounds", {})
+	for id in by:
+		var other: PlayerState = players.get(id)
+		if other != null and other != p and by[id] >= tenth and other.map_id == n.map and _distance(other.pos, n.pos) <= VIEW:
+			out.append(other)
+	return out
+
 func _kill_npc(p: PlayerState, n: Dictionary) -> void:
 	var def: Dictionary = DB.table("npcs")[n.type]
 	if def.get("rises", false) and not n.get("risen", false):
@@ -742,8 +761,11 @@ func _kill_npc(p: PlayerState, n: Dictionary) -> void:
 		p.message("%s will not accept that it has ended, and stands up again." % def.name)
 		return
 	n.erase("risen")
+	var sharers := _sharers(p, n)
+	n.erase("wounds")
 	if def.has("mark"):
-		p.marks[def.mark] = "slain"
+		for who in sharers:
+			who.marks[def.mark] = "slain"
 	for other in players.values():
 		if other.map_id == n.map and _distance(other.pos, n.pos) <= VIEW:
 			other.events.append({"t": "fall", "x": n.pos.x, "y": n.pos.y})
@@ -756,14 +778,15 @@ func _kill_npc(p: PlayerState, n: Dictionary) -> void:
 	for drop in def.drops:
 		if rng.randf() < float(drop.chance):
 			_drop(n.map, n.pos, drop.item, rng.randi_range(int(drop.min), int(drop.max)), p.name, LOOT_LIFE, false)
-	for quest in p.quests:
-		var state: Dictionary = p.quests[quest]
-		if state.done:
-			continue
-		var stage: Dictionary = DB.table("quests")[quest].stages[state.stage]
-		if stage.has("kill") and stage.kill.npc == n.type and state.kills < int(stage.kill.count):
-			state.kills += 1
-			p.message("%s: %d/%d" % [def.name, state.kills, int(stage.kill.count)])
+	for who in sharers:
+		for quest in who.quests:
+			var state: Dictionary = who.quests[quest]
+			if state.done:
+				continue
+			var stage: Dictionary = DB.table("quests")[quest].stages[state.stage]
+			if stage.has("kill") and stage.kill.npc == n.type and state.kills < int(stage.kill.count):
+				state.kills += 1
+				who.message("%s: %d/%d" % [def.name, state.kills, int(stage.kill.count)])
 
 func _hit_event(map_id: String, at: Vector2i, dmg: int, from: Vector2i, style: String) -> void:
 	for p in players.values():
@@ -795,6 +818,7 @@ func _tick_npc(n: Dictionary) -> void:
 		n.erase("ward_turn")
 		n.erase("summoned")
 		n.erase("risen")
+		n.erase("wounds")
 	if target == null and int(def.aggro) > 0:
 		for p in players.values():
 			if p.map_id == n.map and not p.aboard and p.active != "unbowed" and notices(def, p.quests) and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \
