@@ -59,8 +59,10 @@ func _draw() -> void:
 		draw_polyline(pts, Color(0, 0, 0, 0.8), 1.0)
 	match def.icon:
 		"blade":
-			poly.call([[25, 2], [30, 2], [30, 7], [13, 24], [8, 19]], c)
-			poly.call([[5, 17], [15, 27], [12, 30], [2, 20]], Color("#8a8f9e"))
+			poly.call([[24, 2], [30, 2], [30, 8], [14, 24], [8, 18]], c)
+			poly.call([[24, 2], [30, 2], [11, 21], [8, 18]], c.lightened(0.28))
+			poly.call([[4, 16], [8, 12], [20, 24], [16, 28]], c.darkened(0.3))
+			poly.call([[8, 21], [11, 24], [5, 31], [1, 27]], Color("#6a4a2a"))
 		"pistol":
 			poly.call([[3, 8], [29, 8], [29, 16], [15, 16], [12, 29], [5, 29], [8, 16], [3, 16]], c)
 		"focus", "shard":
@@ -84,11 +86,26 @@ func _draw() -> void:
 			poly.call([[10, 7], [22, 7], [28, 16], [22, 25], [10, 25], [4, 16]], c)
 			poly.call([[16, 10], [21, 16], [16, 22], [11, 16]], c.darkened(0.25))
 		"helm":
-			poly.call([[5, 26], [6, 12], [16, 4], [26, 12], [27, 26], [20, 26], [20, 17], [12, 17], [12, 26]], c)
+			# a full helm seen a little from the side
+			poly.call([[7, 29], [5, 12], [11, 4], [21, 3], [27, 11], [26, 29], [18, 31]], c)
+			poly.call([[5, 12], [11, 4], [21, 3], [27, 11], [17, 10]], c.lightened(0.3))
+			poly.call([[8, 14], [26, 13], [26, 17], [8, 18]], Color("#120e10"))
+			poly.call([[15, 10], [19, 10], [18, 31], [15, 30]], c.lightened(0.18))
+			for i in 3:
+				draw_line(o + Vector2(20 + i * 2, 21), o + Vector2(20 + i * 2, 25), Color(0, 0, 0, 0.6), 1.0)
 		"body":
-			poly.call([[2, 8], [11, 4], [16, 8], [21, 4], [30, 8], [27, 17], [23, 15], [23, 29], [9, 29], [9, 15], [5, 17]], c)
+			# a platebody: shoulder caps, a ridged breast and a fauld
+			poly.call([[8, 6], [13, 3], [16, 7], [19, 3], [24, 6], [23, 22], [9, 22]], c)
+			poly.call([[2, 9], [8, 4], [11, 11], [6, 17], [2, 15]], c.lightened(0.22))
+			poly.call([[30, 9], [24, 4], [21, 11], [26, 17], [30, 15]], c.darkened(0.12))
+			poly.call([[9, 22], [23, 22], [26, 30], [6, 30]], c.darkened(0.22))
+			poly.call([[9, 6], [16, 9], [16, 21], [10, 20]], c.lightened(0.18))
 		"legs":
-			poly.call([[8, 3], [24, 3], [27, 30], [19, 30], [16, 14], [13, 30], [5, 30]], c)
+			# platelegs: a belt, two tapered plates and knee cops
+			poly.call([[7, 3], [25, 3], [27, 30], [19, 30], [16, 13], [13, 30], [5, 30]], c)
+			poly.call([[7, 3], [25, 3], [25, 7], [7, 7]], c.darkened(0.3))
+			poly.call([[8, 18], [13, 15], [13, 22], [7, 23]], c.lightened(0.3))
+			poly.call([[19, 15], [24, 18], [25, 23], [19, 22]], c.lightened(0.15))
 		"dagger":
 			poly.call([[24, 5], [27, 8], [15, 22], [10, 19]], c)
 			poly.call([[7, 17], [17, 25], [14, 28], [4, 20]], Color("#8a6a3a"))
@@ -150,8 +167,11 @@ func _draw() -> void:
 			for i in 4:
 				draw_line(o + Vector2(10, 10 + i * 4), o + Vector2(22, 10 + i * 4), Color(0, 0, 0, 0.45), 1.0)
 		"shield":
-			poly.call([[4, 5], [28, 5], [26, 21], [16, 30], [6, 21]], c)
-			poly.call([[10, 10], [22, 10], [16, 22]], c.lightened(0.35))
+			# a kite shield, lit from the left, with its star
+			poly.call([[5, 8], [9, 3], [16, 1], [23, 3], [27, 8], [24, 20], [16, 31], [8, 20]], c.darkened(0.15))
+			poly.call([[8, 9], [16, 5], [16, 26], [10, 18]], c.lightened(0.18))
+			poly.call([[16, 5], [24, 9], [22, 18], [16, 26]], c)
+			poly.call([[16, 8], [18, 12], [22, 13], [18, 15], [16, 19], [14, 15], [10, 13], [14, 12]], c.lightened(0.5))
 	if qty > 1:
 		var label := str(qty) if qty < 100000 else "%dK" % (qty / 1000)
 		if qty >= 10000000:

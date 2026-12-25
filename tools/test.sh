@@ -6,6 +6,11 @@ cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
 saves="user://test-server-$$"
 "$GODOT" --headless --path . --import >/dev/null 2>&1
+# Every script must compile: the rule tests never load the drawing code.
+compile_log="$(mktemp)"
+"$GODOT" --headless --path . -s res://tools/compile.gd >"$compile_log" 2>&1 || true
+if grep -q "SCRIPT ERROR\|Parse Error" "$compile_log"; then echo "compile: script errors"; cat "$compile_log"; exit 1; fi
+rm -f "$compile_log"
 test_log="$(mktemp)"
 "$GODOT" --headless --path . -s res://tests/test_sim.gd 2>&1 | tee "$test_log"
 # A script error abandons a test without failing it.

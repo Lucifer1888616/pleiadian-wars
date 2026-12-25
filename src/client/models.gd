@@ -316,6 +316,16 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 			return _guardian(colors)
 		"crab":
 			return _crab(Color(colors.get("skin", "#d8643a")))
+		"rat":
+			return _rat(Color(colors.get("skin", "#7a6a5a")))
+		"bat":
+			return _bat(Color(colors.get("skin", "#4a3a5a")))
+		"spider":
+			return _spider(Color(colors.get("skin", "#2a2430")))
+		"boar":
+			return _boar(Color(colors.get("skin", "#5a3a28")))
+		"bear":
+			return _bear(Color(colors.get("skin", "#6a4426")))
 		"crystal":
 			return _crystal(Color(colors.get("skin", "#8fd8e8")), Color(colors.get("cloth", "#d8f4ff")))
 		"crocodile":
@@ -410,7 +420,8 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 				for i in 3:
 					var y := 0.035 - i * 0.042
 					b.loft([[Vector3(side * 0.022, y + 0.028, 0), 0.06 - i * 0.004, 0.068 - i * 0.004],
-						[Vector3(side * 0.03, y - 0.022, 0), 0.092 - i * 0.008, 0.092 - i * 0.008]], 8, chest.lightened(0.18 - i * 0.05)))
+						[Vector3(side * 0.03, y - 0.022, 0), 0.092 - i * 0.008, 0.092 - i * 0.008]], 8, chest.lightened(0.18 - i * 0.05))
+				b.blob(Vector3(side * 0.035, 0.035, 0), Vector3(0.115, 0.085, 0.11), chest.lightened(0.1), 8, 0.0))
 		var elbow := _part(arm, Vector3(side * 0.018, -upper, 0), "elbow", func(b: Builder):
 			var fat := maxf(thin, 0.62)
 			var glove := Color(gloves.color) if not gloves.is_empty() else skin
@@ -435,9 +446,9 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 				var sc := Color(DB.item(equip.shield).color)
 				b.fixed = "metal"
 				b.smooth = false
-				# a heater shield: flat top, sides drawing in to a point
-				var rim: Array[Vector2] = [Vector2(-0.18, -0.27), Vector2(0.18, -0.27), Vector2(0.18, -0.47), Vector2(0.11, -0.64),
-					Vector2(0, -0.75), Vector2(-0.11, -0.64), Vector2(-0.18, -0.47)]
+				# a kite shield: a rounded top drawing down to a long point
+				var rim: Array[Vector2] = [Vector2(-0.19, -0.3), Vector2(-0.11, -0.23), Vector2(0, -0.2), Vector2(0.11, -0.23), Vector2(0.19, -0.3),
+					Vector2(0.18, -0.48), Vector2(0.1, -0.68), Vector2(0, -0.86), Vector2(-0.1, -0.68), Vector2(-0.18, -0.48)]
 				var outer := Vector3(-0.105, -0.46, 0.05)
 				var inner := Vector3(-0.07, -0.46, 0.05)
 				for i in rim.size():
@@ -450,9 +461,10 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 					b.tri(outer, fu, fv, sc.darkened(0.05 * (i % 2)), inner)
 					b.tri(inner, bu, bv, sc.darkened(0.3), outer)
 					b.quad(fu, fv, bv, bu, sc.lightened(0.18), Vector3(-0.078, -0.46, 0.05))
-				b.box(Vector3(-0.11, -0.47, 0.05), Vector3(0.012, 0.42, 0.035), Color("#e0b83a"))
-				b.box(Vector3(-0.11, -0.4, 0.05), Vector3(0.012, 0.035, 0.3), Color("#e0b83a"))
-				b.blob(Vector3(-0.112, -0.44, 0.05), Vector3(0.028, 0.06, 0.06), Color("#e0b83a"), 8, 0.0))
+				# a broad paler chevron and a seven-pointed star, our own device
+				for wing in [-1.0, 1.0]:
+					b.rod(Vector3(-0.112, -0.62, 0.05 + wing * 0.11), Vector3(-0.112, -0.5, 0.05), 0.022, 0.022, 4, sc.lightened(0.35))
+				b.blob(Vector3(-0.114, -0.38, 0.05), Vector3(0.02, 0.055, 0.055), sc.lightened(0.45), 7, 0.0))
 			shield.rotation.x = 0.08
 		if side > 0 and (equip.has("weapon") or extra.has("staff")):
 			_part(elbow, grip, "weapon", func(b: Builder):
@@ -494,6 +506,9 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 			b.loft([[Vector3(0, neck - 0.04, -0.004), 0.05 * maxf(thin, 0.8), 0.052 * maxf(thin, 0.8)], [Vector3(0, neck + 0.075, 0.004), 0.044 * maxf(thin, 0.8), 0.046 * maxf(thin, 0.8)]], 8, skin)
 			b.loft([[Vector3(0, neck - 0.015, -0.004), 0.072 * thin, 0.068 * thin], [Vector3(0, neck + 0.012, -0.002), 0.058 * thin, 0.058 * thin]], 10, chest.darkened(0.3))
 			if plate:
+				# a raised collar, and a skirt of plate over the hips
+				b.loft([[Vector3(0, 0.5 * y, -0.004), 0.12 * thin, 0.1 * thin], [Vector3(0, 0.575 * y, -0.004), 0.082 * thin, 0.08 * thin]], 10, chest.lightened(0.16))
+				b.loft([[Vector3(0, 0.03, 0), 0.158 * thin, 0.114 * thin], [Vector3(0, -0.1, 0), 0.19 * thin, 0.14 * thin]], 10, chest.darkened(0.14), 2.0, false)
 				b.loft([[Vector3(0, 0.17 * y, 0.014), 0.142 * thin, 0.1 * thin], [Vector3(0, 0.33 * y, 0.022), 0.188 * thin, 0.12 * thin],
 					[Vector3(0, 0.44 * y, 0.012), 0.188 * thin, 0.11 * thin]], 10, chest.lightened(0.1))
 				b.box(Vector3(0, 0.31 * y, 0.14 * thin), Vector3(0.016, 0.26 * y, 0.016), chest.darkened(0.2))
@@ -637,13 +652,18 @@ static func _head(b: Builder, look: String, neck: float, skin: Color, hair: Colo
 		if helm.get("kind", "") == "cloth":
 			_hood(b, neck, colour)
 		else:
-			# a domed helm with a brow band, nasal and cheek guards
-			b.loft([[at.call(0, 0.175, -0.008), 0.143, 0.148], [at.call(0, 0.235, -0.012), 0.132, 0.138], [at.call(0, 0.295, -0.016), 0.085, 0.09],
-				[at.call(0, 0.325, -0.018), 0.02, 0.022]], 12, colour)
-			b.loft([[at.call(0, 0.165, -0.008), 0.149, 0.154], [at.call(0, 0.195, -0.009), 0.147, 0.152]], 12, colour.darkened(0.22))
-			b.loft([[at.call(0, 0.03, -0.02), 0.13, 0.13], [at.call(0, 0.175, -0.008), 0.142, 0.147]], 12, colour.darkened(0.08), 0.35, false)
-			b.box(at.call(0, 0.13, 0.148), Vector3(0.022, 0.085, 0.014), colour)
-			b.box(at.call(0, 0.33, -0.018), Vector3(0.018, 0.04, 0.2), Color(helm.get("trim", "#%s" % colour.lightened(0.3).to_html(false))))
+			# a full helm: a closed barrel and dome, a slit to see through, a
+			# ridge down the front and breathing holes
+			b.loft([[at.call(0, -0.02, 0.01), 0.125, 0.14], [at.call(0, 0.03, 0.012), 0.148, 0.168], [at.call(0, 0.19, 0.004), 0.16, 0.172],
+				[at.call(0, 0.27, -0.006), 0.142, 0.152], [at.call(0, 0.32, -0.012), 0.09, 0.1], [at.call(0, 0.34, -0.015), 0.02, 0.022]], 16, colour)
+			b.loft([[at.call(0, -0.035, 0.01), 0.14, 0.155], [at.call(0, -0.005, 0.01), 0.142, 0.158]], 16, colour.darkened(0.3))
+			b.box(at.call(0, 0.145, 0.17), Vector3(0.2, 0.034, 0.014), Color("#0c0a0c"))
+			b.box(at.call(0, 0.185, 0.172), Vector3(0.23, 0.026, 0.022), colour.lightened(0.2))
+			b.box(at.call(0, 0.08, 0.172), Vector3(0.026, 0.11, 0.022), colour.lightened(0.2))
+			for x in [-0.07, -0.042, 0.042, 0.07]:
+				for y in [0.035, 0.07]:
+					b.box(at.call(x, y, 0.168 - absf(x) * 0.1), Vector3(0.012, 0.018, 0.01), Color("#1a1618"))
+			b.box(at.call(0, 0.32, -0.02), Vector3(0.026, 0.05, 0.23), colour.lightened(0.12))
 	elif extra.has("hood"):
 		_hood(b, neck, Color(extra.hood))
 	if extra.has("crown"):
@@ -688,9 +708,9 @@ static func _weapon(b: Builder, id: String) -> void:
 	match family:
 		"dagger", "shortsword", "longsword", "bastard", "greatsword":
 			var length: float = {"dagger": 0.24, "shortsword": 0.44, "longsword": 0.68, "bastard": 0.78, "greatsword": 0.95}[family]
-			var width: float = 0.11 if family == "greatsword" else 0.07
+			var width: float = 0.14 if family == "greatsword" else 0.095
 			b.box(Vector3(0, y, 0.02), Vector3(0.05, 0.05, 0.14), grip)
-			b.box(Vector3(0, y, 0.1), Vector3(0.05, 0.22, 0.04), Color("#e0b83a"))
+			b.box(Vector3(0, y, 0.1), Vector3(0.06, 0.24, 0.05), c.darkened(0.25))
 			b.box(Vector3(0, y, 0.12 + length * 0.42), Vector3(0.035, width, length * 0.84), c)
 			b.box(Vector3(0, y, 0.12 + length * 0.42), Vector3(0.04, width * 0.22, length * 0.78), c.darkened(0.2))
 			# a true point
@@ -1468,6 +1488,109 @@ static func _guardian(colors: Dictionary) -> Node3D:
 		b.box(Vector3(0, 0.02, 0.05), Vector3(0.13, 0.025, 0.01), red))
 	return root
 
+## High humped shoulders, a round head with round ears, and barely a tail.
+static func _bear(fur: Color) -> Node3D:
+	var root := Node3D.new()
+	root.set_meta("beast", true)
+	var torso := _part(root, Vector3(0, 0.72, 0), "torso", func(b: Builder):
+		b.tube([[Vector3(0, -0.02, -0.62), 0.2, 0.2], [Vector3(0, 0.0, -0.35), 0.37, 0.34], [Vector3(0, 0.02, 0.05), 0.35, 0.34],
+			[Vector3(0, 0.12, 0.34), 0.39, 0.42], [Vector3(0, 0.05, 0.6), 0.22, 0.24]], 10, fur, fur.darkened(0.12))
+		b.blob(Vector3(0, 0.0, -0.66), Vector3(0.07, 0.07, 0.07), fur.darkened(0.15), 6, 0.0))
+	_part(torso, Vector3(0, 0.1, 0.62), "head", func(b: Builder):
+		b.blob(Vector3(0, 0.02, 0.08), Vector3(0.23, 0.21, 0.2), fur.lightened(0.04), 9, 0.04)
+		b.tube([[Vector3(0, -0.04, 0.2), 0.12, 0.1], [Vector3(0, -0.07, 0.38), 0.075, 0.065]], 8, fur.lightened(0.25))
+		b.blob(Vector3(0, -0.05, 0.4), Vector3(0.045, 0.035, 0.03), Color("#140e0c"), 6, 0.0)
+		for x in [-0.16, 0.16]:
+			b.blob(Vector3(x, 0.21, 0.04), Vector3(0.075, 0.08, 0.04), fur.darkened(0.1), 7, 0.0)
+			b.blob(Vector3(x * 0.55, 0.08, 0.26), Vector3(0.025, 0.025, 0.02), Color("#140e0c"), 5, 0.0))
+	for leg in [["leg_l", -0.23, 0.34], ["leg_r", 0.23, 0.34], ["arm_l", -0.23, -0.36], ["arm_r", 0.23, -0.36]]:
+		_part(root, Vector3(leg[1], 0.62, leg[2]), leg[0], func(b: Builder):
+			b.tube([[Vector3(0, 0.05, 0), 0.17, 0.17], [Vector3(0, -0.3, 0.01), 0.12, 0.12], [Vector3(0, -0.56, 0.02), 0.1, 0.1]], 8, fur.darkened(0.08))
+			b.blob(Vector3(0, -0.57, 0.07), Vector3(0.12, 0.06, 0.15), fur.darkened(0.18), 7, 0.0)
+			for t in [-0.06, 0.0, 0.06]:
+				b.rod(Vector3(t, -0.59, 0.19), Vector3(t, -0.62, 0.27), 0.017, 0.002, 3, Color("#e8e0c8")))
+	return root
+
+## A long low body, a pointed nose and a bare tail.
+static func _rat(fur: Color) -> Node3D:
+	var root := Node3D.new()
+	root.set_meta("beast", true)
+	var torso := _part(root, Vector3(0, 0.22, 0), "torso", func(b: Builder):
+		b.tube([[Vector3(0, 0.0, -0.3), 0.07, 0.07], [Vector3(0, 0.05, -0.08), 0.17, 0.16], [Vector3(0, 0.03, 0.18), 0.12, 0.11]], 8, fur, fur.lightened(0.2))
+		b.tube([[Vector3(0, 0.0, -0.3), 0.035, 0.035], [Vector3(0.08, -0.12, -0.55), 0.02, 0.02], [Vector3(-0.04, -0.17, -0.8), 0.006, 0.006]], 6, Color("#c89890")))
+	_part(torso, Vector3(0, 0.04, 0.2), "head", func(b: Builder):
+		b.tube([[Vector3(0, 0, -0.04), 0.1, 0.09], [Vector3(0, -0.01, 0.13), 0.055, 0.05], [Vector3(0, -0.02, 0.27), 0.012, 0.012]], 8, fur)
+		for x in [-0.07, 0.07]:
+			b.blob(Vector3(x, 0.11, 0.0), Vector3(0.05, 0.06, 0.015), Color("#c89890"), 6, 0.0)
+			b.blob(Vector3(x * 0.6, 0.04, 0.12), Vector3(0.018, 0.018, 0.018), Color("#d82020"), 5, 0.0))
+	for leg in [["leg_l", -0.11, 0.1], ["leg_r", 0.11, 0.1], ["arm_l", -0.12, -0.14], ["arm_r", 0.12, -0.14]]:
+		_part(root, Vector3(leg[1], 0.17, leg[2]), leg[0], func(b: Builder):
+			b.rod(Vector3.ZERO, Vector3(signf(leg[1]) * 0.05, -0.17, 0.03), 0.035, 0.018, 5, fur.darkened(0.2)))
+	return root
+
+## Hung in the air, all wing.
+static func _bat(hide: Color) -> Node3D:
+	var root := Node3D.new()
+	root.set_meta("beast", true)
+	var torso := _part(root, Vector3(0, 1.0, 0), "torso", func(b: Builder):
+		b.blob(Vector3.ZERO, Vector3(0.11, 0.16, 0.1), hide, 6, 0.0)
+		b.blob(Vector3(0, 0.19, 0.04), Vector3(0.085, 0.08, 0.08), hide.lightened(0.1), 6, 0.0)
+		for x in [-0.05, 0.05]:
+			b.rod(Vector3(x, 0.24, 0.03), Vector3(x * 2.0, 0.38, 0.0), 0.03, 0.002, 3, hide)
+			b.blob(Vector3(x * 0.8, 0.21, 0.11), Vector3(0.017, 0.017, 0.012), Color("#ff5030"), 5, 0.0))
+	for side in [-1, 1]:
+		_part(torso, Vector3(side * 0.09, 0.05, 0), "arm_l" if side < 0 else "arm_r", func(b: Builder):
+			var tips := [Vector3(0, 0, 0), Vector3(side * 0.34, 0.2, -0.02), Vector3(side * 0.66, 0.08, -0.06), Vector3(side * 0.5, -0.08, -0.04), Vector3(side * 0.34, -0.02, -0.02), Vector3(side * 0.18, -0.15, 0)]
+			for i in range(1, tips.size() - 1):
+				for face in [-0.008, 0.008]:
+					b.tri(tips[0] + Vector3(0, 0, face), tips[i] + Vector3(0, 0, face), tips[i + 1] + Vector3(0, 0, face), hide.darkened(0.15), tips[i] + Vector3(0, 0, -face * 40.0))
+			b.rod(tips[0], tips[1], 0.025, 0.018, 4, hide)
+			b.rod(tips[1], tips[2], 0.018, 0.004, 4, hide))
+	return root
+
+## Eight jointed legs about two round bodies.
+static func _spider(shell: Color) -> Node3D:
+	var root := Node3D.new()
+	root.set_meta("beast", true)
+	var torso := _part(root, Vector3(0, 0.34, 0), "torso", func(b: Builder):
+		b.blob(Vector3(0, 0.06, -0.3), Vector3(0.28, 0.24, 0.32), shell, 8, 0.06)
+		b.blob(Vector3(0, 0.0, 0.1), Vector3(0.18, 0.13, 0.19), shell.lightened(0.08), 7, 0.0)
+		b.blob(Vector3(0, 0.22, -0.3), Vector3(0.09, 0.07, 0.14), Color("#c82828"), 6, 0.0)
+		for x in [-0.08, -0.028, 0.028, 0.08]:
+			b.blob(Vector3(x, 0.07, 0.27), Vector3(0.022, 0.022, 0.016), Color("#ff4040"), 5, 0.0)
+		for x in [-0.05, 0.05]:
+			b.rod(Vector3(x, -0.03, 0.26), Vector3(x * 0.5, -0.16, 0.34), 0.03, 0.003, 4, Color("#e8e0c8")))
+	for leg in [["leg_l", -1], ["leg_r", 1]]:
+		var side: int = leg[1]
+		_part(torso, Vector3(side * 0.14, 0.0, 0.05), leg[0], func(b: Builder):
+			for i in 4:
+				var z := 0.24 - i * 0.17
+				var knee := Vector3(side * 0.32, 0.22, z * 1.1)
+				b.rod(Vector3(0, 0, z * 0.4), knee, 0.04, 0.03, 5, shell.darkened(0.1))
+				b.rod(knee, Vector3(side * 0.54, -0.34, z * 1.6), 0.03, 0.004, 5, shell))
+	return root
+
+## Humped shoulders, a long snout and tusks.
+static func _boar(hide: Color) -> Node3D:
+	var root := Node3D.new()
+	root.set_meta("beast", true)
+	var torso := _part(root, Vector3(0, 0.46, 0), "torso", func(b: Builder):
+		b.tube([[Vector3(0, 0.0, -0.45), 0.14, 0.15], [Vector3(0, 0.02, -0.1), 0.22, 0.22], [Vector3(0, 0.08, 0.2), 0.25, 0.28], [Vector3(0, 0.03, 0.4), 0.16, 0.18]], 8, hide, hide.lightened(0.1))
+		for i in 7:
+			var z := -0.3 + i * 0.1
+			b.rod(Vector3(0, 0.2 + 0.014 * i, z), Vector3(0, 0.36 + 0.014 * i, z - 0.05), 0.035, 0.002, 3, hide.darkened(0.35)))
+	_part(torso, Vector3(0, 0.0, 0.42), "head", func(b: Builder):
+		b.tube([[Vector3(0, 0, -0.05), 0.16, 0.16], [Vector3(0, -0.05, 0.16), 0.1, 0.1], [Vector3(0, -0.08, 0.32), 0.07, 0.065]], 8, hide)
+		b.blob(Vector3(0, -0.08, 0.33), Vector3(0.075, 0.06, 0.025), Color("#b87868"), 7, 0.0)
+		for x in [-0.09, 0.09]:
+			b.rod(Vector3(x * 0.7, -0.12, 0.22), Vector3(x * 1.3, -0.02, 0.33), 0.025, 0.002, 4, Color("#f0e8d0"))
+			b.rod(Vector3(x, 0.1, -0.02), Vector3(x * 1.5, 0.23, -0.06), 0.05, 0.002, 3, hide.darkened(0.15))
+			b.blob(Vector3(x * 0.8, 0.04, 0.11), Vector3(0.02, 0.02, 0.015), Color("#101010"), 5, 0.0))
+	for leg in [["leg_l", -0.14, 0.24], ["leg_r", 0.14, 0.24], ["arm_l", -0.13, -0.3], ["arm_r", 0.13, -0.3]]:
+		_part(root, Vector3(leg[1], 0.38, leg[2]), leg[0], func(b: Builder):
+			b.rod(Vector3.ZERO, Vector3(0, -0.36, 0.02), 0.075, 0.04, 6, hide.darkened(0.15)))
+	return root
+
 ## Broad, flat and sideways, with one claw bigger than the other.
 static func _crab(shell: Color) -> Node3D:
 	var root := Node3D.new()
@@ -1791,6 +1914,23 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 			b.box(Vector3(0, 0.3, 0.24), Vector3(0.12, 0.14, 0.04), Color("#e3b341"))
 			if spent:
 				b.blob(Vector3(0, 0.38, 0), Vector3(0.24, 0.07, 0.15), Color("#e3b341"), 7, 0.3)
+		"cave_mouth", "cave_exit":
+			# a heap of rock about a black way in
+			var rock := Color("#8a8278")
+			for spot in [[-0.62, 0.35, 0.42], [-0.45, 0.95, 0.34], [0.0, 1.22, 0.4], [0.45, 0.98, 0.34], [0.62, 0.35, 0.42]]:
+				b.blob(Vector3(spot[0], spot[1], -0.05), Vector3(spot[2], spot[2], spot[2]), rock, 7, 0.2)
+			b.box(Vector3(0, 0.5, -0.12), Vector3(0.82, 1.0, 0.12), Color("#08060a"))
+			b.emblem(Vector3(0, 1.22, 0.42), 0.12, color)
+		"doorway":
+			# a dressed stone arch with a plank door
+			for x in [-0.52, 0.52]:
+				b.box(Vector3(x, 0.68, 0), Vector3(0.24, 1.36, 0.32), stone)
+			b.box(Vector3(0, 1.47, 0), Vector3(1.36, 0.26, 0.36), stone.lightened(0.08))
+			b.box(Vector3(0, 0.65, 0), Vector3(0.8, 1.3, 0.1), wood.darkened(0.15))
+			for y in [0.3, 1.0]:
+				b.box(Vector3(0, y, 0.06), Vector3(0.8, 0.07, 0.04), Color("#3a3a42"))
+			b.blob(Vector3(0.24, 0.65, 0.09), Vector3(0.05, 0.05, 0.03), Color("#d8b13c"), 6, 0.0)
+			b.emblem(Vector3(0, 1.47, 0.2), 0.11, color)
 		"mooring":
 			# two posts, a coil of rope and a lantern
 			for x in [-0.32, 0.32]:
@@ -2142,6 +2282,16 @@ static func _banner(b: Builder, at: Vector3, cloth: Color, edge: Color) -> void:
 
 ## One tile of castle wall: a battered foot, a core of coursed stones, a
 ## coping, and a merlon on every other tile.
+## Unhewn rock: the walls of a cave.
+static func rock_wall(b: Builder, at: Vector3, stone: Color, tile: Vector2i) -> void:
+	var was := b.tex
+	b.tex = "rock"
+	var n := absi(hash(tile))
+	var high := 0.55 + (n % 5) * 0.14
+	b.blob(at + Vector3(0, 0.25, 0), Vector3(0.72, 0.5, 0.72), stone.darkened(0.2), 6, 0.2)
+	b.blob(at + Vector3(((n >> 3) % 5 - 2) * 0.07, high, ((n >> 6) % 5 - 2) * 0.07), Vector3(0.56, high * 0.75, 0.56), stone.lightened((n % 3) * 0.04), 6, 0.24)
+	b.tex = was
+
 static func wall(b: Builder, at: Vector3, stone: Color, tile: Vector2i) -> void:
 	var was := b.tex
 	b.tex = "brick"

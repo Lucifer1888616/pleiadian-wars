@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.32: The wider land
+
+- The continent has grown east and south: Eastwold Forest, the Deepdelve Hills,
+  Marrowfen, Goldmere Fields, Blackmoor and its castle, and Highcrown.
+- Seven places to go inside: a mine, a glowing cavern, a crypt, a bandit keep,
+  a great hall, an artificers' hall and the undercity of Aurelheim.
+- Twelve new creatures and three bosses.
+- Full helms, platebodies with shoulder plates, platelegs, kite shields and
+  broad blades, with redrawn item icons. Original designs in an old flat style.
+- The tests now compile every script. Emberholm and the Reading Stones moved
+  further out; saves move with them (save version 7). Protocol 30.
+
 ## 0.31: Schools of Min-Hapi
 
 - The four island religions are now four schools of Min-Hapi: the Presence, the

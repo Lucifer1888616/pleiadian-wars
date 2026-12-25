@@ -114,3 +114,6 @@ Starts the exported game's title screen, then runs it as a server and joins it
 with the network test's clients. The build workflow runs this after exporting.
 Only the Linux build is checked: nobody has run the Windows or macOS builds.
 
+`tools/test.sh` first loads every script (`tools/compile.gd`), since the rule
+tests never touch the drawing code.
+

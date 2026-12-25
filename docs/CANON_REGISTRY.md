@@ -90,6 +90,10 @@ the Open Question), their tenets, rites and people (Nerea, Old Cask, Aumery,
 Wren, Mother Sabet, Ferro, Ibi, Mela). The author asked for schools of Min-Hapi;
 which schools, and what they hold, is new.
 
+Added with the wider land (all new, awaiting the author's review): Eastwold, the
+Deepdelve Hills, Marrowfen, Goldmere, Blackmoor, Highcrown, the places beneath
+and inside them, their creatures and bosses, and Hode, Ashby, Dun and Tibb.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

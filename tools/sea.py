@@ -7,9 +7,9 @@ MARGIN = 60  # tiles of sea on every side of the continent's old bounds
 
 # Jetties on the continent: [strip of planking], where the mooring stands.
 # In the continent's own (old) coordinates; negative or past the edge is sea.
-JETTIES = [("west", [-6, 122, 10, 2], (-6, 122)), ("east", [209, 122, 11, 2], (219, 122)),
-           ("north", [102, -6, 2, 10], (102, -6)), ("south", [150, 205, 2, 11], (150, 215))]
-TRACKS = [[3, 122, 40, 2], [102, 3, 2, 33], [171, 122, 39, 2], [150, 200, 2, 6]]
+JETTIES = [("west", [-6, 122, 10, 2], (-6, 122)), ("east", [299, 122, 11, 2], (309, 122)),
+           ("north", [102, -6, 2, 10], (102, -6)), ("south", [150, 315, 2, 11], (150, 325))]
+TRACKS = [[3, 122, 40, 2], [102, 3, 2, 33], [171, 122, 129, 2], [150, 280, 2, 36]]
 
 # id: (name, centre x, centre y, radius x, radius y, side the jetty is on, look)
 ISLES = {
@@ -17,9 +17,9 @@ ISLES = {
              dict(ground=["#5aa878", "#66b482", "#d8cc98"], path="#c8b88a", edge="#2a6a7a", sky="#a8e0f0", prop="palm", prop_color="#2f9a6a", scatter=26)),
     "lantern": ("Lantern Isle", 160, 27, 17, 15, "south",
                 dict(ground=["#7a78a0", "#706e96", "#8684aa"], path="#c8c4d8", edge="#4a4670", sky="#c0b8e8", prop="snow_pine", prop_color="#5a5890", scatter=24)),
-    "ember": ("Emberholm", 306, 156, 16, 17, "west",
+    "ember": ("Emberholm", 396, 156, 16, 17, "west",
               dict(ground=["#7a4a3a", "#6e4234", "#8a5440"], path="#b08060", edge="#4a2a22", sky="#f0b890", prop="dead_tree", prop_color="#5a3028", scatter=24)),
-    "oru": ("The Reading Stones", 164, 302, 18, 15, "north",
+    "oru": ("The Reading Stones", 164, 412, 18, 15, "north",
             dict(ground=["#c8b070", "#bea666", "#d2ba7a"], path="#e8d8a8", edge="#7a6a3a", sky="#e8d8b0", prop="cactus", prop_color="#6a8a4a", scatter=20)),
 }
 

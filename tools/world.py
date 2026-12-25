@@ -7,7 +7,11 @@ from sea import surround, MARGIN
 
 SIZE = [214, 210]
 AT = {"aurelheim": (40, 10), "ironvale": (0, 14), "marches": (108, 4), "sanctuary": (42, 78),
-      "greenriver": (106, 78), "hermitage": (174, 62), "nefershal": (40, 142), "pale": (146, 142), "frostpeak": (173, 4)}
+      "greenriver": (106, 78), "hermitage": (174, 62), "nefershal": (40, 142), "pale": (146, 142), "frostpeak": (173, 4),
+      # the lands beyond the old east and south coasts
+      "eastwold": (228, 14), "downs": (228, 94), "marrowfen": (228, 170),
+      "goldmere": (12, 222), "blackmoor": (112, 220), "highcrown": (206, 246)}
+LAND = [304, 320]  # the whole island; SIZE is the older heart of it
 # Roads through the wild, [x, y, width, height], meeting each region's own.
 ROADS = [
     [95, 111, 8, 3], [101, 106, 3, 8], [101, 106, 12, 3],        # Sanctuary to Greenriver
@@ -17,6 +21,8 @@ ROADS = [
     [19, 52, 3, 8], [19, 57, 28, 3],                             # Ironvale to Aurelheim
     [133, 103, 60, 3], [191, 96, 3, 10],                         # Greenriver to the Hermitage
     [169, 105, 3, 38],                                           # south into the Pale Wilderness
+    [210, 47, 20, 3], [208, 124, 20, 3], [204, 201, 25, 3],      # east to the new lands
+    [50, 202, 3, 22], [146, 200, 3, 22], [181, 276, 27, 3], [91, 251, 23, 3],  # south to them
 ]
 LAKES = [[8, 92, 14, 9], [176, 128, 16, 10], [124, 160, 12, 12], [14, 176, 11, 8]]
 # Where the great beasts keep, clear of everything else.
@@ -66,7 +72,7 @@ def compose(M, O):
     for o in O.values():
         if o.get("dest") == "world":
             o["arrive"] = [o["arrive"][0] + MARGIN, o["arrive"][1] + MARGIN]
-    surround(world, areas, SIZE)
+    surround(world, areas, LAND)
     M["world"] = world
 
 def wilderness(world, areas):

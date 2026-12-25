@@ -28,6 +28,13 @@ hands as single blades. Bodies are shaped from elliptical rings
 (`Builder.loft`), with knees and elbows. Limbs stride, breathe, swing by weapon
 type and act out each craft, with the tool in hand.
 
+## Armour
+
+Chunky and flat, one metal colour to a tier: a closed full helm with a sight
+slit, a platebody with round shoulder plates and a skirt, platelegs with knee
+plates, a long kite shield bearing a seven-pointed star, and broad blades. The
+designs are our own, in the manner of early-2000s online games.
+
 ## Interface
 
 Round minimap that turns with the camera, compass, orbs for hit points,

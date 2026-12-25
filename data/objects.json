@@ -1527,6 +1527,188 @@
   "task": true,
   "done": "You stand it upright. The face is too worn to say whose it was."
  },
+ "mine_mouth": {
+  "name": "Deepdelve Mine",
+  "model": "cave_mouth",
+  "color": "#d8b13c",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "delve_mine",
+  "arrive": [
+   28,
+   51
+  ],
+  "require": {}
+ },
+ "mine_mouth_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#d8b13c",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   320,
+   169
+  ],
+  "require": {}
+ },
+ "glow_mouth": {
+  "name": "Glowmoss Cavern",
+  "model": "cave_mouth",
+  "color": "#5fd8b8",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "glowcave",
+  "arrive": [
+   28,
+   51
+  ],
+  "require": {}
+ },
+ "glow_mouth_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#5fd8b8",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   320,
+   239
+  ],
+  "require": {}
+ },
+ "crypt_stair": {
+  "name": "Stair to the Sunken Crypt",
+  "model": "cave_mouth",
+  "color": "#9a8ac8",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "sunken_crypt",
+  "arrive": [
+   24,
+   59
+  ],
+  "require": {}
+ },
+ "crypt_stair_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#9a8ac8",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   308,
+   115
+  ],
+  "require": {}
+ },
+ "hold_door": {
+  "name": "Door of Blackmoor Keep",
+  "model": "doorway",
+  "color": "#8a2a22",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "bandit_hold",
+  "arrive": [
+   22,
+   43
+  ],
+  "require": {}
+ },
+ "hold_door_out": {
+  "name": "Way out",
+  "model": "doorway",
+  "color": "#8a2a22",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   207,
+   291
+  ],
+  "require": {}
+ },
+ "keep_door": {
+  "name": "Door of the Great Hall",
+  "model": "doorway",
+  "color": "#d8b13c",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "highcrown_keep",
+  "arrive": [
+   21,
+   34
+  ],
+  "require": {}
+ },
+ "keep_door_out": {
+  "name": "Way out",
+  "model": "doorway",
+  "color": "#d8b13c",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   301,
+   317
+  ],
+  "require": {}
+ },
+ "hall_door": {
+  "name": "Door of the Artificers' Hall",
+  "model": "doorway",
+  "color": "#c8884a",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "artificers_hall",
+  "arrive": [
+   19,
+   29
+  ],
+  "require": {}
+ },
+ "hall_door_out": {
+  "name": "Way out",
+  "model": "doorway",
+  "color": "#c8884a",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   112,
+   307
+  ],
+  "require": {}
+ },
+ "sewer_grate": {
+  "name": "Grate to the undercity",
+  "model": "cave_mouth",
+  "color": "#8a9a70",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "undercity",
+  "arrive": [
+   26,
+   39
+  ],
+  "require": {}
+ },
+ "sewer_grate_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#8a9a70",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   133,
+   107
+  ],
+  "require": {}
+ },
  "mooring": {
   "name": "Mooring",
   "model": "mooring",

@@ -51,3 +51,10 @@ Amenthara's continent is an island. Four smaller isles lie off it: the Isle of
 Tides to the west, Lantern Isle to the north, Emberholm to the east and the
 Reading Stones to the south.
 
+## The east and south
+
+Eastwold Forest (the Sunken Crypt lies under it), the Deepdelve Hills and their
+mine, Marrowfen and Glowmoss Cavern, Goldmere Fields and the Artificers' Hall,
+Blackmoor and its bandit keep, and Highcrown with its Great Hall. Under
+Aurelheim runs an old undercity.
+

@@ -403,5 +403,48 @@
    "arrows",
    "healing_draught"
   ]
+ },
+ "armourer_hode": {
+  "name": "Highcrown armoury",
+  "stock": [
+   "bronze_head",
+   "bronze_body",
+   "bronze_legs",
+   "bronze_shield",
+   "bronze_longsword",
+   "bronze_scimitar",
+   "iron_head",
+   "iron_body",
+   "iron_legs",
+   "iron_shield",
+   "iron_longsword",
+   "iron_scimitar",
+   "steel_head",
+   "steel_body",
+   "steel_legs",
+   "steel_shield",
+   "steel_longsword",
+   "steel_scimitar",
+   "mithralite_head",
+   "mithralite_shield"
+  ]
+ },
+ "warden_ashby": {
+  "name": "Warden's stores",
+  "stock": [
+   "arrows",
+   "ash_shortbow",
+   "oak_shortbow",
+   "hatchet",
+   "bread"
+  ]
+ },
+ "foreman_dun": {
+  "name": "Delvers' stores",
+  "stock": [
+   "pickaxe",
+   "bread",
+   "healing_draught"
+  ]
  }
 }

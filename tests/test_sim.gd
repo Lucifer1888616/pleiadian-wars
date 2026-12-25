@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1574,3 +1574,29 @@ func _sailing() -> void:
 	var kept := Sim.new(79).add_player(1, "Old", {"version": 6, "name": "Old", "faith": "tidekeepers",
 		"inv": [["tidekeepers_cloak", 1]], "equip": {"cape": "reckoners_cloak"}, "bank": {"ember_hearth_cloak": 1}})
 	check(kept.faith == "presence" and kept.count("presence_cloak") == 1 and kept.equip.cape == "open_question_cloak" and kept.bank.mending_hand_cloak == 1, "renamed faiths keep their gifts")
+
+func _doors() -> void:
+	var sim := Sim.new(83)
+	var p := sim.add_player(1, "Delver")
+	set_level(p, ["vitality"], 99)
+	var use := func(map_id: String, type: String) -> bool:
+		for o in sim.maps[map_id].objects:
+			if o.type == type:
+				p.map_id = map_id
+				p.pos = beside(sim.maps[map_id], o.pos)
+				p.hp = 99
+				sim.command(1, {"t": "interact", "kind": "object", "id": o.id})
+				run(sim, 3)
+				return true
+		return false
+	var inside := {}
+	for key in ["mine_mouth", "glow_mouth", "crypt_stair", "hold_door", "keep_door", "hall_door", "sewer_grate"]:
+		var dest: String = DB.table("objects")[key].dest
+		check(use.call("world", key) and p.map_id == dest, "through " + key)
+		check(use.call(dest, key + "_out") and p.map_id == "world", "and back from " + dest)
+		inside[dest] = true
+	check(inside.size() == 7, "seven places under roof or rock")
+	# Saves from before the continent grew follow their islands out.
+	var ember := Sim.new(83).add_player(1, "Old", {"version": 6, "name": "Old", "map": "world", "x": 306, "y": 156})
+	var oru := Sim.new(83).add_player(1, "Old", {"version": 6, "name": "Old", "map": "world", "x": 164, "y": 302})
+	check(Wayfinder.island_at(ember.pos) == "ember" and Wayfinder.island_at(oru.pos) == "oru", "old saves stay on their islands")

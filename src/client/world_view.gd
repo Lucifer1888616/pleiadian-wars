@@ -218,7 +218,10 @@ func _build_chunk(key: Vector2i, spent: Array) -> void:
 			# Castle stone: courses of blocks with merlons on top.
 			var at := terrain.on_ground(t)
 			var stone := Color(map.style_at(t).edge).lightened(0.14)
-			Models.wall(b, at, stone, t)
+			if map.def.get("wall_style", "") == "rock":
+				Models.rock_wall(b, at, stone, t)
+			else:
+				Models.wall(b, at, stone, t)
 		b.tex = "plank"
 		for x in range(rect.position.x, rect.end.x):
 			for y in range(rect.position.y, rect.end.y):

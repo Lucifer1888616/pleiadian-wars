@@ -17029,6 +17029,101 @@
    }
   }
  },
+ "armourer_hode": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "Full helm, platebody, legs and a kite to hide behind. Try it on in your head first.",
+    "options": [
+     {
+      "text": "Show me the armoury.",
+      "do": [
+       [
+        "shop",
+        "armourer_hode"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "warden_ashby": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "Boar by the paths, bear past the stream. The crypt stair I leave alone.",
+    "options": [
+     {
+      "text": "What do you sell?",
+      "do": [
+       [
+        "shop",
+        "warden_ashby"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "foreman_dun": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "Soft ore by the road, good ore underground, best ore where the golems sit.",
+    "options": [
+     {
+      "text": "I need supplies.",
+      "do": [
+       [
+        "shop",
+        "foreman_dun"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "farmer_tibb": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "text": "Barley on the left, flax on the right, and shut the gate on your way.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
  "nerea": {
   "entry": [
    {

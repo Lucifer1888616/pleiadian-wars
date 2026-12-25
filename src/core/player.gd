@@ -4,7 +4,7 @@ extends RefCounted
 
 const INV_SIZE := 28
 const EQUIP_SLOTS := ["head", "neck", "cape", "body", "weapon", "shield", "legs", "hands", "feet", "ring"]
-const SAVE_VERSION := 6
+const SAVE_VERSION := 7
 const SEA_MARGIN := 60  # how far the continent moved when the sea came round it
 const SPECIES := {
 	"human": "Amentharan Human", "pleiadian": "Pleiadian", "amphibinoid": "Amphibinoid Reptilian",
@@ -225,9 +225,21 @@ static func migrate(d: Dictionary) -> Dictionary:
 			if entry is Dictionary and as_str(entry.get("map")) == "world":
 				entry.x = as_int(entry.get("x")) + SEA_MARGIN
 				entry.y = as_int(entry.get("y")) + SEA_MARGIN
-		shift.call(same)
+		if version < 6:
+			shift.call(same)
+			for pile in as_list(same.get("piles")):
+				shift.call(pile)
+		# Version 7 grew the continent, and two islands moved out to make room.
+		var moved_out := func(entry: Variant):
+			if entry is Dictionary and as_str(entry.get("map")) == "world":
+				var at := Vector2i(as_int(entry.get("x")), as_int(entry.get("y")))
+				if Rect2i(279, 129, 55, 56).has_point(at):
+					entry.x = at.x + 90
+				elif Rect2i(137, 276, 55, 54).has_point(at):
+					entry.y = at.y + 110
+		moved_out.call(same)
 		for pile in as_list(same.get("piles")):
-			shift.call(pile)
+			moved_out.call(pile)
 		same.version = SAVE_VERSION
 		return same
 	var out := d.duplicate(true)

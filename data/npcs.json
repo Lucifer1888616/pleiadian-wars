@@ -3346,6 +3346,787 @@
    "warn": "turns like a wheel. Close in, or far off!"
   }
  },
+ "giant_rat": {
+  "name": "Giant rat",
+  "look": "rat",
+  "level": 4,
+  "hp": 10,
+  "attack": 4,
+  "defence": 3,
+  "max_hit": 2,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 0.4,
+    "min": 1,
+    "max": 8
+   }
+  ],
+  "aggro": 0,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#7a6a5a",
+   "cloth": "#4a3a30"
+  },
+  "weak": "slash"
+ },
+ "cave_bat": {
+  "name": "Cave bat",
+  "look": "bat",
+  "level": 9,
+  "hp": 16,
+  "attack": 8,
+  "defence": 7,
+  "max_hit": 3,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 0.4,
+    "min": 3,
+    "max": 14
+   },
+   {
+    "item": "feather",
+    "chance": 0.3,
+    "min": 2,
+    "max": 6
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#4a3a5a",
+   "cloth": "#4a3a30"
+  },
+  "weak": "stab"
+ },
+ "wild_boar": {
+  "name": "Wild boar",
+  "look": "boar",
+  "level": 12,
+  "hp": 26,
+  "attack": 10,
+  "defence": 9,
+  "max_hit": 4,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "raw_beef",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "hide",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#5a3a28",
+   "cloth": "#4a3a30"
+  },
+  "weak": "stab"
+ },
+ "brown_bear": {
+  "name": "Brown bear",
+  "look": "bear",
+  "level": 24,
+  "hp": 48,
+  "attack": 20,
+  "defence": 17,
+  "max_hit": 7,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "hide",
+    "chance": 1,
+    "min": 1,
+    "max": 2
+   },
+   {
+    "item": "raw_venison",
+    "chance": 0.6,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#6a4426",
+   "cloth": "#4a3a30"
+  },
+  "weak": "stab"
+ },
+ "bandit": {
+  "name": "Blackmoor bandit",
+  "look": "human",
+  "level": 18,
+  "hp": 30,
+  "attack": 15,
+  "defence": 13,
+  "max_hit": 5,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 8,
+    "max": 45
+   },
+   {
+    "item": "iron_dagger",
+    "chance": 0.06,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "iron_head",
+    "chance": 0.04,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "bread",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c89070",
+   "cloth": "#5a3a2a"
+  },
+  "weak": "slash",
+  "wears": {
+   "weapon": "iron_shortsword"
+  }
+ },
+ "bandit_archer": {
+  "name": "Bandit archer",
+  "look": "human",
+  "level": 22,
+  "hp": 30,
+  "attack": 18,
+  "defence": 16,
+  "max_hit": 5,
+  "style": "archery",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 10,
+    "max": 50
+   },
+   {
+    "item": "arrows",
+    "chance": 0.6,
+    "min": 8,
+    "max": 24
+   },
+   {
+    "item": "ash_shortbow",
+    "chance": 0.05,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 4,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#b88060",
+   "cloth": "#3a4a2a"
+  },
+  "weak": "crush",
+  "wears": {
+   "weapon": "ash_shortbow"
+  }
+ },
+ "swamp_adder": {
+  "name": "Fen adder",
+  "look": "serpent",
+  "level": 26,
+  "hp": 34,
+  "attack": 21,
+  "defence": 19,
+  "max_hit": 6,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "hide",
+    "chance": 0.8,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 0.4,
+    "min": 10,
+    "max": 30
+   },
+   {
+    "item": "river_herb",
+    "chance": 0.4,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 2,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#4a6a2a",
+   "cloth": "#4a3a30"
+  },
+  "weak": "slash",
+  "scale": 0.6,
+  "venom": 12
+ },
+ "bog_lurker": {
+  "name": "Bog lurker",
+  "look": "troll",
+  "level": 32,
+  "hp": 60,
+  "attack": 26,
+  "defence": 23,
+  "max_hit": 8,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "river_herb",
+    "chance": 0.6,
+    "min": 1,
+    "max": 3
+   },
+   {
+    "item": "copper_coin",
+    "chance": 0.7,
+    "min": 20,
+    "max": 80
+   },
+   {
+    "item": "steel_body",
+    "chance": 0.02,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#4a6a48",
+   "cloth": "#2a3a24"
+  },
+  "weak": "crush",
+  "scale": 0.9
+ },
+ "cave_spider": {
+  "name": "Cave spider",
+  "look": "spider",
+  "level": 28,
+  "hp": 40,
+  "attack": 23,
+  "defence": 20,
+  "max_hit": 6,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 0.6,
+    "min": 15,
+    "max": 55
+   },
+   {
+    "item": "flax",
+    "chance": 0.5,
+    "min": 1,
+    "max": 3
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#2a2430",
+   "cloth": "#4a3a30"
+  },
+  "weak": "slash",
+  "venom": 12
+ },
+ "barrow_wight": {
+  "name": "Barrow wight",
+  "look": "skeleton",
+  "level": 40,
+  "hp": 66,
+  "attack": 33,
+  "defence": 29,
+  "max_hit": 9,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 40,
+    "max": 130
+   },
+   {
+    "item": "relic",
+    "chance": 0.06,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "steel_head",
+    "chance": 0.05,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.4,
+    "min": 6,
+    "max": 18
+   }
+  ],
+  "aggro": 4,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#a8b8a0",
+   "cloth": "#4a3a30"
+  },
+  "weak": "crush",
+  "wears": {
+   "weapon": "steel_longsword",
+   "body": "steel_body"
+  }
+ },
+ "rock_golem": {
+  "name": "Rock golem",
+  "look": "troll",
+  "level": 45,
+  "hp": 90,
+  "attack": 37,
+  "defence": 32,
+  "max_hit": 10,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "mithralite_ore",
+    "chance": 0.6,
+    "min": 1,
+    "max": 2
+   },
+   {
+    "item": "adamantine_ore",
+    "chance": 0.15,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 0.6,
+    "min": 40,
+    "max": 120
+   }
+  ],
+  "aggro": 0,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#8a8478",
+   "cloth": "#5a564e"
+  },
+  "weak": "crush",
+  "scale": 1.1
+ },
+ "castle_sentry": {
+  "name": "Black sentry",
+  "look": "knight",
+  "level": 55,
+  "hp": 84,
+  "attack": 45,
+  "defence": 39,
+  "max_hit": 12,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 90,
+    "max": 260
+   },
+   {
+    "item": "mithralite_longsword",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "mithralite_shield",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 4,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#3a3a44",
+   "cloth": "#1a1a22"
+  },
+  "weak": "crush",
+  "wears": {
+   "head": "steel_head",
+   "body": "steel_body",
+   "legs": "steel_legs",
+   "weapon": "steel_longsword",
+   "shield": "steel_shield"
+  }
+ },
+ "bandit_captain": {
+  "name": "Red Hark, bandit captain",
+  "look": "human",
+  "level": 34,
+  "hp": 90,
+  "attack": 28,
+  "defence": 24,
+  "max_hit": 8,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 150,
+    "max": 400
+   },
+   {
+    "item": "steel_longsword",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "steel_shield",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 5,
+  "respawn": 150,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c08a68",
+   "cloth": "#8a2a22"
+  },
+  "weak": "slash",
+  "boss": true,
+  "scale": 1.15,
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 11
+  },
+  "wears": {
+   "weapon": "steel_longsword",
+   "body": "iron_body"
+  }
+ },
+ "brood_mother": {
+  "name": "The Brood Mother",
+  "look": "spider",
+  "level": 48,
+  "hp": 150,
+  "attack": 39,
+  "defence": 34,
+  "max_hit": 10,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 250,
+    "max": 600
+   },
+   {
+    "item": "mithralite_body",
+    "chance": 0.12,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "flax",
+    "chance": 1,
+    "min": 5,
+    "max": 12
+   }
+  ],
+  "aggro": 5,
+  "respawn": 200,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#4a1a2a",
+   "cloth": "#4a3a30"
+  },
+  "weak": "slash",
+  "boss": true,
+  "scale": 1.9,
+  "venom": 16,
+  "summon": {
+   "type": "cave_spider",
+   "count": 2,
+   "at": [
+    70,
+    35
+   ]
+  },
+  "slam": {
+   "every": 11,
+   "delay": 3,
+   "damage": 13,
+   "warn": "rears up. Move!"
+  }
+ },
+ "crypt_lord": {
+  "name": "The Lord Under Eastwold",
+  "look": "skeleton",
+  "level": 58,
+  "hp": 190,
+  "attack": 47,
+  "defence": 41,
+  "max_hit": 11,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 400,
+    "max": 900
+   },
+   {
+    "item": "adamantine_body",
+    "chance": 0.08,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "adamantine_shield",
+    "chance": 0.1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "relic",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 5,
+  "respawn": 220,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#d8d0b0",
+   "cloth": "#4a3a30"
+  },
+  "weak": "crush",
+  "boss": true,
+  "scale": 1.35,
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 15,
+   "shape": "ring",
+   "warn": "lifts both arms. Close in, or far off!"
+  },
+  "summon": {
+   "type": "barrow_wight",
+   "count": 2,
+   "at": [
+    50
+   ]
+  },
+  "wears": {
+   "head": "adamantine_head",
+   "body": "adamantine_body",
+   "weapon": "adamantine_longsword"
+  }
+ },
+ "armourer_hode": {
+  "name": "Hode, castle armourer",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#b88a68",
+   "cloth": "#4a4a52",
+   "hair": "#8a8478",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "body": "steel_body",
+   "legs": "steel_legs"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "beard": "#8a8478"
+ },
+ "warden_ashby": {
+  "name": "Ashby, forest warden",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#3a5a2a",
+   "hair": "#3a2618",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "weapon": "yew_longbow"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "foreman_dun": {
+  "name": "Dun, mine foreman",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#a06a48",
+   "cloth": "#6a5a48",
+   "hair": "#2a2a30",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "beard": "#2a2a30"
+ },
+ "farmer_tibb": {
+  "name": "Goodwife Tibb",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#8a7a3a",
+   "hair": "#c87a38",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "apron": "#e0d8c0"
+ },
  "reef_crab": {
   "name": "Reef crab",
   "look": "crab",
