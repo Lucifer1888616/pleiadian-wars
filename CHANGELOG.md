@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.19: Sturdier
+
+- A damaged save now loses only its damaged parts; before, loading could stop
+  partway.
+- A server with many players in one place is about seven times quicker to send
+  its updates: views are shared and at most 60 other players are shown.
+- `tools/fuzz.gd` attacks the rules and runs briefly with the tests;
+  `tools/load.gd` times a busy server.
+
 ## 0.18: The great beasts
 
 - Four optional bosses with bounties: the hill giant Grum, the Seven-Eyed

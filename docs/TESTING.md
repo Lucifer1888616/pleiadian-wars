@@ -26,6 +26,36 @@ rendering.
 Windows and macOS builds, real graphics hardware, old computers, play over the
 internet, and play by a person.
 
+## Fuzzing
+
+```bash
+godot --headless --path . -s res://tools/fuzz.gd -- 1 3000
+```
+
+Twelve players send sensible, odd and nonsense commands, and the state is
+checked after every tick; then four players trade, bank, drop, wear and die
+while every item is counted. The arguments are a seed and a number of ticks.
+`tools/test.sh` runs a short one. Eight long seeds (over half a million
+commands) found no fault, and about 1,900 completed trades made or lost
+nothing.
+
+It drives the rules directly, not the network, so it says nothing about
+malformed packets.
+
+## Load
+
+`tools/load.gd` times a server tick: the rules, then a packed update for each
+player. A tick has 600 ms. On a four-core cloud machine:
+
+| Players | Spread over the world | All in one town |
+| --- | --- | --- |
+| 50 | 75 ms | 70 ms |
+| 100 | 122 ms | not measured |
+| 200 | 270 ms (worst 510) | 364 ms (worst 628) |
+
+These leave out the network itself. About 100 players is comfortable; 200 is at
+the edge.
+
 ## Balance
 
 `tools/playtest.gd` keeps each character as it stands before a fight when

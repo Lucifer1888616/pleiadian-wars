@@ -163,15 +163,16 @@ func _process(delta: float) -> void:
 	while _clock >= Sim.TICK:
 		_clock -= Sim.TICK
 		sim.tick()
+		var views := {}  # shared by this tick's snapshots
 		for id in sim.players:
-			_send_snapshot(id)
+			_send_snapshot(id, views)
 			sessions[id].budget = COMMANDS_PER_TICK
 		sim.clear_events()
 		if sim.needs_save or sim.tick_count % 50 == 0:
 			save_all()
 
-func _send_snapshot(id: int) -> void:
-	var packed := Net.pack(sim.snapshot(id))
+func _send_snapshot(id: int, views: Dictionary = {}) -> void:
+	var packed := Net.pack(sim.snapshot(id, views))
 	net.s_snapshot.rpc_id(id, packed[0], packed[1])
 
 func _save(id: int, data: Dictionary) -> void:

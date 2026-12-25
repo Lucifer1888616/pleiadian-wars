@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1162,3 +1162,16 @@ func _beasts() -> void:
 	king.respawn_at = sim.tick_count + 500
 	sim.tick()
 	check(sim.npcs.size() == count, "they leave when their king falls")
+
+func _crowds() -> void:
+	var sim := Sim.new(41)
+	for i in range(1, 91):
+		var p := sim.add_player(i, "Crowd%d" % i)
+		p.pos = sim.region_spawn("greenriver") + Vector2i(i % 9 - 4, i % 7 - 3)
+	sim.tick()
+	var views := {}
+	for i in [1, 45, 90]:
+		var alone := sim.snapshot(i)
+		var shared := sim.snapshot(i, views)
+		check(alone.players.size() == Sim.CROWD + 1 and alone.players[0].id == i, "a crowd is trimmed, never the player")
+		check(shared.players == alone.players and shared.npcs == alone.npcs, "sharing views changes nothing")

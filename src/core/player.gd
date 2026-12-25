@@ -173,17 +173,39 @@ func to_save() -> Dictionary:
 
 ## Turns a version 1 (science-fiction) save into this one: experience carries
 ## over to the matching skills; items and quests of that world do not exist here.
+# A save is read from disk, where anything may have happened to it. Every field
+# is taken only if it is the kind of thing expected.
+static func as_int(v: Variant, fallback: int = 0) -> int:
+	if v is int:
+		return v
+	if v is float and is_finite(v):
+		return int(clampf(v, -2e9, 2e9))
+	return fallback
+
+static func as_dict(v: Variant) -> Dictionary:
+	return v if v is Dictionary else {}
+
+static func as_list(v: Variant) -> Array:
+	return v if v is Array else []
+
+static func as_str(v: Variant, fallback: String = "") -> String:
+	return v if v is String else fallback
+
+static func as_flag(v: Variant, fallback: bool) -> bool:
+	return v if v is bool else fallback
+
 static func migrate(d: Dictionary) -> Dictionary:
-	if int(d.get("version", 1)) >= SAVE_VERSION:
+	var version := as_int(d.get("version"), 1)
+	if version >= SAVE_VERSION:
 		return d
-	if int(d.get("version", 1)) == 2:
+	if version == 2:
 		return _onto_the_continent(d)
 	var out := d.duplicate(true)
 	var moved := {}
-	var old: Dictionary = d.get("xp", {})
+	var old := as_dict(d.get("xp"))
 	for skill in old:
 		for target in OLD_SKILLS.get(skill, []):
-			moved[target] = maxi(moved.get(target, 0), int(old[skill]))
+			moved[target] = maxi(moved.get(target, 0), as_int(old[skill]))
 	out.xp = moved
 	out.erase("map")
 	out.quests = {}
@@ -195,14 +217,14 @@ static func migrate(d: Dictionary) -> Dictionary:
 static func _onto_the_continent(d: Dictionary) -> Dictionary:
 	var out := d.duplicate(true)
 	var areas: Dictionary = DB.table("maps").world.areas
-	var move := func(entry: Dictionary):
-		if areas.has(entry.get("map", "")):
+	var move := func(entry: Variant):
+		if entry is Dictionary and areas.has(as_str(entry.get("map"))):
 			var at: Array = areas[entry.map].at
-			entry.x = int(entry.get("x", 0)) + int(at[0])
-			entry.y = int(entry.get("y", 0)) + int(at[1])
+			entry.x = as_int(entry.get("x")) + int(at[0])
+			entry.y = as_int(entry.get("y")) + int(at[1])
 			entry.map = "world"
 	move.call(out)
-	for pile in out.get("piles", []):
+	for pile in as_list(out.get("piles")):
 		move.call(pile)
 	out.version = SAVE_VERSION
 	return out
@@ -211,52 +233,63 @@ static func _onto_the_continent(d: Dictionary) -> Dictionary:
 func load_save(saved_game: Dictionary) -> void:
 	var d := migrate(saved_game)
 	var items := DB.table("items")
-	if DB.table("maps").has(d.get("map", "")):
-		map_id = d.map
-		pos = Vector2i(int(d.get("x", pos.x)), int(d.get("y", pos.y)))
+	var where := as_str(d.get("map"))
+	if DB.table("maps").has(where):
+		map_id = where
+		pos = Vector2i(as_int(d.get("x"), pos.x), as_int(d.get("y"), pos.y))
+	var skills := as_dict(d.get("xp"))
 	for s in Skills.names():
-		xp[s] = clampi(int(d.get("xp", {}).get(s, xp[s])), 0, Skills.MAX_XP)
-	species = d.get("species", "human") if SPECIES.has(d.get("species", "human")) else "human"
-	created = bool(d.get("created", false))
-	hp = clampi(int(d.get("hp", 10)), 1, level("vitality"))
-	run = bool(d.get("run", false))
-	energy = clampi(int(d.get("energy", 100)), 0, 100)
-	var saved: Array = d.get("inv", [])
+		xp[s] = clampi(as_int(skills.get(s), xp[s]), 0, Skills.MAX_XP)
+	var kind := as_str(d.get("species"), "human")
+	species = kind if SPECIES.has(kind) else "human"
+	created = as_flag(d.get("created"), false)
+	hp = clampi(as_int(d.get("hp"), 10), 1, level("vitality"))
+	run = as_flag(d.get("run"), false)
+	energy = clampi(as_int(d.get("energy"), 100), 0, 100)
+	var saved := as_list(d.get("inv"))
 	inv.fill(null)
 	for i in mini(saved.size(), INV_SIZE):
-		if saved[i] is Array and items.has(saved[i][0]) and int(saved[i][1]) > 0:
-			inv[i] = [saved[i][0], int(saved[i][1])]
+		var slot := as_list(saved[i])
+		if slot.size() == 2 and items.has(as_str(slot[0])) and as_int(slot[1]) > 0:
+			inv[i] = [slot[0], mini(as_int(slot[1]), MAX_STACK) if DB.stackable(slot[0]) else 1]
 	equip = {}
-	for slot in d.get("equip", {}):
-		var item: String = d.equip[slot]
-		if items.has(item) and items[item].get("slot", "") == slot:
+	var worn := as_dict(d.get("equip"))
+	for slot in worn:
+		var item := as_str(worn[slot])
+		if items.has(item) and slot is String and items[item].get("slot", "") == slot:
 			equip[slot] = item
-	devotion = clampi(int(d.get("devotion", 11)), 0, max_devotion())
+	devotion = clampi(as_int(d.get("devotion"), 11), 0, max_devotion())
+	var looks := as_dict(d.get("look"))
 	for part in LOOKS:
-		look[part] = clampi(int(d.get("look", {}).get(part, 0)), 0, LOOKS[part].size() - 1)
-	stance = d.get("stance", "accurate") if d.get("stance", "accurate") in STANCES else "accurate"
-	retaliate = bool(d.get("retaliate", true))
+		look[part] = clampi(as_int(looks.get(part)), 0, LOOKS[part].size() - 1)
+	var chosen := as_str(d.get("stance"), "accurate")
+	stance = chosen if chosen in STANCES else "accurate"
+	retaliate = as_flag(d.get("retaliate"), true)
 	faction = {}
-	for f in d.get("faction", {}):
-		if DB.table("factions").has(f):
-			faction[f] = maxi(int(d.faction[f]), 0)
+	var standing := as_dict(d.get("faction"))
+	for f in standing:
+		if f is String and DB.table("factions").has(f):
+			faction[f] = maxi(as_int(standing[f]), 0)
 	lore = {}
-	for book in d.get("lore", {}):
-		if DB.table("books").has(book):
+	for book in as_dict(d.get("lore")):
+		if book is String and DB.table("books").has(book):
 			lore[book] = true
 	marks = {}
-	for key in d.get("marks", {}):
-		marks[str(key)] = str(d.marks[key])
+	var made := as_dict(d.get("marks"))
+	for key in made:
+		marks[str(key)] = str(made[key])
 	bank = {}
-	for item in d.get("bank", {}):
-		if items.has(item) and int(d.bank[item]) > 0:
-			bank[item] = int(d.bank[item])
+	var stored := as_dict(d.get("bank"))
+	for item in stored:
+		if item is String and items.has(item) and as_int(stored[item]) > 0:
+			bank[item] = mini(as_int(stored[item]), MAX_STACK)
 	quests = {}
-	for q in d.get("quests", {}):
-		if DB.table("quests").has(q):
-			var s: Dictionary = d.quests[q]
+	var journal := as_dict(d.get("quests"))
+	for q in journal:
+		if q is String and DB.table("quests").has(q) and journal[q] is Dictionary:
+			var s: Dictionary = journal[q]
 			var stages: int = DB.table("quests")[q].stages.size()
-			quests[q] = {"stage": clampi(int(s.get("stage", 0)), 0, stages - 1), "kills": int(s.get("kills", 0)), "done": bool(s.get("done", false))}
-			if int(s.get("times", 0)) > 0:
-				quests[q].times = int(s.times)
+			quests[q] = {"stage": clampi(as_int(s.get("stage")), 0, stages - 1), "kills": as_int(s.get("kills")), "done": as_flag(s.get("done"), false)}
+			if as_int(s.get("times")) > 0:
+				quests[q].times = as_int(s.times)
 

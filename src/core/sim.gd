@@ -12,6 +12,7 @@ const PVP_LEVEL_RANGE := 10
 const ENGAGED := 8  # ticks a creature's claim on a player lasts without a swing
 const START_MAP := "world"
 const VIEW := 32  # how far a player is told about
+const CROWD := 60  # and how many other players at most
 const AWAKE := 40  # creatures farther than this from everyone stand still
 const COIN := "copper_coin"
 const RENEWAL_TICKS := 24
@@ -98,9 +99,14 @@ func add_player(id: int, player_name: String, save: Dictionary = {}) -> PlayerSt
 	if not maps[p.map_id].walkable(p.pos):
 		p.pos = maps[p.map_id].spawn
 	players[id] = p
-	for pile in save.get("piles", []):
-		if DB.table("items").has(pile.get("item", "")) and maps.has(pile.get("map", "")):
-			_drop(pile.map, Vector2i(int(pile.x), int(pile.y)), pile.item, int(pile.qty), p.name, int(pile.ticks), true)
+	for entry in PlayerState.as_list(save.get("piles")):
+		var pile := PlayerState.as_dict(entry)
+		var item := PlayerState.as_str(pile.get("item"))
+		var where := PlayerState.as_str(pile.get("map"))
+		var qty := PlayerState.as_int(pile.get("qty"))
+		if DB.table("items").has(item) and maps.has(where) and qty > 0:
+			_drop(where, Vector2i(PlayerState.as_int(pile.get("x")), PlayerState.as_int(pile.get("y"))), item,
+				mini(qty, PlayerState.MAX_STACK), p.name, clampi(PlayerState.as_int(pile.get("ticks")), 1, DEATH_PILE_LIFE), true)
 	p.message("Welcome to The Pleiadian Wars.")
 	return p
 
@@ -1520,17 +1526,51 @@ func _doing(p: PlayerState) -> String:
 	return ""
 
 ## What one player is allowed to know this tick.
-func snapshot(id: int) -> Dictionary:
+## The others a player is told about: everyone in view, or in a crowd the
+## nearest of them. The player is always first.
+func _nearest_players(p: PlayerState, here: Array) -> Array:
+	var rings: Array = []
+	rings.resize(VIEW + 1)
+	for other in here:
+		if other.id != p.id:
+			var d := _distance(other.pos, p.pos)
+			if d <= VIEW:
+				if rings[d] == null:
+					rings[d] = []
+				rings[d].append(other)
+	var out: Array = [p]
+	for ring in rings:
+		if ring != null:
+			for other in ring:
+				if out.size() > CROWD:
+					return out
+				out.append(other)
+	return out
+
+## `views` may be shared between the snapshots of one tick, so that what many
+## can see is worked out once; leave it empty otherwise.
+func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 	var p: PlayerState = players[id]
 	var s := {"tick": tick_count, "map": p.map_id, "players": [], "npcs": [], "depleted": [], "ground": []}
-	for other in players.values():
-		if other.map_id == p.map_id and _distance(other.pos, p.pos) <= VIEW:
-			s.players.append({"id": other.id, "name": other.name, "pos": other.pos, "steps": other.steps,
+	if views.is_empty():
+		views.players = {}  # map -> [PlayerState]
+		views.npcs = {}  # map -> [view]
+		views.seen = {}  # player id -> view
+		for other in players.values():
+			views.players.get_or_add(other.map_id, []).append(other)
+		for n in npcs.values():
+			if n.alive:
+				views.npcs.get_or_add(n.map, []).append({"id": n.id, "type": n.type, "pos": n.pos, "steps": n.steps, "hp": n.hp, "ward": n.get("ward", "")})
+	for other in _nearest_players(p, views.players.get(p.map_id, [])):
+		var view: Dictionary = views.seen.get_or_add(other.id, {})
+		if view.is_empty():
+			view.merge({"id": other.id, "name": other.name, "pos": other.pos, "steps": other.steps,
 				"hp": other.hp, "max_hp": other.level("vitality"), "equip": other.equip,
 				"active": other.active, "species": other.species, "doing": _doing(other), "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
-	for n in npcs.values():
-		if n.map == p.map_id and n.alive and _distance(n.pos, p.pos) <= VIEW:
-			s.npcs.append({"id": n.id, "type": n.type, "pos": n.pos, "steps": n.steps, "hp": n.hp, "ward": n.get("ward", "")})
+		s.players.append(view)
+	for view in views.npcs.get(p.map_id, []):
+		if _distance(view.pos, p.pos) <= VIEW:
+			s.npcs.append(view)
 	for obj in maps[p.map_id].objects:
 		if _distance(obj.pos, p.pos) <= VIEW and depleted.has("%s:%d" % [p.map_id, obj.id]):
 			s.depleted.append(obj.id)
