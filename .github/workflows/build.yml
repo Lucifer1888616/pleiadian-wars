@@ -3,6 +3,7 @@ name: Test and build
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -52,6 +53,8 @@ jobs:
           tools/check_build.sh build/linux/pleiadian-wars.x86_64
           # A tar keeps the executable bit, which artifact zips would drop.
           tar -C build/linux -czf build/pleiadian-wars-linux.tar.gz pleiadian-wars.x86_64
+          "$GODOT" --headless --path . -s res://tools/engine_licence.gd -- "$PWD/build/GODOT_LICENSE.txt"
+          test -s build/GODOT_LICENSE.txt
 
       - uses: actions/upload-artifact@v6
         with:
@@ -65,3 +68,33 @@ jobs:
         with:
           name: pleiadian-wars-macos
           path: build/macos/pleiadian-wars.zip
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pleiadian-wars-licences
+          path: build/GODOT_LICENSE.txt
+
+  # A version tag publishes what was just built and tested.
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -D artifacts
+          mkdir dist
+          cp artifacts/pleiadian-wars-linux/pleiadian-wars-linux.tar.gz dist/
+          cp artifacts/pleiadian-wars-windows/pleiadian-wars.exe dist/pleiadian-wars-windows.exe
+          cp artifacts/pleiadian-wars-macos/pleiadian-wars.zip dist/pleiadian-wars-macos.zip
+          cp artifacts/pleiadian-wars-licences/GODOT_LICENSE.txt LICENSE LICENSE-LORE.md dist/
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --prerelease \
+            --title "The Pleiadian Wars $GITHUB_REF_NAME (early test)" \
+            --notes-file "docs/releases/$GITHUB_REF_NAME.md"
+

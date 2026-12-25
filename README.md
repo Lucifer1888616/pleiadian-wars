@@ -20,10 +20,11 @@ edges.
 
 ## Play
 
-**Ready-made builds:** open the
-[latest successful build](https://github.com/Lucifer1888616/pleiadian-wars/actions/workflows/build.yml)
-and download the file for Windows, macOS or Linux under **Artifacts** (you need
-to be signed in to GitHub). The builds are not signed. On Windows choose **More
+**Ready-made builds:** download the file for Windows, macOS or Linux from the
+[releases page](https://github.com/Lucifer1888616/pleiadian-wars/releases).
+Newer, unreleased builds are under **Artifacts** on each
+[build run](https://github.com/Lucifer1888616/pleiadian-wars/actions/workflows/build.yml)
+(sign-in needed). The builds are not signed. On Windows choose **More
 info**, then **Run anyway**. On macOS, open the app once, then allow it under
 **System Settings > Privacy & Security**.
 

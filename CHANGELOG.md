@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.36: First release
 
 - The previous save of each character is kept, and used if the current one
   cannot be read.
