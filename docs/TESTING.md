@@ -12,7 +12,7 @@ then builds for Linux, Windows and macOS.
 godot --headless --path . -s res://tools/playtest.gd -- 1
 ```
 
-A scripted newcomer plays all forty-eight main quests from a fresh character; the number is
+A scripted newcomer plays all fifty-seven main quests from a fresh character; the number is
 the random seed. Add `reed` to play *The Prophet's Road* instead. Set `DEATHS=1` to list where it died. Run it on several seeds
 after any balance change.
 
@@ -41,15 +41,17 @@ tiles at once, which a person will not always manage. Both pack 12 fish.
 
 | Boss | Plain | Nimble |
 | --- | --- | --- |
-| The Black Knight | 48% | 100% |
-| Siege captain Vrask | 46% | 100% |
-| Obsidian High Priest | 33% | 100% |
-| Warden of the Last Gate | 20% | 100% |
-| The Regulator | 15% | 100% |
-| The Last Administrator | 8% | 100% |
-| The Echo of Samael | 8% | 100% |
-| The Archonic King | 8% | 100% |
+| The Black Knight | 70% | 100% |
+| Siege captain Vrask | 60% | 100% |
+| Obsidian High Priest | 26% | 100% |
+| Warden of the Last Gate | 28% | 100% |
+| Marshal of the Black Citadel | 26% | 100% |
+| The Regulator | 33% | 100% |
+| The Last Administrator | 20% | 100% |
+| The Echo of Samael | 25% | 100% |
+| The Archonic King | 15% | 100% |
 
-Measured from three characters at the levels the story leaves them. Ordinary
-creatures are meant to be won every time, at a cost of up to about three fish.
-
+Measured from four characters at the levels the story leaves them. The "plain"
+figures move by ten or twenty points with the gear and levels of the characters
+sampled, so treat them as rough. Ordinary creatures are meant to be won every
+time.

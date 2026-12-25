@@ -6,7 +6,7 @@ commands and draw snapshots.
 
 - Transport: ENet over UDP with DTLS. The certificate is self-signed and not
   verified by clients.
-- Protocol version 18. Snapshots are zstd-compressed, one per player per tick,
+- Protocol version 19. Snapshots are zstd-compressed, one per player per tick,
   and hold only what is within `Sim.VIEW` (32) tiles of that player.
 - Creatures farther than `Sim.AWAKE` (40) tiles from every player do not move.
 - Every command field is treated as untrusted; a test sends thousands of junk ones.
