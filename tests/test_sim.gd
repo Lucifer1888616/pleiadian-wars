@@ -1597,6 +1597,6 @@ func _doors() -> void:
 		inside[dest] = true
 	check(inside.size() == 7, "seven places under roof or rock")
 	# Saves from before the continent grew follow their islands out.
-	var ember := Sim.new(83).add_player(1, "Old", {"version": 6, "name": "Old", "map": "world", "x": 306, "y": 156})
-	var oru := Sim.new(83).add_player(1, "Old", {"version": 6, "name": "Old", "map": "world", "x": 164, "y": 302})
+	var ember := Sim.new(83).add_player(1, "Old", {"version": 6, "name": "Old", "map": "world", "x": 296, "y": 156})  # by the jetty
+	var oru := Sim.new(83).add_player(1, "Old", {"version": 6, "name": "Old", "map": "world", "x": 164, "y": 293})
 	check(Wayfinder.island_at(ember.pos) == "ember" and Wayfinder.island_at(oru.pos) == "oru", "old saves stay on their islands")
