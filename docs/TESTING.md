@@ -86,7 +86,8 @@ tiles at once, which a person will not always manage. Both pack 12 fish.
 characters. Measured this way: swords and sceptres take about as long, sceptres
 somewhat safer standing still; bows range from very strong against sorcerers to
 very weak against fighters, as the weapon triangle intends. All three win by
-dodging. The story itself has only been played through with swords.
+dodging. The story has been played through by the bot with a bow and with a sceptre,
+two seeds each, as well as with swords (`STYLE=` on the playtest).
 
 Optional beasts, at the point each bounty opens: the hill giant 43% plain and
 98% nimble, the Seven-Eyed Serpent 41% and 41% (it has no marked ground; a

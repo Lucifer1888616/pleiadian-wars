@@ -10,15 +10,17 @@
   "name": "Ash arrows",
   "icon": "arrow",
   "color": "#c9b48a",
-  "value": 2,
-  "stack": true
+  "value": 1,
+  "stack": true,
+  "ammo_item": true
  },
  "sigil_stone": {
   "name": "Sigil stone",
   "icon": "shard",
   "color": "#9df2d0",
-  "value": 3,
-  "stack": true
+  "value": 1,
+  "stack": true,
+  "ammo_item": true
  },
  "pickaxe": {
   "name": "Bronze pickaxe",

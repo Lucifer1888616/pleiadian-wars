@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.22: A fair start for archers and sorcerers
+
+- Arrows and sigil stones cost 1 coin, and stay with you when a creature kills
+  you. Before, one death could leave nothing to shoot with and nothing to buy
+  more.
+- Elder Maren's first reward includes a bow, a sceptre and 150 shots of each.
+- The playtest bot can play the story with `STYLE=archery` or `STYLE=sorcery`.
+  Protocol 23.
+
 ## 0.21: Bows and sorcery
 
 - Four sceptres between the starter and the legendary, three new bows, and a

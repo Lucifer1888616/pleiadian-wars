@@ -29,8 +29,8 @@ def item(k, name, icon, color, value=1, **kw):
     I[k] = dict(name=name, icon=icon, color=color, value=value, **kw)
 
 item("copper_coin", "Copper coin", "coin", "#c8884a", 1, stack=True)
-item("arrows", "Ash arrows", "arrow", "#c9b48a", 2, stack=True)
-item("sigil_stone", "Sigil stone", "shard", "#9df2d0", 3, stack=True)
+item("arrows", "Ash arrows", "arrow", "#c9b48a", 1, stack=True, ammo_item=True)
+item("sigil_stone", "Sigil stone", "shard", "#9df2d0", 1, stack=True, ammo_item=True)
 
 # tools
 item("pickaxe", "Bronze pickaxe", "pickaxe", "#c08a50", 12, tool=True)
@@ -924,7 +924,8 @@ quest("stranger", "The Stranger at Greenriver", "elder_maren",
         "Quieter already. The stranger waits by the old stones to the north. Speak with her.", "I'll find her."),
    speak("Find the stranger by the fallen stones, north of the village.", "pilgrim_anwe",
         "You came. I am Anwe. Those stones were a shrine. Your village has forgotten whose.", "Whose was it?")],
-  dict(xp={"attack": 250, "strength": 250, "vitality": 2500}, items={"copper_coin": 120, "bronze_head": 1}, rep={"free_merchants": 40}))
+  dict(xp={"attack": 250, "strength": 250, "vitality": 2500}, items={"copper_coin": 120, "bronze_head": 1, "ash_shortbow": 1, "arrows": 150,
+       "pilgrim_scepter": 1, "sigil_stone": 150}, rep={"free_merchants": 40}))
 quest("broken_shrine", "The Broken Shrine", "pilgrim_anwe",
   "Help me raise it. We need seasoned oak and a bronze bar for the clamps. Bram will lend his anvil.",
   "I'll gather what you need.",

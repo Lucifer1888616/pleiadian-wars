@@ -34,7 +34,11 @@
    },
    "items": {
     "copper_coin": 120,
-    "bronze_head": 1
+    "bronze_head": 1,
+    "ash_shortbow": 1,
+    "arrows": 150,
+    "pilgrim_scepter": 1,
+    "sigil_stone": 150
    },
    "rep": {
     "free_merchants": 40

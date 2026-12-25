@@ -8,7 +8,7 @@
 - After: nothing
 - Step 1: Drive off 3 goblins across the eastern river.
 - Step 2: Find the stranger by the fallen stones, north of the village.
-- Reward: Attack 250 xp; Strength 250 xp; Vitality 2500 xp; Copper coin x120; Bronze helm x1; Free Merchants of Amenthara +40
+- Reward: Attack 250 xp; Strength 250 xp; Vitality 2500 xp; Copper coin x120; Bronze helm x1; Ash shortbow x1; Ash arrows x150; Pilgrim's sceptre x1; Sigil stone x150; Free Merchants of Amenthara +40
 
 ## The Broken Shrine
 

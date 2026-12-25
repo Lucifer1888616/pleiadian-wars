@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1237,3 +1237,14 @@ func _spells() -> void:
 	check(first.cooldown == 6, "frostbind slows, but never stops")
 	var again := Sim.new(1).add_player(9, "Caster", sim.remove_player(1))
 	check(again.spell == "frostbind", "the chosen spell is saved")
+
+func _ammunition() -> void:
+	var sim := Sim.new(53)
+	var p := sim.add_player(1, "Archer")
+	var other := sim.add_player(2, "Thief")
+	p.add_item("arrows", 500)
+	p.add_item("sigil_stone", 70)
+	sim._die(p)
+	check(p.count("arrows") == 500 and p.count("sigil_stone") == 70, "a creature's victim keeps the shots")
+	sim._die(p, other)
+	check(p.count("arrows") < 500, "a player's victim does not")

@@ -908,10 +908,13 @@ func _die(p: PlayerState, killer: PlayerState = null) -> void:
 	_interrupt(p)
 	var carried: Array = []
 	var tools: Array = []  # a craft is never lost with a life
+	var shots: Array = []  # nor, to a creature, the means to shoot back
 	for slot in p.inv:
 		# Quest items can't be had twice, so they stay too.
 		if slot != null and (DB.item(slot[0]).get("tool", false) or DB.item(slot[0]).get("quest", false)):
 			tools.append(slot[0])
+		elif slot != null and killer == null and DB.item(slot[0]).get("ammo_item", false):
+			shots.append([slot[0], slot[1]])
 		elif slot != null:
 			if DB.stackable(slot[0]):
 				carried.append([slot[0], slot[1]])
@@ -924,6 +927,8 @@ func _die(p: PlayerState, killer: PlayerState = null) -> void:
 	p.equip = {}
 	for tool in tools:
 		p.add_item(tool, 1)
+	for stack in shots:
+		p.add_item(stack[0], stack[1])
 	for i in carried.size():
 		var item: String = carried[i][0]
 		var qty: int = carried[i][1]
