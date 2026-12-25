@@ -4,6 +4,20 @@ An original medieval role-playing game in an early-2000s low-poly style, set in
 Amenthara, an artificial realm within the universe of *The Pleiadian Wars*. Made
 with Godot 4.7 (Compatibility renderer). Single-player or on your own server.
 
+## What is in it
+
+- An island continent, four smaller isles reached by your own boat, and 17
+  places through doors: caves, dungeons, castle halls and stranger things.
+- A main story in eight acts, a second campaign as Moshe Reed, side quests,
+  faction tales and contracts.
+- 31 skills, three combat styles, devotion powers, and four schools of Min-Hapi
+  to follow or not.
+- Single player offline, or your own server with trading, chat, friends and
+  opt-in player combat.
+
+No person has yet reported playing it through: bots and tests have. Expect rough
+edges.
+
 ## Play
 
 **Ready-made builds:** open the
