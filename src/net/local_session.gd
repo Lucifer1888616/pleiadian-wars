@@ -16,6 +16,7 @@ var _clock := 0.0
 
 func start(continue_game: bool, story: String = "main") -> void:
 	sim = Sim.new(0, story)
+	sim.maps.world.prepare()
 	if story == "reed":
 		save_path = REED_PATH
 	var save := Store.read(save_path) if continue_game else {}

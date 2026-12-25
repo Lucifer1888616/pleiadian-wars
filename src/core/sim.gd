@@ -380,6 +380,7 @@ func _warn_of_danger(p: PlayerState) -> void:
 		p.message("%s is dangerous. Things here are fought by people of combat level %d and more." % [place.name, level])
 
 const VENOM_EVERY := 4
+const CELL := 24  # tiles to a side of the squares creatures are sorted into
 
 ## Coming upon a named place for the first time teaches a traveller something,
 ## and whoever has seen them all has earned a ring.
@@ -466,7 +467,9 @@ func _approach(p: PlayerState, target: Vector2i, reach: int) -> bool:
 	if there.call(p.pos):
 		p.path.clear()
 		return true
-	p.path = map.find_path(p.pos, there, target, p.aboard)
+	# A route that still ends where it should, from where we are, is kept.
+	if p.path.is_empty() or not there.call(p.path.back()) or not map.can_step(p.pos, p.path[0], p.aboard) or _distance(p.pos, p.path[0]) != 1:
+		p.path = map.find_path(p.pos, there, target, p.aboard)
 	if p.path.is_empty():
 		p.message("You can't reach that.")
 		p.action = {}
@@ -1775,7 +1778,7 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 			views.players.get_or_add(other.map_id, []).append(other)
 		for n in npcs.values():
 			if n.alive:
-				views.npcs.get_or_add(n.map, []).append({"id": n.id, "type": n.type, "pos": n.pos, "steps": n.steps, "hp": n.hp, "ward": n.get("ward", "")})
+				views.npcs.get_or_add(n.map, {}).get_or_add(n.pos / CELL, []).append({"id": n.id, "type": n.type, "pos": n.pos, "steps": n.steps, "hp": n.hp, "ward": n.get("ward", "")})
 	for other in _nearest_players(p, views.players.get(p.map_id, [])):
 		var view: Dictionary = views.seen.get_or_add(other.id, {})
 		if view.is_empty():
@@ -1783,12 +1786,19 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 				"hp": other.hp, "max_hp": other.level("vitality"), "equip": other.equip,
 				"active": other.active, "aboard": other.aboard, "species": other.species, "doing": _doing(other), "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
 		s.players.append(view)
-	for view in views.npcs.get(p.map_id, []):
-		if _distance(view.pos, p.pos) <= VIEW:
-			s.npcs.append(view)
-	for obj in maps[p.map_id].objects:
-		if _distance(obj.pos, p.pos) <= VIEW and depleted.has("%s:%d" % [p.map_id, obj.id]):
-			s.depleted.append(obj.id)
+	var cells: Dictionary = views.npcs.get(p.map_id, {})
+	var low := (p.pos - Vector2i(VIEW, VIEW)).maxi(0) / CELL
+	var high := (p.pos + Vector2i(VIEW, VIEW)) / CELL
+	for x in range(low.x, high.x + 1):
+		for y in range(low.y, high.y + 1):
+			for view in cells.get(Vector2i(x, y), []):
+				if _distance(view.pos, p.pos) <= VIEW:
+					s.npcs.append(view)
+	for key in depleted:
+		if key.get_slice(":", 0) == p.map_id:
+			var obj: Dictionary = maps[p.map_id].objects[int(key.get_slice(":", 1))]
+			if _distance(obj.pos, p.pos) <= VIEW:
+				s.depleted.append(obj.id)
 	for g in ground.values():
 		if _sees(p, g) and _distance(g.pos, p.pos) <= VIEW:
 			s.ground.append({"id": g.id, "pos": g.pos, "item": g.item, "qty": g.qty})

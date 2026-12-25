@@ -50,12 +50,12 @@ player. A tick has 600 ms. On a four-core cloud machine:
 
 | Players | Spread over the world | All in one town |
 | --- | --- | --- |
-| 50 | 75 ms | 70 ms |
-| 100 | 122 ms | not measured |
-| 200 | 270 ms (worst 510) | 364 ms (worst 628) |
+| 50 | 47 ms (worst 101) | 54 ms (worst 75) |
+| 100 | 93 ms (worst 170) | not measured |
+| 200 | 192 ms (worst 278) | 289 ms (worst 509) |
 
-These leave out the network itself. About 100 players is comfortable; 200 is at
-the edge.
+These leave out the network itself, and are from one run each, so take them as
+rough.
 
 ## Balance
 

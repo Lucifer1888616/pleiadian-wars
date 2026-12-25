@@ -36,6 +36,7 @@ func start() -> Error:
 	multiplayer.peer_disconnected.connect(_on_disconnected)
 	net.server = self
 	Engine.max_fps = 30
+	sim.maps.world.prepare()
 	print("Server listening on UDP %d (max %d players). Saves: %s" % [port, max_players, ProjectSettings.globalize_path(save_dir)])
 	return OK
 

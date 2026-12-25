@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1633,3 +1633,25 @@ func _deeds() -> void:
 	for type in npcs:
 		if npcs[type].hostile:
 			check(present.has(type), type + " is somewhere to be met")
+
+func _routes() -> void:
+	var sim := Sim.new(97)
+	var map: GameMap = sim.maps.world
+	var from := sim.region_spawn("greenriver")
+	# Something solid far away: the route ends beside it.
+	var rock: Dictionary = {}
+	for o in map.objects:
+		if o.type == "adamantine_rock" and map.area_at(o.pos) == "downs":
+			rock = o
+	var path := map.find_path(from, func(t): return Sim._adjacent(t, rock.pos), rock.pos)
+	check(not path.is_empty() and Sim._distance(path.back(), rock.pos) == 1, "a route to a far rock ends beside it")
+	# An island cannot be walked to: the route goes to the shore nearest it.
+	var isle := sim.region_spawn("tide")
+	path = map.find_path(from, func(t): return t == isle, isle)
+	check(not path.is_empty() and path.back().distance_squared_to(isle) < from.distance_squared_to(isle), "walking toward an island stops at the shore")
+	var last := from
+	var sound := true
+	for step in path:
+		sound = sound and map.can_step(last, step)
+		last = step
+	check(sound, "and every step of it can be taken")

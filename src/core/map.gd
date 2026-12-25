@@ -176,8 +176,71 @@ const FAR := 20  # beyond this, the engine's A* finds the way
 const SEARCH_LIMIT := 2500
 
 var _grids := {}  # boat? -> AStarGrid2D
+var _parts := {}  # boat? -> which connected stretch each tile belongs to
 
-func _astar(from: Vector2i, toward: Vector2i, boat: bool) -> Array[Vector2i]:
+## Labels every open tile with the stretch of land (or water) it is part of.
+func _label(boat: bool) -> PackedInt32Array:
+	var wide := size.x
+	var open := PackedByteArray()
+	open.resize(wide * size.y)
+	for t in (water if boat else {}):
+		if sailable(t):
+			open[t.y * wide + t.x] = 1
+	if not boat:
+		for y in range(1, size.y - 1):
+			for x in range(1, wide - 1):
+				if not blocked.has(Vector2i(x, y)):
+					open[y * wide + x] = 1
+	# The edge is never open, so a neighbour's index is always on the map.
+	var part := PackedInt32Array()
+	part.resize(open.size())
+	var count := 0
+	var queue := PackedInt32Array()
+	for start in open.size():
+		if open[start] == 0 or part[start] != 0:
+			continue
+		count += 1
+		part[start] = count
+		queue.append(start)
+		while not queue.is_empty():
+			var cur := queue[queue.size() - 1]
+			queue.resize(queue.size() - 1)
+			# Diagonal steps need both sides open, so four ways are enough.
+			for next in [cur - 1, cur + 1, cur - wide, cur + wide]:
+				if open[next] == 1 and part[next] == 0:
+					part[next] = count
+					queue.append(next)
+	return part
+
+## The tile nearest `toward` that can be walked to from `from`. A search for
+## anywhere else would comb the whole map before giving up.
+func _reachable(from: Vector2i, toward: Vector2i, boat: bool) -> Vector2i:
+	if not _parts.has(boat):
+		_parts[boat] = _label(boat)
+	var part: PackedInt32Array = _parts[boat]
+	var mine := part[from.y * size.x + from.x] if _open(from, boat) else 0
+	if mine == 0 or (_open(toward, boat) and part[toward.y * size.x + toward.x] == mine):
+		return toward
+	for r in range(1, maxi(size.x, size.y)):
+		var best := toward
+		var best_d := INF
+		for i in range(-r, r + 1):
+			for t in [toward + Vector2i(i, -r), toward + Vector2i(i, r), toward + Vector2i(-r, i), toward + Vector2i(r, i)]:
+				if _open(t, boat) and part[t.y * size.x + t.x] == mine and float(toward.distance_squared_to(t)) < best_d:
+					best = t
+					best_d = toward.distance_squared_to(t)
+		if best_d < INF:
+			return best
+	return from
+
+## Builds the route tables now, so the first long walk does not stall a tick.
+func prepare() -> void:
+	for boat in ([false, true] if sea else [false]):
+		_route_grid(boat)
+		if not _parts.has(boat):
+			_parts[boat] = _label(boat)
+
+func _route_grid(boat: bool) -> AStarGrid2D:
 	var _grid: AStarGrid2D = _grids.get(boat)
 	if _grid == null:
 		_grid = AStarGrid2D.new()
@@ -186,11 +249,25 @@ func _astar(from: Vector2i, toward: Vector2i, boat: bool) -> Array[Vector2i]:
 		# The same rule as can_step: no cutting corners.
 		_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 		_grid.update()
-		for x in size.x:
-			for y in size.y:
-				if not _open(Vector2i(x, y), boat):
-					_grid.set_point_solid(Vector2i(x, y))
-	var path: Array[Vector2i] = _grid.get_id_path(from, toward.clamp(Vector2i.ZERO, size - Vector2i.ONE), true)
+		if boat:
+			_grid.fill_solid_region(Rect2i(Vector2i.ZERO, size))
+			for t in water:
+				if sailable(t):
+					_grid.set_point_solid(t, false)
+		else:
+			_grid.fill_solid_region(Rect2i(0, 0, size.x, 1))
+			_grid.fill_solid_region(Rect2i(0, size.y - 1, size.x, 1))
+			_grid.fill_solid_region(Rect2i(0, 0, 1, size.y))
+			_grid.fill_solid_region(Rect2i(size.x - 1, 0, 1, size.y))
+			for t in blocked:
+				if t.x >= 0 and t.y >= 0 and t.x < size.x and t.y < size.y:
+					_grid.set_point_solid(t)
+	return _grid
+
+func _astar(from: Vector2i, toward: Vector2i, boat: bool) -> Array[Vector2i]:
+	var _grid := _route_grid(boat)
+	var to := _reachable(from, toward.clamp(Vector2i.ZERO, size - Vector2i.ONE), boat)
+	var path: Array[Vector2i] = _grid.get_id_path(from, to, true)
 	if not path.is_empty():
 		path.pop_front()
 	return path

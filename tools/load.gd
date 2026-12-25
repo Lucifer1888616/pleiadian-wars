@@ -18,6 +18,7 @@ func _measure(count: int, crowded: bool) -> void:
 	rng.seed = count
 	var sim := Sim.new(1)
 	var map: GameMap = sim.maps.world
+	map.prepare()
 	var towns: Array = map.def.areas.keys()
 	for i in range(1, count + 1):
 		var p := sim.add_player(i, "Load%d" % i)

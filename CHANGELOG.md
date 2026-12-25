@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Faster server: a tick with 200 players takes under half the time it did.
+  Clicking something far off no longer searches the whole map, routes are kept
+  until they go stale, and route tables are built at startup.
+
 ## 0.33: Work in the new lands
 
 - Thirteen quests in the eastern and southern lands, their caves and keeps and
