@@ -18,6 +18,32 @@ static func available(you: Dictionary) -> Array:
 		out.append(id)
 	return out
 
+## How far above the character a fight may be before it is called hard.
+const HARD := 8
+
+## The level of the strongest creature a quest asks to have fought, or 0.
+static func danger(id: String) -> int:
+	var worst := 0
+	for stage in DB.table("quests")[id].stages:
+		if stage.has("kill"):
+			worst = maxi(worst, int(DB.table("npcs")[stage.kill.npc].level))
+	return worst
+
+## What can be started, in the order worth offering it: the main story, then
+## what the character can manage, nearest first, and the hard things last.
+static func suggested(you: Dictionary, map: String, from: Vector2i) -> Array:
+	var quests := DB.table("quests")
+	var rank := {}
+	for id in available(you):
+		var at := step(you, id, map, from)
+		var there: Vector2i = at.get("pos", from)
+		var far := from.distance_to(there) if at.get("map", map) == map else 10000.0
+		var hard := danger(id) > int(you.get("level", 3)) + HARD
+		rank[id] = [2 if hard else (1 if quests[id].get("optional", false) else 0), float(danger(id)) if hard else far]
+	var out: Array = rank.keys()
+	out.sort_custom(func(a, b): return rank[a] < rank[b])
+	return out
+
 ## Quests in hand, contracts after the rest.
 static func active(you: Dictionary) -> Array:
 	var quests := DB.table("quests")

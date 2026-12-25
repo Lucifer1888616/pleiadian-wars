@@ -269,6 +269,8 @@ func start_message(who: String) -> void:
 
 ## What is being looked for in the bank, kept while the window is redrawn.
 var _bank_search := ""
+var _show_all := false  # every quest that can be started, not just a few
+const OFFERED := 6
 var _bank_box: LineEdit
 
 func typing() -> bool:
@@ -461,14 +463,23 @@ func _journal(you: Dictionary) -> void:
 		_tab_box.add_child(_label("In progress", GOLD))
 		for id in active:
 			_quest_line(id, GOLD, _progress(you, id))
-	var open := Wayfinder.available(you)
+	var map_id: String = snapshot.map
+	var open := Wayfinder.suggested(you, map_id, minimap.centre)
 	if not open.is_empty():
 		_tab_box.add_child(_label("You can start", GOLD))
-		for id in open:
+		for id in open.slice(0, open.size() if _show_all else OFFERED):
 			var giver: String = quests[id].giver
-			var at := Wayfinder.step(you, id, "world", Vector2i.ZERO)
+			var at := Wayfinder.step(you, id, map_id, minimap.centre)
 			var where: String = " in %s" % Wayfinder.place(at.map, at.pos) if at.has("map") else ""
-			_quest_line(id, Color("#ff9a7a"), "%s%s" % [DB.table("npcs")[giver].name, where])
+			var worst := Wayfinder.danger(id)
+			var hard := worst > int(you.level) + Wayfinder.HARD
+			var fight := "" if worst == 0 else "\n%s: level %d" % ["Hard fight" if hard else "Fighting", worst]
+			_quest_line(id, Color("#c87860") if hard else Color("#ff9a7a"), "%s%s%s" % [DB.table("npcs")[giver].name, where, fight])
+		if open.size() > OFFERED:
+			_tab_box.add_child(_button("Show fewer" if _show_all else "Show %d more" % (open.size() - OFFERED), func():
+				_show_all = not _show_all
+				_tab_stamp = ""
+				_refresh_tab()))
 	var done: Array = you.quests.keys().filter(func(id): return quests.has(id) and you.quests[id].done and quests[id].campaign == you.campaign and not quests[id].get("repeat", false))
 	if not done.is_empty():
 		var toggle := _button("%s %d completed" % ["Hide" if _show_done else "Show", done.size()], func():
@@ -721,7 +732,7 @@ func _refresh_tab() -> void:
 		_tab_buttons[key].queue_redraw()
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
-		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks, tracked, _show_done], "combat": [you.stance, you.retaliate, you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
+		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks, tracked, _show_done, _show_all, you.level, snapshot.map, minimap.centre / 24], "combat": [you.stance, you.retaliate, you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
 		"sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, hints.enabled, online, you.friends]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:

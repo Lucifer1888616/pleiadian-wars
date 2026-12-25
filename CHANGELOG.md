@@ -3,6 +3,8 @@
 ## Unreleased
 
 - A search box in the bank: by name, by where a thing is worn, or "food".
+- The quest journal offers six quests at a time: the story first, then what you
+  can manage nearest to you, with the level of each fight shown.
 - A larger, readable world map: region names kept on their regions; places,
   ways in, strongboxes and moorings are markers named when pointed at.
 
