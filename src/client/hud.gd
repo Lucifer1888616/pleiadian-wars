@@ -90,7 +90,7 @@ const SKILL_ICON := {"attack": "iron_longsword", "strength": "iron_warhammer", "
 	"beast_lore": "raw_beef", "dimensional_studies": "moonwort", "sailing": "raw_tuna"}
 ## What the four blows are called, by how the weapon does its harm.
 const STYLE_NAMES := {"slash": ["Chop", "Slash", "Block", "Lunge"], "stab": ["Stab", "Lunge", "Block", "Slash"],
-	"crush": ["Pound", "Pummel", "Block", "Swing"], "pierce": ["Accurate", "Rapid", "Longrange", "Block"]}
+	"crush": ["Pound", "Pummel", "Block", "Swing"]}
 
 ## One row of the side panel's tabs.
 func _tab_row(into: Control, entries: Array) -> HBoxContainer:
@@ -928,20 +928,26 @@ func _refresh_tab() -> void:
 			var arm: Dictionary = DB.item(held) if held != "" else {}
 			_tab_box.add_child(_label(arm.get("name", "Unarmed"), GOLD))
 			_tab_box.add_child(_label("Combat level: %d" % you.level, Color("#ffff30")))
-			var names: Array = STYLE_NAMES.get(arm.get("damage", "crush"), STYLE_NAMES.crush)
-			if arm.get("style", "melee") != "melee":
-				names = ["Accurate", "Rapid", "Longrange", "Block"]
 			var grid := _grid(2)
 			_tab_box.add_child(grid)
-			var stances := [["accurate", "Attack"], ["aggressive", "Strength"], ["defensive", "Defense"], ["balanced", "All three"]]
-			for n in stances.size():
-				var key: String = stances[n][0]
-				var melee: bool = arm.get("style", "melee") == "melee"
-				var b := _button("%s\n%s" % [names[n], stances[n][1] if melee else ("Guarding" if key == "defensive" else Skills.title(arm.style))],
-					func(): command.emit({"t": "stance", "style": key}))
+			# [stance set, button text, whether it is the one in use]
+			var choices: Array = []
+			if arm.get("style", "melee") == "melee":
+				var names: Array = STYLE_NAMES.get(arm.get("damage", "crush"), STYLE_NAMES.crush)
+				var trains := [["accurate", "Attack"], ["aggressive", "Strength"], ["defensive", "Defense"], ["balanced", "All three"]]
+				for n in trains.size():
+					choices.append([trains[n][0], "%s\n%s" % [names[n], trains[n][1]], you.stance == trains[n][0]])
+			else:
+				# A bow or sceptre has only aim or guard to choose between.
+				choices = [["accurate", "Accurate\nBetter aim", you.stance == "accurate"],
+					["aggressive", "Normal\n%s" % Skills.title(arm.style), you.stance in ["aggressive", "balanced"]],
+					["defensive", "Guarded\nWith Defense", you.stance == "defensive"]]
+			for choice in choices:
+				var key: String = choice[0]
+				var b := _button(choice[1], func(): command.emit({"t": "stance", "style": key}))
 				b.custom_minimum_size = Vector2(106, 52)
 				b.add_theme_font_size_override("font_size", 12)
-				if you.stance == key:
+				if choice[2]:
 					b.add_theme_stylebox_override("normal", style(Color("#7a2a1a"), GOLD, 2))
 				grid.add_child(b)
 			var auto := _button("Auto retaliate (%s)" % ("On" if you.retaliate else "Off"),
