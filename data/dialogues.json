@@ -118,6 +118,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -125,6 +129,10 @@
    "stranger_0_wait": {
     "text": "The goblins are across the river, south of the bridge road.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -160,6 +168,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -177,6 +189,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -184,6 +200,10 @@
    "summons_0_wait": {
     "text": "They camp south of the fields. Take food.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -236,6 +256,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -243,6 +267,10 @@
    "arm_compassion_0_wait": {
     "text": "Trout from the river, a draught from the cauldron. Rivermint grows to the north-east.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -278,6 +306,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -285,6 +317,10 @@
    "arm_regeneration_0_wait": {
     "text": "The barley fields are south, rivermint north-east.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -303,6 +339,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -310,6 +350,10 @@
    "arm_regeneration_1_wait": {
     "text": "In the Sanctuary. Think of a field after a flood.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -345,6 +389,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -360,6 +408,10 @@
         "impermanent_kingdom"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -589,6 +641,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -606,6 +662,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -613,6 +673,10 @@
    "broken_shrine_0_wait": {
     "text": "Oaks to the west, ore in the north-west hills, the furnace by the smithy.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -648,6 +712,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -655,6 +723,10 @@
    "seven_armed_0_wait": {
     "text": "The river is east, and there is a range in the village. Tilda sells nets.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -859,6 +931,10 @@
         "impermanent_kingdom"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -1545,6 +1621,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -1596,6 +1676,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -1603,6 +1687,10 @@
    "covenant_0_wait": {
     "text": "Both seals, traveller. Neither alone.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -1638,6 +1726,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -1645,6 +1737,10 @@
    "beneath_abbey_0_wait": {
     "text": "Maces and hammers answer his armour. Step off the glowing stones.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -1678,6 +1774,10 @@
         "prison"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -1714,6 +1814,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -1721,6 +1825,10 @@
    "arm_liberation_0_wait": {
     "text": "The last shrine. There is no hurry, which is difficult.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -1799,6 +1907,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -1833,6 +1945,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -1840,6 +1956,10 @@
    "six_faces_0_wait": {
     "text": "They stand apart from one another, north, centre and south.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -1875,6 +1995,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -1882,6 +2006,10 @@
    "high_priest_0_wait": {
     "text": "Arrows answer sorcery. When his ward turns against your weapon, change it, or wait.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -1975,6 +2103,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -2009,6 +2141,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -2016,6 +2152,10 @@
    "pale_forest_0_wait": {
     "text": "West, south-west and south, in the snow.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -2034,6 +2174,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -2041,6 +2185,10 @@
    "pale_forest_1_wait": {
     "text": "Among the trees.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -2076,6 +2224,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -2083,6 +2235,10 @@
    "impossible_tower_0_wait": {
     "text": "The door is at the tower's foot. A lectern just inside.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -2101,6 +2257,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -2108,6 +2268,10 @@
    "impossible_tower_1_wait": {
     "text": "North across the first bridge.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -2143,6 +2307,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -2150,6 +2318,10 @@
    "forgotten_lab_0_wait": {
     "text": "Across the second bridge.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -2168,6 +2340,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -2175,6 +2351,10 @@
    "forgotten_lab_1_wait": {
     "text": "Among the tanks.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -2268,6 +2448,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -2319,6 +2503,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -2326,6 +2514,10 @@
    "seven_rivers_0_wait": {
     "text": "Greenriver, the Sanctuary, Aurelheim, Nefershal, the Marches, Ironvale and the snow.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -2361,6 +2553,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -2368,6 +2564,10 @@
    "final_vision_0_wait": {
     "text": "By the door of the temple, on the lectern.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -2476,6 +2676,10 @@
         "impermanent_kingdom"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -2775,6 +2979,10 @@
         {
          "quest": "covenant",
          "stage": "new"
+        },
+        {
+         "quest": "emerald_king",
+         "stage": "done"
         },
         {
          "quest": "sapphire_throne",
@@ -3287,6 +3495,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -3304,6 +3516,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -3311,6 +3527,10 @@
    "emerald_king_1_wait": {
     "text": "The pinewood lies north-west. Beware: travellers duel there.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -3409,6 +3629,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -3443,6 +3667,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -3458,6 +3686,10 @@
         "black_banner"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -3494,6 +3726,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -3528,6 +3764,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -3535,6 +3775,10 @@
    "seven_bridges_0_wait": {
     "text": "Past the first water, past the third, and at the far end.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -3553,6 +3797,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -3560,6 +3808,10 @@
    "seven_bridges_1_wait": {
     "text": "A cutting edge, and close on them.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -3595,6 +3847,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -3602,6 +3858,10 @@
    "black_citadel_0_wait": {
     "text": "Through the gate at the north of the Marches. Watch the floor.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -3700,6 +3960,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -3732,6 +3996,10 @@
         "beyond_visitors"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -3829,6 +4097,10 @@
         "kings_decision"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -4273,6 +4545,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -4290,6 +4566,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -4297,6 +4577,10 @@
    "sapphire_throne_1_wait": {
     "text": "The library courtyard has inscriptions. Read them slowly.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -4315,6 +4599,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -4322,6 +4610,10 @@
    "gods_born_0_wait": {
     "text": "Three texts. The third lies beyond the veil; study the rift in the Sanctuary until it will admit you.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -4415,6 +4707,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -4449,6 +4745,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -4464,6 +4764,10 @@
         "war_legions"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -4500,6 +4804,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -4515,6 +4823,10 @@
         "kings_decision"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -4896,6 +5208,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -4913,6 +5229,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -4920,6 +5240,10 @@
    "arm_courage_0_wait": {
     "text": "Crush them; blades slide off. Eat before you need to.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -4953,6 +5277,10 @@
         "ironvale"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -5022,6 +5350,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -5029,6 +5361,10 @@
    "war_gathering_0_wait": {
     "text": "Three drums, three lands.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -5453,6 +5789,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -5460,6 +5800,10 @@
    "arm_discernment_0_wait": {
     "text": "The Black Cube's own catechism. It is in the crypt. Read it as a warning.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -5538,6 +5882,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -5603,6 +5951,10 @@
         "war_legions"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -6060,6 +6412,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -6067,6 +6423,10 @@
    "pilgrimage_0_wait": {
     "text": "Seven shrines ring the garden. Sit at each; hurry at none.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -6512,6 +6872,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -6519,6 +6883,10 @@
    "r_doubt_0_wait": {
     "text": "East of the path. The one that smells of itself.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -6541,6 +6909,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -6548,6 +6920,10 @@
    "r_doubt_1_wait": {
     "text": "Up the track. Sit.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -6641,6 +7017,10 @@
         "r_interpret"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -6769,6 +7149,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -6790,6 +7174,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -6797,6 +7185,10 @@
    "r_flood_0_wait": {
     "text": "Over the bridge road, to the south-east.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -6883,6 +7275,10 @@
         "r_flood"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -7041,6 +7437,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -7048,6 +7448,10 @@
    "r_shrines_0_wait": {
     "text": "Seven, in the garden.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -7168,6 +7572,10 @@
         "vision_traveller"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -7360,6 +7768,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -7377,6 +7789,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -7384,6 +7800,10 @@
    "r_prince_1_wait": {
     "text": "North-west. Do not go hungry.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -7482,6 +7902,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -7497,6 +7921,10 @@
         "r_covenant"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -7604,6 +8032,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -7621,6 +8053,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -7628,6 +8064,10 @@
    "r_student_1_wait": {
     "text": "The draft on the east lectern is yours, you said? The principles are in your Sanctuary. Read both.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -7721,6 +8161,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -7736,6 +8180,10 @@
         "r_covenant"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -7866,6 +8314,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -7883,6 +8335,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -7890,6 +8346,10 @@
    "black_banner_1_wait": {
     "text": "Stab between the plates. Do not let two of them see you at once.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -7906,6 +8366,10 @@
         "captives"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -7975,6 +8439,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -7982,6 +8450,10 @@
    "marches_freed_0_wait": {
     "text": "West, south and north-east.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -8080,6 +8552,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -8112,6 +8588,10 @@
         "beyond_commonwealth"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -8577,6 +9057,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -8584,6 +9068,10 @@
    "captives_0_wait": {
     "text": "Three cages, among the tents.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -8670,6 +9158,10 @@
         "captives"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -8768,6 +9260,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -8775,6 +9271,10 @@
    "ironvale_0_wait": {
     "text": "Through the gap and north. The spring by the houses will mend you.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -8793,6 +9293,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -8800,6 +9304,10 @@
    "ironvale_1_wait": {
     "text": "At the far north, between the banners.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -8935,6 +9443,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -8942,6 +9454,10 @@
    "unsayable_0_wait": {
     "text": "The lectern is just there. Read all of it.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -9063,6 +9579,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -9097,6 +9617,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -9104,6 +9628,10 @@
    "arm_wisdom_0_wait": {
     "text": "The Sanctuary holds two of them; the logician's draft is in Nefershal.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -9182,6 +9710,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -9214,6 +9746,10 @@
         "final_vision"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -9544,6 +10080,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -9596,6 +10136,10 @@
         "arm_compassion"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -9896,6 +10440,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -9903,6 +10451,10 @@
    "arm_sovereignty_0_wait": {
     "text": "South of the fields, still.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -9921,6 +10473,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -9928,6 +10484,10 @@
    "arm_sovereignty_1_wait": {
     "text": "In the Sanctuary garden. Sit until you hear who is giving you orders.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -10567,6 +11127,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -10749,6 +11313,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -10766,6 +11334,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -10773,6 +11345,10 @@
    "pale_road_1_wait": {
     "text": "West of the camp. A blade passes through less of them than you would think, and enough.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -10791,6 +11367,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -10798,6 +11378,10 @@
    "pale_memory_0_wait": {
     "text": "They stand far apart. That was deliberate; no one was meant to hear all three.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -10816,6 +11400,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -10823,6 +11411,10 @@
    "pale_memory_1_wait": {
     "text": "Strike to crush. Their shells turn an edge.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -10858,6 +11450,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -10865,6 +11461,10 @@
    "pale_warden_0_wait": {
     "text": "North of the eastern road. Carry food, and a second way of fighting.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -10961,6 +11561,10 @@
         "pale_warden"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -11103,6 +11707,10 @@
         "beyond_architects"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -11636,6 +12244,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -11643,6 +12255,10 @@
    "war_gathering_1_wait": {
     "text": "Any river and any range.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -12181,6 +12797,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -12188,6 +12808,10 @@
    "war_legions_0_wait": {
     "text": "Rivermint and a cauldron.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -12206,6 +12830,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -12213,6 +12841,10 @@
    "river_defense_0_wait": {
     "text": "East of the kingdom, across open country. Crush them; the plate is thick.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -13729,6 +14361,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14294,6 +14930,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14311,6 +14951,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14318,6 +14962,10 @@
    "depths_descent_1_wait": {
     "text": "West, beyond the first wall. A mace does well.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -14336,6 +14984,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14343,6 +14995,10 @@
    "depths_hours_0_wait": {
     "text": "The lectern at my side.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -14361,6 +15017,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14368,6 +15028,10 @@
    "depths_hours_1_wait": {
     "text": "They are far apart. So were the wardens.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -14386,6 +15050,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14393,6 +15061,10 @@
    "depths_hours_2_wait": {
     "text": "East, beyond the first wall. They are quick; stab between the teeth.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -14428,6 +15100,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14435,6 +15111,10 @@
    "depths_regulator_0_wait": {
     "text": "North of the second wall. Their plate is thick.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -14453,6 +15133,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14460,6 +15144,10 @@
    "depths_regulator_1_wait": {
     "text": "Through the last wall. When the floor lights, leave it.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -14553,6 +15241,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14602,6 +15294,10 @@
         "last_warden"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -14824,6 +15520,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14841,6 +15541,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14848,6 +15552,10 @@
    "frontier_stair_1_wait": {
     "text": "North across the long bridge. A cutting edge holds them together less.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -14866,6 +15574,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14873,6 +15585,10 @@
    "frontier_names_0_wait": {
     "text": "The lectern on this island.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -14891,6 +15607,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14898,6 +15618,10 @@
    "frontier_names_1_wait": {
     "text": "Far apart, on the outer stones.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -14916,6 +15640,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14923,6 +15651,10 @@
    "frontier_names_2_wait": {
     "text": "West and east. They shoot; close on them, and crush.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -14958,6 +15690,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -14965,6 +15701,10 @@
    "frontier_throne_0_wait": {
     "text": "North, under the arch. Leave the lit ground at once.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -15073,6 +15813,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -15107,6 +15851,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -15114,6 +15862,10 @@
    "beyond_gateway_0_wait": {
     "text": "The far west, the far east, and the middle island's corner.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -15294,6 +16046,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -15328,6 +16084,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -15335,6 +16095,10 @@
    "beyond_expedition_1_wait": {
     "text": "The lectern on the landing island.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -15368,6 +16132,10 @@
         "beyond_architects"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -15460,6 +16228,10 @@
         "beyond_commonwealth"
        ]
       ]
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
      },
      {
       "text": "Not yet."
@@ -15623,6 +16395,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -15630,6 +16406,10 @@
    "beyond_expedition_0_wait": {
     "text": "North across the bridge. A cutting edge.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -15648,6 +16428,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -15655,6 +16439,10 @@
    "beyond_samael_0_wait": {
     "text": "North, under the arch. It wards itself. Leave the lit ground.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -15785,6 +16573,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -15792,6 +16584,10 @@
    "time_temple_0_wait": {
     "text": "North across the bridge. Crush them.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }
@@ -15827,6 +16623,10 @@
       ]
      },
      {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
       "text": "Not yet."
      }
     ]
@@ -15834,6 +16634,10 @@
    "revelation_0_wait": {
     "text": "North of the court. He wards against one way, then another.",
     "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
      {
       "text": "Farewell."
      }

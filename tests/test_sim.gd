@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -2311,3 +2311,64 @@ func _hub() -> void:
 	var again := p.to_save()
 	again.recall = 500
 	check(Sim.new(163).add_player(1, "Out", again).recall == 500, "logging out does not recharge it")
+
+func _marker() -> void:
+	# What is underground on a continent is still across the sea.
+	var sim := Sim.new(167)
+	var map: GameMap = sim.maps.world
+	var you := {"quests": {"ast_glass": {"stage": 0, "kills": 0, "done": false}}, "marks": {"boat": "yes"}, "lore": {}, "inv": [], "bank": {},
+		"faction": {}, "campaign": "main", "aboard": false}
+	var home := sim.hearth()
+	var to := Wayfinder.step(you, "ast_glass", "world", home)
+	check(to.text.ends_with("(by boat)") and Wayfinder.island_at(to.pos) == "", "first to a mainland mooring (%s)" % to.text)
+	you.aboard = true
+	to = Wayfinder.step(you, "ast_glass", "world", to.pos)
+	check(Wayfinder.island_at(to.pos) == "asterra", "then across to the land the cave is in (%s)" % to.text)
+	you.aboard = false
+	to = Wayfinder.step(you, "ast_glass", "world", sim.region_spawn("ast_clearwater"))
+	check(to.map == "glass_caves", "and once there, on to the cave, not back to the boat (%s)" % to.text)
+	# The marker holds still while a boat is under way, and does not send you
+	# over the water for what grows on this side of it.
+	you.quests = {"ember_rite": {"stage": 1, "kills": 0, "done": false}}
+	to = Wayfinder.step(you, "ember_rite", "world", sim.region_spawn("greenriver"))
+	check(to.text.begins_with("Chop") and Wayfinder.island_at(to.pos) == "", "oak from this shore")
+	you.aboard = true
+	var choices := {}
+	for o in map.objects:
+		if o.type == "mooring":
+			for d in [Vector2i(0, 0), Vector2i(30, -40), Vector2i(-50, 20)]:
+				choices[Wayfinder.step(you, "ember_rite", "world", (o.pos + d).clamp(Vector2i.ONE, map.size - Vector2i(2, 2))).pos] = true
+	check(choices.size() == 1, "one heading from anywhere at sea (%d)" % choices.size())
+	# A step that needs a thing from another quest, or a door another quest
+	# holds shut, points there first.
+	var short := {"quests": {"covenant": {"stage": 0, "kills": 0, "done": false}, "journey": {"stage": 0, "kills": 0, "done": true}},
+		"marks": {}, "lore": {}, "inv": [], "bank": {}, "faction": {}, "campaign": "main", "aboard": false}
+	var first := Wayfinder.step(short, "covenant", "world", home)
+	check(first.text.begins_with("First, %s:" % DB.table("quests").emerald_king.name), "the missing seal (%s)" % first.text)
+	short.quests = {"tale_sapphire_crown_2": {"stage": 0, "kills": 0, "done": false}}
+	first = Wayfinder.step(short, "tale_sapphire_crown_2", "world", home)
+	check(first.text.begins_with("First, "), "the barred door (%s)" % first.text)
+	# Someone waiting on a story errand can still be asked about everything
+	# else: a traveller who had taken the Covenant without both seals was once
+	# shut out of the quest that gives the second.
+	var p := sim.add_player(1, "Envoy")
+	p.created = true
+	p.quests = {"journey": {"stage": 0, "kills": 0, "done": true}, "sapphire_throne": {"stage": 0, "kills": 0, "done": true},
+		"covenant": {"stage": 0, "kills": 0, "done": false}}
+	var reed: int = npc_id(sim, "moshe_reed")
+	p.map_id = sim.npcs[reed].map
+	p.pos = beside(sim.maps[p.map_id], sim.npcs[reed].pos)
+	talk(sim, p, "moshe_reed", ["Something else.", "About: " + DB.table("quests").emerald_king.name])
+	check(p.ui.type == "dialogue", "the Emerald King's quest can still be taken")
+	sim.command(1, {"t": "close"})
+	for tree in DB.table("dialogues").values():
+		for entry in tree.entry:
+			if entry.node.ends_with("_wait"):
+				check(tree.nodes[entry.node].options.any(func(o): return o.get("goto", "") == "hello"), "a way back from " + entry.node)
+	# No errand asks for more than a pack will hold.
+	for id in DB.table("quests"):
+		for stage in DB.table("quests")[id].stages:
+			var slots := 0
+			for item in stage.get("bring", {}):
+				slots += 1 if DB.stackable(item) else int(stage.bring[item])
+			check(slots <= 20, "%s fits in the pack (%d)" % [id, slots])

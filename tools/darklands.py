@@ -415,7 +415,7 @@ def raise_darklands(g):
     tale("calculation_rite", "Three Relays", "cantor_veil",
          "Restart the three silent relays so the choir may hear the whole continent. Then bring me stones to run it on.",
          [visit("Restart the three relays.", ["relay_1", "relay_2", "relay_3"], "cantor_veil", "The Scrap Flats, the Glass Forest and the Antenna Heights.", "I hear everything again. Now power.", "How much?"),
-          bring("Bring Veil 20 resonance crystals.", {"resonance_crystal": 20}, "cantor_veil", "Reckoners carry them.", "Sufficient. One question remains, and it is not numerical.", "Ask."),
+          bring("Bring Veil 12 resonance crystals.", {"resonance_crystal": 12}, "cantor_veil", "Reckoners carry them.", "Sufficient. One question remains, and it is not numerical.", "Ask."),
           choose("Answer Veil.", "cantor_veil", "If all of you could be expressed, would the expression be you?",
              ("Yes, if nothing were left out.", "yes", "A clean answer. The shrine is open.", {}),
              ("No. It would be about me.", "no", "Unreduced. Irreducible, perhaps. The shrine is open in any case.", {}))],

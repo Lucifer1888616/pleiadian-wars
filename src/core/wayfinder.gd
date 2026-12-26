@@ -65,7 +65,67 @@ static func needs(q: Dictionary) -> Array:
 ## What a quest wants now: {text, map, pos}, or {} if nothing can be pointed to.
 ## `from` is where the character stands, to choose the nearest of several.
 static func step(you: Dictionary, id: String, map: String, from: Vector2i) -> Dictionary:
-	return by_sea(you, _step(you, id, map, from), map, from)
+	# Out at sea the choice is made as if from the capital, so that it holds
+	# still while the boat moves.
+	var chosen_from := _home() if map == "world" and you.get("aboard", false) else from
+	var target := _step(you, id, map, chosen_from)
+	# Where every way in is still barred, the thing to do is what unbars it.
+	var bar := _barred(you, map, target)
+	if bar == "":
+		bar = _lacking(you, id)
+	if bar != "" and bar != id:
+		var first := step(you, _earliest(you, bar), map, from)
+		if first.has("text"):
+			if not first.text.begins_with("First, "):
+				first.text = "First, %s: %s" % [DB.table("quests")[_earliest(you, bar)].name, first.text]
+			return first
+	return by_sea(you, target, map, from)
+
+## The first chapter still to be done on the way to a quest, which may be itself.
+static func _earliest(you: Dictionary, id: String) -> String:
+	if not you.quests.has(id):
+		for need in needs(DB.table("quests")[id]):
+			if not you.quests.get(need, {}).get("done", false):
+				return _earliest(you, need)
+	return id
+
+## A quest that awards something this one asks to be brought, and that nothing
+## else can supply, when it has not been done: the seals, for one.
+static func _lacking(you: Dictionary, id: String) -> String:
+	var quests := DB.table("quests")
+	var state: Dictionary = you.quests.get(id, {})
+	if state.is_empty() or state.done:
+		return ""
+	for item in quests[id].stages[state.stage].get("bring", {}):
+		if not DB.item(item).get("quest", false) or _held(you, item) > 0 or int(you.get("bank", {}).get(item, 0)) > 0:
+			continue
+		for other in quests:
+			if quests[other].campaign == quests[id].campaign and quests[other].reward.get("items", {}).has(item) \
+					and not you.quests.get(other, {}).get("done", false):
+				return other
+	return ""
+
+## The quest that must be finished before the target's map can be entered, or "".
+static func _barred(you: Dictionary, map: String, target: Dictionary) -> String:
+	if not target.has("map") or target.map == map:
+		return ""
+	var bar := ""
+	for entry in DB.table("objects"):
+		var def: Dictionary = DB.table("objects")[entry]
+		if def.get("dest", "") != target.map:
+			continue
+		var quest: String = def.get("require", {}).get("quest", "")
+		if quest == "" or you.quests.get(quest, {}).get("done", false):
+			return ""
+		bar = quest
+	return bar
+
+## Where the hearthstone stands.
+static func _home() -> Vector2i:
+	for entry in DB.table("maps").world.objects:
+		if entry[0] == "hearthstone":
+			return Vector2i(int(entry[1]), int(entry[2]))
+	return Vector2i.ZERO
 
 ## The land across the water a spot is on, or "" for the mainland.
 static func island_at(at: Vector2i) -> String:
@@ -83,14 +143,27 @@ static func by_sea(you: Dictionary, target: Dictionary, map: String, from: Vecto
 		return target
 	var aboard: bool = you.get("aboard", false)
 	var here := island_at(from)
-	var there := island_at(target.pos) if target.map == "world" else ""
-	if not aboard and here == there:
+	# What is out on the water is worked from a boat: from dry land, that is
+	# the first thing to do about it.
+	var afloat: bool = target.map == "world" and DB.table("maps").world.objects.any(func(e):
+		return Vector2i(int(e[1]), int(e[2])) == target.pos and DB.table("objects")[e[0]].get("afloat", false))
+	# Something indoors or underground is wherever its way in is.
+	var ashore_at: Vector2i = target.pos
+	var there := ""
+	if target.map == "world":
+		there = island_at(target.pos)
+	else:
+		var way := towards("world", from, target)
+		if not way.is_empty():
+			ashore_at = way.pos
+			there = island_at(ashore_at)
+	if (aboard and afloat) or (not aboard and here == there and not afloat):
 		return target
 	if not aboard and not you.marks.has("boat"):
 		return _person("harbour_anu", "You need a boat: see %s" % _name("harbour_anu"), map, from)
 	# Aboard, make for the far shore; ashore, for this one's mooring.
 	var shore := there if aboard else here
-	var near: Vector2i = target.pos if aboard and target.map == "world" else from
+	var near: Vector2i = ashore_at if aboard else from
 	var best := {}
 	var score := INF
 	for entry in DB.table("maps").world.objects:
@@ -197,6 +270,7 @@ static func _nearest(list: String, type: String, text: String, map: String, from
 	var best := {"text": text}
 	var score := INF
 	var maps := DB.table("maps")
+	var here := island_at(from) if map == "world" else ""
 	for id in maps:
 		for entry in maps[id][list]:
 			if entry[0] != type:
@@ -204,6 +278,10 @@ static func _nearest(list: String, type: String, text: String, map: String, from
 			var at := Vector2i(int(entry[1]), int(entry[2]))
 			# Anything on this map beats anything elsewhere.
 			var cost := float(from.distance_squared_to(at)) if id == map else 1e12
+			# And on this land beats anything over the water, however close it
+			# looks: those are ranked by how near they lie to the capital.
+			if id == map and id == "world" and island_at(at) != here:
+				cost = 1e9 + _home().distance_squared_to(at)
 			if cost < score:
 				score = cost
 				best = {"text": text, "map": id, "pos": at}

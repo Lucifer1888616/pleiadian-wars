@@ -277,7 +277,10 @@
  "covenant": {
   "name": "The Royal Covenant",
   "giver": "moshe_reed",
-  "requires": "sapphire_throne",
+  "requires": [
+   "emerald_king",
+   "sapphire_throne"
+  ],
   "offer": "Bring me both seals, and we will set them side by side. Not one upon the other.",
   "accept": "I have them in hand.",
   "stages": [
@@ -8100,9 +8103,9 @@
     "reply": "How much?"
    },
    {
-    "journal": "Bring Veil 20 resonance crystals.",
+    "journal": "Bring Veil 12 resonance crystals.",
     "bring": {
-     "resonance_crystal": 20
+     "resonance_crystal": 12
     },
     "to": "cantor_veil",
     "working": "Reckoners carry them.",

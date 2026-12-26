@@ -58,7 +58,7 @@
 ## The Royal Covenant
 
 - Given by: Moshe Reed, Prophet of Min-Hapi
-- After: The Sapphire Throne
+- After: Audience with the Emerald King, The Sapphire Throne
 - Step 1: Bring Moshe Reed the Emerald and Sapphire seals.
 - Reward: Devotion 1500 xp; Contemplation 900 xp; Vitality 2500 xp; Prophetic hood x1; Prophetic vestments x1; Covenant of Min-Hapi +120; Emerald Crown +40; Sapphire Crown +40
 
@@ -1345,7 +1345,7 @@
 - Given by: Veil, cantor of the sum
 - After: nothing
 - Step 1: Restart the three relays.
-- Step 2: Bring Veil 20 resonance crystals.
+- Step 2: Bring Veil 12 resonance crystals.
 - Step 3: Answer Veil.
 - Reward: Crafting 7000 xp; Dimensional Studies 7000 xp; Cloak of the Creed of Calculation x1
 

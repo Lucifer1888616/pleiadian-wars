@@ -992,7 +992,7 @@ quest("covenant", "The Royal Covenant", "moshe_reed",
   [bring("Bring Moshe Reed the Emerald and Sapphire seals.", {"emerald_seal": 1, "sapphire_seal": 1}, "moshe_reed",
         "Both seals, traveller. Neither alone.",
         "Two crowns, one road, and no master over either. Unity without assimilation. Now, something moves beneath the old abbey.", "Tell me.")],
-  dict(xp={"devotion": 1500, "contemplation": 900, "vitality": 2500}, items={"prophetic_head": 1, "prophetic_body": 1}, rep={"covenant": 120, "emerald_crown": 40, "sapphire_crown": 40}), requires="sapphire_throne")
+  dict(xp={"devotion": 1500, "contemplation": 900, "vitality": 2500}, items={"prophetic_head": 1, "prophetic_body": 1}, rep={"covenant": 120, "emerald_crown": 40, "sapphire_crown": 40}), requires=["emerald_king", "sapphire_throne"])
 quest("beneath_abbey", "Beneath the Ruined Abbey", "moshe_reed",
   "A knight of the black stone holds the crypt under the abbey north of Greenriver. Go armed, go fed, and do not stand where the floor darkens.",
   "I'll face him.",
@@ -1735,14 +1735,14 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
                     nodes[node] = dict(text=c["answer"], options=[bye])
                     acts = [["mark", qid, c["value"]]] + [["rep", f, a] for f, a in c["rep"].items()] + [["advance", qid]] + extra
                     picks.append(o(c["reply"], node, do=acts))
-                nodes[f"{qid}_{i}"] = dict(text=st["done"], options=picks + [o("Not yet.")])
+                nodes[f"{qid}_{i}"] = dict(text=st["done"], options=picks + [o("Something else.", "hello"), o("Not yet.")])
             else:
                 if "vision" in st:
                     do = [["vision", st["vision"]], ["advance", qid]]
-                nodes[f"{qid}_{i}"] = dict(text=st["done"], options=[o(st["reply"], do=do), o("Not yet.")])
+                nodes[f"{qid}_{i}"] = dict(text=st["done"], options=[o(st["reply"], do=do), o("Something else.", "hello"), o("Not yet.")])
             entry.append({"if": dict(here, ready=True), "node": f"{qid}_{i}"})
             if any(k in st for k in ("kill", "bring", "visit", "read")):
-                nodes[f"{qid}_{i}_wait"] = dict(text=st["working"], options=[bye])
+                nodes[f"{qid}_{i}_wait"] = dict(text=st["working"], options=[o("Something else.", "hello"), bye])
                 entry.append({"if": here, "node": f"{qid}_{i}_wait"})
         if q["giver"] == npc:
             conds = [{"quest": qid, "stage": "new"}] + [{"quest": r, "stage": "done"} for r in needs(q)]

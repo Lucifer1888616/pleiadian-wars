@@ -15,6 +15,8 @@ Godot 4.7, GDScript, Compatibility renderer.
 - Min-Hapi has exactly seven arms and is not a creator of all.
 - Before committing: `tools/test.sh`; after balance changes also
   `tools/playtest.gd` on several seeds.
+- `tools/voyage.gd` (part of `tools/test.sh`) plays every quest by following
+  the marker; a new quest must finish there.
 - Bump `Net.PROTOCOL` when the wire format or content tables change, and
   `PlayerState.SAVE_VERSION` (with a migration) when saves change.
 - Do not call a feature done until it has been run.

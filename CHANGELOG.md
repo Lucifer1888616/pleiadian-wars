@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.36.3: Ways that were shut
+
+- Fixed: taking The Royal Covenant before the Emerald King's quest shut the main
+  story for good. While anyone is waiting on an errand you can now still ask
+  them about everything else, and the Covenant is offered after both seals.
+- Fixed: the gold marker treated caves and dungeons on the continents as being
+  on the mainland, so it never sent you there by boat and sent you away again.
+- Fixed: at sea the marker could swing between two shores; it now holds its
+  course and prefers the land you are on.
+- The marker now says to take your boat for fish, and names the quest that opens
+  a barred road or supplies a missing seal.
+- One errand asks for 12 crystals, not 20, so a full pack can manage it.
+  Protocol 43.
+
 ## 0.36.2: Clearer guidance and new sprites
 
 - Aurelheim is the capital hub, with every common service round its

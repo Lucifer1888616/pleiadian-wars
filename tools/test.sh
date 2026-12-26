@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Runs the rule tests, a short fuzz of the rules, then a server with two clients.
+# Runs the rule tests, a short fuzz of the rules, a playthrough of every quest,
+# then a server with two clients.
 # Usage: GODOT=/path/to/godot tools/test.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -21,6 +22,11 @@ fuzz_log="$(mktemp)"
 "$GODOT" --headless --path . -s res://tools/fuzz.gd -- 1 300 2>&1 | tee "$fuzz_log"
 if grep -q "SCRIPT ERROR" "$fuzz_log"; then echo "fuzz: script errors"; exit 1; fi
 rm -f "$fuzz_log"
+# Every quest can be finished by following the gold marker.
+voyage_log="$(mktemp)"
+"$GODOT" --headless --path . -s res://tools/voyage.gd 2>&1 | tee "$voyage_log"
+if grep -q "SCRIPT ERROR" "$voyage_log"; then echo "voyage: script errors"; exit 1; fi
+rm -f "$voyage_log"
 server_log="$(mktemp)"
 "$GODOT" --headless --path . -- --server --port=7799 --save-dir="$saves" >"$server_log" 2>&1 &
 server=$!
