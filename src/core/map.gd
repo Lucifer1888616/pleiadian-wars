@@ -8,7 +8,7 @@ const STRUCTURES := {
 	"column": Vector2i(1, 1), "banner_emerald": Vector2i(1, 1), "banner_sapphire": Vector2i(1, 1),
 	"throne": Vector2i(1, 1), "pylon": Vector2i(2, 1), "obelisk_tall": Vector2i(1, 1), "minhapi_statue": Vector2i(3, 2),
 	"statue_small": Vector2i(1, 1), "tent": Vector2i(3, 2), "ruin_house": Vector2i(3, 3), "palisade": Vector2i(1, 1),
-	"black_cube": Vector2i(3, 3), "great_gear": Vector2i(3, 2), "star_arch": Vector2i(1, 1), "tomb": Vector2i(2, 2), "impossible_tower": Vector2i(3, 3), "pipe_stack": Vector2i(1, 1), "clockface": Vector2i(5, 1), "last_gate": Vector2i(5, 1), "banner_black": Vector2i(1, 1), "temple": Vector2i(7, 2), "monastery": Vector2i(5, 3),
+	"black_cube": Vector2i(3, 3), "mountain": Vector2i(7, 6), "hill": Vector2i(5, 4), "great_gear": Vector2i(3, 2), "star_arch": Vector2i(1, 1), "tomb": Vector2i(2, 2), "impossible_tower": Vector2i(3, 3), "pipe_stack": Vector2i(1, 1), "clockface": Vector2i(5, 1), "last_gate": Vector2i(5, 1), "banner_black": Vector2i(1, 1), "temple": Vector2i(7, 2), "monastery": Vector2i(5, 3),
 }
 
 ## The order a route tries its steps in: the straight ways before the slanted,
@@ -92,14 +92,18 @@ func _scatter(keep: Array[Vector2i]) -> void:
 	rng.seed = int(def.seed)
 	var plans: Array = [[Rect2i(Vector2i.ONE, size - Vector2i(2, 2)), int(def.scatter), ""]]
 	if def.has("areas"):
+		# The continents over the sea are sown last, so that adding them
+		# moves no tree on the land that was there before.
+		var far: Array = []
 		for id_of in def.areas:
 			var area: Dictionary = def.areas[id_of]
 			var rect := area_rect(id_of)
 			reserved[Vector2i(int(area.spawn[0]), int(area.spawn[1]))] = true
-			plans.append([rect.grow(-1), int(area.scatter), id_of])
+			(far if area.has("isle") else plans).append([rect.grow(-1), int(area.scatter), id_of])
 		# The open country between the regions.
 		var wild := _rect(def.wild) if def.has("wild") else Rect2i(Vector2i.ZERO, size)
 		plans.append([wild.grow(-1), wild.size.x * wild.size.y / 22, "wild"])
+		plans.append_array(far)
 	for plan in plans:
 		var rect: Rect2i = plan[0]
 		for i in plan[1]:

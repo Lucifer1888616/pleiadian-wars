@@ -4,12 +4,12 @@
 
 | Item | Slot | Numbers | Requires | How to get it |
 | --- | --- | --- | --- | --- |
-| Copper coin |  |  |  | gathered from forgotten coffer; gathered from bandit strongbox; gathered from lord's coffer; gathered from shipwreck; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by Architect sentinel; dropped by The Warden of the Last Gate; dropped by Clockwork drone; dropped by Gear hound; dropped by Saturnian automaton; dropped by The Regulator; dropped by Star husk; dropped by Seraph engine; dropped by The Last Administrator; dropped by Residue of the harvest; dropped by The Echo of Samael; dropped by Herald of the First; dropped by The Archonic King; dropped by Tower watcher; dropped by Unfinished construct; dropped by Archonic soldier; dropped by Archonic bowman; dropped by Marshal of the Black Citadel; dropped by Grum, the hill giant; dropped by The Seven-Eyed Serpent; dropped by Tomb scarab; dropped by The Clockwork Pharaoh; dropped by The Forgotten Dragon of Frostpeak; dropped by Desert serpent; dropped by Sacred crocodile; dropped by Tomb guardian; dropped by Crystal guardian; dropped by Cube parasite; dropped by Guardian of Authority; dropped by Guardian of Hierarchy; dropped by Guardian of Conquest; dropped by Guardian of Assimilation; dropped by Guardian of Sacrifice; dropped by Guardian of Perpetuity; dropped by Giant rat; dropped by Cave bat; dropped by Blackmoor bandit; dropped by Bandit archer; dropped by Fen adder; dropped by Bog lurker; dropped by Cave spider; dropped by Barrow wight; dropped by Rock golem; dropped by Black sentry; dropped by Red Hark, bandit captain; dropped by The Brood Mother; dropped by The Lord Under Eastwold; dropped by Reef crab; dropped by Mist drifter; dropped by Cinder salamander; dropped by Clay walker; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Impossible Tower; quest: The World Beyond the Sky; quest: Bread for the Shrines; quest: Hold the Road to Ironvale; quest: Rivermint for the Library; quest: An Order of Iron; quest: Thin the Legion; quest: Wolves in the Pinewood; quest: What Stirs in the Sand; quest: Draughts for the Sick; quest: Lay the Dead Down; quest: Engines Without Orders; quest: Standing Order: Trolls; quest: A Meal on the Road; quest: The Gathering of the Emerald Knights; quest: The Battle of the Seven Bridges; quest: The Siege of the Black Citadel; quest: The Liberation Protocol; quest: The Chamber of False Eternity; quest: The Celestial Gateway; quest: The Architects Beyond the Veil; quest: The Seven Sacred Rivers; quest: The Last Warden; quest: The Impermanent Kingdom; quest: Bounty: The Hill Giant; quest: Bounty: The Seven-Eyed Serpent; quest: Bounty: The Clockwork Pharaoh; quest: Bounty: The Forgotten Dragon; quest: Lamps Along the Road; quest: What the Charter Says; quest: A Gap on the Shelf; quest: Three Wagons; quest: Their Own Colours; quest: The Names Under the Stones; quest: The Low Water; quest: The Healer's Reading; quest: Three Teachers; quest: The Drawing; quest: Is Anyone There; quest: The Scribe's Doubt; quest: Nails for the New Roofs; quest: The Squire's Turn; quest: Three Fires; quest: Two Books, One Argument; quest: The Ferry That Was; quest: A Harbour Must Eat; quest: Back to Sleep; quest: Rats Under the King's Feet; quest: What Lies Under Eastwold; quest: Iron for the Winches; quest: The Mother in the Moss; quest: The Toll Road; quest: Red Hark; quest: The Black Watch; quest: Harvest Home; quest: Ask Me About Boats; starting kit |
-| Ash arrows |  |  |  | made (fletching 3); made (fletching 1); made (fletching 40); made (fletching 70); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; dropped by Architect sentinel; dropped by Clockwork drone; dropped by Seraph engine; dropped by Herald of the First; dropped by Tower watcher; dropped by Archonic bowman; dropped by Tomb guardian; dropped by Guardian of Authority; dropped by Guardian of Hierarchy; dropped by Guardian of Conquest; dropped by Guardian of Assimilation; dropped by Guardian of Sacrifice; dropped by Guardian of Perpetuity; dropped by Bandit archer; dropped by Clay walker; sold: Tilda's stall; sold: Open Current stores; sold: The Guardians' stores; sold: The Wardens' armoury; sold: What the beacon-keeper has kept; sold: Warden's stores; quest: The Stranger at Greenriver; quest: Three Fires; quest: Boar on the Paths |
-| Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Star husk; dropped by Residue of the harvest; dropped by Unfinished construct; dropped by The Clockwork Pharaoh; dropped by Tomb guardian; dropped by Cube parasite; dropped by Guardian of Authority; dropped by Guardian of Hierarchy; dropped by Guardian of Conquest; dropped by Guardian of Assimilation; dropped by Guardian of Sacrifice; dropped by Guardian of Perpetuity; dropped by Barrow wight; dropped by Mist drifter; sold: Tilda's stall; sold: Library stores; sold: Open Current stores; sold: The Order's vestry; sold: Stores of the Radiant Path; sold: What the beacon-keeper has kept; quest: The Stranger at Greenriver |
-| Bronze pickaxe |  |  |  | sold: Tilda's stall; sold: Delvers' stores; starting kit |
-| Bronze hatchet |  |  |  | sold: Tilda's stall; sold: Warden's stores; starting kit |
-| Fishing net |  |  |  | sold: Tilda's stall; starting kit |
+| Copper coin |  |  |  | gathered from forgotten coffer; gathered from bandit strongbox; gathered from lord's coffer; gathered from shipwreck; dropped by Goblin; dropped by Obsidian scout; dropped by Giant scarab; dropped by Restless skeleton; dropped by Obsidian cultist; dropped by The Black Knight of the Marches; dropped by Obsidian legionary; dropped by Legion archer; dropped by Priest of the Cube; dropped by Corrupted knight; dropped by Siege raider; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by Architect sentinel; dropped by The Warden of the Last Gate; dropped by Clockwork drone; dropped by Gear hound; dropped by Saturnian automaton; dropped by The Regulator; dropped by Star husk; dropped by Seraph engine; dropped by The Last Administrator; dropped by Residue of the harvest; dropped by The Echo of Samael; dropped by Herald of the First; dropped by The Archonic King; dropped by Tower watcher; dropped by Unfinished construct; dropped by Archonic soldier; dropped by Archonic bowman; dropped by Marshal of the Black Citadel; dropped by Grum, the hill giant; dropped by The Seven-Eyed Serpent; dropped by Tomb scarab; dropped by The Clockwork Pharaoh; dropped by The Forgotten Dragon of Frostpeak; dropped by Desert serpent; dropped by Sacred crocodile; dropped by Tomb guardian; dropped by Crystal guardian; dropped by Cube parasite; dropped by Guardian of Authority; dropped by Guardian of Hierarchy; dropped by Guardian of Conquest; dropped by Guardian of Assimilation; dropped by Guardian of Sacrifice; dropped by Guardian of Perpetuity; dropped by Giant rat; dropped by Cave bat; dropped by Blackmoor bandit; dropped by Bandit archer; dropped by Fen adder; dropped by Bog lurker; dropped by Cave spider; dropped by Barrow wight; dropped by Rock golem; dropped by Black sentry; dropped by Red Hark, bandit captain; dropped by The Brood Mother; dropped by The Lord Under Eastwold; dropped by Reef crab; dropped by Mist drifter; dropped by Cinder salamander; dropped by Clay walker; dropped by Ridge wolf; dropped by Glass spider; dropped by Down troll; dropped by Broken sentinel; dropped by Hollow knight; dropped by Summit wraith; dropped by Starless husk; dropped by Marsh snapper; dropped by Iron crab; dropped by Red adder; dropped by Obsidian deserter; dropped by Drowned dweller; dropped by Ash golem; dropped by Tide engine; dropped by Salt seraph; dropped by Vael, the Old Antler; dropped by The Glass Queen; dropped by The Hollow Regent; dropped by The Unlit Sovereign; dropped by Grath, the Mud Tyrant; dropped by The Forge Warden; dropped by The Deep Mouth; dropped by The Dry King; quest: The Stranger at Greenriver; quest: The Gods Who Were Born; quest: The Amphibinoid Prisoner; quest: The Impossible Tower; quest: The World Beyond the Sky; quest: Bread for the Shrines; quest: Hold the Road to Ironvale; quest: Rivermint for the Library; quest: An Order of Iron; quest: Thin the Legion; quest: Wolves in the Pinewood; quest: What Stirs in the Sand; quest: Draughts for the Sick; quest: Lay the Dead Down; quest: Engines Without Orders; quest: Standing Order: Trolls; quest: A Meal on the Road; quest: The Gathering of the Emerald Knights; quest: The Battle of the Seven Bridges; quest: The Siege of the Black Citadel; quest: The Liberation Protocol; quest: The Chamber of False Eternity; quest: The Celestial Gateway; quest: The Architects Beyond the Veil; quest: The Seven Sacred Rivers; quest: The Last Warden; quest: The Impermanent Kingdom; quest: Bounty: The Hill Giant; quest: Bounty: The Seven-Eyed Serpent; quest: Bounty: The Clockwork Pharaoh; quest: Bounty: The Forgotten Dragon; quest: Lamps Along the Road; quest: What the Charter Says; quest: A Gap on the Shelf; quest: Three Wagons; quest: Their Own Colours; quest: The Names Under the Stones; quest: The Low Water; quest: The Healer's Reading; quest: Three Teachers; quest: The Drawing; quest: Is Anyone There; quest: The Scribe's Doubt; quest: Nails for the New Roofs; quest: The Squire's Turn; quest: Three Fires; quest: Two Books, One Argument; quest: The Ferry That Was; quest: A Harbour Must Eat; quest: Back to Sleep; quest: Rats Under the King's Feet; quest: What Lies Under Eastwold; quest: Iron for the Winches; quest: The Mother in the Moss; quest: The Toll Road; quest: Red Hark; quest: The Black Watch; quest: Harvest Home; quest: Ask Me About Boats; quest: A Kingdom Under Open Sky; quest: The Ridge Road; quest: The Glass Queen; quest: The Last Regent; quest: Before the Boar Do; quest: The City That Has Not Chosen; quest: Men Without a Legion; quest: The Drowned City; quest: Stone for the Sea Wall; quest: The Mud Tyrant; starting kit |
+| Ash arrows |  |  |  | made (fletching 3); made (fletching 1); made (fletching 40); made (fletching 70); dropped by Goblin; dropped by Restless skeleton; dropped by Legion archer; dropped by Architect sentinel; dropped by Clockwork drone; dropped by Seraph engine; dropped by Herald of the First; dropped by Tower watcher; dropped by Archonic bowman; dropped by Tomb guardian; dropped by Guardian of Authority; dropped by Guardian of Hierarchy; dropped by Guardian of Conquest; dropped by Guardian of Assimilation; dropped by Guardian of Sacrifice; dropped by Guardian of Perpetuity; dropped by Bandit archer; dropped by Clay walker; dropped by Obsidian deserter; sold: Tilda's stall; sold: Open Current stores; sold: The Guardians' stores; sold: The Wardens' armoury; sold: What the beacon-keeper has kept; sold: Warden's stores; sold: Clearwater stores; sold: Undertow stores; quest: The Stranger at Greenriver; quest: Three Fires; quest: Boar on the Paths; quest: The Old Antler |
+| Sigil stone |  |  |  | made (enchanting 1); dropped by Obsidian scout; dropped by Obsidian cultist; dropped by Priest of the Cube; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Star husk; dropped by Residue of the harvest; dropped by Unfinished construct; dropped by The Clockwork Pharaoh; dropped by Tomb guardian; dropped by Cube parasite; dropped by Guardian of Authority; dropped by Guardian of Hierarchy; dropped by Guardian of Conquest; dropped by Guardian of Assimilation; dropped by Guardian of Sacrifice; dropped by Guardian of Perpetuity; dropped by Barrow wight; dropped by Mist drifter; dropped by Glass spider; dropped by Summit wraith; dropped by Drowned dweller; sold: Tilda's stall; sold: Library stores; sold: Open Current stores; sold: The Order's vestry; sold: Stores of the Radiant Path; sold: What the beacon-keeper has kept; sold: Undertow stores; quest: The Stranger at Greenriver |
+| Bronze pickaxe |  |  |  | sold: Tilda's stall; sold: Delvers' stores; sold: Clearwater stores; sold: Undertow stores; starting kit |
+| Bronze hatchet |  |  |  | sold: Tilda's stall; sold: Warden's stores; sold: Clearwater stores; sold: Undertow stores; starting kit |
+| Fishing net |  |  |  | sold: Tilda's stall; sold: Clearwater stores; starting kit |
 | Bronze ore |  |  |  | gathered from bronze vein |
 | Bronze bar |  |  |  | made (smithing 1) |
 | Bronze dagger | weapon | power 4, accuracy 8, speed 3 | Attack 1 | made (smithing 1); dropped by Goblin |
@@ -31,7 +31,7 @@
 | Bronze gauntlets | hands | defence 2 | Defense 1 | made (smithing 1) |
 | Bronze sabatons | feet | defence 2 | Defense 1 | made (smithing 1) |
 | Bronze shield | shield | defence 5 | Defense 1 | made (smithing 1); sold: Tilda's stall; sold: Highcrown armoury |
-| Iron ore |  |  |  | gathered from iron vein |
+| Iron ore |  |  |  | gathered from iron vein; dropped by Iron crab |
 | Iron bar |  |  |  | made (smithing 10); dropped by Siege raider |
 | Iron dagger | weapon | power 6, accuracy 12, speed 3 | Attack 10 | made (smithing 10); dropped by Obsidian scout; dropped by Blackmoor bandit; quest: Rats Under the King's Feet |
 | Iron shortsword | weapon | power 8, accuracy 13, speed 4 | Attack 10 | made (smithing 10); quest: The Prophet's Summons |
@@ -52,11 +52,11 @@
 | Iron gauntlets | hands | defence 3 | Defense 10 | made (smithing 10) |
 | Iron sabatons | feet | defence 3 | Defense 10 | made (smithing 10) |
 | Iron shield | shield | defence 10 | Defense 10 | made (smithing 10); sold: Emerald Crown armoury; sold: Highcrown armoury |
-| Steel ore |  |  |  | gathered from steel vein; dropped by Cinder salamander |
+| Steel ore |  |  |  | gathered from steel vein; dropped by Cinder salamander; dropped by Down troll |
 | Steel bar |  |  |  | made (smithing 20) |
 | Steel dagger | weapon | power 9, accuracy 16, speed 3 | Attack 20 | made (smithing 20) |
 | Steel shortsword | weapon | power 11, accuracy 18, speed 4 | Attack 20 | made (smithing 20) |
-| Steel longsword | weapon | power 15, accuracy 18, speed 4 | Attack 20 | made (smithing 20); dropped by Obsidian legionary; dropped by Red Hark, bandit captain; sold: Emerald Crown armoury; sold: Open Current stores; sold: Highcrown armoury |
+| Steel longsword | weapon | power 15, accuracy 18, speed 4 | Attack 20 | made (smithing 20); dropped by Obsidian legionary; dropped by Red Hark, bandit captain; sold: Emerald Crown armoury; sold: Open Current stores; sold: Highcrown armoury; sold: The armoury of Caer Astra |
 | Steel bastard sword | weapon | power 18, accuracy 17, speed 5 | Attack 20 | made (smithing 20) |
 | Steel greatsword | weapon | power 23, accuracy 16, speed 6 | Attack 20 | made (smithing 20) |
 | Steel battleaxe | weapon | power 21, accuracy 14, speed 5 | Attack 20 | made (smithing 20) |
@@ -67,17 +67,17 @@
 | Steel glaive | weapon | power 19, accuracy 17, speed 5 | Attack 20 | made (smithing 20) |
 | Steel scimitar | weapon | power 14, accuracy 20, speed 4 | Attack 20 | made (smithing 20); sold: Highcrown armoury |
 | Steel khopesh | weapon | power 16, accuracy 18, speed 4 | Attack 20 | made (smithing 20); sold: Library stores |
-| Steel helm | head | defence 9 | Defense 20 | made (smithing 20); dropped by Barrow wight; sold: Highcrown armoury; quest: The Toll Road; quest: Fitted for the Gate |
-| Steel platebody | body | defence 20 | Defense 20 | made (smithing 20); dropped by Bog lurker; sold: Open Current stores; sold: Highcrown armoury; quest: The Black Banner; quest: A Piece for the Hall |
-| Steel platelegs | legs | defence 14 | Defense 20 | made (smithing 20); sold: Open Current stores; sold: Highcrown armoury |
+| Steel helm | head | defence 9 | Defense 20 | made (smithing 20); dropped by Barrow wight; sold: Highcrown armoury; sold: The armoury of Caer Astra; quest: The Toll Road; quest: Fitted for the Gate |
+| Steel platebody | body | defence 20 | Defense 20 | made (smithing 20); dropped by Bog lurker; dropped by Down troll; sold: Open Current stores; sold: Highcrown armoury; sold: The armoury of Caer Astra; quest: The Black Banner; quest: A Piece for the Hall |
+| Steel platelegs | legs | defence 14 | Defense 20 | made (smithing 20); sold: Open Current stores; sold: Highcrown armoury; sold: The armoury of Caer Astra |
 | Steel gauntlets | hands | defence 4 | Defense 20 | made (smithing 20) |
 | Steel sabatons | feet | defence 4 | Defense 20 | made (smithing 20) |
-| Steel shield | shield | defence 14 | Defense 20 | made (smithing 20); dropped by Red Hark, bandit captain; sold: The Knights' stores; sold: Highcrown armoury; quest: Audience with the Emerald King; quest: Red Hark |
+| Steel shield | shield | defence 14 | Defense 20 | made (smithing 20); dropped by Red Hark, bandit captain; dropped by Vael, the Old Antler; sold: The Knights' stores; sold: Highcrown armoury; sold: The armoury of Caer Astra; quest: Audience with the Emerald King; quest: Red Hark |
 | Silversteel ore |  |  |  | gathered from silversteel vein |
 | Silversteel bar |  |  |  | made (smithing 30); dropped by Corrupted knight; dropped by Archonic soldier; dropped by Marshal of the Black Citadel |
 | Silversteel dagger | weapon | power 11, accuracy 21, speed 3 | Attack 30 | made (smithing 30) |
 | Silversteel shortsword | weapon | power 15, accuracy 23, speed 4 | Attack 30 | made (smithing 30) |
-| Silversteel longsword | weapon | power 20, accuracy 23, speed 4 | Attack 30 | made (smithing 30); sold: Open Current stores; quest: The Siege of Ironvale; quest: The Liberation of the Marches |
+| Silversteel longsword | weapon | power 20, accuracy 23, speed 4 | Attack 30 | made (smithing 30); dropped by Broken sentinel; sold: Open Current stores; sold: The armoury of Caer Astra; quest: The Siege of Ironvale; quest: The Liberation of the Marches; quest: The Glass Queen |
 | Silversteel bastard sword | weapon | power 24, accuracy 22, speed 5 | Attack 30 | made (smithing 30) |
 | Silversteel greatsword | weapon | power 31, accuracy 21, speed 6 | Attack 30 | made (smithing 30); sold: The Knights' stores |
 | Silversteel battleaxe | weapon | power 29, accuracy 18, speed 5 | Attack 30 | made (smithing 30) |
@@ -88,17 +88,17 @@
 | Silversteel glaive | weapon | power 26, accuracy 22, speed 5 | Attack 30 | made (smithing 30) |
 | Silversteel scimitar | weapon | power 19, accuracy 25, speed 4 | Attack 30 | made (smithing 30) |
 | Silversteel khopesh | weapon | power 21, accuracy 23, speed 4 | Attack 30 | made (smithing 30); sold: The Guardians' stores |
-| Silversteel helm | head | defence 12 | Defense 30 | made (smithing 30) |
-| Silversteel platebody | body | defence 26 | Defense 30 | made (smithing 30); sold: Open Current stores |
-| Silversteel platelegs | legs | defence 18 | Defense 30 | made (smithing 30); sold: Open Current stores |
+| Silversteel helm | head | defence 12 | Defense 30 | made (smithing 30); sold: The armoury of Caer Astra; quest: The Ridge Road |
+| Silversteel platebody | body | defence 26 | Defense 30 | made (smithing 30); dropped by The Glass Queen; sold: Open Current stores; sold: The armoury of Caer Astra |
+| Silversteel platelegs | legs | defence 18 | Defense 30 | made (smithing 30); dropped by Grath, the Mud Tyrant; sold: Open Current stores; sold: The armoury of Caer Astra |
 | Silversteel gauntlets | hands | defence 6 | Defense 30 | made (smithing 30) |
 | Silversteel sabatons | feet | defence 6 | Defense 30 | made (smithing 30) |
-| Silversteel shield | shield | defence 19 | Defense 30 | made (smithing 30); sold: The Guardians' stores; quest: Defense of the Sacred River |
+| Silversteel shield | shield | defence 19 | Defense 30 | made (smithing 30); sold: The Guardians' stores; sold: The armoury of Caer Astra; quest: Defense of the Sacred River |
 | Mithralite ore |  |  |  | gathered from mithralite vein; dropped by Rock golem; quest: Sitting on the Good Seam |
-| Mithralite bar |  |  |  | made (smithing 40); dropped by Rime troll; dropped by Gear hound; dropped by Saturnian automaton; dropped by Seraph engine; dropped by Grum, the hill giant |
+| Mithralite bar |  |  |  | made (smithing 40); dropped by Rime troll; dropped by Gear hound; dropped by Saturnian automaton; dropped by Seraph engine; dropped by Grum, the hill giant; dropped by The Forge Warden |
 | Mithralite dagger | weapon | power 15, accuracy 26, speed 3 | Attack 40 | made (smithing 40) |
 | Mithralite shortsword | weapon | power 20, accuracy 29, speed 4 | Attack 40 | made (smithing 40) |
-| Mithralite longsword | weapon | power 26, accuracy 29, speed 4 | Attack 40 | made (smithing 40); dropped by Black sentry |
+| Mithralite longsword | weapon | power 26, accuracy 29, speed 4 | Attack 40 | made (smithing 40); dropped by Black sentry; dropped by Obsidian deserter; sold: The armoury of Caer Astra |
 | Mithralite bastard sword | weapon | power 31, accuracy 28, speed 5 | Attack 40 | made (smithing 40) |
 | Mithralite greatsword | weapon | power 41, accuracy 26, speed 6 | Attack 40 | made (smithing 40) |
 | Mithralite battleaxe | weapon | power 37, accuracy 23, speed 5 | Attack 40 | made (smithing 40) |
@@ -107,16 +107,16 @@
 | Mithralite spear | weapon | power 25, accuracy 32, speed 4 | Attack 40 | made (smithing 40) |
 | Mithralite halberd | weapon | power 39, accuracy 28, speed 6 | Attack 40 | made (smithing 40) |
 | Mithralite glaive | weapon | power 33, accuracy 28, speed 5 | Attack 40 | made (smithing 40) |
-| Mithralite scimitar | weapon | power 25, accuracy 32, speed 4 | Attack 40 | made (smithing 40) |
+| Mithralite scimitar | weapon | power 25, accuracy 32, speed 4 | Attack 40 | made (smithing 40); sold: The armoury of Kharzum |
 | Mithralite khopesh | weapon | power 27, accuracy 29, speed 4 | Attack 40 | made (smithing 40) |
-| Mithralite helm | head | defence 15 | Defense 40 | made (smithing 40); sold: Highcrown armoury; quest: The Black Watch |
-| Mithralite platebody | body | defence 33 | Defense 40 | made (smithing 40); dropped by The Brood Mother |
-| Mithralite platelegs | legs | defence 22 | Defense 40 | made (smithing 40) |
+| Mithralite helm | head | defence 15 | Defense 40 | made (smithing 40); dropped by Hollow knight; sold: Highcrown armoury; sold: The armoury of Caer Astra; sold: The armoury of Kharzum; quest: The Black Watch; quest: Men Without a Legion |
+| Mithralite platebody | body | defence 33 | Defense 40 | made (smithing 40); dropped by The Brood Mother; dropped by The Hollow Regent; sold: The armoury of Caer Astra; sold: The armoury of Kharzum; quest: The Last Regent |
+| Mithralite platelegs | legs | defence 22 | Defense 40 | made (smithing 40); dropped by The Hollow Regent; sold: The armoury of Caer Astra; sold: The armoury of Kharzum; quest: What Holds the Deep Forge |
 | Mithralite gauntlets | hands | defence 8 | Defense 40 | made (smithing 40) |
 | Mithralite sabatons | feet | defence 8 | Defense 40 | made (smithing 40) |
-| Mithralite shield | shield | defence 24 | Defense 40 | made (smithing 40); dropped by Black sentry; sold: Highcrown armoury; quest: What Lies Under Eastwold |
-| Adamantine ore |  |  |  | gathered from adamantine vein; dropped by Rock golem; quest: Sitting on the Good Seam |
-| Adamantine bar |  |  |  | made (smithing 50) |
+| Mithralite shield | shield | defence 24 | Defense 40 | made (smithing 40); dropped by Black sentry; dropped by Hollow knight; sold: Highcrown armoury; sold: The armoury of Caer Astra; sold: The armoury of Kharzum; quest: What Lies Under Eastwold |
+| Adamantine ore |  |  |  | gathered from adamantine vein; dropped by Rock golem; dropped by Starless husk; dropped by Ash golem; quest: Sitting on the Good Seam |
+| Adamantine bar |  |  |  | made (smithing 50); quest: What Holds the Deep Forge |
 | Adamantine dagger | weapon | power 18, accuracy 32, speed 3 | Attack 50 | made (smithing 50) |
 | Adamantine shortsword | weapon | power 24, accuracy 35, speed 4 | Attack 50 | made (smithing 50) |
 | Adamantine longsword | weapon | power 32, accuracy 35, speed 4 | Attack 50 | made (smithing 50) |
@@ -128,19 +128,19 @@
 | Adamantine spear | weapon | power 30, accuracy 38, speed 4 | Attack 50 | made (smithing 50) |
 | Adamantine halberd | weapon | power 47, accuracy 33, speed 6 | Attack 50 | made (smithing 50) |
 | Adamantine glaive | weapon | power 41, accuracy 33, speed 5 | Attack 50 | made (smithing 50) |
-| Adamantine scimitar | weapon | power 30, accuracy 38, speed 4 | Attack 50 | made (smithing 50) |
+| Adamantine scimitar | weapon | power 30, accuracy 38, speed 4 | Attack 50 | made (smithing 50); sold: The armoury of Kharzum |
 | Adamantine khopesh | weapon | power 34, accuracy 35, speed 4 | Attack 50 | made (smithing 50) |
-| Adamantine helm | head | defence 19 | Defense 50 | made (smithing 50) |
-| Adamantine platebody | body | defence 42 | Defense 50 | made (smithing 50); dropped by The Lord Under Eastwold |
-| Adamantine platelegs | legs | defence 28 | Defense 50 | made (smithing 50) |
+| Adamantine helm | head | defence 19 | Defense 50 | made (smithing 50); sold: The armoury of Kharzum |
+| Adamantine platebody | body | defence 42 | Defense 50 | made (smithing 50); dropped by The Lord Under Eastwold; dropped by Starless husk; dropped by The Unlit Sovereign; sold: The armoury of Kharzum; quest: The Unlit Sovereign |
+| Adamantine platelegs | legs | defence 28 | Defense 50 | made (smithing 50); dropped by The Unlit Sovereign; sold: The armoury of Kharzum |
 | Adamantine gauntlets | hands | defence 10 | Defense 50 | made (smithing 50) |
 | Adamantine sabatons | feet | defence 10 | Defense 50 | made (smithing 50) |
-| Adamantine shield | shield | defence 30 | Defense 50 | made (smithing 50); dropped by The Lord Under Eastwold |
-| Emeraldsteel ore |  |  |  | gathered from emeraldsteel vein |
+| Adamantine shield | shield | defence 30 | Defense 50 | made (smithing 50); dropped by The Lord Under Eastwold; dropped by The Forge Warden; sold: The armoury of Kharzum |
+| Emeraldsteel ore |  |  |  | gathered from emeraldsteel vein; dropped by Ash golem; dropped by Tide engine |
 | Emeraldsteel bar |  |  |  | made (smithing 60) |
 | Emeraldsteel dagger | weapon | power 22, accuracy 38, speed 3 | Attack 60 | made (smithing 60) |
 | Emeraldsteel shortsword | weapon | power 29, accuracy 42, speed 4 | Attack 60 | made (smithing 60) |
-| Emeraldsteel longsword | weapon | power 39, accuracy 42, speed 4 | Attack 60 | made (smithing 60) |
+| Emeraldsteel longsword | weapon | power 39, accuracy 42, speed 4 | Attack 60 | made (smithing 60); quest: The Drowned City |
 | Emeraldsteel bastard sword | weapon | power 47, accuracy 40, speed 5 | Attack 60 | made (smithing 60) |
 | Emeraldsteel greatsword | weapon | power 62, accuracy 38, speed 6 | Attack 60 | made (smithing 60) |
 | Emeraldsteel battleaxe | weapon | power 56, accuracy 34, speed 5 | Attack 60 | made (smithing 60) |
@@ -152,12 +152,12 @@
 | Emeraldsteel scimitar | weapon | power 37, accuracy 46, speed 4 | Attack 60 | made (smithing 60) |
 | Emeraldsteel khopesh | weapon | power 41, accuracy 42, speed 4 | Attack 60 | made (smithing 60) |
 | Emeraldsteel helm | head | defence 23 | Defense 60 | made (smithing 60) |
-| Emeraldsteel platebody | body | defence 51 | Defense 60 | made (smithing 60) |
-| Emeraldsteel platelegs | legs | defence 34 | Defense 60 | made (smithing 60) |
+| Emeraldsteel platebody | body | defence 51 | Defense 60 | made (smithing 60); dropped by Salt seraph; dropped by The Deep Mouth; quest: The Dry King |
+| Emeraldsteel platelegs | legs | defence 34 | Defense 60 | made (smithing 60); dropped by The Dry King |
 | Emeraldsteel gauntlets | hands | defence 12 | Defense 60 | made (smithing 60) |
 | Emeraldsteel sabatons | feet | defence 12 | Defense 60 | made (smithing 60) |
 | Emeraldsteel shield | shield | defence 37 | Defense 60 | made (smithing 60) |
-| Sapphiresteel ore |  |  |  | gathered from sapphiresteel vein |
+| Sapphiresteel ore |  |  |  | gathered from sapphiresteel vein; dropped by Salt seraph |
 | Sapphiresteel bar |  |  |  | made (smithing 70) |
 | Sapphiresteel dagger | weapon | power 26, accuracy 44, speed 3 | Attack 70 | made (smithing 70) |
 | Sapphiresteel shortsword | weapon | power 35, accuracy 49, speed 4 | Attack 70 | made (smithing 70) |
@@ -173,7 +173,7 @@
 | Sapphiresteel scimitar | weapon | power 44, accuracy 54, speed 4 | Attack 70 | made (smithing 70) |
 | Sapphiresteel khopesh | weapon | power 48, accuracy 49, speed 4 | Attack 70 | made (smithing 70) |
 | Sapphiresteel helm | head | defence 27 | Defense 70 | made (smithing 70) |
-| Sapphiresteel platebody | body | defence 59 | Defense 70 | made (smithing 70) |
+| Sapphiresteel platebody | body | defence 59 | Defense 70 | made (smithing 70); dropped by The Dry King |
 | Sapphiresteel platelegs | legs | defence 40 | Defense 70 | made (smithing 70) |
 | Sapphiresteel gauntlets | hands | defence 14 | Defense 70 | made (smithing 70) |
 | Sapphiresteel sabatons | feet | defence 14 | Defense 70 | made (smithing 70) |
@@ -242,7 +242,7 @@
 | Sevenfold Sacred sabatons | feet | defence 22 | Defense 99 | made (smithing 99) |
 | Sevenfold Sacred shield | shield | defence 70 | Defense 99 | made (smithing 99) |
 | Ash shortbow | weapon | power 5, accuracy 11, speed 3 | Archery 1 | made (fletching 5); dropped by Bandit archer; sold: Tilda's stall; sold: Warden's stores; quest: The Stranger at Greenriver |
-| Yew longbow | weapon | power 17, accuracy 23, speed 5 | Archery 20 | made (fletching 25); sold: Emerald Crown armoury |
+| Yew longbow | weapon | power 17, accuracy 23, speed 5 | Archery 20 | made (fletching 25); sold: Emerald Crown armoury; quest: The Old Antler |
 | Watch crossbow | weapon | power 24, accuracy 30, speed 5 | Archery 30 | sold: Emerald Crown armoury; sold: The Knights' stores |
 | Oak shortbow | weapon | power 11, accuracy 19, speed 3 | Archery 10 | made (fletching 7); sold: Tilda's stall; sold: Warden's stores; quest: Boar on the Paths |
 | Horn crossbow | weapon | power 29, accuracy 37, speed 5 | Archery 45 | made (fletching 42); sold: The Guardians' stores |
@@ -335,7 +335,7 @@
 | Cloak of the Emerald Knights | cape | power 2, defence 8 |  | sold: The Knights' stores |
 | Cloak of the Sapphire Guardians | cape | accuracy 4, defence 8 |  | sold: The Guardians' stores |
 | Road-worn cloak | cape | defence 7 |  | sold: Out of the pack |
-| Raw beef |  |  |  | dropped by Cow; dropped by Sacred crocodile; dropped by Wild boar |
+| Raw beef |  |  |  | dropped by Cow; dropped by Sacred crocodile; dropped by Wild boar; dropped by Gilt boar |
 | Roast beef |  | heal 8 |  | made (cooking 5) |
 | Raw fowl |  |  |  | dropped by Chicken |
 | Roast fowl |  | heal 5 |  | made (cooking 1) |
@@ -346,21 +346,21 @@
 | Raw river trout |  |  |  | gathered from river pool; dropped by Reef crab |
 | Cooked river trout |  | heal 7 |  | made (cooking 1); dropped by Siege raider; quest: The Ones Behind |
 | Raw sturgeon |  |  |  | gathered from deep river pool |
-| Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by The Warden of the Last Gate; dropped by Clockwork drone; dropped by Gear hound; dropped by Saturnian automaton; dropped by The Regulator; dropped by Star husk; dropped by Seraph engine; dropped by The Last Administrator; dropped by Residue of the harvest; dropped by The Echo of Samael; dropped by Herald of the First; dropped by The Archonic King; dropped by Unfinished construct; dropped by Archonic soldier; dropped by Archonic bowman; dropped by Marshal of the Black Citadel; dropped by Grum, the hill giant; dropped by The Clockwork Pharaoh; dropped by The Forgotten Dragon of Frostpeak; sold: Tilda's stall; sold: Open Current stores; sold: The Knights' stores; sold: The Guardians' stores; sold: The Wardens' armoury; quest: The Pale Forest; quest: The Forgotten Laboratory; quest: The Mantid Defector; quest: The Sapphire Legions; quest: The Clockwork Catacombs; quest: The Artificial Heaven; quest: Visitors from the Seven Stars; quest: The Prophet's Final Vision |
+| Cooked sturgeon |  | heal 15 |  | made (cooking 30); dropped by The Black Knight of the Marches; dropped by Corrupted knight; dropped by Vrask, captain of the siege; dropped by The Obsidian High Priest; dropped by Unremembered wraith; dropped by Rime troll; dropped by The Warden of the Last Gate; dropped by Clockwork drone; dropped by Gear hound; dropped by Saturnian automaton; dropped by The Regulator; dropped by Star husk; dropped by Seraph engine; dropped by The Last Administrator; dropped by Residue of the harvest; dropped by The Echo of Samael; dropped by Herald of the First; dropped by The Archonic King; dropped by Unfinished construct; dropped by Archonic soldier; dropped by Archonic bowman; dropped by Marshal of the Black Citadel; dropped by Grum, the hill giant; dropped by The Clockwork Pharaoh; dropped by The Forgotten Dragon of Frostpeak; sold: Tilda's stall; sold: Open Current stores; sold: The Knights' stores; sold: The Guardians' stores; sold: The Wardens' armoury; sold: Undertow stores; quest: The Pale Forest; quest: The Forgotten Laboratory; quest: The Mantid Defector; quest: The Sapphire Legions; quest: The Clockwork Catacombs; quest: The Artificial Heaven; quest: Visitors from the Seven Stars; quest: The Prophet's Final Vision |
 | Charred remains |  |  |  | **not yet obtainable** |
-| Barley bread |  | heal 4 |  | made (cooking 1); dropped by Blackmoor bandit; sold: Tilda's stall; sold: Out of the pack; sold: Warden's stores; sold: Delvers' stores; quest: What Was Seen; quest: Harvest Home; starting kit |
+| Barley bread |  | heal 4 |  | made (cooking 1); dropped by Blackmoor bandit; sold: Tilda's stall; sold: Out of the pack; sold: Warden's stores; sold: Delvers' stores; sold: Clearwater stores; quest: What Was Seen; quest: Harvest Home; starting kit |
 | Barley |  |  |  | gathered from barley |
 | Rivermint |  |  |  | gathered from rivermint; dropped by Fen adder; dropped by Bog lurker |
-| Healing draught |  | heal 12 |  | made (alchemy 1); dropped by Priest of the Cube; dropped by Unremembered wraith; dropped by Star husk; dropped by Residue of the harvest; dropped by The Seven-Eyed Serpent; sold: Tilda's stall; sold: Library stores; sold: Open Current stores; sold: The Order's vestry; sold: Stores of the Radiant Path; sold: What the Architects left; sold: Out of the pack; sold: What the beacon-keeper has kept; sold: Delvers' stores; quest: What We Sing and Why; quest: What the Water Needs; quest: Fen Remedies; quest: The Mother in the Moss |
-| Deer hide |  |  |  | gathered from game trail; gathered from deer run; gathered from great stag's track; dropped by Dire wolf; dropped by White wolf; dropped by Cow; dropped by Desert serpent; dropped by Sacred crocodile; dropped by Wild boar; dropped by Brown bear; dropped by Fen adder; dropped by Cinder salamander |
+| Healing draught |  | heal 12 |  | made (alchemy 1); dropped by Priest of the Cube; dropped by Unremembered wraith; dropped by Star husk; dropped by Residue of the harvest; dropped by The Seven-Eyed Serpent; sold: Tilda's stall; sold: Library stores; sold: Open Current stores; sold: The Order's vestry; sold: Stores of the Radiant Path; sold: What the Architects left; sold: Out of the pack; sold: What the beacon-keeper has kept; sold: Delvers' stores; sold: Undertow stores; quest: What We Sing and Why; quest: What the Water Needs; quest: Fen Remedies; quest: The Mother in the Moss; quest: The Mud Tyrant |
+| Deer hide |  |  |  | gathered from game trail; gathered from deer run; gathered from great stag's track; dropped by Dire wolf; dropped by White wolf; dropped by Cow; dropped by Desert serpent; dropped by Sacred crocodile; dropped by Wild boar; dropped by Brown bear; dropped by Fen adder; dropped by Cinder salamander; dropped by Ridge wolf; dropped by Gilt boar; dropped by Marsh snapper; dropped by Red adder; dropped by Vael, the Old Antler; dropped by Grath, the Mud Tyrant |
 | Raw venison |  |  |  | gathered from game trail; gathered from deer run; gathered from great stag's track; dropped by Dire wolf; dropped by White wolf; dropped by Brown bear |
 | Roast venison |  | heal 9 |  | made (cooking 10) |
-| Flax |  |  |  | gathered from flax; dropped by Cave spider; dropped by The Brood Mother |
+| Flax |  |  |  | gathered from flax; dropped by Cave spider; dropped by The Brood Mother; dropped by Glass spider; dropped by The Glass Queen |
 | Linen |  |  |  | made (tailoring 1) |
-| Old relic |  |  |  | gathered from buried stones; gathered from barrow diggings; gathered from elder foundations; dropped by Giant scarab; dropped by Tomb guardian; dropped by Crystal guardian; dropped by Guardian of Authority; dropped by Guardian of Hierarchy; dropped by Guardian of Conquest; dropped by Guardian of Assimilation; dropped by Guardian of Sacrifice; dropped by Guardian of Perpetuity; dropped by Barrow wight; dropped by The Lord Under Eastwold; dropped by Clay walker; quest: Picking Up Gods |
-| Resonance crystal |  |  |  | gathered from resonance crystal; dropped by Giant scarab; dropped by Architect sentinel; dropped by Clockwork drone; dropped by Tower watcher; dropped by The Seven-Eyed Serpent; dropped by Crystal guardian; dropped by Mist drifter; sold: What the Architects left |
+| Old relic |  |  |  | gathered from buried stones; gathered from barrow diggings; gathered from elder foundations; dropped by Giant scarab; dropped by Tomb guardian; dropped by Crystal guardian; dropped by Guardian of Authority; dropped by Guardian of Hierarchy; dropped by Guardian of Conquest; dropped by Guardian of Assimilation; dropped by Guardian of Sacrifice; dropped by Guardian of Perpetuity; dropped by Barrow wight; dropped by The Lord Under Eastwold; dropped by Clay walker; dropped by Summit wraith; dropped by Starless husk; dropped by Drowned dweller; dropped by Salt seraph; dropped by The Unlit Sovereign; dropped by The Deep Mouth; dropped by The Dry King; quest: Picking Up Gods |
+| Resonance crystal |  |  |  | gathered from resonance crystal; dropped by Giant scarab; dropped by Architect sentinel; dropped by Clockwork drone; dropped by Tower watcher; dropped by The Seven-Eyed Serpent; dropped by Crystal guardian; dropped by Mist drifter; dropped by Broken sentinel; dropped by Tide engine; sold: What the Architects left |
 | Glyph rubbing |  |  |  | made (construction 1); gathered from carved inscription |
-| Old bones |  |  |  | dropped by Goblin; dropped by Dire wolf; dropped by Restless skeleton; dropped by Rime troll; dropped by White wolf; dropped by Grum, the hill giant; dropped by Cow; dropped by Sheep; dropped by Chicken; dropped by Desert serpent; dropped by Tomb guardian; dropped by Giant rat; dropped by Wild boar; dropped by Brown bear; dropped by Blackmoor bandit; dropped by Bandit archer; dropped by Bog lurker; dropped by Barrow wight; dropped by Black sentry; dropped by Red Hark, bandit captain; dropped by The Lord Under Eastwold; dropped by Reef crab |
+| Old bones |  |  |  | dropped by Goblin; dropped by Dire wolf; dropped by Restless skeleton; dropped by Rime troll; dropped by White wolf; dropped by Grum, the hill giant; dropped by Cow; dropped by Sheep; dropped by Chicken; dropped by Desert serpent; dropped by Tomb guardian; dropped by Giant rat; dropped by Wild boar; dropped by Brown bear; dropped by Blackmoor bandit; dropped by Bandit archer; dropped by Bog lurker; dropped by Barrow wight; dropped by Black sentry; dropped by Red Hark, bandit captain; dropped by The Lord Under Eastwold; dropped by Reef crab; dropped by Ridge wolf; dropped by Gilt boar; dropped by Down troll; dropped by Hollow knight; dropped by Marsh snapper; dropped by Obsidian deserter; dropped by Drowned dweller; dropped by Vael, the Old Antler; dropped by The Hollow Regent; dropped by Grath, the Mud Tyrant; dropped by The Deep Mouth |
 | Lamp of Wisdom | neck | accuracy 5, defence 3 |  | quest: The Arm of Wisdom: The Lamp |
 | Mantle of Sovereignty | cape | defence 7 |  | quest: The Arm of Sovereignty: The Mantle |
 | Hands of Compassion | hands | defence 6 |  | quest: The Arm of Compassion: The Open Hand |
@@ -405,13 +405,13 @@
 | Seal of the Unruled | neck | power 6, accuracy 7, defence 6 |  | quest: The Six Guardians |
 | Ironwood logs |  |  |  | gathered from ironwood |
 | Sunwood logs |  |  |  | gathered from sunwood |
-| Moonwort |  |  |  | gathered from moonwort |
+| Moonwort |  |  |  | gathered from moonwort; dropped by Red adder |
 | Starbloom |  |  |  | gathered from starbloom |
 | Strong healing draught |  | heal 20 |  | made (alchemy 25) |
 | Great healing draught |  | heal 30 |  | made (alchemy 55) |
 | Wheat |  |  |  | gathered from wheat |
 | Sunfruit |  | heal 4 |  | gathered from sunfruit vine |
-| Country loaf |  | heal 12 |  | made (cooking 25) |
+| Country loaf |  | heal 12 |  | made (cooking 25); quest: Before the Boar Do |
 | Sunfruit pie |  | heal 21 |  | made (cooking 55) |
 | Fenweave cloak | cape | defence 10 | Defense 30 | made (tailoring 40) |
 | Sunweave cloak | cape | defence 14 | Defense 55 | made (tailoring 60) |
@@ -502,7 +502,11 @@
 | Cloak of the Open Question | cape | power 2, accuracy 3, defence 8 |  | quest: The Makers of the Maker |
 | Raw mackerel |  |  |  | gathered from mackerel shoal |
 | Cooked mackerel |  | heal 9 |  | made (cooking 10) |
-| Raw tuna |  |  |  | gathered from tuna shoal |
-| Cooked tuna |  | heal 18 |  | made (cooking 40); quest: Ask Me About Boats |
+| Raw tuna |  |  |  | gathered from tuna shoal; dropped by Iron crab |
+| Cooked tuna |  | heal 18 |  | made (cooking 40); sold: Clearwater stores; quest: Ask Me About Boats |
 | Raw moonray |  |  |  | gathered from moonray shoal |
 | Cooked moonray |  | heal 24 |  | made (cooking 65) |
+| Circlet of the Open Sky | head | accuracy 10, defence 26 | Defense 60 | quest: The Unlit Sovereign |
+| Trident of the Currents | weapon | power 62, accuracy 66, speed 4 | Attack 70 | quest: The Dry King |
+| Cloak of the Way of the Logos | cape | power 3, accuracy 4, defence 10 |  | quest: Three Listening Stones |
+| Cloak of the Way of the Open Current | cape | power 3, accuracy 4, defence 10 |  | quest: Three Dry Wells |

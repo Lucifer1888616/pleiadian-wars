@@ -21269,5 +21269,2225 @@
     ]
    }
   }
+ },
+ "master_ilen": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "ast_unlit_0": {
+    "text": "It was very sure. Notice that, and be a little less sure yourself.",
+    "options": [
+     {
+      "text": "I'll try.",
+      "do": [
+       [
+        "advance",
+        "ast_unlit"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "ast_unlit_0_wait": {
+    "text": "Far south-east. It wards one way of fighting, then another.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_ast_unlit": {
+    "text": "Beneath the Hollow Reach sits a mind that decided it was the source of all things and wants no other light. We do not hate it. It cannot be left to feed.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "ast_unlit"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "logos_rite_0": {
+    "text": "Well. What did you hold that you can set down?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "logos_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "logos_rite_0_wait": {
+    "text": "North-east, east and south-east of the city.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "logos_rite_1_word": {
+    "text": "You will miss it. The shrine is open to you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "logos_rite_1_ground": {
+    "text": "Then you have the heart of it, and nothing to stand on, which is all right. The shrine is open.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "logos_rite_1": {
+    "text": "What do you set down?",
+    "options": [
+     {
+      "text": "The need to have the last word.",
+      "goto": "logos_rite_1_word",
+      "do": [
+       [
+        "mark",
+        "logos_rite",
+        "word"
+       ],
+       [
+        "advance",
+        "logos_rite"
+       ]
+      ]
+     },
+     {
+      "text": "The idea that any one thing holds up all the rest.",
+      "goto": "logos_rite_1_ground",
+      "do": [
+       [
+        "mark",
+        "logos_rite",
+        "ground"
+       ],
+       [
+        "advance",
+        "logos_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_logos_rite": {
+    "text": "Three stones stand high in the east. Listen at each, then come and tell me what you were sure of and no longer are.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "logos_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "A contemplative tradition of the Pleiadians. Inquiry, nonattachment, discipline, compassionate discernment, and the duty to defend. We do not count intensity of feeling as proof.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Why should it be? We refuse to call any one thing the foundation of all. Her own people say as much of her, on their better days.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Ask well. A poor question can be answered for a thousand years.",
+    "options": [
+     {
+      "text": "Report: The Unlit Sovereign",
+      "goto": "ast_unlit_0",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_unlit",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Unlit Sovereign",
+      "goto": "ast_unlit_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_unlit",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Unlit Sovereign",
+      "goto": "offer_ast_unlit",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_unlit",
+         "stage": "new"
+        },
+        {
+         "quest": "ast_regent",
+         "stage": "done"
+        },
+        {
+         "quest": "logos_rite",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Listening Stones",
+      "goto": "logos_rite_0",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_rite",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Three Listening Stones",
+      "goto": "logos_rite_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_rite",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Listening Stones",
+      "goto": "logos_rite_1",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_rite",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Three Listening Stones",
+      "goto": "offer_logos_rite",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_rite",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "What is the Way of the Logos?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Is it opposed to Min-Hapi?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "queen_maelis": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "ast_landfall_0": {
+    "text": "A sailor, and on time. My roads are watched by too few. Would you watch one?",
+    "options": [
+     {
+      "text": "Gladly.",
+      "do": [
+       [
+        "advance",
+        "ast_landfall"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "ast_ridge_1": {
+    "text": "Glass, he says. Glass that walks. Then that is next.",
+    "options": [
+     {
+      "text": "I'm ready.",
+      "do": [
+       [
+        "advance",
+        "ast_ridge"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_ast_ridge": {
+    "text": "The Thornhills have troll on the road and nobody can bring ore down. Corvin will show you.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "ast_ridge"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "ast_glass_0": {
+    "text": "It is finished? Then I owe the hills a feast and you a sword.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "ast_glass"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "ast_glass_0_wait": {
+    "text": "At the back of the caves. Stand clear when she rears.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_ast_glass": {
+    "text": "Something breeds in the Glass Caves, beside the hill road. End it before it reaches the Silverwood.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "ast_glass"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "ast_regent_0": {
+    "text": "He held on so long there was nothing of him left but the holding.",
+    "options": [
+     {
+      "text": "And the crown?",
+      "do": [
+       [
+        "advance",
+        "ast_regent"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "ast_regent_0_wait": {
+    "text": "The stair is in Starfall Downs, south of the city.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "ast_regent_1_term": {
+    "text": "A crown with an end written in it. My council will hate that. Good.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "ast_regent_1_melt": {
+    "text": "Pump fittings, perhaps. Ilen will be unbearable about nonattachment.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "ast_regent_1": {
+    "text": "It is here. What would you do with a thing held that long?",
+    "options": [
+     {
+      "text": "Wear it, and name the day you will give it up.",
+      "goto": "ast_regent_1_term",
+      "do": [
+       [
+        "mark",
+        "ast_regent",
+        "term"
+       ],
+       [
+        "advance",
+        "ast_regent"
+       ]
+      ]
+     },
+     {
+      "text": "Melt it into something useful.",
+      "goto": "ast_regent_1_melt",
+      "do": [
+       [
+        "mark",
+        "ast_regent",
+        "melt"
+       ],
+       [
+        "advance",
+        "ast_regent"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_ast_regent": {
+    "text": "My great-grandfather's regent refused to give back the crown, and has not stopped refusing. His barrow lies in Starfall Downs.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "ast_regent"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Mostly drains, grain and who owes whom a fence. The throne is where I sit to be shouted at.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "I try. It is awkward for a queen: it keeps asking what I am holding on to, and the answer is a kingdom.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Caer Astra keeps its gates open. Somebody has to watch them.",
+    "options": [
+     {
+      "text": "Report: A Kingdom Under Open Sky",
+      "goto": "ast_landfall_0",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_landfall",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Ridge Road",
+      "goto": "ast_ridge_1",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_ridge",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Ridge Road",
+      "goto": "offer_ast_ridge",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_ridge",
+         "stage": "new"
+        },
+        {
+         "quest": "ast_landfall",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Glass Queen",
+      "goto": "ast_glass_0",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_glass",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Glass Queen",
+      "goto": "ast_glass_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_glass",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Glass Queen",
+      "goto": "offer_ast_glass",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_glass",
+         "stage": "new"
+        },
+        {
+         "quest": "ast_ridge",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Last Regent",
+      "goto": "ast_regent_0",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_regent",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Last Regent",
+      "goto": "ast_regent_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_regent",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Last Regent",
+      "goto": "ast_regent_1",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_regent",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Last Regent",
+      "goto": "offer_ast_regent",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_regent",
+         "stage": "new"
+        },
+        {
+         "quest": "ast_glass",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "What is it to rule here?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Do you follow the Logos?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Show me the armoury.",
+      "do": [
+       [
+        "shop",
+        "queen_maelis"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "harbour_ysolt": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "offer_ast_landfall": {
+    "text": "You came across by boat. The queen likes to know who does. Take her my tally, and keep to the road.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "ast_landfall"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Pilgrims, wheat going out, boar hides, and once a crate of bees nobody has admitted to.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Skyfields north, the wood south, the city east. Nothing dangerous lives in the harbour but me.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Welcome to Asterra. Tie up properly.",
+    "options": [
+     {
+      "text": "About: A Kingdom Under Open Sky",
+      "goto": "offer_ast_landfall",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_landfall",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "What comes into Clearwater?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Where should I go?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "What do you sell?",
+      "do": [
+       [
+        "shop",
+        "harbour_ysolt"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "ranger_corvin": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "ast_ridge_0": {
+    "text": "Six. The carts can move. Now tell her there is worse under the hills.",
+    "options": [
+     {
+      "text": "What is under them?",
+      "do": [
+       [
+        "advance",
+        "ast_ridge"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "ast_ridge_0_wait": {
+    "text": "North of the city. Crush them.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "ast_antler_0": {
+    "text": "I'd hoped to feel better about that. Take these; you earned them.",
+    "options": [
+     {
+      "text": "I see.",
+      "do": [
+       [
+        "advance",
+        "ast_antler"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "ast_antler_0_wait": {
+    "text": "South of the harbour, deep in the wood.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_ast_antler": {
+    "text": "Something white and very large walks the Silverwood. It has had two of my hounds. I won't ask you twice.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "ast_antler"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Trolls on the low road, wolves past it, and broken sentinels out by the mere. The peaks have worse.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Iron and steel in these hills, silversteel higher. Mithralite wants the Crown Peaks and a clear head.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Stay on the road until you can see what's off it.",
+    "options": [
+     {
+      "text": "Report: The Ridge Road",
+      "goto": "ast_ridge_0",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_ridge",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Ridge Road",
+      "goto": "ast_ridge_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_ridge",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Old Antler",
+      "goto": "ast_antler_0",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_antler",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Old Antler",
+      "goto": "ast_antler_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_antler",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Old Antler",
+      "goto": "offer_ast_antler",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_antler",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "What walks these hills?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Where is the good ore?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "farmer_elsbet": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "ast_harvest_0": {
+    "text": "In and dry. Eat something.",
+    "options": [
+     {
+      "text": "Gladly.",
+      "do": [
+       [
+        "advance",
+        "ast_harvest"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "ast_harvest_0_wait": {
+    "text": "The fields are all round the house.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_ast_harvest": {
+    "text": "Wheat's ready and so are the boar. Bring me twelve sheaves and they get the stubble.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "ast_harvest"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Generous. Wheat here, sunfruit to the south-west. The vines want a patient hand.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "I hold to the hoe. Ilen says that is attachment. Ilen eats the bread.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Everything grows here. That includes the boar.",
+    "options": [
+     {
+      "text": "Report: Before the Boar Do",
+      "goto": "ast_harvest_0",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_harvest",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Before the Boar Do",
+      "goto": "ast_harvest_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_harvest",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Before the Boar Do",
+      "goto": "offer_ast_harvest",
+      "if": {
+       "all": [
+        {
+         "quest": "ast_harvest",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "How are the fields?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Do you hold to the Logos?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "speaker_nahra": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "thl_king_0": {
+    "text": "It runs. Listen: through his hall, out under the door.",
+    "options": [
+     {
+      "text": "I hear it.",
+      "do": [
+       [
+        "advance",
+        "thl_king"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "thl_king_0_wait": {
+    "text": "Far south-east. He changes what he wards against.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "thl_king_1_turns": {
+    "text": "Messy and quarrelsome. Exactly.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "thl_king_1_regent": {
+    "text": "Then write down when 'until' ends. We have seen it not end.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "thl_king_1": {
+    "text": "Somebody will try. Who?",
+    "options": [
+     {
+      "text": "The city, by turns, with no one keeper.",
+      "goto": "thl_king_1_turns",
+      "do": [
+       [
+        "mark",
+        "thl_king",
+        "turns"
+       ],
+       [
+        "advance",
+        "thl_king"
+       ]
+      ]
+     },
+     {
+      "text": "The regent, until the city can.",
+      "goto": "thl_king_1_regent",
+      "do": [
+       [
+        "mark",
+        "thl_king",
+        "regent"
+       ],
+       [
+        "advance",
+        "thl_king"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_thl_king": {
+    "text": "He dammed every channel so that nothing would change again, and sits under the sand admiring it. A current cannot be argued with and neither can he.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "thl_king"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "current_rite_0": {
+    "text": "Running. Now the sharing.",
+    "options": [
+     {
+      "text": "What shall I bring?",
+      "do": [
+       [
+        "advance",
+        "current_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "current_rite_0_wait": {
+    "text": "North-west, north and south of the city.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "current_rite_1": {
+    "text": "They will be gone by evening. So: whose was the water?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "current_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "current_rite_1_wait": {
+    "text": "The Coral Terraces grow them.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "current_rite_2_passing": {
+    "text": "So are we. The shrine is open to you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "current_rite_2_thirsty": {
+    "text": "Then you will be busy. The shrine is open to you.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "current_rite_2": {
+    "text": "Whose was it?",
+    "options": [
+     {
+      "text": "It was passing through. Nobody's.",
+      "goto": "current_rite_2_passing",
+      "do": [
+       [
+        "mark",
+        "current_rite",
+        "passing"
+       ],
+       [
+        "advance",
+        "current_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Everyone's who was thirsty.",
+      "goto": "current_rite_2_thirsty",
+      "do": [
+       [
+        "mark",
+        "current_rite",
+        "thirsty"
+       ],
+       [
+        "advance",
+        "current_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_current_rite": {
+    "text": "Three wells were capped by the priesthood. Open them, carry something to whoever is thirsty, and then tell me whose the water was.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "current_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "An old way of the amphibinoids of Mars: change, relation, and the impermanence of rulers. The Priesthood of Samael tried to drown it. It is water.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "A teaching that says no authority lasts is heard very clearly by an authority.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Sit. The water was here before your errand.",
+    "options": [
+     {
+      "text": "Report: The Dry King",
+      "goto": "thl_king_0",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_king",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Dry King",
+      "goto": "thl_king_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_king",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Dry King",
+      "goto": "thl_king_1",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_king",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Dry King",
+      "goto": "offer_thl_king",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_king",
+         "stage": "new"
+        },
+        {
+         "quest": "thl_deep",
+         "stage": "done"
+        },
+        {
+         "quest": "current_rite",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Dry Wells",
+      "goto": "current_rite_0",
+      "if": {
+       "all": [
+        {
+         "quest": "current_rite",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Three Dry Wells",
+      "goto": "current_rite_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "current_rite",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Dry Wells",
+      "goto": "current_rite_1",
+      "if": {
+       "all": [
+        {
+         "quest": "current_rite",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Three Dry Wells",
+      "goto": "current_rite_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "current_rite",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Dry Wells",
+      "goto": "current_rite_2",
+      "if": {
+       "all": [
+        {
+         "quest": "current_rite",
+         "stage": 2,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Three Dry Wells",
+      "goto": "offer_current_rite",
+      "if": {
+       "all": [
+        {
+         "quest": "current_rite",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "What is the Way of the Open Current?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Why did the legion hate it?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "regent_ormun": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "thl_landfall_0": {
+    "text": "Thank you. You are armed. Would you like to be useful?",
+    "options": [
+     {
+      "text": "Yes.",
+      "do": [
+       [
+        "advance",
+        "thl_landfall"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "thl_deserters_1_work": {
+    "text": "Slow, dear, and right. So be it.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "thl_deserters_1_passage": {
+    "text": "Cheaper. Their home may not want them. I will pay the fare.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "thl_deserters_1": {
+    "text": "Brakka has prisoners. What do we owe them?",
+    "options": [
+     {
+      "text": "A hearing, and work if they want it.",
+      "goto": "thl_deserters_1_work",
+      "do": [
+       [
+        "mark",
+        "thl_deserters",
+        "work"
+       ],
+       [
+        "advance",
+        "thl_deserters"
+       ]
+      ]
+     },
+     {
+      "text": "Passage home, and no welcome back.",
+      "goto": "thl_deserters_1_passage",
+      "do": [
+       [
+        "mark",
+        "thl_deserters",
+        "passage"
+       ],
+       [
+        "advance",
+        "thl_deserters"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_thl_deserters": {
+    "text": "Soldiers of the black banner took the hill road when their legion broke. They take from the delvers.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "thl_deserters"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "offer_thl_forge": {
+    "text": "The old forge under the Ashen Mountains has a warden that never heard its masters had gone.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "thl_forge"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "The last ruler was the legion's. When it fell somebody had to mind the gate. I minded it, and here I am, minding.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Deserters north, a forge that will not sleep, and under the sand something that thinks it is still king.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "I hold the citadel until the city chooses. It is taking its time.",
+    "options": [
+     {
+      "text": "Report: The City That Has Not Chosen",
+      "goto": "thl_landfall_0",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_landfall",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Men Without a Legion",
+      "goto": "thl_deserters_1",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_deserters",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Men Without a Legion",
+      "goto": "offer_thl_deserters",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_deserters",
+         "stage": "new"
+        },
+        {
+         "quest": "thl_landfall",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: What Holds the Deep Forge",
+      "goto": "offer_thl_forge",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_forge",
+         "stage": "new"
+        },
+        {
+         "quest": "thl_deserters",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Why are you only regent?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What troubles Kharzum?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Show me the armoury.",
+      "do": [
+       [
+        "shop",
+        "regent_ormun"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "dockmaster_quell": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "offer_thl_landfall": {
+    "text": "New boat, new face. The regent reads the manifests himself. Carry him this one.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "thl_landfall"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "thl_ore_0": {
+    "text": "That'll hold past me.",
+    "options": [
+     {
+      "text": "Good.",
+      "do": [
+       [
+        "advance",
+        "thl_ore"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "thl_ore_0_wait": {
+    "text": "Mine it in the Redstone Hills or below the mountains.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_thl_ore": {
+    "text": "The sea wall is older than the regent and leakier. Mithralite bars would do it.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "thl_ore"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Loud, wet and fair. We weigh everything twice, which offends the honest and catches the rest.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Reedmarsh north for herbs, terraces south for fruit, the city east. Not the throne. Not yet.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Undertow takes all comers and most cargo.",
+    "options": [
+     {
+      "text": "About: The City That Has Not Chosen",
+      "goto": "offer_thl_landfall",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_landfall",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Stone for the Sea Wall",
+      "goto": "thl_ore_0",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_ore",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Stone for the Sea Wall",
+      "goto": "thl_ore_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_ore",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Stone for the Sea Wall",
+      "goto": "offer_thl_ore",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_ore",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "What is Undertow like?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Where should a newcomer go?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "What do you sell?",
+      "do": [
+       [
+        "shop",
+        "dockmaster_quell"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "delver_brakka": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "thl_deserters_0": {
+    "text": "Road's open. Tell Ormun some asked to surrender and I let them.",
+    "options": [
+     {
+      "text": "I will.",
+      "do": [
+       [
+        "advance",
+        "thl_deserters"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "thl_deserters_0_wait": {
+    "text": "In the Redstone Hills, north of the city.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "thl_forge_0": {
+    "text": "Listen to that. Nothing. Best sound in years. Help yourself to the seam.",
+    "options": [
+     {
+      "text": "I will.",
+      "do": [
+       [
+        "advance",
+        "thl_forge"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "thl_forge_0_wait": {
+    "text": "North-east, under the mountains. Watch for the ring.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "thl_tyrant_0": {
+    "text": "She'll want the boot back. Never mind. Here.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "thl_tyrant"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "thl_tyrant_0_wait": {
+    "text": "North-west, in Reedmarsh.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_thl_tyrant": {
+    "text": "My cousin went into the Mire Caves for moonwort. Came out without the moonwort and one boot.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "thl_tyrant"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Seams older than any crown: silversteel, mithralite, and below the ash mountains the rare ones.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Deserters who think digging is taking other people's buckets.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Good stone under here. Bad company with it.",
+    "options": [
+     {
+      "text": "Report: Men Without a Legion",
+      "goto": "thl_deserters_0",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_deserters",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Men Without a Legion",
+      "goto": "thl_deserters_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_deserters",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: What Holds the Deep Forge",
+      "goto": "thl_forge_0",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_forge",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: What Holds the Deep Forge",
+      "goto": "thl_forge_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_forge",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Mud Tyrant",
+      "goto": "thl_tyrant_0",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_tyrant",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Mud Tyrant",
+      "goto": "thl_tyrant_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_tyrant",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Mud Tyrant",
+      "goto": "offer_thl_tyrant",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_tyrant",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "What is under these hills?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Who else digs here?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "diver_sennet": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "thl_deep_0": {
+    "text": "They have stopped calling. I can go down and close their doors.",
+    "options": [
+     {
+      "text": "Go gently.",
+      "do": [
+       [
+        "advance",
+        "thl_deep"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "thl_deep_0_wait": {
+    "text": "West of the diving place. It calls the drowned.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_thl_deep": {
+    "text": "My family's street is down there. Something sleeps in it and dreams that everyone should stay.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "thl_deep"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "The priesthood shut the sluices to starve a district, then could not open them. The water did not care whose side it was on.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "The shallows are. Below the old stair the drowned are still keeping house.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "The city is still down there. So are its people, after a fashion.",
+    "options": [
+     {
+      "text": "Report: The Drowned City",
+      "goto": "thl_deep_0",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_deep",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Drowned City",
+      "goto": "thl_deep_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_deep",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Drowned City",
+      "goto": "offer_thl_deep",
+      "if": {
+       "all": [
+        {
+         "quest": "thl_deep",
+         "stage": "new"
+        },
+        {
+         "quest": "thl_forge",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "How did the city drown?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Is it safe to dive?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
  }
 }

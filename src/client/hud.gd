@@ -471,7 +471,7 @@ func show_faith(id: String) -> void:
 			col.add_child(_label("First complete %s: speak with %s." % [rite.name, DB.table("npcs")[rite.giver].name], Color("#c8b89a"), 430))
 		elif held != "":
 			col.add_child(_label("You would set down %s. None of them will hold it against you." % DB.table("faiths")[held].name, Color("#c8b89a"), 430))
-	_open_info("faith:%s:%s" % [id, held], faith.name.trim_prefix("the ").capitalize(), col)
+	_open_info("faith:%s:%s" % [id, held], faith.name.trim_prefix("the ").left(1).to_upper() + faith.name.trim_prefix("the ").substr(1), col)
 
 func _turn(id: String, page: int) -> void:
 	show_book.call_deferred(id, page)

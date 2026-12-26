@@ -112,6 +112,18 @@ New for the game: Oriel the trimmer of Greenriver, the trimmers' benches and
 pattern boards, the quest *Edge and Thread*, and the colour given to each
 metal's trim.
 
+### The two continents
+
+From the books: the **Way of the Logos** (the Pleiadian contemplative tradition,
+Volume appendix F) and the **Way of the Open Current** (the old philosophy of
+the Martian amphibinoids), with the Priesthood of Samael as its persecutor.
+
+New, awaiting the author's review: that either has a following in Amenthara; the
+continents Asterra and Thalmar and every place on them; Caer Astra, Queen Maelis,
+Kharzum, Regent Ormun, Ilen, Nahra and the other residents; the creatures and
+bosses, including the Unlit Sovereign, the Deep Mouth and the Dry King; the
+sixteen quests; the rites and the gifts the two ways give.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

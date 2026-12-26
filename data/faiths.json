@@ -42,5 +42,33 @@
    "navigation": 1.15,
    "archaeology": 1.15
   }
+ },
+ "logos": {
+  "name": "the Way of the Logos",
+  "tenet": "Inquire freely, cling to nothing, and defend what cannot defend itself. No single thing is the foundation of all the rest.",
+  "blessing": "A tenth more experience in contemplation, discernment, dimensional studies and sorcery.",
+  "rite": "logos_rite",
+  "color": "#c8d0ff",
+  "xp": {
+   "contemplation": 1.1,
+   "discernment": 1.1,
+   "dimensional_studies": 1.1,
+   "sorcery": 1.1
+  }
+ },
+ "current": {
+  "name": "the Way of the Open Current",
+  "tenet": "All things change and arise together. No rule is for ever, and what the water gives is shared.",
+  "blessing": "Mining, herbs and crops come a little more often, and agility is learned a seventh faster.",
+  "rite": "current_rite",
+  "color": "#30c8b8",
+  "gather": {
+   "mining": 0.08,
+   "herbalism": 0.1,
+   "farming": 0.1
+  },
+  "xp": {
+   "agility": 1.15
+  }
  }
 }

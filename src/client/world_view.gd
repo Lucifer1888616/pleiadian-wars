@@ -667,10 +667,20 @@ func _animate(m: Dictionary, delta: float) -> void:
 		# the shield comes up across the chest and goes down again
 		var up := sin(clampf(m.block / 0.55, 0.0, 1.0) * PI)
 		pose.arm_l = pose.arm_l.lerp(Vector3(-1.25, 0, 0.55), up)
+	# Between blows a fighter stands ready: knees bent, hands up.
+	var ready: bool = m.combat > 0.0 and not moving and m.swing <= 0.0 and doing == "" and not node.has_meta("beast")
+	if ready:
+		pose.arm_r = Vector3(-0.55, 0, 0.12)
+		pose.arm_l = Vector3(-0.5, 0, -0.12)
+		pose.leg_l = Vector3(-0.22, 0, -0.06)
+		pose.leg_r = Vector3(0.16, 0, 0.06)
 	# Knees give as the leg swings through; elbows are never quite straight.
 	var lift: float = cos(m.walk) if moving else 0.0
 	pose["leg_l/knee"] = Vector3(maxf(-lift, 0.0) * 0.95, 0, 0)
 	pose["leg_r/knee"] = Vector3(maxf(lift, 0.0) * 0.95, 0, 0)
+	if ready:
+		pose["leg_l/knee"] = Vector3(0.32, 0, 0)
+		pose["leg_r/knee"] = Vector3(0.2, 0, 0)
 	for arm in ["arm_l", "arm_r"]:
 		var raised: float = absf(pose[arm].x)
 		var bend := -0.1 - raised * 0.25

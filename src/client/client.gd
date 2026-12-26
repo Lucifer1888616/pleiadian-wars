@@ -67,7 +67,11 @@ func _build_game() -> void:
 	hud.offline = _offline
 	add_child(hud)
 	hud.compass.pressed.connect(func(): yaw = 0.0)
-	hud.command.connect(func(cmd): session.send(cmd))
+	hud.command.connect(func(cmd):
+		session.send(cmd)
+		# Ctrl held while clicking a map runs there too.
+		if cmd.get("t") == "walk" and Input.is_key_pressed(KEY_CTRL):
+			session.send({"t": "dash"}))
 	hud.quit_to_menu.connect(func(): _show_menu.call_deferred())
 	hud.log_line("Left-click to act. Right-click for options. Arrow keys or middle-drag turn the camera; wheel zooms.", Color("#1f6a48"))
 	_snap_camera = true
@@ -284,6 +288,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					if not entries.is_empty():
 						hud.click_cross(event.position, entries[0][0] != "Walk here")
 						entries[0][1].call()
+						# Ctrl held: run there, this once.
+						if event.ctrl_pressed:
+							session.send({"t": "dash"})
 			MOUSE_BUTTON_RIGHT:
 				if event.pressed:
 					var entries := _pick(event.position)

@@ -447,5 +447,62 @@
    "bread",
    "healing_draught"
   ]
+ },
+ "harbour_ysolt": {
+  "name": "Clearwater stores",
+  "stock": [
+   "bread",
+   "cooked_tuna",
+   "arrows",
+   "pickaxe",
+   "hatchet",
+   "fishing_net"
+  ]
+ },
+ "queen_maelis": {
+  "name": "The armoury of Caer Astra",
+  "stock": [
+   "steel_head",
+   "steel_body",
+   "steel_legs",
+   "steel_shield",
+   "steel_longsword",
+   "silversteel_head",
+   "silversteel_body",
+   "silversteel_legs",
+   "silversteel_shield",
+   "silversteel_longsword",
+   "mithralite_head",
+   "mithralite_body",
+   "mithralite_legs",
+   "mithralite_shield",
+   "mithralite_longsword"
+  ]
+ },
+ "dockmaster_quell": {
+  "name": "Undertow stores",
+  "stock": [
+   "cooked_sturgeon",
+   "healing_draught",
+   "arrows",
+   "sigil_stone",
+   "pickaxe",
+   "hatchet"
+  ]
+ },
+ "regent_ormun": {
+  "name": "The armoury of Kharzum",
+  "stock": [
+   "mithralite_head",
+   "mithralite_body",
+   "mithralite_legs",
+   "mithralite_shield",
+   "mithralite_scimitar",
+   "adamantine_head",
+   "adamantine_body",
+   "adamantine_legs",
+   "adamantine_shield",
+   "adamantine_scimitar"
+  ]
  }
 }

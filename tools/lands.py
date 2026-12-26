@@ -3,6 +3,28 @@ what lives in them. Called by build_data.py before the regions are joined up."""
 import random
 from sea import _rows
 
+def interiors(g):
+    """Makers of indoor and underground maps, and of the ways into them."""
+    area, put, station, M = (g[k] for k in ("area", "put", "station", "M"))
+
+    def inside(mid, name, size, rooms, halls, floor, wall, sky, prop, seed, style="brick", **kw):
+        ground = {(x, y) for rx, ry, w, h in rooms + halls for x in range(rx, rx + w) for y in range(ry, ry + h)}
+        rim = {(x + dx, y + dy) for x, y in ground for dx in (-1, 0, 1) for dy in (-1, 0, 1)} - ground
+        m = area(mid, name, size, [0, 0], floor, wall, wall, sky, prop, "#8a8478", seed, 0, haven=True, wall_style=style,
+                 islands=_rows(ground | rim), **kw)
+        m["walls"] = _rows(rim)
+        return m
+
+    def door(outer, at, mid, inner_at, key, name, model, color="#d8b13c"):
+        """A way in at `at` of an outdoor region, and the way back out."""
+        station(key, name, model, color, "Enter", dest=mid, arrive=[inner_at[0], inner_at[1] - 1], require={})
+        put(M[outer], key, [at])
+        station(key + "_out", "Way out", "doorway" if model == "doorway" else "cave_exit", color, "Leave", dest=outer, arrive=[at[0], at[1] + 1], require={})
+        put(M[mid], key + "_out", [inner_at])
+        M[mid]["spawn"] = [inner_at[0], inner_at[1] - 1]
+
+    return inside, door
+
 def open_lands(g):
     area, put, folk, build, station, foe, person, drop, coins, M, HELLO, SHOPS = (g[k] for k in
         ("area", "put", "folk", "build", "station", "foe", "person", "drop", "coins", "M", "HELLO", "SHOPS"))
@@ -101,21 +123,7 @@ def open_lands(g):
     folk(hc, "emerald_knight", [(30, 33), (40, 33)])
 
     # -------------------------------------------------- caves, halls, depths
-    def inside(mid, name, size, rooms, halls, floor, wall, sky, prop, seed, style="brick", **kw):
-        ground = {(x, y) for rx, ry, w, h in rooms + halls for x in range(rx, rx + w) for y in range(ry, ry + h)}
-        rim = {(x + dx, y + dy) for x, y in ground for dx in (-1, 0, 1) for dy in (-1, 0, 1)} - ground
-        m = area(mid, name, size, [0, 0], floor, wall, wall, sky, prop, "#8a8478", seed, 0, haven=True, wall_style=style,
-                 islands=_rows(ground | rim), **kw)
-        m["walls"] = _rows(rim)
-        return m
-
-    def door(outer, at, mid, inner_at, key, name, model, color="#d8b13c"):
-        """A way in at `at` of an outdoor region, and the way back out."""
-        station(key, name, model, color, "Enter", dest=mid, arrive=[inner_at[0], inner_at[1] - 1], require={})
-        put(M[outer], key, [at])
-        station(key + "_out", "Way out", "doorway" if model == "doorway" else "cave_exit", color, "Leave", dest=outer, arrive=[at[0], at[1] + 1], require={})
-        put(M[mid], key + "_out", [inner_at])
-        M[mid]["spawn"] = [inner_at[0], inner_at[1] - 1]
+    inside, door = interiors(g)
 
     mine = inside("delve_mine", "Deepdelve Mine", [56, 56], [(22, 44, 12, 9), (6, 26, 16, 14), (34, 28, 16, 12), (8, 4, 14, 14), (30, 4, 20, 16)],
         [(26, 34, 4, 10), (22, 32, 12, 4), (12, 18, 4, 8), (40, 20, 4, 8), (22, 8, 8, 4)],

@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1484,7 +1484,7 @@ func _sailing() -> void:
 	p.hp = 60
 	var map: GameMap = sim.maps.world
 	var moorings := map.objects.filter(func(o): return o.type == "mooring")
-	check(moorings.size() == 8, "four moorings on the continent and one to an island")
+	check(moorings.size() == 12, "four moorings on the mainland, one to an isle and two to each continent")
 	# The sea goes all the way round: every mooring can be sailed to from the first.
 	var berth := func(o: Dictionary) -> Vector2i:
 		for d in GameMap.DIRS:
@@ -2145,3 +2145,65 @@ func _trimming() -> void:
 	var old := {"version": 7, "map": "world", "x": 300, "y": 150, "xp": {"attack": 500}}
 	var carried := PlayerState.migrate(old)
 	check(carried.version == PlayerState.SAVE_VERSION and carried.x == 300, "a version 7 save is not moved again")
+
+func _continents() -> void:
+	var sim := Sim.new(151)
+	var p := sim.add_player(1, "Voyager")
+	set_level(p, Skills.names(), 99)
+	var map: GameMap = sim.maps.world
+	var lands := {}
+	for id in map.def.areas:
+		var isle: String = map.def.areas[id].get("isle", "")
+		if isle != "":
+			lands[isle] = lands.get(isle, 0) + 1
+			check(Wayfinder.island_at(sim.region_spawn(id)) == isle, "%s is across the water, on %s" % [id, isle])
+	check(lands == {"asterra": 9, "thalmar": 9}, "two continents of nine regions")
+	# Both can be sailed to from the mainland.
+	var moorings := map.objects.filter(func(o): return o.type == "mooring")
+	for isle in lands:
+		check(moorings.filter(func(o): return Wayfinder.island_at(o.pos) == isle).size() == 2, "two moorings on " + isle)
+	# Every tale of both lands can be told to its end, and both ways taken up.
+	var tales: Array = DB.table("quests").keys().filter(func(q): return q.begins_with("ast_") or q.begins_with("thl_") or q in ["logos_rite", "current_rite"])
+	check(tales.size() == 16, "sixteen quests (%d)" % tales.size())
+	var told := {}
+	while told.size() < tales.size():
+		var before := told.size()
+		for q in tales:
+			var def: Dictionary = DB.table("quests")[q]
+			if told.has(q) or not Wayfinder.needs(def).all(func(r): return told.has(r)):
+				continue
+			p.inv.fill(null)
+			sim.command(1, {"t": "close"})
+			for n in sim.npcs.values():
+				if n.type == def.giver:
+					p.map_id = n.map
+					p.pos = beside(sim.maps[n.map], n.pos)
+			talk(sim, p, def.giver, ["About: " + def.name, def.accept])
+			finish(sim, p, q)
+			check(p.quests[q].done, "finished " + q)
+			told[q] = true
+		check(told.size() > before, "no quest waits on one that cannot be had")
+		if told.size() == before:
+			break
+	for way in ["logos", "current"]:
+		var shrine: Dictionary = map.objects.filter(func(o): return o.type == "shrine_of_" + way)[0]
+		sim.command(1, {"t": "close"})
+		p.map_id = "world"
+		p.pos = beside(map, shrine.pos)
+		sim.command(1, {"t": "interact", "kind": "object", "id": shrine.id})
+		run(sim, 3)
+		sim.command(1, {"t": "faith", "id": way})
+		check(p.faith == way, "takes up " + way)
+	# A held key runs you there once, without setting the orb.
+	p.run = false
+	p.energy = 100
+	var from := sim.region_spawn("greenriver")
+	p.map_id = "world"
+	p.pos = from
+	sim.command(1, {"t": "walk", "x": from.x + 6, "y": from.y})
+	sim.command(1, {"t": "dash"})
+	sim.tick()
+	check(p.steps.size() == 2 and not p.run, "two tiles a tick, this once")
+	sim.command(1, {"t": "walk", "x": from.x, "y": from.y})
+	sim.tick()
+	check(p.steps.size() == 1, "and walking again after")

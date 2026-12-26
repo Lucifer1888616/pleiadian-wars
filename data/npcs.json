@@ -4522,5 +4522,1326 @@
   "wander": 0,
   "level": 0,
   "hp": 1
+ },
+ "sky_hare_wolf": {
+  "name": "Ridge wolf",
+  "look": "wolf",
+  "level": 20,
+  "hp": 40,
+  "attack": 17,
+  "defence": 15,
+  "max_hit": 6,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "hide",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 40,
+    "max": 140
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c8ccd8",
+   "cloth": "#4a3a30"
+  },
+  "weak": "slash"
+ },
+ "field_boar": {
+  "name": "Gilt boar",
+  "look": "boar",
+  "level": 24,
+  "hp": 46,
+  "attack": 20,
+  "defence": 17,
+  "max_hit": 7,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "raw_beef",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "hide",
+    "chance": 0.6,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c89848",
+   "cloth": "#4a3a30"
+  },
+  "weak": "stab"
+ },
+ "glass_spider": {
+  "name": "Glass spider",
+  "look": "spider",
+  "level": 30,
+  "hp": 56,
+  "attack": 25,
+  "defence": 22,
+  "max_hit": 8,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 60,
+    "max": 210
+   },
+   {
+    "item": "flax",
+    "chance": 0.6,
+    "min": 1,
+    "max": 4
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.3,
+    "min": 5,
+    "max": 15
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#a8e0f0",
+   "cloth": "#4a3a30"
+  },
+  "weak": "crush",
+  "venom": 12
+ },
+ "hill_troll": {
+  "name": "Down troll",
+  "look": "troll",
+  "level": 36,
+  "hp": 65,
+  "attack": 29,
+  "defence": 26,
+  "max_hit": 9,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 72,
+    "max": 252
+   },
+   {
+    "item": "steel_ore",
+    "chance": 0.4,
+    "min": 1,
+    "max": 3
+   },
+   {
+    "item": "steel_body",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#98a878",
+   "cloth": "#5a5a3a"
+  },
+  "weak": "crush"
+ },
+ "star_sentinel": {
+  "name": "Broken sentinel",
+  "look": "sentinel",
+  "level": 44,
+  "hp": 78,
+  "attack": 36,
+  "defence": 31,
+  "max_hit": 10,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 88,
+    "max": 308
+   },
+   {
+    "item": "resonance_crystal",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "silversteel_longsword",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#d8e0f0",
+   "cloth": "#8a9ad8"
+  },
+  "weak": "crush"
+ },
+ "barrow_knight": {
+  "name": "Hollow knight",
+  "look": "knight",
+  "level": 52,
+  "hp": 91,
+  "attack": 42,
+  "defence": 37,
+  "max_hit": 11,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 104,
+    "max": 364
+   },
+   {
+    "item": "mithralite_shield",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "mithralite_head",
+    "chance": 0.04,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c8c8e0",
+   "cloth": "#3a3a6a"
+  },
+  "weak": "crush",
+  "wears": {
+   "head": "mithralite_head",
+   "body": "mithralite_body",
+   "weapon": "mithralite_longsword"
+  }
+ },
+ "peak_wraith": {
+  "name": "Summit wraith",
+  "look": "wraith",
+  "level": 60,
+  "hp": 104,
+  "attack": 49,
+  "defence": 43,
+  "max_hit": 13,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 120,
+    "max": 420
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.8,
+    "min": 20,
+    "max": 50
+   },
+   {
+    "item": "relic",
+    "chance": 0.12,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#e8f0ff",
+   "cloth": "#7a80c0"
+  },
+  "weak": "stab"
+ },
+ "void_husk": {
+  "name": "Starless husk",
+  "look": "husk",
+  "level": 68,
+  "hp": 116,
+  "attack": 55,
+  "defence": 48,
+  "max_hit": 14,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 136,
+    "max": 476
+   },
+   {
+    "item": "adamantine_ore",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "adamantine_body",
+    "chance": 0.02,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "relic",
+    "chance": 0.15,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#cfd8ff",
+   "cloth": "#232850"
+  },
+  "weak": "slash"
+ },
+ "marsh_snapper": {
+  "name": "Marsh snapper",
+  "look": "crocodile",
+  "level": 34,
+  "hp": 62,
+  "attack": 28,
+  "defence": 24,
+  "max_hit": 8,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "hide",
+    "chance": 1,
+    "min": 1,
+    "max": 2
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 68,
+    "max": 238
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#3a6a5a",
+   "cloth": "#a8c890"
+  },
+  "weak": "stab",
+  "scale": 0.8
+ },
+ "shore_crab": {
+  "name": "Iron crab",
+  "look": "crab",
+  "level": 40,
+  "hp": 72,
+  "attack": 33,
+  "defence": 29,
+  "max_hit": 9,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 80,
+    "max": 280
+   },
+   {
+    "item": "raw_tuna",
+    "chance": 0.5,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "iron_ore",
+    "chance": 0.5,
+    "min": 1,
+    "max": 3
+   }
+  ],
+  "aggro": 0,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#8a3a2a",
+   "cloth": "#4a3a30"
+  },
+  "weak": "crush"
+ },
+ "dune_adder": {
+  "name": "Red adder",
+  "look": "serpent",
+  "level": 46,
+  "hp": 81,
+  "attack": 37,
+  "defence": 33,
+  "max_hit": 10,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "hide",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 92,
+    "max": 322
+   },
+   {
+    "item": "moonwort",
+    "chance": 0.4,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#b8482a",
+   "cloth": "#e8b878"
+  },
+  "weak": "slash",
+  "venom": 12,
+  "scale": 0.8
+ },
+ "deserter": {
+  "name": "Obsidian deserter",
+  "look": "human",
+  "level": 52,
+  "hp": 91,
+  "attack": 42,
+  "defence": 37,
+  "max_hit": 11,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 104,
+    "max": 364
+   },
+   {
+    "item": "arrows",
+    "chance": 0.6,
+    "min": 10,
+    "max": 30
+   },
+   {
+    "item": "mithralite_longsword",
+    "chance": 0.03,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#9a7a6a",
+   "cloth": "#3a1a20"
+  },
+  "weak": "slash",
+  "wears": {
+   "head": "obsidian_legion_head",
+   "body": "obsidian_legion_body",
+   "weapon": "steel_longsword"
+  }
+ },
+ "drowned": {
+  "name": "Drowned dweller",
+  "look": "skeleton",
+  "level": 58,
+  "hp": 100,
+  "attack": 47,
+  "defence": 41,
+  "max_hit": 12,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 116,
+    "max": 406
+   },
+   {
+    "item": "relic",
+    "chance": 0.1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "sigil_stone",
+    "chance": 0.4,
+    "min": 10,
+    "max": 30
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#88b0a8",
+   "cloth": "#2a4a4a"
+  },
+  "weak": "crush"
+ },
+ "ash_golem": {
+  "name": "Ash golem",
+  "look": "troll",
+  "level": 66,
+  "hp": 113,
+  "attack": 53,
+  "defence": 47,
+  "max_hit": 14,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 132,
+    "max": 462
+   },
+   {
+    "item": "adamantine_ore",
+    "chance": 0.5,
+    "min": 1,
+    "max": 2
+   },
+   {
+    "item": "emeraldsteel_ore",
+    "chance": 0.15,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 0,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#6a5a58",
+   "cloth": "#d8582a"
+  },
+  "weak": "crush",
+  "scale": 1.15
+ },
+ "tide_engine": {
+  "name": "Tide engine",
+  "look": "automaton",
+  "level": 74,
+  "hp": 126,
+  "attack": 60,
+  "defence": 52,
+  "max_hit": 15,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 148,
+    "max": 518
+   },
+   {
+    "item": "emeraldsteel_ore",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "resonance_crystal",
+    "chance": 0.4,
+    "min": 1,
+    "max": 3
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#4a6a78",
+   "cloth": "#50d8d0"
+  },
+  "weak": "crush"
+ },
+ "salt_seraph": {
+  "name": "Salt seraph",
+  "look": "seraph",
+  "level": 84,
+  "hp": 142,
+  "attack": 68,
+  "defence": 59,
+  "max_hit": 17,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 168,
+    "max": 588
+   },
+   {
+    "item": "sapphiresteel_ore",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "emeraldsteel_body",
+    "chance": 0.02,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "relic",
+    "chance": 0.2,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 3,
+  "respawn": 30,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#f0e8e0",
+   "cloth": "#3ac0b0"
+  },
+  "weak": "slash"
+ },
+ "old_antler": {
+  "name": "Vael, the Old Antler",
+  "look": "bear",
+  "level": 34,
+  "hp": 136,
+  "attack": 30,
+  "defence": 27,
+  "max_hit": 9,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 240,
+    "max": 840
+   },
+   {
+    "item": "hide",
+    "chance": 1,
+    "min": 4,
+    "max": 8
+   },
+   {
+    "item": "steel_shield",
+    "chance": 0.4,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 5,
+  "respawn": 240,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#e8e0c8",
+   "cloth": "#6a2a3a"
+  },
+  "weak": "stab",
+  "boss": true,
+  "scale": 2.0,
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 9
+  }
+ },
+ "glass_queen": {
+  "name": "The Glass Queen",
+  "look": "spider",
+  "level": 48,
+  "hp": 192,
+  "attack": 42,
+  "defence": 38,
+  "max_hit": 12,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 300,
+    "max": 1050
+   },
+   {
+    "item": "flax",
+    "chance": 1,
+    "min": 6,
+    "max": 14
+   },
+   {
+    "item": "silversteel_body",
+    "chance": 0.25,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 5,
+  "respawn": 240,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c8f0ff",
+   "cloth": "#6a2a3a"
+  },
+  "weak": "crush",
+  "boss": true,
+  "scale": 2.0,
+  "venom": 16,
+  "summon": {
+   "type": "glass_spider",
+   "count": 2,
+   "at": [
+    66,
+    33
+   ]
+  },
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 12
+  }
+ },
+ "hollow_regent": {
+  "name": "The Hollow Regent",
+  "look": "knight",
+  "level": 62,
+  "hp": 248,
+  "attack": 54,
+  "defence": 48,
+  "max_hit": 14,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 440,
+    "max": 1540
+   },
+   {
+    "item": "mithralite_body",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "mithralite_legs",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 5,
+  "respawn": 240,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#d0d0f0",
+   "cloth": "#6a2a3a"
+  },
+  "weak": "crush",
+  "boss": true,
+  "scale": 1.5,
+  "wears": {
+   "head": "mithralite_head",
+   "body": "mithralite_body",
+   "legs": "mithralite_legs",
+   "weapon": "mithralite_longsword"
+  },
+  "summon": {
+   "type": "barrow_knight",
+   "count": 1,
+   "at": [
+    50
+   ]
+  },
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 15
+  }
+ },
+ "unlit_sovereign": {
+  "name": "The Unlit Sovereign",
+  "look": "seraph",
+  "level": 78,
+  "hp": 312,
+  "attack": 68,
+  "defence": 60,
+  "max_hit": 17,
+  "style": "sorcery",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 800,
+    "max": 2800
+   },
+   {
+    "item": "adamantine_body",
+    "chance": 0.4,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "adamantine_legs",
+    "chance": 0.4,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "relic",
+    "chance": 1,
+    "min": 2,
+    "max": 4
+   }
+  ],
+  "aggro": 5,
+  "respawn": 240,
+  "wander": 3,
+  "hostile": true,
+  "range": 5,
+  "colors": {
+   "skin": "#2a2448",
+   "cloth": "#e8d870"
+  },
+  "weak": "slash",
+  "boss": true,
+  "scale": 1.5,
+  "wards": {
+   "every": 14,
+   "styles": [
+    "sorcery",
+    "melee",
+    "archery"
+   ]
+  },
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 18
+  }
+ },
+ "mud_tyrant": {
+  "name": "Grath, the Mud Tyrant",
+  "look": "crocodile",
+  "level": 50,
+  "hp": 200,
+  "attack": 44,
+  "defence": 39,
+  "max_hit": 12,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 320,
+    "max": 1120
+   },
+   {
+    "item": "hide",
+    "chance": 1,
+    "min": 5,
+    "max": 10
+   },
+   {
+    "item": "silversteel_legs",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 5,
+  "respawn": 240,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#4a5a2a",
+   "cloth": "#c8a860"
+  },
+  "weak": "stab",
+  "boss": true,
+  "scale": 2.0,
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 13
+  }
+ },
+ "forge_warden": {
+  "name": "The Forge Warden",
+  "look": "guardian",
+  "level": 66,
+  "hp": 264,
+  "attack": 58,
+  "defence": 51,
+  "max_hit": 15,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 480,
+    "max": 1680
+   },
+   {
+    "item": "mithralite_bar",
+    "chance": 1,
+    "min": 2,
+    "max": 5
+   },
+   {
+    "item": "adamantine_shield",
+    "chance": 0.25,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 5,
+  "respawn": 240,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#8a2a1a",
+   "cloth": "#f0a030"
+  },
+  "weak": "crush",
+  "boss": true,
+  "scale": 1.5,
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 15,
+   "shape": "ring",
+   "warn": "lifts both arms. Close in, or far off!"
+  }
+ },
+ "deep_mouth": {
+  "name": "The Deep Mouth",
+  "look": "serpent",
+  "level": 80,
+  "hp": 320,
+  "attack": 70,
+  "defence": 62,
+  "max_hit": 17,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "bone",
+    "chance": 1,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 680,
+    "max": 2380
+   },
+   {
+    "item": "emeraldsteel_body",
+    "chance": 0.3,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "relic",
+    "chance": 0.6,
+    "min": 1,
+    "max": 1
+   }
+  ],
+  "aggro": 5,
+  "respawn": 240,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#1a3a4a",
+   "cloth": "#50d8d0"
+  },
+  "weak": "slash",
+  "boss": true,
+  "scale": 2.4,
+  "venom": 18,
+  "summon": {
+   "type": "drowned",
+   "count": 2,
+   "at": [
+    60,
+    30
+   ]
+  },
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 19
+  }
+ },
+ "dry_king": {
+  "name": "The Dry King",
+  "look": "pharaoh",
+  "level": 92,
+  "hp": 368,
+  "attack": 80,
+  "defence": 71,
+  "max_hit": 19,
+  "style": "melee",
+  "drops": [
+   {
+    "item": "copper_coin",
+    "chance": 1,
+    "min": 1000,
+    "max": 3500
+   },
+   {
+    "item": "emeraldsteel_legs",
+    "chance": 0.4,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "sapphiresteel_body",
+    "chance": 0.15,
+    "min": 1,
+    "max": 1
+   },
+   {
+    "item": "relic",
+    "chance": 1,
+    "min": 2,
+    "max": 5
+   }
+  ],
+  "aggro": 5,
+  "respawn": 240,
+  "wander": 3,
+  "hostile": true,
+  "range": 1,
+  "colors": {
+   "skin": "#c8883a",
+   "cloth": "#7a1a1a"
+  },
+  "weak": "crush",
+  "boss": true,
+  "scale": 1.5,
+  "wards": {
+   "every": 14,
+   "styles": [
+    "melee",
+    "archery",
+    "sorcery"
+   ]
+  },
+  "summon": {
+   "type": "ash_golem",
+   "count": 1,
+   "at": [
+    50
+   ]
+  },
+  "slam": {
+   "every": 10,
+   "delay": 3,
+   "damage": 21
+  }
+ },
+ "master_ilen": {
+  "name": "Ilen, teacher of the Logos",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8c0b0",
+   "cloth": "#c8d0ff",
+   "hair": "#e8e4d0",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "beard": "#e8e4d0",
+  "robe": true,
+  "staff": "#c8d0ff"
+ },
+ "queen_maelis": {
+  "name": "Maelis, queen of Caer Astra",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#e8c8a8",
+   "cloth": "#2a4aa8",
+   "hair": "#e8c060",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "trim": "#e8d080",
+  "robe": true
+ },
+ "harbour_ysolt": {
+  "name": "Ysolt, harbourmistress",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#4a6a7a",
+   "hair": "#7a2418",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "ranger_corvin": {
+  "name": "Corvin, ridge ranger",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#3a5a3a",
+   "hair": "#2a1c14",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "weapon": "yew_longbow"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "farmer_elsbet": {
+  "name": "Elsbet of the Skyfields",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#d8ad88",
+   "cloth": "#a89040",
+   "hair": "#c87a38",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "apron": "#e8e0c8"
+ },
+ "speaker_nahra": {
+  "name": "Nahra, speaker of the Current",
+  "look": "amphibinoid",
+  "hostile": false,
+  "colors": {
+   "skin": "#4a8a78",
+   "cloth": "#30c8b8",
+   "hair": "#4a3426",
+   "eyes": "#ffb020"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "robe": true
+ },
+ "regent_ormun": {
+  "name": "Ormun, regent of Kharzum",
+  "look": "amphibinoid",
+  "hostile": false,
+  "colors": {
+   "skin": "#5a7a50",
+   "cloth": "#8a3a2a",
+   "hair": "#4a3426",
+   "eyes": "#ffd040"
+  },
+  "wears": {
+   "body": "mithralite_body"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "dockmaster_quell": {
+  "name": "Quell, dockmaster",
+  "look": "amphibinoid",
+  "hostile": false,
+  "colors": {
+   "skin": "#3f6a5a",
+   "cloth": "#2f6a78",
+   "hair": "#4a3426",
+   "eyes": "#ffb020"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
+ },
+ "delver_brakka": {
+  "name": "Brakka, delver",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#a06a48",
+   "cloth": "#6a5a48",
+   "hair": "#2a2a30",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "beard": "#2a2a30"
+ },
+ "diver_sennet": {
+  "name": "Sennet, diver",
+  "look": "amphibinoid",
+  "hostile": false,
+  "colors": {
+   "skin": "#6a9a88",
+   "cloth": "#24485a",
+   "hair": "#4a3426",
+   "eyes": "#c8f0ff"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1
  }
 }

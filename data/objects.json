@@ -2176,5 +2176,335 @@
    3
   ],
   "bonus": "copper_coin"
+ },
+ "shrine_of_logos": {
+  "name": "Shrine of the Way of the Logos",
+  "model": "faith_shrine",
+  "color": "#c8d0ff",
+  "action": "Kneel at",
+  "kind": "station",
+  "faith": "logos"
+ },
+ "shrine_of_current": {
+  "name": "Shrine of the Way of the Open Current",
+  "model": "faith_shrine",
+  "color": "#30c8b8",
+  "action": "Kneel at",
+  "kind": "station",
+  "faith": "current"
+ },
+ "astra_door": {
+  "name": "Door of the Hall of Caer Astra",
+  "model": "doorway",
+  "color": "#8aa0e8",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "astra_hall",
+  "arrive": [
+   21,
+   34
+  ],
+  "require": {}
+ },
+ "astra_door_out": {
+  "name": "Way out",
+  "model": "doorway",
+  "color": "#8aa0e8",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   570,
+   88
+  ],
+  "require": {}
+ },
+ "glass_mouth": {
+  "name": "The Glass Caves",
+  "model": "cave_mouth",
+  "color": "#a8e0f0",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "glass_caves",
+  "arrive": [
+   28,
+   51
+  ],
+  "require": {}
+ },
+ "glass_mouth_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#a8e0f0",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   582,
+   30
+  ],
+  "require": {}
+ },
+ "crown_mouth": {
+  "name": "The Crown Delving",
+  "model": "cave_mouth",
+  "color": "#c0c8e0",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "crown_delving",
+  "arrive": [
+   28,
+   51
+  ],
+  "require": {}
+ },
+ "crown_mouth_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#c0c8e0",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   633,
+   53
+  ],
+  "require": {}
+ },
+ "barrow_stair": {
+  "name": "Stair into the Regent's Barrow",
+  "model": "cave_mouth",
+  "color": "#9a8ac8",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "regent_barrow",
+  "arrive": [
+   24,
+   59
+  ],
+  "require": {}
+ },
+ "barrow_stair_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#9a8ac8",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   551,
+   165
+  ],
+  "require": {}
+ },
+ "unlit_stair": {
+  "name": "Stair into the Unlit Deep",
+  "model": "cave_mouth",
+  "color": "#6a5aa8",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "unlit_deep",
+  "arrive": [
+   24,
+   59
+  ],
+  "require": {}
+ },
+ "unlit_stair_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#6a5aa8",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   656,
+   190
+  ],
+  "require": {}
+ },
+ "kharzum_door": {
+  "name": "Door of the Citadel of Kharzum",
+  "model": "doorway",
+  "color": "#c8884a",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "kharzum_hall",
+  "arrive": [
+   21,
+   34
+  ],
+  "require": {}
+ },
+ "kharzum_door_out": {
+  "name": "Way out",
+  "model": "doorway",
+  "color": "#c8884a",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   562,
+   308
+  ],
+  "require": {}
+ },
+ "mire_mouth": {
+  "name": "The Mire Caves",
+  "model": "cave_mouth",
+  "color": "#7ab868",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "mire_caves",
+  "arrive": [
+   28,
+   51
+  ],
+  "require": {}
+ },
+ "mire_mouth_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#7ab868",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   476,
+   252
+  ],
+  "require": {}
+ },
+ "ashen_mouth": {
+  "name": "The Ember Delving",
+  "model": "cave_mouth",
+  "color": "#e86a3a",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "ember_delving",
+  "arrive": [
+   28,
+   51
+  ],
+  "require": {}
+ },
+ "ashen_mouth_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#e86a3a",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   659,
+   281
+  ],
+  "require": {}
+ },
+ "drowned_stair": {
+  "name": "Stair to the Drowned Vaults",
+  "model": "cave_mouth",
+  "color": "#50d8d0",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "drowned_vaults",
+  "arrive": [
+   24,
+   59
+  ],
+  "require": {}
+ },
+ "drowned_stair_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#50d8d0",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   632,
+   340
+  ],
+  "require": {}
+ },
+ "dry_stair": {
+  "name": "Stair to the Dry Catacombs",
+  "model": "cave_mouth",
+  "color": "#e8a848",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "dry_catacombs",
+  "arrive": [
+   24,
+   59
+  ],
+  "require": {}
+ },
+ "dry_stair_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#e8a848",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   658,
+   381
+  ],
+  "require": {}
+ },
+ "sky_stone_1": {
+  "name": "Listening stone",
+  "model": "obelisk",
+  "color": "#c8d0ff",
+  "action": "Listen at",
+  "kind": "station",
+  "task": true,
+  "done": "Wind, and under it your own breathing."
+ },
+ "sky_stone_2": {
+  "name": "Listening stone",
+  "model": "obelisk",
+  "color": "#c8d0ff",
+  "action": "Listen at",
+  "kind": "station",
+  "task": true,
+  "done": "Water, and you notice you had decided what it would say."
+ },
+ "sky_stone_3": {
+  "name": "Listening stone",
+  "model": "obelisk",
+  "color": "#c8d0ff",
+  "action": "Listen at",
+  "kind": "station",
+  "task": true,
+  "done": "Nothing at all. You wait longer than you meant to."
+ },
+ "well_mark_1": {
+  "name": "Dry well",
+  "model": "lectern",
+  "color": "#30c8b8",
+  "action": "Open",
+  "kind": "station",
+  "task": true,
+  "done": "You clear the cap. Water sounds far below."
+ },
+ "well_mark_2": {
+  "name": "Dry well",
+  "model": "lectern",
+  "color": "#30c8b8",
+  "action": "Open",
+  "kind": "station",
+  "task": true,
+  "done": "The old seal bears a cube. You break it off."
+ },
+ "well_mark_3": {
+  "name": "Dry well",
+  "model": "lectern",
+  "color": "#30c8b8",
+  "action": "Open",
+  "kind": "station",
+  "task": true,
+  "done": "It runs at once, and into three channels."
  }
 }

@@ -1122,3 +1122,122 @@
 - Step 2: Still 5 clay walkers so the stones can be read in peace.
 - Step 3: Answer Ibi.
 - Reward: Archaeology 4000 xp; Navigation 4000 xp; Cloak of the Open Question x1
+
+## A Kingdom Under Open Sky
+
+- Given by: Ysolt, harbourmistress
+- After: nothing
+- Step 1: Report to Queen Maelis at Caer Astra, east along the road.
+- Reward: Agility 800 xp; Sailing 800 xp; Copper coin x400
+
+## The Ridge Road
+
+- Given by: Maelis, queen of Caer Astra
+- After: A Kingdom Under Open Sky
+- Step 1: Drive off 6 down trolls in the Thornhills.
+- Step 2: Bring Corvin's warning to the queen.
+- Reward: Attack 3000 xp; Strength 3000 xp; Defense 2000 xp; Silversteel helm x1; Copper coin x600
+
+## The Glass Queen
+
+- Given by: Maelis, queen of Caer Astra
+- After: The Ridge Road
+- Step 1: Kill the Glass Queen in the Glass Caves.
+- Reward: Attack 6000 xp; Defense 5000 xp; Vitality 4000 xp; Silversteel longsword x1; Copper coin x900
+
+## The Last Regent
+
+- Given by: Maelis, queen of Caer Astra
+- After: The Glass Queen
+- Step 1: Lay the Hollow Regent to rest.
+- Step 2: Advise the queen about the crown he kept.
+- Reward: Attack 9000 xp; Strength 9000 xp; Defense 9000 xp; Mithralite platebody x1; Copper coin x1500
+
+## The Unlit Sovereign
+
+- Given by: Ilen, teacher of the Logos
+- After: The Last Regent, Three Listening Stones
+- Step 1: Overcome the Unlit Sovereign in the Unlit Deep.
+- Reward: Sorcery 15000 xp; Attack 12000 xp; Vitality 10000 xp; Adamantine platebody x1; Circlet of the Open Sky x1
+
+## Three Listening Stones
+
+- Given by: Ilen, teacher of the Logos
+- After: nothing
+- Step 1: Listen at the three stones: the Crown Peaks, the Mirror Mere and the Hollow Reach.
+- Step 2: Answer Ilen.
+- Reward: Contemplation 5000 xp; Discernment 3000 xp; Cloak of the Way of the Logos x1
+
+## Before the Boar Do
+
+- Given by: Elsbet of the Skyfields
+- After: nothing
+- Step 1: Bring Elsbet 12 wheat.
+- Reward: Farming 4000 xp; Cooking 1500 xp; Country loaf x10; Copper coin x400
+
+## The Old Antler
+
+- Given by: Corvin, ridge ranger
+- After: nothing
+- Step 1: Bring down Vael, the Old Antler.
+- Reward: Hunting 6000 xp; Archery 5000 xp; Yew longbow x1; Ash arrows x200
+
+## The City That Has Not Chosen
+
+- Given by: Quell, dockmaster
+- After: nothing
+- Step 1: Take the manifest to Regent Ormun at Kharzum, east along the road.
+- Reward: Agility 1200 xp; Sailing 1200 xp; Copper coin x600
+
+## Men Without a Legion
+
+- Given by: Ormun, regent of Kharzum
+- After: The City That Has Not Chosen
+- Step 1: Defeat 8 Obsidian deserters.
+- Step 2: Tell the regent what should become of those who gave themselves up.
+- Reward: Attack 6000 xp; Defense 5000 xp; Mithralite helm x1; Copper coin x900
+
+## What Holds the Deep Forge
+
+- Given by: Ormun, regent of Kharzum
+- After: Men Without a Legion
+- Step 1: Break the Forge Warden in the Ember Delving.
+- Reward: Mining 9000 xp; Smithing 8000 xp; Strength 6000 xp; Adamantine bar x4; Mithralite platelegs x1
+
+## The Drowned City
+
+- Given by: Sennet, diver
+- After: What Holds the Deep Forge
+- Step 1: Kill the Deep Mouth in the Drowned Vaults.
+- Reward: Attack 10000 xp; Vitality 9000 xp; Archaeology 6000 xp; Emeraldsteel longsword x1; Copper coin x1800
+
+## The Dry King
+
+- Given by: Nahra, speaker of the Current
+- After: The Drowned City, Three Dry Wells
+- Step 1: Overthrow the Dry King in the Dry Catacombs.
+- Step 2: Say who should keep the water now.
+- Reward: Attack 16000 xp; Defense 14000 xp; Vitality 12000 xp; Emeraldsteel platebody x1; Trident of the Currents x1
+
+## Three Dry Wells
+
+- Given by: Nahra, speaker of the Current
+- After: nothing
+- Step 1: Open the three capped wells: Reedmarsh, the Redstone Hills and Deepwell.
+- Step 2: Bring Nahra 6 sunfruit.
+- Step 3: Answer Nahra.
+- Reward: Herbalism 5000 xp; Farming 4000 xp; Agility 3000 xp; Cloak of the Way of the Open Current x1
+
+## Stone for the Sea Wall
+
+- Given by: Quell, dockmaster
+- After: nothing
+- Step 1: Bring Quell 5 mithralite bars.
+- Reward: Mining 6000 xp; Smithing 6000 xp; Copper coin x2500
+
+## The Mud Tyrant
+
+- Given by: Brakka, delver
+- After: nothing
+- Step 1: Kill Grath, the Mud Tyrant, in the Mire Caves.
+- Reward: Attack 7000 xp; Herbalism 3000 xp; Healing draught x8; Copper coin x1200

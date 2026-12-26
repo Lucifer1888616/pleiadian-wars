@@ -6606,5 +6606,61 @@
   "color": "#d8a060",
   "value": 220,
   "heal": 24
+ },
+ "circlet_of_the_sky": {
+  "name": "Circlet of the Open Sky",
+  "icon": "helm",
+  "color": "#c8d0ff",
+  "value": 0,
+  "slot": "head",
+  "defence": 26,
+  "accuracy": 10,
+  "devotion_bonus": 5,
+  "req": {
+   "defense": 60
+  },
+  "quest": true
+ },
+ "trident_of_currents": {
+  "name": "Trident of the Currents",
+  "icon": "spear",
+  "color": "#30c8b8",
+  "value": 0,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "spear",
+  "power": 62,
+  "accuracy": 66,
+  "speed": 4,
+  "damage": "stab",
+  "two_handed": false,
+  "req": {
+   "attack": 70
+  },
+  "quest": true
+ },
+ "logos_cloak": {
+  "name": "Cloak of the Way of the Logos",
+  "icon": "cape",
+  "color": "#c8d0ff",
+  "value": 800,
+  "slot": "cape",
+  "defence": 10,
+  "accuracy": 4,
+  "power": 3,
+  "devotion_bonus": 2,
+  "req": {}
+ },
+ "current_cloak": {
+  "name": "Cloak of the Way of the Open Current",
+  "icon": "cape",
+  "color": "#30c8b8",
+  "value": 800,
+  "slot": "cape",
+  "defence": 10,
+  "accuracy": 4,
+  "power": 3,
+  "devotion_bonus": 2,
+  "req": {}
  }
 }

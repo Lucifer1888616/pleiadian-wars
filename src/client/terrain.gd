@@ -44,6 +44,10 @@ func _init(region: GameMap) -> void:
 
 func theme_at(t: Vector2i) -> Array:
 	var region := map.area_at(t, 6)
+	# Newer lands say for themselves how they lie.
+	var own: Dictionary = map.def if region == "" else map.def.areas[region]
+	if own.has("relief"):
+		return own.relief
 	return THEMES.get(map.id if region == "" else region, [0.4, "grass", "meadow"])
 
 ## How hilly it is here, averaged so that regions meet without steps.

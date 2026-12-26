@@ -44,6 +44,10 @@ faction tales and contracts, dungeons, bosses, save and load.
 
 ## Not checked by any person
 
+- Asterra and Thalmar: the tests finish every quest by granting its kills, and
+  the bosses were only fought one on one by the duel tool. Nobody, bot or
+  person, has travelled the two continents and played them through.
+
 The owner reports that the released v0.36.0 Linux build starts. No person has
 reported playing it through: bots and tests have. The Windows and macOS builds
 have never been run.

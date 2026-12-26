@@ -56,6 +56,19 @@ afterwards.
 Monastic orders, sung hymns, religious debates between players, and shrine
 restoration beyond the first quest.
 
+## The two ways across the sea
+
+Both are named and described in the books; the shrines, rites, gifts and people
+here are new. A character holds one religion or school at a time, or none.
+
+| Religion | Where | Rite | Gift |
+| --- | --- | --- | --- |
+| The Way of the Logos | Caer Astra, on Asterra | *Three Listening Stones* | A tenth more experience in contemplation, discernment, dimensional studies and sorcery |
+| The Way of the Open Current | Kharzum, on Thalmar | *Three Dry Wells* | Ore, herbs and crops a little more often; agility a seventh faster |
+
+Neither is set against Min-Hapi, and neither is made to be more true than the
+other or than her schools.
+
 ## The four schools
 
 Each keeps one of the islands. All honour Min-Hapi; none makes her the first

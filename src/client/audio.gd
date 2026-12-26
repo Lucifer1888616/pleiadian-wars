@@ -7,6 +7,35 @@ const RATE := 11025
 const SETTINGS := "user://audio.json"
 ## Root note, scale steps and seconds per note for each region's loop.
 const THEMES := {
+	# across the sea, and beneath it
+	"astra_hall": [57, [0, 2, 4, 7, 11], 0.50, 737],
+	"glass_caves": [48, [0, 1, 5, 7, 8], 0.70, 361],
+	"crown_delving": [45, [0, 2, 3, 7, 10], 0.66, 859],
+	"regent_barrow": [43, [0, 1, 5, 7, 8], 0.76, 467],
+	"unlit_deep": [40, [0, 1, 5, 7, 8], 0.82, 914],
+	"kharzum_hall": [53, [0, 1, 4, 7, 8], 0.50, 807],
+	"mire_caves": [46, [0, 1, 5, 7, 8], 0.68, 961],
+	"ember_delving": [44, [0, 1, 4, 7, 8], 0.62, 857],
+	"drowned_vaults": [42, [0, 2, 3, 7, 10], 0.78, 767],
+	"dry_catacombs": [41, [0, 1, 4, 7, 8], 0.74, 642],
+	"ast_skyfields": [64, [0, 2, 4, 7, 9], 0.44, 129],
+	"ast_clearwater": [62, [0, 2, 4, 7, 11], 0.40, 960],
+	"ast_silverwood": [59, [0, 2, 3, 7, 10], 0.56, 576],
+	"ast_thornhills": [55, [0, 2, 4, 7, 9], 0.46, 894],
+	"ast_caer": [60, [0, 2, 4, 7, 11], 0.52, 355],
+	"ast_barrows": [52, [0, 2, 3, 7, 10], 0.62, 764],
+	"ast_crown": [57, [0, 2, 4, 7, 11], 0.72, 153],
+	"ast_mere": [62, [0, 2, 4, 7, 11], 0.66, 260],
+	"ast_hollow": [47, [0, 1, 5, 7, 8], 0.70, 215],
+	"thl_reedmarsh": [52, [0, 2, 3, 7, 10], 0.56, 480],
+	"thl_undertow": [61, [0, 2, 4, 7, 9], 0.40, 580],
+	"thl_terraces": [63, [0, 2, 4, 7, 11], 0.46, 989],
+	"thl_redstone": [50, [0, 1, 4, 7, 8], 0.50, 352],
+	"thl_kharzum": [56, [0, 1, 4, 7, 8], 0.44, 489],
+	"thl_oasis": [59, [0, 2, 4, 7, 9], 0.58, 656],
+	"thl_ashen": [45, [0, 1, 5, 7, 8], 0.60, 204],
+	"thl_drowned": [49, [0, 2, 3, 7, 10], 0.72, 687],
+	"thl_throne": [46, [0, 1, 4, 7, 8], 0.60, 355],
 	"world": [60, [0, 2, 4, 7, 9], 0.56, 101],     # the road between places
 	"greenriver": [62, [0, 2, 4, 7, 9], 0.42, 3],   # village: lute-like, major pentatonic
 	"sanctuary": [57, [0, 2, 4, 7, 11], 0.66, 17],  # temple: slow and open

@@ -2378,11 +2378,50 @@ static func wall(b: Builder, at: Vector3, stone: Color, tile: Vector2i) -> void:
 		b.box(at + Vector3(0, 1.57, 0), Vector3(0.68, 0.07, 0.68), stone.lightened(0.14))
 	b.tex = was
 
+## A crag over seven tiles by six: three peaks with snow on the tall ones.
+static func _mountain(b: Builder, at: Vector3) -> void:
+	var c := at + Vector3(0.5, -0.4, 1.0)
+	var n := absi(hash(Vector2i(int(at.x), int(at.z))))
+	var rock := Color("#7d766e").darkened((n % 5) * 0.035)
+	b.tex = "rock"
+	var peaks := [[Vector3(0, 0, 0), 3.4, 5.6 + (n % 7) * 0.45], [Vector3(-1.9, 0, 0.7), 2.0, 3.2 + (n % 3) * 0.5], [Vector3(1.8, 0, -0.5), 2.2, 3.7 + (n % 4) * 0.4]]
+	for i in peaks.size():
+		var base: Vector3 = c + peaks[i][0]
+		var wide: float = peaks[i][1]
+		var tall: float = peaks[i][2]
+		var turn := (n >> (i * 3)) % 10 * 0.3
+		var shoulder := tall * 0.45
+		b.frustum(base, wide, wide * 0.62, shoulder, 7, rock.darkened(0.08), turn)
+		b.frustum(base + Vector3(0.12, shoulder, -0.08), wide * 0.62, wide * 0.26, tall * 0.33, 6, rock, turn + 0.5)
+		var crown := rock.lightened(0.14)
+		if tall > 4.4:
+			crown = Color("#eef2fa")
+		b.frustum(base + Vector3(0.18, shoulder + tall * 0.33, -0.12), wide * 0.26, 0.0, tall * 0.24, 6, crown, turn + 1.0)
+
+## A rounded rise over five tiles by four, turfed, with a stone or two.
+static func _hill(b: Builder, at: Vector3) -> void:
+	var c := at + Vector3(0.5, -0.3, 1.0)
+	var n := absi(hash(Vector2i(int(at.x), int(at.z))))
+	var turf := Color(["#6f9a4a", "#8a9050", "#9a8a5a", "#758a58"][n % 4])
+	b.tex = "grass"
+	var tall := 1.3 + (n % 5) * 0.2
+	b.frustum(c, 2.6, 2.0, tall * 0.55, 10, turf.darkened(0.08))
+	b.frustum(c + Vector3(0, tall * 0.55, 0), 2.0, 1.1, tall * 0.3, 10, turf)
+	b.frustum(c + Vector3(0, tall * 0.85, 0), 1.1, 0.25, tall * 0.15, 10, turf.lightened(0.08))
+	b.tex = "rock"
+	for i in 3:
+		var a := (n >> i) % 7 + i * 2.1
+		b.blob(c + Vector3(cos(a) * 1.8, tall * 0.5, sin(a) * 1.5), Vector3(0.28, 0.22, 0.26), Color("#8a847a"), 6, 0.3)
+
 static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = null) -> void:
 	var stone := Color("#a8a69c")
 	var timber := Color("#5a3e28")
 	var was := b.tex
 	match kind:
+		"mountain":
+			_mountain(b, at)
+		"hill":
+			_hill(b, at)
 		"house":
 			_house(b, at, roof)
 		"tower":

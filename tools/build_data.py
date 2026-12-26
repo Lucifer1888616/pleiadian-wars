@@ -18,6 +18,7 @@ from lands import open_lands
 from deeds import do_deeds
 from training import train
 from trimming import set_trimming
+from continents import raise_continents
 from talk import TALK
 FAITHS = {}
 
@@ -1659,6 +1660,7 @@ train(globals())
 set_trimming(globals())
 compose(M, O)
 settle_isles(globals())
+raise_continents(globals())
 
 for who, said in TALK.items():
     assert who in N, who

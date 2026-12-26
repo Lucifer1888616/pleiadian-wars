@@ -65,13 +65,13 @@ static func needs(q: Dictionary) -> Array:
 static func step(you: Dictionary, id: String, map: String, from: Vector2i) -> Dictionary:
 	return by_sea(you, _step(you, id, map, from), map, from)
 
-## The island a spot on the continent map is on, or "" for the mainland.
+## The land across the water a spot is on, or "" for the mainland.
 static func island_at(at: Vector2i) -> String:
 	var areas: Dictionary = DB.table("maps").world.areas
 	for id in areas:
 		var a: Dictionary = areas[id]
 		if a.get("island", false) and Rect2i(int(a.at[0]), int(a.at[1]), int(a.size[0]), int(a.size[1])).has_point(at):
-			return id
+			return a.get("isle", id)  # a continent is many regions
 	return ""
 
 ## Turns a target across the water into the next thing to do about it: get a

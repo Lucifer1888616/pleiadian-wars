@@ -2,6 +2,13 @@
 
 ## 0.36.2: Clearer guidance and new sprites
 
+- Two continents across the eastern sea, Asterra and Thalmar, each of nine
+  regions with a capital, mountains and hills that rise underfoot, caves,
+  dungeons, eight bosses in all, and places to train the gathering skills.
+- Two religions from the books, the Way of the Logos and the Way of the Open
+  Current, with shrines, rites, cloaks and sixteen new quests.
+- Ctrl and click runs you there once, and fighters stand ready between blows.
+  Protocol 40.
 - New skill, armour trimming: all six pieces of all eleven metals can be edged
   in that metal's own colour, richer as the metal is finer. Apprentice,
   journeyman and master benches in six places, Oriel the trimmer to teach it,

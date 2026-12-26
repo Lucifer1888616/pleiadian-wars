@@ -6,11 +6,11 @@ with Godot 4.7 (Compatibility renderer). Single-player or on your own server.
 
 ## What is in it
 
-- An island continent, four smaller isles reached by your own boat, and 17
-  places through doors: caves, dungeons, castle halls and stranger things.
+- An island continent, four smaller isles and two further continents reached by
+  your own boat, with 27 indoor and underground places.
 - A main story in eight acts, a second campaign as Moshe Reed, side quests,
   faction tales and contracts.
-- 32 skills, armour trimming among them, three combat styles, devotion powers, and four schools of Min-Hapi
+- 32 skills, armour trimming among them, three combat styles, devotion powers, and four schools of Min-Hapi, two further religions
   to follow or not.
 - Single player offline, or your own server with trading, chat, friends and
   opt-in player combat.
@@ -47,6 +47,7 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Enter / Escape | Chat / close a window |
 | `/w Name, message`, `/r` | Private message and reply (online) |
 | Right-click a player | Trade, or follow them |
+| Ctrl and click | Run there, this once |
 | `/friend Name` | Add to your friends list, shown under Settings |
 
 Choose a species, then talk to **Elder Maren** just north-west of where you

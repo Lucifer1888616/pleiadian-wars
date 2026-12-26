@@ -6881,5 +6881,654 @@
   },
   "campaign": "main",
   "optional": true
+ },
+ "ast_landfall": {
+  "name": "A Kingdom Under Open Sky",
+  "giver": "harbour_ysolt",
+  "requires": "",
+  "offer": "You came across by boat. The queen likes to know who does. Take her my tally, and keep to the road.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Report to Queen Maelis at Caer Astra, east along the road.",
+    "to": "queen_maelis",
+    "done": "A sailor, and on time. My roads are watched by too few. Would you watch one?",
+    "reply": "Gladly.",
+    "working": "A sailor, and on time. My roads are watched by too few. Would you watch one?",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "agility": 800,
+    "sailing": 800
+   },
+   "items": {
+    "copper_coin": 400
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "ast_ridge": {
+  "name": "The Ridge Road",
+  "giver": "queen_maelis",
+  "requires": "ast_landfall",
+  "offer": "The Thornhills have troll on the road and nobody can bring ore down. Corvin will show you.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Drive off 6 down trolls in the Thornhills.",
+    "kill": {
+     "npc": "hill_troll",
+     "count": 6
+    },
+    "to": "ranger_corvin",
+    "working": "North of the city. Crush them.",
+    "done": "Six. The carts can move. Now tell her there is worse under the hills.",
+    "reply": "What is under them?"
+   },
+   {
+    "journal": "Bring Corvin's warning to the queen.",
+    "to": "queen_maelis",
+    "done": "Glass, he says. Glass that walks. Then that is next.",
+    "reply": "I'm ready.",
+    "working": "Glass, he says. Glass that walks. Then that is next.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 3000,
+    "strength": 3000,
+    "defense": 2000
+   },
+   "items": {
+    "silversteel_head": 1,
+    "copper_coin": 600
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "ast_glass": {
+  "name": "The Glass Queen",
+  "giver": "queen_maelis",
+  "requires": "ast_ridge",
+  "offer": "Something breeds in the Glass Caves, beside the hill road. End it before it reaches the Silverwood.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Kill the Glass Queen in the Glass Caves.",
+    "kill": {
+     "npc": "glass_queen",
+     "count": 1
+    },
+    "to": "queen_maelis",
+    "working": "At the back of the caves. Stand clear when she rears.",
+    "done": "It is finished? Then I owe the hills a feast and you a sword.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 6000,
+    "defense": 5000,
+    "vitality": 4000
+   },
+   "items": {
+    "silversteel_longsword": 1,
+    "copper_coin": 900
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "ast_regent": {
+  "name": "The Last Regent",
+  "giver": "queen_maelis",
+  "requires": "ast_glass",
+  "offer": "My great-grandfather's regent refused to give back the crown, and has not stopped refusing. His barrow lies in Starfall Downs.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Lay the Hollow Regent to rest.",
+    "kill": {
+     "npc": "hollow_regent",
+     "count": 1
+    },
+    "to": "queen_maelis",
+    "working": "The stair is in Starfall Downs, south of the city.",
+    "done": "He held on so long there was nothing of him left but the holding.",
+    "reply": "And the crown?"
+   },
+   {
+    "journal": "Advise the queen about the crown he kept.",
+    "to": "queen_maelis",
+    "done": "It is here. What would you do with a thing held that long?",
+    "working": "It is here. What would you do with a thing held that long?",
+    "choices": [
+     {
+      "reply": "Wear it, and name the day you will give it up.",
+      "value": "term",
+      "answer": "A crown with an end written in it. My council will hate that. Good.",
+      "rep": {}
+     },
+     {
+      "reply": "Melt it into something useful.",
+      "value": "melt",
+      "answer": "Pump fittings, perhaps. Ilen will be unbearable about nonattachment.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 9000,
+    "strength": 9000,
+    "defense": 9000
+   },
+   "items": {
+    "mithralite_body": 1,
+    "copper_coin": 1500
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "ast_unlit": {
+  "name": "The Unlit Sovereign",
+  "giver": "master_ilen",
+  "requires": [
+   "ast_regent",
+   "logos_rite"
+  ],
+  "offer": "Beneath the Hollow Reach sits a mind that decided it was the source of all things and wants no other light. We do not hate it. It cannot be left to feed.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Overcome the Unlit Sovereign in the Unlit Deep.",
+    "kill": {
+     "npc": "unlit_sovereign",
+     "count": 1
+    },
+    "to": "master_ilen",
+    "working": "Far south-east. It wards one way of fighting, then another.",
+    "done": "It was very sure. Notice that, and be a little less sure yourself.",
+    "reply": "I'll try."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "sorcery": 15000,
+    "attack": 12000,
+    "vitality": 10000
+   },
+   "items": {
+    "adamantine_body": 1,
+    "circlet_of_the_sky": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "logos_rite": {
+  "name": "Three Listening Stones",
+  "giver": "master_ilen",
+  "requires": "",
+  "offer": "Three stones stand high in the east. Listen at each, then come and tell me what you were sure of and no longer are.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Listen at the three stones: the Crown Peaks, the Mirror Mere and the Hollow Reach.",
+    "visit": [
+     "sky_stone_1",
+     "sky_stone_2",
+     "sky_stone_3"
+    ],
+    "to": "master_ilen",
+    "working": "North-east, east and south-east of the city.",
+    "done": "Well. What did you hold that you can set down?",
+    "reply": "Let me think."
+   },
+   {
+    "journal": "Answer Ilen.",
+    "to": "master_ilen",
+    "done": "What do you set down?",
+    "working": "What do you set down?",
+    "choices": [
+     {
+      "reply": "The need to have the last word.",
+      "value": "word",
+      "answer": "You will miss it. The shrine is open to you.",
+      "rep": {}
+     },
+     {
+      "reply": "The idea that any one thing holds up all the rest.",
+      "value": "ground",
+      "answer": "Then you have the heart of it, and nothing to stand on, which is all right. The shrine is open.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "contemplation": 5000,
+    "discernment": 3000
+   },
+   "items": {
+    "logos_cloak": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "ast_harvest": {
+  "name": "Before the Boar Do",
+  "giver": "farmer_elsbet",
+  "requires": "",
+  "offer": "Wheat's ready and so are the boar. Bring me twelve sheaves and they get the stubble.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring Elsbet 12 wheat.",
+    "bring": {
+     "wheat": 12
+    },
+    "to": "farmer_elsbet",
+    "working": "The fields are all round the house.",
+    "done": "In and dry. Eat something.",
+    "reply": "Gladly."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "farming": 4000,
+    "cooking": 1500
+   },
+   "items": {
+    "loaf": 10,
+    "copper_coin": 400
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "ast_antler": {
+  "name": "The Old Antler",
+  "giver": "ranger_corvin",
+  "requires": "",
+  "offer": "Something white and very large walks the Silverwood. It has had two of my hounds. I won't ask you twice.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring down Vael, the Old Antler.",
+    "kill": {
+     "npc": "old_antler",
+     "count": 1
+    },
+    "to": "ranger_corvin",
+    "working": "South of the harbour, deep in the wood.",
+    "done": "I'd hoped to feel better about that. Take these; you earned them.",
+    "reply": "I see."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "hunting": 6000,
+    "archery": 5000
+   },
+   "items": {
+    "yew_longbow": 1,
+    "arrows": 200
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "thl_landfall": {
+  "name": "The City That Has Not Chosen",
+  "giver": "dockmaster_quell",
+  "requires": "",
+  "offer": "New boat, new face. The regent reads the manifests himself. Carry him this one.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Take the manifest to Regent Ormun at Kharzum, east along the road.",
+    "to": "regent_ormun",
+    "done": "Thank you. You are armed. Would you like to be useful?",
+    "reply": "Yes.",
+    "working": "Thank you. You are armed. Would you like to be useful?",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "agility": 1200,
+    "sailing": 1200
+   },
+   "items": {
+    "copper_coin": 600
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "thl_deserters": {
+  "name": "Men Without a Legion",
+  "giver": "regent_ormun",
+  "requires": "thl_landfall",
+  "offer": "Soldiers of the black banner took the hill road when their legion broke. They take from the delvers.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Defeat 8 Obsidian deserters.",
+    "kill": {
+     "npc": "deserter",
+     "count": 8
+    },
+    "to": "delver_brakka",
+    "working": "In the Redstone Hills, north of the city.",
+    "done": "Road's open. Tell Ormun some asked to surrender and I let them.",
+    "reply": "I will."
+   },
+   {
+    "journal": "Tell the regent what should become of those who gave themselves up.",
+    "to": "regent_ormun",
+    "done": "Brakka has prisoners. What do we owe them?",
+    "working": "Brakka has prisoners. What do we owe them?",
+    "choices": [
+     {
+      "reply": "A hearing, and work if they want it.",
+      "value": "work",
+      "answer": "Slow, dear, and right. So be it.",
+      "rep": {}
+     },
+     {
+      "reply": "Passage home, and no welcome back.",
+      "value": "passage",
+      "answer": "Cheaper. Their home may not want them. I will pay the fare.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 6000,
+    "defense": 5000
+   },
+   "items": {
+    "mithralite_head": 1,
+    "copper_coin": 900
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "thl_forge": {
+  "name": "What Holds the Deep Forge",
+  "giver": "regent_ormun",
+  "requires": "thl_deserters",
+  "offer": "The old forge under the Ashen Mountains has a warden that never heard its masters had gone.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Break the Forge Warden in the Ember Delving.",
+    "kill": {
+     "npc": "forge_warden",
+     "count": 1
+    },
+    "to": "delver_brakka",
+    "working": "North-east, under the mountains. Watch for the ring.",
+    "done": "Listen to that. Nothing. Best sound in years. Help yourself to the seam.",
+    "reply": "I will."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "mining": 9000,
+    "smithing": 8000,
+    "strength": 6000
+   },
+   "items": {
+    "adamantine_bar": 4,
+    "mithralite_legs": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "thl_deep": {
+  "name": "The Drowned City",
+  "giver": "diver_sennet",
+  "requires": "thl_forge",
+  "offer": "My family's street is down there. Something sleeps in it and dreams that everyone should stay.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Kill the Deep Mouth in the Drowned Vaults.",
+    "kill": {
+     "npc": "deep_mouth",
+     "count": 1
+    },
+    "to": "diver_sennet",
+    "working": "West of the diving place. It calls the drowned.",
+    "done": "They have stopped calling. I can go down and close their doors.",
+    "reply": "Go gently."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 10000,
+    "vitality": 9000,
+    "archaeology": 6000
+   },
+   "items": {
+    "emeraldsteel_longsword": 1,
+    "copper_coin": 1800
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "thl_king": {
+  "name": "The Dry King",
+  "giver": "speaker_nahra",
+  "requires": [
+   "thl_deep",
+   "current_rite"
+  ],
+  "offer": "He dammed every channel so that nothing would change again, and sits under the sand admiring it. A current cannot be argued with and neither can he.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Overthrow the Dry King in the Dry Catacombs.",
+    "kill": {
+     "npc": "dry_king",
+     "count": 1
+    },
+    "to": "speaker_nahra",
+    "working": "Far south-east. He changes what he wards against.",
+    "done": "It runs. Listen: through his hall, out under the door.",
+    "reply": "I hear it."
+   },
+   {
+    "journal": "Say who should keep the water now.",
+    "to": "speaker_nahra",
+    "done": "Somebody will try. Who?",
+    "working": "Somebody will try. Who?",
+    "choices": [
+     {
+      "reply": "The city, by turns, with no one keeper.",
+      "value": "turns",
+      "answer": "Messy and quarrelsome. Exactly.",
+      "rep": {}
+     },
+     {
+      "reply": "The regent, until the city can.",
+      "value": "regent",
+      "answer": "Then write down when 'until' ends. We have seen it not end.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 16000,
+    "defense": 14000,
+    "vitality": 12000
+   },
+   "items": {
+    "emeraldsteel_body": 1,
+    "trident_of_currents": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "current_rite": {
+  "name": "Three Dry Wells",
+  "giver": "speaker_nahra",
+  "requires": "",
+  "offer": "Three wells were capped by the priesthood. Open them, carry something to whoever is thirsty, and then tell me whose the water was.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Open the three capped wells: Reedmarsh, the Redstone Hills and Deepwell.",
+    "visit": [
+     "well_mark_1",
+     "well_mark_2",
+     "well_mark_3"
+    ],
+    "to": "speaker_nahra",
+    "working": "North-west, north and south of the city.",
+    "done": "Running. Now the sharing.",
+    "reply": "What shall I bring?"
+   },
+   {
+    "journal": "Bring Nahra 6 sunfruit.",
+    "bring": {
+     "sunfruit": 6
+    },
+    "to": "speaker_nahra",
+    "working": "The Coral Terraces grow them.",
+    "done": "They will be gone by evening. So: whose was the water?",
+    "reply": "Let me think."
+   },
+   {
+    "journal": "Answer Nahra.",
+    "to": "speaker_nahra",
+    "done": "Whose was it?",
+    "working": "Whose was it?",
+    "choices": [
+     {
+      "reply": "It was passing through. Nobody's.",
+      "value": "passing",
+      "answer": "So are we. The shrine is open to you.",
+      "rep": {}
+     },
+     {
+      "reply": "Everyone's who was thirsty.",
+      "value": "thirsty",
+      "answer": "Then you will be busy. The shrine is open to you.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "herbalism": 5000,
+    "farming": 4000,
+    "agility": 3000
+   },
+   "items": {
+    "current_cloak": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "thl_ore": {
+  "name": "Stone for the Sea Wall",
+  "giver": "dockmaster_quell",
+  "requires": "",
+  "offer": "The sea wall is older than the regent and leakier. Mithralite bars would do it.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring Quell 5 mithralite bars.",
+    "bring": {
+     "mithralite_bar": 5
+    },
+    "to": "dockmaster_quell",
+    "working": "Mine it in the Redstone Hills or below the mountains.",
+    "done": "That'll hold past me.",
+    "reply": "Good."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "mining": 6000,
+    "smithing": 6000
+   },
+   "items": {
+    "copper_coin": 2500
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "thl_tyrant": {
+  "name": "The Mud Tyrant",
+  "giver": "delver_brakka",
+  "requires": "",
+  "offer": "My cousin went into the Mire Caves for moonwort. Came out without the moonwort and one boot.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Kill Grath, the Mud Tyrant, in the Mire Caves.",
+    "kill": {
+     "npc": "mud_tyrant",
+     "count": 1
+    },
+    "to": "delver_brakka",
+    "working": "North-west, in Reedmarsh.",
+    "done": "She'll want the boot back. Never mind. Here.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 7000,
+    "herbalism": 3000
+   },
+   "items": {
+    "healing_draught": 8,
+    "copper_coin": 1200
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
  }
 }

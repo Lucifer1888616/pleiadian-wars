@@ -183,6 +183,8 @@ func command(id: int, c: Dictionary) -> void:
 			_begin_interaction(p, _str(c, "kind"), _int(c, "id"), _str(c, "action"))
 		"run":
 			p.run = c.get("on") is bool and c.on
+		"dash":
+			p.dash = true
 		"stance":
 			if _str(c, "style") in PlayerState.STANCES:
 				p.stance = c.style
@@ -311,6 +313,7 @@ func _create(p: PlayerState, c: Dictionary) -> void:
 
 func _interrupt(p: PlayerState) -> void:
 	p.action = {}
+	p.dash = false
 	p.path.clear()
 	p.ui = {"type": ""}
 	p.trade_request = 0
@@ -429,7 +432,7 @@ func _tick_player(p: PlayerState) -> void:
 		p.energy = mini(p.energy + 1, 100)
 
 func _walk(p: PlayerState) -> void:
-	var count := 2 if p.run and p.energy > 0 else 1
+	var count := 2 if (p.run or p.dash) and p.energy > 0 else 1
 	var map: GameMap = maps[p.map_id]
 	if p.aboard:
 		count = boat_speed(p)
@@ -1218,7 +1221,7 @@ func _choose_faith(p: PlayerState, id: String) -> void:
 	if id == "":
 		if p.faith == here:
 			p.faith = ""
-			p.message("You set the way of %s down. No one will ask you why." % faiths[here].name)
+			p.message("You set %s down. No one will ask you why." % _way_of(faiths[here]))
 		return
 	if id != here or p.faith == here:
 		return
@@ -1228,7 +1231,11 @@ func _choose_faith(p: PlayerState, id: String) -> void:
 		return
 	var before := p.faith
 	p.faith = here
-	p.message("You take up the way of %s.%s" % [faiths[here].name, "" if before == "" else " You leave %s as a friend." % faiths[before].name])
+	p.message("You take up %s.%s" % [_way_of(faiths[here]), "" if before == "" else " You leave %s as a friend." % faiths[before].name])
+
+## "the way of the Presence", but not "the way of the Way of the Logos".
+static func _way_of(faith: Dictionary) -> String:
+	return faith.name if faith.name.begins_with("the Way") else "the way of " + faith.name
 
 ## What can be worked without going ashore.
 static func _from_boat(type: String) -> bool:

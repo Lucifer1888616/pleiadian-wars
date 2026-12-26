@@ -50,6 +50,7 @@ var xp := {}
 var hp := 10
 var devotion := 11
 var run := false
+var dash := false  # running just this once, however the run orb is set
 var energy := 100
 var active := ""  # devotion ward or aura
 var renewal := 0  # ticks of Green Rising left
