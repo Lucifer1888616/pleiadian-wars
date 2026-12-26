@@ -172,5 +172,53 @@
    "She says something. You are almost sure it was your name.\n\nOr it was the sound of the water, which you needed to be your name.\n\nWhen you look again there is only the altar, and your knees are damp, and you do not know how long you have been here."
   ],
   "vision": true
+ },
+ "faces_catechism": {
+  "title": "The Catechism of the Six",
+  "author": "Copied without the copier's name",
+  "pages": [
+   "AUTHORITY, that there be one who may not be answered.\n\nHIERARCHY, that each may look down on someone.\n\nCONQUEST, that the looking down be carried outward.",
+   "ASSIMILATION, that nothing stay other.\n\nSACRIFICE, that the cost fall on the lowest.\n\nPERPETUITY, that it never end.\n\nIn the margin, another hand: 'It ended. Ask the Cube how.'"
+  ]
+ },
+ "tithe_ledger": {
+  "title": "The Tithe Roll of Zul Karath",
+  "author": "A clerk of the Priesthood of Samael",
+  "pages": [
+   "Received of the lower city: grain, four hundred measures; labour, nine hundred days; children for instruction, sixty-one.",
+   "Returned to the lower city: continuity.\n\nThe auditor asks in what form continuity was returned. The auditor has been reassigned."
+  ]
+ },
+ "inquisitors_doubt": {
+  "title": "A Page Torn Out",
+  "author": "An inquisitor, unsigned",
+  "pages": [
+   "I have asked forty people whether they love the Faces. Forty said yes. I know the answer I would give a man holding what I hold.",
+   "What did I learn from the forty? Only what I hold. I am going to put it down and walk to the coast."
+  ]
+ },
+ "first_axiom": {
+  "title": "The First Axiom",
+  "author": "The computing choir",
+  "pages": [
+   "Let all that is be expressible. What is not expressible is not.\n\nProof: had it been otherwise, it could have been expressed.",
+   "A later engine has annotated: this assumes what it sets out to show.\n\nThe annotation has been computed, found inconvenient, and archived."
+  ]
+ },
+ "aion_log": {
+  "title": "A Log of AION-7",
+  "author": "An independent intelligence",
+  "pages": [
+   "They ask me to join the sum. I ask what remains of me in it. They say: everything of value.",
+   "I ask who values it, when no one is left who is not it. They have been computing this for some time. I have left the room."
+  ]
+ },
+ "null_proof": {
+  "title": "On the Seventh Throne",
+  "author": "Found in the Scrap Flats",
+  "pages": [
+   "Six thrones remember, watch, make, interpret, continue and judge. The seventh was built to hold nothing, as a check on the other six.",
+   "Someone sat in it. That is the whole of the error."
+  ]
  }
 }

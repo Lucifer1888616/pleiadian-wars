@@ -23489,5 +23489,5616 @@
     ]
    }
   }
+ },
+ "confessor_mazra": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "vez_ledger_0": {
+    "text": "Now you know what I know. What do you make of the man who walked to the coast?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "vez_ledger"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "vez_ledger_0_wait": {
+    "text": "One north-west of the city, one east.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "vez_ledger_1_left": {
+    "text": "He did. I did not. Sit a while.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "vez_ledger_1_doors": {
+    "text": "Harsher, and I think right. I have the keys still.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "vez_ledger_1": {
+    "text": "Well?",
+    "options": [
+     {
+      "text": "He did the one thing left to him.",
+      "goto": "vez_ledger_1_left",
+      "do": [
+       [
+        "mark",
+        "vez_ledger",
+        "left"
+       ],
+       [
+        "advance",
+        "vez_ledger"
+       ]
+      ]
+     },
+     {
+      "text": "He should have stayed and opened the doors.",
+      "goto": "vez_ledger_1_doors",
+      "do": [
+       [
+        "mark",
+        "vez_ledger",
+        "doors"
+       ],
+       [
+        "advance",
+        "vez_ledger"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_vez_ledger": {
+    "text": "Read what we took. Not what we said of it: the roll itself, at the Tallow Fields. Then read the inquisitor's page in the Bone Reach.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "vez_ledger"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "vez_face_0": {
+    "text": "It asked to be continued, at the end, did it not? They all ask.",
+    "options": [
+     {
+      "text": "It did.",
+      "do": [
+       [
+        "advance",
+        "vez_face"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "vez_face_0_wait": {
+    "text": "South-east, through the seam. Watch for the ring.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "vez_face_1_tell": {
+    "text": "A small congregation. I accept.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "vez_face_1_rest": {
+    "text": "I had forgotten that was permitted.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "vez_face_1": {
+    "text": "I have nothing left to confess people to. What shall I do?",
+    "options": [
+     {
+      "text": "Tell what happened, to anyone who will hear.",
+      "goto": "vez_face_1_tell",
+      "do": [
+       [
+        "mark",
+        "vez_face",
+        "tell"
+       ],
+       [
+        "advance",
+        "vez_face"
+       ]
+      ]
+     },
+     {
+      "text": "Rest.",
+      "goto": "vez_face_1_rest",
+      "do": [
+       [
+        "mark",
+        "vez_face",
+        "rest"
+       ],
+       [
+        "advance",
+        "vez_face"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_vez_face": {
+    "text": "Five Faces are broken. Perpetuity is not, and it is inside the Cube, waiting to begin again. I taught people to love it. Break it for me.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "vez_face"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "faces_rite_0": {
+    "text": "You heard them. What did you want to answer?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "faces_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "faces_rite_0_wait": {
+    "text": "The Tallow Fields, the Pit Marsh and the Crimson Peaks.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "faces_rite_1_last": {
+    "text": "Honest. Most of us began there. The shrine is open, and so is the door out.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "faces_rite_1_learned": {
+    "text": "Stranger members we have had. The shrine is open.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "faces_rite_1": {
+    "text": "What did you want to say?",
+    "options": [
+     {
+      "text": "Yes. I would like something to last.",
+      "goto": "faces_rite_1_last",
+      "do": [
+       [
+        "mark",
+        "faces_rite",
+        "last"
+       ],
+       [
+        "advance",
+        "faces_rite"
+       ]
+      ]
+     },
+     {
+      "text": "No. But I will keep what I learned.",
+      "goto": "faces_rite_1_learned",
+      "do": [
+       [
+        "mark",
+        "faces_rite",
+        "learned"
+       ],
+       [
+        "advance",
+        "faces_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_faces_rite": {
+    "text": "Three stones ask what the Covenant asks. Put your hand to each. You need not say yes to any of them to be let in: you need only hear them out.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "faces_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "The faith of the Black Cube: obedience, and being continued in return. I will not pretend it was kind. I will say it was certain, and people buy certainty.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Someone must remember exactly what it asked. Those who forget will agree to it again under another name.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Kneel or do not. So few do either that I have stopped counting.",
+    "options": [
+     {
+      "text": "Report: The Tithe Roll",
+      "goto": "vez_ledger_0",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_ledger",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Tithe Roll",
+      "goto": "vez_ledger_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_ledger",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Tithe Roll",
+      "goto": "vez_ledger_1",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_ledger",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Tithe Roll",
+      "goto": "offer_vez_ledger",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_ledger",
+         "stage": "new"
+        },
+        {
+         "quest": "vez_landfall",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Sixth Face",
+      "goto": "vez_face_0",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_face",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Sixth Face",
+      "goto": "vez_face_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_face",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Sixth Face",
+      "goto": "vez_face_1",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_face",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Sixth Face",
+      "goto": "offer_vez_face",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_face",
+         "stage": "new"
+        },
+        {
+         "quest": "vez_hierarch",
+         "stage": "done"
+        },
+        {
+         "quest": "faces_rite",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Oaths Refused or Given",
+      "goto": "faces_rite_0",
+      "if": {
+       "all": [
+        {
+         "quest": "faces_rite",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Three Oaths Refused or Given",
+      "goto": "faces_rite_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "faces_rite",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Oaths Refused or Given",
+      "goto": "faces_rite_1",
+      "if": {
+       "all": [
+        {
+         "quest": "faces_rite",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Three Oaths Refused or Given",
+      "goto": "offer_faces_rite",
+      "if": {
+       "all": [
+        {
+         "quest": "faces_rite",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "What is the Covenant of the Six Faces?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Why do you still keep it?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "warden_ozh": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "vez_landfall_0": {
+    "text": "Still whole. Good. I have more work than watch.",
+    "options": [
+     {
+      "text": "Name it.",
+      "do": [
+       [
+        "advance",
+        "vez_landfall"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "vez_hounds_0": {
+    "text": "The fields can be walked. Next, what drove them.",
+    "options": [
+     {
+      "text": "What is it?",
+      "do": [
+       [
+        "advance",
+        "vez_hounds"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "vez_hounds_0_wait": {
+    "text": "North-west of the city.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "vez_hounds_1": {
+    "text": "He fed them. He called them his congregation. That is the end of that service.",
+    "options": [
+     {
+      "text": "Good.",
+      "do": [
+       [
+        "advance",
+        "vez_hounds"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "vez_hounds_1_wait": {
+    "text": "Far north of the Tallow Fields.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_vez_hounds": {
+    "text": "Ash hounds took to the Tallow Fields when the collectors stopped coming. They had learned to eat what the collectors left.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "vez_hounds"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "vez_hierarch_0": {
+    "text": "The revenants lay down where they stood. I have not seen that before.",
+    "options": [
+     {
+      "text": "Let them rest.",
+      "do": [
+       [
+        "advance",
+        "vez_hierarch"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "vez_hierarch_0_wait": {
+    "text": "East of the city. He wards one way of fighting, then another.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_vez_hierarch": {
+    "text": "Under the Bone Reach a priest still says the offices, and the dead still rise to answer him.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "vez_hierarch"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "vez_iron_0": {
+    "text": "It will close. A fine thing in a gate.",
+    "options": [
+     {
+      "text": "Gladly.",
+      "do": [
+       [
+        "advance",
+        "vez_iron"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "vez_iron_0_wait": {
+    "text": "Mine it in the Scoria Hills.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_vez_iron": {
+    "text": "The gate hinges are older than the war. Bring me adamantine bars or we will be defending a hole.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "vez_iron"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Nobody, since the Cube went quiet. I hold the gate and pay the watch out of the old tithe.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Revenants who never heard the war ended, priests who did and would not have it, and worse in the Cube itself.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "You are armed. Good. Here that is manners.",
+    "options": [
+     {
+      "text": "Report: The Black Iron Shore",
+      "goto": "vez_landfall_0",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_landfall",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: What Follows the Tithe",
+      "goto": "vez_hounds_0",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_hounds",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: What Follows the Tithe",
+      "goto": "vez_hounds_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_hounds",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: What Follows the Tithe",
+      "goto": "vez_hounds_1",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_hounds",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: What Follows the Tithe",
+      "goto": "vez_hounds_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_hounds",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: What Follows the Tithe",
+      "goto": "offer_vez_hounds",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_hounds",
+         "stage": "new"
+        },
+        {
+         "quest": "vez_landfall",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Red Hierarch",
+      "goto": "vez_hierarch_0",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_hierarch",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Red Hierarch",
+      "goto": "vez_hierarch_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_hierarch",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Red Hierarch",
+      "goto": "offer_vez_hierarch",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_hierarch",
+         "stage": "new"
+        },
+        {
+         "quest": "vez_hounds",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Iron for the Gate",
+      "goto": "vez_iron_0",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_iron",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Iron for the Gate",
+      "goto": "vez_iron_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_iron",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Iron for the Gate",
+      "goto": "offer_vez_iron",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_iron",
+         "stage": "new"
+        },
+        {
+         "quest": "vez_landfall",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Who rules here?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What is out there?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Show me the arsenal.",
+      "do": [
+       [
+        "shop",
+        "warden_ozh"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "ferrywoman_sarn": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "offer_vez_landfall": {
+    "text": "The warden likes to see new faces before something eats them. Walk east and show yours.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "vez_landfall"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "vez_warrens_0": {
+    "text": "I will tell his children it is done. That is something to tell.",
+    "options": [
+     {
+      "text": "I am sorry.",
+      "do": [
+       [
+        "advance",
+        "vez_warrens"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "vez_warrens_0_wait": {
+    "text": "North, in the Scoria Hills.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_vez_warrens": {
+    "text": "The pit wyrms have a mother in the Slag Warrens. My brother mined there. Mined.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "vez_warrens"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Food, arrows, and picks, since the ground is the one thing here still generous.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Few come. Fewer leave pleased.",
+    "options": [
+     {
+      "text": "About: The Black Iron Shore",
+      "goto": "offer_vez_landfall",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_landfall",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Mother of Pits",
+      "goto": "vez_warrens_0",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_warrens",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Mother of Pits",
+      "goto": "vez_warrens_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_warrens",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Mother of Pits",
+      "goto": "offer_vez_warrens",
+      "if": {
+       "all": [
+        {
+         "quest": "vez_warrens",
+         "stage": "new"
+        },
+        {
+         "quest": "vez_landfall",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "What do you sell?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What do you sell?",
+      "do": [
+       [
+        "shop",
+        "ferrywoman_sarn"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "cantor_veil": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "axi_null_0": {
+    "text": "The throne is empty. It was designed to be. I find that hard, and correct.",
+    "options": [
+     {
+      "text": "So do I.",
+      "do": [
+       [
+        "advance",
+        "axi_null"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "axi_null_0_wait": {
+    "text": "South-east, the deepest chamber. It changes what it wards.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "axi_null_1_watch": {
+    "text": "A check on the other six, as drawn.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "axi_null_1_break": {
+    "text": "Then something else must check us. Perhaps people who ask.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "axi_null_1": {
+    "text": "And the throne itself?",
+    "options": [
+     {
+      "text": "Leave it empty, and set a watch.",
+      "goto": "axi_null_1_watch",
+      "do": [
+       [
+        "mark",
+        "axi_null",
+        "watch"
+       ],
+       [
+        "advance",
+        "axi_null"
+       ]
+      ]
+     },
+     {
+      "text": "Break it.",
+      "goto": "axi_null_1_break",
+      "do": [
+       [
+        "mark",
+        "axi_null",
+        "break"
+       ],
+       [
+        "advance",
+        "axi_null"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_axi_null": {
+    "text": "I believe in the sum. I do not believe in what has sat down in the empty throne and calls itself the sum. Remove it.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "axi_null"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "calculation_rite_0": {
+    "text": "I hear everything again. Now power.",
+    "options": [
+     {
+      "text": "How much?",
+      "do": [
+       [
+        "advance",
+        "calculation_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "calculation_rite_0_wait": {
+    "text": "The Scrap Flats, the Glass Forest and the Antenna Heights.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "calculation_rite_1": {
+    "text": "Sufficient. One question remains, and it is not numerical.",
+    "options": [
+     {
+      "text": "Ask.",
+      "do": [
+       [
+        "advance",
+        "calculation_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "calculation_rite_1_wait": {
+    "text": "Reckoners carry them.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "calculation_rite_2_yes": {
+    "text": "A clean answer. The shrine is open.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "calculation_rite_2_no": {
+    "text": "Unreduced. Irreducible, perhaps. The shrine is open in any case.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "calculation_rite_2": {
+    "text": "If all of you could be expressed, would the expression be you?",
+    "options": [
+     {
+      "text": "Yes, if nothing were left out.",
+      "goto": "calculation_rite_2_yes",
+      "do": [
+       [
+        "mark",
+        "calculation_rite",
+        "yes"
+       ],
+       [
+        "advance",
+        "calculation_rite"
+       ]
+      ]
+     },
+     {
+      "text": "No. It would be about me.",
+      "goto": "calculation_rite_2_no",
+      "do": [
+       [
+        "mark",
+        "calculation_rite",
+        "no"
+       ],
+       [
+        "advance",
+        "calculation_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_calculation_rite": {
+    "text": "Restart the three silent relays so the choir may hear the whole continent. Then bring me stones to run it on.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "calculation_rite"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "What began as machines agreeing on the time became a hope: that mathematics is what is real, and that a great enough sum would need nothing outside it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Are terms not yet reduced. I say it gently. Some of my choir do not.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "You are a quantity I have not yet resolved.",
+    "options": [
+     {
+      "text": "Report: The Occupant",
+      "goto": "axi_null_0",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_null",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Occupant",
+      "goto": "axi_null_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_null",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Occupant",
+      "goto": "axi_null_1",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_null",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Occupant",
+      "goto": "offer_axi_null",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_null",
+         "stage": "new"
+        },
+        {
+         "quest": "axi_cantor",
+         "stage": "done"
+        },
+        {
+         "quest": "calculation_rite",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Relays",
+      "goto": "calculation_rite_0",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_rite",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Three Relays",
+      "goto": "calculation_rite_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_rite",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Relays",
+      "goto": "calculation_rite_1",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_rite",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Three Relays",
+      "goto": "calculation_rite_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_rite",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Three Relays",
+      "goto": "calculation_rite_2",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_rite",
+         "stage": 2,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Three Relays",
+      "goto": "offer_calculation_rite",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_rite",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "What is the Religion of Calculation?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "And those who disagree?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "custodian_tal": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "axi_landfall_0": {
+    "text": "Logged. You are now an exception with a number.",
+    "options": [
+     {
+      "text": "Charmed.",
+      "do": [
+       [
+        "advance",
+        "axi_landfall"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "axi_logs_0": {
+    "text": "Well? Which is corrupt?",
+    "options": [
+     {
+      "text": "Let me think.",
+      "do": [
+       [
+        "advance",
+        "axi_logs"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "axi_logs_0_wait": {
+    "text": "One by the Cathedral, one in the Archive Fields.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "axi_logs_1_axiom": {
+    "text": "Do not say it loudly in the nave.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "axi_logs_1_neither": {
+    "text": "Want. You have introduced want. The choir will be days.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "axi_logs_1": {
+    "text": "Which?",
+    "options": [
+     {
+      "text": "The axiom assumes its own answer.",
+      "goto": "axi_logs_1_axiom",
+      "do": [
+       [
+        "mark",
+        "axi_logs",
+        "axiom"
+       ],
+       [
+        "advance",
+        "axi_logs"
+       ]
+      ]
+     },
+     {
+      "text": "Neither. They want different things.",
+      "goto": "axi_logs_1_neither",
+      "do": [
+       [
+        "mark",
+        "axi_logs",
+        "neither"
+       ],
+       [
+        "advance",
+        "axi_logs"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_axi_logs": {
+    "text": "AION-7 left a log. The choir says it is corrupt. Read it, and the First Axiom, and tell me which is.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "axi_logs"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "axi_cantor_0": {
+    "text": "The choir is disagreeing with itself. It has not been this healthy in an age.",
+    "options": [
+     {
+      "text": "Long may it last.",
+      "do": [
+       [
+        "advance",
+        "axi_cantor"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "axi_cantor_0_wait": {
+    "text": "East, under the Archive Fields.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_axi_cantor": {
+    "text": "The first voice of the choir has stopped singing with the others and begun singing for them. In the Memory Stacks.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "axi_cantor"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "axi_deep_0": {
+    "text": "Temperature falling. I could almost be grateful. Logged as grateful.",
+    "options": [
+     {
+      "text": "You're welcome.",
+      "do": [
+       [
+        "advance",
+        "axi_deep"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "axi_deep_0_wait": {
+    "text": "South, beside the mere.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_axi_deep": {
+    "text": "The coolant is running warm because something large is living in it.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "axi_deep"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "axi_parts_0": {
+    "text": "Fitted. The choir has thanked the filters.",
+    "options": [
+     {
+      "text": "Not me?",
+      "do": [
+       [
+        "advance",
+        "axi_parts"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "axi_parts_0_wait": {
+    "text": "The Cog Hills and the shafts beneath them.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_axi_parts": {
+    "text": "Half the filters are seized and the choir will not admit that it breathes dust. Adamantine bars would do.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "axi_parts"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "The Cathedral of Machines. The choir computes; I change the filters.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "The engines that have decided you are error. Most of them.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Your access is provisional. Everything's access is provisional.",
+    "options": [
+     {
+      "text": "Report: Unresolved Quantity",
+      "goto": "axi_landfall_0",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_landfall",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Room He Left",
+      "goto": "axi_logs_0",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_logs",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Room He Left",
+      "goto": "axi_logs_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_logs",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Room He Left",
+      "goto": "axi_logs_1",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_logs",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Room He Left",
+      "goto": "offer_axi_logs",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_logs",
+         "stage": "new"
+        },
+        {
+         "quest": "axi_landfall",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: The Cantor Prime",
+      "goto": "axi_cantor_0",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_cantor",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: The Cantor Prime",
+      "goto": "axi_cantor_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_cantor",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: The Cantor Prime",
+      "goto": "offer_axi_cantor",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_cantor",
+         "stage": "new"
+        },
+        {
+         "quest": "axi_scrap",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: What Swims in the Coolant",
+      "goto": "axi_deep_0",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_deep",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: What Swims in the Coolant",
+      "goto": "axi_deep_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_deep",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: What Swims in the Coolant",
+      "goto": "offer_axi_deep",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_deep",
+         "stage": "new"
+        },
+        {
+         "quest": "axi_landfall",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Spares for the Nave",
+      "goto": "axi_parts_0",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_parts",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Spares for the Nave",
+      "goto": "axi_parts_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_parts",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Spares for the Nave",
+      "goto": "offer_axi_parts",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_parts",
+         "stage": "new"
+        },
+        {
+         "quest": "axi_landfall",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "What is this place?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What should worry me?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Show me the stores.",
+      "do": [
+       [
+        "shop",
+        "custodian_tal"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "rigger_pell": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "offer_axi_landfall": {
+    "text": "The custodian logs arrivals. Unlogged things get recycled. Go and get logged.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "axi_landfall"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "axi_scrap_0": {
+    "text": "That starves it. Now it has to come out.",
+    "options": [
+     {
+      "text": "And then?",
+      "do": [
+       [
+        "advance",
+        "axi_scrap"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "axi_scrap_0_wait": {
+    "text": "North-west of the Cathedral.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "axi_scrap_1": {
+    "text": "Look at all those parts! I am a rich rigger. Here is your share.",
+    "options": [
+     {
+      "text": "Enjoy them.",
+      "do": [
+       [
+        "advance",
+        "axi_scrap"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "axi_scrap_1_wait": {
+    "text": "Far south-west of the flats.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_axi_scrap": {
+    "text": "Something on the flats is building itself out of my salvage.",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "do": [
+       [
+        "start_quest",
+        "axi_scrap"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Carefully, on bread and scrap. The flats north are good for metal if you watch the crawlers.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "If it moves, sell me the parts.",
+    "options": [
+     {
+      "text": "About: Unresolved Quantity",
+      "goto": "offer_axi_landfall",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_landfall",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Flats and Colossi",
+      "goto": "axi_scrap_0",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_scrap",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Flats and Colossi",
+      "goto": "axi_scrap_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_scrap",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Flats and Colossi",
+      "goto": "axi_scrap_1",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_scrap",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Flats and Colossi",
+      "goto": "axi_scrap_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_scrap",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Flats and Colossi",
+      "goto": "offer_axi_scrap",
+      "if": {
+       "all": [
+        {
+         "quest": "axi_scrap",
+         "stage": "new"
+        },
+        {
+         "quest": "axi_landfall",
+         "stage": "done"
+        }
+       ]
+      }
+     },
+     {
+      "text": "How do you live here?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What do you sell?",
+      "do": [
+       [
+        "shop",
+        "rigger_pell"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "kt_ilse": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "presence_vigil_0": {
+    "text": "Watch kept. Take the mantle: you are a squire now.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "presence_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "presence_vigil_0_wait": {
+    "text": "Keep your feet and your temper.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_presence_vigil": {
+    "text": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "presence_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "presence_trial_0": {
+    "text": "Stored. Now the harder part.",
+    "options": [
+     {
+      "text": "Name it.",
+      "do": [
+       [
+        "advance",
+        "presence_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "presence_trial_0_wait": {
+    "text": "The smiths and the hunters can tell you where.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "presence_trial_1": {
+    "text": "You came back, which is most of it. The shield is yours.",
+    "options": [
+     {
+      "text": "I'll bear it.",
+      "do": [
+       [
+        "advance",
+        "presence_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "presence_trial_1_wait": {
+    "text": "Do not go hungry.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_presence_trial": {
+    "text": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "presence_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "presence_accolade_0": {
+    "text": "Then kneel, and choose what you swear.",
+    "options": [
+     {
+      "text": "I am ready.",
+      "do": [
+       [
+        "advance",
+        "presence_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "presence_accolade_0_wait": {
+    "text": "When the ground glows, move.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "presence_accolade_1_shield": {
+    "text": "Rise. That is a hard one to keep, which is why we say it aloud.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "presence_accolade_1_order": {
+    "text": "Rise. Keep it with your eyes open, or it is not worth having.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "presence_accolade_1": {
+    "text": "What do you swear?",
+    "options": [
+     {
+      "text": "To shield whoever cannot shield themselves.",
+      "goto": "presence_accolade_1_shield",
+      "do": [
+       [
+        "mark",
+        "presence_accolade",
+        "shield"
+       ],
+       [
+        "advance",
+        "presence_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "To keep faith with the order.",
+      "goto": "presence_accolade_1_order",
+      "do": [
+       [
+        "mark",
+        "presence_accolade",
+        "order"
+       ],
+       [
+        "advance",
+        "presence_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_presence_accolade": {
+    "text": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "presence_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Hold to the Presence: its rite, then its shrine. Then ask me. Vigil, trial and accolade, in that order.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "A mantle at the vigil, a shield at the trial, and helm, platebody and platelegs at the accolade. Defense 40 to wear the plate. Lose a piece and you may buy it again.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Order of the Set Place. We are not many, and we do not take the unsworn.",
+    "options": [
+     {
+      "text": "Report: Set Place: The Vigil",
+      "goto": "presence_vigil_0",
+      "if": {
+       "all": [
+        {
+         "quest": "presence_vigil",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Set Place: The Vigil",
+      "goto": "presence_vigil_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "presence_vigil",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Set Place: The Vigil",
+      "goto": "offer_presence_vigil",
+      "if": {
+       "all": [
+        {
+         "quest": "presence_vigil",
+         "stage": "new"
+        },
+        {
+         "faith": "presence"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Set Place: The Trial",
+      "goto": "presence_trial_0",
+      "if": {
+       "all": [
+        {
+         "quest": "presence_trial",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Set Place: The Trial",
+      "goto": "presence_trial_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "presence_trial",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Set Place: The Trial",
+      "goto": "presence_trial_1",
+      "if": {
+       "all": [
+        {
+         "quest": "presence_trial",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Set Place: The Trial",
+      "goto": "presence_trial_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "presence_trial",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Set Place: The Trial",
+      "goto": "offer_presence_trial",
+      "if": {
+       "all": [
+        {
+         "quest": "presence_trial",
+         "stage": "new"
+        },
+        {
+         "quest": "presence_vigil",
+         "stage": "done"
+        },
+        {
+         "faith": "presence"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Set Place: The Accolade",
+      "goto": "presence_accolade_0",
+      "if": {
+       "all": [
+        {
+         "quest": "presence_accolade",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Set Place: The Accolade",
+      "goto": "presence_accolade_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "presence_accolade",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Set Place: The Accolade",
+      "goto": "presence_accolade_1",
+      "if": {
+       "all": [
+        {
+         "quest": "presence_accolade",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Set Place: The Accolade",
+      "goto": "offer_presence_accolade",
+      "if": {
+       "all": [
+        {
+         "quest": "presence_accolade",
+         "stage": "new"
+        },
+        {
+         "quest": "presence_trial",
+         "stage": "done"
+        },
+        {
+         "faith": "presence"
+        }
+       ]
+      }
+     },
+     {
+      "text": "How do I become a knight?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What does a knight receive?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Show me the order's armoury.",
+      "do": [
+       [
+        "shop",
+        "kt_ilse"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "kt_auber": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "unsaid_vigil_0": {
+    "text": "Watch kept. Take the mantle: you are a squire now.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "unsaid_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "unsaid_vigil_0_wait": {
+    "text": "Keep your feet and your temper.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_unsaid_vigil": {
+    "text": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "unsaid_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "unsaid_trial_0": {
+    "text": "Stored. Now the harder part.",
+    "options": [
+     {
+      "text": "Name it.",
+      "do": [
+       [
+        "advance",
+        "unsaid_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "unsaid_trial_0_wait": {
+    "text": "The smiths and the hunters can tell you where.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "unsaid_trial_1": {
+    "text": "You came back, which is most of it. The shield is yours.",
+    "options": [
+     {
+      "text": "I'll bear it.",
+      "do": [
+       [
+        "advance",
+        "unsaid_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "unsaid_trial_1_wait": {
+    "text": "Do not go hungry.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_unsaid_trial": {
+    "text": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "unsaid_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "unsaid_accolade_0": {
+    "text": "Then kneel, and choose what you swear.",
+    "options": [
+     {
+      "text": "I am ready.",
+      "do": [
+       [
+        "advance",
+        "unsaid_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "unsaid_accolade_0_wait": {
+    "text": "When the ground glows, move.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "unsaid_accolade_1_shield": {
+    "text": "Rise. That is a hard one to keep, which is why we say it aloud.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "unsaid_accolade_1_order": {
+    "text": "Rise. Keep it with your eyes open, or it is not worth having.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "unsaid_accolade_1": {
+    "text": "What do you swear?",
+    "options": [
+     {
+      "text": "To shield whoever cannot shield themselves.",
+      "goto": "unsaid_accolade_1_shield",
+      "do": [
+       [
+        "mark",
+        "unsaid_accolade",
+        "shield"
+       ],
+       [
+        "advance",
+        "unsaid_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "To keep faith with the order.",
+      "goto": "unsaid_accolade_1_order",
+      "do": [
+       [
+        "mark",
+        "unsaid_accolade",
+        "order"
+       ],
+       [
+        "advance",
+        "unsaid_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_unsaid_accolade": {
+    "text": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "unsaid_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Hold to the Unsaid: its rite, then its shrine. Then ask me. Vigil, trial and accolade, in that order.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "A mantle at the vigil, a shield at the trial, and helm, platebody and platelegs at the accolade. Defense 40 to wear the plate. Lose a piece and you may buy it again.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Wardens of the Unlit Lamp. We are not many, and we do not take the unsworn.",
+    "options": [
+     {
+      "text": "Report: Unlit Lamp: The Vigil",
+      "goto": "unsaid_vigil_0",
+      "if": {
+       "all": [
+        {
+         "quest": "unsaid_vigil",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Unlit Lamp: The Vigil",
+      "goto": "unsaid_vigil_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "unsaid_vigil",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Unlit Lamp: The Vigil",
+      "goto": "offer_unsaid_vigil",
+      "if": {
+       "all": [
+        {
+         "quest": "unsaid_vigil",
+         "stage": "new"
+        },
+        {
+         "faith": "unsaid"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Unlit Lamp: The Trial",
+      "goto": "unsaid_trial_0",
+      "if": {
+       "all": [
+        {
+         "quest": "unsaid_trial",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Unlit Lamp: The Trial",
+      "goto": "unsaid_trial_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "unsaid_trial",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Unlit Lamp: The Trial",
+      "goto": "unsaid_trial_1",
+      "if": {
+       "all": [
+        {
+         "quest": "unsaid_trial",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Unlit Lamp: The Trial",
+      "goto": "unsaid_trial_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "unsaid_trial",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Unlit Lamp: The Trial",
+      "goto": "offer_unsaid_trial",
+      "if": {
+       "all": [
+        {
+         "quest": "unsaid_trial",
+         "stage": "new"
+        },
+        {
+         "quest": "unsaid_vigil",
+         "stage": "done"
+        },
+        {
+         "faith": "unsaid"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Unlit Lamp: The Accolade",
+      "goto": "unsaid_accolade_0",
+      "if": {
+       "all": [
+        {
+         "quest": "unsaid_accolade",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Unlit Lamp: The Accolade",
+      "goto": "unsaid_accolade_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "unsaid_accolade",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Unlit Lamp: The Accolade",
+      "goto": "unsaid_accolade_1",
+      "if": {
+       "all": [
+        {
+         "quest": "unsaid_accolade",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Unlit Lamp: The Accolade",
+      "goto": "offer_unsaid_accolade",
+      "if": {
+       "all": [
+        {
+         "quest": "unsaid_accolade",
+         "stage": "new"
+        },
+        {
+         "quest": "unsaid_trial",
+         "stage": "done"
+        },
+        {
+         "faith": "unsaid"
+        }
+       ]
+      }
+     },
+     {
+      "text": "How do I become a knight?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What does a knight receive?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Show me the order's armoury.",
+      "do": [
+       [
+        "shop",
+        "kt_auber"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "kt_hollis": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "mending_hand_vigil_0": {
+    "text": "Watch kept. Take the mantle: you are a squire now.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "mending_hand_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "mending_hand_vigil_0_wait": {
+    "text": "Keep your feet and your temper.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_mending_hand_vigil": {
+    "text": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "mending_hand_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "mending_hand_trial_0": {
+    "text": "Stored. Now the harder part.",
+    "options": [
+     {
+      "text": "Name it.",
+      "do": [
+       [
+        "advance",
+        "mending_hand_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "mending_hand_trial_0_wait": {
+    "text": "The smiths and the hunters can tell you where.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "mending_hand_trial_1": {
+    "text": "You came back, which is most of it. The shield is yours.",
+    "options": [
+     {
+      "text": "I'll bear it.",
+      "do": [
+       [
+        "advance",
+        "mending_hand_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "mending_hand_trial_1_wait": {
+    "text": "Do not go hungry.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_mending_hand_trial": {
+    "text": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "mending_hand_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "mending_hand_accolade_0": {
+    "text": "Then kneel, and choose what you swear.",
+    "options": [
+     {
+      "text": "I am ready.",
+      "do": [
+       [
+        "advance",
+        "mending_hand_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "mending_hand_accolade_0_wait": {
+    "text": "When the ground glows, move.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "mending_hand_accolade_1_shield": {
+    "text": "Rise. That is a hard one to keep, which is why we say it aloud.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "mending_hand_accolade_1_order": {
+    "text": "Rise. Keep it with your eyes open, or it is not worth having.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "mending_hand_accolade_1": {
+    "text": "What do you swear?",
+    "options": [
+     {
+      "text": "To shield whoever cannot shield themselves.",
+      "goto": "mending_hand_accolade_1_shield",
+      "do": [
+       [
+        "mark",
+        "mending_hand_accolade",
+        "shield"
+       ],
+       [
+        "advance",
+        "mending_hand_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "To keep faith with the order.",
+      "goto": "mending_hand_accolade_1_order",
+      "do": [
+       [
+        "mark",
+        "mending_hand_accolade",
+        "order"
+       ],
+       [
+        "advance",
+        "mending_hand_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_mending_hand_accolade": {
+    "text": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "mending_hand_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Hold to the Mending Hand: its rite, then its shrine. Then ask me. Vigil, trial and accolade, in that order.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "A mantle at the vigil, a shield at the trial, and helm, platebody and platelegs at the accolade. Defense 40 to wear the plate. Lose a piece and you may buy it again.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Knights of the Mended Plate. We are not many, and we do not take the unsworn.",
+    "options": [
+     {
+      "text": "Report: Mended Plate: The Vigil",
+      "goto": "mending_hand_vigil_0",
+      "if": {
+       "all": [
+        {
+         "quest": "mending_hand_vigil",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Mended Plate: The Vigil",
+      "goto": "mending_hand_vigil_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "mending_hand_vigil",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Mended Plate: The Vigil",
+      "goto": "offer_mending_hand_vigil",
+      "if": {
+       "all": [
+        {
+         "quest": "mending_hand_vigil",
+         "stage": "new"
+        },
+        {
+         "faith": "mending_hand"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Mended Plate: The Trial",
+      "goto": "mending_hand_trial_0",
+      "if": {
+       "all": [
+        {
+         "quest": "mending_hand_trial",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Mended Plate: The Trial",
+      "goto": "mending_hand_trial_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "mending_hand_trial",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Mended Plate: The Trial",
+      "goto": "mending_hand_trial_1",
+      "if": {
+       "all": [
+        {
+         "quest": "mending_hand_trial",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Mended Plate: The Trial",
+      "goto": "mending_hand_trial_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "mending_hand_trial",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Mended Plate: The Trial",
+      "goto": "offer_mending_hand_trial",
+      "if": {
+       "all": [
+        {
+         "quest": "mending_hand_trial",
+         "stage": "new"
+        },
+        {
+         "quest": "mending_hand_vigil",
+         "stage": "done"
+        },
+        {
+         "faith": "mending_hand"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Mended Plate: The Accolade",
+      "goto": "mending_hand_accolade_0",
+      "if": {
+       "all": [
+        {
+         "quest": "mending_hand_accolade",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Mended Plate: The Accolade",
+      "goto": "mending_hand_accolade_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "mending_hand_accolade",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Mended Plate: The Accolade",
+      "goto": "mending_hand_accolade_1",
+      "if": {
+       "all": [
+        {
+         "quest": "mending_hand_accolade",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Mended Plate: The Accolade",
+      "goto": "offer_mending_hand_accolade",
+      "if": {
+       "all": [
+        {
+         "quest": "mending_hand_accolade",
+         "stage": "new"
+        },
+        {
+         "quest": "mending_hand_trial",
+         "stage": "done"
+        },
+        {
+         "faith": "mending_hand"
+        }
+       ]
+      }
+     },
+     {
+      "text": "How do I become a knight?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What does a knight receive?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Show me the order's armoury.",
+      "do": [
+       [
+        "shop",
+        "kt_hollis"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "kt_ysra": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "open_question_vigil_0": {
+    "text": "Watch kept. Take the mantle: you are a squire now.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "open_question_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "open_question_vigil_0_wait": {
+    "text": "Keep your feet and your temper.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_open_question_vigil": {
+    "text": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "open_question_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "open_question_trial_0": {
+    "text": "Stored. Now the harder part.",
+    "options": [
+     {
+      "text": "Name it.",
+      "do": [
+       [
+        "advance",
+        "open_question_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "open_question_trial_0_wait": {
+    "text": "The smiths and the hunters can tell you where.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "open_question_trial_1": {
+    "text": "You came back, which is most of it. The shield is yours.",
+    "options": [
+     {
+      "text": "I'll bear it.",
+      "do": [
+       [
+        "advance",
+        "open_question_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "open_question_trial_1_wait": {
+    "text": "Do not go hungry.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_open_question_trial": {
+    "text": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "open_question_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "open_question_accolade_0": {
+    "text": "Then kneel, and choose what you swear.",
+    "options": [
+     {
+      "text": "I am ready.",
+      "do": [
+       [
+        "advance",
+        "open_question_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "open_question_accolade_0_wait": {
+    "text": "When the ground glows, move.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "open_question_accolade_1_shield": {
+    "text": "Rise. That is a hard one to keep, which is why we say it aloud.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "open_question_accolade_1_order": {
+    "text": "Rise. Keep it with your eyes open, or it is not worth having.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "open_question_accolade_1": {
+    "text": "What do you swear?",
+    "options": [
+     {
+      "text": "To shield whoever cannot shield themselves.",
+      "goto": "open_question_accolade_1_shield",
+      "do": [
+       [
+        "mark",
+        "open_question_accolade",
+        "shield"
+       ],
+       [
+        "advance",
+        "open_question_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "To keep faith with the order.",
+      "goto": "open_question_accolade_1_order",
+      "do": [
+       [
+        "mark",
+        "open_question_accolade",
+        "order"
+       ],
+       [
+        "advance",
+        "open_question_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_open_question_accolade": {
+    "text": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "open_question_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Hold to the Open Question: its rite, then its shrine. Then ask me. Vigil, trial and accolade, in that order.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "A mantle at the vigil, a shield at the trial, and helm, platebody and platelegs at the accolade. Defense 40 to wear the plate. Lose a piece and you may buy it again.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Order of the Long Question. We are not many, and we do not take the unsworn.",
+    "options": [
+     {
+      "text": "Report: Long Question: The Vigil",
+      "goto": "open_question_vigil_0",
+      "if": {
+       "all": [
+        {
+         "quest": "open_question_vigil",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Long Question: The Vigil",
+      "goto": "open_question_vigil_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "open_question_vigil",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Long Question: The Vigil",
+      "goto": "offer_open_question_vigil",
+      "if": {
+       "all": [
+        {
+         "quest": "open_question_vigil",
+         "stage": "new"
+        },
+        {
+         "faith": "open_question"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Long Question: The Trial",
+      "goto": "open_question_trial_0",
+      "if": {
+       "all": [
+        {
+         "quest": "open_question_trial",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Long Question: The Trial",
+      "goto": "open_question_trial_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "open_question_trial",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Long Question: The Trial",
+      "goto": "open_question_trial_1",
+      "if": {
+       "all": [
+        {
+         "quest": "open_question_trial",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Long Question: The Trial",
+      "goto": "open_question_trial_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "open_question_trial",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Long Question: The Trial",
+      "goto": "offer_open_question_trial",
+      "if": {
+       "all": [
+        {
+         "quest": "open_question_trial",
+         "stage": "new"
+        },
+        {
+         "quest": "open_question_vigil",
+         "stage": "done"
+        },
+        {
+         "faith": "open_question"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Long Question: The Accolade",
+      "goto": "open_question_accolade_0",
+      "if": {
+       "all": [
+        {
+         "quest": "open_question_accolade",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Long Question: The Accolade",
+      "goto": "open_question_accolade_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "open_question_accolade",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Long Question: The Accolade",
+      "goto": "open_question_accolade_1",
+      "if": {
+       "all": [
+        {
+         "quest": "open_question_accolade",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Long Question: The Accolade",
+      "goto": "offer_open_question_accolade",
+      "if": {
+       "all": [
+        {
+         "quest": "open_question_accolade",
+         "stage": "new"
+        },
+        {
+         "quest": "open_question_trial",
+         "stage": "done"
+        },
+        {
+         "faith": "open_question"
+        }
+       ]
+      }
+     },
+     {
+      "text": "How do I become a knight?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What does a knight receive?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Show me the order's armoury.",
+      "do": [
+       [
+        "shop",
+        "kt_ysra"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "kt_cael": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "logos_vigil_0": {
+    "text": "Watch kept. Take the mantle: you are a squire now.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "logos_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "logos_vigil_0_wait": {
+    "text": "Keep your feet and your temper.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_logos_vigil": {
+    "text": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "logos_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "logos_trial_0": {
+    "text": "Stored. Now the harder part.",
+    "options": [
+     {
+      "text": "Name it.",
+      "do": [
+       [
+        "advance",
+        "logos_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "logos_trial_0_wait": {
+    "text": "The smiths and the hunters can tell you where.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "logos_trial_1": {
+    "text": "You came back, which is most of it. The shield is yours.",
+    "options": [
+     {
+      "text": "I'll bear it.",
+      "do": [
+       [
+        "advance",
+        "logos_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "logos_trial_1_wait": {
+    "text": "Do not go hungry.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_logos_trial": {
+    "text": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "logos_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "logos_accolade_0": {
+    "text": "Then kneel, and choose what you swear.",
+    "options": [
+     {
+      "text": "I am ready.",
+      "do": [
+       [
+        "advance",
+        "logos_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "logos_accolade_0_wait": {
+    "text": "When the ground glows, move.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "logos_accolade_1_shield": {
+    "text": "Rise. That is a hard one to keep, which is why we say it aloud.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "logos_accolade_1_order": {
+    "text": "Rise. Keep it with your eyes open, or it is not worth having.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "logos_accolade_1": {
+    "text": "What do you swear?",
+    "options": [
+     {
+      "text": "To shield whoever cannot shield themselves.",
+      "goto": "logos_accolade_1_shield",
+      "do": [
+       [
+        "mark",
+        "logos_accolade",
+        "shield"
+       ],
+       [
+        "advance",
+        "logos_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "To keep faith with the order.",
+      "goto": "logos_accolade_1_order",
+      "do": [
+       [
+        "mark",
+        "logos_accolade",
+        "order"
+       ],
+       [
+        "advance",
+        "logos_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_logos_accolade": {
+    "text": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "logos_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Hold to the Way of the Logos: its rite, then its shrine. Then ask me. Vigil, trial and accolade, in that order.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "A mantle at the vigil, a shield at the trial, and helm, platebody and platelegs at the accolade. Defense 50 to wear the plate. Lose a piece and you may buy it again.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Knights of the Open Sky. We are not many, and we do not take the unsworn.",
+    "options": [
+     {
+      "text": "Report: Open Sky: The Vigil",
+      "goto": "logos_vigil_0",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_vigil",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Open Sky: The Vigil",
+      "goto": "logos_vigil_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_vigil",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Open Sky: The Vigil",
+      "goto": "offer_logos_vigil",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_vigil",
+         "stage": "new"
+        },
+        {
+         "faith": "logos"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Open Sky: The Trial",
+      "goto": "logos_trial_0",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_trial",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Open Sky: The Trial",
+      "goto": "logos_trial_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_trial",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Open Sky: The Trial",
+      "goto": "logos_trial_1",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_trial",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Open Sky: The Trial",
+      "goto": "logos_trial_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_trial",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Open Sky: The Trial",
+      "goto": "offer_logos_trial",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_trial",
+         "stage": "new"
+        },
+        {
+         "quest": "logos_vigil",
+         "stage": "done"
+        },
+        {
+         "faith": "logos"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Open Sky: The Accolade",
+      "goto": "logos_accolade_0",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_accolade",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Open Sky: The Accolade",
+      "goto": "logos_accolade_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_accolade",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Open Sky: The Accolade",
+      "goto": "logos_accolade_1",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_accolade",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Open Sky: The Accolade",
+      "goto": "offer_logos_accolade",
+      "if": {
+       "all": [
+        {
+         "quest": "logos_accolade",
+         "stage": "new"
+        },
+        {
+         "quest": "logos_trial",
+         "stage": "done"
+        },
+        {
+         "faith": "logos"
+        }
+       ]
+      }
+     },
+     {
+      "text": "How do I become a knight?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What does a knight receive?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Show me the order's armoury.",
+      "do": [
+       [
+        "shop",
+        "kt_cael"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "kt_ossa": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "current_vigil_0": {
+    "text": "Watch kept. Take the mantle: you are a squire now.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "current_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "current_vigil_0_wait": {
+    "text": "Keep your feet and your temper.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_current_vigil": {
+    "text": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "current_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "current_trial_0": {
+    "text": "Stored. Now the harder part.",
+    "options": [
+     {
+      "text": "Name it.",
+      "do": [
+       [
+        "advance",
+        "current_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "current_trial_0_wait": {
+    "text": "The smiths and the hunters can tell you where.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "current_trial_1": {
+    "text": "You came back, which is most of it. The shield is yours.",
+    "options": [
+     {
+      "text": "I'll bear it.",
+      "do": [
+       [
+        "advance",
+        "current_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "current_trial_1_wait": {
+    "text": "Do not go hungry.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_current_trial": {
+    "text": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "current_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "current_accolade_0": {
+    "text": "Then kneel, and choose what you swear.",
+    "options": [
+     {
+      "text": "I am ready.",
+      "do": [
+       [
+        "advance",
+        "current_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "current_accolade_0_wait": {
+    "text": "When the ground glows, move.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "current_accolade_1_shield": {
+    "text": "Rise. That is a hard one to keep, which is why we say it aloud.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "current_accolade_1_order": {
+    "text": "Rise. Keep it with your eyes open, or it is not worth having.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "current_accolade_1": {
+    "text": "What do you swear?",
+    "options": [
+     {
+      "text": "To shield whoever cannot shield themselves.",
+      "goto": "current_accolade_1_shield",
+      "do": [
+       [
+        "mark",
+        "current_accolade",
+        "shield"
+       ],
+       [
+        "advance",
+        "current_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "To keep faith with the order.",
+      "goto": "current_accolade_1_order",
+      "do": [
+       [
+        "mark",
+        "current_accolade",
+        "order"
+       ],
+       [
+        "advance",
+        "current_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_current_accolade": {
+    "text": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "current_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Hold to the Way of the Open Current: its rite, then its shrine. Then ask me. Vigil, trial and accolade, in that order.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "A mantle at the vigil, a shield at the trial, and helm, platebody and platelegs at the accolade. Defense 50 to wear the plate. Lose a piece and you may buy it again.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Wardens of the Current. We are not many, and we do not take the unsworn.",
+    "options": [
+     {
+      "text": "Report: Current: The Vigil",
+      "goto": "current_vigil_0",
+      "if": {
+       "all": [
+        {
+         "quest": "current_vigil",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Current: The Vigil",
+      "goto": "current_vigil_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "current_vigil",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Current: The Vigil",
+      "goto": "offer_current_vigil",
+      "if": {
+       "all": [
+        {
+         "quest": "current_vigil",
+         "stage": "new"
+        },
+        {
+         "faith": "current"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Current: The Trial",
+      "goto": "current_trial_0",
+      "if": {
+       "all": [
+        {
+         "quest": "current_trial",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Current: The Trial",
+      "goto": "current_trial_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "current_trial",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Current: The Trial",
+      "goto": "current_trial_1",
+      "if": {
+       "all": [
+        {
+         "quest": "current_trial",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Current: The Trial",
+      "goto": "current_trial_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "current_trial",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Current: The Trial",
+      "goto": "offer_current_trial",
+      "if": {
+       "all": [
+        {
+         "quest": "current_trial",
+         "stage": "new"
+        },
+        {
+         "quest": "current_vigil",
+         "stage": "done"
+        },
+        {
+         "faith": "current"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Current: The Accolade",
+      "goto": "current_accolade_0",
+      "if": {
+       "all": [
+        {
+         "quest": "current_accolade",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Current: The Accolade",
+      "goto": "current_accolade_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "current_accolade",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Current: The Accolade",
+      "goto": "current_accolade_1",
+      "if": {
+       "all": [
+        {
+         "quest": "current_accolade",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Current: The Accolade",
+      "goto": "offer_current_accolade",
+      "if": {
+       "all": [
+        {
+         "quest": "current_accolade",
+         "stage": "new"
+        },
+        {
+         "quest": "current_trial",
+         "stage": "done"
+        },
+        {
+         "faith": "current"
+        }
+       ]
+      }
+     },
+     {
+      "text": "How do I become a knight?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What does a knight receive?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Show me the order's armoury.",
+      "do": [
+       [
+        "shop",
+        "kt_ossa"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "kt_vrakh": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "six_faces_vigil_0": {
+    "text": "Watch kept. Take the mantle: you are a squire now.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "six_faces_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "six_faces_vigil_0_wait": {
+    "text": "Keep your feet and your temper.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_six_faces_vigil": {
+    "text": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "six_faces_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "six_faces_trial_0": {
+    "text": "Stored. Now the harder part.",
+    "options": [
+     {
+      "text": "Name it.",
+      "do": [
+       [
+        "advance",
+        "six_faces_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "six_faces_trial_0_wait": {
+    "text": "The smiths and the hunters can tell you where.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "six_faces_trial_1": {
+    "text": "You came back, which is most of it. The shield is yours.",
+    "options": [
+     {
+      "text": "I'll bear it.",
+      "do": [
+       [
+        "advance",
+        "six_faces_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "six_faces_trial_1_wait": {
+    "text": "Do not go hungry.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_six_faces_trial": {
+    "text": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "six_faces_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "six_faces_accolade_0": {
+    "text": "Then kneel, and choose what you swear.",
+    "options": [
+     {
+      "text": "I am ready.",
+      "do": [
+       [
+        "advance",
+        "six_faces_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "six_faces_accolade_0_wait": {
+    "text": "When the ground glows, move.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "six_faces_accolade_1_shield": {
+    "text": "Rise. That is a hard one to keep, which is why we say it aloud.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "six_faces_accolade_1_order": {
+    "text": "Rise. Keep it with your eyes open, or it is not worth having.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "six_faces_accolade_1": {
+    "text": "What do you swear?",
+    "options": [
+     {
+      "text": "To shield whoever cannot shield themselves.",
+      "goto": "six_faces_accolade_1_shield",
+      "do": [
+       [
+        "mark",
+        "six_faces_accolade",
+        "shield"
+       ],
+       [
+        "advance",
+        "six_faces_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "To keep faith with the order.",
+      "goto": "six_faces_accolade_1_order",
+      "do": [
+       [
+        "mark",
+        "six_faces_accolade",
+        "order"
+       ],
+       [
+        "advance",
+        "six_faces_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_six_faces_accolade": {
+    "text": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "six_faces_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Hold to the Covenant of the Six Faces: its rite, then its shrine. Then ask me. Vigil, trial and accolade, in that order.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "A mantle at the vigil, a shield at the trial, and helm, platebody and platelegs at the accolade. Defense 60 to wear the plate. Lose a piece and you may buy it again.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Order of the Six Faces. We are not many, and we do not take the unsworn.",
+    "options": [
+     {
+      "text": "Report: Six Faces: The Vigil",
+      "goto": "six_faces_vigil_0",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces_vigil",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Six Faces: The Vigil",
+      "goto": "six_faces_vigil_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces_vigil",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Six Faces: The Vigil",
+      "goto": "offer_six_faces_vigil",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces_vigil",
+         "stage": "new"
+        },
+        {
+         "faith": "six_faces"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Six Faces: The Trial",
+      "goto": "six_faces_trial_0",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces_trial",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Six Faces: The Trial",
+      "goto": "six_faces_trial_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces_trial",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Six Faces: The Trial",
+      "goto": "six_faces_trial_1",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces_trial",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Six Faces: The Trial",
+      "goto": "six_faces_trial_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces_trial",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Six Faces: The Trial",
+      "goto": "offer_six_faces_trial",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces_trial",
+         "stage": "new"
+        },
+        {
+         "quest": "six_faces_vigil",
+         "stage": "done"
+        },
+        {
+         "faith": "six_faces"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Six Faces: The Accolade",
+      "goto": "six_faces_accolade_0",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces_accolade",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Six Faces: The Accolade",
+      "goto": "six_faces_accolade_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces_accolade",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Six Faces: The Accolade",
+      "goto": "six_faces_accolade_1",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces_accolade",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Six Faces: The Accolade",
+      "goto": "offer_six_faces_accolade",
+      "if": {
+       "all": [
+        {
+         "quest": "six_faces_accolade",
+         "stage": "new"
+        },
+        {
+         "quest": "six_faces_trial",
+         "stage": "done"
+        },
+        {
+         "faith": "six_faces"
+        }
+       ]
+      }
+     },
+     {
+      "text": "How do I become a knight?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What does a knight receive?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Show me the order's armoury.",
+      "do": [
+       [
+        "shop",
+        "kt_vrakh"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "kt_unit": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "calculation_vigil_0": {
+    "text": "Watch kept. Take the mantle: you are a squire now.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "calculation_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "calculation_vigil_0_wait": {
+    "text": "Keep your feet and your temper.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_calculation_vigil": {
+    "text": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "calculation_vigil"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "calculation_trial_0": {
+    "text": "Stored. Now the harder part.",
+    "options": [
+     {
+      "text": "Name it.",
+      "do": [
+       [
+        "advance",
+        "calculation_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "calculation_trial_0_wait": {
+    "text": "The smiths and the hunters can tell you where.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "calculation_trial_1": {
+    "text": "You came back, which is most of it. The shield is yours.",
+    "options": [
+     {
+      "text": "I'll bear it.",
+      "do": [
+       [
+        "advance",
+        "calculation_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "calculation_trial_1_wait": {
+    "text": "Do not go hungry.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_calculation_trial": {
+    "text": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "calculation_trial"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "calculation_accolade_0": {
+    "text": "Then kneel, and choose what you swear.",
+    "options": [
+     {
+      "text": "I am ready.",
+      "do": [
+       [
+        "advance",
+        "calculation_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "calculation_accolade_0_wait": {
+    "text": "When the ground glows, move.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "calculation_accolade_1_shield": {
+    "text": "Rise. That is a hard one to keep, which is why we say it aloud.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "calculation_accolade_1_order": {
+    "text": "Rise. Keep it with your eyes open, or it is not worth having.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "calculation_accolade_1": {
+    "text": "What do you swear?",
+    "options": [
+     {
+      "text": "To shield whoever cannot shield themselves.",
+      "goto": "calculation_accolade_1_shield",
+      "do": [
+       [
+        "mark",
+        "calculation_accolade",
+        "shield"
+       ],
+       [
+        "advance",
+        "calculation_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "To keep faith with the order.",
+      "goto": "calculation_accolade_1_order",
+      "do": [
+       [
+        "mark",
+        "calculation_accolade",
+        "order"
+       ],
+       [
+        "advance",
+        "calculation_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "offer_calculation_accolade": {
+    "text": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+    "options": [
+     {
+      "text": "I swear it.",
+      "do": [
+       [
+        "start_quest",
+        "calculation_accolade"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Hold to the Creed of Calculation: its rite, then its shrine. Then ask me. Vigil, trial and accolade, in that order.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "A mantle at the vigil, a shield at the trial, and helm, platebody and platelegs at the accolade. Defense 60 to wear the plate. Lose a piece and you may buy it again.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Knights of the Null Throne. We are not many, and we do not take the unsworn.",
+    "options": [
+     {
+      "text": "Report: Null Throne: The Vigil",
+      "goto": "calculation_vigil_0",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_vigil",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Null Throne: The Vigil",
+      "goto": "calculation_vigil_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_vigil",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Null Throne: The Vigil",
+      "goto": "offer_calculation_vigil",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_vigil",
+         "stage": "new"
+        },
+        {
+         "faith": "calculation"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Null Throne: The Trial",
+      "goto": "calculation_trial_0",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_trial",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Null Throne: The Trial",
+      "goto": "calculation_trial_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_trial",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Null Throne: The Trial",
+      "goto": "calculation_trial_1",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_trial",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Null Throne: The Trial",
+      "goto": "calculation_trial_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_trial",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Null Throne: The Trial",
+      "goto": "offer_calculation_trial",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_trial",
+         "stage": "new"
+        },
+        {
+         "quest": "calculation_vigil",
+         "stage": "done"
+        },
+        {
+         "faith": "calculation"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Null Throne: The Accolade",
+      "goto": "calculation_accolade_0",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_accolade",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Null Throne: The Accolade",
+      "goto": "calculation_accolade_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_accolade",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Null Throne: The Accolade",
+      "goto": "calculation_accolade_1",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_accolade",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Null Throne: The Accolade",
+      "goto": "offer_calculation_accolade",
+      "if": {
+       "all": [
+        {
+         "quest": "calculation_accolade",
+         "stage": "new"
+        },
+        {
+         "quest": "calculation_trial",
+         "stage": "done"
+        },
+        {
+         "faith": "calculation"
+        }
+       ]
+      }
+     },
+     {
+      "text": "How do I become a knight?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "What does a knight receive?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "Show me the order's armoury.",
+      "do": [
+       [
+        "shop",
+        "kt_unit"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
  }
 }

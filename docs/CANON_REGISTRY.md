@@ -124,6 +124,21 @@ Kharzum, Regent Ormun, Ilen, Nahra and the other residents; the creatures and
 bosses, including the Unlit Sovereign, the Deep Mouth and the Dry King; the
 sixteen quests; the rites and the gifts the two ways give.
 
+### The dark continents and the knighthoods
+
+From the books: the **Covenant of the Six Faces** and the Black Cube, the
+**Order of the Six Faces** with its black armour and crimson markings, the
+**Religion of Calculation**, the Cathedral of Machines, AION-7, the seven
+computational thrones including the Null Throne, and Aeternax as the principle
+of Perpetuity.
+
+New, awaiting the author's review: that remnants of either faith live in
+Amenthara; calling the second the Creed of Calculation; the continents Vezzhar
+and Axiom and everything on them; Mazra, Ozh, Sarn, Veil, Tal, Pell; the
+creatures and bosses, including Aeternax met as a creature; the Occupant of the
+Null Throne; the lore books and their quests; and every knighthood but the Order
+of the Six Faces, all their commanders, vows and armour.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

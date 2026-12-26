@@ -535,6 +535,13 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 						b.box(Vector3(0, 0.3 * y, 0.147 * thin), Vector3(0.04, 0.3 * y, 0.012), edge)
 					if int(body.grade) >= 3:
 						b.emblem(Vector3(0, 0.37 * y, 0.168 * thin), 0.07, edge)
+				if body.has("tabard"):
+					var cloth_of := Color(body.tabard)
+					# a panel from the breast to below the knee-plates, behind it another
+					for face in [1.0, -1.0]:
+						b.box(Vector3(0, 0.2 * y, face * 0.15 * thin), Vector3(0.17 * thin, 0.34 * y, 0.008), cloth_of)
+						b.box(Vector3(0, -0.14, face * 0.165 * thin), Vector3(0.15 * thin, 0.24, 0.008), cloth_of.darkened(0.08))
+					b.emblem(Vector3(0, 0.3 * y, 0.17 * thin), 0.06, Color(body.color))
 			elif not extra.get("robe", false) and look != "goblin":
 				# the tunic's skirt
 				b.loft([[Vector3(0, 0.03, 0), 0.145 * thin, 0.102 * thin], [Vector3(0, -0.08, 0), 0.172 * thin, 0.126 * thin],
@@ -606,6 +613,39 @@ static func _bone(b: Builder, from: Vector3, to: Vector3, color: Color) -> void:
 	b.blob(to, Vector3(0.03, 0.028, 0.03), color.darkened(0.06), 7, 0.08)
 
 ## The head, from the chin at y = `neck` to the crown about 0.29 above it.
+## Each knighthood's mark on its helm.
+static func _crest(b: Builder, at: Callable, kind: String, edge: Color, plate: Color) -> void:
+	match kind:
+		"plume":
+			for i in 5:
+				b.blob(at.call(0, 0.37 + i * 0.028 - i * i * 0.006, 0.03 - i * 0.06), Vector3(0.036, 0.055, 0.052), edge, 6, 0.25)
+		"halo":
+			for i in 14:
+				var a := TAU * i / 14.0
+				b.blob(at.call(cos(a) * 0.17, 0.43 + sin(a) * 0.04, sin(a) * 0.14 - 0.02), Vector3(0.026, 0.018, 0.026), edge, 5, 0.0)
+		"crest":
+			for i in 7:
+				var z := 0.1 - i * 0.04
+				b.box(at.call(0, 0.36 - absf(i - 3.0) * 0.012, z), Vector3(0.034, 0.085, 0.04), edge)
+		"fin":
+			for i in 5:
+				var z := 0.05 - i * 0.055
+				b.frustum(at.call(0, 0.32 - i * 0.02, z), 0.034, 0.0, 0.15 - i * 0.018, 4, edge)
+		"wings":
+			for x in [-1, 1]:
+				for i in 3:
+					b.rod(at.call(x * 0.15, 0.17 + i * 0.035, 0.0), at.call(x * (0.3 - i * 0.02), 0.3 + i * 0.07, -0.08), 0.028, 0.004, 4, edge)
+		"horns":
+			for x in [-1, 1]:
+				b.rod(at.call(x * 0.13, 0.23, 0.0), at.call(x * 0.27, 0.29, 0.02), 0.05, 0.032, 6, plate.lightened(0.25))
+				b.rod(at.call(x * 0.27, 0.29, 0.02), at.call(x * 0.3, 0.46, 0.07), 0.032, 0.002, 6, edge)
+		"gears":
+			b.rod(at.call(0, 0.33, -0.01), at.call(0, 0.44, -0.01), 0.018, 0.018, 5, plate.lightened(0.3))
+			for i in 8:
+				var a := TAU * i / 8.0
+				b.box(at.call(cos(a) * 0.085, 0.45 + sin(a) * 0.085, -0.01), Vector3(0.04, 0.04, 0.03), edge)
+			b.blob(at.call(0, 0.45, -0.01), Vector3(0.05, 0.05, 0.024), edge.darkened(0.4), 8, 0.0)
+
 static func _head(b: Builder, look: String, neck: float, skin: Color, hair: Color, eyes: Color, equip: Dictionary, extra: Dictionary, style: int = 0) -> void:
 	var helm := _worn(equip, "head")
 	var covered := not helm.is_empty() or extra.has("hood") or extra.has("bare")
@@ -690,6 +730,8 @@ static func _head(b: Builder, look: String, neck: float, skin: Color, hair: Colo
 					b.rod(at.call(0, 0.2, 0.175), at.call(0, 0.345, -0.01), 0.022, 0.018, 4, edge)
 				if int(helm.grade) >= 3:
 					b.emblem(at.call(0, 0.385, -0.015), 0.07, edge)
+			if helm.has("crest"):
+				_crest(b, at, helm.crest, Color(helm.edge), colour)
 			b.box(at.call(0, 0.08, 0.172), Vector3(0.026, 0.11, 0.022), colour.lightened(0.2))
 			for x in [-0.07, -0.042, 0.042, 0.07]:
 				for y in [0.035, 0.07]:
@@ -2399,11 +2441,11 @@ static func _mountain(b: Builder, at: Vector3) -> void:
 		b.frustum(base + Vector3(0.18, shoulder + tall * 0.33, -0.12), wide * 0.26, 0.0, tall * 0.24, 6, crown, turn + 1.0)
 
 ## A rounded rise over five tiles by four, turfed, with a stone or two.
-static func _hill(b: Builder, at: Vector3) -> void:
+static func _hill(b: Builder, at: Vector3, burnt: bool = false) -> void:
 	var c := at + Vector3(0.5, -0.3, 1.0)
 	var n := absi(hash(Vector2i(int(at.x), int(at.z))))
-	var turf := Color(["#6f9a4a", "#8a9050", "#9a8a5a", "#758a58"][n % 4])
-	b.tex = "grass"
+	var turf := Color((["#4e4448", "#5a4a42", "#46484e", "#5c5450"] if burnt else ["#6f9a4a", "#8a9050", "#9a8a5a", "#758a58"])[n % 4])
+	b.tex = "rock" if burnt else "grass"
 	var tall := 1.3 + (n % 5) * 0.2
 	b.frustum(c, 2.6, 2.0, tall * 0.55, 10, turf.darkened(0.08))
 	b.frustum(c + Vector3(0, tall * 0.55, 0), 2.0, 1.1, tall * 0.3, 10, turf)
@@ -2422,6 +2464,8 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 			_mountain(b, at)
 		"hill":
 			_hill(b, at)
+		"ashhill":
+			_hill(b, at, true)
 		"house":
 			_house(b, at, roof)
 		"tower":

@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -987,7 +987,7 @@ func _factions() -> void:
 	var factions := DB.table("factions")
 	var shops := DB.table("shops")
 	set_level(p, ["vitality"], 60)
-	for f in factions:
+	for f in factions.keys().filter(func(k): return not DB.table("factions")[k].has("knights")):  # orders have their own
 		var id: String = "contract_" + f
 		check(quests.has(id), "work for " + f)
 		check(shops.values().any(func(s): return s.stock.any(func(e): return e is Dictionary and e.faction == f)), "something opens with " + f)
@@ -1040,7 +1040,7 @@ func _tales() -> void:
 	var p := sim.add_player(1, "Teller")
 	var quests := DB.table("quests")
 	set_level(p, ["vitality", "dimensional_studies"], 60)
-	for f in DB.table("factions"):
+	for f in DB.table("factions").keys().filter(func(k): return not DB.table("factions")[k].has("knights")):  # orders have their own
 		var one: String = "tale_%s_1" % f
 		var two: String = "tale_%s_2" % f
 		check(quests.has(one) and quests.has(two), "two chapters for " + f)
@@ -1484,7 +1484,7 @@ func _sailing() -> void:
 	p.hp = 60
 	var map: GameMap = sim.maps.world
 	var moorings := map.objects.filter(func(o): return o.type == "mooring")
-	check(moorings.size() == 12, "four moorings on the mainland, one to an isle and two to each continent")
+	check(moorings.size() == 16, "four moorings on the mainland, one to an isle and two to each continent")
 	# The sea goes all the way round: every mooring can be sailed to from the first.
 	var berth := func(o: Dictionary) -> Vector2i:
 		for d in GameMap.DIRS:
@@ -2157,14 +2157,14 @@ func _continents() -> void:
 		if isle != "":
 			lands[isle] = lands.get(isle, 0) + 1
 			check(Wayfinder.island_at(sim.region_spawn(id)) == isle, "%s is across the water, on %s" % [id, isle])
-	check(lands == {"asterra": 9, "thalmar": 9}, "two continents of nine regions")
+	check(lands == {"asterra": 9, "thalmar": 9, "vezzhar": 9, "axiom": 9}, "four continents of nine regions (%s)" % lands)
 	# Both can be sailed to from the mainland.
 	var moorings := map.objects.filter(func(o): return o.type == "mooring")
 	for isle in lands:
 		check(moorings.filter(func(o): return Wayfinder.island_at(o.pos) == isle).size() == 2, "two moorings on " + isle)
 	# Every tale of both lands can be told to its end, and both ways taken up.
-	var tales: Array = DB.table("quests").keys().filter(func(q): return q.begins_with("ast_") or q.begins_with("thl_") or q in ["logos_rite", "current_rite"])
-	check(tales.size() == 16, "sixteen quests (%d)" % tales.size())
+	var tales: Array = DB.table("quests").keys().filter(func(q): return q.get_slice("_", 0) in ["ast", "thl", "vez", "axi"] or q in ["logos_rite", "current_rite", "faces_rite", "calculation_rite"])
+	check(tales.size() == 32, "thirty-two quests (%d)" % tales.size())
 	var told := {}
 	while told.size() < tales.size():
 		var before := told.size()
@@ -2207,3 +2207,42 @@ func _continents() -> void:
 	sim.command(1, {"t": "walk", "x": from.x, "y": from.y})
 	sim.tick()
 	check(p.steps.size() == 1, "and walking again after")
+
+func _knights() -> void:
+	var sim := Sim.new(157)
+	var p := sim.add_player(1, "Squire")
+	set_level(p, Skills.names(), 99)
+	var faiths := DB.table("faiths")
+	var map: GameMap = sim.maps.world
+	check(faiths.size() == 8, "eight religions and schools")
+	for faith in faiths:
+		var order: String = "order_" + faith
+		var vigil: String = faith + "_vigil"
+		var def: Dictionary = DB.table("quests")[vigil]
+		check(DB.table("factions")[order].knights == faith and def.faith == faith, faith + " has its knighthood")
+		for n in sim.npcs.values():
+			if n.type == def.giver:
+				p.map_id = n.map
+				p.pos = beside(map, n.pos)
+		# Nothing is offered to the unsworn.
+		p.faith = ""
+		sim.command(1, {"t": "close"})
+		sim.command(1, {"t": "interact", "kind": "npc", "id": npc_id(sim, def.giver), "action": "talk"})
+		run(sim, 80, func(): return p.ui.type == "dialogue")
+		check(p.ui.type == "dialogue" and not p.ui.options.any(func(o): return o.text.begins_with("About: " + def.name)), faith + " takes no stranger")
+		p.faith = faith
+		p.inv.fill(null)
+		for q in [vigil, faith + "_trial", faith + "_accolade"]:
+			sim.command(1, {"t": "close"})
+			for n in sim.npcs.values():
+				if n.type == def.giver:
+					p.map_id = n.map
+					p.pos = beside(map, n.pos)
+			var quest: Dictionary = DB.table("quests")[q]
+			talk(sim, p, def.giver, ["About: " + quest.name, quest.accept])
+			finish(sim, p, q)
+			check(p.quests[q].done, "finished " + q)
+		for piece in ["head", "body", "legs", "shield", "cape"]:
+			var id := "%s_%s" % [order, piece]
+			check(p.count(id) == 1, "was given " + id)
+		check(Sim.rank_of(order, p.faction[order]) == "Knight", "%s knights (%d)" % [faith, p.faction[order]])

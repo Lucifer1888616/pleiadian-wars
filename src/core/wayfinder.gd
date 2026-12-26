@@ -15,6 +15,8 @@ static func available(you: Dictionary) -> Array:
 			continue
 		if q.has("standing") and int(you.faction.get(q.faction, 0)) < int(q.standing):
 			continue
+		if q.has("faith") and you.get("faith", "") != q.faith:
+			continue
 		out.append(id)
 	return out
 

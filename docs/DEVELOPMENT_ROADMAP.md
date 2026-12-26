@@ -44,6 +44,7 @@ faction tales and contracts, dungeons, bosses, save and load.
 
 ## Not checked by any person
 
+- Vezzhar, Axiom and the eight knighthoods are in the same state.
 - Asterra and Thalmar: the tests finish every quest by granting its kills, and
   the bosses were only fought one on one by the duel tool. Nobody, bot or
   person, has travelled the two continents and played them through.

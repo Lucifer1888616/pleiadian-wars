@@ -2,6 +2,12 @@
 
 ## 0.36.2: Clearer guidance and new sprites
 
+- Two dark religions from the books, the Covenant of the Six Faces and the Creed
+  of Calculation, on two more continents, Vezzhar and Axiom, with new creatures,
+  eight bosses, lore books and quests.
+- A knighthood for each of the eight religions and schools: three quests, ranks,
+  and armour with its own crest, colours and tabard.
+- The world map zooms with the wheel. Protocol 41.
 - Two continents across the eastern sea, Asterra and Thalmar, each of nine
   regions with a capital, mountains and hills that rise underfoot, caves,
   dungeons, eight bosses in all, and places to train the gathering skills.

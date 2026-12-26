@@ -6,11 +6,11 @@ with Godot 4.7 (Compatibility renderer). Single-player or on your own server.
 
 ## What is in it
 
-- An island continent, four smaller isles and two further continents reached by
-  your own boat, with 27 indoor and underground places.
+- An island continent, four smaller isles and four further continents reached by
+  your own boat, with 37 indoor and underground places.
 - A main story in eight acts, a second campaign as Moshe Reed, side quests,
   faction tales and contracts.
-- 32 skills, armour trimming among them, three combat styles, devotion powers, and four schools of Min-Hapi, two further religions
+- 32 skills, armour trimming among them, three combat styles, devotion powers, and four schools of Min-Hapi, four further religions, and a knighthood for each of the eight
   to follow or not.
 - Single player offline, or your own server with trading, chat, friends and
   opt-in player combat.

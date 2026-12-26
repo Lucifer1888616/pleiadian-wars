@@ -1241,3 +1241,308 @@
 - After: nothing
 - Step 1: Kill Grath, the Mud Tyrant, in the Mire Caves.
 - Reward: Attack 7000 xp; Herbalism 3000 xp; Healing draught x8; Copper coin x1200
+
+## The Black Iron Shore
+
+- Given by: Sarn, ferrywoman
+- After: nothing
+- Step 1: Present yourself to Warden Ozh at Zul Karath.
+- Reward: Agility 2000 xp; Sailing 2000 xp; Copper coin x800
+
+## What Follows the Tithe
+
+- Given by: Ozh, warden of Zul Karath
+- After: The Black Iron Shore
+- Step 1: Put down 8 ash hounds in the Tallow Fields.
+- Step 2: Kill Hesk, the Tallow Shepherd.
+- Reward: Attack 9000 xp; Strength 9000 xp; Adamantine helm x1; Copper coin x1200
+
+## The Tithe Roll
+
+- Given by: Mazra, last confessor
+- After: The Black Iron Shore
+- Step 1: Read the Tithe Roll and the torn page.
+- Step 2: Answer Mazra about the inquisitor.
+- Reward: Discernment 8000 xp; Contemplation 6000 xp; Old relic x3
+
+## The Red Hierarch
+
+- Given by: Ozh, warden of Zul Karath
+- After: What Follows the Tithe
+- Step 1: Silence the Red Hierarch in his crypt.
+- Reward: Attack 15000 xp; Defense 15000 xp; Vitality 10000 xp; Emeraldsteel platebody x1; Copper coin x2500
+
+## The Sixth Face
+
+- Given by: Mazra, last confessor
+- After: The Red Hierarch, Three Oaths Refused or Given
+- Step 1: Destroy Aeternax, the Sixth Face, inside the Black Cube.
+- Step 2: Say what Mazra should do now.
+- Reward: Attack 24000 xp; Strength 22000 xp; Defense 20000 xp; Blade of the Sixth Face x1
+
+## Three Oaths Refused or Given
+
+- Given by: Mazra, last confessor
+- After: nothing
+- Step 1: Lay a hand on the three oath stones.
+- Step 2: Answer Mazra.
+- Reward: Devotion 6000 xp; Strength 5000 xp; Cloak of the Covenant of the Six Faces x1
+
+## The Mother of Pits
+
+- Given by: Sarn, ferrywoman
+- After: The Black Iron Shore
+- Step 1: Kill the Mother of Pits in the Slag Warrens.
+- Reward: Mining 10000 xp; Herbalism 6000 xp; Vitality 8000 xp; Emeraldsteel helm x1; Healing draught x10
+
+## Iron for the Gate
+
+- Given by: Ozh, warden of Zul Karath
+- After: The Black Iron Shore
+- Step 1: Bring Ozh 6 adamantine bars.
+- Reward: Smithing 14000 xp; Mining 9000 xp; Copper coin x5000
+
+## Unresolved Quantity
+
+- Given by: Pell, salvage rigger
+- After: nothing
+- Step 1: Report to Tal at the Cathedral of Machines.
+- Reward: Agility 2500 xp; Sailing 2500 xp; Copper coin x800
+
+## Flats and Colossi
+
+- Given by: Pell, salvage rigger
+- After: Unresolved Quantity
+- Step 1: Smash 10 scrap crawlers.
+- Step 2: Bring down the Scrap Colossus.
+- Reward: Attack 9000 xp; Defense 9000 xp; Crafting 6000 xp; Adamantine platebody x1; Copper coin x1500
+
+## The Room He Left
+
+- Given by: Tal, custodian
+- After: Unresolved Quantity
+- Step 1: Read the First Axiom and the log of AION-7.
+- Step 2: Tell Tal.
+- Reward: Discernment 9000 xp; Dimensional Studies 7000 xp; Old relic x3
+
+## The Cantor Prime
+
+- Given by: Tal, custodian
+- After: Flats and Colossi
+- Step 1: Stop the Cantor Prime.
+- Reward: Sorcery 15000 xp; Attack 13000 xp; Vitality 12000 xp; Sapphiresteel helm x1; Copper coin x2500
+
+## The Occupant
+
+- Given by: Veil, cantor of the sum
+- After: The Cantor Prime, Three Relays
+- Step 1: Unseat the Occupant of the Null Throne.
+- Step 2: Say what should be done with the seventh throne.
+- Reward: Attack 24000 xp; Sorcery 22000 xp; Defense 20000 xp; Sceptre of the Null Throne x1
+
+## Three Relays
+
+- Given by: Veil, cantor of the sum
+- After: nothing
+- Step 1: Restart the three relays.
+- Step 2: Bring Veil 20 resonance crystals.
+- Step 3: Answer Veil.
+- Reward: Crafting 7000 xp; Dimensional Studies 7000 xp; Cloak of the Creed of Calculation x1
+
+## What Swims in the Coolant
+
+- Given by: Tal, custodian
+- After: Unresolved Quantity
+- Step 1: Kill the Coolant Leviathan in the Coolant Ducts.
+- Reward: Fishing 8000 xp; Vitality 10000 xp; Defense 9000 xp; Emeraldsteel platelegs x1; Copper coin x1500
+
+## Spares for the Nave
+
+- Given by: Tal, custodian
+- After: Unresolved Quantity
+- Step 1: Bring Tal 6 adamantine bars.
+- Reward: Smithing 14000 xp; Mining 9000 xp; Copper coin x5000
+
+## Set Place: The Vigil
+
+- Given by: Dame Ilse
+- After: nothing
+- Step 1: Defeat 10 reef crabs for the Set Place.
+- Reward: Defense 3200 xp; Vitality 2000 xp; Mantle of the Set Place x1; Order of the Set Place +50
+
+## Set Place: The Trial
+
+- Given by: Dame Ilse
+- After: Set Place: The Vigil
+- Step 1: Bring Dame Ilse 8 cooked river trout.
+- Step 2: Defeat 8 mist drifters.
+- Reward: Attack 2880 xp; Defense 2880 xp; Set Place shield x1; Order of the Set Place +50
+
+## Set Place: The Accolade
+
+- Given by: Dame Ilse
+- After: Set Place: The Trial
+- Step 1: Defeat Red Hark, bandit captain.
+- Step 2: Swear your vow before Dame Ilse.
+- Reward: Attack 4800 xp; Strength 4800 xp; Defense 4800 xp; Set Place helm x1; Set Place platebody x1; Set Place platelegs x1; Order of the Set Place +100
+
+## Unlit Lamp: The Vigil
+
+- Given by: Sir Auber
+- After: nothing
+- Step 1: Defeat 10 mist drifters for the Unlit Lamp.
+- Reward: Defense 3200 xp; Vitality 2000 xp; Mantle of the Unlit Lamp x1; Wardens of the Unlit Lamp +50
+
+## Unlit Lamp: The Trial
+
+- Given by: Sir Auber
+- After: Unlit Lamp: The Vigil
+- Step 1: Bring Sir Auber 3 silversteel bar.
+- Step 2: Defeat 8 barrow wights.
+- Reward: Attack 4800 xp; Defense 4800 xp; Unlit Lamp shield x1; Wardens of the Unlit Lamp +50
+
+## Unlit Lamp: The Accolade
+
+- Given by: Sir Auber
+- After: Unlit Lamp: The Trial
+- Step 1: Defeat The Lord Under Eastwold.
+- Step 2: Swear your vow before Sir Auber.
+- Reward: Attack 8000 xp; Strength 8000 xp; Defense 8000 xp; Unlit Lamp helm x1; Unlit Lamp platebody x1; Unlit Lamp platelegs x1; Wardens of the Unlit Lamp +100
+
+## Mended Plate: The Vigil
+
+- Given by: Sir Hollis
+- After: nothing
+- Step 1: Defeat 10 cinder salamanders for the Mended Plate.
+- Reward: Defense 3200 xp; Vitality 2000 xp; Mantle of the Mended Plate x1; Knights of the Mended Plate +50
+
+## Mended Plate: The Trial
+
+- Given by: Sir Hollis
+- After: Mended Plate: The Vigil
+- Step 1: Bring Sir Hollis 8 steel bar.
+- Step 2: Defeat 8 rock golems.
+- Reward: Attack 5400 xp; Defense 5400 xp; Mended Plate shield x1; Knights of the Mended Plate +50
+
+## Mended Plate: The Accolade
+
+- Given by: Sir Hollis
+- After: Mended Plate: The Trial
+- Step 1: Defeat The Brood Mother.
+- Step 2: Swear your vow before Sir Hollis.
+- Reward: Attack 9000 xp; Strength 9000 xp; Defense 9000 xp; Mended Plate helm x1; Mended Plate platebody x1; Mended Plate platelegs x1; Knights of the Mended Plate +100
+
+## Long Question: The Vigil
+
+- Given by: Dame Ysra
+- After: nothing
+- Step 1: Defeat 8 clay walkers for the Long Question.
+- Reward: Defense 3200 xp; Vitality 2000 xp; Mantle of the Long Question x1; Order of the Long Question +50
+
+## Long Question: The Trial
+
+- Given by: Dame Ysra
+- After: Long Question: The Vigil
+- Step 1: Bring Dame Ysra 3 old relic.
+- Step 2: Defeat 10 giant scarabs.
+- Reward: Attack 1920 xp; Defense 1920 xp; Long Question shield x1; Order of the Long Question +50
+
+## Long Question: The Accolade
+
+- Given by: Dame Ysra
+- After: Long Question: The Trial
+- Step 1: Defeat The Seven-Eyed Serpent.
+- Step 2: Swear your vow before Dame Ysra.
+- Reward: Attack 3200 xp; Strength 3200 xp; Defense 3200 xp; Long Question helm x1; Long Question platebody x1; Long Question platelegs x1; Order of the Long Question +100
+
+## Open Sky: The Vigil
+
+- Given by: Sir Cael
+- After: nothing
+- Step 1: Defeat 10 down trolls for the Open Sky.
+- Reward: Defense 4000 xp; Vitality 2500 xp; Mantle of the Open Sky x1; Knights of the Open Sky +50
+
+## Open Sky: The Trial
+
+- Given by: Sir Cael
+- After: Open Sky: The Vigil
+- Step 1: Bring Sir Cael 5 mithralite bar.
+- Step 2: Defeat 8 summit wraiths.
+- Reward: Attack 7200 xp; Defense 7200 xp; Open Sky shield x1; Knights of the Open Sky +50
+
+## Open Sky: The Accolade
+
+- Given by: Sir Cael
+- After: Open Sky: The Trial
+- Step 1: Defeat The Glass Queen.
+- Step 2: Swear your vow before Sir Cael.
+- Reward: Attack 12000 xp; Strength 12000 xp; Defense 12000 xp; Open Sky helm x1; Open Sky platebody x1; Open Sky platelegs x1; Knights of the Open Sky +100
+
+## Current: The Vigil
+
+- Given by: Commander Ossa
+- After: nothing
+- Step 1: Defeat 10 iron crabs for the Current.
+- Reward: Defense 4000 xp; Vitality 2500 xp; Mantle of the Current x1; Wardens of the Current +50
+
+## Current: The Trial
+
+- Given by: Commander Ossa
+- After: Current: The Vigil
+- Step 1: Bring Commander Ossa 5 mithralite bar.
+- Step 2: Defeat 8 drowned dwellers.
+- Reward: Attack 6960 xp; Defense 6960 xp; Current shield x1; Wardens of the Current +50
+
+## Current: The Accolade
+
+- Given by: Commander Ossa
+- After: Current: The Trial
+- Step 1: Defeat The Forge Warden.
+- Step 2: Swear your vow before Commander Ossa.
+- Reward: Attack 11600 xp; Strength 11600 xp; Defense 11600 xp; Current helm x1; Current platebody x1; Current platelegs x1; Wardens of the Current +100
+
+## Six Faces: The Vigil
+
+- Given by: Commander Vrakh
+- After: nothing
+- Step 1: Defeat 12 tithe zealots for the Six Faces.
+- Reward: Defense 4800 xp; Vitality 3000 xp; Mantle of the Six Faces x1; Order of the Six Faces +50
+
+## Six Faces: The Trial
+
+- Given by: Commander Vrakh
+- After: Six Faces: The Vigil
+- Step 1: Bring Commander Vrakh 6 adamantine bar.
+- Step 2: Defeat 10 inquisitor of the Facess.
+- Reward: Attack 8880 xp; Defense 8880 xp; Six Faces shield x1; Order of the Six Faces +50
+
+## Six Faces: The Accolade
+
+- Given by: Commander Vrakh
+- After: Six Faces: The Trial
+- Step 1: Defeat The Mother of Pits.
+- Step 2: Swear your vow before Commander Vrakh.
+- Reward: Attack 14800 xp; Strength 14800 xp; Defense 14800 xp; Six Faces helm x1; Six Faces platebody x1; Six Faces platelegs x1; Order of the Six Faces +100
+
+## Null Throne: The Vigil
+
+- Given by: Marshal Theorem
+- After: nothing
+- Step 1: Defeat 12 audit hounds for the Null Throne.
+- Reward: Defense 4800 xp; Vitality 3000 xp; Mantle of the Null Throne x1; Knights of the Null Throne +50
+
+## Null Throne: The Trial
+
+- Given by: Marshal Theorem
+- After: Null Throne: The Vigil
+- Step 1: Bring Marshal Theorem 6 adamantine bar.
+- Step 2: Defeat 10 proof sentinels.
+- Reward: Attack 9600 xp; Defense 9600 xp; Null Throne shield x1; Knights of the Null Throne +50
+
+## Null Throne: The Accolade
+
+- Given by: Marshal Theorem
+- After: Null Throne: The Trial
+- Step 1: Defeat The Coolant Leviathan.
+- Step 2: Swear your vow before Marshal Theorem.
+- Reward: Attack 16000 xp; Strength 16000 xp; Defense 16000 xp; Null Throne helm x1; Null Throne platebody x1; Null Throne platelegs x1; Knights of the Null Throne +100

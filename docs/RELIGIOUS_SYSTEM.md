@@ -69,6 +69,34 @@ here are new. A character holds one religion or school at a time, or none.
 Neither is set against Min-Hapi, and neither is made to be more true than the
 other or than her schools.
 
+## The two dark ways
+
+Named in the books; that either has a remnant in Amenthara is new. Their
+followers are few, and the game does not pretend the ways are kind.
+
+| Religion | Where | Rite | Gift |
+| --- | --- | --- | --- |
+| The Covenant of the Six Faces (the religion of the Black Cube) | Zul Karath, on Vezzhar | *Three Oaths Refused or Given* | A tenth more experience in attack, strength and defense |
+| The Religion of Calculation, here the Creed of Calculation | The Cathedral of Machines, on Axiom | *Three Relays* | A tenth more experience in archery, smithing and crafting; mining a little better |
+
+## Knighthoods
+
+Each of the eight religions and schools has one. It takes only those who hold to
+it: a vigil, a trial and an accolade, giving the ranks Squire, Sworn and Knight,
+with a mantle, shield, helm, platebody and platelegs in the order's own colours
+and crest. Armour already given is kept if the faith is later set down.
+
+| Knighthood | Faith | Commander | Defense to wear |
+| --- | --- | --- | --- |
+| Order of the Set Place | The Presence | Dame Ilse | 40 |
+| Wardens of the Unlit Lamp | The Unsaid | Sir Auber | 40 |
+| Knights of the Mended Plate | The Mending Hand | Sir Hollis | 40 |
+| Order of the Long Question | The Open Question | Dame Ysra | 40 |
+| Knights of the Open Sky | The Way of the Logos | Sir Cael | 50 |
+| Wardens of the Current | The Way of the Open Current | Commander Ossa | 50 |
+| Order of the Six Faces | The Covenant of the Six Faces | Commander Vrakh | 60 |
+| Knights of the Null Throne | The Creed of Calculation | Marshal Theorem | 60 |
+
 ## The four schools
 
 Each keeps one of the islands. All honour Min-Hapi; none makes her the first

@@ -6662,5 +6662,659 @@
   "power": 3,
   "devotion_bonus": 2,
   "req": {}
+ },
+ "face_blade": {
+  "name": "Blade of the Sixth Face",
+  "icon": "blade",
+  "color": "#c8202a",
+  "value": 0,
+  "slot": "weapon",
+  "style": "melee",
+  "family": "longsword",
+  "power": 72,
+  "accuracy": 74,
+  "speed": 4,
+  "damage": "slash",
+  "two_handed": false,
+  "req": {
+   "attack": 80
+  },
+  "quest": true
+ },
+ "null_scepter": {
+  "name": "Sceptre of the Null Throne",
+  "icon": "staff",
+  "color": "#50f0d0",
+  "value": 0,
+  "slot": "weapon",
+  "style": "sorcery",
+  "family": "scepter",
+  "power": 52,
+  "accuracy": 60,
+  "speed": 5,
+  "damage": "sorcery",
+  "two_handed": false,
+  "range": 7,
+  "ammo": "sigil_stone",
+  "req": {
+   "sorcery": 80
+  },
+  "quest": true
+ },
+ "six_faces_cloak": {
+  "name": "Cloak of the Covenant of the Six Faces",
+  "icon": "cape",
+  "color": "#c8202a",
+  "value": 900,
+  "slot": "cape",
+  "defence": 9,
+  "accuracy": 5,
+  "power": 5,
+  "devotion_bonus": 1,
+  "req": {}
+ },
+ "calculation_cloak": {
+  "name": "Cloak of the Creed of Calculation",
+  "icon": "cape",
+  "color": "#50f0d0",
+  "value": 900,
+  "slot": "cape",
+  "defence": 9,
+  "accuracy": 5,
+  "power": 5,
+  "devotion_bonus": 1,
+  "req": {}
+ },
+ "order_presence_head": {
+  "name": "Set Place helm",
+  "icon": "helm",
+  "color": "#2a8aa0",
+  "value": 2100,
+  "slot": "head",
+  "kind": "plate",
+  "edge": "#f4ecd0",
+  "grade": 2,
+  "defence": 18,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  },
+  "crest": "plume"
+ },
+ "order_presence_body": {
+  "name": "Set Place platebody",
+  "icon": "body",
+  "color": "#2a8aa0",
+  "value": 2100,
+  "slot": "body",
+  "kind": "plate",
+  "edge": "#f4ecd0",
+  "grade": 2,
+  "defence": 40,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  },
+  "tabard": "#f4ecd0"
+ },
+ "order_presence_legs": {
+  "name": "Set Place platelegs",
+  "icon": "legs",
+  "color": "#2a8aa0",
+  "value": 2100,
+  "slot": "legs",
+  "kind": "plate",
+  "edge": "#f4ecd0",
+  "grade": 2,
+  "defence": 27,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  }
+ },
+ "order_presence_shield": {
+  "name": "Set Place shield",
+  "icon": "shield",
+  "color": "#2a8aa0",
+  "value": 2100,
+  "slot": "shield",
+  "kind": "plate",
+  "edge": "#f4ecd0",
+  "grade": 2,
+  "defence": 29,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  }
+ },
+ "order_presence_cape": {
+  "name": "Mantle of the Set Place",
+  "icon": "cape",
+  "color": "#f4ecd0",
+  "value": 700,
+  "slot": "cape",
+  "defence": 12,
+  "accuracy": 3,
+  "power": 3,
+  "devotion_bonus": 2,
+  "req": {}
+ },
+ "order_unsaid_head": {
+  "name": "Unlit Lamp helm",
+  "icon": "helm",
+  "color": "#4a4260",
+  "value": 2100,
+  "slot": "head",
+  "kind": "plate",
+  "edge": "#e8c050",
+  "grade": 2,
+  "defence": 18,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  },
+  "crest": "halo"
+ },
+ "order_unsaid_body": {
+  "name": "Unlit Lamp platebody",
+  "icon": "body",
+  "color": "#4a4260",
+  "value": 2100,
+  "slot": "body",
+  "kind": "plate",
+  "edge": "#e8c050",
+  "grade": 2,
+  "defence": 40,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  },
+  "tabard": "#e8c050"
+ },
+ "order_unsaid_legs": {
+  "name": "Unlit Lamp platelegs",
+  "icon": "legs",
+  "color": "#4a4260",
+  "value": 2100,
+  "slot": "legs",
+  "kind": "plate",
+  "edge": "#e8c050",
+  "grade": 2,
+  "defence": 27,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  }
+ },
+ "order_unsaid_shield": {
+  "name": "Unlit Lamp shield",
+  "icon": "shield",
+  "color": "#4a4260",
+  "value": 2100,
+  "slot": "shield",
+  "kind": "plate",
+  "edge": "#e8c050",
+  "grade": 2,
+  "defence": 29,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  }
+ },
+ "order_unsaid_cape": {
+  "name": "Mantle of the Unlit Lamp",
+  "icon": "cape",
+  "color": "#e8c050",
+  "value": 700,
+  "slot": "cape",
+  "defence": 12,
+  "accuracy": 3,
+  "power": 3,
+  "devotion_bonus": 2,
+  "req": {}
+ },
+ "order_mending_hand_head": {
+  "name": "Mended Plate helm",
+  "icon": "helm",
+  "color": "#7a4a34",
+  "value": 2100,
+  "slot": "head",
+  "kind": "plate",
+  "edge": "#e8a030",
+  "grade": 2,
+  "defence": 19,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  },
+  "crest": "crest"
+ },
+ "order_mending_hand_body": {
+  "name": "Mended Plate platebody",
+  "icon": "body",
+  "color": "#7a4a34",
+  "value": 2100,
+  "slot": "body",
+  "kind": "plate",
+  "edge": "#e8a030",
+  "grade": 2,
+  "defence": 42,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  },
+  "tabard": "#e8a030"
+ },
+ "order_mending_hand_legs": {
+  "name": "Mended Plate platelegs",
+  "icon": "legs",
+  "color": "#7a4a34",
+  "value": 2100,
+  "slot": "legs",
+  "kind": "plate",
+  "edge": "#e8a030",
+  "grade": 2,
+  "defence": 28,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  }
+ },
+ "order_mending_hand_shield": {
+  "name": "Mended Plate shield",
+  "icon": "shield",
+  "color": "#7a4a34",
+  "value": 2100,
+  "slot": "shield",
+  "kind": "plate",
+  "edge": "#e8a030",
+  "grade": 2,
+  "defence": 30,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  }
+ },
+ "order_mending_hand_cape": {
+  "name": "Mantle of the Mended Plate",
+  "icon": "cape",
+  "color": "#e8a030",
+  "value": 700,
+  "slot": "cape",
+  "defence": 12,
+  "accuracy": 3,
+  "power": 3,
+  "devotion_bonus": 2,
+  "req": {}
+ },
+ "order_open_question_head": {
+  "name": "Long Question helm",
+  "icon": "helm",
+  "color": "#2a3a80",
+  "value": 2100,
+  "slot": "head",
+  "kind": "plate",
+  "edge": "#c0d8ff",
+  "grade": 2,
+  "defence": 18,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  },
+  "crest": "fin"
+ },
+ "order_open_question_body": {
+  "name": "Long Question platebody",
+  "icon": "body",
+  "color": "#2a3a80",
+  "value": 2100,
+  "slot": "body",
+  "kind": "plate",
+  "edge": "#c0d8ff",
+  "grade": 2,
+  "defence": 40,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  },
+  "tabard": "#c0d8ff"
+ },
+ "order_open_question_legs": {
+  "name": "Long Question platelegs",
+  "icon": "legs",
+  "color": "#2a3a80",
+  "value": 2100,
+  "slot": "legs",
+  "kind": "plate",
+  "edge": "#c0d8ff",
+  "grade": 2,
+  "defence": 27,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  }
+ },
+ "order_open_question_shield": {
+  "name": "Long Question shield",
+  "icon": "shield",
+  "color": "#2a3a80",
+  "value": 2100,
+  "slot": "shield",
+  "kind": "plate",
+  "edge": "#c0d8ff",
+  "grade": 2,
+  "defence": 29,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 40
+  }
+ },
+ "order_open_question_cape": {
+  "name": "Mantle of the Long Question",
+  "icon": "cape",
+  "color": "#c0d8ff",
+  "value": 700,
+  "slot": "cape",
+  "defence": 12,
+  "accuracy": 3,
+  "power": 3,
+  "devotion_bonus": 2,
+  "req": {}
+ },
+ "order_logos_head": {
+  "name": "Open Sky helm",
+  "icon": "helm",
+  "color": "#e4e8f8",
+  "value": 2400,
+  "slot": "head",
+  "kind": "plate",
+  "edge": "#5078e8",
+  "grade": 2,
+  "defence": 22,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 50
+  },
+  "crest": "wings"
+ },
+ "order_logos_body": {
+  "name": "Open Sky platebody",
+  "icon": "body",
+  "color": "#e4e8f8",
+  "value": 2400,
+  "slot": "body",
+  "kind": "plate",
+  "edge": "#5078e8",
+  "grade": 2,
+  "defence": 48,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 50
+  },
+  "tabard": "#5078e8"
+ },
+ "order_logos_legs": {
+  "name": "Open Sky platelegs",
+  "icon": "legs",
+  "color": "#e4e8f8",
+  "value": 2400,
+  "slot": "legs",
+  "kind": "plate",
+  "edge": "#5078e8",
+  "grade": 2,
+  "defence": 33,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 50
+  }
+ },
+ "order_logos_shield": {
+  "name": "Open Sky shield",
+  "icon": "shield",
+  "color": "#e4e8f8",
+  "value": 2400,
+  "slot": "shield",
+  "kind": "plate",
+  "edge": "#5078e8",
+  "grade": 2,
+  "defence": 35,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 50
+  }
+ },
+ "order_logos_cape": {
+  "name": "Mantle of the Open Sky",
+  "icon": "cape",
+  "color": "#5078e8",
+  "value": 700,
+  "slot": "cape",
+  "defence": 13,
+  "accuracy": 3,
+  "power": 3,
+  "devotion_bonus": 2,
+  "req": {}
+ },
+ "order_current_head": {
+  "name": "Current helm",
+  "icon": "helm",
+  "color": "#1a7a70",
+  "value": 2400,
+  "slot": "head",
+  "kind": "plate",
+  "edge": "#a8f0e0",
+  "grade": 2,
+  "defence": 22,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 50
+  },
+  "crest": "fin"
+ },
+ "order_current_body": {
+  "name": "Current platebody",
+  "icon": "body",
+  "color": "#1a7a70",
+  "value": 2400,
+  "slot": "body",
+  "kind": "plate",
+  "edge": "#a8f0e0",
+  "grade": 2,
+  "defence": 48,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 50
+  },
+  "tabard": "#a8f0e0"
+ },
+ "order_current_legs": {
+  "name": "Current platelegs",
+  "icon": "legs",
+  "color": "#1a7a70",
+  "value": 2400,
+  "slot": "legs",
+  "kind": "plate",
+  "edge": "#a8f0e0",
+  "grade": 2,
+  "defence": 33,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 50
+  }
+ },
+ "order_current_shield": {
+  "name": "Current shield",
+  "icon": "shield",
+  "color": "#1a7a70",
+  "value": 2400,
+  "slot": "shield",
+  "kind": "plate",
+  "edge": "#a8f0e0",
+  "grade": 2,
+  "defence": 35,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 50
+  }
+ },
+ "order_current_cape": {
+  "name": "Mantle of the Current",
+  "icon": "cape",
+  "color": "#a8f0e0",
+  "value": 700,
+  "slot": "cape",
+  "defence": 13,
+  "accuracy": 3,
+  "power": 3,
+  "devotion_bonus": 2,
+  "req": {}
+ },
+ "order_six_faces_head": {
+  "name": "Six Faces helm",
+  "icon": "helm",
+  "color": "#16121a",
+  "value": 2700,
+  "slot": "head",
+  "kind": "plate",
+  "edge": "#c8202a",
+  "grade": 2,
+  "defence": 26,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 60
+  },
+  "crest": "horns"
+ },
+ "order_six_faces_body": {
+  "name": "Six Faces platebody",
+  "icon": "body",
+  "color": "#16121a",
+  "value": 2700,
+  "slot": "body",
+  "kind": "plate",
+  "edge": "#c8202a",
+  "grade": 2,
+  "defence": 57,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 60
+  },
+  "tabard": "#c8202a"
+ },
+ "order_six_faces_legs": {
+  "name": "Six Faces platelegs",
+  "icon": "legs",
+  "color": "#16121a",
+  "value": 2700,
+  "slot": "legs",
+  "kind": "plate",
+  "edge": "#c8202a",
+  "grade": 2,
+  "defence": 39,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 60
+  }
+ },
+ "order_six_faces_shield": {
+  "name": "Six Faces shield",
+  "icon": "shield",
+  "color": "#16121a",
+  "value": 2700,
+  "slot": "shield",
+  "kind": "plate",
+  "edge": "#c8202a",
+  "grade": 2,
+  "defence": 42,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 60
+  }
+ },
+ "order_six_faces_cape": {
+  "name": "Mantle of the Six Faces",
+  "icon": "cape",
+  "color": "#c8202a",
+  "value": 700,
+  "slot": "cape",
+  "defence": 14,
+  "accuracy": 3,
+  "power": 3,
+  "devotion_bonus": 2,
+  "req": {}
+ },
+ "order_calculation_head": {
+  "name": "Null Throne helm",
+  "icon": "helm",
+  "color": "#1c2830",
+  "value": 2700,
+  "slot": "head",
+  "kind": "plate",
+  "edge": "#50f0d0",
+  "grade": 2,
+  "defence": 26,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 60
+  },
+  "crest": "gears"
+ },
+ "order_calculation_body": {
+  "name": "Null Throne platebody",
+  "icon": "body",
+  "color": "#1c2830",
+  "value": 2700,
+  "slot": "body",
+  "kind": "plate",
+  "edge": "#50f0d0",
+  "grade": 2,
+  "defence": 57,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 60
+  },
+  "tabard": "#50f0d0"
+ },
+ "order_calculation_legs": {
+  "name": "Null Throne platelegs",
+  "icon": "legs",
+  "color": "#1c2830",
+  "value": 2700,
+  "slot": "legs",
+  "kind": "plate",
+  "edge": "#50f0d0",
+  "grade": 2,
+  "defence": 39,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 60
+  }
+ },
+ "order_calculation_shield": {
+  "name": "Null Throne shield",
+  "icon": "shield",
+  "color": "#1c2830",
+  "value": 2700,
+  "slot": "shield",
+  "kind": "plate",
+  "edge": "#50f0d0",
+  "grade": 2,
+  "defence": 42,
+  "devotion_bonus": 1,
+  "req": {
+   "defense": 60
+  }
+ },
+ "order_calculation_cape": {
+  "name": "Mantle of the Null Throne",
+  "icon": "cape",
+  "color": "#50f0d0",
+  "value": 700,
+  "slot": "cape",
+  "defence": 14,
+  "accuracy": 3,
+  "power": 3,
+  "devotion_bonus": 2,
+  "req": {}
  }
 }

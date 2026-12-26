@@ -1420,31 +1420,31 @@
   "done": "It comes out of the earth more easily than it was put in."
  },
  "relay_1": {
-  "name": "Warden relay",
-  "model": "obelisk",
-  "color": "#d8a83a",
+  "name": "Silent relay",
+  "model": "lectern",
+  "color": "#50f0d0",
   "action": "Restart",
   "kind": "station",
   "task": true,
-  "done": "Something inside turns over, hesitates, and begins to hum."
+  "done": "A tone, then another answering from far off."
  },
  "relay_2": {
-  "name": "Warden relay",
-  "model": "obelisk",
-  "color": "#d8a83a",
+  "name": "Silent relay",
+  "model": "lectern",
+  "color": "#50f0d0",
   "action": "Restart",
   "kind": "station",
   "task": true,
-  "done": "Something inside turns over, hesitates, and begins to hum."
+  "done": "Numbers stream past. One of them is your pulse."
  },
  "relay_3": {
-  "name": "Warden relay",
-  "model": "obelisk",
-  "color": "#d8a83a",
+  "name": "Silent relay",
+  "model": "lectern",
+  "color": "#50f0d0",
   "action": "Restart",
   "kind": "station",
   "task": true,
-  "done": "Something inside turns over, hesitates, and begins to hum."
+  "done": "The relay computes you, and returns an error. It seems upset."
  },
  "waylamp_1": {
   "name": "Cold wayside lamp",
@@ -2506,5 +2506,356 @@
   "kind": "station",
   "task": true,
   "done": "It runs at once, and into three channels."
+ },
+ "shrine_of_six_faces": {
+  "name": "Shrine of the Covenant of the Six Faces",
+  "model": "faith_shrine",
+  "color": "#c8202a",
+  "action": "Kneel at",
+  "kind": "station",
+  "faith": "six_faces"
+ },
+ "shrine_of_calculation": {
+  "name": "Shrine of the Creed of Calculation",
+  "model": "faith_shrine",
+  "color": "#50f0d0",
+  "action": "Kneel at",
+  "kind": "station",
+  "faith": "calculation"
+ },
+ "karath_door": {
+  "name": "Door of the Citadel of Zul Karath",
+  "model": "doorway",
+  "color": "#c8202a",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "karath_citadel",
+  "arrive": [
+   21,
+   34
+  ],
+  "require": {}
+ },
+ "karath_door_out": {
+  "name": "Way out",
+  "model": "doorway",
+  "color": "#c8202a",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   854,
+   95
+  ],
+  "require": {}
+ },
+ "slag_mouth": {
+  "name": "The Slag Warrens",
+  "model": "cave_mouth",
+  "color": "#e86a3a",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "slag_warrens",
+  "arrive": [
+   28,
+   51
+  ],
+  "require": {}
+ },
+ "slag_mouth_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#e86a3a",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   862,
+   34
+  ],
+  "require": {}
+ },
+ "tithe_mouth": {
+  "name": "The Tithe Pits",
+  "model": "cave_mouth",
+  "color": "#a89070",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "tithe_pits",
+  "arrive": [
+   28,
+   51
+  ],
+  "require": {}
+ },
+ "tithe_mouth_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#a89070",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   760,
+   58
+  ],
+  "require": {}
+ },
+ "hierarch_stair": {
+  "name": "Stair to the Hierarch's Crypt",
+  "model": "cave_mouth",
+  "color": "#a82a3a",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "hierarch_crypt",
+  "arrive": [
+   24,
+   59
+  ],
+  "require": {}
+ },
+ "hierarch_stair_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#a82a3a",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   939,
+   101
+  ],
+  "require": {}
+ },
+ "cube_door": {
+  "name": "Seam in the Black Cube",
+  "model": "cave_mouth",
+  "color": "#c8202a",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "cube_interior",
+  "arrive": [
+   24,
+   59
+  ],
+  "require": {}
+ },
+ "cube_door_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#c8202a",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   912,
+   190
+  ],
+  "require": {}
+ },
+ "nave_door": {
+  "name": "Door of the Nave of Computation",
+  "model": "doorway",
+  "color": "#50f0d0",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "cathedral_nave",
+  "arrive": [
+   21,
+   34
+  ],
+  "require": {}
+ },
+ "nave_door_out": {
+  "name": "Way out",
+  "model": "doorway",
+  "color": "#50f0d0",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   854,
+   312
+  ],
+  "require": {}
+ },
+ "duct_mouth": {
+  "name": "The Coolant Ducts",
+  "model": "cave_mouth",
+  "color": "#50f0d0",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "coolant_ducts",
+  "arrive": [
+   28,
+   51
+  ],
+  "require": {}
+ },
+ "duct_mouth_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#50f0d0",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   836,
+   384
+  ],
+  "require": {}
+ },
+ "cog_mouth": {
+  "name": "The Cog Shafts",
+  "model": "cave_mouth",
+  "color": "#c8b060",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "cog_shafts",
+  "arrive": [
+   28,
+   51
+  ],
+  "require": {}
+ },
+ "cog_mouth_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#c8b060",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   834,
+   254
+  ],
+  "require": {}
+ },
+ "stacks_stair": {
+  "name": "Stair to the Memory Stacks",
+  "model": "cave_mouth",
+  "color": "#90b8d8",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "memory_stacks",
+  "arrive": [
+   24,
+   59
+  ],
+  "require": {}
+ },
+ "stacks_stair_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#90b8d8",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   916,
+   318
+  ],
+  "require": {}
+ },
+ "null_stair": {
+  "name": "Stair to the Null Chamber",
+  "model": "cave_mouth",
+  "color": "#50f0d0",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "null_chamber",
+  "arrive": [
+   24,
+   59
+  ],
+  "require": {}
+ },
+ "null_stair_out": {
+  "name": "Way out",
+  "model": "cave_exit",
+  "color": "#50f0d0",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   940,
+   384
+  ],
+  "require": {}
+ },
+ "lectern_faces_catechism": {
+  "name": "The Catechism of the Six",
+  "model": "lectern",
+  "color": "#c8b0a0",
+  "action": "Read",
+  "kind": "station",
+  "book": "faces_catechism"
+ },
+ "lectern_tithe_ledger": {
+  "name": "The Tithe Roll of Zul Karath",
+  "model": "lectern",
+  "color": "#c8b0a0",
+  "action": "Read",
+  "kind": "station",
+  "book": "tithe_ledger"
+ },
+ "lectern_inquisitors_doubt": {
+  "name": "A Page Torn Out",
+  "model": "lectern",
+  "color": "#c8b0a0",
+  "action": "Read",
+  "kind": "station",
+  "book": "inquisitors_doubt"
+ },
+ "lectern_first_axiom": {
+  "name": "The First Axiom",
+  "model": "lectern",
+  "color": "#c8b0a0",
+  "action": "Read",
+  "kind": "station",
+  "book": "first_axiom"
+ },
+ "lectern_aion_log": {
+  "name": "A Log of AION-7",
+  "model": "lectern",
+  "color": "#c8b0a0",
+  "action": "Read",
+  "kind": "station",
+  "book": "aion_log"
+ },
+ "lectern_null_proof": {
+  "name": "On the Seventh Throne",
+  "model": "lectern",
+  "color": "#c8b0a0",
+  "action": "Read",
+  "kind": "station",
+  "book": "null_proof"
+ },
+ "face_stone_1": {
+  "name": "Oath stone",
+  "model": "obelisk",
+  "color": "#c8202a",
+  "action": "Lay a hand on",
+  "kind": "station",
+  "task": true,
+  "done": "It is warm. It asks for your name, and waits."
+ },
+ "face_stone_2": {
+  "name": "Oath stone",
+  "model": "obelisk",
+  "color": "#c8202a",
+  "action": "Lay a hand on",
+  "kind": "station",
+  "task": true,
+  "done": "It asks whom you would give up first."
+ },
+ "face_stone_3": {
+  "name": "Oath stone",
+  "model": "obelisk",
+  "color": "#c8202a",
+  "action": "Lay a hand on",
+  "kind": "station",
+  "task": true,
+  "done": "It offers to keep you for ever. It does not say as what."
  }
 }

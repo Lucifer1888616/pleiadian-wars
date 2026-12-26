@@ -70,5 +70,34 @@
   "xp": {
    "agility": 1.15
   }
+ },
+ "six_faces": {
+  "name": "the Covenant of the Six Faces",
+  "tenet": "Obey and be continued. Authority, hierarchy, conquest, assimilation, sacrifice, perpetuity. A dark covenant: nearly everyone who held it has put it down.",
+  "blessing": "A tenth more experience in attack, strength and defense.",
+  "rite": "faces_rite",
+  "color": "#c8202a",
+  "dark": true,
+  "xp": {
+   "attack": 1.1,
+   "strength": 1.1,
+   "defense": 1.1
+  }
+ },
+ "calculation": {
+  "name": "the Creed of Calculation",
+  "tenet": "What can be computed can be perfected, and what cannot is error. Its cold few would have the whole of things become one sum.",
+  "blessing": "A tenth more experience in archery, smithing and crafting; mining comes a little more often.",
+  "rite": "calculation_rite",
+  "color": "#50f0d0",
+  "dark": true,
+  "xp": {
+   "archery": 1.1,
+   "smithing": 1.1,
+   "crafting": 1.1
+  },
+  "gather": {
+   "mining": 0.06
+  }
  }
 }

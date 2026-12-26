@@ -8,7 +8,7 @@ const STRUCTURES := {
 	"column": Vector2i(1, 1), "banner_emerald": Vector2i(1, 1), "banner_sapphire": Vector2i(1, 1),
 	"throne": Vector2i(1, 1), "pylon": Vector2i(2, 1), "obelisk_tall": Vector2i(1, 1), "minhapi_statue": Vector2i(3, 2),
 	"statue_small": Vector2i(1, 1), "tent": Vector2i(3, 2), "ruin_house": Vector2i(3, 3), "palisade": Vector2i(1, 1),
-	"black_cube": Vector2i(3, 3), "mountain": Vector2i(7, 6), "hill": Vector2i(5, 4), "great_gear": Vector2i(3, 2), "star_arch": Vector2i(1, 1), "tomb": Vector2i(2, 2), "impossible_tower": Vector2i(3, 3), "pipe_stack": Vector2i(1, 1), "clockface": Vector2i(5, 1), "last_gate": Vector2i(5, 1), "banner_black": Vector2i(1, 1), "temple": Vector2i(7, 2), "monastery": Vector2i(5, 3),
+	"black_cube": Vector2i(3, 3), "mountain": Vector2i(7, 6), "hill": Vector2i(5, 4), "ashhill": Vector2i(5, 4), "great_gear": Vector2i(3, 2), "star_arch": Vector2i(1, 1), "tomb": Vector2i(2, 2), "impossible_tower": Vector2i(3, 3), "pipe_stack": Vector2i(1, 1), "clockface": Vector2i(5, 1), "last_gate": Vector2i(5, 1), "banner_black": Vector2i(1, 1), "temple": Vector2i(7, 2), "monastery": Vector2i(5, 3),
 }
 
 ## The order a route tries its steps in: the straight ways before the slanted,

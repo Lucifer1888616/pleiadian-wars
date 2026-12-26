@@ -4,17 +4,9 @@ The Way of the Logos (Pleiadian) and the Way of the Open Current (of the Martian
 amphibinoids) are named and described in the books. Everything here about the
 lands, their kingdoms, people, creatures and quests is new canon, listed in
 docs/CANON_REGISTRY.md. Called by build_data.py after isles.py."""
-import math, random
-from sea import _rows, _strip
-from lands import interiors
+import random
+from realm import Realm
 
-# What stands on the ground, and the tiles it covers (as src/core/map.gd has it).
-FOOT = {"house": (3, 3), "tower": (2, 2), "well": (1, 1), "tent": (3, 2), "ruin_house": (3, 3), "column": (1, 1),
-        "obelisk_tall": (1, 1), "statue_small": (1, 1), "banner_emerald": (1, 1), "banner_sapphire": (1, 1),
-        "mountain": (7, 6), "hill": (5, 4), "temple": (7, 2), "monastery": (5, 3), "throne": (1, 1), "tomb": (2, 2), "fence": (1, 1)}
-
-W, H = 228, 198        # the land of each continent, before its coast wanders
-CELL_W, CELL_H = 76, 66  # nine regions, three by three
 AT = {"asterra": (452, 12), "thalmar": (452, 230)}
 EAST = 700             # the width of the whole sea once they are in it
 
@@ -33,150 +25,18 @@ def raise_continents(g):
     put, folk, build, station, foe, person, drop, coins, item, task = (g[k] for k in
         ("put", "folk", "build", "station", "foe", "person", "drop", "coins", "item", "task"))
     quest, kill, bring, speak, visit, choose = (g[k] for k in ("quest", "kill", "bring", "speak", "visit", "choose"))
-    inside, door = interiors(g)
     sky_and_sea_items(g)
     world = M["world"]
-    rng = random.Random(4096)
 
-    # ================================================================ the sea, widened
-    old_w, height = world["size"]
-    wet = set()
-    for x, y, w, h in world["water"]:
-        wet |= _strip(x, y, w, h)
-    wet |= _strip(old_w, 0, EAST - old_w, height)
-    world["size"] = [EAST, height]
-
-    taken = set()      # tiles spoken for, with room to pass
-    hostile_free = []  # spots no creature may come near
-    land = {}          # continent -> its tiles
-    roads = {}
-
-    def cell(isle, col, row):
-        ox, oy = AT[isle]
-        return ox + col * CELL_W, oy + row * CELL_H
-
-    def centre(isle, col, row):
-        x, y = cell(isle, col, row)
-        return x + CELL_W // 2, y + CELL_H // 2
-
-    for isle, (ox, oy) in AT.items():
-        wave = [rng.uniform(0, 6.28) for _ in range(4)]
-        ground = set()
-        for x in range(ox, ox + W):
-            for y in range(oy, oy + H):
-                edge = min(x - ox, y - oy, ox + W - 1 - x, oy + H - 1 - y)
-                depth = 5.0 + 3.5 * math.sin((x + y) / 13.0 + wave[0]) + 2.5 * math.sin((x - y) / 6.0 + wave[1])
-                if edge >= depth:
-                    ground.add((x, y))
-        # roads through the middle of every region, both ways
-        net = set()
-        for row in range(3):
-            y = centre(isle, 0, row)[1]
-            net |= _strip(centre(isle, 0, row)[0], y - 1, CELL_W * 2 + 1, 3)
-        for col in range(3):
-            x = centre(isle, col, 0)[0]
-            net |= _strip(x - 1, centre(isle, col, 0)[1], 3, CELL_H * 2 + 1)
-        roads[isle] = net
-        land[isle] = ground
-
-    # -------------------------------------------------------- lakes and jetties
-    def lake(isle, col, row, dx, dy, rx, ry):
-        cx, cy = centre(isle, col, row)
-        cx, cy = cx + dx, cy + dy
-        w = rng.uniform(0, 6.28)
-        for x in range(cx - rx - 2, cx + rx + 3):
-            for y in range(cy - ry - 2, cy + ry + 3):
-                r = 1.0 + 0.14 * math.sin(math.atan2(y - cy, x - cx) * 3 + w)
-                if ((x - cx) / (rx * r)) ** 2 + ((y - cy) / (ry * r)) ** 2 <= 1.0 and (x, y) not in roads[isle]:
-                    land[isle].discard((x, y))
-        return cx, cy, rx, ry
-
-    pools = {"asterra": [lake("asterra", 2, 1, 14, 16, 17, 11), lake("asterra", 0, 2, -16, 14, 9, 7)],
-             "thalmar": [lake("thalmar", 0, 0, 16, 16, 15, 10), lake("thalmar", 2, 1, -18, -18, 12, 9),
-                         lake("thalmar", 1, 2, 18, 16, 16, 10)]}
-
-    jetties = set()
-    def jetty(isle, side, col, row):
-        """A plank way from the road out past the coast, with a mooring at its end."""
-        cx, cy = centre(isle, col, row)
-        ox, oy = AT[isle]
-        planks = set()
-        if side == "west":
-            planks = _strip(ox - 7, cy - 1, cx - ox + 7, 2)
-            end = (ox - 7, cy - 1)
-        elif side == "north":
-            planks = _strip(cx - 1, oy - 7, 2, cy - oy + 7)
-            end = (cx - 1, oy - 7)
-        else:
-            planks = _strip(cx - 1, cy, 2, oy + H + 7 - cy)
-            end = (cx - 1, oy + H + 6)
-        jetties.update(planks)
-        world["objects"].append(["mooring", *end])
-        taken.add(end)
-
-    jetty("asterra", "west", 0, 1); jetty("asterra", "south", 1, 2)
-    jetty("thalmar", "west", 0, 1); jetty("thalmar", "north", 1, 0)
-
-    for isle in AT:
-        roads[isle] = {t for t in roads[isle]}
-        taken |= {(x + dx, y + dy) for x, y in roads[isle] for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
-    taken |= {(x + dx, y + dy) for x, y in jetties for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
-
-    # ================================================================ placing things
-    def footprint(kind, x, y):
-        w, h = FOOT[kind]
-        return _strip(x - (w - 1) // 2, y - (h - 1) // 2, w, h)
-
-    def spot(isle, col, row, want, shape=((0, 0),), room=1, far=0):
-        """The free place nearest `want`, within the region."""
-        left, top = cell(isle, col, row)
-        ground = land[isle]
-        for r in range(0, 60):
-            ring = [(want[0] + dx, want[1] + dy) for dx in range(-r, r + 1) for dy in range(-r, r + 1) if max(abs(dx), abs(dy)) == r]
-            rng.shuffle(ring)
-            for x, y in ring:
-                if not (left + 2 <= x < left + CELL_W - 2 and top + 2 <= y < top + CELL_H - 2):
-                    continue
-                tiles = [(x + a, y + b) for a, b in shape]
-                if all(t in ground and t not in taken for t in tiles) and all(
-                        (a + dx, b + dy) in ground for a, b in tiles for dx in range(-room, room + 1) for dy in range(-room, room + 1)):
-                    if far and any(max(abs(x - a), abs(y - b)) < far for a, b in hostile_free):
-                        continue
-                    return x, y
-        raise AssertionError(f"no room on {isle} {col},{row} near {want}")
-
-    def claim(tiles, room=1):
-        taken.update((x + dx, y + dy) for x, y in tiles for dx in range(-room, room + 1) for dy in range(-room, room + 1))
-
-    def thing(isle, col, row, kind, dx, dy):
-        cx, cy = centre(isle, col, row)
-        at = spot(isle, col, row, (cx + dx, cy + dy), room=2)
-        world["objects"].append([kind, *at])
-        claim([at])
-        return at
-
-    def scatter(isle, col, row, kind, count, dx, dy, spread=9):
-        for _ in range(count):
-            thing(isle, col, row, kind, dx + rng.randint(-spread, spread), dy + rng.randint(-spread, spread))
-
-    def raise_up(isle, col, row, kind, dx, dy):
-        w, h = FOOT[kind]
-        shape = [(x - (w - 1) // 2, y - (h - 1) // 2) for x in range(w) for y in range(h)]
-        cx, cy = centre(isle, col, row)
-        at = spot(isle, col, row, (cx + dx, cy + dy), shape, room=1)
-        world["structures"].append([kind, *at])
-        claim(footprint(kind, *at), 1)
-
-    def who(isle, col, row, kind, dx, dy):
-        cx, cy = centre(isle, col, row)
-        hostile = N[kind]["hostile"]
-        at = spot(isle, col, row, (cx + dx, cy + dy), room=2, far=15 if hostile else 0)
-        world["npcs"].append([kind, *at])
-        claim([at])
-
-    def pack(isle, col, row, kind, count, dx, dy, spread=10):
-        for _ in range(count):
-            who(isle, col, row, kind, dx + rng.randint(-spread, spread), dy + rng.randint(-spread, spread))
+    realm = Realm(g, AT, 4096, EAST)
+    rng = realm.rng
+    thing, stand, raise_up, who, pack = realm.thing, realm.stand, realm.raise_up, realm.who, realm.pack
+    for args in [("asterra", 2, 1, 14, 16, 17, 11), ("asterra", 0, 2, -16, 14, 9, 7),
+                 ("thalmar", 0, 0, 16, 16, 15, 10), ("thalmar", 2, 1, -18, -18, 12, 9), ("thalmar", 1, 2, 18, 16, 16, 10)]:
+        realm.lake(*args)
+    realm.jetty("asterra", "west", 0, 1); realm.jetty("asterra", "south", 1, 2)
+    realm.jetty("thalmar", "west", 0, 1); realm.jetty("thalmar", "north", 1, 0)
+    realm.keep_clear()
 
     # ================================================================ creatures
     def beast(k, name, look, level, skin, weak, drops, style="melee", cloth="#4a3a30", aggro=3, **kw):
@@ -245,17 +105,6 @@ def raise_continents(g):
           gather={"mining": 0.08, "herbalism": 0.1, "farming": 0.1}, xp={"agility": 1.15})
 
     # ================================================================ regions
-    def region(isle, col, row, rid, name, level, ground, path, sky, prop, prop_color, scatter_n, dx=0, dy=0):
-        left, top = cell(isle, col, row)
-        cx, cy = centre(isle, col, row)
-        # the outer regions reach over the water to their jetties
-        west, north, south = 8 if col == 0 else 0, 8 if row == 0 else 0, 8 if row == 2 else 0
-        world["areas"][rid] = dict(name=name, at=[left - west, top - north], size=[CELL_W + west, CELL_H + north + south], spawn=[cx + dx, cy + dy], level=level,
-                                   ground=ground, path=path, edge="#4a5a3a", sky=sky, prop=prop, prop_color=prop_color,
-                                   scatter=scatter_n, island=True, isle=isle,
-                                   relief=RELIEF.get(rid, [0.5, "grass", "meadow"]))
-        hostile_free.append((cx + dx, cy + dy))
-
     green = ["#7ab868", "#70ac60", "#86c474"]; gold = ["#c8c060", "#bcb458", "#d4cc6a"]; pale = ["#b8c4d8", "#acb8cc", "#c4d0e4"]
     snow = ["#dce4f0", "#d0d8e8", "#e8eef8"]; dusk = ["#6a648a", "#605a80", "#767096"]; stone = ["#948c84", "#8a827a", "#a0988e"]
     red = ["#b8684a", "#aa5e42", "#c47456"]; marsh = ["#5a7a50", "#506e48", "#66865a"]; sand = ["#d8c088", "#ceb67e", "#e4cc94"]
@@ -284,38 +133,14 @@ def raise_continents(g):
     }
     for isle, rows in plan.items():
         for entry in rows:
-            region(isle, *entry)
+            realm.region(isle, RELIEF, *entry)
 
     # ================================================================ kingdoms
-    def castle(isle, col, row, banner):
-        """A walled court north of the crossroads, open to the south."""
-        cx, cy = centre(isle, col, row)
-        x, y, w, h = cx - 17, cy - 28, 35, 20
-        gate = x + w // 2 - 2
-        walls = [[x, y, w, 1], [x, y, 1, h], [x + w - 1, y, 1, h], [x, y + h - 1, gate - x, 1], [gate + 5, y + h - 1, x + w - gate - 5, 1]]
-        world["walls"] += walls
-        for r in walls:
-            claim(_strip(*r), 1)
-        for at in [(x - 1, y - 1), (x + w - 1, y - 1), (x - 1, y + h - 1), (x + w - 1, y + h - 1)]:
-            world["structures"].append(["tower", *at])
-            claim(footprint("tower", *at), 1)
-        for at in [(gate - 1, y + h), (gate + 5, y + h)]:
-            world["structures"].append([banner, *at])
-            claim([at], 0)
-        return cx, y
-
     for isle, col, row, banner in [("asterra", 1, 1, "banner_sapphire"), ("thalmar", 1, 1, "banner_emerald")]:
-        castle(isle, col, row, banner)
+        realm.castle(isle, col, row, banner)
 
-    def town(isle, col, row):
-        for dx, dy in [(-14, 9), (-7, 14), (9, 9), (16, 14), (-18, -9), (18, -9)]:
-            raise_up(isle, col, row, "house", dx, dy)
-        raise_up(isle, col, row, "well", 6, 6)
-        for kind, dx, dy in [("bank", -6, 5), ("range", -11, 5), ("furnace", 9, 5), ("anvil", 13, 5),
-                             ("workbench", -9, -5), ("loom", -13, -5), ("cauldron", 8, -5), ("spring", 4, -4), ("prayer_altar", 14, -5)]:
-            thing(isle, col, row, kind, dx, dy)
-
-    town("asterra", 0, 1); town("asterra", 1, 1); town("thalmar", 0, 1); town("thalmar", 1, 1)
+    for isle, col in [("asterra", 0), ("asterra", 1), ("thalmar", 0), ("thalmar", 1)]:
+        realm.town(isle, col, 1)
     for kind, isle, col, row, dx, dy in [("trim_frame", "asterra", 1, 1, 17, 5), ("trim_table", "thalmar", 1, 1, 17, 5),
                                          ("trim_bench", "asterra", 0, 1, 17, 5), ("trim_frame", "thalmar", 0, 1, 17, 5)]:
         thing(isle, col, row, kind, dx, dy)
@@ -333,32 +158,7 @@ def raise_continents(g):
                 raise_up(isle, col, row, kind, rng.randint(-32, 32), rng.randint(-28, 28))
 
     # ================================================================ ways underground
-    holes = {}
-    def way(isle, col, row, mid, key, name, model, color, dx, dy, inner):
-        cx, cy = centre(isle, col, row)
-        at = spot(isle, col, row, (cx + dx, cy + dy), ((0, 0), (0, 1), (-1, 1), (1, 1)), room=2)
-        claim([at, (at[0], at[1] + 1)], 2)
-        hostile_free.append(at)
-        holes[mid] = (isle, col, row)
-        door("world", at, mid, inner, key, name, model, color)
-
-    def cavern(mid, name, floor, wall, sky, prop, seed):
-        return inside(mid, name, [56, 56], [(22, 44, 12, 9), (6, 28, 18, 12), (32, 26, 18, 14), (16, 4, 24, 16)],
-                      [(26, 34, 4, 10), (22, 32, 12, 4), (26, 18, 4, 16)], floor, wall, sky, prop, seed, style="rock")
-    def mine(mid, name, floor, wall, sky, seed):
-        return inside(mid, name, [56, 56], [(22, 44, 12, 9), (6, 26, 16, 14), (34, 28, 16, 12), (8, 4, 14, 14), (30, 4, 20, 16)],
-                      [(26, 34, 4, 10), (22, 32, 12, 4), (12, 18, 4, 8), (40, 20, 4, 8), (22, 8, 8, 4)], floor, wall, sky, "rock", seed, style="rock")
-    def vault(mid, name, floor, wall, sky, seed):
-        m = inside(mid, name, [48, 64], [(18, 52, 12, 9), (8, 36, 32, 10), (6, 20, 12, 10), (30, 20, 12, 10), (12, 3, 24, 12)],
-                   [(22, 46, 4, 6), (10, 30, 4, 6), (34, 30, 4, 6), (18, 22, 12, 4), (22, 15, 4, 7)], floor, wall, sky, "bones", seed)
-        build(m, "column", [(x, y) for x in (13, 20, 27, 34) for y in (38, 43)]); build(m, "tomb", [(8, 22), (40, 22), (8, 27), (40, 27)])
-        return m
-    def hall(mid, name, floor, wall, sky, seed, banner):
-        m = inside(mid, name, [44, 40], [(8, 6, 28, 30)], [], floor, wall, sky, "crate", seed)
-        build(m, "column", [(x, y) for x in (13, 30) for y in (11, 17, 23, 29)]); build(m, "throne", [(21, 8)])
-        build(m, banner, [(18, 8), (25, 8), (12, 8), (31, 8)])
-        put(m, "bank", [(10, 32)]); put(m, "range", [(33, 32)])
-        return m
+    way, cavern, mine, vault, hall = realm.way, realm.cavern, realm.mine, realm.vault, realm.hall
 
     # ---- every depth is level underfoot
     a_hall = hall("astra_hall", "The Hall of Caer Astra", ["#c8ccdc", "#bcc0d0", "#d4d8e8"], "#9aa0c0", "#141830", 601, "banner_sapphire")
@@ -414,9 +214,6 @@ def raise_continents(g):
         put(m, "locked_coffer", [(13, 4), (34, 4)])
 
     # ================================================================ what grows and can be worked
-    def stand(isle, col, row, kind, count, dx, dy, spread=9):
-        scatter(isle, col, row, kind, count, dx, dy, spread)
-
     # Asterra
     for kind, n, dx, dy in [("wheat_field", 10, -20, -18), ("barley_field", 8, 20, -18), ("flax_field", 8, 20, 18), ("sunfruit_vine", 5, -20, 18)]:
         stand("asterra", 0, 0, kind, n, dx, dy, 6)
@@ -645,20 +442,7 @@ def raise_continents(g):
          [kill("Kill Grath, the Mud Tyrant, in the Mire Caves.", "mud_tyrant", 1, "delver_brakka", "North-west, in Reedmarsh.", "She'll want the boot back. Never mind. Here.", "Thank you.")],
          {"attack": 7000, "herbalism": 3000}, {"healing_draught": 8, "copper_coin": 1200})
 
-    # ---------------------------------------------------------- and the sea is written back
-    everything = set()
-    for isle in AT:
-        everything |= land[isle]
-    planks = jetties
-    paths = set(planks)
-    for isle in AT:
-        paths |= roads[isle] & everything
-        # where a road meets a lake, it is carried over
-        paths |= roads[isle]
-    world["paths"] += _rows(paths)
-    wet -= everything
-    wet -= planks
-    world["water"] = _rows(wet)
+    realm.close()
 
 def sky_and_sea_items(g):
     """The two things only these lands give."""

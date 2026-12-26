@@ -298,5 +298,181 @@
     "Champion"
    ]
   ]
+ },
+ "order_presence": {
+  "name": "Order of the Set Place",
+  "ranks": [
+   [
+    0,
+    "Outsider"
+   ],
+   [
+    50,
+    "Squire"
+   ],
+   [
+    100,
+    "Sworn"
+   ],
+   [
+    200,
+    "Knight"
+   ]
+  ],
+  "knights": "presence"
+ },
+ "order_unsaid": {
+  "name": "Wardens of the Unlit Lamp",
+  "ranks": [
+   [
+    0,
+    "Outsider"
+   ],
+   [
+    50,
+    "Squire"
+   ],
+   [
+    100,
+    "Sworn"
+   ],
+   [
+    200,
+    "Knight"
+   ]
+  ],
+  "knights": "unsaid"
+ },
+ "order_mending_hand": {
+  "name": "Knights of the Mended Plate",
+  "ranks": [
+   [
+    0,
+    "Outsider"
+   ],
+   [
+    50,
+    "Squire"
+   ],
+   [
+    100,
+    "Sworn"
+   ],
+   [
+    200,
+    "Knight"
+   ]
+  ],
+  "knights": "mending_hand"
+ },
+ "order_open_question": {
+  "name": "Order of the Long Question",
+  "ranks": [
+   [
+    0,
+    "Outsider"
+   ],
+   [
+    50,
+    "Squire"
+   ],
+   [
+    100,
+    "Sworn"
+   ],
+   [
+    200,
+    "Knight"
+   ]
+  ],
+  "knights": "open_question"
+ },
+ "order_logos": {
+  "name": "Knights of the Open Sky",
+  "ranks": [
+   [
+    0,
+    "Outsider"
+   ],
+   [
+    50,
+    "Squire"
+   ],
+   [
+    100,
+    "Sworn"
+   ],
+   [
+    200,
+    "Knight"
+   ]
+  ],
+  "knights": "logos"
+ },
+ "order_current": {
+  "name": "Wardens of the Current",
+  "ranks": [
+   [
+    0,
+    "Outsider"
+   ],
+   [
+    50,
+    "Squire"
+   ],
+   [
+    100,
+    "Sworn"
+   ],
+   [
+    200,
+    "Knight"
+   ]
+  ],
+  "knights": "current"
+ },
+ "order_six_faces": {
+  "name": "Order of the Six Faces",
+  "ranks": [
+   [
+    0,
+    "Outsider"
+   ],
+   [
+    50,
+    "Squire"
+   ],
+   [
+    100,
+    "Sworn"
+   ],
+   [
+    200,
+    "Knight"
+   ]
+  ],
+  "knights": "six_faces"
+ },
+ "order_calculation": {
+  "name": "Knights of the Null Throne",
+  "ranks": [
+   [
+    0,
+    "Outsider"
+   ],
+   [
+    50,
+    "Squire"
+   ],
+   [
+    100,
+    "Sworn"
+   ],
+   [
+    200,
+    "Knight"
+   ]
+  ],
+  "knights": "calculation"
  }
 }

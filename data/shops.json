@@ -504,5 +504,296 @@
    "adamantine_shield",
    "adamantine_scimitar"
   ]
+ },
+ "ferrywoman_sarn": {
+  "name": "What Sarn carries",
+  "stock": [
+   "cooked_sturgeon",
+   "healing_draught",
+   "arrows",
+   "pickaxe",
+   "hatchet",
+   "bread"
+  ]
+ },
+ "warden_ozh": {
+  "name": "The arsenal of Zul Karath",
+  "stock": [
+   "adamantine_head",
+   "adamantine_body",
+   "adamantine_legs",
+   "adamantine_shield",
+   "adamantine_battleaxe",
+   "emeraldsteel_head",
+   "emeraldsteel_body",
+   "emeraldsteel_legs",
+   "emeraldsteel_shield",
+   "emeraldsteel_battleaxe"
+  ]
+ },
+ "rigger_pell": {
+  "name": "Pell's salvage",
+  "stock": [
+   "cooked_sturgeon",
+   "healing_draught",
+   "arrows",
+   "sigil_stone",
+   "pickaxe"
+  ]
+ },
+ "custodian_tal": {
+  "name": "Stores of the Cathedral",
+  "stock": [
+   "emeraldsteel_head",
+   "emeraldsteel_body",
+   "emeraldsteel_legs",
+   "emeraldsteel_shield",
+   "emeraldsteel_spear",
+   "sapphiresteel_head",
+   "sapphiresteel_body",
+   "sapphiresteel_legs",
+   "sapphiresteel_shield",
+   "sapphiresteel_spear"
+  ]
+ },
+ "kt_ilse": {
+  "name": "Armoury of the Set Place",
+  "stock": [
+   {
+    "item": "order_presence_cape",
+    "faction": "order_presence",
+    "rep": 50
+   },
+   {
+    "item": "order_presence_shield",
+    "faction": "order_presence",
+    "rep": 100
+   },
+   {
+    "item": "order_presence_head",
+    "faction": "order_presence",
+    "rep": 200
+   },
+   {
+    "item": "order_presence_body",
+    "faction": "order_presence",
+    "rep": 200
+   },
+   {
+    "item": "order_presence_legs",
+    "faction": "order_presence",
+    "rep": 200
+   }
+  ]
+ },
+ "kt_auber": {
+  "name": "Armoury of the Unlit Lamp",
+  "stock": [
+   {
+    "item": "order_unsaid_cape",
+    "faction": "order_unsaid",
+    "rep": 50
+   },
+   {
+    "item": "order_unsaid_shield",
+    "faction": "order_unsaid",
+    "rep": 100
+   },
+   {
+    "item": "order_unsaid_head",
+    "faction": "order_unsaid",
+    "rep": 200
+   },
+   {
+    "item": "order_unsaid_body",
+    "faction": "order_unsaid",
+    "rep": 200
+   },
+   {
+    "item": "order_unsaid_legs",
+    "faction": "order_unsaid",
+    "rep": 200
+   }
+  ]
+ },
+ "kt_hollis": {
+  "name": "Armoury of the Mended Plate",
+  "stock": [
+   {
+    "item": "order_mending_hand_cape",
+    "faction": "order_mending_hand",
+    "rep": 50
+   },
+   {
+    "item": "order_mending_hand_shield",
+    "faction": "order_mending_hand",
+    "rep": 100
+   },
+   {
+    "item": "order_mending_hand_head",
+    "faction": "order_mending_hand",
+    "rep": 200
+   },
+   {
+    "item": "order_mending_hand_body",
+    "faction": "order_mending_hand",
+    "rep": 200
+   },
+   {
+    "item": "order_mending_hand_legs",
+    "faction": "order_mending_hand",
+    "rep": 200
+   }
+  ]
+ },
+ "kt_ysra": {
+  "name": "Armoury of the Long Question",
+  "stock": [
+   {
+    "item": "order_open_question_cape",
+    "faction": "order_open_question",
+    "rep": 50
+   },
+   {
+    "item": "order_open_question_shield",
+    "faction": "order_open_question",
+    "rep": 100
+   },
+   {
+    "item": "order_open_question_head",
+    "faction": "order_open_question",
+    "rep": 200
+   },
+   {
+    "item": "order_open_question_body",
+    "faction": "order_open_question",
+    "rep": 200
+   },
+   {
+    "item": "order_open_question_legs",
+    "faction": "order_open_question",
+    "rep": 200
+   }
+  ]
+ },
+ "kt_cael": {
+  "name": "Armoury of the Open Sky",
+  "stock": [
+   {
+    "item": "order_logos_cape",
+    "faction": "order_logos",
+    "rep": 50
+   },
+   {
+    "item": "order_logos_shield",
+    "faction": "order_logos",
+    "rep": 100
+   },
+   {
+    "item": "order_logos_head",
+    "faction": "order_logos",
+    "rep": 200
+   },
+   {
+    "item": "order_logos_body",
+    "faction": "order_logos",
+    "rep": 200
+   },
+   {
+    "item": "order_logos_legs",
+    "faction": "order_logos",
+    "rep": 200
+   }
+  ]
+ },
+ "kt_ossa": {
+  "name": "Armoury of the Current",
+  "stock": [
+   {
+    "item": "order_current_cape",
+    "faction": "order_current",
+    "rep": 50
+   },
+   {
+    "item": "order_current_shield",
+    "faction": "order_current",
+    "rep": 100
+   },
+   {
+    "item": "order_current_head",
+    "faction": "order_current",
+    "rep": 200
+   },
+   {
+    "item": "order_current_body",
+    "faction": "order_current",
+    "rep": 200
+   },
+   {
+    "item": "order_current_legs",
+    "faction": "order_current",
+    "rep": 200
+   }
+  ]
+ },
+ "kt_vrakh": {
+  "name": "Armoury of the Six Faces",
+  "stock": [
+   {
+    "item": "order_six_faces_cape",
+    "faction": "order_six_faces",
+    "rep": 50
+   },
+   {
+    "item": "order_six_faces_shield",
+    "faction": "order_six_faces",
+    "rep": 100
+   },
+   {
+    "item": "order_six_faces_head",
+    "faction": "order_six_faces",
+    "rep": 200
+   },
+   {
+    "item": "order_six_faces_body",
+    "faction": "order_six_faces",
+    "rep": 200
+   },
+   {
+    "item": "order_six_faces_legs",
+    "faction": "order_six_faces",
+    "rep": 200
+   }
+  ]
+ },
+ "kt_unit": {
+  "name": "Armoury of the Null Throne",
+  "stock": [
+   {
+    "item": "order_calculation_cape",
+    "faction": "order_calculation",
+    "rep": 50
+   },
+   {
+    "item": "order_calculation_shield",
+    "faction": "order_calculation",
+    "rep": 100
+   },
+   {
+    "item": "order_calculation_head",
+    "faction": "order_calculation",
+    "rep": 200
+   },
+   {
+    "item": "order_calculation_body",
+    "faction": "order_calculation",
+    "rep": 200
+   },
+   {
+    "item": "order_calculation_legs",
+    "faction": "order_calculation",
+    "rep": 200
+   }
+  ]
  }
 }

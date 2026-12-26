@@ -421,7 +421,7 @@ func toggle_map() -> void:
 		region.goal = _way.tile
 		region.goal_text = _way.label
 	region.walk_to.connect(func(t): command.emit({"t": "walk", "x": t.x, "y": t.y}))
-	_open_info("map", view.map.def.name, region)
+	_open_info("map", view.map.def.name + "  (scroll to zoom)", region)
 
 ## A manuscript, a page at a time. Visions look unlike paper.
 func show_book(id: String, page: int = 0) -> void:

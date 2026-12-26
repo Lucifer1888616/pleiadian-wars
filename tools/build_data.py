@@ -19,6 +19,8 @@ from deeds import do_deeds
 from training import train
 from trimming import set_trimming
 from continents import raise_continents
+from darklands import raise_darklands
+from knighthoods import found_knighthoods
 from talk import TALK
 FAITHS = {}
 
@@ -1661,6 +1663,8 @@ set_trimming(globals())
 compose(M, O)
 settle_isles(globals())
 raise_continents(globals())
+raise_darklands(globals())
+found_knighthoods(globals())
 
 for who, said in TALK.items():
     assert who in N, who
@@ -1710,6 +1714,8 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
                 conds = [{"quest": qid, "stage": "new"}] + [{"quest": r, "stage": "done"} for r in needs(q)]
                 if "standing" in q:
                     conds.append({"rep": [q["faction"], q["standing"]]})
+                if "faith" in q:
+                    conds.append({"faith": q["faith"]})
                 nodes[f"offer_{qid}"] = dict(text=q["offer"], options=[o(q["accept"], do=[["start_quest", qid]]), o("Not now.")])
                 label = "Contract" if q.get("repeat") else "About"
                 reports.append(o(f"{label}: {q['name']}", f"offer_{qid}", {"all": conds}))

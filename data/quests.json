@@ -7530,5 +7530,1786 @@
   },
   "campaign": "main",
   "optional": true
+ },
+ "vez_landfall": {
+  "name": "The Black Iron Shore",
+  "giver": "ferrywoman_sarn",
+  "requires": "",
+  "offer": "The warden likes to see new faces before something eats them. Walk east and show yours.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Present yourself to Warden Ozh at Zul Karath.",
+    "to": "warden_ozh",
+    "done": "Still whole. Good. I have more work than watch.",
+    "reply": "Name it.",
+    "working": "Still whole. Good. I have more work than watch.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "agility": 2000,
+    "sailing": 2000
+   },
+   "items": {
+    "copper_coin": 800
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "vez_hounds": {
+  "name": "What Follows the Tithe",
+  "giver": "warden_ozh",
+  "requires": "vez_landfall",
+  "offer": "Ash hounds took to the Tallow Fields when the collectors stopped coming. They had learned to eat what the collectors left.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Put down 8 ash hounds in the Tallow Fields.",
+    "kill": {
+     "npc": "ash_hound",
+     "count": 8
+    },
+    "to": "warden_ozh",
+    "working": "North-west of the city.",
+    "done": "The fields can be walked. Next, what drove them.",
+    "reply": "What is it?"
+   },
+   {
+    "journal": "Kill Hesk, the Tallow Shepherd.",
+    "kill": {
+     "npc": "tallow_shepherd",
+     "count": 1
+    },
+    "to": "warden_ozh",
+    "working": "Far north of the Tallow Fields.",
+    "done": "He fed them. He called them his congregation. That is the end of that service.",
+    "reply": "Good."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 9000,
+    "strength": 9000
+   },
+   "items": {
+    "adamantine_head": 1,
+    "copper_coin": 1200
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "vez_ledger": {
+  "name": "The Tithe Roll",
+  "giver": "confessor_mazra",
+  "requires": "vez_landfall",
+  "offer": "Read what we took. Not what we said of it: the roll itself, at the Tallow Fields. Then read the inquisitor's page in the Bone Reach.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Read the Tithe Roll and the torn page.",
+    "read": [
+     "tithe_ledger",
+     "inquisitors_doubt"
+    ],
+    "to": "confessor_mazra",
+    "working": "One north-west of the city, one east.",
+    "done": "Now you know what I know. What do you make of the man who walked to the coast?",
+    "reply": "Let me think."
+   },
+   {
+    "journal": "Answer Mazra about the inquisitor.",
+    "to": "confessor_mazra",
+    "done": "Well?",
+    "working": "Well?",
+    "choices": [
+     {
+      "reply": "He did the one thing left to him.",
+      "value": "left",
+      "answer": "He did. I did not. Sit a while.",
+      "rep": {}
+     },
+     {
+      "reply": "He should have stayed and opened the doors.",
+      "value": "doors",
+      "answer": "Harsher, and I think right. I have the keys still.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "discernment": 8000,
+    "contemplation": 6000
+   },
+   "items": {
+    "relic": 3
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "vez_hierarch": {
+  "name": "The Red Hierarch",
+  "giver": "warden_ozh",
+  "requires": "vez_hounds",
+  "offer": "Under the Bone Reach a priest still says the offices, and the dead still rise to answer him.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Silence the Red Hierarch in his crypt.",
+    "kill": {
+     "npc": "red_hierarch",
+     "count": 1
+    },
+    "to": "warden_ozh",
+    "working": "East of the city. He wards one way of fighting, then another.",
+    "done": "The revenants lay down where they stood. I have not seen that before.",
+    "reply": "Let them rest."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 15000,
+    "defense": 15000,
+    "vitality": 10000
+   },
+   "items": {
+    "emeraldsteel_body": 1,
+    "copper_coin": 2500
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "vez_face": {
+  "name": "The Sixth Face",
+  "giver": "confessor_mazra",
+  "requires": [
+   "vez_hierarch",
+   "faces_rite"
+  ],
+  "offer": "Five Faces are broken. Perpetuity is not, and it is inside the Cube, waiting to begin again. I taught people to love it. Break it for me.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Destroy Aeternax, the Sixth Face, inside the Black Cube.",
+    "kill": {
+     "npc": "sixth_face",
+     "count": 1
+    },
+    "to": "confessor_mazra",
+    "working": "South-east, through the seam. Watch for the ring.",
+    "done": "It asked to be continued, at the end, did it not? They all ask.",
+    "reply": "It did."
+   },
+   {
+    "journal": "Say what Mazra should do now.",
+    "to": "confessor_mazra",
+    "done": "I have nothing left to confess people to. What shall I do?",
+    "working": "I have nothing left to confess people to. What shall I do?",
+    "choices": [
+     {
+      "reply": "Tell what happened, to anyone who will hear.",
+      "value": "tell",
+      "answer": "A small congregation. I accept.",
+      "rep": {}
+     },
+     {
+      "reply": "Rest.",
+      "value": "rest",
+      "answer": "I had forgotten that was permitted.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 24000,
+    "strength": 22000,
+    "defense": 20000
+   },
+   "items": {
+    "face_blade": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "faces_rite": {
+  "name": "Three Oaths Refused or Given",
+  "giver": "confessor_mazra",
+  "requires": "",
+  "offer": "Three stones ask what the Covenant asks. Put your hand to each. You need not say yes to any of them to be let in: you need only hear them out.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Lay a hand on the three oath stones.",
+    "visit": [
+     "face_stone_1",
+     "face_stone_2",
+     "face_stone_3"
+    ],
+    "to": "confessor_mazra",
+    "working": "The Tallow Fields, the Pit Marsh and the Crimson Peaks.",
+    "done": "You heard them. What did you want to answer?",
+    "reply": "Let me think."
+   },
+   {
+    "journal": "Answer Mazra.",
+    "to": "confessor_mazra",
+    "done": "What did you want to say?",
+    "working": "What did you want to say?",
+    "choices": [
+     {
+      "reply": "Yes. I would like something to last.",
+      "value": "last",
+      "answer": "Honest. Most of us began there. The shrine is open, and so is the door out.",
+      "rep": {}
+     },
+     {
+      "reply": "No. But I will keep what I learned.",
+      "value": "learned",
+      "answer": "Stranger members we have had. The shrine is open.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "devotion": 6000,
+    "strength": 5000
+   },
+   "items": {
+    "six_faces_cloak": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "vez_warrens": {
+  "name": "The Mother of Pits",
+  "giver": "ferrywoman_sarn",
+  "requires": "vez_landfall",
+  "offer": "The pit wyrms have a mother in the Slag Warrens. My brother mined there. Mined.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Kill the Mother of Pits in the Slag Warrens.",
+    "kill": {
+     "npc": "pit_mother",
+     "count": 1
+    },
+    "to": "ferrywoman_sarn",
+    "working": "North, in the Scoria Hills.",
+    "done": "I will tell his children it is done. That is something to tell.",
+    "reply": "I am sorry."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "mining": 10000,
+    "herbalism": 6000,
+    "vitality": 8000
+   },
+   "items": {
+    "emeraldsteel_head": 1,
+    "healing_draught": 10
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "vez_iron": {
+  "name": "Iron for the Gate",
+  "giver": "warden_ozh",
+  "requires": "vez_landfall",
+  "offer": "The gate hinges are older than the war. Bring me adamantine bars or we will be defending a hole.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring Ozh 6 adamantine bars.",
+    "bring": {
+     "adamantine_bar": 6
+    },
+    "to": "warden_ozh",
+    "working": "Mine it in the Scoria Hills.",
+    "done": "It will close. A fine thing in a gate.",
+    "reply": "Gladly."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "smithing": 14000,
+    "mining": 9000
+   },
+   "items": {
+    "copper_coin": 5000
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "axi_landfall": {
+  "name": "Unresolved Quantity",
+  "giver": "rigger_pell",
+  "requires": "",
+  "offer": "The custodian logs arrivals. Unlogged things get recycled. Go and get logged.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Report to Tal at the Cathedral of Machines.",
+    "to": "custodian_tal",
+    "done": "Logged. You are now an exception with a number.",
+    "reply": "Charmed.",
+    "working": "Logged. You are now an exception with a number.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "agility": 2500,
+    "sailing": 2500
+   },
+   "items": {
+    "copper_coin": 800
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "axi_scrap": {
+  "name": "Flats and Colossi",
+  "giver": "rigger_pell",
+  "requires": "axi_landfall",
+  "offer": "Something on the flats is building itself out of my salvage.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Smash 10 scrap crawlers.",
+    "kill": {
+     "npc": "scrap_crawler",
+     "count": 10
+    },
+    "to": "rigger_pell",
+    "working": "North-west of the Cathedral.",
+    "done": "That starves it. Now it has to come out.",
+    "reply": "And then?"
+   },
+   {
+    "journal": "Bring down the Scrap Colossus.",
+    "kill": {
+     "npc": "scrap_colossus",
+     "count": 1
+    },
+    "to": "rigger_pell",
+    "working": "Far south-west of the flats.",
+    "done": "Look at all those parts! I am a rich rigger. Here is your share.",
+    "reply": "Enjoy them."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 9000,
+    "defense": 9000,
+    "crafting": 6000
+   },
+   "items": {
+    "adamantine_body": 1,
+    "copper_coin": 1500
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "axi_logs": {
+  "name": "The Room He Left",
+  "giver": "custodian_tal",
+  "requires": "axi_landfall",
+  "offer": "AION-7 left a log. The choir says it is corrupt. Read it, and the First Axiom, and tell me which is.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Read the First Axiom and the log of AION-7.",
+    "read": [
+     "first_axiom",
+     "aion_log"
+    ],
+    "to": "custodian_tal",
+    "working": "One by the Cathedral, one in the Archive Fields.",
+    "done": "Well? Which is corrupt?",
+    "reply": "Let me think."
+   },
+   {
+    "journal": "Tell Tal.",
+    "to": "custodian_tal",
+    "done": "Which?",
+    "working": "Which?",
+    "choices": [
+     {
+      "reply": "The axiom assumes its own answer.",
+      "value": "axiom",
+      "answer": "Do not say it loudly in the nave.",
+      "rep": {}
+     },
+     {
+      "reply": "Neither. They want different things.",
+      "value": "neither",
+      "answer": "Want. You have introduced want. The choir will be days.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "discernment": 9000,
+    "dimensional_studies": 7000
+   },
+   "items": {
+    "relic": 3
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "axi_cantor": {
+  "name": "The Cantor Prime",
+  "giver": "custodian_tal",
+  "requires": "axi_scrap",
+  "offer": "The first voice of the choir has stopped singing with the others and begun singing for them. In the Memory Stacks.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Stop the Cantor Prime.",
+    "kill": {
+     "npc": "cantor_prime",
+     "count": 1
+    },
+    "to": "custodian_tal",
+    "working": "East, under the Archive Fields.",
+    "done": "The choir is disagreeing with itself. It has not been this healthy in an age.",
+    "reply": "Long may it last."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "sorcery": 15000,
+    "attack": 13000,
+    "vitality": 12000
+   },
+   "items": {
+    "sapphiresteel_head": 1,
+    "copper_coin": 2500
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "axi_null": {
+  "name": "The Occupant",
+  "giver": "cantor_veil",
+  "requires": [
+   "axi_cantor",
+   "calculation_rite"
+  ],
+  "offer": "I believe in the sum. I do not believe in what has sat down in the empty throne and calls itself the sum. Remove it.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Unseat the Occupant of the Null Throne.",
+    "kill": {
+     "npc": "null_throne",
+     "count": 1
+    },
+    "to": "cantor_veil",
+    "working": "South-east, the deepest chamber. It changes what it wards.",
+    "done": "The throne is empty. It was designed to be. I find that hard, and correct.",
+    "reply": "So do I."
+   },
+   {
+    "journal": "Say what should be done with the seventh throne.",
+    "to": "cantor_veil",
+    "done": "And the throne itself?",
+    "working": "And the throne itself?",
+    "choices": [
+     {
+      "reply": "Leave it empty, and set a watch.",
+      "value": "watch",
+      "answer": "A check on the other six, as drawn.",
+      "rep": {}
+     },
+     {
+      "reply": "Break it.",
+      "value": "break",
+      "answer": "Then something else must check us. Perhaps people who ask.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 24000,
+    "sorcery": 22000,
+    "defense": 20000
+   },
+   "items": {
+    "null_scepter": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "calculation_rite": {
+  "name": "Three Relays",
+  "giver": "cantor_veil",
+  "requires": "",
+  "offer": "Restart the three silent relays so the choir may hear the whole continent. Then bring me stones to run it on.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Restart the three relays.",
+    "visit": [
+     "relay_1",
+     "relay_2",
+     "relay_3"
+    ],
+    "to": "cantor_veil",
+    "working": "The Scrap Flats, the Glass Forest and the Antenna Heights.",
+    "done": "I hear everything again. Now power.",
+    "reply": "How much?"
+   },
+   {
+    "journal": "Bring Veil 20 resonance crystals.",
+    "bring": {
+     "resonance_crystal": 20
+    },
+    "to": "cantor_veil",
+    "working": "Reckoners carry them.",
+    "done": "Sufficient. One question remains, and it is not numerical.",
+    "reply": "Ask."
+   },
+   {
+    "journal": "Answer Veil.",
+    "to": "cantor_veil",
+    "done": "If all of you could be expressed, would the expression be you?",
+    "working": "If all of you could be expressed, would the expression be you?",
+    "choices": [
+     {
+      "reply": "Yes, if nothing were left out.",
+      "value": "yes",
+      "answer": "A clean answer. The shrine is open.",
+      "rep": {}
+     },
+     {
+      "reply": "No. It would be about me.",
+      "value": "no",
+      "answer": "Unreduced. Irreducible, perhaps. The shrine is open in any case.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "crafting": 7000,
+    "dimensional_studies": 7000
+   },
+   "items": {
+    "calculation_cloak": 1
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "axi_deep": {
+  "name": "What Swims in the Coolant",
+  "giver": "custodian_tal",
+  "requires": "axi_landfall",
+  "offer": "The coolant is running warm because something large is living in it.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Kill the Coolant Leviathan in the Coolant Ducts.",
+    "kill": {
+     "npc": "coolant_leviathan",
+     "count": 1
+    },
+    "to": "custodian_tal",
+    "working": "South, beside the mere.",
+    "done": "Temperature falling. I could almost be grateful. Logged as grateful.",
+    "reply": "You're welcome."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "fishing": 8000,
+    "vitality": 10000,
+    "defense": 9000
+   },
+   "items": {
+    "emeraldsteel_legs": 1,
+    "copper_coin": 1500
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "axi_parts": {
+  "name": "Spares for the Nave",
+  "giver": "custodian_tal",
+  "requires": "axi_landfall",
+  "offer": "Half the filters are seized and the choir will not admit that it breathes dust. Adamantine bars would do.",
+  "accept": "I'll do it.",
+  "stages": [
+   {
+    "journal": "Bring Tal 6 adamantine bars.",
+    "bring": {
+     "adamantine_bar": 6
+    },
+    "to": "custodian_tal",
+    "working": "The Cog Hills and the shafts beneath them.",
+    "done": "Fitted. The choir has thanked the filters.",
+    "reply": "Not me?"
+   }
+  ],
+  "reward": {
+   "xp": {
+    "smithing": 14000,
+    "mining": 9000
+   },
+   "items": {
+    "copper_coin": 5000
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
+ "presence_vigil": {
+  "name": "Set Place: The Vigil",
+  "giver": "kt_ilse",
+  "requires": "",
+  "offer": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat 10 reef crabs for the Set Place.",
+    "kill": {
+     "npc": "reef_crab",
+     "count": 10
+    },
+    "to": "kt_ilse",
+    "working": "Keep your feet and your temper.",
+    "done": "Watch kept. Take the mantle: you are a squire now.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 3200,
+    "vitality": 2000
+   },
+   "items": {
+    "order_presence_cape": 1
+   },
+   "rep": {
+    "order_presence": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "presence"
+ },
+ "presence_trial": {
+  "name": "Set Place: The Trial",
+  "giver": "kt_ilse",
+  "requires": "presence_vigil",
+  "offer": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Bring Dame Ilse 8 cooked river trout.",
+    "bring": {
+     "cooked_trout": 8
+    },
+    "to": "kt_ilse",
+    "working": "The smiths and the hunters can tell you where.",
+    "done": "Stored. Now the harder part.",
+    "reply": "Name it."
+   },
+   {
+    "journal": "Defeat 8 mist drifters.",
+    "kill": {
+     "npc": "mist_drifter",
+     "count": 8
+    },
+    "to": "kt_ilse",
+    "working": "Do not go hungry.",
+    "done": "You came back, which is most of it. The shield is yours.",
+    "reply": "I'll bear it."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 2880,
+    "defense": 2880
+   },
+   "items": {
+    "order_presence_shield": 1
+   },
+   "rep": {
+    "order_presence": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "presence"
+ },
+ "presence_accolade": {
+  "name": "Set Place: The Accolade",
+  "giver": "kt_ilse",
+  "requires": "presence_trial",
+  "offer": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat Red Hark, bandit captain.",
+    "kill": {
+     "npc": "bandit_captain",
+     "count": 1
+    },
+    "to": "kt_ilse",
+    "working": "When the ground glows, move.",
+    "done": "Then kneel, and choose what you swear.",
+    "reply": "I am ready."
+   },
+   {
+    "journal": "Swear your vow before Dame Ilse.",
+    "to": "kt_ilse",
+    "done": "What do you swear?",
+    "working": "What do you swear?",
+    "choices": [
+     {
+      "reply": "To shield whoever cannot shield themselves.",
+      "value": "shield",
+      "answer": "Rise. That is a hard one to keep, which is why we say it aloud.",
+      "rep": {}
+     },
+     {
+      "reply": "To keep faith with the order.",
+      "value": "order",
+      "answer": "Rise. Keep it with your eyes open, or it is not worth having.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 4800,
+    "strength": 4800,
+    "defense": 4800
+   },
+   "items": {
+    "order_presence_head": 1,
+    "order_presence_body": 1,
+    "order_presence_legs": 1
+   },
+   "rep": {
+    "order_presence": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "presence"
+ },
+ "unsaid_vigil": {
+  "name": "Unlit Lamp: The Vigil",
+  "giver": "kt_auber",
+  "requires": "",
+  "offer": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat 10 mist drifters for the Unlit Lamp.",
+    "kill": {
+     "npc": "mist_drifter",
+     "count": 10
+    },
+    "to": "kt_auber",
+    "working": "Keep your feet and your temper.",
+    "done": "Watch kept. Take the mantle: you are a squire now.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 3200,
+    "vitality": 2000
+   },
+   "items": {
+    "order_unsaid_cape": 1
+   },
+   "rep": {
+    "order_unsaid": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "unsaid"
+ },
+ "unsaid_trial": {
+  "name": "Unlit Lamp: The Trial",
+  "giver": "kt_auber",
+  "requires": "unsaid_vigil",
+  "offer": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Bring Sir Auber 3 silversteel bar.",
+    "bring": {
+     "silversteel_bar": 3
+    },
+    "to": "kt_auber",
+    "working": "The smiths and the hunters can tell you where.",
+    "done": "Stored. Now the harder part.",
+    "reply": "Name it."
+   },
+   {
+    "journal": "Defeat 8 barrow wights.",
+    "kill": {
+     "npc": "barrow_wight",
+     "count": 8
+    },
+    "to": "kt_auber",
+    "working": "Do not go hungry.",
+    "done": "You came back, which is most of it. The shield is yours.",
+    "reply": "I'll bear it."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 4800,
+    "defense": 4800
+   },
+   "items": {
+    "order_unsaid_shield": 1
+   },
+   "rep": {
+    "order_unsaid": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "unsaid"
+ },
+ "unsaid_accolade": {
+  "name": "Unlit Lamp: The Accolade",
+  "giver": "kt_auber",
+  "requires": "unsaid_trial",
+  "offer": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat The Lord Under Eastwold.",
+    "kill": {
+     "npc": "crypt_lord",
+     "count": 1
+    },
+    "to": "kt_auber",
+    "working": "When the ground glows, move.",
+    "done": "Then kneel, and choose what you swear.",
+    "reply": "I am ready."
+   },
+   {
+    "journal": "Swear your vow before Sir Auber.",
+    "to": "kt_auber",
+    "done": "What do you swear?",
+    "working": "What do you swear?",
+    "choices": [
+     {
+      "reply": "To shield whoever cannot shield themselves.",
+      "value": "shield",
+      "answer": "Rise. That is a hard one to keep, which is why we say it aloud.",
+      "rep": {}
+     },
+     {
+      "reply": "To keep faith with the order.",
+      "value": "order",
+      "answer": "Rise. Keep it with your eyes open, or it is not worth having.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 8000,
+    "strength": 8000,
+    "defense": 8000
+   },
+   "items": {
+    "order_unsaid_head": 1,
+    "order_unsaid_body": 1,
+    "order_unsaid_legs": 1
+   },
+   "rep": {
+    "order_unsaid": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "unsaid"
+ },
+ "mending_hand_vigil": {
+  "name": "Mended Plate: The Vigil",
+  "giver": "kt_hollis",
+  "requires": "",
+  "offer": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat 10 cinder salamanders for the Mended Plate.",
+    "kill": {
+     "npc": "cinder_salamander",
+     "count": 10
+    },
+    "to": "kt_hollis",
+    "working": "Keep your feet and your temper.",
+    "done": "Watch kept. Take the mantle: you are a squire now.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 3200,
+    "vitality": 2000
+   },
+   "items": {
+    "order_mending_hand_cape": 1
+   },
+   "rep": {
+    "order_mending_hand": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "mending_hand"
+ },
+ "mending_hand_trial": {
+  "name": "Mended Plate: The Trial",
+  "giver": "kt_hollis",
+  "requires": "mending_hand_vigil",
+  "offer": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Bring Sir Hollis 8 steel bar.",
+    "bring": {
+     "steel_bar": 8
+    },
+    "to": "kt_hollis",
+    "working": "The smiths and the hunters can tell you where.",
+    "done": "Stored. Now the harder part.",
+    "reply": "Name it."
+   },
+   {
+    "journal": "Defeat 8 rock golems.",
+    "kill": {
+     "npc": "rock_golem",
+     "count": 8
+    },
+    "to": "kt_hollis",
+    "working": "Do not go hungry.",
+    "done": "You came back, which is most of it. The shield is yours.",
+    "reply": "I'll bear it."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 5400,
+    "defense": 5400
+   },
+   "items": {
+    "order_mending_hand_shield": 1
+   },
+   "rep": {
+    "order_mending_hand": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "mending_hand"
+ },
+ "mending_hand_accolade": {
+  "name": "Mended Plate: The Accolade",
+  "giver": "kt_hollis",
+  "requires": "mending_hand_trial",
+  "offer": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat The Brood Mother.",
+    "kill": {
+     "npc": "brood_mother",
+     "count": 1
+    },
+    "to": "kt_hollis",
+    "working": "When the ground glows, move.",
+    "done": "Then kneel, and choose what you swear.",
+    "reply": "I am ready."
+   },
+   {
+    "journal": "Swear your vow before Sir Hollis.",
+    "to": "kt_hollis",
+    "done": "What do you swear?",
+    "working": "What do you swear?",
+    "choices": [
+     {
+      "reply": "To shield whoever cannot shield themselves.",
+      "value": "shield",
+      "answer": "Rise. That is a hard one to keep, which is why we say it aloud.",
+      "rep": {}
+     },
+     {
+      "reply": "To keep faith with the order.",
+      "value": "order",
+      "answer": "Rise. Keep it with your eyes open, or it is not worth having.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 9000,
+    "strength": 9000,
+    "defense": 9000
+   },
+   "items": {
+    "order_mending_hand_head": 1,
+    "order_mending_hand_body": 1,
+    "order_mending_hand_legs": 1
+   },
+   "rep": {
+    "order_mending_hand": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "mending_hand"
+ },
+ "open_question_vigil": {
+  "name": "Long Question: The Vigil",
+  "giver": "kt_ysra",
+  "requires": "",
+  "offer": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat 8 clay walkers for the Long Question.",
+    "kill": {
+     "npc": "clay_walker",
+     "count": 8
+    },
+    "to": "kt_ysra",
+    "working": "Keep your feet and your temper.",
+    "done": "Watch kept. Take the mantle: you are a squire now.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 3200,
+    "vitality": 2000
+   },
+   "items": {
+    "order_open_question_cape": 1
+   },
+   "rep": {
+    "order_open_question": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "open_question"
+ },
+ "open_question_trial": {
+  "name": "Long Question: The Trial",
+  "giver": "kt_ysra",
+  "requires": "open_question_vigil",
+  "offer": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Bring Dame Ysra 3 old relic.",
+    "bring": {
+     "relic": 3
+    },
+    "to": "kt_ysra",
+    "working": "The smiths and the hunters can tell you where.",
+    "done": "Stored. Now the harder part.",
+    "reply": "Name it."
+   },
+   {
+    "journal": "Defeat 10 giant scarabs.",
+    "kill": {
+     "npc": "scarab",
+     "count": 10
+    },
+    "to": "kt_ysra",
+    "working": "Do not go hungry.",
+    "done": "You came back, which is most of it. The shield is yours.",
+    "reply": "I'll bear it."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 1920,
+    "defense": 1920
+   },
+   "items": {
+    "order_open_question_shield": 1
+   },
+   "rep": {
+    "order_open_question": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "open_question"
+ },
+ "open_question_accolade": {
+  "name": "Long Question: The Accolade",
+  "giver": "kt_ysra",
+  "requires": "open_question_trial",
+  "offer": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat The Seven-Eyed Serpent.",
+    "kill": {
+     "npc": "seven_eyed_serpent",
+     "count": 1
+    },
+    "to": "kt_ysra",
+    "working": "When the ground glows, move.",
+    "done": "Then kneel, and choose what you swear.",
+    "reply": "I am ready."
+   },
+   {
+    "journal": "Swear your vow before Dame Ysra.",
+    "to": "kt_ysra",
+    "done": "What do you swear?",
+    "working": "What do you swear?",
+    "choices": [
+     {
+      "reply": "To shield whoever cannot shield themselves.",
+      "value": "shield",
+      "answer": "Rise. That is a hard one to keep, which is why we say it aloud.",
+      "rep": {}
+     },
+     {
+      "reply": "To keep faith with the order.",
+      "value": "order",
+      "answer": "Rise. Keep it with your eyes open, or it is not worth having.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 3200,
+    "strength": 3200,
+    "defense": 3200
+   },
+   "items": {
+    "order_open_question_head": 1,
+    "order_open_question_body": 1,
+    "order_open_question_legs": 1
+   },
+   "rep": {
+    "order_open_question": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "open_question"
+ },
+ "logos_vigil": {
+  "name": "Open Sky: The Vigil",
+  "giver": "kt_cael",
+  "requires": "",
+  "offer": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat 10 down trolls for the Open Sky.",
+    "kill": {
+     "npc": "hill_troll",
+     "count": 10
+    },
+    "to": "kt_cael",
+    "working": "Keep your feet and your temper.",
+    "done": "Watch kept. Take the mantle: you are a squire now.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 4000,
+    "vitality": 2500
+   },
+   "items": {
+    "order_logos_cape": 1
+   },
+   "rep": {
+    "order_logos": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "logos"
+ },
+ "logos_trial": {
+  "name": "Open Sky: The Trial",
+  "giver": "kt_cael",
+  "requires": "logos_vigil",
+  "offer": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Bring Sir Cael 5 mithralite bar.",
+    "bring": {
+     "mithralite_bar": 5
+    },
+    "to": "kt_cael",
+    "working": "The smiths and the hunters can tell you where.",
+    "done": "Stored. Now the harder part.",
+    "reply": "Name it."
+   },
+   {
+    "journal": "Defeat 8 summit wraiths.",
+    "kill": {
+     "npc": "peak_wraith",
+     "count": 8
+    },
+    "to": "kt_cael",
+    "working": "Do not go hungry.",
+    "done": "You came back, which is most of it. The shield is yours.",
+    "reply": "I'll bear it."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 7200,
+    "defense": 7200
+   },
+   "items": {
+    "order_logos_shield": 1
+   },
+   "rep": {
+    "order_logos": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "logos"
+ },
+ "logos_accolade": {
+  "name": "Open Sky: The Accolade",
+  "giver": "kt_cael",
+  "requires": "logos_trial",
+  "offer": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat The Glass Queen.",
+    "kill": {
+     "npc": "glass_queen",
+     "count": 1
+    },
+    "to": "kt_cael",
+    "working": "When the ground glows, move.",
+    "done": "Then kneel, and choose what you swear.",
+    "reply": "I am ready."
+   },
+   {
+    "journal": "Swear your vow before Sir Cael.",
+    "to": "kt_cael",
+    "done": "What do you swear?",
+    "working": "What do you swear?",
+    "choices": [
+     {
+      "reply": "To shield whoever cannot shield themselves.",
+      "value": "shield",
+      "answer": "Rise. That is a hard one to keep, which is why we say it aloud.",
+      "rep": {}
+     },
+     {
+      "reply": "To keep faith with the order.",
+      "value": "order",
+      "answer": "Rise. Keep it with your eyes open, or it is not worth having.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 12000,
+    "strength": 12000,
+    "defense": 12000
+   },
+   "items": {
+    "order_logos_head": 1,
+    "order_logos_body": 1,
+    "order_logos_legs": 1
+   },
+   "rep": {
+    "order_logos": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "logos"
+ },
+ "current_vigil": {
+  "name": "Current: The Vigil",
+  "giver": "kt_ossa",
+  "requires": "",
+  "offer": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat 10 iron crabs for the Current.",
+    "kill": {
+     "npc": "shore_crab",
+     "count": 10
+    },
+    "to": "kt_ossa",
+    "working": "Keep your feet and your temper.",
+    "done": "Watch kept. Take the mantle: you are a squire now.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 4000,
+    "vitality": 2500
+   },
+   "items": {
+    "order_current_cape": 1
+   },
+   "rep": {
+    "order_current": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "current"
+ },
+ "current_trial": {
+  "name": "Current: The Trial",
+  "giver": "kt_ossa",
+  "requires": "current_vigil",
+  "offer": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Bring Commander Ossa 5 mithralite bar.",
+    "bring": {
+     "mithralite_bar": 5
+    },
+    "to": "kt_ossa",
+    "working": "The smiths and the hunters can tell you where.",
+    "done": "Stored. Now the harder part.",
+    "reply": "Name it."
+   },
+   {
+    "journal": "Defeat 8 drowned dwellers.",
+    "kill": {
+     "npc": "drowned",
+     "count": 8
+    },
+    "to": "kt_ossa",
+    "working": "Do not go hungry.",
+    "done": "You came back, which is most of it. The shield is yours.",
+    "reply": "I'll bear it."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 6960,
+    "defense": 6960
+   },
+   "items": {
+    "order_current_shield": 1
+   },
+   "rep": {
+    "order_current": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "current"
+ },
+ "current_accolade": {
+  "name": "Current: The Accolade",
+  "giver": "kt_ossa",
+  "requires": "current_trial",
+  "offer": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat The Forge Warden.",
+    "kill": {
+     "npc": "forge_warden",
+     "count": 1
+    },
+    "to": "kt_ossa",
+    "working": "When the ground glows, move.",
+    "done": "Then kneel, and choose what you swear.",
+    "reply": "I am ready."
+   },
+   {
+    "journal": "Swear your vow before Commander Ossa.",
+    "to": "kt_ossa",
+    "done": "What do you swear?",
+    "working": "What do you swear?",
+    "choices": [
+     {
+      "reply": "To shield whoever cannot shield themselves.",
+      "value": "shield",
+      "answer": "Rise. That is a hard one to keep, which is why we say it aloud.",
+      "rep": {}
+     },
+     {
+      "reply": "To keep faith with the order.",
+      "value": "order",
+      "answer": "Rise. Keep it with your eyes open, or it is not worth having.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 11600,
+    "strength": 11600,
+    "defense": 11600
+   },
+   "items": {
+    "order_current_head": 1,
+    "order_current_body": 1,
+    "order_current_legs": 1
+   },
+   "rep": {
+    "order_current": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "current"
+ },
+ "six_faces_vigil": {
+  "name": "Six Faces: The Vigil",
+  "giver": "kt_vrakh",
+  "requires": "",
+  "offer": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat 12 tithe zealots for the Six Faces.",
+    "kill": {
+     "npc": "tithe_zealot",
+     "count": 12
+    },
+    "to": "kt_vrakh",
+    "working": "Keep your feet and your temper.",
+    "done": "Watch kept. Take the mantle: you are a squire now.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 4800,
+    "vitality": 3000
+   },
+   "items": {
+    "order_six_faces_cape": 1
+   },
+   "rep": {
+    "order_six_faces": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "six_faces"
+ },
+ "six_faces_trial": {
+  "name": "Six Faces: The Trial",
+  "giver": "kt_vrakh",
+  "requires": "six_faces_vigil",
+  "offer": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Bring Commander Vrakh 6 adamantine bar.",
+    "bring": {
+     "adamantine_bar": 6
+    },
+    "to": "kt_vrakh",
+    "working": "The smiths and the hunters can tell you where.",
+    "done": "Stored. Now the harder part.",
+    "reply": "Name it."
+   },
+   {
+    "journal": "Defeat 10 inquisitor of the Facess.",
+    "kill": {
+     "npc": "face_inquisitor",
+     "count": 10
+    },
+    "to": "kt_vrakh",
+    "working": "Do not go hungry.",
+    "done": "You came back, which is most of it. The shield is yours.",
+    "reply": "I'll bear it."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 8880,
+    "defense": 8880
+   },
+   "items": {
+    "order_six_faces_shield": 1
+   },
+   "rep": {
+    "order_six_faces": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "six_faces"
+ },
+ "six_faces_accolade": {
+  "name": "Six Faces: The Accolade",
+  "giver": "kt_vrakh",
+  "requires": "six_faces_trial",
+  "offer": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat The Mother of Pits.",
+    "kill": {
+     "npc": "pit_mother",
+     "count": 1
+    },
+    "to": "kt_vrakh",
+    "working": "When the ground glows, move.",
+    "done": "Then kneel, and choose what you swear.",
+    "reply": "I am ready."
+   },
+   {
+    "journal": "Swear your vow before Commander Vrakh.",
+    "to": "kt_vrakh",
+    "done": "What do you swear?",
+    "working": "What do you swear?",
+    "choices": [
+     {
+      "reply": "To shield whoever cannot shield themselves.",
+      "value": "shield",
+      "answer": "Rise. That is a hard one to keep, which is why we say it aloud.",
+      "rep": {}
+     },
+     {
+      "reply": "To keep faith with the order.",
+      "value": "order",
+      "answer": "Rise. Keep it with your eyes open, or it is not worth having.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 14800,
+    "strength": 14800,
+    "defense": 14800
+   },
+   "items": {
+    "order_six_faces_head": 1,
+    "order_six_faces_body": 1,
+    "order_six_faces_legs": 1
+   },
+   "rep": {
+    "order_six_faces": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "six_faces"
+ },
+ "calculation_vigil": {
+  "name": "Null Throne: The Vigil",
+  "giver": "kt_unit",
+  "requires": "",
+  "offer": "No one is knighted who has not first stood a watch. Show me you can keep one.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat 12 audit hounds for the Null Throne.",
+    "kill": {
+     "npc": "audit_hound",
+     "count": 12
+    },
+    "to": "kt_unit",
+    "working": "Keep your feet and your temper.",
+    "done": "Watch kept. Take the mantle: you are a squire now.",
+    "reply": "Thank you."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "defense": 4800,
+    "vitality": 3000
+   },
+   "items": {
+    "order_calculation_cape": 1
+   },
+   "rep": {
+    "order_calculation": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "calculation"
+ },
+ "calculation_trial": {
+  "name": "Null Throne: The Trial",
+  "giver": "kt_unit",
+  "requires": "calculation_vigil",
+  "offer": "A knight supplies the order before asking anything of it, and then stands where it is hardest.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Bring Marshal Theorem 6 adamantine bar.",
+    "bring": {
+     "adamantine_bar": 6
+    },
+    "to": "kt_unit",
+    "working": "The smiths and the hunters can tell you where.",
+    "done": "Stored. Now the harder part.",
+    "reply": "Name it."
+   },
+   {
+    "journal": "Defeat 10 proof sentinels.",
+    "kill": {
+     "npc": "proof_sentinel",
+     "count": 10
+    },
+    "to": "kt_unit",
+    "working": "Do not go hungry.",
+    "done": "You came back, which is most of it. The shield is yours.",
+    "reply": "I'll bear it."
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 9600,
+    "defense": 9600
+   },
+   "items": {
+    "order_calculation_shield": 1
+   },
+   "rep": {
+    "order_calculation": 50
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "calculation"
+ },
+ "calculation_accolade": {
+  "name": "Null Throne: The Accolade",
+  "giver": "kt_unit",
+  "requires": "calculation_trial",
+  "offer": "One deed remains, and then a vow. Do not take the first lightly or the second quickly.",
+  "accept": "I swear it.",
+  "stages": [
+   {
+    "journal": "Defeat The Coolant Leviathan.",
+    "kill": {
+     "npc": "coolant_leviathan",
+     "count": 1
+    },
+    "to": "kt_unit",
+    "working": "When the ground glows, move.",
+    "done": "Then kneel, and choose what you swear.",
+    "reply": "I am ready."
+   },
+   {
+    "journal": "Swear your vow before Marshal Theorem.",
+    "to": "kt_unit",
+    "done": "What do you swear?",
+    "working": "What do you swear?",
+    "choices": [
+     {
+      "reply": "To shield whoever cannot shield themselves.",
+      "value": "shield",
+      "answer": "Rise. That is a hard one to keep, which is why we say it aloud.",
+      "rep": {}
+     },
+     {
+      "reply": "To keep faith with the order.",
+      "value": "order",
+      "answer": "Rise. Keep it with your eyes open, or it is not worth having.",
+      "rep": {}
+     }
+    ]
+   }
+  ],
+  "reward": {
+   "xp": {
+    "attack": 16000,
+    "strength": 16000,
+    "defense": 16000
+   },
+   "items": {
+    "order_calculation_head": 1,
+    "order_calculation_body": 1,
+    "order_calculation_legs": 1
+   },
+   "rep": {
+    "order_calculation": 100
+   }
+  },
+  "campaign": "main",
+  "optional": true,
+  "faith": "calculation"
  }
 }

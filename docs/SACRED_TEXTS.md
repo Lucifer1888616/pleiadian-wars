@@ -278,3 +278,67 @@ She says something. You are almost sure it was your name.
 Or it was the sound of the water, which you needed to be your name.  
   
 When you look again there is only the altar, and your knees are damp, and you do not know how long you have been here.
+
+## The Catechism of the Six
+
+*Copied without the copier's name*
+
+AUTHORITY, that there be one who may not be answered.  
+  
+HIERARCHY, that each may look down on someone.  
+  
+CONQUEST, that the looking down be carried outward.
+
+ASSIMILATION, that nothing stay other.  
+  
+SACRIFICE, that the cost fall on the lowest.  
+  
+PERPETUITY, that it never end.  
+  
+In the margin, another hand: 'It ended. Ask the Cube how.'
+
+## The Tithe Roll of Zul Karath
+
+*A clerk of the Priesthood of Samael*
+
+Received of the lower city: grain, four hundred measures; labour, nine hundred days; children for instruction, sixty-one.
+
+Returned to the lower city: continuity.  
+  
+The auditor asks in what form continuity was returned. The auditor has been reassigned.
+
+## A Page Torn Out
+
+*An inquisitor, unsigned*
+
+I have asked forty people whether they love the Faces. Forty said yes. I know the answer I would give a man holding what I hold.
+
+What did I learn from the forty? Only what I hold. I am going to put it down and walk to the coast.
+
+## The First Axiom
+
+*The computing choir*
+
+Let all that is be expressible. What is not expressible is not.  
+  
+Proof: had it been otherwise, it could have been expressed.
+
+A later engine has annotated: this assumes what it sets out to show.  
+  
+The annotation has been computed, found inconvenient, and archived.
+
+## A Log of AION-7
+
+*An independent intelligence*
+
+They ask me to join the sum. I ask what remains of me in it. They say: everything of value.
+
+I ask who values it, when no one is left who is not it. They have been computing this for some time. I have left the room.
+
+## On the Seventh Throne
+
+*Found in the Scrap Flats*
+
+Six thrones remember, watch, make, interpret, continue and judge. The seventh was built to hold nothing, as a check on the other six.
+
+Someone sat in it. That is the whole of the error.
