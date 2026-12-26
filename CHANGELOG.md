@@ -2,6 +2,10 @@
 
 ## 0.36.2: Clearer guidance and new sprites
 
+- Equipment laid out as it is worn, devotion powers as a grid of pictures, a
+  line naming what a click on an item will do, a badge over anyone warding, and
+  a camera that eases into its turns.
+- Follow another player from the right-click menu. Protocol 38.
 - Interface: tabs above and below the panel with magic on its own, skills as a
   grid of pictures, named attack styles, chat filters, the speaker's portrait in
   conversation, and a red flag on the minimap where you are walking.

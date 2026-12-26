@@ -327,7 +327,7 @@ func _begin_interaction(p: PlayerState, kind: String, target: int, verb: String)
 			ok = ground.has(target) and _sees(p, ground[target])
 		"player":
 			ok = target != p.id and players.has(target) and players[target].map_id == p.map_id
-			if verb != "attack":
+			if verb != "attack" and verb != "follow":
 				verb = "trade"
 	if ok:
 		_interrupt(p)
@@ -528,6 +528,8 @@ func _act(p: PlayerState) -> void:
 				p.action = {}
 			elif a.verb == "attack":
 				_attack_player(p, other)
+			elif a.verb == "follow":
+				_follow(p, other)
 			elif _approach(p, other.pos, 1):
 				p.action = {}
 				_request_trade(p, other)
@@ -535,6 +537,22 @@ func _act(p: PlayerState) -> void:
 			_craft(p)
 
 # ------------------------------------------------------------------- combat
+
+## Keeps a step behind somebody until told to do something else, or they are
+## lost to sight.
+func _follow(p: PlayerState, other: PlayerState) -> void:
+	if other.aboard or _distance(p.pos, other.pos) > VIEW:
+		p.message("You lose sight of %s." % other.name)
+		p.action = {}
+	elif p.pos == other.pos:
+		# step out from under their feet
+		for d in GameMap.DIRS.slice(0, 4):
+			if maps[p.map_id].can_step(p.pos, p.pos + d):
+				p.path = [p.pos + d] as Array[Vector2i]
+				_walk(p)
+				break
+	elif not _adjacent(p.pos, other.pos):
+		_approach(p, other.pos, 1)
 
 static func triangle(attacker: String, defender: String) -> float:
 	var beats := {"melee": "archery", "archery": "sorcery", "sorcery": "melee"}
@@ -1021,6 +1039,7 @@ func _npc_step(n: Dictionary, to: Vector2i) -> void:
 ## You keep your three most valuable items; the rest wait where you fell.
 func _die(p: PlayerState, killer: PlayerState = null) -> void:
 	_interrupt(p)
+	p.message("Oh dear, you are dead!")
 	var carried: Array = []
 	var tools: Array = []  # a craft is never lost with a life
 	var shots: Array = []  # nor, to a creature, the means to shoot back

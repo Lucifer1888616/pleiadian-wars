@@ -88,6 +88,14 @@ const SKILL_ICON := {"attack": "iron_longsword", "strength": "iron_warhammer", "
 	"fletching": "arrows", "enchanting": "seven_amulet", "construction": "oak_log", "tailoring": "wool_cape", "agility": "iron_feet",
 	"stealth": "iron_hands", "navigation": "emerald_seal", "contemplation": "glyph_rubbing", "discernment": "sapphire_seal",
 	"beast_lore": "raw_beef", "dimensional_studies": "moonwort", "sailing": "raw_tuna"}
+## The picture for each power of devotion.
+const POWER_ICON := {"emerald_protection": "iron_shield", "compassionate_restoration": "healing_draught", "shield_of_sovereignty": "steel_shield",
+	"sacred_discernment": "mithralite_shield", "blessing_of_abundance": "wheat", "light_of_regeneration": "moonwort", "radiance": "sigil_stone",
+	"harmonic_accord": "resonance_crystal", "unbound_step": "iron_feet", "lamp_of_wisdom": "lamp_of_wisdom", "unbowed": "mantle_of_sovereignty",
+	"open_hand": "hands_of_compassion", "true_sight": "circlet_of_discernment", "stand_between": "shield_of_courage",
+	"green_rising": "steps_of_regeneration", "seventh_arm": "ring_of_liberation", "sevenfold_liberation": "seven_amulet"}
+## What shows over the head of someone warding against a style.
+const WARD_ICON := {"melee": "iron_longsword", "archery": "yew_longbow", "sorcery": "crystal_scepter"}
 ## What the four blows are called, by how the weapon does its harm.
 const STYLE_NAMES := {"slash": ["Chop", "Slash", "Block", "Lunge"], "stab": ["Stab", "Lunge", "Block", "Slash"],
 	"crush": ["Pound", "Pummel", "Block", "Swing"]}
@@ -776,6 +784,22 @@ func _add_drop(skill: String, amount: int) -> void:
 			return
 	_drops.append({"skill": skill, "amount": amount, "life": 1.6})
 
+## The line in the corner for an item under the pointer: "Eat Bread / 3 more".
+func describe_item(slot: ItemSlot) -> Array:
+	var name: String = DB.item(slot.item).name
+	var parts: Array = []
+	var more := 0
+	if slot.index >= 0 and not snapshot.is_empty():
+		var entries := _inventory_entries(slot.index, slot.item)
+		parts.append([entries[0][0] + " ", Color.WHITE])
+		more = entries.size() - 1
+	elif slot.note != "":
+		parts.append(["Remove ", Color.WHITE])
+	parts.append([name, Color("#ff9040")])
+	if more > 0:
+		parts.append([" / %d more options" % more, Color("#d8d8d8")])
+	return parts
+
 func _inventory_entries(slot: int, item: String) -> Array:
 	var def := DB.item(item)
 	var entries: Array = []
@@ -842,9 +866,16 @@ func _refresh_tab() -> void:
 				grid.add_child(slot)
 		"equipment":
 			var bonus := {"power": 0, "accuracy": 0, "defence": 0}
-			var grid := _grid(4)
+			# Laid out as they are worn.
+			var grid := _grid(3)
+			grid.size_flags_horizontal = SIZE_SHRINK_CENTER
 			_tab_box.add_child(grid)
-			for part in PlayerState.EQUIP_SLOTS:
+			for part in ["", "head", "", "cape", "neck", "", "weapon", "body", "shield", "", "legs", "", "hands", "feet", "ring"]:
+				if part == "":
+					var gap := Control.new()
+					gap.custom_minimum_size = Vector2(52, 46)
+					grid.add_child(gap)
+					continue
 				var item: String = you.equip.get(part, "")
 				var slot := ItemSlot.new(item, 1, -1, part)
 				slot.picked.connect(func(_b): command.emit({"t": "unequip", "slot": part}))
@@ -977,21 +1008,31 @@ func _refresh_tab() -> void:
 				_tab_box.add_child(b)
 		"devotion":
 			var abilities := DB.table("abilities")
+			var grid := _grid(4)
+			grid.size_flags_horizontal = SIZE_SHRINK_CENTER
+			_tab_box.add_child(grid)
 			for id in abilities:
 				var a: Dictionary = abilities[id]
 				var key: String = id
 				var level := Skills.level_for_xp(you.xp[a.get("skill", "devotion")])
-				var b := _button("%s%s%s" % ["> " if you.active == id else "", a.name, "" if a.has("quest") else " (%d%s)" % [a.level, " res." if a.has("skill") else ""]],
-					func(): command.emit({"t": "ability", "id": key}))
-				b.tooltip_text = a.text + (" Costs %d devotion." % a.cost if a.has("cost") else " Drains devotion while held.")
+				var b := _button("", func(): command.emit({"t": "ability", "id": key}))
+				b.icon = Icons.texture(POWER_ICON.get(id, "relic"))
+				b.expand_icon = true
+				b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				b.custom_minimum_size = Vector2(48, 44)
+				b.tooltip_text = "%s%s\n%s%s" % [a.name, "" if a.has("quest") else " (level %d%s)" % [a.level, " Resonance" if a.has("skill") else ""],
+					a.text, " Costs %d devotion." % a.cost if a.has("cost") else " Drains devotion while held."]
 				if a.has("quest") and you.quests.get(a.quest.replace("arm_", "arm2_"), {}).get("done", false):
 					b.tooltip_text += "\nDeepened: " + a.deeper
 				var locked: bool = a.has("quest") and not you.quests.get(a.quest, {}).get("done", false)
 				b.disabled = level < int(a.level) or locked
+				if b.disabled:
+					b.modulate = Color(0.45, 0.45, 0.45)
 				if locked:
-					b.tooltip_text = "%s\nComplete %s." % [a.text, DB.table("quests")[a.quest].name]
-				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-				_tab_box.add_child(b)
+					b.tooltip_text += "\nComplete %s." % DB.table("quests")[a.quest].name
+				if you.active == id:
+					b.add_theme_stylebox_override("normal", style(Color("#c8a040"), Color.WHITE, 2))
+				grid.add_child(b)
 			_tab_box.add_child(_label("Devotion returns by itself, or faster at an altar. Spending it costs nothing else.", Color("#d8ccae"), 200))
 
 # ------------------------------------------------------------------ windows
@@ -1202,6 +1243,12 @@ func _text(at: Vector2, text: String, color: Color, size_px: int = 12) -> void:
 	draw_string_outline(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, 4, Color.BLACK)
 	draw_string(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, color)
 
+## A round badge over a head, showing which style is being turned aside.
+func _ward_mark(at: Vector2, against: String, tint: Color) -> void:
+	draw_circle(at, 15.0, Color.BLACK)
+	draw_circle(at, 13.5, tint)
+	draw_texture_rect(Icons.texture(WARD_ICON[against]), Rect2(at - Vector2(12, 12), Vector2(24, 24)), false)
+
 func _screen(at: Vector3) -> Vector2:
 	if camera.is_position_behind(at):
 		return Vector2(-1000, -1000)
@@ -1222,6 +1269,9 @@ func _draw() -> void:
 			if d.active != "":
 				title += " [%s]" % DB.table("abilities")[d.active].name
 			_text(at, title, Color.WHITE)
+			var power: Dictionary = DB.table("abilities").get(d.active, {})
+			if power.has("style"):
+				_ward_mark(at + Vector2(0, -28), power.style, Color("#2f7a52"))
 			for say in _says:
 				if say.name == d.name:
 					_text(at - Vector2(0, 18), say.text, Color("#ffff40"), 15)
@@ -1229,7 +1279,7 @@ func _draw() -> void:
 			var def: Dictionary = DB.table("npcs")[d.type]
 			max_hp = int(def.hp) if def.hostile else 0
 			if d.get("ward", "") != "":
-				_text(at + Vector2(0, -4), "Warded against %s" % d.ward, Color("#ff9a3a"), 14)
+				_ward_mark(at + Vector2(0, -18), d.ward, Color("#a82a1a"))
 			# Enemy names and levels show on hover, as in the old style.
 			if not def.hostile:
 				_text(at, def.name, Color("#ffff70"), 11)

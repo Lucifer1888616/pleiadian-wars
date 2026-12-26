@@ -119,7 +119,7 @@ func gain(skill: String, amount: int) -> void:
 	var after := level(skill)
 	if after > before:
 		events.append({"t": "level", "skill": skill, "level": after})
-		message("Your %s level is now %d." % [Skills.title(skill), after])
+		message("Congratulations, you've just advanced your %s level! It is now %d." % [Skills.title(skill), after])
 		if skill == "vitality":
 			hp += after - before
 

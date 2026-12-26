@@ -136,7 +136,7 @@ func sensible(id: int) -> Dictionary:
 			var g: Variant = pick(sim.ground.keys())
 			return {"t": "interact", "kind": "ground", "id": g} if g != null else {"t": "close"}
 		4:
-			return {"t": "interact", "kind": "player", "id": pick(sim.players.keys()), "action": pick(["attack", "trade"])}
+			return {"t": "interact", "kind": "player", "id": pick(sim.players.keys()), "action": pick(["attack", "trade", "follow"])}
 		5:
 			return {"t": "item", "slot": slot, "action": pick(["eat", "drop", "equip", "bury", "use"])}
 		6:

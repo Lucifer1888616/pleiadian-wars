@@ -10,6 +10,7 @@ var hud: Hud
 var _offline := false
 var audio: GameAudio
 var camera: Camera3D
+var _swing := Vector2.ZERO  # how fast the camera is turning
 var yaw := 0.0
 var pitch := 52.0
 var distance := 13.0
@@ -140,8 +141,12 @@ func _process(delta: float) -> void:
 	if camera == null or view.map == null:
 		return
 	if not hud.typing():
-		yaw += (float(Input.is_key_pressed(KEY_LEFT)) - float(Input.is_key_pressed(KEY_RIGHT))) * delta * 110.0
-		pitch = clampf(pitch + (float(Input.is_key_pressed(KEY_UP)) - float(Input.is_key_pressed(KEY_DOWN))) * delta * 60.0, 30.0, 75.0)
+		# The camera gathers speed and coasts to a stop, as it did.
+		var want := Vector2(float(Input.is_key_pressed(KEY_LEFT)) - float(Input.is_key_pressed(KEY_RIGHT)),
+			float(Input.is_key_pressed(KEY_UP)) - float(Input.is_key_pressed(KEY_DOWN)))
+		_swing = _swing.lerp(want, 1.0 - exp(-delta * 9.0))
+		yaw += _swing.x * delta * 130.0
+		pitch = clampf(pitch + _swing.y * delta * 65.0, 30.0, 75.0)
 	var me: Dictionary = view.movers.get("p%d" % view.me, {})
 	if not me.is_empty():
 		_focus = me.node.position if _snap_camera else _focus.lerp(me.node.position, minf(delta * 8.0, 1.0))
@@ -158,7 +163,11 @@ func _process(delta: float) -> void:
 	hud.minimap.queue_redraw()
 	hud.compass.queue_redraw()
 	var hovered := _pick(get_viewport().get_mouse_position())
-	hud.hover_parts = [] if hovered.is_empty() or get_viewport().gui_get_hovered_control() != null else _describe(hovered)
+	var over := get_viewport().gui_get_hovered_control()
+	if over is ItemSlot and over.item != "":
+		hud.hover_parts = hud.describe_item(over)
+	else:
+		hud.hover_parts = [] if hovered.is_empty() or over != null else _describe(hovered)
 
 ## "Talk-to Name / 2 more options", coloured as it was: cyan for things,
 ## yellow for people, and an enemy's level green to red by how it compares.
@@ -232,6 +241,7 @@ func _pick(mouse: Vector2) -> Array:
 				else:
 					hud.ignored[key_name] = true
 					hud.log_line("Hiding %s's messages until you leave." % who)])
+			extra.append(["Follow %s" % m.data.name, send.call({"t": "interact", "kind": "player", "id": id, "action": "follow"})])
 			if m.data.pvp and hud.snapshot.you.pvp:
 				found.append([d, "Attack %s (level %d)" % [m.data.name, m.data.level], send.call({"t": "interact", "kind": "player", "id": id, "action": "attack"})])
 				found.append([d + 0.1, "Trade with %s" % m.data.name, trade])

@@ -46,6 +46,7 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Shift-click an item | Drop it |
 | Enter / Escape | Chat / close a window |
 | `/w Name, message`, `/r` | Private message and reply (online) |
+| Right-click a player | Trade, or follow them |
 | `/friend Name` | Add to your friends list, shown under Settings |
 
 Choose a species, then talk to **Elder Maren** just north-west of where you

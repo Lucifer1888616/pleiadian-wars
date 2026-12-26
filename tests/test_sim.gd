@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -2059,3 +2059,26 @@ func _gait() -> void:
 		if path[i] - path[i - 1] != before:
 			turns += 1
 	check(path.size() == 6 and turns <= 1, "straight, then slanted: %d steps, %d turns" % [path.size(), turns])
+
+func _following() -> void:
+	var sim := Sim.new(131)
+	var lead := sim.add_player(1, "Lead")
+	var tail := sim.add_player(2, "Tail")
+	var start := sim.region_spawn("greenriver")
+	lead.pos = start
+	tail.pos = start
+	sim.command(2, {"t": "interact", "kind": "player", "id": 1, "action": "follow"})
+	run(sim, 2)
+	check(Sim._distance(tail.pos, lead.pos) == 1, "a follower steps out from under")
+	sim.command(1, {"t": "walk", "x": start.x + 8, "y": start.y})
+	run(sim, 14)
+	check(Sim._distance(tail.pos, lead.pos) == 1 and tail.pos != start and tail.action.verb == "follow", "and keeps a step behind")
+	sim.command(2, {"t": "walk", "x": start.x, "y": start.y})
+	check(tail.action.get("verb", "") != "follow", "until told otherwise")
+	sim.command(2, {"t": "interact", "kind": "player", "id": 1, "action": "follow"})
+	lead.pos = start + Vector2i(60, 0)
+	run(sim, 2)
+	check(tail.action.is_empty(), "or they are lost to sight")
+	sim.clear_events()
+	sim._die(lead)
+	check(lead.events.any(func(e): return e.t == "msg" and e.text == "Oh dear, you are dead!"), "death says so")
