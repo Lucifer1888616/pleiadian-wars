@@ -1971,6 +1971,54 @@
   "action": "Study",
   "kind": "practice"
  },
+ "trim_bench": {
+  "name": "Apprentice's trimming bench",
+  "model": "trimming",
+  "color": "#8a2a3a",
+  "action": "Trim",
+  "kind": "station"
+ },
+ "trim_frame": {
+  "name": "Journeyman's trimming frame",
+  "model": "trimming",
+  "color": "#8a2a3a",
+  "action": "Trim",
+  "kind": "station"
+ },
+ "trim_table": {
+  "name": "Master's trimming table",
+  "model": "trimming",
+  "color": "#8a2a3a",
+  "action": "Trim",
+  "kind": "station"
+ },
+ "pattern_aurelheim": {
+  "name": "Trimmers' pattern board",
+  "model": "lectern",
+  "color": "#c8a060",
+  "action": "Study",
+  "kind": "station",
+  "task": true,
+  "done": "Apprentice's work: a plain band at every edge. Nothing hides a crooked line."
+ },
+ "pattern_ironvale": {
+  "name": "Trimmers' pattern board",
+  "model": "lectern",
+  "color": "#c8a060",
+  "action": "Study",
+  "kind": "station",
+  "task": true,
+  "done": "Journeyman's work: the edges, and a stripe down the middle to guide the eye."
+ },
+ "pattern_highcrown": {
+  "name": "Trimmers' pattern board",
+  "model": "lectern",
+  "color": "#c8a060",
+  "action": "Study",
+  "kind": "station",
+  "task": true,
+  "done": "Master's work: edges, stripe, and the seven-pointed star. Earned, never bought."
+ },
  "mooring": {
   "name": "Mooring",
   "model": "mooring",

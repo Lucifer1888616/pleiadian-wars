@@ -14,6 +14,7 @@ const BASICS := {
 	"contemplation": "Meditate at the shrines of the Seven Arms",
 	"navigation": "Grows each time you travel a road",
 	"agility": "Every fifteen levels, run energy returns faster",
+	"armour_trimming": "Apprentice benches: Greenriver and Aurelheim. Journeyman frames: Ironvale and the Artificers' Hall. Master's tables: Highcrown and the Saturnian Depths",
 }
 
 ## [[level, text], ...] in level order.

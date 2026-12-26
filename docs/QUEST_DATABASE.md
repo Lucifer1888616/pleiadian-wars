@@ -1065,6 +1065,16 @@
 - Step 2: Show Hode at Highcrown what a good bar looks like.
 - Reward: Smithing 6000 xp; Crafting 3000 xp; Steel platebody x1
 
+## Edge and Thread
+
+- Given by: Oriel, the trimmer
+- After: nothing
+- Step 1: Make 4 bronze edging at Oriel's bench and show them to her. Smelt a bronze bar first.
+- Step 2: Smith a bronze helm, trim it at the bench and bring it to Oriel.
+- Step 3: Study the pattern boards in Aurelheim, at Ironvale and at Highcrown.
+- Step 4: Speak with Ostrec at the Artificers' Hall, through the door in Goldmere.
+- Reward: Armour Trimming 2500 xp; Smithing 800 xp; Crafting 800 xp; Bronze platebody (cream trim) x1; Iron edging (black) x8
+
 ## Ask Me About Boats
 
 - Given by: Old Cask

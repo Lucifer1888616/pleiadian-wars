@@ -2,6 +2,12 @@
 
 ## 0.36.2: Clearer guidance and new sprites
 
+- New skill, armour trimming: all six pieces of all eleven metals can be edged
+  in that metal's own colour, richer as the metal is finer. Apprentice,
+  journeyman and master benches in six places, Oriel the trimmer to teach it,
+  and the quest Edge and Thread. Trim is for show and resale; it adds no defence.
+- Crafting windows are grids of pictures, an experience counter sits over the
+  view, and shields come up when they turn a blow. Protocol 39.
 - Equipment laid out as it is worn, devotion powers as a grid of pictures, a
   line naming what a click on an item will do, a badge over anyone warding, and
   a camera that eases into its turns.

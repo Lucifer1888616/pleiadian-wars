@@ -10,7 +10,7 @@ with Godot 4.7 (Compatibility renderer). Single-player or on your own server.
   places through doors: caves, dungeons, castle halls and stranger things.
 - A main story in eight acts, a second campaign as Moshe Reed, side quests,
   faction tales and contracts.
-- 31 skills, three combat styles, devotion powers, and four schools of Min-Hapi
+- 32 skills, armour trimming among them, three combat styles, devotion powers, and four schools of Min-Hapi
   to follow or not.
 - Single player offline, or your own server with trading, chat, friends and
   opt-in player combat.

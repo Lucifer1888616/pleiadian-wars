@@ -6526,6 +6526,69 @@
   "campaign": "main",
   "optional": true
  },
+ "trim_lessons": {
+  "name": "Edge and Thread",
+  "giver": "trimmer_oriel",
+  "requires": "",
+  "offer": "You wear your plate as it came off the anvil. I can tell. Would you like to learn to finish it?",
+  "accept": "Teach me.",
+  "stages": [
+   {
+    "journal": "Make 4 bronze edging at Oriel's bench and show them to her. Smelt a bronze bar first.",
+    "bring": {
+     "bronze_edging": 4
+    },
+    "to": "trimmer_oriel",
+    "working": "Mine two bronze ore, smelt them at the furnace, then work the bar at my bench.",
+    "done": "Even width, no burrs. Keep the next lot. Now you need something to put it on.",
+    "reply": "What next?"
+   },
+   {
+    "journal": "Smith a bronze helm, trim it at the bench and bring it to Oriel.",
+    "bring": {
+     "bronze_head_trimmed": 1
+    },
+    "to": "trimmer_oriel",
+    "working": "Two bars for the helm at the anvil, one more for the edging. Then the bench.",
+    "done": "There. It goes on my wall. Now go and see what the others do: there are pattern boards by three benches.",
+    "reply": "Where?"
+   },
+   {
+    "journal": "Study the pattern boards in Aurelheim, at Ironvale and at Highcrown.",
+    "visit": [
+     "pattern_aurelheim",
+     "pattern_ironvale",
+     "pattern_highcrown"
+    ],
+    "to": "trimmer_oriel",
+    "working": "Aurelheim has the apprentice's, Ironvale the journeyman's, Highcrown the master's.",
+    "done": "Now you know how far it goes. Show Ostrec at the Artificers' Hall that you have seen them.",
+    "reply": "I will."
+   },
+   {
+    "journal": "Speak with Ostrec at the Artificers' Hall, through the door in Goldmere.",
+    "to": "master_ostrec",
+    "done": "Oriel sent you. She only sends the ones who finish an edge. My frame is yours whenever you like.",
+    "reply": "Thank you.",
+    "working": "Oriel sent you. She only sends the ones who finish an edge. My frame is yours whenever you like.",
+    "give": {}
+   }
+  ],
+  "reward": {
+   "xp": {
+    "armour_trimming": 2500,
+    "smithing": 800,
+    "crafting": 800
+   },
+   "items": {
+    "bronze_body_trimmed": 1,
+    "iron_edging": 8
+   },
+   "rep": {}
+  },
+  "campaign": "main",
+  "optional": true
+ },
  "cask_catch": {
   "name": "Ask Me About Boats",
   "giver": "old_cask",

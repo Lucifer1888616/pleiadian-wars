@@ -397,11 +397,16 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 				[Vector3(0, -shin * 0.66, -0.004), 0.044 * thin, 0.047 * thin], [Vector3(0, -shin + 0.06, 0), 0.036 * thin, 0.039 * thin]], 8, leg_colour.darkened(0.04))
 			if armoured_legs:
 				b.loft([[Vector3(0, 0.055, 0.035), 0.02, 0.012], [Vector3(0, 0.0, 0.048), 0.058, 0.035], [Vector3(0, -0.055, 0.035), 0.02, 0.012]], 8, leg_colour.lightened(0.18))
+				if legwear.has("edge"):
+					var edge := Color(legwear.edge)
+					b.loft([[Vector3(0, -0.06, 0), 0.068 * thin, 0.076 * thin], [Vector3(0, -0.1, 0), 0.068 * thin, 0.076 * thin]], 8, edge, 2.0, false)
+					if int(legwear.grade) >= 2:
+						b.box(Vector3(0, -shin * 0.45, 0.064 * thin), Vector3(0.022, shin * 0.5, 0.012), edge)
 			if not boots.is_empty():
 				var top := -shin * 0.45
 				b.loft([[Vector3(0, top, -0.008), 0.062 * fat, 0.068 * fat], [Vector3(0, top - 0.03, -0.008), 0.056 * fat, 0.062 * fat],
 					[Vector3(0, -shin + 0.07, 0), 0.047 * fat, 0.052 * fat]], 8, boot)
-				b.loft([[Vector3(0, top + 0.015, -0.008), 0.066 * fat, 0.072 * fat], [Vector3(0, top - 0.015, -0.008), 0.066 * fat, 0.072 * fat]], 8, boot.darkened(0.25))
+				b.loft([[Vector3(0, top + 0.015, -0.008), 0.066 * fat, 0.072 * fat], [Vector3(0, top - 0.015, -0.008), 0.066 * fat, 0.072 * fat]], 8, Color(boots.edge) if boots.has("edge") else boot.darkened(0.25))
 			# the foot: sole, instep and ankle
 			b.loft([[Vector3(0, -shin, 0.038), 0.055 * fat, 0.118], [Vector3(0, -shin + 0.03, 0.04), 0.058 * fat, 0.12],
 				[Vector3(0, -shin + 0.062, 0.026), 0.05 * fat, 0.092], [Vector3(0, -shin + 0.1, 0.0), 0.042 * fat, 0.05]], 8, boot)
@@ -421,7 +426,10 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 					var y := 0.035 - i * 0.042
 					b.loft([[Vector3(side * 0.022, y + 0.028, 0), 0.06 - i * 0.004, 0.068 - i * 0.004],
 						[Vector3(side * 0.03, y - 0.022, 0), 0.092 - i * 0.008, 0.092 - i * 0.008]], 8, chest.lightened(0.18 - i * 0.05))
-				b.blob(Vector3(side * 0.035, 0.035, 0), Vector3(0.115, 0.085, 0.11), chest.lightened(0.1), 8, 0.0))
+				b.blob(Vector3(side * 0.035, 0.035, 0), Vector3(0.115, 0.085, 0.11), chest.lightened(0.1), 8, 0.0)
+				if body.has("edge"):
+					# a band round the lowest plate of the shoulder
+					b.loft([[Vector3(side * 0.03, -0.052, 0), 0.085, 0.085], [Vector3(side * 0.031, -0.084, 0), 0.089, 0.089]], 8, Color(body.edge), 2.0, false))
 		var elbow := _part(arm, Vector3(side * 0.018, -upper, 0), "elbow", func(b: Builder):
 			var fat := maxf(thin, 0.62)
 			var glove := Color(gloves.color) if not gloves.is_empty() else skin
@@ -435,6 +443,8 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 				b.loft([[Vector3(0, -fore * 0.5, 0), 0.036 * fat, 0.038 * fat], [Vector3(0, -fore + 0.01, 0), 0.026 * fat, 0.028 * fat]], 9, skin)
 				if not gloves.is_empty():
 					b.loft([[Vector3(0, -fore * 0.6, 0), 0.048 * fat, 0.05 * fat], [Vector3(0, -fore + 0.01, 0), 0.031 * fat, 0.033 * fat]], 8, glove)
+					if gloves.has("edge"):
+						b.loft([[Vector3(0, -fore * 0.57, 0), 0.054 * fat, 0.056 * fat], [Vector3(0, -fore * 0.68, 0), 0.052 * fat, 0.054 * fat]], 8, Color(gloves.edge), 2.0, false)
 			var wrist := -fore
 			_hand(b, side, wrist, fat, glove)
 			if side > 0 and equip.has("ring"):
@@ -460,7 +470,11 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 					var bv := Vector3(-0.065, v.y, 0.05 + v.x)
 					b.tri(outer, fu, fv, sc.darkened(0.05 * (i % 2)), inner)
 					b.tri(inner, bu, bv, sc.darkened(0.3), outer)
-					b.quad(fu, fv, bv, bu, sc.lightened(0.18), Vector3(-0.078, -0.46, 0.05))
+					var worn := DB.item(equip.shield)
+					b.quad(fu, fv, bv, bu, Color(worn.edge) if worn.has("edge") else sc.lightened(0.18), Vector3(-0.078, -0.46, 0.05))
+					if worn.has("edge"):
+						# the band comes round onto the face
+						b.rod(Vector3(-0.1, u.y, 0.05 + u.x * 0.92), Vector3(-0.1, v.y, 0.05 + v.x * 0.92), 0.018, 0.018, 4, Color(worn.edge))
 				# a broad paler chevron and a seven-pointed star, our own device
 				for wing in [-1.0, 1.0]:
 					b.rod(Vector3(-0.112, -0.62, 0.05 + wing * 0.11), Vector3(-0.112, -0.5, 0.05), 0.022, 0.022, 4, sc.lightened(0.35))
@@ -512,6 +526,15 @@ static func character(look: String, colors: Dictionary, equip: Dictionary = {}, 
 				b.loft([[Vector3(0, 0.17 * y, 0.014), 0.142 * thin, 0.1 * thin], [Vector3(0, 0.33 * y, 0.022), 0.188 * thin, 0.12 * thin],
 					[Vector3(0, 0.44 * y, 0.012), 0.188 * thin, 0.11 * thin]], 10, chest.lightened(0.1))
 				b.box(Vector3(0, 0.31 * y, 0.14 * thin), Vector3(0.016, 0.26 * y, 0.016), chest.darkened(0.2))
+				if body.has("edge"):
+					var edge := Color(body.edge)
+					# collar and hem; then a stripe; then our seven-pointed star
+					b.loft([[Vector3(0, 0.55 * y, -0.004), 0.101 * thin, 0.093 * thin], [Vector3(0, 0.582 * y, -0.004), 0.087 * thin, 0.086 * thin]], 10, edge, 2.0, false)
+					b.loft([[Vector3(0, -0.065, 0), 0.182 * thin, 0.134 * thin], [Vector3(0, -0.108, 0), 0.198 * thin, 0.147 * thin]], 10, edge, 2.0, false)
+					if int(body.grade) >= 2:
+						b.box(Vector3(0, 0.3 * y, 0.147 * thin), Vector3(0.04, 0.3 * y, 0.012), edge)
+					if int(body.grade) >= 3:
+						b.emblem(Vector3(0, 0.37 * y, 0.168 * thin), 0.07, edge)
 			elif not extra.get("robe", false) and look != "goblin":
 				# the tunic's skirt
 				b.loft([[Vector3(0, 0.03, 0), 0.145 * thin, 0.102 * thin], [Vector3(0, -0.08, 0), 0.172 * thin, 0.126 * thin],
@@ -659,6 +682,14 @@ static func _head(b: Builder, look: String, neck: float, skin: Color, hair: Colo
 			b.loft([[at.call(0, -0.035, 0.01), 0.14, 0.155], [at.call(0, -0.005, 0.01), 0.142, 0.158]], 16, colour.darkened(0.3))
 			b.box(at.call(0, 0.145, 0.17), Vector3(0.2, 0.034, 0.014), Color("#0c0a0c"))
 			b.box(at.call(0, 0.185, 0.172), Vector3(0.23, 0.026, 0.022), colour.lightened(0.2))
+			if helm.has("edge"):
+				var edge := Color(helm.edge)
+				b.box(at.call(0, 0.187, 0.176), Vector3(0.24, 0.03, 0.022), edge)
+				b.loft([[at.call(0, -0.037, 0.01), 0.146, 0.161], [at.call(0, -0.001, 0.01), 0.148, 0.165]], 16, edge, 2.0, false)
+				if int(helm.grade) >= 2:
+					b.rod(at.call(0, 0.2, 0.175), at.call(0, 0.345, -0.01), 0.022, 0.018, 4, edge)
+				if int(helm.grade) >= 3:
+					b.emblem(at.call(0, 0.385, -0.015), 0.07, edge)
 			b.box(at.call(0, 0.08, 0.172), Vector3(0.026, 0.11, 0.022), colour.lightened(0.2))
 			for x in [-0.07, -0.042, 0.042, 0.07]:
 				for y in [0.035, 0.07]:
@@ -1822,7 +1853,7 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 	var iron := Color("#4a4e58")
 	b.tex = {"rock": "rock", "oak": "plank", "yew": "plank", "bench": "plank", "vault": "plank", "chest": "plank", "waypost": "plank",
 		"loom": "plank", "beam": "plank", "furnace": "brick", "range": "brick", "altar": "brick", "prayer": "brick", "anvil": "metal",
-		"cauldron": "metal", "cage": "metal", "face": "rock", "obelisk": "rock", "ruin": "brick", "site": "rock"}.get(model, "grain")
+		"cauldron": "metal", "cage": "metal", "trimming": "plank", "face": "rock", "obelisk": "rock", "ruin": "brick", "site": "rock"}.get(model, "grain")
 	match model:
 		"crystal":
 			b.frustum(Vector3.ZERO, 0.4, 0.3, 0.12, 6, stone)
@@ -2016,6 +2047,18 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 				for x in [-0.4, 0.4]:
 					b.box(Vector3(x, 0.24, 0), Vector3(0.08, 0.48, 0.5), wood.darkened(0.2))
 				b.box(Vector3(-0.2, 0.63, 0), Vector3(0.22, 0.12, 0.2), iron)
+		"trimming":
+			# a bench with bright edging on spools, and a helm on a stand
+			b.box(Vector3(0, 0.5, 0), Vector3(0.96, 0.09, 0.58), wood)
+			for x in [-0.4, 0.4]:
+				b.box(Vector3(x, 0.23, 0), Vector3(0.08, 0.46, 0.48), wood.darkened(0.25))
+			b.box(Vector3(0, 0.555, 0), Vector3(0.6, 0.02, 0.4), color)
+			var spools := [Color("#c02820"), Color("#e8b830"), Color("#2450c8")]
+			for i in 3:
+				b.frustum(Vector3(-0.36 + i * 0.16, 0.56, -0.16), 0.06, 0.06, 0.14, 8, spools[i])
+				b.frustum(Vector3(-0.36 + i * 0.16, 0.7, -0.16), 0.025, 0.025, 0.04, 6, wood.lightened(0.3))
+			b.blob(Vector3(0.26, 0.7, 0.02), Vector3(0.12, 0.14, 0.13), Color("#b8c0c8"), 8, 0.0)
+			b.box(Vector3(0.26, 0.66, 0.02), Vector3(0.26, 0.035, 0.28), Color("#c02820"))
 		"loom":
 			for x in [-0.4, 0.4]:
 				b.box(Vector3(x, 0.55, 0), Vector3(0.08, 1.1, 0.1), wood)

@@ -19740,6 +19740,23 @@
      }
     ]
    },
+   "trim_lessons_3": {
+    "text": "Oriel sent you. She only sends the ones who finish an edge. My frame is yours whenever you like.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "do": [
+       [
+        "advance",
+        "trim_lessons"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
    "topic_0": {
     "text": "Every bench a maker needs within twenty paces, and the strongbox. No excuses.",
     "options": [
@@ -19810,12 +19827,272 @@
       }
      },
      {
+      "text": "Report: Edge and Thread",
+      "goto": "trim_lessons_3",
+      "if": {
+       "all": [
+        {
+         "quest": "trim_lessons",
+         "stage": 3,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
       "text": "What is in this hall?",
       "goto": "topic_0"
      },
      {
       "text": "What makes good work?",
       "goto": "topic_1"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "trimmer_oriel": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "trim_lessons_0": {
+    "text": "Even width, no burrs. Keep the next lot. Now you need something to put it on.",
+    "options": [
+     {
+      "text": "What next?",
+      "do": [
+       [
+        "advance",
+        "trim_lessons"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "trim_lessons_0_wait": {
+    "text": "Mine two bronze ore, smelt them at the furnace, then work the bar at my bench.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "trim_lessons_1": {
+    "text": "There. It goes on my wall. Now go and see what the others do: there are pattern boards by three benches.",
+    "options": [
+     {
+      "text": "Where?",
+      "do": [
+       [
+        "advance",
+        "trim_lessons"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "trim_lessons_1_wait": {
+    "text": "Two bars for the helm at the anvil, one more for the edging. Then the bench.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "trim_lessons_2": {
+    "text": "Now you know how far it goes. Show Ostrec at the Artificers' Hall that you have seen them.",
+    "options": [
+     {
+      "text": "I will.",
+      "do": [
+       [
+        "advance",
+        "trim_lessons"
+       ]
+      ]
+     },
+     {
+      "text": "Not yet."
+     }
+    ]
+   },
+   "trim_lessons_2_wait": {
+    "text": "Aurelheim has the apprentice's, Ironvale the journeyman's, Highcrown the master's.",
+    "options": [
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "offer_trim_lessons": {
+    "text": "You wear your plate as it came off the anvil. I can tell. Would you like to learn to finish it?",
+    "options": [
+     {
+      "text": "Teach me.",
+      "do": [
+       [
+        "start_quest",
+        "trim_lessons"
+       ]
+      ]
+     },
+     {
+      "text": "Not now."
+     }
+    ]
+   },
+   "topic_0": {
+    "text": "Apprentice benches here and in Aurelheim, for bronze, iron and steel. Journeyman frames at Ironvale and in the Artificers' Hall, for silversteel to adamantine. Master's tables at Highcrown and in the Saturnian Depths, for everything finer.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Smith a bar into edging at a bench: one bar, four lengths. Then bring me, or the bench, a piece of plate of the same metal. It takes as many lengths as the piece took bars. A helm two, a breastplate five.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_2": {
+    "text": "Bronze cream, iron black, steel red. Silversteel blue, mithralite silver, adamantine gold, emeraldsteel ivory. Sapphiresteel sunset, celestial violet, resonance rose, and sevenfold its own white. The finer the metal, the more there is of it.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Plate keeps you alive. Trim says who you are while it does.",
+    "options": [
+     {
+      "text": "Report: Edge and Thread",
+      "goto": "trim_lessons_0",
+      "if": {
+       "all": [
+        {
+         "quest": "trim_lessons",
+         "stage": 0,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Edge and Thread",
+      "goto": "trim_lessons_0_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "trim_lessons",
+         "stage": 0,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Edge and Thread",
+      "goto": "trim_lessons_1",
+      "if": {
+       "all": [
+        {
+         "quest": "trim_lessons",
+         "stage": 1,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Edge and Thread",
+      "goto": "trim_lessons_1_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "trim_lessons",
+         "stage": 1,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "Report: Edge and Thread",
+      "goto": "trim_lessons_2",
+      "if": {
+       "all": [
+        {
+         "quest": "trim_lessons",
+         "stage": 2,
+         "ready": true
+        }
+       ]
+      }
+     },
+     {
+      "text": "About the work: Edge and Thread",
+      "goto": "trim_lessons_2_wait",
+      "if": {
+       "all": [
+        {
+         "quest": "trim_lessons",
+         "stage": 2,
+         "ready": false
+        }
+       ]
+      }
+     },
+     {
+      "text": "About: Edge and Thread",
+      "goto": "offer_trim_lessons",
+      "if": {
+       "all": [
+        {
+         "quest": "trim_lessons",
+         "stage": "new"
+        }
+       ]
+      }
+     },
+     {
+      "text": "Where are the trimming benches?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "How does trimming work?",
+      "goto": "topic_1"
+     },
+     {
+      "text": "What does each trim look like?",
+      "goto": "topic_2"
      },
      {
       "text": "Farewell."

@@ -430,6 +430,9 @@ func apply(s: Dictionary) -> void:
 			if not struck.is_empty():
 				struck.combat = FIGHTING
 				struck.flinch = 0.45  # the first part of this passes before the blow lands
+				# a blow that does nothing was caught on the shield, if there is one
+				if event.dmg == 0 and struck.data.get("equip", {}).has("shield"):
+					struck.block = 0.55
 				# whoever is struck looks round at the one who did it
 				if struck.queue.is_empty():
 					_turn(struck, world_pos(from) - world_pos(at))
@@ -497,7 +500,8 @@ func _mover(key: String, data: Dictionary, look: String, colors: Dictionary, equ
 		add_child(node)
 		m = {"node": node, "queue": m.get("queue", []), "from": m.get("from", node.position), "t": m.get("t", 0.0), "swing": m.get("swing", 0.0),
 			"walk": m.get("walk", 0.0), "look": stamp, "style": "", "tool": false, "tool_kind": "", "face": node.rotation.y,
-			"combat": m.get("combat", 0.0), "flinch": 0.0, "gait": 1}
+			"combat": m.get("combat", 0.0), "flinch": 0.0, "gait": 1,
+			"block": 0.0}
 		movers[key] = m
 	m.data = data
 	if not data.steps.is_empty():
@@ -658,6 +662,11 @@ func _animate(m: Dictionary, delta: float) -> void:
 				pose.arm_l = Vector3(-2.7 * wind - 1.5 * blow, 0, -0.45 * wind)
 			_:
 				pose.arm_r = Vector3(-2.7 * wind - 0.9 * blow, 0, 0)
+	m.block = maxf(m.block - delta, 0.0)
+	if m.block > 0.0 and m.swing <= 0.0:
+		# the shield comes up across the chest and goes down again
+		var up := sin(clampf(m.block / 0.55, 0.0, 1.0) * PI)
+		pose.arm_l = pose.arm_l.lerp(Vector3(-1.25, 0, 0.55), up)
 	# Knees give as the leg swings through; elbows are never quite straight.
 	var lift: float = cos(m.walk) if moving else 0.0
 	pose["leg_l/knee"] = Vector3(maxf(-lift, 0.0) * 0.95, 0, 0)

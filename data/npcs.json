@@ -4214,6 +4214,23 @@
   "beard": "#c8c4bc",
   "apron": "#4a2a1a"
  },
+ "trimmer_oriel": {
+  "name": "Oriel, the trimmer",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#b88a68",
+   "cloth": "#7a2a3a",
+   "hair": "#e8e4d0",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "apron": "#3a2a4a",
+  "pouch": "#8a5a2a"
+ },
  "reef_crab": {
   "name": "Reef crab",
   "look": "crab",

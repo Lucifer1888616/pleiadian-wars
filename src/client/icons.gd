@@ -18,10 +18,33 @@ static func texture(id: String) -> ImageTexture:
 		_made[id] = ImageTexture.create_from_image(paint(id))
 	return _made[id]
 
+## Where the trim lies on each piece: the edges, then a middle line, then a star.
+static func _edging(s: Array, def: Dictionary) -> void:
+	var c := Color(def.edge)
+	var grade := int(def.grade)
+	var bands: Array = {"head": [[8, 9, 24, 9], [9, 27, 23, 27]], "body": [[3, 10, 8, 5], [29, 10, 24, 5], [8, 28, 24, 28]],
+		"legs": [[8, 5, 24, 5], [6.5, 28, 13, 28], [19, 28, 25.5, 28]], "hands": [[11, 24, 23, 24], [11, 28, 22, 28]],
+		"feet": [[13, 6, 21, 6], [13, 27, 30, 27]], "shield": [[6, 8, 16, 2], [16, 2, 26, 8], [6, 9, 9, 20], [26, 9, 23, 20], [9, 20, 16, 30], [23, 20, 16, 30]]}[def.slot]
+	for b in bands:
+		_l(s, b[0], b[1], b[2], b[3], 2.6, c)
+	if grade >= 2 and def.slot in ["head", "body", "shield"]:
+		_l(s, 16, 6, 16, 24, 2.2, c)
+	if grade >= 2 and def.slot == "legs":
+		_l(s, 11, 9, 9.5, 25, 1.8, c)
+		_l(s, 21, 9, 22.5, 25, 1.8, c)
+	if grade >= 3:
+		var star: Array = []
+		for i in 14:
+			var at := Vector2(16, 14) + Vector2.from_angle(TAU * i / 14.0 - PI / 2.0) * (5.0 if i % 2 == 0 else 2.2)
+			star.append([at.x, at.y])
+		_p(s, star, c)
+
 static func paint(id: String) -> Image:
 	var def := DB.item(id)
 	var shapes: Array = []  # [points, colour], later ones over earlier
 	_shapes(shapes, id, def, Color(def.color))
+	if def.has("edge") and def.has("slot"):
+		_edging(shapes, def)
 	var flat: Array = []
 	flat.resize(SIZE * SIZE)
 	var part := PackedInt32Array()
@@ -196,6 +219,12 @@ static func _shapes(s: Array, id: String, def: Dictionary, c: Color) -> void:
 					_l(s, x, 21, x, 26, 1.0, INK)
 				for x in [9.5, 12.0]:
 					_l(s, x, 21, x, 26, 1.0, INK)
+		"edging":
+			# a coil of bright braid with a loose end
+			_o(s, 16, 16, 12.0, 10.0, c, 10)
+			_o(s, 16, 16, 5.0, 4.0, INK, 8)
+			_bend(s, [[6, 18], [10, 23], [17, 25], [24, 22], [26, 16]], 1.2, c.darkened(0.35))
+			_bend(s, [[24, 22], [28, 27], [31, 26]], 2.6, c)
 		"body":
 			var kind: String = def.get("kind", "")
 			if kind == "plate":

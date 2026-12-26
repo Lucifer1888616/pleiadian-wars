@@ -323,6 +323,7 @@
 | Enchanting mastery cape | cape | defence 9 | Enchanting 99 | sold: Mastery capes |
 | Construction mastery cape | cape | defence 9 | Construction 99 | sold: Mastery capes |
 | Tailoring mastery cape | cape | defence 9 | Tailoring 99 | sold: Mastery capes |
+| Armour Trimming mastery cape | cape | defence 9 | Armour Trimming 99 | sold: Mastery capes |
 | Agility mastery cape | cape | defence 9 | Agility 99 | sold: Mastery capes |
 | Stealth mastery cape | cape | defence 9 | Stealth 99 | sold: Mastery capes |
 | Navigation mastery cape | cape | defence 9 | Navigation 99 | sold: Mastery capes |
@@ -418,6 +419,83 @@
 | Sunwood longbow | weapon | power 56, accuracy 66, speed 5 | Archery 90 | made (fletching 87) |
 | Ironwood sceptre | weapon | power 33, accuracy 39, speed 5 | Sorcery 70 | made (fletching 67) |
 | Sunwood sceptre | weapon | power 46, accuracy 52, speed 5 | Sorcery 90 | made (fletching 87) |
+| Bronze edging (cream) |  |  |  | made (armour_trimming 1) |
+| Bronze helm (cream trim) | head | defence 3 | Defense 1 | made (armour_trimming 1) |
+| Bronze platebody (cream trim) | body | defence 7 | Defense 1 | made (armour_trimming 1); quest: Edge and Thread |
+| Bronze platelegs (cream trim) | legs | defence 4 | Defense 1 | made (armour_trimming 1) |
+| Bronze gauntlets (cream trim) | hands | defence 2 | Defense 1 | made (armour_trimming 1) |
+| Bronze sabatons (cream trim) | feet | defence 2 | Defense 1 | made (armour_trimming 1) |
+| Bronze shield (cream trim) | shield | defence 5 | Defense 1 | made (armour_trimming 1) |
+| Iron edging (black) |  |  |  | made (armour_trimming 10); quest: Edge and Thread |
+| Iron helm (black trim) | head | defence 6 | Defense 10 | made (armour_trimming 10) |
+| Iron platebody (black trim) | body | defence 13 | Defense 10 | made (armour_trimming 10) |
+| Iron platelegs (black trim) | legs | defence 9 | Defense 10 | made (armour_trimming 10) |
+| Iron gauntlets (black trim) | hands | defence 3 | Defense 10 | made (armour_trimming 10) |
+| Iron sabatons (black trim) | feet | defence 3 | Defense 10 | made (armour_trimming 10) |
+| Iron shield (black trim) | shield | defence 10 | Defense 10 | made (armour_trimming 10) |
+| Steel edging (red) |  |  |  | made (armour_trimming 20) |
+| Steel helm (red trim) | head | defence 9 | Defense 20 | made (armour_trimming 20) |
+| Steel platebody (red trim) | body | defence 20 | Defense 20 | made (armour_trimming 20) |
+| Steel platelegs (red trim) | legs | defence 14 | Defense 20 | made (armour_trimming 20) |
+| Steel gauntlets (red trim) | hands | defence 4 | Defense 20 | made (armour_trimming 20) |
+| Steel sabatons (red trim) | feet | defence 4 | Defense 20 | made (armour_trimming 20) |
+| Steel shield (red trim) | shield | defence 14 | Defense 20 | made (armour_trimming 20) |
+| Silversteel edging (blue) |  |  |  | made (armour_trimming 30) |
+| Silversteel helm (blue trim) | head | defence 12 | Defense 30 | made (armour_trimming 30) |
+| Silversteel platebody (blue trim) | body | defence 26 | Defense 30 | made (armour_trimming 30) |
+| Silversteel platelegs (blue trim) | legs | defence 18 | Defense 30 | made (armour_trimming 30) |
+| Silversteel gauntlets (blue trim) | hands | defence 6 | Defense 30 | made (armour_trimming 30) |
+| Silversteel sabatons (blue trim) | feet | defence 6 | Defense 30 | made (armour_trimming 30) |
+| Silversteel shield (blue trim) | shield | defence 19 | Defense 30 | made (armour_trimming 30) |
+| Mithralite edging (silver) |  |  |  | made (armour_trimming 40) |
+| Mithralite helm (silver trim) | head | defence 15 | Defense 40 | made (armour_trimming 40) |
+| Mithralite platebody (silver trim) | body | defence 33 | Defense 40 | made (armour_trimming 40) |
+| Mithralite platelegs (silver trim) | legs | defence 22 | Defense 40 | made (armour_trimming 40) |
+| Mithralite gauntlets (silver trim) | hands | defence 8 | Defense 40 | made (armour_trimming 40) |
+| Mithralite sabatons (silver trim) | feet | defence 8 | Defense 40 | made (armour_trimming 40) |
+| Mithralite shield (silver trim) | shield | defence 24 | Defense 40 | made (armour_trimming 40) |
+| Adamantine edging (gold) |  |  |  | made (armour_trimming 50) |
+| Adamantine helm (gold trim) | head | defence 19 | Defense 50 | made (armour_trimming 50) |
+| Adamantine platebody (gold trim) | body | defence 42 | Defense 50 | made (armour_trimming 50) |
+| Adamantine platelegs (gold trim) | legs | defence 28 | Defense 50 | made (armour_trimming 50) |
+| Adamantine gauntlets (gold trim) | hands | defence 10 | Defense 50 | made (armour_trimming 50) |
+| Adamantine sabatons (gold trim) | feet | defence 10 | Defense 50 | made (armour_trimming 50) |
+| Adamantine shield (gold trim) | shield | defence 30 | Defense 50 | made (armour_trimming 50) |
+| Emeraldsteel edging (ivory) |  |  |  | made (armour_trimming 60) |
+| Emeraldsteel helm (ivory trim) | head | defence 23 | Defense 60 | made (armour_trimming 60) |
+| Emeraldsteel platebody (ivory trim) | body | defence 51 | Defense 60 | made (armour_trimming 60) |
+| Emeraldsteel platelegs (ivory trim) | legs | defence 34 | Defense 60 | made (armour_trimming 60) |
+| Emeraldsteel gauntlets (ivory trim) | hands | defence 12 | Defense 60 | made (armour_trimming 60) |
+| Emeraldsteel sabatons (ivory trim) | feet | defence 12 | Defense 60 | made (armour_trimming 60) |
+| Emeraldsteel shield (ivory trim) | shield | defence 37 | Defense 60 | made (armour_trimming 60) |
+| Sapphiresteel edging (sunset) |  |  |  | made (armour_trimming 70) |
+| Sapphiresteel helm (sunset trim) | head | defence 27 | Defense 70 | made (armour_trimming 70) |
+| Sapphiresteel platebody (sunset trim) | body | defence 59 | Defense 70 | made (armour_trimming 70) |
+| Sapphiresteel platelegs (sunset trim) | legs | defence 40 | Defense 70 | made (armour_trimming 70) |
+| Sapphiresteel gauntlets (sunset trim) | hands | defence 14 | Defense 70 | made (armour_trimming 70) |
+| Sapphiresteel sabatons (sunset trim) | feet | defence 14 | Defense 70 | made (armour_trimming 70) |
+| Sapphiresteel shield (sunset trim) | shield | defence 43 | Defense 70 | made (armour_trimming 70) |
+| Celestial edging (violet) |  |  |  | made (armour_trimming 80) |
+| Celestial helm (violet trim) | head | defence 32 | Defense 80 | made (armour_trimming 80) |
+| Celestial platebody (violet trim) | body | defence 70 | Defense 80 | made (armour_trimming 80) |
+| Celestial platelegs (violet trim) | legs | defence 48 | Defense 80 | made (armour_trimming 80) |
+| Celestial gauntlets (violet trim) | hands | defence 16 | Defense 80 | made (armour_trimming 80) |
+| Celestial sabatons (violet trim) | feet | defence 16 | Defense 80 | made (armour_trimming 80) |
+| Celestial shield (violet trim) | shield | defence 51 | Defense 80 | made (armour_trimming 80) |
+| Divine Resonance edging (rose) |  |  |  | made (armour_trimming 90) |
+| Divine Resonance helm (rose trim) | head | defence 37 | Defense 90 | made (armour_trimming 90) |
+| Divine Resonance platebody (rose trim) | body | defence 81 | Defense 90 | made (armour_trimming 90) |
+| Divine Resonance platelegs (rose trim) | legs | defence 56 | Defense 90 | made (armour_trimming 90) |
+| Divine Resonance gauntlets (rose trim) | hands | defence 18 | Defense 90 | made (armour_trimming 90) |
+| Divine Resonance sabatons (rose trim) | feet | defence 18 | Defense 90 | made (armour_trimming 90) |
+| Divine Resonance shield (rose trim) | shield | defence 59 | Defense 90 | made (armour_trimming 90) |
+| Sevenfold Sacred edging (seven-fold) |  |  |  | made (armour_trimming 99) |
+| Sevenfold Sacred helm (seven-fold trim) | head | defence 44 | Defense 99 | made (armour_trimming 99) |
+| Sevenfold Sacred platebody (seven-fold trim) | body | defence 97 | Defense 99 | made (armour_trimming 99) |
+| Sevenfold Sacred platelegs (seven-fold trim) | legs | defence 66 | Defense 99 | made (armour_trimming 99) |
+| Sevenfold Sacred gauntlets (seven-fold trim) | hands | defence 22 | Defense 99 | made (armour_trimming 99) |
+| Sevenfold Sacred sabatons (seven-fold trim) | feet | defence 22 | Defense 99 | made (armour_trimming 99) |
+| Sevenfold Sacred shield (seven-fold trim) | shield | defence 70 | Defense 99 | made (armour_trimming 99) |
 | Cloak of the Presence | cape | power 2, accuracy 3, defence 8 |  | quest: A Place Set for Her |
 | Cloak of the Unsaid | cape | power 2, accuracy 3, defence 8 |  | quest: What the Lamps Do Not Show |
 | Cloak of the Mending Hand | cape | power 2, accuracy 3, defence 8 |  | quest: Made Whole |

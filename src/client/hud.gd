@@ -85,7 +85,7 @@ const SKILL_ICON := {"attack": "iron_longsword", "strength": "iron_warhammer", "
 	"archery": "yew_longbow", "sorcery": "sigil_stone", "devotion": "relic", "resonance": "resonance_crystal", "mining": "pickaxe",
 	"woodcutting": "hatchet", "fishing": "raw_trout", "hunting": "hide", "farming": "wheat", "herbalism": "river_herb",
 	"archaeology": "bone", "smithing": "iron_bar", "crafting": "copper_ring", "cooking": "cooked_trout", "alchemy": "strong_draught",
-	"fletching": "arrows", "enchanting": "seven_amulet", "construction": "oak_log", "tailoring": "wool_cape", "agility": "iron_feet",
+	"fletching": "arrows", "enchanting": "seven_amulet", "construction": "oak_log", "tailoring": "wool_cape", "armour_trimming": "steel_body_trimmed", "agility": "iron_feet",
 	"stealth": "iron_hands", "navigation": "emerald_seal", "contemplation": "glyph_rubbing", "discernment": "sapphire_seal",
 	"beast_lore": "raw_beef", "dimensional_studies": "moonwort", "sailing": "raw_tuna"}
 ## The picture for each power of devotion.
@@ -777,12 +777,40 @@ static func _bearing(from: Vector2i, to: Vector2i) -> String:
 	var words := ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"]
 	return "%d paces %s" % [far, words[posmod(roundi(Vector2(d).angle() / (PI / 4.0)), 8)]]
 
+## 1234567 as "1,234,567".
+static func _grouped(n: int) -> String:
+	var s := str(n)
+	for i in range(s.length() - 3, 0, -3):
+		s = s.insert(i, ",")
+	return s
+
 func _add_drop(skill: String, amount: int) -> void:
 	for drop in _drops:
 		if drop.skill == skill and drop.life > 1.3:
 			drop.amount += amount
 			return
 	_drops.append({"skill": skill, "amount": amount, "life": 1.6})
+
+## A picture of what a recipe makes, dimmed until it can be made.
+func _recipe_cell(r: Dictionary, index: int) -> Button:
+	var needs: Array = []
+	var ready := Skills.level_for_xp(snapshot.you.xp[r.skill]) >= int(r.level)
+	for item in r.inputs:
+		needs.append("%d %s" % [r.inputs[item], DB.item(item).name.to_lower()])
+		var held := 0
+		for slot in snapshot.you.inv:
+			if slot != null and slot[0] == item:
+				held += int(slot[1])
+		ready = ready and held >= int(r.inputs[item])
+	var b := _button("", func(): command.emit({"t": "craft", "index": index}))
+	b.icon = Icons.texture(r.output if r.output != "" else r.inputs.keys()[0])
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	b.custom_minimum_size = Vector2(58, 50)
+	b.tooltip_text = "%s\n%s %d\nNeeds %s" % [r.name, Skills.title(r.skill), r.level, ", ".join(needs)]
+	if not ready:
+		b.modulate = Color(0.55, 0.55, 0.55)
+	return b
 
 ## The line in the corner for an item under the pointer: "Eat Bread / 3 more".
 func describe_item(slot: ItemSlot) -> Array:
@@ -1167,10 +1195,10 @@ func _refresh_windows() -> void:
 				if held != null:
 					have[held[0]] = true
 			var scroll := ScrollContainer.new()
-			scroll.custom_minimum_size = Vector2(520, 260)
+			scroll.custom_minimum_size = Vector2(496, 260)
+			scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 			col.add_child(scroll)
-			var box := VBoxContainer.new()
-			box.size_flags_horizontal = SIZE_EXPAND_FILL
+			var box := _grid(8)
 			scroll.add_child(box)
 			var shown := 0
 			for i in list.size():
@@ -1178,15 +1206,11 @@ func _refresh_windows() -> void:
 				if not r.inputs.keys().any(func(item): return have.has(item)):
 					continue
 				shown += 1
-				var needs: Array = []
-				for item in r.inputs:
-					needs.append("%d %s" % [r.inputs[item], DB.item(item).name.to_lower()])
-				var b := _button("%s  (%s %d): %s" % [r.name, Skills.title(r.skill), r.level, ", ".join(needs)],
-					func(): command.emit({"t": "craft", "index": i}))
-				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-				box.add_child(b)
+				box.add_child(_recipe_cell(r, i))
 			if shown == 0:
-				box.add_child(_label("You carry nothing that can be worked here. Skill entries in the Skills tab list the recipes.", GOLD, 500))
+				col.add_child(_label("You carry nothing that can be worked here. Skill entries in the Skills tab list the recipes.", GOLD, 480))
+			else:
+				col.add_child(_label("Click a picture to make it. Point at one to see what it takes."))
 		"trade":
 			title.text = "Trading with %s" % ui.with
 			col.add_child(_label("Check both offers carefully." if ui.stage == 2 else "Click your items to offer them."))
@@ -1290,6 +1314,13 @@ func _draw() -> void:
 			draw_rect(bar, Color("#d02020"))
 			draw_rect(Rect2(bar.position, Vector2(40.0 * clampf(float(d.hp) / max_hp, 0.0, 1.0), 5)), Color("#20c030"))
 	var mid := (size.x - PANEL_W) / 2.0
+	var total := 0
+	for skill in snapshot.you.xp:
+		total += int(snapshot.you.xp[skill])
+	var counter := Rect2(size.x - PANEL_W - 148, 6, 140, 24)
+	draw_rect(counter, Color(0.1, 0.08, 0.05, 0.72))
+	draw_rect(counter, Color("#8a7759"), false, 2.0)
+	_text(counter.get_center() + Vector2(0, 4), "XP: %s" % _grouped(total), Color.WHITE, 13)
 	for drop in _drops:
 		_text(Vector2(size.x - PANEL_W - 80, 60 + drop.life * 60), "+%d %s" % [drop.amount, Skills.title(drop.skill)], Color.WHITE, 13)
 	if _banner.life > 0.0:

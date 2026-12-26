@@ -3279,5 +3279,1001 @@
    "qty": 0,
    "burn": false
   }
+ ],
+ "trim_bench": [
+  {
+   "name": "Bronze edging x4",
+   "skill": "armour_trimming",
+   "level": 1,
+   "xp": 16,
+   "inputs": {
+    "bronze_bar": 1
+   },
+   "output": "bronze_edging",
+   "qty": 4,
+   "burn": false
+  },
+  {
+   "name": "Bronze helm (cream trim)",
+   "skill": "armour_trimming",
+   "level": 1,
+   "xp": 44,
+   "inputs": {
+    "bronze_head": 1,
+    "bronze_edging": 2
+   },
+   "output": "bronze_head_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze platebody (cream trim)",
+   "skill": "armour_trimming",
+   "level": 1,
+   "xp": 110,
+   "inputs": {
+    "bronze_body": 1,
+    "bronze_edging": 5
+   },
+   "output": "bronze_body_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze platelegs (cream trim)",
+   "skill": "armour_trimming",
+   "level": 1,
+   "xp": 66,
+   "inputs": {
+    "bronze_legs": 1,
+    "bronze_edging": 3
+   },
+   "output": "bronze_legs_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze gauntlets (cream trim)",
+   "skill": "armour_trimming",
+   "level": 1,
+   "xp": 22,
+   "inputs": {
+    "bronze_hands": 1,
+    "bronze_edging": 1
+   },
+   "output": "bronze_hands_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze sabatons (cream trim)",
+   "skill": "armour_trimming",
+   "level": 1,
+   "xp": 22,
+   "inputs": {
+    "bronze_feet": 1,
+    "bronze_edging": 1
+   },
+   "output": "bronze_feet_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Bronze shield (cream trim)",
+   "skill": "armour_trimming",
+   "level": 1,
+   "xp": 66,
+   "inputs": {
+    "bronze_shield": 1,
+    "bronze_edging": 3
+   },
+   "output": "bronze_shield_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron edging x4",
+   "skill": "armour_trimming",
+   "level": 10,
+   "xp": 32,
+   "inputs": {
+    "iron_bar": 1
+   },
+   "output": "iron_edging",
+   "qty": 4,
+   "burn": false
+  },
+  {
+   "name": "Iron helm (black trim)",
+   "skill": "armour_trimming",
+   "level": 10,
+   "xp": 92,
+   "inputs": {
+    "iron_head": 1,
+    "iron_edging": 2
+   },
+   "output": "iron_head_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron platebody (black trim)",
+   "skill": "armour_trimming",
+   "level": 10,
+   "xp": 230,
+   "inputs": {
+    "iron_body": 1,
+    "iron_edging": 5
+   },
+   "output": "iron_body_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron platelegs (black trim)",
+   "skill": "armour_trimming",
+   "level": 10,
+   "xp": 138,
+   "inputs": {
+    "iron_legs": 1,
+    "iron_edging": 3
+   },
+   "output": "iron_legs_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron gauntlets (black trim)",
+   "skill": "armour_trimming",
+   "level": 10,
+   "xp": 46,
+   "inputs": {
+    "iron_hands": 1,
+    "iron_edging": 1
+   },
+   "output": "iron_hands_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron sabatons (black trim)",
+   "skill": "armour_trimming",
+   "level": 10,
+   "xp": 46,
+   "inputs": {
+    "iron_feet": 1,
+    "iron_edging": 1
+   },
+   "output": "iron_feet_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron shield (black trim)",
+   "skill": "armour_trimming",
+   "level": 10,
+   "xp": 138,
+   "inputs": {
+    "iron_shield": 1,
+    "iron_edging": 3
+   },
+   "output": "iron_shield_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel edging x4",
+   "skill": "armour_trimming",
+   "level": 20,
+   "xp": 48,
+   "inputs": {
+    "steel_bar": 1
+   },
+   "output": "steel_edging",
+   "qty": 4,
+   "burn": false
+  },
+  {
+   "name": "Steel helm (red trim)",
+   "skill": "armour_trimming",
+   "level": 20,
+   "xp": 140,
+   "inputs": {
+    "steel_head": 1,
+    "steel_edging": 2
+   },
+   "output": "steel_head_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel platebody (red trim)",
+   "skill": "armour_trimming",
+   "level": 20,
+   "xp": 350,
+   "inputs": {
+    "steel_body": 1,
+    "steel_edging": 5
+   },
+   "output": "steel_body_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel platelegs (red trim)",
+   "skill": "armour_trimming",
+   "level": 20,
+   "xp": 210,
+   "inputs": {
+    "steel_legs": 1,
+    "steel_edging": 3
+   },
+   "output": "steel_legs_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel gauntlets (red trim)",
+   "skill": "armour_trimming",
+   "level": 20,
+   "xp": 70,
+   "inputs": {
+    "steel_hands": 1,
+    "steel_edging": 1
+   },
+   "output": "steel_hands_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel sabatons (red trim)",
+   "skill": "armour_trimming",
+   "level": 20,
+   "xp": 70,
+   "inputs": {
+    "steel_feet": 1,
+    "steel_edging": 1
+   },
+   "output": "steel_feet_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel shield (red trim)",
+   "skill": "armour_trimming",
+   "level": 20,
+   "xp": 210,
+   "inputs": {
+    "steel_shield": 1,
+    "steel_edging": 3
+   },
+   "output": "steel_shield_trimmed",
+   "qty": 1,
+   "burn": false
+  }
+ ],
+ "trim_frame": [
+  {
+   "name": "Silversteel edging x4",
+   "skill": "armour_trimming",
+   "level": 30,
+   "xp": 64,
+   "inputs": {
+    "silversteel_bar": 1
+   },
+   "output": "silversteel_edging",
+   "qty": 4,
+   "burn": false
+  },
+  {
+   "name": "Silversteel helm (blue trim)",
+   "skill": "armour_trimming",
+   "level": 30,
+   "xp": 188,
+   "inputs": {
+    "silversteel_head": 1,
+    "silversteel_edging": 2
+   },
+   "output": "silversteel_head_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel platebody (blue trim)",
+   "skill": "armour_trimming",
+   "level": 30,
+   "xp": 470,
+   "inputs": {
+    "silversteel_body": 1,
+    "silversteel_edging": 5
+   },
+   "output": "silversteel_body_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel platelegs (blue trim)",
+   "skill": "armour_trimming",
+   "level": 30,
+   "xp": 282,
+   "inputs": {
+    "silversteel_legs": 1,
+    "silversteel_edging": 3
+   },
+   "output": "silversteel_legs_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel gauntlets (blue trim)",
+   "skill": "armour_trimming",
+   "level": 30,
+   "xp": 94,
+   "inputs": {
+    "silversteel_hands": 1,
+    "silversteel_edging": 1
+   },
+   "output": "silversteel_hands_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel sabatons (blue trim)",
+   "skill": "armour_trimming",
+   "level": 30,
+   "xp": 94,
+   "inputs": {
+    "silversteel_feet": 1,
+    "silversteel_edging": 1
+   },
+   "output": "silversteel_feet_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Silversteel shield (blue trim)",
+   "skill": "armour_trimming",
+   "level": 30,
+   "xp": 282,
+   "inputs": {
+    "silversteel_shield": 1,
+    "silversteel_edging": 3
+   },
+   "output": "silversteel_shield_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite edging x4",
+   "skill": "armour_trimming",
+   "level": 40,
+   "xp": 80,
+   "inputs": {
+    "mithralite_bar": 1
+   },
+   "output": "mithralite_edging",
+   "qty": 4,
+   "burn": false
+  },
+  {
+   "name": "Mithralite helm (silver trim)",
+   "skill": "armour_trimming",
+   "level": 40,
+   "xp": 236,
+   "inputs": {
+    "mithralite_head": 1,
+    "mithralite_edging": 2
+   },
+   "output": "mithralite_head_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite platebody (silver trim)",
+   "skill": "armour_trimming",
+   "level": 40,
+   "xp": 590,
+   "inputs": {
+    "mithralite_body": 1,
+    "mithralite_edging": 5
+   },
+   "output": "mithralite_body_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite platelegs (silver trim)",
+   "skill": "armour_trimming",
+   "level": 40,
+   "xp": 354,
+   "inputs": {
+    "mithralite_legs": 1,
+    "mithralite_edging": 3
+   },
+   "output": "mithralite_legs_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite gauntlets (silver trim)",
+   "skill": "armour_trimming",
+   "level": 40,
+   "xp": 118,
+   "inputs": {
+    "mithralite_hands": 1,
+    "mithralite_edging": 1
+   },
+   "output": "mithralite_hands_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite sabatons (silver trim)",
+   "skill": "armour_trimming",
+   "level": 40,
+   "xp": 118,
+   "inputs": {
+    "mithralite_feet": 1,
+    "mithralite_edging": 1
+   },
+   "output": "mithralite_feet_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite shield (silver trim)",
+   "skill": "armour_trimming",
+   "level": 40,
+   "xp": 354,
+   "inputs": {
+    "mithralite_shield": 1,
+    "mithralite_edging": 3
+   },
+   "output": "mithralite_shield_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine edging x4",
+   "skill": "armour_trimming",
+   "level": 50,
+   "xp": 96,
+   "inputs": {
+    "adamantine_bar": 1
+   },
+   "output": "adamantine_edging",
+   "qty": 4,
+   "burn": false
+  },
+  {
+   "name": "Adamantine helm (gold trim)",
+   "skill": "armour_trimming",
+   "level": 50,
+   "xp": 284,
+   "inputs": {
+    "adamantine_head": 1,
+    "adamantine_edging": 2
+   },
+   "output": "adamantine_head_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine platebody (gold trim)",
+   "skill": "armour_trimming",
+   "level": 50,
+   "xp": 710,
+   "inputs": {
+    "adamantine_body": 1,
+    "adamantine_edging": 5
+   },
+   "output": "adamantine_body_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine platelegs (gold trim)",
+   "skill": "armour_trimming",
+   "level": 50,
+   "xp": 426,
+   "inputs": {
+    "adamantine_legs": 1,
+    "adamantine_edging": 3
+   },
+   "output": "adamantine_legs_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine gauntlets (gold trim)",
+   "skill": "armour_trimming",
+   "level": 50,
+   "xp": 142,
+   "inputs": {
+    "adamantine_hands": 1,
+    "adamantine_edging": 1
+   },
+   "output": "adamantine_hands_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine sabatons (gold trim)",
+   "skill": "armour_trimming",
+   "level": 50,
+   "xp": 142,
+   "inputs": {
+    "adamantine_feet": 1,
+    "adamantine_edging": 1
+   },
+   "output": "adamantine_feet_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine shield (gold trim)",
+   "skill": "armour_trimming",
+   "level": 50,
+   "xp": 426,
+   "inputs": {
+    "adamantine_shield": 1,
+    "adamantine_edging": 3
+   },
+   "output": "adamantine_shield_trimmed",
+   "qty": 1,
+   "burn": false
+  }
+ ],
+ "trim_table": [
+  {
+   "name": "Emeraldsteel edging x4",
+   "skill": "armour_trimming",
+   "level": 60,
+   "xp": 112,
+   "inputs": {
+    "emeraldsteel_bar": 1
+   },
+   "output": "emeraldsteel_edging",
+   "qty": 4,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel helm (ivory trim)",
+   "skill": "armour_trimming",
+   "level": 60,
+   "xp": 332,
+   "inputs": {
+    "emeraldsteel_head": 1,
+    "emeraldsteel_edging": 2
+   },
+   "output": "emeraldsteel_head_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel platebody (ivory trim)",
+   "skill": "armour_trimming",
+   "level": 60,
+   "xp": 830,
+   "inputs": {
+    "emeraldsteel_body": 1,
+    "emeraldsteel_edging": 5
+   },
+   "output": "emeraldsteel_body_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel platelegs (ivory trim)",
+   "skill": "armour_trimming",
+   "level": 60,
+   "xp": 498,
+   "inputs": {
+    "emeraldsteel_legs": 1,
+    "emeraldsteel_edging": 3
+   },
+   "output": "emeraldsteel_legs_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel gauntlets (ivory trim)",
+   "skill": "armour_trimming",
+   "level": 60,
+   "xp": 166,
+   "inputs": {
+    "emeraldsteel_hands": 1,
+    "emeraldsteel_edging": 1
+   },
+   "output": "emeraldsteel_hands_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel sabatons (ivory trim)",
+   "skill": "armour_trimming",
+   "level": 60,
+   "xp": 166,
+   "inputs": {
+    "emeraldsteel_feet": 1,
+    "emeraldsteel_edging": 1
+   },
+   "output": "emeraldsteel_feet_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Emeraldsteel shield (ivory trim)",
+   "skill": "armour_trimming",
+   "level": 60,
+   "xp": 498,
+   "inputs": {
+    "emeraldsteel_shield": 1,
+    "emeraldsteel_edging": 3
+   },
+   "output": "emeraldsteel_shield_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel edging x4",
+   "skill": "armour_trimming",
+   "level": 70,
+   "xp": 128,
+   "inputs": {
+    "sapphiresteel_bar": 1
+   },
+   "output": "sapphiresteel_edging",
+   "qty": 4,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel helm (sunset trim)",
+   "skill": "armour_trimming",
+   "level": 70,
+   "xp": 380,
+   "inputs": {
+    "sapphiresteel_head": 1,
+    "sapphiresteel_edging": 2
+   },
+   "output": "sapphiresteel_head_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel platebody (sunset trim)",
+   "skill": "armour_trimming",
+   "level": 70,
+   "xp": 950,
+   "inputs": {
+    "sapphiresteel_body": 1,
+    "sapphiresteel_edging": 5
+   },
+   "output": "sapphiresteel_body_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel platelegs (sunset trim)",
+   "skill": "armour_trimming",
+   "level": 70,
+   "xp": 570,
+   "inputs": {
+    "sapphiresteel_legs": 1,
+    "sapphiresteel_edging": 3
+   },
+   "output": "sapphiresteel_legs_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel gauntlets (sunset trim)",
+   "skill": "armour_trimming",
+   "level": 70,
+   "xp": 190,
+   "inputs": {
+    "sapphiresteel_hands": 1,
+    "sapphiresteel_edging": 1
+   },
+   "output": "sapphiresteel_hands_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel sabatons (sunset trim)",
+   "skill": "armour_trimming",
+   "level": 70,
+   "xp": 190,
+   "inputs": {
+    "sapphiresteel_feet": 1,
+    "sapphiresteel_edging": 1
+   },
+   "output": "sapphiresteel_feet_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sapphiresteel shield (sunset trim)",
+   "skill": "armour_trimming",
+   "level": 70,
+   "xp": 570,
+   "inputs": {
+    "sapphiresteel_shield": 1,
+    "sapphiresteel_edging": 3
+   },
+   "output": "sapphiresteel_shield_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial edging x4",
+   "skill": "armour_trimming",
+   "level": 80,
+   "xp": 144,
+   "inputs": {
+    "celestial_bar": 1
+   },
+   "output": "celestial_edging",
+   "qty": 4,
+   "burn": false
+  },
+  {
+   "name": "Celestial helm (violet trim)",
+   "skill": "armour_trimming",
+   "level": 80,
+   "xp": 428,
+   "inputs": {
+    "celestial_head": 1,
+    "celestial_edging": 2
+   },
+   "output": "celestial_head_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial platebody (violet trim)",
+   "skill": "armour_trimming",
+   "level": 80,
+   "xp": 1070,
+   "inputs": {
+    "celestial_body": 1,
+    "celestial_edging": 5
+   },
+   "output": "celestial_body_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial platelegs (violet trim)",
+   "skill": "armour_trimming",
+   "level": 80,
+   "xp": 642,
+   "inputs": {
+    "celestial_legs": 1,
+    "celestial_edging": 3
+   },
+   "output": "celestial_legs_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial gauntlets (violet trim)",
+   "skill": "armour_trimming",
+   "level": 80,
+   "xp": 214,
+   "inputs": {
+    "celestial_hands": 1,
+    "celestial_edging": 1
+   },
+   "output": "celestial_hands_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial sabatons (violet trim)",
+   "skill": "armour_trimming",
+   "level": 80,
+   "xp": 214,
+   "inputs": {
+    "celestial_feet": 1,
+    "celestial_edging": 1
+   },
+   "output": "celestial_feet_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial shield (violet trim)",
+   "skill": "armour_trimming",
+   "level": 80,
+   "xp": 642,
+   "inputs": {
+    "celestial_shield": 1,
+    "celestial_edging": 3
+   },
+   "output": "celestial_shield_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance edging x4",
+   "skill": "armour_trimming",
+   "level": 90,
+   "xp": 160,
+   "inputs": {
+    "resonance_bar": 1
+   },
+   "output": "resonance_edging",
+   "qty": 4,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance helm (rose trim)",
+   "skill": "armour_trimming",
+   "level": 90,
+   "xp": 476,
+   "inputs": {
+    "resonance_head": 1,
+    "resonance_edging": 2
+   },
+   "output": "resonance_head_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance platebody (rose trim)",
+   "skill": "armour_trimming",
+   "level": 90,
+   "xp": 1190,
+   "inputs": {
+    "resonance_body": 1,
+    "resonance_edging": 5
+   },
+   "output": "resonance_body_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance platelegs (rose trim)",
+   "skill": "armour_trimming",
+   "level": 90,
+   "xp": 714,
+   "inputs": {
+    "resonance_legs": 1,
+    "resonance_edging": 3
+   },
+   "output": "resonance_legs_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance gauntlets (rose trim)",
+   "skill": "armour_trimming",
+   "level": 90,
+   "xp": 238,
+   "inputs": {
+    "resonance_hands": 1,
+    "resonance_edging": 1
+   },
+   "output": "resonance_hands_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance sabatons (rose trim)",
+   "skill": "armour_trimming",
+   "level": 90,
+   "xp": 238,
+   "inputs": {
+    "resonance_feet": 1,
+    "resonance_edging": 1
+   },
+   "output": "resonance_feet_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Divine Resonance shield (rose trim)",
+   "skill": "armour_trimming",
+   "level": 90,
+   "xp": 714,
+   "inputs": {
+    "resonance_shield": 1,
+    "resonance_edging": 3
+   },
+   "output": "resonance_shield_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred edging x4",
+   "skill": "armour_trimming",
+   "level": 99,
+   "xp": 176,
+   "inputs": {
+    "sevenfold_bar": 1
+   },
+   "output": "sevenfold_edging",
+   "qty": 4,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred helm (seven-fold trim)",
+   "skill": "armour_trimming",
+   "level": 99,
+   "xp": 524,
+   "inputs": {
+    "sevenfold_head": 1,
+    "sevenfold_edging": 2
+   },
+   "output": "sevenfold_head_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred platebody (seven-fold trim)",
+   "skill": "armour_trimming",
+   "level": 99,
+   "xp": 1310,
+   "inputs": {
+    "sevenfold_body": 1,
+    "sevenfold_edging": 5
+   },
+   "output": "sevenfold_body_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred platelegs (seven-fold trim)",
+   "skill": "armour_trimming",
+   "level": 99,
+   "xp": 786,
+   "inputs": {
+    "sevenfold_legs": 1,
+    "sevenfold_edging": 3
+   },
+   "output": "sevenfold_legs_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred gauntlets (seven-fold trim)",
+   "skill": "armour_trimming",
+   "level": 99,
+   "xp": 262,
+   "inputs": {
+    "sevenfold_hands": 1,
+    "sevenfold_edging": 1
+   },
+   "output": "sevenfold_hands_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred sabatons (seven-fold trim)",
+   "skill": "armour_trimming",
+   "level": 99,
+   "xp": 262,
+   "inputs": {
+    "sevenfold_feet": 1,
+    "sevenfold_edging": 1
+   },
+   "output": "sevenfold_feet_trimmed",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Sevenfold Sacred shield (seven-fold trim)",
+   "skill": "armour_trimming",
+   "level": 99,
+   "xp": 786,
+   "inputs": {
+    "sevenfold_shield": 1,
+    "sevenfold_edging": 3
+   },
+   "output": "sevenfold_shield_trimmed",
+   "qty": 1,
+   "burn": false
+  }
  ]
 }

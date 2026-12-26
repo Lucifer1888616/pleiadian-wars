@@ -686,6 +686,11 @@
     "sky_stair",
     40,
     8
+   ],
+   [
+    "trim_table",
+    28,
+    62
    ]
   ],
   "npcs": [
@@ -8497,6 +8502,11 @@
     "hall_door_out",
     19,
     30
+   ],
+   [
+    "trim_frame",
+    12,
+    16
    ]
   ],
   "npcs": [
@@ -18298,6 +18308,16 @@
     106
    ],
    [
+    "trim_bench",
+    144,
+    106
+   ],
+   [
+    "pattern_aurelheim",
+    146,
+    106
+   ],
+   [
     "iron_rock",
     65,
     102
@@ -18345,6 +18365,16 @@
    [
     "river_6",
     94,
+    108
+   ],
+   [
+    "trim_frame",
+    76,
+    108
+   ],
+   [
+    "pattern_ironvale",
+    78,
     108
    ],
    [
@@ -18861,6 +18891,11 @@
     "wagon_3",
     182,
     183
+   ],
+   [
+    "trim_bench",
+    195,
+    171
    ],
    [
     "seer_stone",
@@ -20533,6 +20568,16 @@
     350
    ],
    [
+    "trim_table",
+    306,
+    342
+   ],
+   [
+    "pattern_highcrown",
+    308,
+    342
+   ],
+   [
     "barley_field",
     177,
     203
@@ -21778,6 +21823,11 @@
     "cube_parasite",
     194,
     188
+   ],
+   [
+    "trimmer_oriel",
+    195,
+    173
    ],
    [
     "old_hathra",

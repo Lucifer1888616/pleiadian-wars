@@ -17,6 +17,7 @@ from isles import settle_isles
 from lands import open_lands
 from deeds import do_deeds
 from training import train
+from trimming import set_trimming
 from talk import TALK
 FAITHS = {}
 
@@ -26,7 +27,7 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "data"
 SKILLS = {
     "Combat": ["attack", "strength", "defense", "vitality", "archery", "sorcery", "devotion", "resonance"],
     "Gathering": ["mining", "woodcutting", "fishing", "hunting", "farming", "herbalism", "archaeology"],
-    "Production": ["smithing", "crafting", "cooking", "alchemy", "fletching", "enchanting", "construction", "tailoring"],
+    "Production": ["smithing", "crafting", "cooking", "alchemy", "fletching", "enchanting", "construction", "tailoring", "armour_trimming"],
     "Exploration": ["agility", "stealth", "navigation", "contemplation", "discernment", "beast_lore", "dimensional_studies", "sailing"],
 }
 ALL_SKILLS = [s for group in SKILLS.values() for s in group]
@@ -1655,6 +1656,7 @@ put(fp, "mithralite_rock", [(6, 6), (8, 4), (34, 8)])
 open_lands(globals())
 do_deeds(globals())
 train(globals())
+set_trimming(globals())
 compose(M, O)
 settle_isles(globals())
 

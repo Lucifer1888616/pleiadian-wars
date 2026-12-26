@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -107,7 +107,7 @@ func set_level(p: PlayerState, skills: Array, level: int) -> void:
 func _data() -> void:
 	var items := DB.table("items")
 	var skills := Skills.names()
-	check(skills.size() == 31, "31 skills")
+	check(skills.size() == 32, "32 skills")
 	for l in range(2, 100):
 		check(Skills.level_for_xp(Skills.xp_for_level(l)) == l and Skills.level_for_xp(Skills.xp_for_level(l) - 1) == l - 1, "threshold %d" % l)
 	var obtainable := {"copper_coin": true, "burnt_food": true}
@@ -2082,3 +2082,66 @@ func _following() -> void:
 	sim.clear_events()
 	sim._die(lead)
 	check(lead.events.any(func(e): return e.t == "msg" and e.text == "Oh dear, you are dead!"), "death says so")
+
+func _trimming() -> void:
+	# Every piece of every metal's plate can be trimmed, at some bench that
+	# stands somewhere, and the trim changes nothing but how it looks and sells.
+	var items: Dictionary = DB.table("items")
+	var made := {}
+	var standing := {}
+	for map in DB.table("maps").values():
+		for o in map.objects:
+			standing[o[0]] = true
+	for station in DB.table("recipes"):
+		for r in DB.table("recipes")[station]:
+			if r.skill == "armour_trimming":
+				check(standing.has(station), "a %s stands somewhere" % station)
+				made[r.output] = true
+	var trimmed := 0
+	for id in items:
+		if not id.ends_with("_trimmed"):
+			continue
+		trimmed += 1
+		var plain: Dictionary = items[id.trim_suffix("_trimmed")]
+		check(made.has(id) and items[id].has("edge") and items[id].defence == plain.defence and items[id].req == plain.req and items[id].value > plain.value, "trimmed " + id)
+		check(Icons.paint(id).get_data() != Icons.paint(id.trim_suffix("_trimmed")).get_data(), "its picture differs: " + id)
+	check(trimmed == 66, "six pieces of eleven metals (%d)" % trimmed)
+	# A beginner can make edging and then a trimmed helm.
+	var sim := Sim.new(141)
+	var p := sim.add_player(1, "Trimmer")
+	p.inv.fill(null)
+	p.add_item("bronze_bar", 1)
+	p.add_item("bronze_head", 1)
+	var recipes: Array = DB.table("recipes").trim_bench
+	for name in ["Bronze edging x4", "Bronze helm (cream trim)"]:
+		p.ui = {"type": "craft", "station": "trim_bench"}
+		for i in recipes.size():
+			if recipes[i].name == name:
+				sim.command(1, {"t": "craft", "index": i})
+		run(sim, 2)
+	check(p.count("bronze_head_trimmed") == 1 and p.count("bronze_head") == 0 and p.count("bronze_edging") == 2, "edged and trimmed")
+	check(p.level("armour_trimming") > 1, "and learnt something (%d)" % p.xp.armour_trimming)
+	# The lessons can be walked from first to last.
+	var pupil := sim.add_player(2, "Pupil")
+	go(sim, pupil, "greenriver", Vector2i(29, 36))
+	talk(sim, pupil, "trimmer_oriel", ["About: Edge and Thread", "Teach me."])
+	pupil.add_item("bronze_edging", 4)
+	talk(sim, pupil, "trimmer_oriel", ["Report: Edge and Thread", "What next?"])
+	pupil.add_item("bronze_head_trimmed", 1)
+	talk(sim, pupil, "trimmer_oriel", ["Report: Edge and Thread", "Where?"])
+	for board in ["pattern_aurelheim", "pattern_ironvale", "pattern_highcrown"]:
+		for o in sim.maps.world.objects:
+			if o.type == board:
+				pupil.pos = o.pos + Vector2i(0, 1)
+		use(sim, pupil, board)
+		run(sim, 40, func(): return pupil.marks.has(board))
+		check(pupil.marks.has(board), "studied " + board)
+	go(sim, pupil, "greenriver", Vector2i(29, 36))
+	talk(sim, pupil, "trimmer_oriel", ["Report: Edge and Thread", "I will."])
+	go(sim, pupil, "artificers_hall", Vector2i(19, 18))
+	talk(sim, pupil, "master_ostrec", ["Report: Edge and Thread", "Thank you."])
+	check(pupil.quests.trim_lessons.done and pupil.count("bronze_body_trimmed") == 1 and pupil.level("armour_trimming") >= 10,
+		"lessons learnt (%d)" % pupil.level("armour_trimming"))
+	var old := {"version": 7, "map": "world", "x": 300, "y": 150, "xp": {"attack": 500}}
+	var carried := PlayerState.migrate(old)
+	check(carried.version == PlayerState.SAVE_VERSION and carried.x == 300, "a version 7 save is not moved again")

@@ -4562,10 +4562,23 @@
   },
   "mastery": "tailoring"
  },
+ "cape_armour_trimming": {
+  "name": "Armour Trimming mastery cape",
+  "icon": "cape",
+  "color": "#6d83a3",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "armour_trimming": 99
+  },
+  "mastery": "armour_trimming"
+ },
  "cape_agility": {
   "name": "Agility mastery cape",
   "icon": "cape",
-  "color": "#6d83a3",
+  "color": "#a2e4c2",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4578,7 +4591,7 @@
  "cape_stealth": {
   "name": "Stealth mastery cape",
   "icon": "cape",
-  "color": "#a2e4c2",
+  "color": "#d791e1",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4591,7 +4604,7 @@
  "cape_navigation": {
   "name": "Navigation mastery cape",
   "icon": "cape",
-  "color": "#d791e1",
+  "color": "#623e60",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4604,7 +4617,7 @@
  "cape_contemplation": {
   "name": "Contemplation mastery cape",
   "icon": "cape",
-  "color": "#623e60",
+  "color": "#979f7f",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4617,7 +4630,7 @@
  "cape_discernment": {
   "name": "Discernment mastery cape",
   "icon": "cape",
-  "color": "#979f7f",
+  "color": "#cc4c9e",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4630,7 +4643,7 @@
  "cape_beast_lore": {
   "name": "Beast Lore mastery cape",
   "icon": "cape",
-  "color": "#cc4c9e",
+  "color": "#57adbd",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4643,7 +4656,7 @@
  "cape_dimensional_studies": {
   "name": "Dimensional Studies mastery cape",
   "icon": "cape",
-  "color": "#57adbd",
+  "color": "#8c5adc",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4656,7 +4669,7 @@
  "cape_sailing": {
   "name": "Sailing mastery cape",
   "icon": "cape",
-  "color": "#8c5adc",
+  "color": "#c1bb5b",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -5504,6 +5517,1007 @@
   "ammo": "sigil_stone",
   "req": {
    "sorcery": 90
+  }
+ },
+ "bronze_edging": {
+  "name": "Bronze edging (cream)",
+  "icon": "edging",
+  "color": "#f2e6c4",
+  "value": 4,
+  "stack": true
+ },
+ "bronze_head_trimmed": {
+  "name": "Bronze helm (cream trim)",
+  "icon": "helm",
+  "color": "#b9824a",
+  "value": 44,
+  "edge": "#f2e6c4",
+  "grade": 1,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 3,
+  "req": {
+   "defense": 1
+  }
+ },
+ "bronze_body_trimmed": {
+  "name": "Bronze platebody (cream trim)",
+  "icon": "body",
+  "color": "#b9824a",
+  "value": 92,
+  "edge": "#f2e6c4",
+  "grade": 1,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 7,
+  "req": {
+   "defense": 1
+  }
+ },
+ "bronze_legs_trimmed": {
+  "name": "Bronze platelegs (cream trim)",
+  "icon": "legs",
+  "color": "#b9824a",
+  "value": 60,
+  "edge": "#f2e6c4",
+  "grade": 1,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 4,
+  "req": {
+   "defense": 1
+  }
+ },
+ "bronze_hands_trimmed": {
+  "name": "Bronze gauntlets (cream trim)",
+  "icon": "gloves",
+  "color": "#b9824a",
+  "value": 28,
+  "edge": "#f2e6c4",
+  "grade": 1,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 2,
+  "req": {
+   "defense": 1
+  }
+ },
+ "bronze_feet_trimmed": {
+  "name": "Bronze sabatons (cream trim)",
+  "icon": "boots",
+  "color": "#b9824a",
+  "value": 28,
+  "edge": "#f2e6c4",
+  "grade": 1,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 2,
+  "req": {
+   "defense": 1
+  }
+ },
+ "bronze_shield_trimmed": {
+  "name": "Bronze shield (cream trim)",
+  "icon": "shield",
+  "color": "#b9824a",
+  "value": 60,
+  "edge": "#f2e6c4",
+  "grade": 1,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 5,
+  "req": {
+   "defense": 1
+  }
+ },
+ "iron_edging": {
+  "name": "Iron edging (black)",
+  "icon": "edging",
+  "color": "#1c1e24",
+  "value": 6,
+  "stack": true
+ },
+ "iron_head_trimmed": {
+  "name": "Iron helm (black trim)",
+  "icon": "helm",
+  "color": "#8a8f96",
+  "value": 67,
+  "edge": "#1c1e24",
+  "grade": 1,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 6,
+  "req": {
+   "defense": 10
+  }
+ },
+ "iron_body_trimmed": {
+  "name": "Iron platebody (black trim)",
+  "icon": "body",
+  "color": "#8a8f96",
+  "value": 148,
+  "edge": "#1c1e24",
+  "grade": 1,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 13,
+  "req": {
+   "defense": 10
+  }
+ },
+ "iron_legs_trimmed": {
+  "name": "Iron platelegs (black trim)",
+  "icon": "legs",
+  "color": "#8a8f96",
+  "value": 94,
+  "edge": "#1c1e24",
+  "grade": 1,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 9,
+  "req": {
+   "defense": 10
+  }
+ },
+ "iron_hands_trimmed": {
+  "name": "Iron gauntlets (black trim)",
+  "icon": "gloves",
+  "color": "#8a8f96",
+  "value": 40,
+  "edge": "#1c1e24",
+  "grade": 1,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 3,
+  "req": {
+   "defense": 10
+  }
+ },
+ "iron_feet_trimmed": {
+  "name": "Iron sabatons (black trim)",
+  "icon": "boots",
+  "color": "#8a8f96",
+  "value": 40,
+  "edge": "#1c1e24",
+  "grade": 1,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 3,
+  "req": {
+   "defense": 10
+  }
+ },
+ "iron_shield_trimmed": {
+  "name": "Iron shield (black trim)",
+  "icon": "shield",
+  "color": "#8a8f96",
+  "value": 94,
+  "edge": "#1c1e24",
+  "grade": 1,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 10,
+  "req": {
+   "defense": 10
+  }
+ },
+ "steel_edging": {
+  "name": "Steel edging (red)",
+  "icon": "edging",
+  "color": "#c02820",
+  "value": 9,
+  "stack": true
+ },
+ "steel_head_trimmed": {
+  "name": "Steel helm (red trim)",
+  "icon": "helm",
+  "color": "#b8c0c8",
+  "value": 108,
+  "edge": "#c02820",
+  "grade": 1,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 9,
+  "req": {
+   "defense": 20
+  }
+ },
+ "steel_body_trimmed": {
+  "name": "Steel platebody (red trim)",
+  "icon": "body",
+  "color": "#b8c0c8",
+  "value": 252,
+  "edge": "#c02820",
+  "grade": 1,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 20,
+  "req": {
+   "defense": 20
+  }
+ },
+ "steel_legs_trimmed": {
+  "name": "Steel platelegs (red trim)",
+  "icon": "legs",
+  "color": "#b8c0c8",
+  "value": 156,
+  "edge": "#c02820",
+  "grade": 1,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 14,
+  "req": {
+   "defense": 20
+  }
+ },
+ "steel_hands_trimmed": {
+  "name": "Steel gauntlets (red trim)",
+  "icon": "gloves",
+  "color": "#b8c0c8",
+  "value": 60,
+  "edge": "#c02820",
+  "grade": 1,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 4,
+  "req": {
+   "defense": 20
+  }
+ },
+ "steel_feet_trimmed": {
+  "name": "Steel sabatons (red trim)",
+  "icon": "boots",
+  "color": "#b8c0c8",
+  "value": 60,
+  "edge": "#c02820",
+  "grade": 1,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 4,
+  "req": {
+   "defense": 20
+  }
+ },
+ "steel_shield_trimmed": {
+  "name": "Steel shield (red trim)",
+  "icon": "shield",
+  "color": "#b8c0c8",
+  "value": 156,
+  "edge": "#c02820",
+  "grade": 1,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 14,
+  "req": {
+   "defense": 20
+  }
+ },
+ "silversteel_edging": {
+  "name": "Silversteel edging (blue)",
+  "icon": "edging",
+  "color": "#2450c8",
+  "value": 15,
+  "stack": true
+ },
+ "silversteel_head_trimmed": {
+  "name": "Silversteel helm (blue trim)",
+  "icon": "helm",
+  "color": "#dfe6ee",
+  "value": 182,
+  "edge": "#2450c8",
+  "grade": 2,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 12,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_body_trimmed": {
+  "name": "Silversteel platebody (blue trim)",
+  "icon": "body",
+  "color": "#dfe6ee",
+  "value": 436,
+  "edge": "#2450c8",
+  "grade": 2,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 26,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_legs_trimmed": {
+  "name": "Silversteel platelegs (blue trim)",
+  "icon": "legs",
+  "color": "#dfe6ee",
+  "value": 267,
+  "edge": "#2450c8",
+  "grade": 2,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 18,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_hands_trimmed": {
+  "name": "Silversteel gauntlets (blue trim)",
+  "icon": "gloves",
+  "color": "#dfe6ee",
+  "value": 97,
+  "edge": "#2450c8",
+  "grade": 2,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 6,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_feet_trimmed": {
+  "name": "Silversteel sabatons (blue trim)",
+  "icon": "boots",
+  "color": "#dfe6ee",
+  "value": 97,
+  "edge": "#2450c8",
+  "grade": 2,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 6,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_shield_trimmed": {
+  "name": "Silversteel shield (blue trim)",
+  "icon": "shield",
+  "color": "#dfe6ee",
+  "value": 267,
+  "edge": "#2450c8",
+  "grade": 2,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 19,
+  "req": {
+   "defense": 30
+  }
+ },
+ "mithralite_edging": {
+  "name": "Mithralite edging (silver)",
+  "icon": "edging",
+  "color": "#f4f6ff",
+  "value": 25,
+  "stack": true
+ },
+ "mithralite_head_trimmed": {
+  "name": "Mithralite helm (silver trim)",
+  "icon": "helm",
+  "color": "#7f9ff0",
+  "value": 310,
+  "edge": "#f4f6ff",
+  "grade": 2,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 15,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_body_trimmed": {
+  "name": "Mithralite platebody (silver trim)",
+  "icon": "body",
+  "color": "#7f9ff0",
+  "value": 756,
+  "edge": "#f4f6ff",
+  "grade": 2,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 33,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_legs_trimmed": {
+  "name": "Mithralite platelegs (silver trim)",
+  "icon": "legs",
+  "color": "#7f9ff0",
+  "value": 459,
+  "edge": "#f4f6ff",
+  "grade": 2,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 22,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_hands_trimmed": {
+  "name": "Mithralite gauntlets (silver trim)",
+  "icon": "gloves",
+  "color": "#7f9ff0",
+  "value": 161,
+  "edge": "#f4f6ff",
+  "grade": 2,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 8,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_feet_trimmed": {
+  "name": "Mithralite sabatons (silver trim)",
+  "icon": "boots",
+  "color": "#7f9ff0",
+  "value": 161,
+  "edge": "#f4f6ff",
+  "grade": 2,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 8,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_shield_trimmed": {
+  "name": "Mithralite shield (silver trim)",
+  "icon": "shield",
+  "color": "#7f9ff0",
+  "value": 459,
+  "edge": "#f4f6ff",
+  "grade": 2,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 24,
+  "req": {
+   "defense": 40
+  }
+ },
+ "adamantine_edging": {
+  "name": "Adamantine edging (gold)",
+  "icon": "edging",
+  "color": "#e8b830",
+  "value": 43,
+  "stack": true
+ },
+ "adamantine_head_trimmed": {
+  "name": "Adamantine helm (gold trim)",
+  "icon": "helm",
+  "color": "#5d8a70",
+  "value": 537,
+  "edge": "#e8b830",
+  "grade": 2,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 19,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_body_trimmed": {
+  "name": "Adamantine platebody (gold trim)",
+  "icon": "body",
+  "color": "#5d8a70",
+  "value": 1324,
+  "edge": "#e8b830",
+  "grade": 2,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 42,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_legs_trimmed": {
+  "name": "Adamantine platelegs (gold trim)",
+  "icon": "legs",
+  "color": "#5d8a70",
+  "value": 800,
+  "edge": "#e8b830",
+  "grade": 2,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 28,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_hands_trimmed": {
+  "name": "Adamantine gauntlets (gold trim)",
+  "icon": "gloves",
+  "color": "#5d8a70",
+  "value": 275,
+  "edge": "#e8b830",
+  "grade": 2,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 10,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_feet_trimmed": {
+  "name": "Adamantine sabatons (gold trim)",
+  "icon": "boots",
+  "color": "#5d8a70",
+  "value": 275,
+  "edge": "#e8b830",
+  "grade": 2,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 10,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_shield_trimmed": {
+  "name": "Adamantine shield (gold trim)",
+  "icon": "shield",
+  "color": "#5d8a70",
+  "value": 800,
+  "edge": "#e8b830",
+  "grade": 2,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 30,
+  "req": {
+   "defense": 50
+  }
+ },
+ "emeraldsteel_edging": {
+  "name": "Emeraldsteel edging (ivory)",
+  "icon": "edging",
+  "color": "#fff4d0",
+  "value": 73,
+  "stack": true
+ },
+ "emeraldsteel_head_trimmed": {
+  "name": "Emeraldsteel helm (ivory trim)",
+  "icon": "helm",
+  "color": "#2fbf7a",
+  "value": 931,
+  "edge": "#fff4d0",
+  "grade": 2,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 23,
+  "req": {
+   "defense": 60
+  }
+ },
+ "emeraldsteel_body_trimmed": {
+  "name": "Emeraldsteel platebody (ivory trim)",
+  "icon": "body",
+  "color": "#2fbf7a",
+  "value": 2308,
+  "edge": "#fff4d0",
+  "grade": 2,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 51,
+  "req": {
+   "defense": 60
+  }
+ },
+ "emeraldsteel_legs_trimmed": {
+  "name": "Emeraldsteel platelegs (ivory trim)",
+  "icon": "legs",
+  "color": "#2fbf7a",
+  "value": 1390,
+  "edge": "#fff4d0",
+  "grade": 2,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 34,
+  "req": {
+   "defense": 60
+  }
+ },
+ "emeraldsteel_hands_trimmed": {
+  "name": "Emeraldsteel gauntlets (ivory trim)",
+  "icon": "gloves",
+  "color": "#2fbf7a",
+  "value": 472,
+  "edge": "#fff4d0",
+  "grade": 2,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 12,
+  "req": {
+   "defense": 60
+  }
+ },
+ "emeraldsteel_feet_trimmed": {
+  "name": "Emeraldsteel sabatons (ivory trim)",
+  "icon": "boots",
+  "color": "#2fbf7a",
+  "value": 472,
+  "edge": "#fff4d0",
+  "grade": 2,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 12,
+  "req": {
+   "defense": 60
+  }
+ },
+ "emeraldsteel_shield_trimmed": {
+  "name": "Emeraldsteel shield (ivory trim)",
+  "icon": "shield",
+  "color": "#2fbf7a",
+  "value": 1390,
+  "edge": "#fff4d0",
+  "grade": 2,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 37,
+  "req": {
+   "defense": 60
+  }
+ },
+ "sapphiresteel_edging": {
+  "name": "Sapphiresteel edging (sunset)",
+  "icon": "edging",
+  "color": "#f07820",
+  "value": 127,
+  "stack": true
+ },
+ "sapphiresteel_head_trimmed": {
+  "name": "Sapphiresteel helm (sunset trim)",
+  "icon": "helm",
+  "color": "#2f6fd8",
+  "value": 1619,
+  "edge": "#f07820",
+  "grade": 3,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 27,
+  "req": {
+   "defense": 70
+  }
+ },
+ "sapphiresteel_body_trimmed": {
+  "name": "Sapphiresteel platebody (sunset trim)",
+  "icon": "body",
+  "color": "#2f6fd8",
+  "value": 4028,
+  "edge": "#f07820",
+  "grade": 3,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 59,
+  "req": {
+   "defense": 70
+  }
+ },
+ "sapphiresteel_legs_trimmed": {
+  "name": "Sapphiresteel platelegs (sunset trim)",
+  "icon": "legs",
+  "color": "#2f6fd8",
+  "value": 2422,
+  "edge": "#f07820",
+  "grade": 3,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 40,
+  "req": {
+   "defense": 70
+  }
+ },
+ "sapphiresteel_hands_trimmed": {
+  "name": "Sapphiresteel gauntlets (sunset trim)",
+  "icon": "gloves",
+  "color": "#2f6fd8",
+  "value": 816,
+  "edge": "#f07820",
+  "grade": 3,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 14,
+  "req": {
+   "defense": 70
+  }
+ },
+ "sapphiresteel_feet_trimmed": {
+  "name": "Sapphiresteel sabatons (sunset trim)",
+  "icon": "boots",
+  "color": "#2f6fd8",
+  "value": 816,
+  "edge": "#f07820",
+  "grade": 3,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 14,
+  "req": {
+   "defense": 70
+  }
+ },
+ "sapphiresteel_shield_trimmed": {
+  "name": "Sapphiresteel shield (sunset trim)",
+  "icon": "shield",
+  "color": "#2f6fd8",
+  "value": 2422,
+  "edge": "#f07820",
+  "grade": 3,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 43,
+  "req": {
+   "defense": 70
+  }
+ },
+ "celestial_edging": {
+  "name": "Celestial edging (violet)",
+  "icon": "edging",
+  "color": "#8a3ad8",
+  "value": 221,
+  "stack": true
+ },
+ "celestial_head_trimmed": {
+  "name": "Celestial helm (violet trim)",
+  "icon": "helm",
+  "color": "#e8e2ff",
+  "value": 2825,
+  "edge": "#8a3ad8",
+  "grade": 3,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 32,
+  "req": {
+   "defense": 80
+  }
+ },
+ "celestial_body_trimmed": {
+  "name": "Celestial platebody (violet trim)",
+  "icon": "body",
+  "color": "#e8e2ff",
+  "value": 7044,
+  "edge": "#8a3ad8",
+  "grade": 3,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 70,
+  "req": {
+   "defense": 80
+  }
+ },
+ "celestial_legs_trimmed": {
+  "name": "Celestial platelegs (violet trim)",
+  "icon": "legs",
+  "color": "#e8e2ff",
+  "value": 4232,
+  "edge": "#8a3ad8",
+  "grade": 3,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 48,
+  "req": {
+   "defense": 80
+  }
+ },
+ "celestial_hands_trimmed": {
+  "name": "Celestial gauntlets (violet trim)",
+  "icon": "gloves",
+  "color": "#e8e2ff",
+  "value": 1419,
+  "edge": "#8a3ad8",
+  "grade": 3,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 16,
+  "req": {
+   "defense": 80
+  }
+ },
+ "celestial_feet_trimmed": {
+  "name": "Celestial sabatons (violet trim)",
+  "icon": "boots",
+  "color": "#e8e2ff",
+  "value": 1419,
+  "edge": "#8a3ad8",
+  "grade": 3,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 16,
+  "req": {
+   "defense": 80
+  }
+ },
+ "celestial_shield_trimmed": {
+  "name": "Celestial shield (violet trim)",
+  "icon": "shield",
+  "color": "#e8e2ff",
+  "value": 4232,
+  "edge": "#8a3ad8",
+  "grade": 3,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 51,
+  "req": {
+   "defense": 80
+  }
+ },
+ "resonance_edging": {
+  "name": "Divine Resonance edging (rose)",
+  "icon": "edging",
+  "color": "#f060a8",
+  "value": 386,
+  "stack": true
+ },
+ "resonance_head_trimmed": {
+  "name": "Divine Resonance helm (rose trim)",
+  "icon": "helm",
+  "color": "#7fe8ff",
+  "value": 4937,
+  "edge": "#f060a8",
+  "grade": 3,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 37,
+  "req": {
+   "defense": 90
+  }
+ },
+ "resonance_body_trimmed": {
+  "name": "Divine Resonance platebody (rose trim)",
+  "icon": "body",
+  "color": "#7fe8ff",
+  "value": 12324,
+  "edge": "#f060a8",
+  "grade": 3,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 81,
+  "req": {
+   "defense": 90
+  }
+ },
+ "resonance_legs_trimmed": {
+  "name": "Divine Resonance platelegs (rose trim)",
+  "icon": "legs",
+  "color": "#7fe8ff",
+  "value": 7400,
+  "edge": "#f060a8",
+  "grade": 3,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 56,
+  "req": {
+   "defense": 90
+  }
+ },
+ "resonance_hands_trimmed": {
+  "name": "Divine Resonance gauntlets (rose trim)",
+  "icon": "gloves",
+  "color": "#7fe8ff",
+  "value": 2475,
+  "edge": "#f060a8",
+  "grade": 3,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 18,
+  "req": {
+   "defense": 90
+  }
+ },
+ "resonance_feet_trimmed": {
+  "name": "Divine Resonance sabatons (rose trim)",
+  "icon": "boots",
+  "color": "#7fe8ff",
+  "value": 2475,
+  "edge": "#f060a8",
+  "grade": 3,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 18,
+  "req": {
+   "defense": 90
+  }
+ },
+ "resonance_shield_trimmed": {
+  "name": "Divine Resonance shield (rose trim)",
+  "icon": "shield",
+  "color": "#7fe8ff",
+  "value": 7400,
+  "edge": "#f060a8",
+  "grade": 3,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 59,
+  "req": {
+   "defense": 90
+  }
+ },
+ "sevenfold_edging": {
+  "name": "Sevenfold Sacred edging (seven-fold)",
+  "icon": "edging",
+  "color": "#ffffff",
+  "value": 675,
+  "stack": true
+ },
+ "sevenfold_head_trimmed": {
+  "name": "Sevenfold Sacred helm (seven-fold trim)",
+  "icon": "helm",
+  "color": "#ffe27a",
+  "value": 8630,
+  "edge": "#ffffff",
+  "grade": 3,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 44,
+  "req": {
+   "defense": 99
+  }
+ },
+ "sevenfold_body_trimmed": {
+  "name": "Sevenfold Sacred platebody (seven-fold trim)",
+  "icon": "body",
+  "color": "#ffe27a",
+  "value": 21556,
+  "edge": "#ffffff",
+  "grade": 3,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 97,
+  "req": {
+   "defense": 99
+  }
+ },
+ "sevenfold_legs_trimmed": {
+  "name": "Sevenfold Sacred platelegs (seven-fold trim)",
+  "icon": "legs",
+  "color": "#ffe27a",
+  "value": 12939,
+  "edge": "#ffffff",
+  "grade": 3,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 66,
+  "req": {
+   "defense": 99
+  }
+ },
+ "sevenfold_hands_trimmed": {
+  "name": "Sevenfold Sacred gauntlets (seven-fold trim)",
+  "icon": "gloves",
+  "color": "#ffe27a",
+  "value": 4321,
+  "edge": "#ffffff",
+  "grade": 3,
+  "slot": "hands",
+  "kind": "plate",
+  "defence": 22,
+  "req": {
+   "defense": 99
+  }
+ },
+ "sevenfold_feet_trimmed": {
+  "name": "Sevenfold Sacred sabatons (seven-fold trim)",
+  "icon": "boots",
+  "color": "#ffe27a",
+  "value": 4321,
+  "edge": "#ffffff",
+  "grade": 3,
+  "slot": "feet",
+  "kind": "plate",
+  "defence": 22,
+  "req": {
+   "defense": 99
+  }
+ },
+ "sevenfold_shield_trimmed": {
+  "name": "Sevenfold Sacred shield (seven-fold trim)",
+  "icon": "shield",
+  "color": "#ffe27a",
+  "value": 12939,
+  "edge": "#ffffff",
+  "grade": 3,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 70,
+  "req": {
+   "defense": 99
   }
  },
  "presence_cloak": {

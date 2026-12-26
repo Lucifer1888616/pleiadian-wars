@@ -106,6 +106,12 @@ starbloom and sunfruit, and the things made from them.
 Added with the conversations (new, awaiting the author's review): what 47
 people say of themselves, in `tools/talk.py`.
 
+### Armour trimming
+
+New for the game: Oriel the trimmer of Greenriver, the trimmers' benches and
+pattern boards, the quest *Edge and Thread*, and the colour given to each
+metal's trim.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and
