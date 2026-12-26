@@ -10,6 +10,7 @@ var qty := 0
 var index := -1
 var note := ""
 var draggable := false
+var wait := ""  # time left before it can be used again
 
 func _init(item_id: String = "", amount: int = 0, slot_index: int = -1, placeholder: String = "") -> void:
 	item = item_id
@@ -50,6 +51,10 @@ func _draw() -> void:
 		return
 	var sprite := Icons.texture(item)
 	draw_texture(sprite, (size / 2.0 - Vector2(sprite.get_size()) / 2.0).floor())
+	if wait != "":
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.55))
+		draw_string_outline(font, Vector2(0, size.y / 2 + 5), wait, HORIZONTAL_ALIGNMENT_CENTER, size.x, 12, 4, Color.BLACK)
+		draw_string(font, Vector2(0, size.y / 2 + 5), wait, HORIZONTAL_ALIGNMENT_CENTER, size.x, 12, Color.WHITE)
 	if qty > 1:
 		var label := str(qty) if qty < 100000 else "%dK" % (qty / 1000)
 		if qty >= 10000000:

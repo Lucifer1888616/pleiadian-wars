@@ -393,6 +393,16 @@ static func _shapes(s: Array, id: String, def: Dictionary, c: Color) -> void:
 			_p(s, [[16, 1], [17, 13], [10, 10]], pale)
 			_p(s, [[17, 13], [23, 11], [20, 26]], dark)
 			_p(s, [[25, 20], [29, 26], [24, 30], [22, 25]], c)
+		"book":
+			# a closed book, spine to the left, a star on the cover
+			_p(s, [[6, 6], [24, 3], [28, 7], [28, 27], [10, 30], [6, 26]], c)
+			_p(s, [[10, 27], [28, 24], [28, 27], [10, 30]], Color("#e8dcc0"))
+			_l(s, 8, 6, 8, 27, 2.6, c.darkened(0.3))
+			var star: Array = []
+			for i in 14:
+				var at := Vector2(18, 15) + Vector2.from_angle(TAU * i / 14.0 - PI / 2.0) * (6.5 if i % 2 == 0 else 2.8)
+				star.append([at.x, at.y])
+			_p(s, star, BRASS)
 		"scroll":
 			if "seal" in id:
 				_p(s, [[9, 3], [15, 3], [14, 17], [8, 15]], dark)

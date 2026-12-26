@@ -6520,6 +6520,14 @@
    "defense": 99
   }
  },
+ "book_of_return": {
+  "name": "Book of the Way Home",
+  "icon": "book",
+  "color": "#8a2a3a",
+  "value": 0,
+  "quest": true,
+  "recall": true
+ },
  "presence_cloak": {
   "name": "Cloak of the Presence",
   "icon": "cape",

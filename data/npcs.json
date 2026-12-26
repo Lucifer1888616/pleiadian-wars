@@ -4231,6 +4231,23 @@
   "apron": "#3a2a4a",
   "pouch": "#8a5a2a"
  },
+ "quartermaster_bree": {
+  "name": "Bree, quartermaster",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#c89878",
+   "cloth": "#1f6a4a",
+   "hair": "#7a2418",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "apron": "#6a4426",
+  "pouch": "#8a5a2a"
+ },
  "reef_crab": {
   "name": "Reef crab",
   "look": "crab",

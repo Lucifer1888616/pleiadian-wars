@@ -4,7 +4,7 @@ extends RefCounted
 
 const INV_SIZE := 28
 const EQUIP_SLOTS := ["head", "neck", "cape", "body", "weapon", "shield", "legs", "hands", "feet", "ring"]
-const SAVE_VERSION := 8
+const SAVE_VERSION := 9
 const SEA_MARGIN := 60  # how far the continent moved when the sea came round it
 const SPECIES := {
 	"human": "Amentharan Human", "pleiadian": "Pleiadian", "amphibinoid": "Amphibinoid Reptilian",
@@ -50,6 +50,9 @@ var xp := {}
 var hp := 10
 var devotion := 11
 var run := false
+const BOOK := "book_of_return"
+const RECHARGE := 1000  # ten minutes of play, in ticks
+var recall := 0  # ticks until the book home has gathered itself again
 var dash := false  # running just this once, however the run orb is set
 var energy := 100
 var active := ""  # devotion ward or aura
@@ -84,7 +87,7 @@ static func create(player_id: int, player_name: String) -> PlayerState:
 	p.xp.vitality = Skills.xp_for_level(10)
 	p.equip = {"weapon": "bronze_shortsword", "body": "traveller_tunic", "legs": "traveller_hose"}
 	for entry in [["hatchet", 1], ["pickaxe", 1], ["fishing_net", 1], ["bread", 1], ["bread", 1], ["bread", 1], ["bread", 1],
-			["bread", 1], ["copper_coin", 100]]:
+			["bread", 1], ["copper_coin", 100], [BOOK, 1]]:
 		p.add_item(entry[0], entry[1])
 	p.hp = p.level("vitality")
 	return p
@@ -183,11 +186,16 @@ func equipment_bonus(key: String) -> int:
 
 # ---- persistence ----
 
+## Everyone who has a journey has the book, in the pack or the bank.
+func ensure_book() -> void:
+	if count(BOOK) == 0 and int(bank.get(BOOK, 0)) == 0 and add_item(BOOK, 1) == 0:
+		bank[BOOK] = 1
+
 func to_save() -> Dictionary:
 	return {"version": SAVE_VERSION, "map": map_id, "x": pos.x, "y": pos.y, "xp": xp.duplicate(), "hp": hp,
 		"devotion": devotion, "run": run, "energy": energy, "inv": inv.duplicate(true), "species": species,
 		"created": created, "faction": faction.duplicate(), "lore": lore.duplicate(), "marks": marks.duplicate(), "equip": equip.duplicate(), "look": look.duplicate(),
-		"stance": stance, "retaliate": retaliate, "aboard": aboard, "faith": faith, "bank": bank.duplicate(), "quests": quests.duplicate(true), "friends": friends.duplicate(), "spell": spell}
+		"stance": stance, "retaliate": retaliate, "aboard": aboard, "faith": faith, "recall": recall, "bank": bank.duplicate(), "quests": quests.duplicate(true), "friends": friends.duplicate(), "spell": spell}
 
 ## Turns a version 1 (science-fiction) save into this one: experience carries
 ## over to the matching skills; items and quests of that world do not exist here.
@@ -231,7 +239,8 @@ static func migrate(d: Dictionary) -> Dictionary:
 			for pile in as_list(same.get("piles")):
 				shift.call(pile)
 		# Version 7 grew the continent, and two islands moved out to make room.
-		# Version 8 added armour trimming, which starts untrained.
+		# Version 8 added armour trimming, which starts untrained. Version 9 the
+		# book home, which starts charged.
 		var moved_out := func(entry: Variant):
 			if entry is Dictionary and as_str(entry.get("map")) == "world":
 				var at := Vector2i(as_int(entry.get("x")), as_int(entry.get("y")))
@@ -329,6 +338,7 @@ func load_save(saved_game: Dictionary) -> void:
 	var chosen := as_str(d.get("stance"), "accurate")
 	stance = chosen if chosen in STANCES else "accurate"
 	aboard = as_flag(d.get("aboard"), false)
+	recall = clampi(as_int(d.get("recall")), 0, RECHARGE)
 	var held := as_str(d.get("faith"))
 	faith = held if DB.table("faiths").has(held) else ""
 	retaliate = as_flag(d.get("retaliate"), true)

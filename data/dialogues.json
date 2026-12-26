@@ -20101,6 +20101,64 @@
    }
   }
  },
+ "quartermaster_bree": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "topic_0": {
+    "text": "Aurelheim is where the roads and the books lead back to. Bank, fire, forge, bench, loom, altar and water, all within a short walk of the hearthstone.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "topic_1": {
+    "text": "Read it and you stand by the hearthstone, wherever you were. Then it needs ten minutes to gather itself. Stand still while you read. If you lose it, touch the stone.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Back again, or here the first time? Either way the kettle is on.",
+    "options": [
+     {
+      "text": "What is this place for?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Tell me about the Book of the Way Home.",
+      "goto": "topic_1"
+     },
+     {
+      "text": "What do you have in stock?",
+      "do": [
+       [
+        "shop",
+        "quartermaster_bree"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
  "nerea": {
   "entry": [
    {

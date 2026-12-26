@@ -94,6 +94,7 @@ func add_player(id: int, player_name: String, save: Dictionary = {}) -> PlayerSt
 		return p
 	if not save.is_empty():
 		p.load_save(save)
+		p.ensure_book()
 	else:
 		p.pos = maps[p.map_id].spawn
 	p.aboard = p.aboard and maps[p.map_id].sailable(p.pos)
@@ -416,6 +417,7 @@ func _tick_player(p: PlayerState) -> void:
 	p.steps = []
 	p.cooldown = maxi(p.cooldown - 1, 0)
 	p.eat_cooldown = maxi(p.eat_cooldown - 1, 0)
+	p.recall = maxi(p.recall - 1, 0)
 	p.chat_cooldown = maxi(p.chat_cooldown - 1, 0)
 	p.pvp_timer = maxi(p.pvp_timer - 1, 0)
 	if tick_count % (5 if p.active == "light_of_regeneration" else 20) == 0 and p.hp < p.level("vitality"):
@@ -538,6 +540,8 @@ func _act(p: PlayerState) -> void:
 				_request_trade(p, other)
 		"craft":
 			_craft(p)
+		"recall":
+			_recall(p)
 
 # ------------------------------------------------------------------- combat
 
@@ -1141,7 +1145,13 @@ func _use_object(p: PlayerState, obj: Dictionary) -> void:
 	if def.kind == "practice":
 		_practise(p, def.skill, int(def.level), int(def.xp))
 		return
-	if def.has("book"):
+	if def.get("hearth", false):
+		if p.count(PlayerState.BOOK) == 0 and int(p.bank.get(PlayerState.BOOK, 0)) == 0:
+			p.ensure_book()
+			p.message("The stone is warm. A book is in your hands.")
+		else:
+			p.message("The stone is warm. Your book knows the way here.")
+	elif def.has("book"):
 		_open_book(p, def.book)
 		p.ui = {"type": "book", "book": def.book}
 	elif DB.table("recipes").has(obj.type):
@@ -1200,6 +1210,47 @@ func _practise(p: PlayerState, skill: String, level: int, xp: int) -> void:
 	p.action.wait += 1
 	if p.action.wait % STUDY_EVERY == 0:
 		p.gain(skill, xp)
+
+const READING := 5  # ticks the book takes to read
+
+func _begin_recall(p: PlayerState) -> void:
+	if p.recall > 0:
+		var left := int(ceil(p.recall * TICK))
+		p.message("The book is still gathering itself: %d:%02d to go." % [left / 60, left % 60])
+		return
+	if p.pvp_timer > 0:
+		p.message("You cannot lose yourself in a book while someone is trying to kill you.")
+		return
+	_interrupt(p)
+	p.action = {"kind": "recall", "wait": 0, "hp": p.hp}
+	p.message("You open the book and read of home.")
+
+## Reading takes a moment, and a blow loses the place.
+func _recall(p: PlayerState) -> void:
+	if p.hp < int(p.action.hp) or p.pvp_timer > 0:
+		p.action = {}
+		p.message("You are struck, and lose your place.")
+		return
+	p.action.hp = p.hp
+	p.action.wait += 1
+	if p.action.wait < READING:
+		return
+	var home := hearth()
+	_interrupt(p)
+	_move_to(p, "world", home)
+	p.recall = PlayerState.RECHARGE
+	p.events.append({"t": "recall", "x": home.x, "y": home.y})
+	p.message("You close the book at the hearthstone of Aurelheim.")
+
+## The tile beside the capital's hearthstone.
+func hearth() -> Vector2i:
+	var map: GameMap = maps.world
+	for o in map.objects:
+		if o.type == "hearthstone":
+			for d in GameMap.DIRS:
+				if map.walkable(o.pos + d):
+					return o.pos + d
+	return map.spawn
 
 func _move_to(p: PlayerState, map_id: String, at: Vector2i) -> void:
 	p.map_id = map_id
@@ -1472,6 +1523,9 @@ func _item_action(p: PlayerState, slot: int, verb: String) -> void:
 				p.add_item(p.equip[clash], 1)
 				p.equip.erase(clash)
 			p.devotion = mini(p.devotion, p.max_devotion())
+		"read":
+			if def.get("recall", false):
+				_begin_recall(p)
 		"eat":
 			if def.has("heal") and p.eat_cooldown == 0:
 				p.eat_cooldown = 3
@@ -1838,6 +1892,8 @@ func _complete_trade(t: Dictionary) -> void:
 
 ## The skill being practised at a resource, station or shrine; otherwise "".
 func _doing(p: PlayerState) -> String:
+	if p.action.get("kind") == "recall":
+		return "devotion"
 	if p.action.get("kind") == "craft":
 		return DB.table("recipes")[p.action.station][p.action.index].skill
 	if p.action.get("kind") == "object" and p.steps.is_empty() \
@@ -1935,7 +1991,7 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 		"run": p.run, "energy": p.energy, "active": p.active, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
 		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
-		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "aboard": p.aboard, "faith": p.faith, "spell": p.spell, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
+		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "aboard": p.aboard, "faith": p.faith, "recall": p.recall, "spell": p.spell, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
 	s.events = p.events.duplicate()
 	return s
 

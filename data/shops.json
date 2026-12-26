@@ -448,6 +448,22 @@
    "healing_draught"
   ]
  },
+ "quartermaster_bree": {
+  "name": "The capital stores",
+  "stock": [
+   "bread",
+   "cooked_sturgeon",
+   "healing_draught",
+   "arrows",
+   "sigil_stone",
+   "pickaxe",
+   "hatchet",
+   "fishing_net",
+   "bronze_shortsword",
+   "traveller_tunic",
+   "traveller_hose"
+  ]
+ },
  "harbour_ysolt": {
   "name": "Clearwater stores",
   "stock": [

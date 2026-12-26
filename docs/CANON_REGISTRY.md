@@ -139,6 +139,11 @@ creatures and bosses, including Aeternax met as a creature; the Occupant of the
 Null Throne; the lore books and their quests; and every knighthood but the Order
 of the Six Faces, all their commanders, vows and armour.
 
+### The capital hub
+
+New for the game: the Hearthstone of Aurelheim, the Book of the Way Home, and
+Bree the quartermaster.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

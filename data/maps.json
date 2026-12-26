@@ -39000,6 +39000,56 @@
     106
    ],
    [
+    "hearthstone",
+    117,
+    102
+   ],
+   [
+    "workbench",
+    114,
+    101
+   ],
+   [
+    "loom",
+    114,
+    106
+   ],
+   [
+    "cauldron",
+    117,
+    106
+   ],
+   [
+    "altar",
+    123,
+    102
+   ],
+   [
+    "prayer_altar",
+    122,
+    98
+   ],
+   [
+    "spring",
+    120,
+    102
+   ],
+   [
+    "range",
+    125,
+    102
+   ],
+   [
+    "furnace",
+    120,
+    106
+   ],
+   [
+    "anvil",
+    127,
+    102
+   ],
+   [
     "iron_rock",
     65,
     102
@@ -45975,6 +46025,11 @@
     "ratcatcher_nim",
     136,
     108
+   ],
+   [
+    "quartermaster_bree",
+    118,
+    97
    ],
    [
     "emerald_knight",

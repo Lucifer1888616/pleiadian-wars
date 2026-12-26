@@ -2019,6 +2019,14 @@
   "task": true,
   "done": "Master's work: edges, stripe, and the seven-pointed star. Earned, never bought."
  },
+ "hearthstone": {
+  "name": "Hearthstone of Aurelheim",
+  "model": "obelisk",
+  "color": "#e8c050",
+  "action": "Touch",
+  "kind": "station",
+  "hearth": true
+ },
  "mooring": {
   "name": "Mooring",
   "model": "mooring",

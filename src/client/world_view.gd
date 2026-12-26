@@ -374,6 +374,8 @@ func apply(s: Dictionary) -> void:
 		movers["n%d" % n.id].node.scale = Vector3.ONE * float(def.get("scale", 1.0))
 	var fell := {}
 	for event in s.events:
+		if event.t == "recall":
+			_burst(ground_at(Vector2i(event.x, event.y)) + Vector3(0, 0.8, 0), Color("#ffd870"))
 		if event.t == "fall":
 			fell[Vector2i(event.x, event.y)] = true
 	for key in movers.keys():

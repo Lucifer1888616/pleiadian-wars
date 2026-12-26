@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1456,7 +1456,7 @@ func _guardians() -> void:
 	check(sim.stage_ready(p, "guardians"), "all six complete the task")
 
 func _obtainable() -> void:
-	var got := {"burnt_food": true, "cartographers_ring": true}  # made by failing; given in code
+	var got := {"burnt_food": true, "cartographers_ring": true, "book_of_return": true}  # made by failing; given in code
 	for n in DB.table("npcs").values():
 		for d in n.get("drops", []):
 			got[d.item] = true
@@ -2246,3 +2246,68 @@ func _knights() -> void:
 			var id := "%s_%s" % [order, piece]
 			check(p.count(id) == 1, "was given " + id)
 		check(Sim.rank_of(order, p.faction[order]) == "Knight", "%s knights (%d)" % [faith, p.faction[order]])
+
+func _hub() -> void:
+	var sim := Sim.new(163)
+	var p := sim.add_player(1, "Homing")
+	var map: GameMap = sim.maps.world
+	check(p.count(PlayerState.BOOK) == 1, "a new traveller has the book")
+	var home := sim.hearth()
+	check(map.walkable(home) and sim.place_name("world", home) == DB.table("maps").world.areas.aurelheim.name, "the hearth is in the capital")
+	# Everything a traveller wants is a short walk from it.
+	var near := {}
+	for o in map.objects:
+		if Sim._distance(o.pos, home) <= 30:
+			near[o.type] = true
+	for type in ["hearthstone", "bank", "range", "furnace", "anvil", "workbench", "loom", "cauldron", "altar", "prayer_altar", "spring", "trim_bench"]:
+		check(near.has(type), "the capital has a %s" % type)
+	var slot := func() -> int:
+		for i in p.INV_SIZE:
+			if p.inv[i] != null and p.inv[i][0] == PlayerState.BOOK:
+				return i
+		return -1
+	# Reading takes a moment, from anywhere, and then the book is spent.
+	var from := sim.region_spawn("greenriver")
+	p.pos = from
+	sim.command(1, {"t": "item", "slot": slot.call(), "action": "read"})
+	run(sim, 2)
+	check(p.pos == from and p.action.kind == "recall", "not at once")
+	run(sim, Sim.READING)
+	check(p.pos == home and p.recall > PlayerState.RECHARGE - 10, "home")
+	p.pos = from
+	sim.command(1, {"t": "item", "slot": slot.call(), "action": "read"})
+	run(sim, Sim.READING + 1)
+	check(p.pos == from, "not again until it has recharged")
+	p.recall = 1
+	sim.tick()
+	check(p.recall == 0, "it recharges")
+	# A blow, or a step, loses the place.
+	sim.command(1, {"t": "item", "slot": slot.call(), "action": "read"})
+	sim.tick()
+	p.hp -= 3
+	run(sim, Sim.READING + 1)
+	check(p.pos == from and p.recall == 0, "a blow loses the place")
+	sim.command(1, {"t": "item", "slot": slot.call(), "action": "read"})
+	sim.command(1, {"t": "walk", "x": from.x + 3, "y": from.y})
+	run(sim, Sim.READING + 3)
+	check(p.pos != home and p.recall == 0, "so does walking off")
+	# It works from underground and from a boat.
+	go(sim, p, "glowcave")
+	sim.command(1, {"t": "item", "slot": slot.call(), "action": "read"})
+	run(sim, Sim.READING + 1)
+	check(p.map_id == "world" and p.pos == home, "home from a cave")
+	# It cannot be thrown away, and an old save is given one.
+	sim.command(1, {"t": "item", "slot": slot.call(), "action": "drop"})
+	check(p.count(PlayerState.BOOK) == 1, "kept")
+	sim._die(p)
+	check(p.count(PlayerState.BOOK) == 1, "even through death")
+	var old := p.to_save()
+	old.version = 8
+	old.inv = []
+	old.bank = {}
+	old.erase("recall")
+	var back := Sim.new(163).add_player(1, "Old", old)
+	check(back.count(PlayerState.BOOK) == 1 and back.recall == 0, "an old save is given the book, charged")
+	var again := p.to_save()
+	again.recall = 500
+	check(Sim.new(163).add_player(1, "Out", again).recall == 500, "logging out does not recharge it")

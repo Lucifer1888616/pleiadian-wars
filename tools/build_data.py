@@ -18,6 +18,7 @@ from lands import open_lands
 from deeds import do_deeds
 from training import train
 from trimming import set_trimming
+from hub import found_hub
 from continents import raise_continents
 from darklands import raise_darklands
 from knighthoods import found_knighthoods
@@ -1660,6 +1661,7 @@ open_lands(globals())
 do_deeds(globals())
 train(globals())
 set_trimming(globals())
+found_hub(globals())
 compose(M, O)
 settle_isles(globals())
 raise_continents(globals())
@@ -1775,7 +1777,7 @@ def how_to_get(k):
     ways += [f"dropped by {n['name']}" for n in N.values() for d in n.get("drops", []) if d["item"] == k]
     ways += [f"sold: {s['name']}" for s in SHOPS.values() for e in s["stock"] if (e["item"] if isinstance(e, dict) else e) == k]
     ways += [f"quest: {q['name']}" for q in Q.values() if k in q["reward"].get("items", {})]
-    if k in ("pickaxe", "hatchet", "fishing_net", "bread", "copper_coin", "bronze_shortsword", "traveller_tunic", "traveller_hose"):
+    if k in ("pickaxe", "hatchet", "fishing_net", "bread", "copper_coin", "bronze_shortsword", "traveller_tunic", "traveller_hose", "book_of_return"):
         ways.append("starting kit")
     return "; ".join(dict.fromkeys(ways)) or "**not yet obtainable**"
 

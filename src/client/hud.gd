@@ -45,6 +45,7 @@ var _dialogue: PanelContainer
 var _menu: PopupMenu
 var _menu_actions: Array = []
 var _tab_stamp := ""
+var _book_slot: ItemSlot
 var _still := 0  # ticks a flagged walk has not moved
 const LOG_LINES := 200
 var _lines: Array = []  # [text, colour, kind]
@@ -727,6 +728,7 @@ func apply(s: Dictionary) -> void:
 		if me.get("pos", Vector2i.ZERO) == minimap.flag or _still > 3:
 			minimap.flag = Minimap.NOWHERE
 			_still = 0
+	_charge_book(s.you.recall)
 	_point_the_way(s, me.get("pos", minimap.centre))
 	minimap.view = view
 	minimap.snapshot = s
@@ -852,10 +854,21 @@ func _inventory_entries(slot: int, item: String) -> Array:
 				entries.append(["Equip", item_cmd.call("equip")])
 			if def.has("heal"):
 				entries.append(["Eat", item_cmd.call("eat")])
+			if def.get("recall", false):
+				entries.append(["Read", item_cmd.call("read")])
 			entries.append(["Drop", item_cmd.call("drop")])
 			entries.append(["Drop all of these", send.call({"t": "drop_all", "slot": slot})])
 	entries.append(["Examine", func(): log_line("%s. Worth about %d stellar marks." % [def.name, def.value])])
 	return entries
+
+## The book in the pack shows how long until it can be read again.
+func _charge_book(ticks: int) -> void:
+	if not is_instance_valid(_book_slot):
+		return
+	var left := int(ceil(ticks * Sim.TICK))
+	_book_slot.wait = "" if left == 0 else "%d:%02d" % [left / 60, left % 60]
+	_book_slot.tooltip_text = "Book of the Way Home (%s)" % ("ready: read it to go to Aurelheim" if left == 0 else "recharging, " + _book_slot.wait)
+	_book_slot.queue_redraw()
 
 func _refresh_tab() -> void:
 	if snapshot.is_empty():
@@ -879,6 +892,9 @@ func _refresh_tab() -> void:
 			for i in PlayerState.INV_SIZE:
 				var held = you.inv[i]
 				var slot := ItemSlot.new(held[0] if held else "", held[1] if held else 0, i)
+				if held and held[0] == PlayerState.BOOK:
+					_book_slot = slot
+					_charge_book(you.recall)
 				slot.draggable = true
 				slot.dragged_onto.connect(func(from): command.emit({"t": "swap", "a": from, "b": i}))
 				if held:

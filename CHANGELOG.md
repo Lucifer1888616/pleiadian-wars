@@ -2,6 +2,9 @@
 
 ## 0.36.2: Clearer guidance and new sprites
 
+- Aurelheim is the capital hub, with every common service round its
+  hearthstone. The Book of the Way Home takes you there from anywhere and
+  recharges in ten minutes. Protocol 42.
 - Two dark religions from the books, the Covenant of the Six Faces and the Creed
   of Calculation, on two more continents, Vezzhar and Axiom, with new creatures,
   eight bosses, lore books and quests.
