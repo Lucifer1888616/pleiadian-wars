@@ -9,6 +9,7 @@ const RADIUS := 76.0
 const NOWHERE := Vector2i(-1000, -1000)
 
 var goal := NOWHERE  # where the tracked quest leads, on this map
+var flag := NOWHERE  # where you last asked to walk
 
 var view: WorldView
 var centre := Vector2i.ZERO
@@ -28,7 +29,8 @@ func tile_at(local: Vector2) -> Vector2i:
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.position.distance_to(size / 2.0) <= RADIUS:
-			walk_to.emit(tile_at(event.position))
+			flag = tile_at(event.position)
+			walk_to.emit(flag)
 
 func _near(tile: Vector2i, margin: float = 4.0) -> bool:
 	return _screen(tile).length() <= RADIUS - margin
@@ -99,6 +101,12 @@ func _draw() -> void:
 		_dot(n.pos, Color("#ffff30"))
 	for p in snapshot.players:
 		_dot(p.pos, Color.WHITE)
+	if flag != NOWHERE and _near(flag, 0.0):
+		# the little red flag at the end of the walk
+		var foot := _screen(flag)
+		draw_line(foot, foot + Vector2(0, -12), Color.BLACK, 3.0)
+		draw_line(foot, foot + Vector2(0, -12), Color("#e8e0d0"), 1.0)
+		draw_colored_polygon(PackedVector2Array([foot + Vector2(0, -12), foot + Vector2(9, -9), foot + Vector2(0, -5)]), Color("#e82020"))
 	if goal != NOWHERE:
 		# A gold diamond, held at the rim while it is out of range.
 		var at: Vector2 = _screen(goal).limit_length(RADIUS - 7.0)

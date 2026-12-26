@@ -46,6 +46,9 @@ class IconButton extends Button:
 				for s in [-1, 1]:
 					poly.call([[s * 11, -11], [s * 7, -11], [s * -6, 4], [s * -3, 7]], steel)
 					poly.call([[s * -9, 2], [s * -2, 9], [s * -4, 11], [s * -11, 4]], leather)
+			"magic":
+				poly.call([[0, -12], [4, -3], [12, -2], [5, 3], [8, 12], [0, 6], [-8, 12], [-5, 3], [-12, -2], [-4, -3]], Color("#6ab8f0"))
+				poly.call([[0, -5], [3, 0], [0, 5], [-3, 0]], Color("#e8f6ff"))
 			"devotion":
 				for i in 7:
 					var a := TAU * i / 7.0 - PI / 2.0

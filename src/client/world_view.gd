@@ -64,6 +64,9 @@ var _stars: Node3D
 var _jobs: Array = []  # pieces of chunks still to build
 const BUDGET_USEC := 7000  # of each frame, for building scenery
 const TREES_AT_ONCE := 6
+const ATTACK_TIME := 0.6  # one blow: drawn back, struck, recovered
+const FIGHTING := 6.0  # seconds a health bar stays after the last blow
+var _dying: Array = []  # creatures falling: {node, t}
 const SIGHT := 16  # tiles about the player that a new view waits for
 var _known := {}  # map id -> [map, terrain, what stands in each chunk]
 
@@ -369,9 +372,17 @@ func apply(s: Dictionary) -> void:
 			extra = {"hood": def.colors.cloth, "robe": true, "trim": "#c8283a"}
 		_mover("n%d" % n.id, n, def.look, def.colors, equip, extra, n.type, seen)
 		movers["n%d" % n.id].node.scale = Vector3.ONE * float(def.get("scale", 1.0))
+	var fell := {}
+	for event in s.events:
+		if event.t == "fall":
+			fell[Vector2i(event.x, event.y)] = true
 	for key in movers.keys():
 		if not seen.has(key):
-			movers[key].node.queue_free()
+			var gone: Dictionary = movers[key]
+			if key.begins_with("n") and fell.has(gone.data.pos):
+				_dying.append({"node": gone.node, "t": 0.0, "scale": gone.node.scale})
+			else:
+				gone.node.queue_free()
 			movers.erase(key)
 	_show_hazards(s.hazards)
 	var here := {}
@@ -393,7 +404,7 @@ func apply(s: Dictionary) -> void:
 			# Face what is being worked on.
 			for obj in map.objects:
 				if Sim._adjacent(obj.pos, p.pos):
-					_face(m.node, world_pos(obj.pos) - world_pos(p.pos))
+					_turn(m, world_pos(obj.pos) - world_pos(p.pos))
 					break
 	for event in s.events:
 		if event.t == "fall":
@@ -402,13 +413,26 @@ func apply(s: Dictionary) -> void:
 			if event.style != "melee":
 				_shot(Vector2i(event.fx, event.fy), Vector2i(event.x, event.y), event.style)
 			var from := Vector2i(event.fx, event.fy)
+			var at := Vector2i(event.x, event.y)
+			var striker := {}
+			var struck := {}
 			for m in movers.values():
-				if m.data.pos == from:
-					m.swing = 0.4
-					var held: String = m.data.get("equip", {}).get("weapon", "")
-					m.style = "sorcery" if event.style == "sorcery" else (DB.item(held).get("damage", "") if held != "" else "")
-					_face(m.node, world_pos(Vector2i(event.x, event.y)) - world_pos(from))
-					break
+				if striker.is_empty() and m.data.pos == from:
+					striker = m
+				elif struck.is_empty() and m.data.pos == at:
+					struck = m
+			if not striker.is_empty():
+				striker.swing = ATTACK_TIME
+				striker.combat = FIGHTING
+				var held: String = striker.data.get("equip", {}).get("weapon", "")
+				striker.style = "sorcery" if event.style == "sorcery" else (DB.item(held).get("damage", "") if held != "" else "")
+				_turn(striker, world_pos(at) - world_pos(from))
+			if not struck.is_empty():
+				struck.combat = FIGHTING
+				struck.flinch = 0.45  # the first part of this passes before the blow lands
+				# whoever is struck looks round at the one who did it
+				if struck.queue.is_empty():
+					_turn(struck, world_pos(from) - world_pos(at))
 
 ## A bolt that flies from shooter to target within one tick.
 func _shot(from: Vector2i, to: Vector2i, style: String) -> void:
@@ -471,18 +495,47 @@ func _mover(key: String, data: Dictionary, look: String, colors: Dictionary, equ
 			boat.position.y = -0.02
 			node.add_child(boat)
 		add_child(node)
-		m = {"node": node, "path": [], "t": 0.0, "swing": m.get("swing", 0.0), "walk": 0.0, "look": stamp,
-			"style": "", "tool": false, "tool_kind": ""}
+		m = {"node": node, "queue": m.get("queue", []), "from": m.get("from", node.position), "t": m.get("t", 0.0), "swing": m.get("swing", 0.0),
+			"walk": m.get("walk", 0.0), "look": stamp, "style": "", "tool": false, "tool_kind": "", "face": node.rotation.y,
+			"combat": m.get("combat", 0.0), "flinch": 0.0, "gait": 1}
 		movers[key] = m
 	m.data = data
-	var path: Array = [m.node.position]
-	for step in data.steps:
-		path.append(_afloat(step) if aboard else ground_at(step))
-	if data.steps.is_empty() or m.node.position.distance_to(goal) > 5.0:
+	if not data.steps.is_empty():
+		m.gait = data.steps.size()
+		if m.queue.is_empty():
+			m.from = m.node.position
+			m.t = 0.0
+		for step in data.steps:
+			m.queue.append(_afloat(step) if aboard else ground_at(step))
+	# Too far behind to walk it off (a jump, a gate, a lost second): be there.
+	if m.node.position.distance_to(goal) > 7.0 or (m.queue.is_empty() and m.node.position.distance_to(goal) > 0.01):
+		m.queue.clear()
 		m.node.position = goal
-		path = []
-	m.path = path
-	m.t = 0.0
+		m.from = goal
+
+static func _turn(m: Dictionary, dir: Vector3) -> void:
+	if dir.length_squared() > 0.001:
+		m.face = atan2(dir.x, dir.z)
+
+## Walks along the tiles waiting, at the pace they were walked: a tile a tick,
+## or two at a run, a little faster if some have piled up.
+func _advance(m: Dictionary, delta: float) -> bool:
+	if m.queue.is_empty():
+		return false
+	var pace := float(m.gait) / Sim.TICK
+	if m.queue.size() > m.gait + 1:
+		pace *= 1.0 + 0.25 * (m.queue.size() - m.gait - 1)
+	m.t += delta * pace
+	while m.t >= 1.0 and not m.queue.is_empty():
+		m.from = m.queue.pop_front()
+		m.t -= 1.0
+	if m.queue.is_empty():
+		m.node.position = m.from
+		m.t = 0.0
+		return true
+	m.node.position = m.from.lerp(m.queue[0], m.t)
+	_turn(m, m.queue[0] - m.from)
+	return true
 
 ## Where a boat rides.
 func _afloat(tile: Vector2i) -> Vector3:
@@ -520,6 +573,17 @@ func _process(delta: float) -> void:
 		env.fog_light_color = sky
 	for m in movers.values():
 		_animate(m, delta)
+	for i in range(_dying.size() - 1, -1, -1):
+		var body: Dictionary = _dying[i]
+		body.t += delta
+		var node: Node3D = body.node
+		# over onto its back, then away into the ground
+		node.rotation.x = -PI / 2.0 * minf(body.t / 0.45, 1.0) ** 2
+		if body.t > 0.8:
+			node.position.y -= delta * 0.9
+		if body.t > 1.5:
+			node.queue_free()
+			_dying.remove_at(i)
 
 ## A roof between the camera and you, or over you, is taken off.
 func _hide_roofs() -> void:
@@ -539,16 +603,16 @@ func _hide_roofs() -> void:
 ## Legs stride, the body bobs and breathes, and arms act out what is being done.
 func _animate(m: Dictionary, delta: float) -> void:
 	var node: Node3D = m.node
-	var moving: bool = m.path.size() > 1 and m.t < 1.0
+	var moving := _advance(m, delta)
+	var running: bool = moving and m.gait >= 2 and not m.data.get("aboard", false)
 	if moving:
-		m.t = minf(m.t + delta / Sim.TICK, 1.0)
-		var f: float = m.t * (m.path.size() - 1)
-		var i := mini(int(f), m.path.size() - 2)
-		node.position = m.path[i].lerp(m.path[i + 1], f - i)
-		_face(node, m.path[i + 1] - m.path[i])
-		m.walk += delta * 11.0
+		m.walk += delta * (15.0 if running else 10.5)
+	node.rotation.y = lerp_angle(node.rotation.y, m.face, 1.0 - exp(-delta * 16.0))
 	m.swing = maxf(m.swing - delta, 0.0)
-	var stride: float = sin(m.walk) * 0.7 if moving and not m.data.get("aboard", false) else 0.0
+	m.combat = maxf(m.combat - delta, 0.0)
+	m.flinch = maxf(m.flinch - delta, 0.0)
+	var reach := 1.05 if running else 0.65
+	var stride: float = sin(m.walk) * reach if moving and not m.data.get("aboard", false) else 0.0
 	var breath := sin(_clock * 2.2 + node.position.x)
 	var pose := {"leg_l": Vector3(stride, 0, 0), "leg_r": Vector3(-stride, 0, 0),
 		"arm_l": Vector3(-stride * 0.8, 0, -0.06 - breath * 0.012), "arm_r": Vector3(stride * 0.8, 0, 0.06 + breath * 0.012)}
@@ -577,20 +641,23 @@ func _animate(m: Dictionary, delta: float) -> void:
 				pose.arm_r = Vector3(-0.9 - beat * 0.5, 0, 0)
 				pose.arm_l = Vector3(-0.9 - (1.0 - beat) * 0.5, 0, 0)
 	if m.swing > 0.0:
-		var t: float = sin((1.0 - m.swing / 0.4) * PI)
+		var u: float = 1.0 - m.swing / ATTACK_TIME
+		# drawn back for a third, struck fast, then brought home
+		var wind := smoothstep(0.0, 0.3, u) * (1.0 - smoothstep(0.3, 0.48, u))
+		var blow := smoothstep(0.3, 0.48, u) * (1.0 - smoothstep(0.62, 1.0, u))
 		match m.style:
 			"stab":
-				pose.arm_r = Vector3(-1.45 * t, 0, 0)
+				pose.arm_r = Vector3(0.7 * wind - 1.6 * blow, 0, 0)
 			"slash":
-				pose.arm_r = Vector3(-1.9 * t, 0, 0.9 - 1.8 * (1.0 - m.swing / 0.4))
+				pose.arm_r = Vector3(-1.2 * wind - 1.5 * blow, 0, 1.3 * wind - 0.9 * blow)
 			"pierce":
-				pose.arm_r = Vector3(-1.5 * t, 0, 0)
-				pose.arm_l = Vector3(-1.5 * t, 0, 0.5 * t)
+				pose.arm_l = Vector3(-1.55 * maxf(wind, blow), 0, 0.15)
+				pose.arm_r = Vector3(-1.45 * maxf(wind, blow), 0, -0.4 * blow + 0.5 * wind)
 			"sorcery":
-				pose.arm_r = Vector3(-2.5 * t, 0, 0.4 * t)
-				pose.arm_l = Vector3(-2.5 * t, 0, -0.4 * t)
+				pose.arm_r = Vector3(-2.7 * wind - 1.5 * blow, 0, 0.45 * wind)
+				pose.arm_l = Vector3(-2.7 * wind - 1.5 * blow, 0, -0.45 * wind)
 			_:
-				pose.arm_r = Vector3(-2.4 * t, 0, 0)
+				pose.arm_r = Vector3(-2.7 * wind - 0.9 * blow, 0, 0)
 	# Knees give as the leg swings through; elbows are never quite straight.
 	var lift: float = cos(m.walk) if moving else 0.0
 	pose["leg_l/knee"] = Vector3(maxf(-lift, 0.0) * 0.95, 0, 0)
@@ -598,12 +665,14 @@ func _animate(m: Dictionary, delta: float) -> void:
 	for arm in ["arm_l", "arm_r"]:
 		var raised: float = absf(pose[arm].x)
 		var bend := -0.1 - raised * 0.25
-		if moving:
+		if running and m.swing <= 0.0:
+			bend = -1.25
+		elif moving:
 			bend = -0.22 - maxf(-pose[arm].x, 0.0) * 0.5
 		elif doing != "":
 			bend = -0.55
 		elif m.swing > 0.0:
-			bend = -0.1 - (m.swing / 0.4) * 0.7
+			bend = -0.1 - (m.swing / ATTACK_TIME) * 0.7
 		pose[arm + "/elbow"] = Vector3(bend, 0, 0)
 	if node.has_meta("beast"):
 		_beast_pose(m, pose, stride, lift, moving)
@@ -615,6 +684,9 @@ func _animate(m: Dictionary, delta: float) -> void:
 	if torso:
 		torso.scale = Vector3(1.0, 1.0 + breath * 0.008, 1.0)
 		torso.rotation.y = stride * 0.08
+		# leaning into a run; knocked back by a blow
+		var hurt: float = sin(clampf(m.flinch / 0.25, 0.0, 1.0) * PI) if m.flinch < 0.25 else 0.0
+		torso.rotation.x = (0.14 if running else 0.0) - 0.28 * hurt
 	# A small rise and fall with each step.
 	if moving:
 		node.position.y += absf(cos(m.walk)) * 0.035
@@ -628,7 +700,9 @@ func _beast_pose(m: Dictionary, pose: Dictionary, stride: float, lift: float, mo
 	pose.erase("arm_r/elbow")
 	pose["arm_l/knee"] = Vector3(maxf(lift, 0.0) * 0.6, 0, 0)
 	pose["arm_r/knee"] = Vector3(maxf(-lift, 0.0) * 0.6, 0, 0)
-	var lunge: float = sin((1.0 - m.swing / 0.4) * PI) if m.swing > 0.0 else 0.0
+	var lunge: float = sin((1.0 - m.swing / ATTACK_TIME) * PI) if m.swing > 0.0 else 0.0
+	if m.flinch > 0.0 and m.flinch < 0.25:
+		lunge -= sin(m.flinch / 0.25 * PI) * 0.6
 	var torso: Node3D = m.node.get_node("torso")
 	torso.position.z = lunge * 0.16
 	var graze := 0.0

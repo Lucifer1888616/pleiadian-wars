@@ -45,6 +45,11 @@ var _dialogue: PanelContainer
 var _menu: PopupMenu
 var _menu_actions: Array = []
 var _tab_stamp := ""
+var _still := 0  # ticks a flagged walk has not moved
+const LOG_LINES := 200
+var _lines: Array = []  # [text, colour, kind]
+var _filter := "all"
+var _filters := {}
 var offline := false
 var _creator: PanelContainer
 var _choice := {"species": "human", "hair": 0, "skin": 0, "tunic": 0, "name": ""}
@@ -74,6 +79,35 @@ static func stone(tint: Color, _edge: Color = Color("#14100a")) -> StyleBoxTextu
 	s.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
 	s.set_content_margin_all(7)
 	return s
+
+## The little picture that stands for each skill.
+const SKILL_ICON := {"attack": "iron_longsword", "strength": "iron_warhammer", "defense": "iron_shield", "vitality": "healing_draught",
+	"archery": "yew_longbow", "sorcery": "sigil_stone", "devotion": "relic", "resonance": "resonance_crystal", "mining": "pickaxe",
+	"woodcutting": "hatchet", "fishing": "raw_trout", "hunting": "hide", "farming": "wheat", "herbalism": "river_herb",
+	"archaeology": "bone", "smithing": "iron_bar", "crafting": "copper_ring", "cooking": "cooked_trout", "alchemy": "strong_draught",
+	"fletching": "arrows", "enchanting": "seven_amulet", "construction": "oak_log", "tailoring": "wool_cape", "agility": "iron_feet",
+	"stealth": "iron_hands", "navigation": "emerald_seal", "contemplation": "glyph_rubbing", "discernment": "sapphire_seal",
+	"beast_lore": "raw_beef", "dimensional_studies": "moonwort", "sailing": "raw_tuna"}
+## What the four blows are called, by how the weapon does its harm.
+const STYLE_NAMES := {"slash": ["Chop", "Slash", "Block", "Lunge"], "stab": ["Stab", "Lunge", "Block", "Slash"],
+	"crush": ["Pound", "Pummel", "Block", "Swing"], "pierce": ["Accurate", "Rapid", "Longrange", "Block"]}
+
+## One row of the side panel's tabs.
+func _tab_row(into: Control, entries: Array) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 2)
+	into.add_child(row)
+	for entry in entries:
+		var key: String = entry[0]
+		var b := Widgets.IconButton.new({"sound": "audio", "magic": "magic"}.get(key, key), entry[1])
+		b.pressed.connect(func():
+			tab = key
+			_tab_stamp = ""
+			_refresh_tab())
+		b.size_flags_horizontal = SIZE_EXPAND_FILL
+		row.add_child(b)
+		_tab_buttons[key] = b
+	return row
 
 ## A yellow cross where you walk, a red one where you act.
 func click_cross(at: Vector2, acting: bool) -> void:
@@ -147,32 +181,7 @@ func _ready() -> void:
 	_status = Label.new()
 	_status.add_theme_font_size_override("font_size", 12)
 	col.add_child(_status)
-	var tabs := GridContainer.new()
-	tabs.columns = 4
-	tabs.add_theme_constant_override("h_separation", 2)
-	tabs.add_theme_constant_override("v_separation", 2)
-	col.add_child(tabs)
-	for entry in [["combat", "Combat"], ["skills", "Skills"], ["quests", "Quests"], ["inventory", "Items"],
-			["equipment", "Worn"], ["devotion", "Devotion"], ["sound", "Settings"]]:
-		var key: String = entry[0]
-		var b := Widgets.IconButton.new("audio" if key == "sound" else key, entry[1])
-		b.pressed.connect(func():
-			tab = key
-			_tab_stamp = ""
-			_refresh_tab())
-		b.size_flags_horizontal = SIZE_EXPAND_FILL
-		tabs.add_child(b)
-		_tab_buttons[key] = b
-	for entry in [["map", "Map", toggle_map], ["logout", "Menu", func(): quit_to_menu.emit()]]:
-		var b := Widgets.IconButton.new(entry[0], entry[1])
-		b.size_flags_horizontal = SIZE_EXPAND_FILL
-		b.pressed.connect(entry[2])
-		# The map takes the eighth place among the tabs; leaving sits beneath.
-		if entry[0] == "map":
-			tabs.add_child(b)
-		else:
-			top.move_child(orbs, 0)
-			orbs.add_child(b)
+	var above := _tab_row(col, [["combat", "Combat"], ["skills", "Skills"], ["quests", "Quests"], ["inventory", "Items"]])
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -180,13 +189,18 @@ func _ready() -> void:
 	_tab_box = VBoxContainer.new()
 	_tab_box.size_flags_horizontal = SIZE_EXPAND_FILL
 	scroll.add_child(_tab_box)
+	var below := _tab_row(col, [["equipment", "Worn"], ["devotion", "Devotion"], ["magic", "Magic"], ["sound", "Settings"]])
+	for entry in [["map", "Map", toggle_map], ["logout", "Menu", func(): quit_to_menu.emit()]]:
+		var b := Widgets.IconButton.new(entry[0], entry[1])
+		b.pressed.connect(entry[2])
+		orbs.add_child(b)
 
 	var chat_panel := PanelContainer.new()
 	chat_panel.add_theme_stylebox_override("panel", style(PARCHMENT, Color("#5a4c36"), 6))
 	chat_panel.set_anchors_preset(PRESET_BOTTOM_LEFT)
-	chat_panel.offset_top = -164
+	chat_panel.offset_top = -184
 	chat_panel.offset_bottom = 0
-	chat_panel.offset_right = 480
+	chat_panel.offset_right = 600
 	add_child(chat_panel)
 	var chat_col := VBoxContainer.new()
 	chat_panel.add_child(chat_col)
@@ -207,6 +221,17 @@ func _ready() -> void:
 		_chat.clear()
 		_chat.release_focus())
 	chat_col.add_child(_chat)
+	var filters := HBoxContainer.new()
+	filters.add_theme_constant_override("separation", 2)
+	chat_col.add_child(filters)
+	for entry in [["all", "All"], ["game", "Game"], ["chat", "Public"], ["private", "Private"]]:
+		var key: String = entry[0]
+		var b := _button(entry[1], func(): _show_lines(key))
+		b.size_flags_horizontal = SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", 11)
+		filters.add_child(b)
+		_filters[key] = b
+	_show_lines("all")
 
 	_dialogue = PanelContainer.new()
 	_dialogue.add_theme_stylebox_override("panel", style(PARCHMENT, Color("#7a5a2c"), 4))
@@ -535,6 +560,37 @@ func _tale_waiting(you: Dictionary, faction: String) -> String:
 			return "  %s has something to ask you." % DB.table("npcs")[q.giver].name
 	return ""
 
+## The speaker's head and shoulders, turned a little to one side.
+func _portrait(npc: String) -> Control:
+	var def: Dictionary = DB.table("npcs")[npc]
+	var frame := SubViewportContainer.new()
+	frame.custom_minimum_size = Vector2(96, 112)
+	frame.size_flags_vertical = SIZE_SHRINK_CENTER
+	var port := SubViewport.new()
+	port.size = Vector2i(96, 112)
+	port.own_world_3d = true
+	port.transparent_bg = true
+	frame.add_child(port)
+	var light := WorldEnvironment.new()
+	light.environment = Environment.new()
+	light.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	light.environment.ambient_light_color = Style.SHADOW
+	light.environment.ambient_light_energy = 0.7
+	port.add_child(light)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-30, 30, 0)
+	sun.light_color = Style.SUN
+	port.add_child(sun)
+	var figure := Models.character(def.look, def.colors, def.get("wears", {}), def)
+	figure.rotation.y = 0.45
+	port.add_child(figure)
+	var tall := 1.14 if def.look == "mantid" else (0.95 if def.look == "goblin" else 1.5)
+	var eye := Camera3D.new()
+	eye.fov = 26
+	eye.position = Vector3(0, tall, 1.75)
+	port.add_child(eye)
+	return frame
+
 ## entries: [[label, Callable], ...]
 func open_menu(entries: Array) -> void:
 	_menu.clear()
@@ -548,10 +604,27 @@ func open_menu(entries: Array) -> void:
 	_menu.position = Vector2i(get_viewport().get_screen_transform() * get_global_mouse_position())
 	_menu.popup()
 
-func log_line(text: String, color: Color = INK) -> void:
+## `kind` is "game", "chat" or "private", for the filters under the box.
+func log_line(text: String, color: Color = INK, kind: String = "game") -> void:
+	_lines.append([text, color, kind])
+	if _lines.size() > LOG_LINES:
+		_lines = _lines.slice(_lines.size() - LOG_LINES)
+	if _filter == "all" or _filter == kind:
+		_write(text, color)
+
+func _write(text: String, color: Color) -> void:
 	_log.push_color(color)
 	_log.add_text(("\n" if _log.get_parsed_text() != "" else "") + text)
 	_log.pop()
+
+func _show_lines(kind: String) -> void:
+	_filter = kind
+	for key in _filters:
+		_filters[key].add_theme_color_override("font_color", Color("#ffd23a") if key == kind else Color("#d8ccae"))
+	_log.clear()
+	for line in _lines:
+		if kind == "all" or line[2] == kind:
+			_write(line[0], line[1])
 
 static func _button(text: String, pressed: Callable) -> Button:
 	var b := Button.new()
@@ -620,24 +693,32 @@ func apply(s: Dictionary) -> void:
 			"chat":
 				if ignored.has(event.from.to_lower()):
 					continue
-				log_line("%s: %s" % [event.from, event.text], Color("#0f4a8a"))
+				log_line("%s: %s" % [event.from, event.text], Color("#0f4a8a"), "chat")
 				_says.append({"name": event.from, "text": event.text, "life": 4.0})
 			"whisper":
 				if ignored.has(event.from.to_lower()):
 					continue
 				_reply_to = event.from
-				log_line("From %s: %s" % [event.from, event.text], Color("#8a2a7a"))
+				log_line("From %s: %s" % [event.from, event.text], Color("#8a2a7a"), "private")
 			"whispered":
-				log_line("To %s: %s" % [event.to, event.text], Color("#8a2a7a"))
+				log_line("To %s: %s" % [event.to, event.text], Color("#8a2a7a"), "private")
 			"xp":
 				_add_drop(event.skill, event.amount)
 			"level":
 				_banner = {"text": "Level up!  %s %d" % [Skills.title(event.skill), event.level], "life": 3.0}
 			"hit":
-				_hits.append({"tile": Vector2i(event.x, event.y), "dmg": event.dmg, "life": 0.9})
+				var at := Vector2i(event.x, event.y)
+				var slot := _hits.filter(func(h): return h.tile == at).size() % 4
+				# the blow lands partway through the swing, a shot when it arrives
+				_hits.append({"tile": at, "dmg": event.dmg, "slot": slot, "wait": 0.28, "life": 1.3})
 	var hint := hints.check(s)
 	if hint != "":
 		log_line("Hint: " + hint, Color("#7a4a08"))
+	if minimap.flag != Minimap.NOWHERE:
+		_still = 0 if not me.get("steps", []).is_empty() else _still + 1
+		if me.get("pos", Vector2i.ZERO) == minimap.flag or _still > 3:
+			minimap.flag = Minimap.NOWHERE
+			_still = 0
 	_point_the_way(s, me.get("pos", minimap.centre))
 	minimap.view = view
 	minimap.snapshot = s
@@ -732,7 +813,7 @@ func _refresh_tab() -> void:
 		_tab_buttons[key].queue_redraw()
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
-		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks, tracked, _show_done, _show_all, you.level, snapshot.map, minimap.centre / 24], "combat": [you.stance, you.retaliate, you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
+		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks, tracked, _show_done, _show_all, you.level, snapshot.map, minimap.centre / 24], "combat": [you.stance, you.retaliate, you.equip.get("weapon", ""), you.level], "magic": [you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
 		"sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, hints.enabled, online, you.friends]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
@@ -782,17 +863,21 @@ func _refresh_tab() -> void:
 			var groups := DB.table("skills")
 			for group in groups:
 				_tab_box.add_child(_label(group, GOLD))
-				var grid := _grid(1)
+				var grid := _grid(3)
 				_tab_box.add_child(grid)
 				for skill in groups[group]:
 					var xp: int = you.xp[skill]
 					var level := Skills.level_for_xp(xp)
 					total += level
 					var key: String = skill
-					var l := _button("%s  %d" % [Skills.title(skill), level], func(): show_guide(key))
-					l.alignment = HORIZONTAL_ALIGNMENT_LEFT
-					l.tooltip_text = "%d xp" % xp if level == 99 else "%d xp\nNext level at %d" % [xp, Skills.xp_for_level(level + 1)]
-					grid.add_child(l)
+					var cell := _button("%d" % level, func(): show_guide(key))
+					cell.icon = Icons.texture(SKILL_ICON.get(skill, "relic"))
+					cell.expand_icon = true
+					cell.add_theme_constant_override("icon_max_width", 24)
+					cell.add_theme_color_override("font_color", Color("#ffff30"))
+					cell.custom_minimum_size = Vector2(70, 30)
+					cell.tooltip_text = "%s\n%d xp" % [Skills.title(skill), xp] + ("" if level >= Skills.MAX_LEVEL else "\nNext level at %d" % Skills.xp_for_level(level + 1))
+					grid.add_child(cell)
 			_tab_box.add_child(_label("Total level: %d" % total, GOLD))
 		"quests":
 			_journal(you)
@@ -839,23 +924,49 @@ func _refresh_tab() -> void:
 			_tab_box.add_child(_button("Hints: %s" % ("on" if hints.enabled else "off"), func(): hints.toggle()))
 			_tab_box.add_child(_label("Choose Low detail if the game is slow. It draws less far and leaves out small plants.", Color("#d8ccae"), 200))
 		"combat":
-			_tab_box.add_child(_label("Melee stance", GOLD))
-			for entry in [["accurate", "Accurate: Attack"], ["aggressive", "Aggressive: Strength"], ["defensive", "Defensive: Defense"], ["balanced", "Balanced: all three"]]:
-				var key: String = entry[0]
-				_tab_box.add_child(_button("%s%s" % ["> " if you.stance == key else "", entry[1]],
-					func(): command.emit({"t": "stance", "style": key})))
-			_tab_box.add_child(_button("Auto-retaliate: %s" % ("on" if you.retaliate else "off"),
-				func(): command.emit({"t": "retaliate", "on": not snapshot.you.retaliate})))
+			var held: String = you.equip.get("weapon", "")
+			var arm: Dictionary = DB.item(held) if held != "" else {}
+			_tab_box.add_child(_label(arm.get("name", "Unarmed"), GOLD))
+			_tab_box.add_child(_label("Combat level: %d" % you.level, Color("#ffff30")))
+			var names: Array = STYLE_NAMES.get(arm.get("damage", "crush"), STYLE_NAMES.crush)
+			if arm.get("style", "melee") != "melee":
+				names = ["Accurate", "Rapid", "Longrange", "Block"]
+			var grid := _grid(2)
+			_tab_box.add_child(grid)
+			var stances := [["accurate", "Attack"], ["aggressive", "Strength"], ["defensive", "Defense"], ["balanced", "All three"]]
+			for n in stances.size():
+				var key: String = stances[n][0]
+				var melee: bool = arm.get("style", "melee") == "melee"
+				var b := _button("%s\n%s" % [names[n], stances[n][1] if melee else ("Guarding" if key == "defensive" else Skills.title(arm.style))],
+					func(): command.emit({"t": "stance", "style": key}))
+				b.custom_minimum_size = Vector2(106, 52)
+				b.add_theme_font_size_override("font_size", 12)
+				if you.stance == key:
+					b.add_theme_stylebox_override("normal", style(Color("#7a2a1a"), GOLD, 2))
+				grid.add_child(b)
+			var auto := _button("Auto retaliate (%s)" % ("On" if you.retaliate else "Off"),
+				func(): command.emit({"t": "retaliate", "on": not snapshot.you.retaliate}))
+			auto.custom_minimum_size.y = 40
+			if you.retaliate:
+				auto.add_theme_stylebox_override("normal", style(Color("#7a2a1a"), GOLD, 2))
+			_tab_box.add_child(auto)
 			_tab_box.add_child(_label("Melee beats archery, archery beats sorcery, sorcery beats melee.", Color("#d8ccae"), 200))
-			_tab_box.add_child(_label("Spellbook (with a sceptre)", GOLD))
+		"magic":
+			_tab_box.add_child(_label("Spellbook (cast with a sceptre)", GOLD, 200))
 			var spells := DB.table("spells")
 			var sorcery := Skills.level_for_xp(you.xp.sorcery)
 			for id in spells:
 				var spell: Dictionary = spells[id]
 				var key: String = id
-				var b := _button("%s%s (%d)" % ["> " if you.spell == id else "", spell.name, spell.level], func(): command.emit({"t": "spell", "id": key}))
+				var b := _button("%s (%d)" % [spell.name, spell.level], func(): command.emit({"t": "spell", "id": key}))
+				b.icon = Icons.texture("sigil_stone")
+				b.expand_icon = true
+				b.add_theme_constant_override("icon_max_width", 24)
+				b.custom_minimum_size.y = 34
 				b.tooltip_text = "%s Uses %d sigil stone%s a cast." % [spell.text, spell.stones, "" if int(spell.stones) == 1 else "s"]
 				b.disabled = sorcery < int(spell.level)
+				if you.spell == id:
+					b.add_theme_stylebox_override("normal", style(Color("#7a2a1a"), GOLD, 2))
 				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 				_tab_box.add_child(b)
 		"devotion":
@@ -904,15 +1015,26 @@ func _refresh_windows() -> void:
 	if ui.type != "bank":
 		_bank_search = ""
 	if _dialogue.visible:
+		var across := HBoxContainer.new()
+		_dialogue.add_child(across)
+		across.add_child(_portrait(ui.npc))
 		var col := VBoxContainer.new()
-		_dialogue.add_child(col)
-		col.add_child(_label(DB.table("npcs")[ui.npc].name, Color("#1f6a48")))
-		col.add_child(_label(ui.text, INK, 570))
+		col.size_flags_horizontal = SIZE_EXPAND_FILL
+		across.add_child(col)
+		var who := _label(DB.table("npcs")[ui.npc].name, Color("#8a1a10"))
+		who.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(who)
+		var said := _label(ui.text, INK, 470)
+		said.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(said)
+		var choose := _label("Select an Option", Color("#1f3a8a"))
+		choose.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(choose)
 		var list: Container = col
-		if ui.options.size() > 5:
+		if ui.options.size() > 4:
 			# More to say than fits: the replies scroll.
 			var scroll := ScrollContainer.new()
-			scroll.custom_minimum_size = Vector2(588, 165)
+			scroll.custom_minimum_size = Vector2(478, 140)
 			scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 			col.add_child(scroll)
 			list = VBoxContainer.new()
@@ -1059,6 +1181,9 @@ func _process(delta: float) -> void:
 	_banner.life -= delta
 	for list in [_hits, _says, _drops, _crosses]:
 		for i in range(list.size() - 1, -1, -1):
+			if list[i].get("wait", 0.0) > 0.0:
+				list[i].wait -= delta
+				continue
 			list[i].life -= delta
 			if list[i].life <= 0.0:
 				list.remove_at(i)
@@ -1102,10 +1227,12 @@ func _draw() -> void:
 			# Enemy names and levels show on hover, as in the old style.
 			if not def.hostile:
 				_text(at, def.name, Color("#ffff70"), 11)
-		if max_hp > 0 and d.hp < max_hp:
+		# Bars show while fighting, as they did.
+		if max_hp > 0 and m.combat > 0.0:
 			var bar := Rect2(at + Vector2(-20, 3), Vector2(40, 5))
+			draw_rect(bar.grow(1.0), Color.BLACK)
 			draw_rect(bar, Color("#d02020"))
-			draw_rect(Rect2(bar.position, Vector2(40.0 * d.hp / max_hp, 5)), Color("#20c030"))
+			draw_rect(Rect2(bar.position, Vector2(40.0 * clampf(float(d.hp) / max_hp, 0.0, 1.0), 5)), Color("#20c030"))
 	var mid := (size.x - PANEL_W) / 2.0
 	for drop in _drops:
 		_text(Vector2(size.x - PANEL_W - 80, 60 + drop.life * 60), "+%d %s" % [drop.amount, Skills.title(drop.skill)], Color.WHITE, 13)
@@ -1114,7 +1241,10 @@ func _draw() -> void:
 	if snapshot.you.pvp:
 		_text(Vector2(mid, 24), "CONTESTED ZONE: other players may attack you", Color("#ff5060"), 15)
 	for hit in _hits:
+		if hit.wait > 0.0:
+			continue
 		var at := _screen(view.ground_at(hit.tile) + Vector3(0, 0.9, 0))
+		at += [Vector2.ZERO, Vector2(0, -22), Vector2(-20, -10), Vector2(20, -10)][hit.slot]
 		var burst := PackedVector2Array()
 		for i in 16:
 			burst.append(at + Vector2.from_angle(TAU * i / 16.0) * (13.0 if i % 2 == 0 else 9.0))

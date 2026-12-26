@@ -258,6 +258,7 @@ func _pick(mouse: Vector2) -> Array:
 	if tile.x >= 0:
 		entries.append(["Walk here", func():
 			view.mark(tile)
+			hud.minimap.flag = tile
 			session.send({"t": "walk", "x": tile.x, "y": tile.y})])
 	entries.append_array(extra)
 	return entries

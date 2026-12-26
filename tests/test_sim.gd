@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -2031,3 +2031,31 @@ func _bring_way() -> void:
 	you.inv = [["oak_log", 3], ["bronze_bar", 1]]
 	check(step.call().begins_with("Speak with"), "and then back: " + step.call())
 	check(Wayfinder.step(you, "broken_shrine", "world", from).has("pos"), "always with somewhere to go")
+
+func _gait() -> void:
+	# Figures keep the pace their tiles were walked at: one a tick, two running.
+	var view := WorldView.new()
+	for gait in [1, 2]:
+		var node := Node3D.new()
+		var m := {"node": node, "queue": [], "from": Vector3.ZERO, "t": 0.0, "gait": gait, "face": 0.0}
+		for i in gait:
+			m.queue.append(Vector3(i + 1, 0, 0))
+		var halfway := Sim.TICK / 2.0
+		view._advance(m, halfway)
+		check(absf(node.position.x - gait * 0.5) < 0.01, "%d tile(s): half way in half a tick (%.2f)" % [gait, node.position.x])
+		view._advance(m, halfway)
+		check(absf(node.position.x - gait) < 0.01 and m.queue.is_empty(), "and there at the end of it")
+		check(absf(m.face - PI / 2.0) < 0.01, "facing the way walked")
+		node.free()
+	view.free()
+	# A walk across open ground goes straight and turns once.
+	var map := GameMap.new("world")
+	var from := Vector2i(194, 168)
+	var to := from + Vector2i(6, 3)
+	var path := map.find_path(from, func(t): return t == to, to)
+	var turns := 0
+	for i in range(1, path.size()):
+		var before: Vector2i = path[i - 1] - (from if i == 1 else path[i - 2])
+		if path[i] - path[i - 1] != before:
+			turns += 1
+	check(path.size() == 6 and turns <= 1, "straight, then slanted: %d steps, %d turns" % [path.size(), turns])

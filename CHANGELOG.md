@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Interface: tabs above and below the panel with magic on its own, skills as a
+  grid of pictures, named attack styles, chat filters, the speaker's portrait in
+  conversation, and a red flag on the minimap where you are walking.
+- Walking is smooth at a steady pace, with a distinct run; routes go straight
+  before slanting. Blows are drawn back and struck, the struck flinch, the dead
+  fall, health bars show while fighting and damage marks land with the blow.
+
 ## 0.36.2: Clearer guidance and new sprites
 
 - Item icons redrawn as shaded sprites with their own shape for each kind of

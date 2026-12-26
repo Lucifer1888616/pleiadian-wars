@@ -11,6 +11,11 @@ const STRUCTURES := {
 	"black_cube": Vector2i(3, 3), "great_gear": Vector2i(3, 2), "star_arch": Vector2i(1, 1), "tomb": Vector2i(2, 2), "impossible_tower": Vector2i(3, 3), "pipe_stack": Vector2i(1, 1), "clockface": Vector2i(5, 1), "last_gate": Vector2i(5, 1), "banner_black": Vector2i(1, 1), "temple": Vector2i(7, 2), "monastery": Vector2i(5, 3),
 }
 
+## The order a route tries its steps in: the straight ways before the slanted,
+## so a walk goes direct and turns once, as players of the period expect.
+const ORDER: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(0, -1),
+	Vector2i(-1, 1), Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1)]
+
 const DIRS: Array[Vector2i] = [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0),
 	Vector2i(1, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(-1, -1)]
 
@@ -320,7 +325,7 @@ func find_path(from: Vector2i, goal: Callable, toward: Vector2i, boat: bool = fa
 		if d < best_d:
 			best_d = d
 			best = cur
-		for dir in DIRS:
+		for dir in ORDER:
 			var next := cur + dir
 			if not parent.has(next) and can_step(cur, next, boat):
 				parent[next] = cur
