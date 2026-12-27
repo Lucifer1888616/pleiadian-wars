@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -111,7 +111,11 @@ func _data() -> void:
 	for l in range(2, 100):
 		check(Skills.level_for_xp(Skills.xp_for_level(l)) == l and Skills.level_for_xp(Skills.xp_for_level(l) - 1) == l - 1, "threshold %d" % l)
 	var obtainable := {"copper_coin": true, "burnt_food": true, "uncut_sapphire": true, "uncut_emerald": true,
-		"uncut_ruby": true, "uncut_diamond": true}  # the gems are rare finds
+		"uncut_ruby": true, "uncut_diamond": true, "logs": true}  # gems are found; logs come from any tree
+	for o in DB.table("objects").values():
+		for way in o.get("methods", []):
+			for row in way.catch:
+				obtainable[row[0]] = true
 	for o in DB.table("objects").values():
 		if o.kind == "resource":
 			check(items.has(o.gives), "resource gives a known item")
@@ -1479,6 +1483,11 @@ func _obtainable() -> void:
 			got[id] = true  # found, or bought with hunt points
 		for row in DB.table("items")[id].get("open", []):
 			got[row[0]] = true  # out of something opened
+	got.logs = true  # from any tree
+	for o in DB.table("objects").values():
+		for way in o.get("methods", []):
+			for row in way.catch:
+				got[row[0]] = true
 	for n in DB.table("npcs").values():
 		for d in n.get("drops", []):
 			got[d.item] = true
@@ -2045,7 +2054,7 @@ func _bring_way() -> void:
 	var you := {"quests": {"broken_shrine": {"stage": 0, "kills": 0, "done": false}}, "marks": {}, "lore": {}, "inv": [], "faction": {}, "campaign": "main"}
 	var from := sim.region_spawn("greenriver")
 	var step := func() -> String: return Wayfinder.step(you, "broken_shrine", "world", from).text
-	check(step.call().begins_with("Chop the oak"), "first the trees: " + step.call())
+	check(step.call().begins_with("Chop down the oak"), "first the trees: " + step.call())
 	you.inv = [["oak_log", 3]]
 	check(step.call().begins_with("Mine the bronze"), "then the rock: " + step.call())
 	you.inv = [["oak_log", 3], ["bronze_ore", 2]]
@@ -2720,7 +2729,7 @@ func _fires() -> void:
 	check(p.count("tinderbox") == 1, "a new traveller has a tinderbox")
 	p.inv.fill(null)
 	p.add_item("tinderbox", 1)
-	p.add_item("oak_log", 1)
+	p.add_item("logs", 1)
 	p.add_item("yew_log", 1)
 	p.add_item("raw_trout", 1)
 	sim.command(1, {"t": "use", "a": 0, "b": 2})
@@ -2731,7 +2740,7 @@ func _fires() -> void:
 	var at := p.pos
 	sim.command(1, {"t": "use", "a": 1, "b": 0})  # either way round
 	run(sim, 40, func(): return not sim.fires.is_empty())
-	check(sim.fires.size() == 1 and p.count("oak_log") == 0, "lit")
+	check(sim.fires.size() == 1 and p.count("logs") == 0, "lit")
 	var fire: Dictionary = sim.fires.values()[0]
 	check(fire.pos == at and p.pos == at + Vector2i(-1, 0), "and stepped back from, to the west")
 	check(p.level("firemaking") == 2 and p.xp.firemaking == 40, "and learnt from")
@@ -2751,3 +2760,73 @@ func _fires() -> void:
 	check(sim.fires.is_empty(), "the fire goes out")
 	sim.command(1, {"t": "fire", "id": fire.id})
 	check(p.action.get("kind", "") != "fire", "and cannot be cooked on after")
+
+func _outdoors() -> void:
+	var sim := Sim.new(199)
+	var p := sim.add_player(1, "Forester")
+	p.created = true
+	var map: GameMap = sim.maps.world
+	# Every tree of the scenery is a tree that can be cut.
+	var trees := map.props.filter(func(t): return map.tree_at(t) != "")
+	check(trees.size() > 2000, "trees across the world (%d)" % trees.size())
+	var tree := Vector2i(-1, -1)
+	var home := sim.region_spawn("greenriver")
+	for t in trees:
+		if Sim._distance(t, home) < 30 and GameMap.DIRS.slice(0, 4).any(func(d): return map.walkable(t + d)):
+			tree = t
+			break
+	check(tree.x >= 0, "one near the village")
+	p.map_id = "world"
+	p.pos = beside(map, tree)
+	p.inv.fill(null)
+	sim.command(1, {"t": "chop", "x": tree.x, "y": tree.y})
+	run(sim, 4)
+	check(p.count("logs") == 0 and p.action.is_empty(), "not without a hatchet")
+	p.add_item("hatchet", 1)
+	p.pos = beside(map, tree)
+	sim.command(1, {"t": "chop", "x": tree.x, "y": tree.y})
+	run(sim, 60, func(): return p.count("logs") > 0)
+	check(p.count("logs") == 1 and p.xp.woodcutting == Sim.TREE_XP, "logs from it")
+	check(sim.snapshot(1).felled.has(tree) and p.action.is_empty(), "and down it comes")
+	sim.command(1, {"t": "chop", "x": tree.x, "y": tree.y})
+	check(p.action.is_empty(), "a stump cannot be chopped")
+	sim.command(1, {"t": "chop", "x": -5, "y": 99999})
+	run(sim, 80)
+	check(sim.snapshot(1).felled.is_empty(), "it grows again")
+	for type in ["willow_tree", "maple_tree", "spot_shallows", "spot_river", "spot_sea"]:
+		check(map.objects.any(func(o): return o.type == type), "there is a " + type)
+	# Each method of fishing wants its tool, its bait and its level.
+	var fish := func(type: String, verb: String, ticks: int) -> Array:
+		var spot: Dictionary = {}
+		for o in map.objects:
+			if o.type == type and GameMap.DIRS.slice(0, 4).any(func(d): return map.walkable(o.pos + d)) and not sim.spot_quiet(o.id):
+				spot = o
+				break
+		p.pos = beside(map, spot.pos)
+		p.ui = {"type": ""}
+		sim.command(1, {"t": "interact", "kind": "object", "id": spot.id, "action": verb})
+		run(sim, ticks)
+		return p.inv.filter(func(s): return s != null and s[0].begins_with("raw_")).map(func(s): return s[0])
+	set_level(p, ["fishing"], 60)
+	for case in [["spot_shallows", "Net", "fishing_net", "", ["raw_shrimp"]], ["spot_shallows", "Bait", "fishing_rod", "fishing_bait", ["raw_sardine", "raw_herring"]],
+			["spot_river", "Lure", "fly_rod", "feather", ["raw_trout", "raw_salmon"]], ["spot_river", "Bait", "fishing_rod", "fishing_bait", ["raw_pike"]],
+			["spot_sea", "Cage", "lobster_pot", "", ["raw_lobster"]], ["spot_sea", "Harpoon", "harpoon", "", ["raw_tuna", "raw_swordfish"]]]:
+		p.inv.fill(null)
+		check((fish.call(case[0], case[1], 20) as Array).is_empty(), "%s: nothing without the tool" % case[1])
+		p.add_item(case[2], 1)
+		if case[3] != "":
+			check((fish.call(case[0], case[1], 20) as Array).is_empty(), "%s: nothing without bait" % case[1])
+			p.add_item(case[3], 200)
+		var caught: Array = fish.call(case[0], case[1], 70)
+		check(caught.size() >= 2 and caught.all(func(c): return c in case[4]), "%s catches %s" % [case[1], caught])
+		if case[3] != "":
+			check(p.count(case[3]) < 200, "%s uses bait" % case[1])
+	p.inv.fill(null)
+	p.add_item("fly_rod", 1)
+	p.add_item("feather", 50)
+	p.xp.fishing = 0
+	check((fish.call("spot_river", "Lure", 40) as Array).is_empty(), "not below the level")
+	var quiet := map.objects.filter(func(o): return o.type.begins_with("spot_") and sim.spot_quiet(o.id))
+	check(not quiet.is_empty(), "some spots are quiet")
+	sim.tick_count += Sim.SPOT_TURN
+	check(not sim.spot_quiet(quiet[0].id), "and the fish move about")

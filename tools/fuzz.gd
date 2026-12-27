@@ -145,6 +145,10 @@ func sensible(id: int) -> Dictionary:
 			if rng.randf() < 0.5:
 				var f: Variant = pick(sim.fires.keys())
 				return {"t": "use", "a": slot, "b": rng.randi_range(-2, p.INV_SIZE)} if f == null or rng.randf() < 0.7 else {"t": "fire", "id": f}
+			if rng.randf() < 0.3:
+				var near: Array = sim.maps[p.map_id].props.filter(func(t): return Sim._distance(t, p.pos) < 12)
+				var t: Vector2i = pick(near) if not near.is_empty() else p.pos
+				return {"t": "chop", "x": t.x + rng.randi_range(-1, 1), "y": t.y}
 			return {"t": "swap", "a": slot, "b": rng.randi_range(0, p.INV_SIZE - 1)}
 		8:
 			return {"t": "ability", "id": pick(DB.table("abilities").keys())} if rng.randf() < 0.7 else {"t": "spell", "id": pick(DB.table("spells").keys())}

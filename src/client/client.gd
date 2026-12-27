@@ -251,6 +251,20 @@ func _pick(mouse: Vector2) -> Array:
 				found.append([d + 0.1, "Trade with %s" % m.data.name, trade])
 			else:
 				found.append([d, "Trade with %s" % m.data.name, trade])
+	# every tree within reach of the pointer can be chopped
+	var own: Dictionary = view.movers.get("p%d" % view.me, {})
+	if not own.is_empty():
+		var here: Vector2i = own.data.pos
+		for x in range(here.x - 14, here.x + 15):
+			for y in range(here.y - 14, here.y + 15):
+				var at := Vector2i(x, y)
+				var kind := view.map.tree_at(at)
+				if kind == "" or view.felled.has(at):
+					continue
+				var d: float = near.call(view.ground_at(at) + Vector3(0, 1.1, 0), 30.0)
+				if d >= 0:
+					var named: String = GameMap.TREES[kind]
+					found.append([d + 7.0, "Chop down %s" % named, send.call({"t": "chop", "x": at.x, "y": at.y}), "Chop down", named, Color("#30ffff")])
 	for id in view.fires:
 		var d: float = near.call(view.fires[id].node.position + Vector3(0, 0.3, 0), 30.0)
 		if d >= 0:
@@ -266,7 +280,13 @@ func _pick(mouse: Vector2) -> Array:
 		var def: Dictionary = DB.table("objects")[obj.type]
 		var d: float = near.call(view.ground_at(obj.pos) + Vector3(0, 0.45, 0), 36.0)
 		if d >= 0:
-			found.append([d + 4.0, "%s %s" % [def.action, def.name], send.call({"t": "interact", "kind": "object", "id": obj.id}), def.action, def.name, Color("#30ffff")])
+			if def.has("methods"):
+				# a choice of ways to fish
+				for n in def.methods.size():
+					var verb: String = def.methods[n].verb
+					found.append([d + 4.0 + n * 0.1, "%s %s" % [verb, def.name], send.call({"t": "interact", "kind": "object", "id": obj.id, "action": verb}), verb, def.name, Color("#30ffff")])
+			else:
+				found.append([d + 4.0, "%s %s" % [def.action, def.name], send.call({"t": "interact", "kind": "object", "id": obj.id}), def.action, def.name, Color("#30ffff")])
 			extra.append(["Examine %s" % def.name, examine.call(def.name + (". Requires %s level %d." % [Skills.title(def.skill), def.level] if def.has("skill") else ".")), "Examine", def.name, Color("#30ffff")])
 	found.sort_custom(func(a, b): return a[0] < b[0])
 	var entries: Array = []

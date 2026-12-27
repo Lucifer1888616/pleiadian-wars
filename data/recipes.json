@@ -2776,6 +2776,90 @@
    "output": "cooked_moonray",
    "qty": 1,
    "burn": true
+  },
+  {
+   "name": "Cooked shrimp",
+   "skill": "cooking",
+   "level": 1,
+   "xp": 33,
+   "inputs": {
+    "raw_shrimp": 1
+   },
+   "output": "cooked_shrimp",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Cooked sardine",
+   "skill": "cooking",
+   "level": 1,
+   "xp": 33,
+   "inputs": {
+    "raw_sardine": 1
+   },
+   "output": "cooked_sardine",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Cooked herring",
+   "skill": "cooking",
+   "level": 5,
+   "xp": 45,
+   "inputs": {
+    "raw_herring": 1
+   },
+   "output": "cooked_herring",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Cooked salmon",
+   "skill": "cooking",
+   "level": 25,
+   "xp": 105,
+   "inputs": {
+    "raw_salmon": 1
+   },
+   "output": "cooked_salmon",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Cooked pike",
+   "skill": "cooking",
+   "level": 20,
+   "xp": 90,
+   "inputs": {
+    "raw_pike": 1
+   },
+   "output": "cooked_pike",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Cooked lobster",
+   "skill": "cooking",
+   "level": 40,
+   "xp": 150,
+   "inputs": {
+    "raw_lobster": 1
+   },
+   "output": "cooked_lobster",
+   "qty": 1,
+   "burn": true
+  },
+  {
+   "name": "Cooked swordfish",
+   "skill": "cooking",
+   "level": 45,
+   "xp": 165,
+   "inputs": {
+    "raw_swordfish": 1
+   },
+   "output": "cooked_swordfish",
+   "qty": 1,
+   "burn": true
   }
  ],
  "workbench": [
@@ -3039,6 +3123,45 @@
    },
    "output": "cut_diamond",
    "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Ash arrows x15",
+   "skill": "fletching",
+   "level": 1,
+   "xp": 14,
+   "inputs": {
+    "logs": 1,
+    "feather": 3
+   },
+   "output": "arrows",
+   "qty": 15,
+   "burn": false
+  },
+  {
+   "name": "Willow arrows x30",
+   "skill": "fletching",
+   "level": 30,
+   "xp": 120,
+   "inputs": {
+    "willow_log": 1,
+    "feather": 6
+   },
+   "output": "arrows",
+   "qty": 30,
+   "burn": false
+  },
+  {
+   "name": "Maple arrows x40",
+   "skill": "fletching",
+   "level": 45,
+   "xp": 220,
+   "inputs": {
+    "maple_log": 1,
+    "feather": 8
+   },
+   "output": "arrows",
+   "qty": 40,
    "burn": false
   }
  ],

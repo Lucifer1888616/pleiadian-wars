@@ -2004,6 +2004,36 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 				b.box(Vector3(0, y, 0.06), Vector3(0.8, 0.07, 0.04), Color("#3a3a42"))
 			b.blob(Vector3(0.24, 0.65, 0.09), Vector3(0.05, 0.05, 0.03), Color("#d8b13c"), 6, 0.0)
 			b.emblem(Vector3(0, 1.47, 0.2), 0.11, color)
+		"spot":
+			# rings and bubbles where fish are feeding
+			if not spent:
+				for ring in [[0.0, 0.0, 0.34], [0.14, -0.1, 0.2]]:
+					for i in 8:
+						var a := TAU * i / 8.0
+						b.box(Vector3(ring[0] + cos(a) * ring[2], 0.02, ring[1] + sin(a) * ring[2]), Vector3(0.09, 0.02, 0.09), color)
+				for p in [Vector3(-0.1, 0.09, 0.08), Vector3(0.14, 0.14, -0.06), Vector3(0.02, 0.06, -0.14)]:
+					b.blob(p, Vector3(0.05, 0.05, 0.05), Color.WHITE, 5, 0.0)
+		"willow":
+			b.tex = "plank"
+			b.frustum(Vector3.ZERO, 0.24, 0.15, 1.0, 8, wood)
+			if spent:
+				b.frustum(Vector3(0, 0.3, 0), 0.2, 0.2, 0.02, 8, Color("#c8a468"))
+			else:
+				b.tex = "leaf"
+				b.blob(Vector3(0, 1.55, 0), Vector3(0.95, 0.55, 0.95), color, 9, 0.2)
+				for i in 9:
+					var a := TAU * i / 9.0
+					var tip := Vector3(cos(a) * 0.95, 0.55, sin(a) * 0.95)
+					b.rod(Vector3(cos(a) * 0.62, 1.55, sin(a) * 0.62), tip, 0.16, 0.03, 4, color.darkened(0.06 * (i % 3)))
+		"maple":
+			b.tex = "plank"
+			b.frustum(Vector3.ZERO, 0.2, 0.13, 1.3, 8, wood.darkened(0.1))
+			if spent:
+				b.frustum(Vector3(0, 0.3, 0), 0.18, 0.18, 0.02, 8, Color("#c8a468"))
+			else:
+				b.tex = "leaf"
+				for leaf in [[0.0, 1.95, 0.0, 0.7], [0.45, 1.6, 0.2, 0.48], [-0.4, 1.65, -0.25, 0.5], [0.0, 2.45, 0.1, 0.45]]:
+					b.blob(Vector3(leaf[0], leaf[1], leaf[2]), Vector3(leaf[3], leaf[3] * 0.75, leaf[3]), color, 8, 0.28)
 		"shoal":
 			# rings on the water and the backs of fish breaking it
 			for i in 3:
@@ -3283,6 +3313,14 @@ static func decoration(b: Builder, kind: String, at: Vector3, rng: RandomNumberG
 		"bone":
 			b.box(at + Vector3(0, 0.03, 0), Vector3(0.28, 0.035, 0.04), Color("#d8d0b8"))
 			b.box(at + Vector3(0.1, 0.03, 0.06), Vector3(0.04, 0.035, 0.16), Color("#c8c0a8"))
+	b.tex = was
+
+## What is left when a tree has been felled.
+static func stump(b: Builder, at: Vector3) -> void:
+	var was := b.tex
+	b.tex = "plank"
+	b.frustum(at, 0.26, 0.2, 0.28, 8, Color("#6a4a2a"))
+	b.frustum(at + Vector3(0, 0.28, 0), 0.19, 0.19, 0.02, 8, Color("#c8a468"))
 	b.tex = was
 
 ## Crossed logs with flames standing out of them; the flames are a part apart,

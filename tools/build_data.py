@@ -22,6 +22,7 @@ from hub import found_hub
 from landscape import raise_hills
 from grind import grow_rewards, wire_hunts
 from clues import lay_trails
+from skilling import set_skilling
 from diaries import keep_diaries
 from continents import raise_continents
 from darklands import raise_darklands
@@ -1674,6 +1675,7 @@ raise_continents(globals())
 raise_darklands(globals())
 found_knighthoods(globals())
 grow_rewards(globals())
+set_skilling(globals())
 CLUES = {}
 lay_trails(globals())
 DIARY = {}
@@ -1771,10 +1773,6 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
 
 wire_hunts(D)
 
-# what a tinderbox will light: the level it takes and what it teaches
-for log, level, xp in [("oak_log", 1, 40), ("ironwood_log", 30, 130), ("yew_log", 45, 200), ("sunwood_log", 60, 300)]:
-    I[log]["fire"] = [level, xp]
-
 def dump(name, data):
     (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")
 
@@ -1797,6 +1795,8 @@ def how_to_get(k):
     ways += ["a clue scroll from creatures of level 8 and up"] if k.startswith("clue_") else []
     ways += ["for finishing a trail"] if k.startswith("trail_casket") else []
     ways += ["for completing a diary"] if k.startswith("diary_cloak_") else []
+    ways += [f"fished at a fishing spot"] if any(c[0] == k for o in O.values() for m in o.get("methods", []) for c in m["catch"]) else []
+    ways += ["chopped from any tree"] if k == "logs" else []
     ways += ["a rare find"] if k.startswith("uncut_") or k in ("bird_nest", "seed_pouch") else []
     ways += [f"from a {I[s]['name'].lower()}" for s in I if any(e[0] == k for e in I[s].get("open", []))]
     ways += ["hunt points from Garran"] if k.startswith("hunter_") else []

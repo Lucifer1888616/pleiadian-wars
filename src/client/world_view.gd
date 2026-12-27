@@ -67,6 +67,9 @@ const TREES_AT_ONCE := 6
 const ATTACK_TIME := 0.6  # one blow: drawn back, struck, recovered
 const FIGHTING := 6.0  # seconds a health bar stays after the last blow
 var fires := {}  # id -> {node, pos}
+const GROVE := 8  # trees are meshed in squares this many tiles on a side
+var felled := {}  # tile -> true, for the stumps in view
+var _groves := {}  # square -> {node, trees: [tile]}
 var _dying: Array = []  # creatures falling: {node, t}
 const SIGHT := 16  # tiles about the player that a new view waits for
 var _known := {}  # map id -> [map, terrain, what stands in each chunk]
@@ -88,6 +91,8 @@ func load_map(map_id: String) -> void:
 	_roofs.clear()
 	_chunks.clear()
 	_jobs.clear()
+	_groves.clear()
+	felled.clear()
 	if _static:
 		_static.queue_free()
 	_static = Node3D.new()
@@ -279,17 +284,14 @@ func _build_chunk(key: Vector2i, spent: Array) -> void:
 	_jobs.append([root, func():
 		if not b.parts.is_empty():
 			root.add_child(b.node())])
-	var woods := Models.Builder.new()
-	for first in range(0, things.props.size(), TREES_AT_ONCE):
+	# Trees are meshed by small squares, so that felling one redraws only its own.
+	var squares := {}
+	for p in things.props:
+		squares.get_or_add(Vector2i(floori(float(p.x) / GROVE), floori(float(p.y) / GROVE)), []).append(p)
+	for square in squares:
 		_jobs.append([root, func():
-			var rng := RandomNumberGenerator.new()
-			for p in things.props.slice(first, first + TREES_AT_ONCE):
-				rng.seed = hash(p)
-				var style := map.style_at(p)
-				Models.prop(woods, style.prop, terrain.on_ground(p), Color(style.prop_color), rng)])
-	_jobs.append([root, func():
-		if not woods.parts.is_empty():
-			root.add_child(woods.node())])
+			_groves[square] = {"node": null, "root": root, "trees": squares[square]}
+			_grow(square)])
 	# Ground litter, in two halves; it stops being drawn at a distance.
 	for half in (2 if DETAIL[detail].litter > 0.0 else 0):
 		var strip := Rect2i(rect.position + Vector2i(half * (rect.size.x / 2), 0), Vector2i(rect.size.x / 2 + half * (rect.size.x % 2), rect.size.y))
@@ -313,6 +315,28 @@ func _build_chunk(key: Vector2i, spent: Array) -> void:
 	_jobs.append([root, func():
 		for obj in things.objects:
 			_place_object(obj, obj.id in _spent)])
+
+## Draws one square of scenery, with stumps where trees are down.
+func _grow(square: Vector2i) -> void:
+	var grove: Dictionary = _groves[square]
+	if not is_instance_valid(grove.root):
+		_groves.erase(square)
+		return
+	if grove.node != null and is_instance_valid(grove.node):
+		grove.node.queue_free()
+		grove.node = null
+	var woods := Models.Builder.new()
+	var rng := RandomNumberGenerator.new()
+	for p in grove.trees:
+		rng.seed = hash(p)
+		var style := map.style_at(p)
+		if felled.has(p):
+			Models.stump(woods, terrain.on_ground(p))
+		else:
+			Models.prop(woods, style.prop, terrain.on_ground(p), Color(style.prop_color), rng)
+	if not woods.parts.is_empty():
+		grove.node = woods.node()
+		grove.root.add_child(grove.node)
 
 ## One building, added to its chunk's mesh.
 func _raise(s: Dictionary, b: Models.Builder, root: Node3D, key: Vector2i) -> void:
@@ -414,6 +438,18 @@ func apply(s: Dictionary) -> void:
 				gone.node.queue_free()
 			movers.erase(key)
 	_show_hazards(s.hazards)
+	var down := {}
+	for at in s.get("felled", []):
+		down[at] = true
+	if down.hash() != felled.hash():
+		var changed := {}
+		for at in down.keys() + felled.keys():
+			if down.has(at) != felled.has(at):
+				changed[Vector2i(floori(float(at.x) / GROVE), floori(float(at.y) / GROVE))] = true
+		felled = down
+		for square in changed:
+			if _groves.has(square):
+				_grow(square)
 	var alight := {}
 	for f in s.get("fires", []):
 		alight[f.id] = true

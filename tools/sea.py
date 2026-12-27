@@ -33,9 +33,11 @@ def _strip(x, y, w, h):
 
 def _rows(cells):
     """Tiles as a short list of one-row rectangles."""
-    out = []
-    for y in sorted({c[1] for c in cells}):
-        xs = sorted(c[0] for c in cells if c[1] == y)
+    out, rows = [], {}
+    for x, y in cells:
+        rows.setdefault(y, []).append(x)
+    for y in sorted(rows):
+        xs = sorted(rows[y])
         start = prev = xs[0]
         for x in xs[1:] + [None]:
             if x is None or x != prev + 1:

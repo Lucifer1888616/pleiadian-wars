@@ -52,6 +52,8 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Special button on the combat tab | Make your next blow a special attack |
 | Right-click a clue scroll | Read its riddle, or dig where you stand |
 | Quest tab, Achievement diaries | Each land's tasks and reward |
+| A tree, with a hatchet | Chop it down for logs |
+| A fishing spot | Net or bait, lure or bait, cage or harpoon |
 | Tinderbox on logs | Light a fire, and click it to cook |
 | Settings, Look | Classic 2007, or the flatter carved look |
 | Emotes and Music tabs | Gestures, and the tunes you have unlocked |

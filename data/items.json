@@ -4775,8 +4775,8 @@
   "color": "#9a7444",
   "value": 6,
   "fire": [
-   1,
-   40
+   15,
+   60
   ]
  },
  "yew_log": {
@@ -4785,7 +4785,7 @@
   "color": "#7a4a2a",
   "value": 30,
   "fire": [
-   45,
+   60,
    200
   ]
  },
@@ -5387,8 +5387,8 @@
   "color": "#6a5a52",
   "value": 34,
   "fire": [
-   30,
-   130
+   50,
+   160
   ]
  },
  "sunwood_log": {
@@ -5397,7 +5397,7 @@
   "color": "#e0a848",
   "value": 110,
   "fire": [
-   60,
+   75,
    300
   ]
  },
@@ -7587,6 +7587,162 @@
   "accuracy": 5,
   "power": 4,
   "req": {}
+ },
+ "logs": {
+  "name": "Logs",
+  "icon": "log",
+  "color": "#8a6238",
+  "value": 4,
+  "fire": [
+   1,
+   40
+  ]
+ },
+ "willow_log": {
+  "name": "Willow logs",
+  "icon": "log",
+  "color": "#9a9a5a",
+  "value": 18,
+  "fire": [
+   30,
+   90
+  ]
+ },
+ "maple_log": {
+  "name": "Maple logs",
+  "icon": "log",
+  "color": "#c07038",
+  "value": 45,
+  "fire": [
+   45,
+   135
+  ]
+ },
+ "fishing_rod": {
+  "name": "Fishing rod",
+  "icon": "rod",
+  "color": "#8a6a3a",
+  "value": 8,
+  "tool": true
+ },
+ "fly_rod": {
+  "name": "Fly fishing rod",
+  "icon": "rod",
+  "color": "#3a7a5a",
+  "value": 12,
+  "tool": true
+ },
+ "harpoon": {
+  "name": "Harpoon",
+  "icon": "harpoon",
+  "color": "#8a8f96",
+  "value": 30,
+  "tool": true
+ },
+ "lobster_pot": {
+  "name": "Lobster pot",
+  "icon": "pot",
+  "color": "#a8884a",
+  "value": 20,
+  "tool": true
+ },
+ "fishing_bait": {
+  "name": "Fishing bait",
+  "icon": "bait",
+  "color": "#a86a4a",
+  "value": 2,
+  "stack": true
+ },
+ "raw_shrimp": {
+  "name": "Raw shrimp",
+  "icon": "fish",
+  "color": "#e89878",
+  "value": 3
+ },
+ "cooked_shrimp": {
+  "name": "Cooked shrimp",
+  "icon": "fish",
+  "color": "#d8a060",
+  "value": 6,
+  "heal": 3
+ },
+ "raw_sardine": {
+  "name": "Raw sardine",
+  "icon": "fish",
+  "color": "#88a8c0",
+  "value": 6
+ },
+ "cooked_sardine": {
+  "name": "Cooked sardine",
+  "icon": "fish",
+  "color": "#d8a060",
+  "value": 12,
+  "heal": 4
+ },
+ "raw_herring": {
+  "name": "Raw herring",
+  "icon": "fish",
+  "color": "#90b0b0",
+  "value": 10
+ },
+ "cooked_herring": {
+  "name": "Cooked herring",
+  "icon": "fish",
+  "color": "#d8a060",
+  "value": 20,
+  "heal": 5
+ },
+ "raw_salmon": {
+  "name": "Raw salmon",
+  "icon": "fish",
+  "color": "#e8806a",
+  "value": 40
+ },
+ "cooked_salmon": {
+  "name": "Cooked salmon",
+  "icon": "fish",
+  "color": "#d8a060",
+  "value": 80,
+  "heal": 9
+ },
+ "raw_pike": {
+  "name": "Raw pike",
+  "icon": "fish",
+  "color": "#6a8a4a",
+  "value": 34
+ },
+ "cooked_pike": {
+  "name": "Cooked pike",
+  "icon": "fish",
+  "color": "#d8a060",
+  "value": 68,
+  "heal": 8
+ },
+ "raw_lobster": {
+  "name": "Raw lobster",
+  "icon": "fish",
+  "color": "#c83a2a",
+  "value": 90
+ },
+ "cooked_lobster": {
+  "name": "Cooked lobster",
+  "icon": "fish",
+  "color": "#d8a060",
+  "value": 180,
+  "heal": 12
+ },
+ "raw_swordfish": {
+  "name": "Raw swordfish",
+  "icon": "fish",
+  "color": "#8a90b8",
+  "value": 140
+ },
+ "cooked_swordfish": {
+  "name": "Cooked swordfish",
+  "icon": "fish",
+  "color": "#d8a060",
+  "value": 280,
+  "heal": 14
  },
  "bronze_head_gilded": {
   "name": "Gilded bronze helm",

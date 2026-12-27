@@ -190,6 +190,11 @@ func command(id: int, c: Dictionary) -> void:
 			_arm_special(p)
 		"emote":
 			_emote(p, _str(c, "id"))
+		"chop":
+			var at := Vector2i(_int(c, "x"), _int(c, "y"))
+			if maps[p.map_id].tree_at(at) != "" and not _felled(p.map_id, at) and not trades.has(p.id):
+				_interrupt(p)
+				p.action = {"kind": "chop", "pos": at}
 		"use":
 			_use_on(p, _int(c, "a"), _int(c, "b"))
 		"fire":
@@ -363,6 +368,10 @@ func tick() -> void:
 	for gid in ground.keys():
 		if ground[gid].expires <= tick_count:
 			ground.erase(gid)
+	for trees in felled.values():
+		for tile in trees.keys():
+			if trees[tile] <= tick_count:
+				trees.erase(tile)
 	for fid in fires.keys():
 		if fires[fid].expires <= tick_count:
 			fires.erase(fid)
@@ -460,6 +469,40 @@ func _discover(p: PlayerState) -> void:
 		if p.add_item("cartographers_ring", 1) == 0:
 			p.bank.cartographers_ring = 1
 		p.message("You have walked every named place. A ring for the cartographer.")
+
+var felled := {}  # map -> {tile -> the tick its tree stands again}
+const TREE_XP := 25
+
+func _felled(map_id: String, at: Vector2i) -> bool:
+	return felled.get(map_id, {}).has(at)
+
+## Any tree of the scenery yields ordinary logs, then falls, and in time regrows.
+func _chop(p: PlayerState) -> void:
+	var at: Vector2i = p.action.pos
+	if _felled(p.map_id, at):
+		p.action = {}
+		return
+	if not _approach(p, at, 1):
+		return
+	if p.count("hatchet") == 0:
+		p.message("You need a hatchet for that.")
+		p.action = {}
+		return
+	if p.room_for("logs") == 0:
+		p.message("Your inventory is full.")
+		p.action = {}
+		return
+	p.action.wait = int(p.action.get("wait", 0)) + 1
+	if p.action.wait % 3 != 0:
+		return
+	if rng.randf() >= minf(0.95, 0.45 + (p.level("woodcutting") - 1) * 0.012):
+		return
+	p.add_item("logs", 1)
+	p.gain("woodcutting", TREE_XP)
+	p.message("You get some logs.")
+	_find(p, "woodcutting")
+	felled.get_or_add(p.map_id, {})[at] = tick_count + 40 + rng.randi_range(0, 30)
+	p.action = {}
 
 var fires := {}  # id -> {id, map, pos, expires}
 var _next_fire := 1
@@ -670,6 +713,8 @@ func _act(p: PlayerState) -> void:
 			_use_object(p, maps[p.map_id].objects[a.id])
 		"light":
 			_light(p)
+		"chop":
+			_chop(p)
 		"fire":
 			var fire: Dictionary = fires.get(a.id, {})
 			if fire.is_empty() or fire.map != p.map_id:
@@ -1565,7 +1610,54 @@ func _use_gate(p: PlayerState, def: Dictionary) -> void:
 	p.gain("navigation", 60)
 	p.message("You arrive at %s." % place_name(p.map_id, p.pos))
 
+const SPOT_TURN := 100  # ticks a shoal stays before the spots change about
+
+## Of three fishing spots, one at a time has nothing in it.
+func spot_quiet(obj_id: int) -> bool:
+	return (tick_count / SPOT_TURN + obj_id) % 3 == 0
+
+## One cast with the method chosen at a fishing spot.
+func _fish(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
+	var way: Dictionary = def.methods[0]
+	for m in def.methods:
+		if m.verb == p.action.get("verb", ""):
+			way = m
+	if spot_quiet(obj.id):
+		p.message("The fish have moved on.")
+		p.action = {}
+		return
+	var level := p.level("fishing")
+	var why := ""
+	if level < int(way.level):
+		why = "You need fishing level %d for that." % int(way.level)
+	elif p.count(way.tool) == 0:
+		why = "You need a %s for that." % DB.item(way.tool).name.to_lower()
+	elif way.bait != "" and p.count(way.bait) == 0:
+		why = "You have no %s." % DB.item(way.bait).name.to_lower()
+	elif p.free_slots() == 0:
+		why = "Your inventory is full."
+	if why != "":
+		p.message(why)
+		p.action = {}
+		return
+	p.action.wait += 1
+	if p.action.wait % 4 != 0:
+		return
+	if rng.randf() >= minf(0.95, float(way.chance) + (level - int(way.level)) * 0.008):
+		return
+	var rows: Array = way.catch.filter(func(c): return level >= int(c[1])).map(func(c): return [c[0], c[3], c[2]])
+	var row := _weighted(rows)
+	if way.bait != "":
+		p.remove_item(way.bait, 1)
+	p.add_item(row[0], 1)
+	p.gain("fishing", int(row[2]))
+	p.message("You catch: %s." % DB.item(row[0]).name.trim_prefix("Raw "))
+	_find(p, "fishing")
+
 func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
+	if def.has("methods"):
+		_fish(p, obj, def)
+		return
 	var key := "%s:%d" % [p.map_id, obj.id]
 	if depleted.has(key):
 		p.action = {}
@@ -1595,16 +1687,10 @@ func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
 	var got := p.add_item(def.gives, rng.randi_range(int(span[0]), int(span[1])))
 	p.gain(def.skill, int(def.xp))
 	p.message("You get: %s%s." % [DB.item(def.gives).name, " x%d" % got if got > 1 else ""])
-	if FINDS.has(def.skill) and rng.randi_range(1, FIND_ODDS) == 1:
-		var find: String = FINDS[def.skill]
-		if find == "gem":
-			find = _gem()
-		if p.add_item(find, 1) == 0:
-			_drop(p.map_id, p.pos, find, 1, p.name, LOOT_LIFE, false)
-		p.message("A rare find: %s!" % DB.item(find).name.to_lower())
+	_find(p, def.skill)
 	if def.has("bonus"):
 		p.add_item(def.bonus, 1)
-	if int(def.respawn) > 0:
+	if int(def.respawn) > 0 and rng.randf() < float(def.get("falls", 1.0)):
 		depleted[key] = tick_count + int(def.respawn)
 		p.action = {}
 
@@ -1614,6 +1700,17 @@ const FINDS := {"mining": "gem", "woodcutting": "bird_nest", "hunting": "bird_ne
 const RARE_ODDS := 50  # and one fall in this many, from level RARE_FROM up
 const RARE_FROM := 15
 const GEMS := [["uncut_sapphire", 55], ["uncut_emerald", 28], ["uncut_ruby", 13], ["uncut_diamond", 4]]
+
+## Now and then work turns something up.
+func _find(p: PlayerState, skill: String) -> void:
+	if not FINDS.has(skill) or rng.randi_range(1, FIND_ODDS) != 1:
+		return
+	var find: String = FINDS[skill]
+	if find == "gem":
+		find = _gem()
+	if p.add_item(find, 1) == 0:
+		_drop(p.map_id, p.pos, find, 1, p.name, LOOT_LIFE, false)
+	p.message("A rare find: %s!" % DB.item(find).name.to_lower())
 
 func _gem() -> String:
 	return _weighted(GEMS)[0]
@@ -2296,6 +2393,8 @@ func _complete_trade(t: Dictionary) -> void:
 func _doing(p: PlayerState) -> String:
 	if p.action.get("kind") == "light":
 		return "cooking"
+	if p.action.get("kind") == "chop" and p.steps.is_empty() and _adjacent(p.pos, p.action.pos):
+		return "woodcutting"
 	if p.action.get("kind") == "recall":
 		return "devotion"
 	if p.action.get("kind") == "craft":
@@ -2364,9 +2463,16 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 			var obj: Dictionary = maps[p.map_id].objects[int(key.get_slice(":", 1))]
 			if _distance(obj.pos, p.pos) <= VIEW:
 				s.depleted.append(obj.id)
+	for obj in maps[p.map_id].objects:
+		if DB.table("objects")[obj.type].get("roams", false) and _distance(obj.pos, p.pos) <= VIEW and spot_quiet(obj.id):
+			s.depleted.append(obj.id)
 	for g in ground.values():
 		if _sees(p, g) and _distance(g.pos, p.pos) <= VIEW:
 			s.ground.append({"id": g.id, "pos": g.pos, "item": g.item, "qty": g.qty})
+	s.felled = []
+	for at in felled.get(p.map_id, {}):
+		if _distance(at, p.pos) <= VIEW:
+			s.felled.append(at)
 	s.fires = []
 	for f in fires.values():
 		if f.map == p.map_id and _distance(f.pos, p.pos) <= VIEW:

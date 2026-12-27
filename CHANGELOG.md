@@ -2,6 +2,8 @@
 
 ## 0.36.6: Help for newcomers
 
+- Any tree of the scenery can be chopped; willow and maple trees; fishing spots
+  with two methods each, tackle and bait sold by Tilda and Osk. Protocol 51.
 - A classic look, chosen by default, beside the earlier carved one. Firemaking,
   with the first use of one item on another. Save version 13, protocol 50.
 - The right-click menu as it was in the period, eight emotes, a music player with

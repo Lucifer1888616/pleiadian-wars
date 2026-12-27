@@ -161,6 +161,11 @@ trail caskets, the gilded armour and the Wayfarer's and Stargazer's finery.
 New for the game: the six diaries, their tasks and their cloaks
 (`tools/diaries.py`).
 
+### Trees and fishing
+
+New for the game: willows and maples, the fishing spots and the further kinds of
+fish (`tools/skilling.py`).
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

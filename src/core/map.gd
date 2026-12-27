@@ -68,7 +68,7 @@ func _init(map_id: String) -> void:
 		blocked[pos] = true
 		if DB.table("objects")[entry[0]].get("afloat", false):
 			reefs[pos] = true
-		if not DB.table("objects")[entry[0]].model in ["pool", "shoal", "wreck"]:
+		if not DB.table("objects")[entry[0]].model in ["pool", "shoal", "wreck", "spot"]:
 			water.erase(pos)
 		keep.append(pos)
 	for entry in def.npcs:
@@ -179,6 +179,19 @@ func _areas_near(p: Vector2i) -> Array:
 	return _bucketed[square]
 
 var _warp: FastNoiseLite
+
+const TREES := {"oak": "Tree", "pine": "Pine", "snow_pine": "Snowy pine", "palm": "Palm", "dead_tree": "Dead tree"}
+var _standing := {}  # tile -> true, for the scenery that was scattered
+
+## What sort of tree of the scenery stands at a spot, or "" if none does.
+func tree_at(p: Vector2i) -> String:
+	if _standing.is_empty():
+		for at in props:
+			_standing[at] = true
+	if not _standing.has(p):
+		return ""
+	var kind: String = style_at(p).prop
+	return kind if TREES.has(kind) else ""
 
 ## The look of the ground itself, which wanders across the borders of regions
 ## as soil does, rather than changing along a ruled line.

@@ -74,7 +74,7 @@ def grow_rewards(g):
             ring = sorted((want[0] + dx, want[1] + dy) for dx in range(-r, r + 1) for dy in range(-r, r + 1) if max(abs(dx), abs(dy)) == r)
             for x, y in ring:
                 tiles = _strip(x - (w - 1) // 2, y - (h - 1) // 2, w, h)
-                if tiles & (solid | near_things) or (not on_road and tiles & paved) or (accept and not accept(x, y)):
+                if not (tiles.isdisjoint(solid) and tiles.isdisjoint(near_things)) or (not on_road and tiles & paved) or (accept and not accept(x, y)):
                     continue
                 if kind in N:
                     world["npcs"].append([kind, x, y])
@@ -95,7 +95,7 @@ def grow_rewards(g):
         a = world["areas"][region]
         sx, sy = a["spawn"]
         def room(x, y):
-            return all((x + i, y + j) not in solid | near_things for i in (-1, 0, 1) for j in (-1, 0, 1, 2))
+            return all((x + i, y + j) not in solid and (x + i, y + j) not in near_things for i in (-1, 0, 1) for j in (-1, 0, 1, 2))
         for r in range(4, 30):
             spots = [(sx + dx, sy + dy) for dx in range(-r, r + 1) for dy in range(-r, r + 1) if max(abs(dx), abs(dy)) == r]
             at = next((s for s in sorted(spots) if room(*s) and s not in paved), None)

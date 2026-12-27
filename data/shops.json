@@ -38,7 +38,13 @@
     "rep": 900
    },
    "oak_shortbow",
-   "reed_scepter"
+   "reed_scepter",
+   "fishing_rod",
+   "fly_rod",
+   "harpoon",
+   "lobster_pot",
+   "fishing_bait",
+   "feather"
   ]
  },
  "captain_aldric": {
@@ -834,7 +840,13 @@
    "cooked_trout",
    "cooked_sturgeon",
    "healing_draught",
-   "fishing_net"
+   "fishing_net",
+   "fishing_rod",
+   "fly_rod",
+   "harpoon",
+   "lobster_pot",
+   "fishing_bait",
+   "feather"
   ]
  },
  "stall_bows": {

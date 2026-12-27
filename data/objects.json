@@ -161,11 +161,12 @@
   "level": 1,
   "xp": 25,
   "gives": "oak_log",
-  "action": "Chop",
+  "action": "Chop down",
   "respawn": 12,
   "chance": 0.6,
   "tool": "hatchet",
-  "kind": "resource"
+  "kind": "resource",
+  "falls": 0.3
  },
  "yew_tree": {
   "name": "Old yew",
@@ -175,11 +176,12 @@
   "level": 20,
   "xp": 90,
   "gives": "yew_log",
-  "action": "Chop",
+  "action": "Chop down",
   "respawn": 25,
   "chance": 0.35,
   "tool": "hatchet",
-  "kind": "resource"
+  "kind": "resource",
+  "falls": 0.2
  },
  "trout_water": {
   "name": "River pool",
@@ -1717,11 +1719,12 @@
   "level": 40,
   "xp": 150,
   "gives": "ironwood_log",
-  "action": "Chop",
+  "action": "Chop down",
   "respawn": 30,
   "chance": 0.3,
   "tool": "hatchet",
-  "kind": "resource"
+  "kind": "resource",
+  "falls": 0.15
  },
  "sunwood_tree": {
   "name": "Sunwood",
@@ -1731,11 +1734,12 @@
   "level": 70,
   "xp": 280,
   "gives": "sunwood_log",
-  "action": "Chop",
+  "action": "Chop down",
   "respawn": 40,
   "chance": 0.25,
   "tool": "hatchet",
-  "kind": "resource"
+  "kind": "resource",
+  "falls": 0.12
  },
  "moonwort_patch": {
   "name": "Moonwort",
@@ -3018,5 +3022,194 @@
   "require": {
    "seen": "axiom"
   }
+ },
+ "willow_tree": {
+  "name": "Willow",
+  "model": "willow",
+  "color": "#7a9a4a",
+  "skill": "woodcutting",
+  "level": 30,
+  "xp": 68,
+  "gives": "willow_log",
+  "action": "Chop down",
+  "respawn": 20,
+  "chance": 0.4,
+  "tool": "hatchet",
+  "kind": "resource",
+  "falls": 0.12
+ },
+ "maple_tree": {
+  "name": "Maple",
+  "model": "maple",
+  "color": "#c8602a",
+  "skill": "woodcutting",
+  "level": 45,
+  "xp": 100,
+  "gives": "maple_log",
+  "action": "Chop down",
+  "respawn": 30,
+  "chance": 0.32,
+  "tool": "hatchet",
+  "kind": "resource",
+  "falls": 0.14
+ },
+ "spot_shallows": {
+  "name": "Fishing spot",
+  "model": "spot",
+  "color": "#c8f0ff",
+  "action": "Net",
+  "kind": "resource",
+  "skill": "fishing",
+  "level": 1,
+  "xp": 10,
+  "gives": "raw_shrimp",
+  "respawn": 0,
+  "chance": 0.55,
+  "tool": "fishing_net",
+  "methods": [
+   {
+    "verb": "Net",
+    "tool": "fishing_net",
+    "bait": "",
+    "level": 1,
+    "chance": 0.55,
+    "catch": [
+     [
+      "raw_shrimp",
+      1,
+      10,
+      1
+     ]
+    ]
+   },
+   {
+    "verb": "Bait",
+    "tool": "fishing_rod",
+    "bait": "fishing_bait",
+    "level": 5,
+    "chance": 0.45,
+    "catch": [
+     [
+      "raw_sardine",
+      5,
+      20,
+      6
+     ],
+     [
+      "raw_herring",
+      10,
+      30,
+      4
+     ]
+    ]
+   }
+  ],
+  "roams": true
+ },
+ "spot_river": {
+  "name": "Fishing spot",
+  "model": "spot",
+  "color": "#a8e8d0",
+  "action": "Lure",
+  "kind": "resource",
+  "skill": "fishing",
+  "level": 20,
+  "xp": 50,
+  "gives": "raw_trout",
+  "respawn": 0,
+  "chance": 0.42,
+  "tool": "fly_rod",
+  "methods": [
+   {
+    "verb": "Lure",
+    "tool": "fly_rod",
+    "bait": "feather",
+    "level": 20,
+    "chance": 0.42,
+    "catch": [
+     [
+      "raw_trout",
+      20,
+      50,
+      6
+     ],
+     [
+      "raw_salmon",
+      30,
+      70,
+      4
+     ]
+    ]
+   },
+   {
+    "verb": "Bait",
+    "tool": "fishing_rod",
+    "bait": "fishing_bait",
+    "level": 25,
+    "chance": 0.38,
+    "catch": [
+     [
+      "raw_pike",
+      25,
+      60,
+      1
+     ]
+    ]
+   }
+  ],
+  "roams": true
+ },
+ "spot_sea": {
+  "name": "Fishing spot",
+  "model": "spot",
+  "color": "#e8f8ff",
+  "action": "Cage",
+  "kind": "resource",
+  "skill": "fishing",
+  "level": 35,
+  "xp": 90,
+  "gives": "raw_lobster",
+  "respawn": 0,
+  "chance": 0.34,
+  "tool": "lobster_pot",
+  "methods": [
+   {
+    "verb": "Cage",
+    "tool": "lobster_pot",
+    "bait": "",
+    "level": 40,
+    "chance": 0.34,
+    "catch": [
+     [
+      "raw_lobster",
+      40,
+      90,
+      1
+     ]
+    ]
+   },
+   {
+    "verb": "Harpoon",
+    "tool": "harpoon",
+    "bait": "",
+    "level": 35,
+    "chance": 0.32,
+    "catch": [
+     [
+      "raw_tuna",
+      35,
+      80,
+      6
+     ],
+     [
+      "raw_swordfish",
+      50,
+      100,
+      4
+     ]
+    ]
+   }
+  ],
+  "roams": true
  }
 }
