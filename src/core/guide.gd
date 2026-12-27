@@ -30,6 +30,10 @@ static func unlocks(skill: String) -> Array:
 			if o.get("skill", "") == skill and not listed.has(entry[0]):
 				listed[entry[0]] = true
 				out.append([int(o.level), "%s the %s (%s)" % [o.action, o.name.to_lower(), map.name]])
+	for o in DB.table("objects").values():
+		var need: Array = o.get("require", {}).get("skill", [])
+		if need.size() == 2 and need[0] == skill:
+			out.append([int(need[1]), "Enter: %s" % o.name])
 	for list in DB.table("recipes").values():
 		for r in list:
 			if r.skill == skill:

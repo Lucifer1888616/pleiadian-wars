@@ -186,6 +186,8 @@ func command(id: int, c: Dictionary) -> void:
 			p.run = c.get("on") is bool and c.on
 		"dash":
 			p.dash = true
+		"special":
+			_arm_special(p)
 		"stance":
 			if _str(c, "style") in PlayerState.STANCES:
 				p.stance = c.style
@@ -422,6 +424,8 @@ func _tick_player(p: PlayerState) -> void:
 	p.cooldown = maxi(p.cooldown - 1, 0)
 	p.eat_cooldown = maxi(p.eat_cooldown - 1, 0)
 	p.recall = maxi(p.recall - 1, 0)
+	if tick_count % SPECIAL_EVERY == 0:
+		p.special = mini(p.special + 10, 100)
 	p.chat_cooldown = maxi(p.chat_cooldown - 1, 0)
 	p.pvp_timer = maxi(p.pvp_timer - 1, 0)
 	if tick_count % (5 if p.active == "light_of_regeneration" else 20) == 0 and p.hp < p.level("vitality"):
@@ -598,7 +602,7 @@ func _swing(p: PlayerState) -> bool:
 	return true
 
 ## Melee accuracy comes from Attack and its force from Strength.
-func _damage(p: PlayerState, def_level: int, defence: int, def_style: String, weak: String = "") -> int:
+func _damage(p: PlayerState, def_level: int, defence: int, def_style: String, weak: String = "", force_of: float = 1.0) -> int:
 	var weapon := _weapon(p)
 	var skill: String = SKILL_OF[weapon.style]
 	var force := p.level("strength") if weapon.style == MELEE else p.level(skill)
@@ -611,7 +615,32 @@ func _damage(p: PlayerState, def_level: int, defence: int, def_style: String, we
 		mult *= 1.15
 	var max_hit := 1 + int((force + 7) * (p.equipment_bonus("power") + 8) / 64.0)
 	var accuracy := p.equipment_bonus("accuracy") + (8 if p.stance == "accurate" else 0)
-	return _roll_hit(p.level(skill), accuracy, def_level, defence, max_hit, mult)
+	return _roll_hit(p.level(skill), accuracy, def_level, defence, max_hit, mult * force_of)
+
+const SPECIAL_EVERY := 25  # ticks for a tenth of the special energy to return
+
+## What the weapon in hand can do when its wielder puts everything into it.
+static func special_of(weapon: Dictionary) -> Dictionary:
+	if weapon.get("style", "melee") == "archery":
+		return {"name": "Twin shot", "cost": 50, "blows": 2, "text": "Two arrows at once."}
+	if weapon.get("style", "melee") == "sorcery":
+		return {"name": "Focused bolt", "cost": 50, "force": 1.4, "text": "A bolt two fifths stronger and surer."}
+	match weapon.get("damage", "crush"):
+		"stab":
+			return {"name": "Twin strike", "cost": 40, "blows": 2, "force": 0.9, "text": "Two quick blows, each a little weaker."}
+		"slash":
+			return {"name": "Cleave", "cost": 50, "force": 1.35, "text": "One blow a third stronger and surer."}
+	return {"name": "Sunder", "cost": 35, "sunder": 25, "text": "Breaks the enemy's guard for fifteen seconds."}
+
+func _arm_special(p: PlayerState) -> void:
+	if p.special_armed:
+		p.special_armed = false
+		return
+	var move := special_of(_weapon(p))
+	if p.special < int(move.cost):
+		p.message("%s needs %d%% special energy; you have %d%%." % [move.name, move.cost, p.special])
+	else:
+		p.special_armed = true
 
 ## The stance decides which skills the experience goes to.
 func _combat_xp(p: PlayerState, dmg: int) -> void:
@@ -667,14 +696,34 @@ func _attack_npc(p: PlayerState, n: Dictionary) -> void:
 	if not _approach(p, n.pos, int(weapon.get("range", 1))) or p.cooldown > 0 or not _swing(p):
 		return
 	var def: Dictionary = DB.table("npcs")[n.type]
-	var dealt := _damage(p, int(def.defence), int(def.get("armour", 0)), def.style, def.get("weak", ""))
-	if n.get("ward", "") == weapon.style:
-		dealt = int(dealt * 0.2)
-	var dmg := mini(dealt, n.hp)
-	n.hp -= dmg
-	_wound(p, n, dmg)
-	_hit_event(p.map_id, n.pos, dmg, p.pos, weapon.style)
-	_combat_xp(p, dmg)
+	var move := {}
+	if p.special_armed:
+		p.special_armed = false
+		move = special_of(weapon)
+		if p.special < int(move.cost):
+			move = {}
+		else:
+			p.special -= int(move.cost)
+			p.message("%s!" % move.name)
+	var guard := int(def.defence)
+	if tick_count < int(n.get("sundered_until", 0)):
+		guard = guard * 6 / 10
+	var dmg := 0
+	for blow in int(move.get("blows", 1)):
+		var dealt := _damage(p, guard, int(def.get("armour", 0)), def.style, def.get("weak", ""), float(move.get("force", 1.0)))
+		if n.get("ward", "") == weapon.style:
+			dealt = int(dealt * 0.2)
+		var hurt := mini(dealt, n.hp)
+		n.hp -= hurt
+		dmg += hurt
+		_wound(p, n, hurt)
+		_hit_event(p.map_id, n.pos, hurt, p.pos, weapon.style)
+		_combat_xp(p, hurt)
+		if n.hp <= 0:
+			break
+	if move.has("sunder") and dmg > 0 and n.hp > 0:
+		n.sundered_until = tick_count + int(move.sunder)
+		p.message("Its guard is broken.")
 	if n.target == 0:
 		n.target = p.id
 		n.cooldown = 2
@@ -2114,7 +2163,7 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 		"run": p.run, "energy": p.energy, "active": p.active, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
 		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
-		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "aboard": p.aboard, "faith": p.faith, "recall": p.recall, "hunt": p.hunt.duplicate(), "hunt_points": p.hunt_points, "spell": p.spell, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
+		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "aboard": p.aboard, "faith": p.faith, "recall": p.recall, "special": p.special, "special_armed": p.special_armed, "hunt": p.hunt.duplicate(), "hunt_points": p.hunt_points, "spell": p.spell, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
 	s.events = p.events.duplicate()
 	return s
 

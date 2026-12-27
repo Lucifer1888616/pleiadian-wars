@@ -49,6 +49,7 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Right-click a player | Trade, or follow them |
 | Ctrl and click | Run there, this once |
 | Talk to Garran in Aurelheim | Take a hunt, or spend hunt points |
+| Special button on the combat tab | Make your next blow a special attack |
 | Click the Book of the Way Home | Return to the capital, Aurelheim (recharges in ten minutes) |
 | `/friend Name` | Add to your friends list, shown under Settings |
 

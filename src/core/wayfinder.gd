@@ -120,6 +120,32 @@ static func _barred(you: Dictionary, map: String, target: Dictionary) -> String:
 		bar = quest
 	return bar
 
+## Where to go for the Huntmaster's quarry, or {} with no hunt in hand.
+static func hunt(you: Dictionary, map: String, from: Vector2i) -> Dictionary:
+	var task: Dictionary = you.get("hunt", {})
+	if task.is_empty():
+		return {}
+	var chosen_from := _home() if map == "world" and you.get("aboard", false) else from
+	var text := "%s (%d left)" % [_name(task.foe), task.left]
+	# Only places that can be got into: the nearest on this map, else elsewhere.
+	var best := {}
+	var score := INF
+	var maps := DB.table("maps")
+	for id in maps:
+		if id != map and _barred(you, map, {"map": id}) != "":
+			continue
+		for entry in maps[id].npcs:
+			if entry[0] != task.foe:
+				continue
+			var at := Vector2i(int(entry[1]), int(entry[2]))
+			var cost := float(chosen_from.distance_squared_to(at)) if id == map else 1e12
+			if id == map and id == "world" and island_at(at) != island_at(chosen_from):
+				cost = 1e9 + _home().distance_squared_to(at)
+			if cost < score:
+				score = cost
+				best = {"text": text, "map": id, "pos": at}
+	return by_sea(you, best, map, from)
+
 ## Where the hearthstone stands.
 static func _home() -> Vector2i:
 	for entry in DB.table("maps").world.objects:

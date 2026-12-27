@@ -45,6 +45,8 @@ var _dialogue: PanelContainer
 var _menu: PopupMenu
 var _menu_actions: Array = []
 var _tab_stamp := ""
+const HUNT := "hunt"  # tracked in place of a quest
+var _was_hunting := false
 var _book_slot: ItemSlot
 var _still := 0  # ticks a flagged walk has not moved
 const LOG_LINES := 200
@@ -493,7 +495,15 @@ func _journal(you: Dictionary) -> void:
 	var quests := DB.table("quests")
 	var hunt: Dictionary = you.get("hunt", {})
 	if not hunt.is_empty():
-		_tab_box.add_child(_label("Hunt: %d/%d %s" % [int(hunt.total) - int(hunt.left), hunt.total, DB.table("npcs")[hunt.foe].name], Color("#8dffc0"), 200))
+		var lead := _button("%sHunt: %d/%d %s" % ["> " if tracked == HUNT else "", int(hunt.total) - int(hunt.left), hunt.total, DB.table("npcs")[hunt.foe].name], func():
+			tracked = "" if tracked == HUNT else HUNT
+			_tab_stamp = ""
+			_refresh_tab())
+		lead.clip_text = true
+		lead.custom_minimum_size.x = 200
+		lead.add_theme_color_override("font_color", Color("#8dffc0"))
+		lead.tooltip_text = "Click to be led to your quarry."
+		_tab_box.add_child(lead)
 	if int(you.get("hunt_points", 0)) > 0:
 		_tab_box.add_child(_label("Hunt points: %d" % you.hunt_points, Color("#d8ccae"), 200))
 	_tab_box.add_child(_label("Click a quest to be led to it.", Color("#a89c80"), 200))
@@ -751,8 +761,15 @@ func _point_the_way(s: Dictionary, here: Vector2i) -> void:
 	var you: Dictionary = s.you
 	var quests := DB.table("quests")
 	var state: Dictionary = you.quests.get(tracked, {})
-	if tracked != "" and (not quests.has(tracked) or quests[tracked].campaign != you.campaign or state.get("done", false)):
+	if tracked != "" and tracked != HUNT and (not quests.has(tracked) or quests[tracked].campaign != you.campaign or state.get("done", false)):
 		tracked = ""
+	# A newly taken hunt is led to until something else is chosen.
+	var hunting: bool = not you.get("hunt", {}).is_empty()
+	if hunting and not _was_hunting:
+		tracked = HUNT
+	elif not hunting and tracked == HUNT:
+		tracked = ""
+	_was_hunting = hunting
 	var id := tracked
 	if id == "":
 		var open: Array = Wayfinder.active(you) + Wayfinder.available(you)
@@ -762,10 +779,10 @@ func _point_the_way(s: Dictionary, here: Vector2i) -> void:
 	minimap.goal = Minimap.NOWHERE
 	if id == "" or not audio.markers_on:
 		return
-	var step := Wayfinder.step(you, id, s.map, here)
+	var step := Wayfinder.hunt(you, s.map, here) if id == HUNT else Wayfinder.step(you, id, s.map, here)
 	if step.is_empty():
 		return
-	var line: String = "%s: %s" % [quests[id].name, step.text]
+	var line: String = "%s: %s" % ["Hunt" if id == HUNT else quests[id].name, step.text]
 	var way := Wayfinder.towards(s.map, here, step)
 	if not way.is_empty():
 		var label: String = step.text if way.door == "" else way.door
@@ -885,7 +902,7 @@ func _refresh_tab() -> void:
 		_tab_buttons[key].queue_redraw()
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
-		"quests": [you.quests, you.get("hunt", {}), you.inv, you.faction, you.lore, you.marks, tracked, _show_done, _show_all, you.level, snapshot.map, minimap.centre / 24], "combat": [you.stance, you.retaliate, you.equip.get("weapon", ""), you.level], "magic": [you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
+		"quests": [you.quests, you.get("hunt", {}), you.inv, you.faction, you.lore, you.marks, tracked, _show_done, _show_all, you.level, snapshot.map, minimap.centre / 24], "combat": [you.stance, you.retaliate, you.equip.get("weapon", ""), you.level, you.special, you.special_armed], "magic": [you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
 		"sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, hints.enabled, online, you.friends]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
@@ -1032,6 +1049,21 @@ func _refresh_tab() -> void:
 				if choice[2]:
 					b.add_theme_stylebox_override("normal", style(Color("#7a2a1a"), GOLD, 2))
 				grid.add_child(b)
+			var move := Sim.special_of(arm)
+			var special := _button("%s  %d%%" % [move.name, you.special], func(): command.emit({"t": "special"}))
+			special.custom_minimum_size.y = 34
+			special.tooltip_text = "%s Costs %d%% of the bar, which refills by itself. Applies to your next blow against a creature." % [move.text, move.cost]
+			special.disabled = you.special < int(move.cost)
+			if you.special_armed:
+				special.add_theme_stylebox_override("normal", style(Color("#1f6a3a"), GOLD, 2))
+			_tab_box.add_child(special)
+			var bar := ProgressBar.new()
+			bar.show_percentage = false
+			bar.custom_minimum_size = Vector2(212, 8)
+			bar.value = you.special
+			bar.add_theme_stylebox_override("background", style(Color("#3a1010"), Color("#0e0c08"), 1))
+			bar.add_theme_stylebox_override("fill", style(Color("#38a838"), Color("#0e0c08"), 1))
+			_tab_box.add_child(bar)
 			var auto := _button("Auto retaliate (%s)" % ("On" if you.retaliate else "Off"),
 				func(): command.emit({"t": "retaliate", "on": not snapshot.you.retaliate}))
 			auto.custom_minimum_size.y = 40

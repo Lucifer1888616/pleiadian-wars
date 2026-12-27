@@ -45,6 +45,17 @@ func _init() -> void:
 		else:
 			stuck.append(next)
 			print("STUCK %s: %s" % [next, why])
+	# Every quarry the Huntmaster can set must be reachable by his marker.
+	if OS.get_cmdline_user_args().is_empty():
+		var reached := 0
+		for row in DB.table("npcs").huntmaster.prey:
+			var why := _hunt(row[0])
+			if why == "":
+				reached += 1
+			else:
+				stuck.append(row[0])
+				print("STUCK hunt %s: %s" % [row[0], why])
+		print("%d hunts run down" % reached)
 	for q in wanted:
 		if not done.has(q):
 			print("not tried (waits on a stuck quest): ", q)
@@ -72,7 +83,7 @@ func _fresh(quest: String) -> void:
 	p.run = true
 	p.map_id = "world"
 	p.pos = sim.hearth()
-	var def: Dictionary = DB.table("quests")[quest]
+	var def: Dictionary = DB.table("quests").get(quest, {"requires": ""})
 	p.faith = def.get("faith", "")
 	# Every chapter before this one is behind the character, and so is the
 	# standing a faction asks before it will tell its story.
@@ -90,7 +101,24 @@ func _fresh(quest: String) -> void:
 
 func _you() -> Dictionary:
 	return {"quests": p.quests, "marks": p.marks, "lore": p.lore, "inv": p.inv, "bank": p.bank, "faction": p.faction,
-		"campaign": "main", "aboard": p.aboard, "faith": p.faith, "level": p.combat_level()}
+		"campaign": "main", "aboard": p.aboard, "faith": p.faith, "level": p.combat_level(), "hunt": p.hunt}
+
+## Follows the marker to one creature of a kind and brings it down.
+func _hunt(foe: String) -> String:
+	_fresh("")
+	p.hunt = {"foe": foe, "left": 1, "total": 1}
+	for t in LIMIT:
+		if p.hunts_done > 0:
+			return ""
+		var target := Wayfinder.hunt(_you(), p.map_id, p.pos)
+		_act("", {}, target)
+		sim.tick()
+		var died: bool = p.events.any(func(e): return e.t == "msg" and e.text.begins_with("You wake"))
+		sim.clear_events()
+		if died:
+			return "died near %s" % p.pos
+		p.energy = 100
+	return "too long. At %s %s, wants %s" % [p.map_id, p.pos, Wayfinder.hunt(_you(), p.map_id, p.pos)]
 
 ## "" when the quest is finished, else what went wrong.
 func _play(quest: String) -> String:

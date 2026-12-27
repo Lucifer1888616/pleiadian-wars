@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -2472,3 +2472,49 @@ func _rewards() -> void:
 	check(back.hunt == p.hunt and back.hunt_points == 75 and back.hunts_done == 1, "a hunt survives a save")
 	talk(sim, p, "huntmaster", ["Spend my hunt points.", "A sunken casket"])
 	check(p.count("sunken_casket") == 1, "bought at the huntmaster's")
+
+func _specials() -> void:
+	var sim := Sim.new(179)
+	var p := sim.add_player(1, "Duelist")
+	set_level(p, Skills.names(), 60)
+	p.hp = 60
+	var names := {}
+	for id in ["mithralite_dagger", "mithralite_longsword", "mithralite_warhammer", "yew_longbow", "pilgrim_scepter"]:
+		var move := Sim.special_of(DB.item(id))
+		names[move.name] = true
+		check(move.cost > 0 and move.cost <= 50, "%s can be afforded twice over" % move.name)
+	check(names.size() == 5, "each kind of weapon has its own (%s)" % [names.keys()])
+	p.equip.weapon = "mithralite_dagger"
+	var foe: Dictionary = {}
+	for n in sim.npcs.values():
+		if n.type == "rock_golem" and foe.is_empty():
+			foe = n
+	p.map_id = foe.map
+	p.pos = beside(sim.maps[foe.map], foe.pos)
+	sim.command(1, {"t": "special"})
+	check(p.special_armed and p.special == 100, "made ready, not yet spent")
+	sim.command(1, {"t": "interact", "kind": "npc", "id": foe.id, "action": "attack"})
+	var hits := 0
+	for i in 20:
+		sim.tick()
+		hits = p.events.filter(func(e): return e.t == "hit" and Vector2i(e.fx, e.fy) == p.pos).size()
+		sim.clear_events()
+		if hits:
+			break
+	check(hits == 2 and p.special == 60 and not p.special_armed, "two blows for two fifths (%d, %d)" % [hits, p.special])
+	p.action = {}
+	p.special = 20
+	sim.command(1, {"t": "special"})
+	check(not p.special_armed, "not without the energy")
+	for i in Sim.SPECIAL_EVERY * 9:
+		p.hp = 60
+		sim.tick()
+	check(p.special == 100, "it comes back, and stops at full (%d)" % p.special)
+	p.special = 30
+	check(Sim.new(179).add_player(1, "Again", p.to_save()).special == 30, "logging out does not refill it")
+	# The marker leads to the quarry, and by boat when it is over the water.
+	var you := {"hunt": {"foe": "ash_hound", "left": 4, "total": 9}, "marks": {"boat": "yes"}, "aboard": false, "quests": {}}
+	var to := Wayfinder.hunt(you, "world", sim.hearth())
+	check(to.text.contains("4 left") and to.text.ends_with("(by boat)"), "led to the mooring (%s)" % to.text)
+	check(Wayfinder.hunt({"hunt": {}}, "world", sim.hearth()).is_empty(), "and nowhere with no hunt")
+	check(Guide.unlocks("mining").any(func(e): return e[0] == 60 and e[1].contains("Delvers")), "the guide names the guild")

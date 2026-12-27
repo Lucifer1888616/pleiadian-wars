@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.36.5: Special attacks, and hunts that lead
+
+- A special attack for each kind of weapon, against creatures, from energy that
+  returns a tenth every fifteen seconds and is kept when you log out.
+- A hunt in hand has its own gold marker. Save version 11, protocol 46.
+
 ## 0.36.4: A land with a shape, and work worth doing
 
 - Aurelheim's square is paved, with a fountain, four stalls, a row of bank
