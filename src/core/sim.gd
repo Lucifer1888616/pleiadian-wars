@@ -356,20 +356,46 @@ func tick() -> void:
 			ground.erase(gid)
 	for p in players.values():
 		_tick_player(p)
-	var watchers := {}  # map -> positions of the players on it
-	for p in players.values():
-		if not watchers.has(p.map_id):
-			watchers[p.map_id] = []
-		watchers[p.map_id].append(p.pos)
+	_sort_players()
 	_dismiss_minions()
 	for n in npcs.values():
 		# Respawns and pursuits carry on; idle creatures far from anyone wait.
-		if n.target == 0 and n.alive and not watchers.get(n.map, []).any(func(at): return _distance(at, n.pos) <= AWAKE):
+		if n.target == 0 and n.alive and not _watched(n.map, n.pos):
 			n.steps = []
 			continue
 		_tick_npc(n)
 	# After everyone has moved, so stepping away on the last tick still works.
 	_resolve_hazards()
+
+var _near := {}  # map -> {square of AWAKE tiles -> [[order, player]]}, this tick
+
+## Sorts the players into squares, so that a creature asks only those near it
+## rather than everyone on the server.
+func _sort_players() -> void:
+	_near = {}
+	var order := 0
+	for p in players.values():
+		var squares: Dictionary = _near.get_or_add(p.map_id, {})
+		squares.get_or_add(Vector2i(p.pos.x / AWAKE, p.pos.y / AWAKE), []).append([order, p, p.pos])
+		order += 1
+
+## Everyone who could be within AWAKE of a spot: its square and those round it.
+func _around(map_id: String, at: Vector2i) -> Array:
+	var squares: Dictionary = _near.get(map_id, {})
+	var found: Array = []
+	if squares.is_empty():
+		return found
+	var here := Vector2i(at.x / AWAKE, at.y / AWAKE)
+	for x in range(-1, 2):
+		for y in range(-1, 2):
+			found.append_array(squares.get(here + Vector2i(x, y), []))
+	return found
+
+func _watched(map_id: String, at: Vector2i) -> bool:
+	for entry in _around(map_id, at):
+		if _distance(entry[2], at) <= AWAKE:
+			return true
+	return false
 
 ## A word on the way into country well above the walker's strength.
 func _warn_of_danger(p: PlayerState) -> void:
@@ -393,7 +419,9 @@ const CELL := 24  # tiles to a side of the squares creatures are sorted into
 func _discover(p: PlayerState) -> void:
 	var map: GameMap = maps[p.map_id]
 	if map.sea and not p.aboard:
-		var land := Wayfinder.island_at(p.pos)
+		var region := map.area_at(p.pos, 0)
+		var here: Dictionary = map.def.areas.get(region, {})
+		var land: String = here.get("isle", region) if here.get("island", false) else ""
 		if land != "" and not p.marks.has("seen:" + land):
 			p.marks["seen:" + land] = "found"
 	var name := map.place_at(p.pos)
@@ -928,14 +956,18 @@ func _tick_npc(n: Dictionary) -> void:
 			n.erase("risen")
 			n.erase("wounds")
 	if target == null and int(def.aggro) > 0:
-		for p in players.values():
-			if p.map_id == n.map and not p.aboard and p.active != "unbowed" and notices(def, p.quests) and not _engaged_elsewhere(p, n) and _distance(n.pos, p.pos) <= int(def.aggro) \
-					and _distance(n.home, p.pos) <= 11 and map.line_of_sight(n.pos, p.pos):
-				n.target = p.id
+		# the first to have arrived, of those it can see
+		var first := 1 << 30
+		for entry in _around(n.map, n.pos):
+			var p: PlayerState = entry[1]
+			if entry[0] < first and p.map_id == n.map and not p.aboard and p.active != "unbowed" and _distance(n.pos, p.pos) <= int(def.aggro) \
+					and _distance(n.home, p.pos) <= 11 and notices(def, p.quests) and not _engaged_elsewhere(p, n) and map.line_of_sight(n.pos, p.pos):
+				first = entry[0]
 				target = p
-				n.cooldown = 2
-				_engage(p, n)
-				break
+		if target != null:
+			n.target = target.id
+			n.cooldown = 2
+			_engage(target, n)
 	if target == null:
 		if n.pos != n.home and _distance(n.pos, n.home) > int(def.wander):
 			_npc_step(n, n.home)

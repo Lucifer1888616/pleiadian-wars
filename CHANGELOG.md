@@ -2,6 +2,8 @@
 
 ## 0.36.6: Help for newcomers
 
+- A server with many players does much less work each tick: creatures and land
+  discovery now look only nearby.
 - One-time hints for running, the book home, special attacks, rare finds, clue
   scrolls, hunts and gates, and a "How to play" page under Settings.
 
