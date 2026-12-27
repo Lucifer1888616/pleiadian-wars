@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Skill guides show a picture beside each entry, list each thing once, and now
+  cover every fishing catch, the better tools and what burns.
 - Examine everything: a remark of its own for items, people, creatures and
   scenery, trees and dropped things included. Protocol 54.
 - Choose how many to make: right-click in a make window for 1, 5, 10 or All.

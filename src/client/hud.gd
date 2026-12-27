@@ -523,7 +523,20 @@ func show_guide(skill: String) -> void:
 	scroll.add_child(list)
 	for entry in Guide.unlocks(skill):
 		var color := Color("#f3e7c9") if level >= entry[0] else Color("#9a8f7a")
-		list.add_child(_label("%2d   %s" % [entry[0], entry[1]], color, 420))
+		var row := HBoxContainer.new()
+		var picture := TextureRect.new()
+		picture.custom_minimum_size = Vector2(32, 30)
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		if entry[2] != "":
+			picture.texture = Icons.texture(entry[2])
+			if level < entry[0]:
+				picture.modulate = Color(0.55, 0.55, 0.55)
+		row.add_child(_label("%2d" % entry[0], color, 28))
+		row.add_child(picture)
+		row.add_child(_label(entry[1], color, 340))
+		list.add_child(row)
 	_open_info("skill:" + skill, "%s (level %d)" % [Skills.title(skill), level], scroll)
 
 ## What is in hand, what can be taken up and where, and what is behind you.

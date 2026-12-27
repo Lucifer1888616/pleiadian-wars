@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -2905,3 +2905,17 @@ func _remarks() -> void:
 			check(line.ends_with(".") and line.length() < 90 and not "{" in line, "%s %s has a remark: %s" % [table, id, line])
 	for kind in GameMap.TREES:
 		check(load("res://src/client/client.gd").TREE_REMARKS.has(kind), "a remark for the " + kind)
+
+func _guides() -> void:
+	var says := func(skill: String, level: int, part: String) -> bool:
+		return Guide.unlocks(skill).any(func(e): return e[0] == level and e[1].contains(part))
+	check(says.call("fishing", 20, "Lure") and says.call("fishing", 30, "salmon"), "the guide lists what a fly rod brings up")
+	check(says.call("fishing", 40, "lobster pot"), "and what a pot is for")
+	check(says.call("woodcutting", 65, "Use: Celestial hatchet"), "the better hatchets")
+	check(says.call("firemaking", 15, "Burn: Oak logs"), "what burns, and when")
+	for skill in Skills.names():
+		var lines := {}
+		for e in Guide.unlocks(skill):
+			check(e[2] == "" or DB.table("items").has(e[2]), "a picture that exists: " + e[2])
+			check(not lines.has([e[0], e[1]]), "said once in %s: %s" % [skill, e[1]])
+			lines[[e[0], e[1]]] = true
