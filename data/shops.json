@@ -144,6 +144,7 @@
    "cape_construction",
    "cape_tailoring",
    "cape_armour_trimming",
+   "cape_firemaking",
    "cape_agility",
    "cape_stealth",
    "cape_navigation",
@@ -459,6 +460,7 @@
    "pickaxe",
    "hatchet",
    "fishing_net",
+   "tinderbox",
    "bronze_shortsword",
    "traveller_tunic",
    "traveller_hose"
@@ -817,6 +819,7 @@
   "stock": [
    "pickaxe",
    "hatchet",
+   "tinderbox",
    "bronze_bar",
    "iron_bar",
    "steel_bar",

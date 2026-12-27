@@ -10,7 +10,7 @@ with Godot 4.7 (Compatibility renderer). Single-player or on your own server.
   your own boat, with 37 indoor and underground places.
 - A main story in eight acts, a second campaign as Moshe Reed, side quests,
   faction tales and contracts.
-- 32 skills, armour trimming among them, three combat styles, devotion powers, and four schools of Min-Hapi, four further religions, and a knighthood for each of the eight
+- 33 skills, armour trimming among them, three combat styles, devotion powers, and four schools of Min-Hapi, four further religions, and a knighthood for each of the eight
   to follow or not.
 - Single player offline, or your own server with trading, chat, friends and
   opt-in player combat.
@@ -52,6 +52,8 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Special button on the combat tab | Make your next blow a special attack |
 | Right-click a clue scroll | Read its riddle, or dig where you stand |
 | Quest tab, Achievement diaries | Each land's tasks and reward |
+| Tinderbox on logs | Light a fire, and click it to cook |
+| Settings, Look | Classic 2007, or the flatter carved look |
 | Emotes and Music tabs | Gestures, and the tunes you have unlocked |
 | Click the Book of the Way Home | Return to the capital, Aurelheim (recharges in ten minutes) |
 | `/friend Name` | Add to your friends list, shown under Settings |

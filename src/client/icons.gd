@@ -219,6 +219,12 @@ static func _shapes(s: Array, id: String, def: Dictionary, c: Color) -> void:
 					_l(s, x, 21, x, 26, 1.0, INK)
 				for x in [9.5, 12.0]:
 					_l(s, x, 21, x, 26, 1.0, INK)
+		"tinderbox":
+			_p(s, [[5, 13], [24, 10], [28, 14], [28, 25], [9, 29], [5, 25]], c)
+			_p(s, [[5, 13], [24, 10], [28, 14], [9, 17]], c.lightened(0.3))
+			_l(s, 9, 17, 9, 29, 1.4, INK)
+			_p(s, [[17, 1], [20, 6], [19, 10], [15, 10], [14, 6]], Color("#ff8a20"))
+			_p(s, [[17, 4], [18.5, 7], [17, 10], [15.5, 7]], Color("#ffe060"))
 		"edging":
 			# a coil of bright braid with a loose end
 			_o(s, 16, 16, 12.0, 10.0, c, 10)

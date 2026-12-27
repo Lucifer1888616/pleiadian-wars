@@ -10,6 +10,7 @@
 | Bronze pickaxe |  |  |  | sold: Tilda's stall; sold: Delvers' stores; sold: The capital stores; sold: Clearwater stores; sold: Undertow stores; sold: What Sarn carries; sold: Pell's salvage; sold: Hedda's stall; starting kit |
 | Bronze hatchet |  |  |  | sold: Tilda's stall; sold: Warden's stores; sold: The capital stores; sold: Clearwater stores; sold: Undertow stores; sold: What Sarn carries; sold: Hedda's stall; starting kit |
 | Fishing net |  |  |  | sold: Tilda's stall; sold: The capital stores; sold: Clearwater stores; sold: Osk's stall; starting kit |
+| Tinderbox |  |  |  | sold: The capital stores; sold: Hedda's stall; starting kit |
 | Bronze ore |  |  |  | gathered from bronze vein |
 | Bronze bar |  |  |  | made (smithing 1); sold: Hedda's stall |
 | Bronze dagger | weapon | power 4, accuracy 8, speed 3 | Attack 1 | made (smithing 1); dropped by Goblin |
@@ -324,6 +325,7 @@
 | Construction mastery cape | cape | defence 9 | Construction 99 | sold: Mastery capes |
 | Tailoring mastery cape | cape | defence 9 | Tailoring 99 | sold: Mastery capes |
 | Armour Trimming mastery cape | cape | defence 9 | Armour Trimming 99 | sold: Mastery capes |
+| Firemaking mastery cape | cape | defence 9 | Firemaking 99 | sold: Mastery capes |
 | Agility mastery cape | cape | defence 9 | Agility 99 | sold: Mastery capes |
 | Stealth mastery cape | cape | defence 9 | Stealth 99 | sold: Mastery capes |
 | Navigation mastery cape | cape | defence 9 | Navigation 99 | sold: Mastery capes |

@@ -108,6 +108,7 @@ var sound_on := true
 var volume := 1
 var detail := 2
 var markers_on := true
+var look := "classic"  # which of Style's looks
 var _music := AudioStreamPlayer.new()
 var _voices: Array[AudioStreamPlayer] = []
 var _next := 0
@@ -124,6 +125,9 @@ func _ready() -> void:
 	volume = clampi(int(s.get("volume", 1)), 0, VOLUMES.size() - 1)
 	detail = clampi(int(s.get("detail", 2)), 0, DETAILS.size() - 1)
 	markers_on = bool(s.get("markers", true))
+	look = str(s.get("look", "classic"))
+	Style.use(look)
+	look = Style.look
 	add_child(_music)
 	for i in 6:
 		var v := AudioStreamPlayer.new()
@@ -132,7 +136,12 @@ func _ready() -> void:
 	_set_volume()
 
 func _save() -> void:
-	Store.write(SETTINGS, {"music": music_on, "sound": sound_on, "volume": volume, "detail": detail, "markers": markers_on})
+	Store.write(SETTINGS, {"music": music_on, "sound": sound_on, "volume": volume, "detail": detail, "markers": markers_on, "look": look})
+
+func toggle_look() -> void:
+	look = "carved" if look == "classic" else "classic"
+	Style.use(look)
+	_save()
 
 func _set_volume() -> void:
 	var shift: float = [-10.0, 0.0, 6.0][volume]

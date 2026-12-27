@@ -190,6 +190,13 @@ func command(id: int, c: Dictionary) -> void:
 			_arm_special(p)
 		"emote":
 			_emote(p, _str(c, "id"))
+		"use":
+			_use_on(p, _int(c, "a"), _int(c, "b"))
+		"fire":
+			var id_of := _int(c, "id")
+			if fires.has(id_of) and fires[id_of].map == p.map_id and not trades.has(p.id):
+				_interrupt(p)
+				p.action = {"kind": "fire", "id": id_of}
 		"stance":
 			if _str(c, "style") in PlayerState.STANCES:
 				p.stance = c.style
@@ -356,6 +363,9 @@ func tick() -> void:
 	for gid in ground.keys():
 		if ground[gid].expires <= tick_count:
 			ground.erase(gid)
+	for fid in fires.keys():
+		if fires[fid].expires <= tick_count:
+			fires.erase(fid)
 	for p in players.values():
 		_tick_player(p)
 	_sort_players()
@@ -450,6 +460,62 @@ func _discover(p: PlayerState) -> void:
 		if p.add_item("cartographers_ring", 1) == 0:
 			p.bank.cartographers_ring = 1
 		p.message("You have walked every named place. A ring for the cartographer.")
+
+var fires := {}  # id -> {id, map, pos, expires}
+var _next_fire := 1
+const FIRE_TICKS := 100  # a fire burns about a minute
+
+## One thing in the pack used on another. For now, a tinderbox on logs.
+func _use_on(p: PlayerState, a: int, b: int) -> void:
+	if a < 0 or b < 0 or a >= p.INV_SIZE or b >= p.INV_SIZE or p.inv[a] == null or p.inv[b] == null or trades.has(p.id):
+		return
+	var first: String = p.inv[a][0]
+	var second: String = p.inv[b][0]
+	if DB.item(second).get("lights", false):
+		var swap := first
+		first = second
+		second = swap
+	if not DB.item(first).get("lights", false) or not DB.item(second).has("fire"):
+		p.message("Nothing interesting happens.")
+		return
+	var need := int(DB.item(second).fire[0])
+	if p.level("firemaking") < need:
+		p.message("You need firemaking level %d to light those." % need)
+		return
+	_interrupt(p)
+	p.action = {"kind": "light", "log": second, "wait": 0}
+
+func _fire_at(map_id: String, at: Vector2i) -> bool:
+	return fires.values().any(func(f): return f.map == map_id and f.pos == at)
+
+func _light(p: PlayerState) -> void:
+	var log_id: String = p.action.log
+	if p.count(log_id) == 0 or p.count("tinderbox") == 0:
+		p.action = {}
+		return
+	if p.aboard or _fire_at(p.map_id, p.pos):
+		p.message("You can't light a fire here.")
+		p.action = {}
+		return
+	p.action.wait += 1
+	if p.action.wait < 2:
+		return
+	var kind: Array = DB.item(log_id).fire
+	if rng.randf() >= minf(0.95, 0.55 + (p.level("firemaking") - int(kind[0])) * 0.02):
+		return
+	p.remove_item(log_id, 1)
+	fires[_next_fire] = {"id": _next_fire, "map": p.map_id, "pos": p.pos, "expires": tick_count + FIRE_TICKS + rng.randi_range(0, 60)}
+	_next_fire += 1
+	p.gain("firemaking", int(kind[1]))
+	p.message("The fire catches.")
+	p.action = {}
+	# You step back from it, to the west if there is room.
+	var map: GameMap = maps[p.map_id]
+	for d in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		if map.can_step(p.pos, p.pos + d):
+			p.pos += d
+			p.steps = [p.pos]
+			break
 
 const EMOTES: Array[String] = ["wave", "bow", "cheer", "dance", "yes", "no", "think", "laugh"]
 const EMOTE_WAIT := 4  # ticks between one gesture and the next
@@ -602,6 +668,15 @@ func _act(p: PlayerState) -> void:
 				_asked(p, n.type)
 		"object":
 			_use_object(p, maps[p.map_id].objects[a.id])
+		"light":
+			_light(p)
+		"fire":
+			var fire: Dictionary = fires.get(a.id, {})
+			if fire.is_empty() or fire.map != p.map_id:
+				p.action = {}
+			elif _approach(p, fire.pos, 1):
+				p.action = {}
+				p.ui = {"type": "craft", "station": "range"}
 		"ground":
 			var g: Dictionary = ground.get(a.id, {})
 			if g.is_empty() or not _sees(p, g):
@@ -2219,6 +2294,8 @@ func _complete_trade(t: Dictionary) -> void:
 
 ## The skill being practised at a resource, station or shrine; otherwise "".
 func _doing(p: PlayerState) -> String:
+	if p.action.get("kind") == "light":
+		return "cooking"
 	if p.action.get("kind") == "recall":
 		return "devotion"
 	if p.action.get("kind") == "craft":
@@ -2290,6 +2367,10 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 	for g in ground.values():
 		if _sees(p, g) and _distance(g.pos, p.pos) <= VIEW:
 			s.ground.append({"id": g.id, "pos": g.pos, "item": g.item, "qty": g.qty})
+	s.fires = []
+	for f in fires.values():
+		if f.map == p.map_id and _distance(f.pos, p.pos) <= VIEW:
+			s.fires.append({"id": f.id, "pos": f.pos})
 	s.hazards = []
 	for h in hazards:
 		if h.map == p.map_id and _distance(h.tiles[0], p.pos) <= VIEW:

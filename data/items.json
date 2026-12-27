@@ -43,6 +43,14 @@
   "value": 6,
   "tool": true
  },
+ "tinderbox": {
+  "name": "Tinderbox",
+  "icon": "tinderbox",
+  "color": "#8a6a3a",
+  "value": 4,
+  "tool": true,
+  "lights": true
+ },
  "bronze_ore": {
   "name": "Bronze ore",
   "icon": "ore",
@@ -4575,10 +4583,23 @@
   },
   "mastery": "armour_trimming"
  },
+ "cape_firemaking": {
+  "name": "Firemaking mastery cape",
+  "icon": "cape",
+  "color": "#a2e4c2",
+  "value": 9900,
+  "slot": "cape",
+  "defence": 9,
+  "devotion_bonus": 2,
+  "req": {
+   "firemaking": 99
+  },
+  "mastery": "firemaking"
+ },
  "cape_agility": {
   "name": "Agility mastery cape",
   "icon": "cape",
-  "color": "#a2e4c2",
+  "color": "#d791e1",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4591,7 +4612,7 @@
  "cape_stealth": {
   "name": "Stealth mastery cape",
   "icon": "cape",
-  "color": "#d791e1",
+  "color": "#623e60",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4604,7 +4625,7 @@
  "cape_navigation": {
   "name": "Navigation mastery cape",
   "icon": "cape",
-  "color": "#623e60",
+  "color": "#979f7f",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4617,7 +4638,7 @@
  "cape_contemplation": {
   "name": "Contemplation mastery cape",
   "icon": "cape",
-  "color": "#979f7f",
+  "color": "#cc4c9e",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4630,7 +4651,7 @@
  "cape_discernment": {
   "name": "Discernment mastery cape",
   "icon": "cape",
-  "color": "#cc4c9e",
+  "color": "#57adbd",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4643,7 +4664,7 @@
  "cape_beast_lore": {
   "name": "Beast Lore mastery cape",
   "icon": "cape",
-  "color": "#57adbd",
+  "color": "#8c5adc",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4656,7 +4677,7 @@
  "cape_dimensional_studies": {
   "name": "Dimensional Studies mastery cape",
   "icon": "cape",
-  "color": "#8c5adc",
+  "color": "#c1bb5b",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4669,7 +4690,7 @@
  "cape_sailing": {
   "name": "Sailing mastery cape",
   "icon": "cape",
-  "color": "#c1bb5b",
+  "color": "#f6687a",
   "value": 9900,
   "slot": "cape",
   "defence": 9,
@@ -4752,13 +4773,21 @@
   "name": "Oak logs",
   "icon": "log",
   "color": "#9a7444",
-  "value": 6
+  "value": 6,
+  "fire": [
+   1,
+   40
+  ]
  },
  "yew_log": {
   "name": "Yew logs",
   "icon": "log",
   "color": "#7a4a2a",
-  "value": 30
+  "value": 30,
+  "fire": [
+   45,
+   200
+  ]
  },
  "raw_trout": {
   "name": "Raw river trout",
@@ -5356,13 +5385,21 @@
   "name": "Ironwood logs",
   "icon": "log",
   "color": "#6a5a52",
-  "value": 34
+  "value": 34,
+  "fire": [
+   30,
+   130
+  ]
  },
  "sunwood_log": {
   "name": "Sunwood logs",
   "icon": "log",
   "color": "#e0a848",
-  "value": 110
+  "value": 110,
+  "fire": [
+   60,
+   300
+  ]
  },
  "moonwort": {
   "name": "Moonwort",

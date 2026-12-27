@@ -142,6 +142,9 @@ func sensible(id: int) -> Dictionary:
 		6:
 			return {"t": "unequip", "slot": pick(PlayerState.EQUIP_SLOTS)}
 		7:
+			if rng.randf() < 0.5:
+				var f: Variant = pick(sim.fires.keys())
+				return {"t": "use", "a": slot, "b": rng.randi_range(-2, p.INV_SIZE)} if f == null or rng.randf() < 0.7 else {"t": "fire", "id": f}
 			return {"t": "swap", "a": slot, "b": rng.randi_range(0, p.INV_SIZE - 1)}
 		8:
 			return {"t": "ability", "id": pick(DB.table("abilities").keys())} if rng.randf() < 0.7 else {"t": "spell", "id": pick(DB.table("spells").keys())}

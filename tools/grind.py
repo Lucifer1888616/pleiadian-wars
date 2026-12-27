@@ -110,7 +110,7 @@ def grow_rewards(g):
     def here(x, y): return (ox + x, oy + y)
     settle("fountain", here(19, 26), (3, 3), on_road=True)
     stalls = [("stall_smith", "Hedda, ironmonger", 9, 28, "Iron for those who won't dig it.",
-               ["pickaxe", "hatchet", "bronze_bar", "iron_bar", "steel_bar", "iron_longsword", "steel_longsword"]),
+               ["pickaxe", "hatchet", "tinderbox", "bronze_bar", "iron_bar", "steel_bar", "iron_longsword", "steel_longsword"]),
               ("stall_food", "Osk, victualler", 27, 24, "Hot, mostly.", ["bread", "cooked_trout", "cooked_sturgeon", "healing_draught", "fishing_net"]),
               ("stall_bows", "Wenna, fletcher", 12, 45, "Straight shafts, honest price.", ["arrows", "ash_shortbow", "oak_shortbow", "yew_longbow"]),
               ("stall_runes", "Ambrel, sigil-seller", 27, 45, "Stones that answer, if you can ask.", ["sigil_stone", "resonance_crystal", "pilgrim_scepter"])]

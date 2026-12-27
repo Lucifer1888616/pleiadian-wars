@@ -4,7 +4,7 @@ extends RefCounted
 
 const INV_SIZE := 28
 const EQUIP_SLOTS := ["head", "neck", "cape", "body", "weapon", "shield", "legs", "hands", "feet", "ring"]
-const SAVE_VERSION := 12
+const SAVE_VERSION := 13
 const SEA_MARGIN := 60  # how far the continent moved when the sea came round it
 const SPECIES := {
 	"human": "Amentharan Human", "pleiadian": "Pleiadian", "amphibinoid": "Amphibinoid Reptilian",
@@ -94,7 +94,7 @@ static func create(player_id: int, player_name: String) -> PlayerState:
 		p.xp[s] = 0
 	p.xp.vitality = Skills.xp_for_level(10)
 	p.equip = {"weapon": "bronze_shortsword", "body": "traveller_tunic", "legs": "traveller_hose"}
-	for entry in [["hatchet", 1], ["pickaxe", 1], ["fishing_net", 1], ["bread", 1], ["bread", 1], ["bread", 1], ["bread", 1],
+	for entry in [["hatchet", 1], ["pickaxe", 1], ["fishing_net", 1], ["tinderbox", 1], ["bread", 1], ["bread", 1], ["bread", 1], ["bread", 1],
 			["bread", 1], ["copper_coin", 100], [BOOK, 1]]:
 		p.add_item(entry[0], entry[1])
 	p.hp = p.level("vitality")
@@ -250,6 +250,7 @@ static func migrate(d: Dictionary) -> Dictionary:
 		# Version 8 added armour trimming, which starts untrained. Version 9 the
 		# book home, which starts charged. Version 10 hunts, none yet taken.
 		# Version 11 special attack energy, which starts full. Version 12 trails.
+		# Version 13 firemaking, which starts untrained.
 		var moved_out := func(entry: Variant):
 			if entry is Dictionary and as_str(entry.get("map")) == "world":
 				var at := Vector2i(as_int(entry.get("x")), as_int(entry.get("y")))

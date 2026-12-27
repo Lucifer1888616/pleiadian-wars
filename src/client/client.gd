@@ -251,6 +251,10 @@ func _pick(mouse: Vector2) -> Array:
 				found.append([d + 0.1, "Trade with %s" % m.data.name, trade])
 			else:
 				found.append([d, "Trade with %s" % m.data.name, trade])
+	for id in view.fires:
+		var d: float = near.call(view.fires[id].node.position + Vector3(0, 0.3, 0), 30.0)
+		if d >= 0:
+			found.append([d + 3.0, "Cook at Fire", send.call({"t": "fire", "id": id}), "Cook at", "Fire", Color("#30ffff")])
 	for id in view.loot:
 		var g: Dictionary = view.loot[id].data
 		var d: float = near.call(view.ground_at(g.pos) + Vector3(0, 0.1, 0), 24.0)

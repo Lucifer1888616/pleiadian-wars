@@ -11,6 +11,9 @@ const SPAN := {"grain": 0.75, "grass": 2.0, "dirt": 2.0, "cobble": 2.0, "sand": 
 
 static var _materials := {}
 
+static func forget() -> void:
+	_materials.clear()
+
 static func material(kind: String) -> StandardMaterial3D:
 	if not _materials.has(kind):
 		var m := StandardMaterial3D.new()

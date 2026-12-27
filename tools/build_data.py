@@ -35,7 +35,7 @@ OUT = pathlib.Path(__file__).resolve().parent.parent / "data"
 SKILLS = {
     "Combat": ["attack", "strength", "defense", "vitality", "archery", "sorcery", "devotion", "resonance"],
     "Gathering": ["mining", "woodcutting", "fishing", "hunting", "farming", "herbalism", "archaeology"],
-    "Production": ["smithing", "crafting", "cooking", "alchemy", "fletching", "enchanting", "construction", "tailoring", "armour_trimming"],
+    "Production": ["smithing", "crafting", "cooking", "alchemy", "fletching", "enchanting", "construction", "tailoring", "armour_trimming", "firemaking"],
     "Exploration": ["agility", "stealth", "navigation", "contemplation", "discernment", "beast_lore", "dimensional_studies", "sailing"],
 }
 ALL_SKILLS = [s for group in SKILLS.values() for s in group]
@@ -54,6 +54,7 @@ item("sigil_stone", "Sigil stone", "shard", "#9df2d0", 1, stack=True, ammo_item=
 item("pickaxe", "Bronze pickaxe", "pickaxe", "#c08a50", 12, tool=True)
 item("hatchet", "Bronze hatchet", "axe", "#c08a50", 12, tool=True)
 item("fishing_net", "Fishing net", "net", "#b9a77c", 6, tool=True)
+item("tinderbox", "Tinderbox", "tinderbox", "#8a6a3a", 4, tool=True, lights=True)
 
 # weapon families: power, accuracy, ticks per swing, damage type, two-handed
 FAMILIES = {
@@ -1770,6 +1771,10 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
 
 wire_hunts(D)
 
+# what a tinderbox will light: the level it takes and what it teaches
+for log, level, xp in [("oak_log", 1, 40), ("ironwood_log", 30, 130), ("yew_log", 45, 200), ("sunwood_log", 60, 300)]:
+    I[log]["fire"] = [level, xp]
+
 def dump(name, data):
     (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")
 
@@ -1795,7 +1800,7 @@ def how_to_get(k):
     ways += ["a rare find"] if k.startswith("uncut_") or k in ("bird_nest", "seed_pouch") else []
     ways += [f"from a {I[s]['name'].lower()}" for s in I if any(e[0] == k for e in I[s].get("open", []))]
     ways += ["hunt points from Garran"] if k.startswith("hunter_") else []
-    if k in ("pickaxe", "hatchet", "fishing_net", "bread", "copper_coin", "bronze_shortsword", "traveller_tunic", "traveller_hose", "book_of_return"):
+    if k in ("pickaxe", "hatchet", "fishing_net", "bread", "copper_coin", "bronze_shortsword", "traveller_tunic", "traveller_hose", "book_of_return", "tinderbox"):
         ways.append("starting kit")
     return "; ".join(dict.fromkeys(ways)) or "**not yet obtainable**"
 

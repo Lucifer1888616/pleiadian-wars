@@ -35,5 +35,5 @@ def found_hub(g):
         ("What is this place for?", "Aurelheim is where the roads and the books lead back to. Bank, fire, forge, bench, loom, altar and water, all within a short walk of the hearthstone."),
         ("Tell me about the Book of the Way Home.", "Read it and you stand by the hearthstone, wherever you were. Then it needs ten minutes to gather itself. Stand still while you read. If you lose it, touch the stone.")])
     SHOPS["quartermaster_bree"] = dict(name="The capital stores", stock=["bread", "cooked_sturgeon", "healing_draught", "arrows", "sigil_stone",
-        "pickaxe", "hatchet", "fishing_net", "bronze_shortsword", "traveller_tunic", "traveller_hose"])
+        "pickaxe", "hatchet", "fishing_net", "tinderbox", "bronze_shortsword", "traveller_tunic", "traveller_hose"])
     SHOP_LINE["quartermaster_bree"] = "What do you have in stock?"

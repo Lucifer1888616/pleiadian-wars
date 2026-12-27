@@ -3285,6 +3285,30 @@ static func decoration(b: Builder, kind: String, at: Vector3, rng: RandomNumberG
 			b.box(at + Vector3(0.1, 0.03, 0.06), Vector3(0.04, 0.035, 0.16), Color("#c8c0a8"))
 	b.tex = was
 
+## Crossed logs with flames standing out of them; the flames are a part apart,
+## so that they can be made to flicker.
+static func campfire() -> Node3D:
+	var root := Node3D.new()
+	var b := Builder.new()
+	b.tex = "plank"
+	for i in 4:
+		var a := PI * i / 4.0
+		b.rod(Vector3(cos(a) * 0.34, 0.07, sin(a) * 0.34), Vector3(-cos(a) * 0.34, 0.1, -sin(a) * 0.34), 0.07, 0.07, 5, Color("#5a3a1e"))
+	root.add_child(b.node())
+	var f := Builder.new()
+	f.tex = "grain"
+	f.frustum(Vector3(0, 0.08, 0), 0.22, 0.0, 0.62, 5, Color("#ff7a1a"))
+	f.frustum(Vector3(0.1, 0.08, 0.05), 0.12, 0.0, 0.42, 4, Color("#ffb020"))
+	f.frustum(Vector3(-0.08, 0.08, -0.07), 0.1, 0.0, 0.34, 4, Color("#ffe860"))
+	var flame := f.node()
+	flame.name = "flame"
+	var glow := flame.mesh.surface_get_material(0).duplicate() as StandardMaterial3D
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	for i in flame.mesh.get_surface_count():
+		flame.mesh.surface_set_material(i, glow)
+	root.add_child(flame)
+	return root
+
 static func loot(item_id: String) -> MeshInstance3D:
 	var b := Builder.new()
 	var color := Color(DB.item(item_id).color)

@@ -44,6 +44,7 @@ var _info_key := ""
 var _dialogue: PanelContainer
 var _menu: ChooseMenu
 var _tab_stamp := ""
+var _using := -1  # the pack slot held ready to be used on another
 const HUNT := "hunt"  # tracked in place of a quest
 var _was_hunting := false
 var _book_slot: ItemSlot
@@ -87,7 +88,7 @@ const SKILL_ICON := {"attack": "iron_longsword", "strength": "iron_warhammer", "
 	"archery": "yew_longbow", "sorcery": "sigil_stone", "devotion": "relic", "resonance": "resonance_crystal", "mining": "pickaxe",
 	"woodcutting": "hatchet", "fishing": "raw_trout", "hunting": "hide", "farming": "wheat", "herbalism": "river_herb",
 	"archaeology": "bone", "smithing": "iron_bar", "crafting": "copper_ring", "cooking": "cooked_trout", "alchemy": "strong_draught",
-	"fletching": "arrows", "enchanting": "seven_amulet", "construction": "oak_log", "tailoring": "wool_cape", "armour_trimming": "steel_body_trimmed", "agility": "iron_feet",
+	"fletching": "arrows", "enchanting": "seven_amulet", "construction": "oak_log", "tailoring": "wool_cape", "armour_trimming": "steel_body_trimmed", "firemaking": "tinderbox", "agility": "iron_feet",
 	"stealth": "iron_hands", "navigation": "emerald_seal", "contemplation": "glyph_rubbing", "discernment": "sapphire_seal",
 	"beast_lore": "raw_beef", "dimensional_studies": "moonwort", "sailing": "raw_tuna"}
 ## The picture for each power of devotion.
@@ -873,6 +874,9 @@ func describe_item(slot: ItemSlot) -> Array:
 	var name: String = DB.item(slot.item).name
 	var parts: Array = []
 	var more := 0
+	var held: int = _using
+	if held >= 0 and slot.index >= 0 and not snapshot.is_empty() and snapshot.you.inv[held] != null:
+		return [["Use %s -> " % DB.item(snapshot.you.inv[held][0]).name, Color.WHITE], [name, Color("#ff9040")]]
 	if slot.index >= 0 and not snapshot.is_empty():
 		var entries := _inventory_entries(slot.index, slot.item)
 		parts.append([entries[0][0] + " ", Color.WHITE])
@@ -883,6 +887,13 @@ func describe_item(slot: ItemSlot) -> Array:
 	if more > 0:
 		parts.append([" / %d more options" % more, Color("#d8d8d8")])
 	return parts
+
+func _slot_of(item: String) -> int:
+	var inv: Array = snapshot.you.inv
+	for i in inv.size():
+		if inv[i] != null and inv[i][0] == item:
+			return i
+	return -1
 
 func _inventory_entries(slot: int, item: String) -> Array:
 	var def := DB.item(item)
@@ -908,6 +919,12 @@ func _inventory_entries(slot: int, item: String) -> Array:
 				entries.append(["Equip", item_cmd.call("equip")])
 			if def.has("heal"):
 				entries.append(["Eat", item_cmd.call("eat")])
+			if def.get("lights", false):
+				entries.append(["Use", func(): _using = slot])
+			if def.has("fire"):
+				var box := _slot_of("tinderbox")
+				if box >= 0:
+					entries.append(["Light", send.call({"t": "use", "a": box, "b": slot})])
 			if def.get("recall", false) or def.has("clue"):
 				entries.append(["Read", item_cmd.call("read")])
 			if def.has("clue"):
@@ -937,7 +954,7 @@ func _refresh_tab() -> void:
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
 		"quests": [you.quests, you.marks.size(), you.get("riddles", []), you.get("hunt", {}), you.inv, you.faction, you.lore, you.marks, tracked, _show_done, _show_all, you.level, snapshot.map, minimap.centre / 24], "combat": [you.stance, you.retaliate, you.equip.get("weapon", ""), you.level, you.special, you.special_armed], "magic": [you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
-		"emotes": [], "music": [you.marks.size(), audio.chosen], "sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, hints.enabled, online, you.friends]}[tab]
+		"emotes": [], "music": [you.marks.size(), audio.chosen], "sound": [audio.look, audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, hints.enabled, online, you.friends]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
 		return
@@ -961,6 +978,10 @@ func _refresh_tab() -> void:
 						var entries := _inventory_entries(i, item)
 						if button == MOUSE_BUTTON_LEFT and Input.is_key_pressed(KEY_SHIFT) and snapshot.you.ui.type == "":
 							command.emit({"t": "item", "slot": i, "action": "drop"})
+						elif button == MOUSE_BUTTON_LEFT and _using >= 0:
+							if _using != i:
+								command.emit({"t": "use", "a": _using, "b": i})
+							_using = -1
 						elif button == MOUSE_BUTTON_LEFT:
 							entries[0][1].call()
 						else:
@@ -1055,6 +1076,11 @@ func _refresh_tab() -> void:
 				view.set_detail(audio.detail)))
 			_tab_box.add_child(_button("Quest markers: %s" % ("on" if audio.markers_on else "off"), func(): audio.toggle_markers()))
 			_tab_box.add_child(_button("Hints: %s" % ("on" if hints.enabled else "off"), func(): hints.toggle()))
+			_tab_box.add_child(_button("Look: %s" % ("classic" if audio.look == "classic" else "carved"), func():
+				audio.toggle_look()
+				view.restyle()
+				_tab_stamp = ""
+				_refresh_tab()))
 			_tab_box.add_child(_button("How to play", show_help))
 			_tab_box.add_child(_label("Choose Low detail if the game is slow. It draws less far and leaves out small plants.", Color("#d8ccae"), 200))
 		"emotes":

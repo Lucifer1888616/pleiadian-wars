@@ -2,6 +2,8 @@
 
 ## 0.36.6: Help for newcomers
 
+- A classic look, chosen by default, beside the earlier carved one. Firemaking,
+  with the first use of one item on another. Save version 13, protocol 50.
 - The right-click menu as it was in the period, eight emotes, a music player with
   tracks unlocked by exploring, and fireworks on a new level. Protocol 49.
 - Achievement diaries for the home land, the isles and the four continents, each

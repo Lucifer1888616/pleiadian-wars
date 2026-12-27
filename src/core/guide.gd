@@ -14,6 +14,7 @@ const BASICS := {
 	"contemplation": "Meditate at the shrines of the Seven Arms",
 	"navigation": "Grows each time you travel a road",
 	"agility": "Every fifteen levels, run energy returns faster",
+	"firemaking": "Use a tinderbox on logs: oak at 1, ironwood at 30, yew at 45, sunwood at 60. Cook on the fire",
 	"armour_trimming": "Apprentice benches: Greenriver and Aurelheim. Journeyman frames: Ironvale and the Artificers' Hall. Master's tables: Highcrown and the Saturnian Depths",
 }
 

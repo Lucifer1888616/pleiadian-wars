@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -107,7 +107,7 @@ func set_level(p: PlayerState, skills: Array, level: int) -> void:
 func _data() -> void:
 	var items := DB.table("items")
 	var skills := Skills.names()
-	check(skills.size() == 32, "32 skills")
+	check(skills.size() == 33, "33 skills")
 	for l in range(2, 100):
 		check(Skills.level_for_xp(Skills.xp_for_level(l)) == l and Skills.level_for_xp(Skills.xp_for_level(l) - 1) == l - 1, "threshold %d" % l)
 	var obtainable := {"copper_coin": true, "burnt_food": true, "uncut_sapphire": true, "uncut_emerald": true,
@@ -165,7 +165,7 @@ func _data() -> void:
 		for skill in group:
 			check(items.has("cape_" + skill) and items["cape_" + skill].req[skill] == 99, "mastery cape for " + skill)
 	# Every skill has something a level 1 character can train on.
-	var combat := ["attack", "strength", "defense", "vitality", "archery", "sorcery", "navigation", "sailing"]
+	var combat := ["attack", "strength", "defense", "vitality", "archery", "sorcery", "navigation", "sailing", "firemaking"]
 	for skill in skills:
 		var easy: bool = skill in combat
 		for o in DB.table("objects").values():
@@ -2711,3 +2711,43 @@ func _manners() -> void:
 	menu.pick(-1)
 	check(done == [1] and not menu.visible, "chosen once, and gone")
 	menu.free()
+
+func _fires() -> void:
+	var sim := Sim.new(197)
+	var p := sim.add_player(1, "Stoker")
+	p.created = true
+	p.pos = sim.region_spawn("greenriver")
+	check(p.count("tinderbox") == 1, "a new traveller has a tinderbox")
+	p.inv.fill(null)
+	p.add_item("tinderbox", 1)
+	p.add_item("oak_log", 1)
+	p.add_item("yew_log", 1)
+	p.add_item("raw_trout", 1)
+	sim.command(1, {"t": "use", "a": 0, "b": 2})
+	check(p.action.is_empty(), "yew is beyond a beginner")
+	sim.command(1, {"t": "use", "a": 0, "b": 3})
+	check(p.action.is_empty() and sim.fires.is_empty(), "nothing to be made of a fish and a tinderbox")
+	sim.command(1, {"t": "use", "a": -4, "b": 99})
+	var at := p.pos
+	sim.command(1, {"t": "use", "a": 1, "b": 0})  # either way round
+	run(sim, 40, func(): return not sim.fires.is_empty())
+	check(sim.fires.size() == 1 and p.count("oak_log") == 0, "lit")
+	var fire: Dictionary = sim.fires.values()[0]
+	check(fire.pos == at and p.pos == at + Vector2i(-1, 0), "and stepped back from, to the west")
+	check(p.level("firemaking") == 2 and p.xp.firemaking == 40, "and learnt from")
+	check(sim.snapshot(1).fires.size() == 1, "seen")
+	sim.command(1, {"t": "fire", "id": fire.id})
+	run(sim, 2)
+	check(p.ui.type == "craft" and p.ui.station == "range", "something to cook on")
+	var trout := -1
+	var list: Array = DB.table("recipes").range
+	for i in list.size():
+		if list[i].inputs.has("raw_trout"):
+			trout = i
+	sim.command(1, {"t": "craft", "index": trout})
+	run(sim, 3)
+	check(p.count("raw_trout") == 0, "and the fish is cooked, or burnt")
+	run(sim, Sim.FIRE_TICKS + 70)
+	check(sim.fires.is_empty(), "the fire goes out")
+	sim.command(1, {"t": "fire", "id": fire.id})
+	check(p.action.get("kind", "") != "fire", "and cannot be cooked on after")

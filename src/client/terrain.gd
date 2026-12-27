@@ -215,6 +215,9 @@ func _beside_water(t: Vector2i) -> bool:
 
 static var _ripple: StandardMaterial3D
 
+static func forget() -> void:
+	_ripple = null
+
 ## The one water material, scrolled by the world view.
 static func ripple() -> StandardMaterial3D:
 	if _ripple == null:

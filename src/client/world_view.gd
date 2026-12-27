@@ -66,6 +66,7 @@ const BUDGET_USEC := 7000  # of each frame, for building scenery
 const TREES_AT_ONCE := 6
 const ATTACK_TIME := 0.6  # one blow: drawn back, struck, recovered
 const FIGHTING := 6.0  # seconds a health bar stays after the last blow
+var fires := {}  # id -> {node, pos}
 var _dying: Array = []  # creatures falling: {node, t}
 const SIGHT := 16  # tiles about the player that a new view waits for
 var _known := {}  # map id -> [map, terrain, what stands in each chunk]
@@ -80,6 +81,9 @@ func load_map(map_id: String) -> void:
 		entry.node.queue_free()
 	movers.clear()
 	loot.clear()
+	for entry in fires.values():
+		entry.node.queue_free()
+	fires.clear()
 	objects.clear()
 	_roofs.clear()
 	_chunks.clear()
@@ -112,6 +116,20 @@ func load_map(map_id: String) -> void:
 	env.fog_light_color = Style.sky(Color(map.def.sky))
 	see_from(13.0, null)
 	env.fog_density = 1.0
+
+## Throws away everything drawn and draws it again, after the look has changed.
+func restyle() -> void:
+	Textures.forget()
+	Terrain.forget()
+	_known.clear()
+	for child in get_children():
+		if child is DirectionalLight3D:
+			child.light_color = Style.SUN
+	_env.environment.ambient_light_color = Style.SHADOW
+	if map != null:
+		var id := map.id
+		map = null
+		load_map(id)
 
 ## Keeps the fog and the far plane in step with how far back the camera sits.
 func see_from(distance: float, camera: Camera3D) -> void:
@@ -396,6 +414,18 @@ func apply(s: Dictionary) -> void:
 				gone.node.queue_free()
 			movers.erase(key)
 	_show_hazards(s.hazards)
+	var alight := {}
+	for f in s.get("fires", []):
+		alight[f.id] = true
+		if not fires.has(f.id):
+			var node := Models.campfire()
+			node.position = ground_at(f.pos)
+			add_child(node)
+			fires[f.id] = {"node": node, "pos": f.pos}
+	for id in fires.keys():
+		if not alight.has(id):
+			fires[id].node.queue_free()
+			fires.erase(id)
 	var here := {}
 	for g in s.ground:
 		here[g.id] = true
@@ -635,6 +665,10 @@ func _process(delta: float) -> void:
 		if fx.grow > 0.0:
 			fx.node.scale = Vector3.ONE * (1.0 + fx.grow * fx.t) * (1.0 - fx.t * fx.t)
 	_clock += delta
+	for f in fires.values():
+		var flame: Node3D = f.node.get_node("flame")
+		flame.scale = Vector3(1.0, 0.85 + 0.2 * absf(sin(_clock * 9.0 + f.pos.x)), 1.0)
+		flame.rotation.y += delta * 3.0
 	if _stars and is_instance_valid(_stars):
 		_stars.position = Vector3(_around.x, 0, _around.y)
 	_hide_roofs()
