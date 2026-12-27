@@ -199,6 +199,10 @@ func _tile_at(mouse: Vector2) -> Vector2i:
 		level = maxf(view.terrain.height(hit.x, hit.z), Terrain.WATER_LEVEL)
 	return Vector2i(floori(hit.x), floori(hit.z))
 
+const TREE_REMARKS := {"oak": "A tree. It would burn well.", "pine": "Sharp-smelling and sticky with sap.",
+	"snow_pine": "Bowed a little under its snow.", "palm": "All trunk, with a tuft on top.",
+	"dead_tree": "It gave up some time ago. Still wood."}
+
 ## Everything under the pointer as [[label, callable], ...], best first.
 func _pick(mouse: Vector2) -> Array:
 	var found: Array = []  # [distance in pixels, label, callable]
@@ -229,7 +233,7 @@ func _pick(mouse: Vector2) -> Array:
 				var gap: int = int(kind.level) - int(hud.snapshot.you.level)
 				entry.append_array([int(kind.level), Color("#40ff40") if gap < -3 else (Color("#ffff30") if gap < 3 else Color("#ff4040"))])
 			found.append(entry)
-			extra.append(["Examine %s" % kind.name, examine.call("%s, level %d." % [kind.name, kind.level] if kind.hostile else kind.name + "."), "Examine", kind.name, Color("#ffff30")])
+			extra.append(["Examine %s" % kind.name, examine.call(kind.examine + (" (Level %d.)" % kind.level if kind.hostile else "")), "Examine", kind.name, Color("#ffff30")])
 			continue
 		if key.begins_with("p"):
 			var trade: Callable = send.call({"t": "interact", "kind": "player", "id": id})
@@ -265,6 +269,7 @@ func _pick(mouse: Vector2) -> Array:
 				if d >= 0:
 					var named: String = GameMap.TREES[kind]
 					found.append([d + 7.0, "Chop down %s" % named, send.call({"t": "chop", "x": at.x, "y": at.y}), "Chop down", named, Color("#30ffff")])
+					extra.append(["Examine %s" % named, examine.call(TREE_REMARKS[kind]), "Examine", named, Color("#30ffff")])
 	for id in view.fires:
 		var d: float = near.call(view.fires[id].node.position + Vector3(0, 0.3, 0), 30.0)
 		if d >= 0:
@@ -275,6 +280,7 @@ func _pick(mouse: Vector2) -> Array:
 		if d >= 0:
 			var label: String = DB.item(g.item).name + (" x%d" % g.qty if g.qty > 1 else "")
 			found.append([d + 6.0, "Take %s" % label, send.call({"t": "interact", "kind": "ground", "id": g.id}), "Take", label, Color("#ff9040")])
+			extra.append(["Examine %s" % label, examine.call(DB.item(g.item).examine), "Examine", label, Color("#ff9040")])
 	for id in view.objects:
 		var obj: Dictionary = view.map.objects[id]
 		var def: Dictionary = DB.table("objects")[obj.type]
@@ -287,7 +293,7 @@ func _pick(mouse: Vector2) -> Array:
 					found.append([d + 4.0 + n * 0.1, "%s %s" % [verb, def.name], send.call({"t": "interact", "kind": "object", "id": obj.id, "action": verb}), verb, def.name, Color("#30ffff")])
 			else:
 				found.append([d + 4.0, "%s %s" % [def.action, def.name], send.call({"t": "interact", "kind": "object", "id": obj.id}), def.action, def.name, Color("#30ffff")])
-			extra.append(["Examine %s" % def.name, examine.call(def.name + (". Requires %s level %d." % [Skills.title(def.skill), def.level] if def.has("skill") else ".")), "Examine", def.name, Color("#30ffff")])
+			extra.append(["Examine %s" % def.name, examine.call(def.examine + (" (%s level %d.)" % [Skills.title(def.skill), def.level] if def.has("skill") else "")), "Examine", def.name, Color("#30ffff")])
 	found.sort_custom(func(a, b): return a[0] < b[0])
 	var entries: Array = []
 	for f in found:

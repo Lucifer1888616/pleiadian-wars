@@ -900,6 +900,10 @@ func _slot_of(item: String) -> int:
 			return i
 	return -1
 
+func _examine_item(item: String) -> Callable:
+	var def := DB.item(item)
+	return func(): log_line("%s (Worth about %d stellar marks.)" % [def.examine, def.value])
+
 func _inventory_entries(slot: int, item: String) -> Array:
 	var def := DB.item(item)
 	var entries: Array = []
@@ -938,7 +942,7 @@ func _inventory_entries(slot: int, item: String) -> Array:
 				entries.append(["Open", item_cmd.call("open")])
 			entries.append(["Drop", item_cmd.call("drop")])
 			entries.append(["Drop all of these", send.call({"t": "drop_all", "slot": slot})])
-	entries.append(["Examine", func(): log_line("%s. Worth about %d stellar marks." % [def.name, def.value])])
+	entries.append(["Examine", _examine_item(item)])
 	return entries
 
 ## The book in the pack shows how long until it can be read again.
@@ -1302,7 +1306,7 @@ func _refresh_windows() -> void:
 					if button == MOUSE_BUTTON_LEFT:
 						take.call(1).call()
 					else:
-						open_menu([["Withdraw 1", take.call(1)], ["Withdraw 5", take.call(5)], ["Withdraw 10", take.call(10)], ["Withdraw All", take.call(1000000000)]]))
+						open_menu([["Withdraw 1", take.call(1)], ["Withdraw 5", take.call(5)], ["Withdraw 10", take.call(10)], ["Withdraw All", take.call(1000000000)], ["Examine", _examine_item(id)]]))
 				slot.name = id
 				slot.visible = bank_match(id, _bank_search)
 				grid.add_child(slot)
@@ -1330,7 +1334,7 @@ func _refresh_windows() -> void:
 					if button == MOUSE_BUTTON_LEFT:
 						buy.call(1).call()
 					else:
-						open_menu([["Buy 1", buy.call(1)], ["Buy 5", buy.call(5)], ["Buy 10", buy.call(10)], ["Buy 100", buy.call(100)]]))
+						open_menu([["Buy 1", buy.call(1)], ["Buy 5", buy.call(5)], ["Buy 10", buy.call(10)], ["Buy 100", buy.call(100)], ["Examine", _examine_item(id)]]))
 				cell.add_child(slot)
 				var rank := ""
 				if entry is Dictionary and int(snapshot.you.faction.get(entry.faction, 0)) < int(entry.rep):

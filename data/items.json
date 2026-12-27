@@ -4,7 +4,8 @@
   "icon": "coin",
   "color": "#c8884a",
   "value": 1,
-  "stack": true
+  "stack": true,
+  "examine": "Money, or what once was."
  },
  "arrows": {
   "name": "Ash arrows",
@@ -12,7 +13,8 @@
   "color": "#c9b48a",
   "value": 1,
   "stack": true,
-  "ammo_item": true
+  "ammo_item": true,
+  "examine": "Straight enough. Point goes forwards."
  },
  "sigil_stone": {
   "name": "Sigil stone",
@@ -20,7 +22,8 @@
   "color": "#9df2d0",
   "value": 1,
   "stack": true,
-  "ammo_item": true
+  "ammo_item": true,
+  "examine": "It catches light that is not there."
  },
  "pickaxe": {
   "name": "Bronze pickaxe",
@@ -28,7 +31,8 @@
   "color": "#c08a50",
   "value": 12,
   "tool": true,
-  "tool_for": "pickaxe"
+  "tool_for": "pickaxe",
+  "examine": "Rock gives way to it, eventually."
  },
  "hatchet": {
   "name": "Bronze hatchet",
@@ -36,14 +40,16 @@
   "color": "#c08a50",
   "value": 12,
   "tool": true,
-  "tool_for": "hatchet"
+  "tool_for": "hatchet",
+  "examine": "A heavy head on a long haft."
  },
  "fishing_net": {
   "name": "Fishing net",
   "icon": "net",
   "color": "#b9a77c",
   "value": 6,
-  "tool": true
+  "tool": true,
+  "examine": "Mostly holes, usefully arranged."
  },
  "tinderbox": {
   "name": "Tinderbox",
@@ -51,19 +57,22 @@
   "color": "#8a6a3a",
   "value": 4,
   "tool": true,
-  "lights": true
+  "lights": true,
+  "examine": "Flint, steel and a little hope."
  },
  "bronze_ore": {
   "name": "Bronze ore",
   "icon": "ore",
   "color": "#b9824a",
-  "value": 7
+  "value": 7,
+  "examine": "Bronze still locked in its rock."
  },
  "bronze_bar": {
   "name": "Bronze bar",
   "icon": "bar",
   "color": "#b9824a",
-  "value": 14
+  "value": 14,
+  "examine": "A bar of Bronze, ready for the anvil."
  },
  "bronze_dagger": {
   "name": "Bronze dagger",
@@ -80,7 +89,8 @@
   "two_handed": false,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "Short, quick and easy to hide."
  },
  "bronze_shortsword": {
   "name": "Bronze shortsword",
@@ -97,7 +107,8 @@
   "two_handed": false,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "Bronze, with an edge worth respecting."
  },
  "bronze_longsword": {
   "name": "Bronze longsword",
@@ -114,7 +125,8 @@
   "two_handed": false,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "Bronze, with an edge worth respecting."
  },
  "bronze_bastard": {
   "name": "Bronze bastard sword",
@@ -131,7 +143,8 @@
   "two_handed": false,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "Bronze, with an edge worth respecting."
  },
  "bronze_greatsword": {
   "name": "Bronze greatsword",
@@ -148,7 +161,8 @@
   "two_handed": true,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "Bronze, with an edge worth respecting."
  },
  "bronze_battleaxe": {
   "name": "Bronze battleaxe",
@@ -165,7 +179,8 @@
   "two_handed": true,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "A heavy head on a long haft."
  },
  "bronze_warhammer": {
   "name": "Bronze warhammer",
@@ -182,7 +197,8 @@
   "two_handed": true,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "bronze_mace": {
   "name": "Bronze mace",
@@ -199,7 +215,8 @@
   "two_handed": false,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "bronze_spear": {
   "name": "Bronze spear",
@@ -216,7 +233,8 @@
   "two_handed": false,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "bronze_halberd": {
   "name": "Bronze halberd",
@@ -233,7 +251,8 @@
   "two_handed": true,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "bronze_glaive": {
   "name": "Bronze glaive",
@@ -250,7 +269,8 @@
   "two_handed": true,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "bronze_scimitar": {
   "name": "Bronze scimitar",
@@ -267,7 +287,8 @@
   "two_handed": false,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "bronze_khopesh": {
   "name": "Bronze khopesh",
@@ -284,7 +305,8 @@
   "two_handed": false,
   "req": {
    "attack": 1
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "bronze_head": {
   "name": "Bronze helm",
@@ -296,7 +318,8 @@
   "defence": 3,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "bronze_body": {
   "name": "Bronze platebody",
@@ -308,7 +331,8 @@
   "defence": 7,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "bronze_legs": {
   "name": "Bronze platelegs",
@@ -320,7 +344,8 @@
   "defence": 4,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "bronze_hands": {
   "name": "Bronze gauntlets",
@@ -332,7 +357,8 @@
   "defence": 2,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "bronze_feet": {
   "name": "Bronze sabatons",
@@ -344,7 +370,8 @@
   "defence": 2,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "bronze_shield": {
   "name": "Bronze shield",
@@ -356,19 +383,22 @@
   "defence": 5,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "iron_ore": {
   "name": "Iron ore",
   "icon": "ore",
   "color": "#8a8f96",
-  "value": 10
+  "value": 10,
+  "examine": "Iron still locked in its rock."
  },
  "iron_bar": {
   "name": "Iron bar",
   "icon": "bar",
   "color": "#8a8f96",
-  "value": 21
+  "value": 21,
+  "examine": "A bar of Iron, ready for the anvil."
  },
  "iron_dagger": {
   "name": "Iron dagger",
@@ -385,7 +415,8 @@
   "two_handed": false,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "Short, quick and easy to hide."
  },
  "iron_shortsword": {
   "name": "Iron shortsword",
@@ -402,7 +433,8 @@
   "two_handed": false,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "Iron, with an edge worth respecting."
  },
  "iron_longsword": {
   "name": "Iron longsword",
@@ -419,7 +451,8 @@
   "two_handed": false,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "Iron, with an edge worth respecting."
  },
  "iron_bastard": {
   "name": "Iron bastard sword",
@@ -436,7 +469,8 @@
   "two_handed": false,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "Iron, with an edge worth respecting."
  },
  "iron_greatsword": {
   "name": "Iron greatsword",
@@ -453,7 +487,8 @@
   "two_handed": true,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "Iron, with an edge worth respecting."
  },
  "iron_battleaxe": {
   "name": "Iron battleaxe",
@@ -470,7 +505,8 @@
   "two_handed": true,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "A heavy head on a long haft."
  },
  "iron_warhammer": {
   "name": "Iron warhammer",
@@ -487,7 +523,8 @@
   "two_handed": true,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "iron_mace": {
   "name": "Iron mace",
@@ -504,7 +541,8 @@
   "two_handed": false,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "iron_spear": {
   "name": "Iron spear",
@@ -521,7 +559,8 @@
   "two_handed": false,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "iron_halberd": {
   "name": "Iron halberd",
@@ -538,7 +577,8 @@
   "two_handed": true,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "iron_glaive": {
   "name": "Iron glaive",
@@ -555,7 +595,8 @@
   "two_handed": true,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "iron_scimitar": {
   "name": "Iron scimitar",
@@ -572,7 +613,8 @@
   "two_handed": false,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "iron_khopesh": {
   "name": "Iron khopesh",
@@ -589,7 +631,8 @@
   "two_handed": false,
   "req": {
    "attack": 10
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "iron_head": {
   "name": "Iron helm",
@@ -601,7 +644,8 @@
   "defence": 6,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "iron_body": {
   "name": "Iron platebody",
@@ -613,7 +657,8 @@
   "defence": 13,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "iron_legs": {
   "name": "Iron platelegs",
@@ -625,7 +670,8 @@
   "defence": 9,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "iron_hands": {
   "name": "Iron gauntlets",
@@ -637,7 +683,8 @@
   "defence": 3,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "iron_feet": {
   "name": "Iron sabatons",
@@ -649,7 +696,8 @@
   "defence": 3,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "iron_shield": {
   "name": "Iron shield",
@@ -661,19 +709,22 @@
   "defence": 10,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "steel_ore": {
   "name": "Steel ore",
   "icon": "ore",
   "color": "#b8c0c8",
-  "value": 17
+  "value": 17,
+  "examine": "Steel still locked in its rock."
  },
  "steel_bar": {
   "name": "Steel bar",
   "icon": "bar",
   "color": "#b8c0c8",
-  "value": 34
+  "value": 34,
+  "examine": "A bar of Steel, ready for the anvil."
  },
  "steel_dagger": {
   "name": "Steel dagger",
@@ -690,7 +741,8 @@
   "two_handed": false,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "Short, quick and easy to hide."
  },
  "steel_shortsword": {
   "name": "Steel shortsword",
@@ -707,7 +759,8 @@
   "two_handed": false,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "Steel, with an edge worth respecting."
  },
  "steel_longsword": {
   "name": "Steel longsword",
@@ -724,7 +777,8 @@
   "two_handed": false,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "Steel, with an edge worth respecting."
  },
  "steel_bastard": {
   "name": "Steel bastard sword",
@@ -741,7 +795,8 @@
   "two_handed": false,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "Steel, with an edge worth respecting."
  },
  "steel_greatsword": {
   "name": "Steel greatsword",
@@ -758,7 +813,8 @@
   "two_handed": true,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "Steel, with an edge worth respecting."
  },
  "steel_battleaxe": {
   "name": "Steel battleaxe",
@@ -775,7 +831,8 @@
   "two_handed": true,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "A heavy head on a long haft."
  },
  "steel_warhammer": {
   "name": "Steel warhammer",
@@ -792,7 +849,8 @@
   "two_handed": true,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "steel_mace": {
   "name": "Steel mace",
@@ -809,7 +867,8 @@
   "two_handed": false,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "steel_spear": {
   "name": "Steel spear",
@@ -826,7 +885,8 @@
   "two_handed": false,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "steel_halberd": {
   "name": "Steel halberd",
@@ -843,7 +903,8 @@
   "two_handed": true,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "steel_glaive": {
   "name": "Steel glaive",
@@ -860,7 +921,8 @@
   "two_handed": true,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "steel_scimitar": {
   "name": "Steel scimitar",
@@ -877,7 +939,8 @@
   "two_handed": false,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "steel_khopesh": {
   "name": "Steel khopesh",
@@ -894,7 +957,8 @@
   "two_handed": false,
   "req": {
    "attack": 20
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "steel_head": {
   "name": "Steel helm",
@@ -906,7 +970,8 @@
   "defence": 9,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "steel_body": {
   "name": "Steel platebody",
@@ -918,7 +983,8 @@
   "defence": 20,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "steel_legs": {
   "name": "Steel platelegs",
@@ -930,7 +996,8 @@
   "defence": 14,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "steel_hands": {
   "name": "Steel gauntlets",
@@ -942,7 +1009,8 @@
   "defence": 4,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "steel_feet": {
   "name": "Steel sabatons",
@@ -954,7 +1022,8 @@
   "defence": 4,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "steel_shield": {
   "name": "Steel shield",
@@ -966,19 +1035,22 @@
   "defence": 14,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "silversteel_ore": {
   "name": "Silversteel ore",
   "icon": "ore",
   "color": "#dfe6ee",
-  "value": 28
+  "value": 28,
+  "examine": "Silversteel still locked in its rock."
  },
  "silversteel_bar": {
   "name": "Silversteel bar",
   "icon": "bar",
   "color": "#dfe6ee",
-  "value": 57
+  "value": 57,
+  "examine": "A bar of Silversteel, ready for the anvil."
  },
  "silversteel_dagger": {
   "name": "Silversteel dagger",
@@ -995,7 +1067,8 @@
   "two_handed": false,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "Short, quick and easy to hide."
  },
  "silversteel_shortsword": {
   "name": "Silversteel shortsword",
@@ -1012,7 +1085,8 @@
   "two_handed": false,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "Silversteel, with an edge worth respecting."
  },
  "silversteel_longsword": {
   "name": "Silversteel longsword",
@@ -1029,7 +1103,8 @@
   "two_handed": false,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "Silversteel, with an edge worth respecting."
  },
  "silversteel_bastard": {
   "name": "Silversteel bastard sword",
@@ -1046,7 +1121,8 @@
   "two_handed": false,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "Silversteel, with an edge worth respecting."
  },
  "silversteel_greatsword": {
   "name": "Silversteel greatsword",
@@ -1063,7 +1139,8 @@
   "two_handed": true,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "Silversteel, with an edge worth respecting."
  },
  "silversteel_battleaxe": {
   "name": "Silversteel battleaxe",
@@ -1080,7 +1157,8 @@
   "two_handed": true,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "A heavy head on a long haft."
  },
  "silversteel_warhammer": {
   "name": "Silversteel warhammer",
@@ -1097,7 +1175,8 @@
   "two_handed": true,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "silversteel_mace": {
   "name": "Silversteel mace",
@@ -1114,7 +1193,8 @@
   "two_handed": false,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "silversteel_spear": {
   "name": "Silversteel spear",
@@ -1131,7 +1211,8 @@
   "two_handed": false,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "silversteel_halberd": {
   "name": "Silversteel halberd",
@@ -1148,7 +1229,8 @@
   "two_handed": true,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "silversteel_glaive": {
   "name": "Silversteel glaive",
@@ -1165,7 +1247,8 @@
   "two_handed": true,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "silversteel_scimitar": {
   "name": "Silversteel scimitar",
@@ -1182,7 +1265,8 @@
   "two_handed": false,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "silversteel_khopesh": {
   "name": "Silversteel khopesh",
@@ -1199,7 +1283,8 @@
   "two_handed": false,
   "req": {
    "attack": 30
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "silversteel_head": {
   "name": "Silversteel helm",
@@ -1211,7 +1296,8 @@
   "defence": 12,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "silversteel_body": {
   "name": "Silversteel platebody",
@@ -1223,7 +1309,8 @@
   "defence": 26,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "silversteel_legs": {
   "name": "Silversteel platelegs",
@@ -1235,7 +1322,8 @@
   "defence": 18,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "silversteel_hands": {
   "name": "Silversteel gauntlets",
@@ -1247,7 +1335,8 @@
   "defence": 6,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "silversteel_feet": {
   "name": "Silversteel sabatons",
@@ -1259,7 +1348,8 @@
   "defence": 6,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "silversteel_shield": {
   "name": "Silversteel shield",
@@ -1271,19 +1361,22 @@
   "defence": 19,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "mithralite_ore": {
   "name": "Mithralite ore",
   "icon": "ore",
   "color": "#7f9ff0",
-  "value": 48
+  "value": 48,
+  "examine": "Mithralite still locked in its rock."
  },
  "mithralite_bar": {
   "name": "Mithralite bar",
   "icon": "bar",
   "color": "#7f9ff0",
-  "value": 97
+  "value": 97,
+  "examine": "A bar of Mithralite, ready for the anvil."
  },
  "mithralite_dagger": {
   "name": "Mithralite dagger",
@@ -1300,7 +1393,8 @@
   "two_handed": false,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "Short, quick and easy to hide."
  },
  "mithralite_shortsword": {
   "name": "Mithralite shortsword",
@@ -1317,7 +1411,8 @@
   "two_handed": false,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "Mithralite, with an edge worth respecting."
  },
  "mithralite_longsword": {
   "name": "Mithralite longsword",
@@ -1334,7 +1429,8 @@
   "two_handed": false,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "Mithralite, with an edge worth respecting."
  },
  "mithralite_bastard": {
   "name": "Mithralite bastard sword",
@@ -1351,7 +1447,8 @@
   "two_handed": false,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "Mithralite, with an edge worth respecting."
  },
  "mithralite_greatsword": {
   "name": "Mithralite greatsword",
@@ -1368,7 +1465,8 @@
   "two_handed": true,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "Mithralite, with an edge worth respecting."
  },
  "mithralite_battleaxe": {
   "name": "Mithralite battleaxe",
@@ -1385,7 +1483,8 @@
   "two_handed": true,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "A heavy head on a long haft."
  },
  "mithralite_warhammer": {
   "name": "Mithralite warhammer",
@@ -1402,7 +1501,8 @@
   "two_handed": true,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "mithralite_mace": {
   "name": "Mithralite mace",
@@ -1419,7 +1519,8 @@
   "two_handed": false,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "mithralite_spear": {
   "name": "Mithralite spear",
@@ -1436,7 +1537,8 @@
   "two_handed": false,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "mithralite_halberd": {
   "name": "Mithralite halberd",
@@ -1453,7 +1555,8 @@
   "two_handed": true,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "mithralite_glaive": {
   "name": "Mithralite glaive",
@@ -1470,7 +1573,8 @@
   "two_handed": true,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "mithralite_scimitar": {
   "name": "Mithralite scimitar",
@@ -1487,7 +1591,8 @@
   "two_handed": false,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "mithralite_khopesh": {
   "name": "Mithralite khopesh",
@@ -1504,7 +1609,8 @@
   "two_handed": false,
   "req": {
    "attack": 40
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "mithralite_head": {
   "name": "Mithralite helm",
@@ -1516,7 +1622,8 @@
   "defence": 15,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "mithralite_body": {
   "name": "Mithralite platebody",
@@ -1528,7 +1635,8 @@
   "defence": 33,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "mithralite_legs": {
   "name": "Mithralite platelegs",
@@ -1540,7 +1648,8 @@
   "defence": 22,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "mithralite_hands": {
   "name": "Mithralite gauntlets",
@@ -1552,7 +1661,8 @@
   "defence": 8,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "mithralite_feet": {
   "name": "Mithralite sabatons",
@@ -1564,7 +1674,8 @@
   "defence": 8,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "mithralite_shield": {
   "name": "Mithralite shield",
@@ -1576,19 +1687,22 @@
   "defence": 24,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "adamantine_ore": {
   "name": "Adamantine ore",
   "icon": "ore",
   "color": "#5d8a70",
-  "value": 84
+  "value": 84,
+  "examine": "Adamantine still locked in its rock."
  },
  "adamantine_bar": {
   "name": "Adamantine bar",
   "icon": "bar",
   "color": "#5d8a70",
-  "value": 168
+  "value": 168,
+  "examine": "A bar of Adamantine, ready for the anvil."
  },
  "adamantine_dagger": {
   "name": "Adamantine dagger",
@@ -1605,7 +1719,8 @@
   "two_handed": false,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "Short, quick and easy to hide."
  },
  "adamantine_shortsword": {
   "name": "Adamantine shortsword",
@@ -1622,7 +1737,8 @@
   "two_handed": false,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "Adamantine, with an edge worth respecting."
  },
  "adamantine_longsword": {
   "name": "Adamantine longsword",
@@ -1639,7 +1755,8 @@
   "two_handed": false,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "Adamantine, with an edge worth respecting."
  },
  "adamantine_bastard": {
   "name": "Adamantine bastard sword",
@@ -1656,7 +1773,8 @@
   "two_handed": false,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "Adamantine, with an edge worth respecting."
  },
  "adamantine_greatsword": {
   "name": "Adamantine greatsword",
@@ -1673,7 +1791,8 @@
   "two_handed": true,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "Adamantine, with an edge worth respecting."
  },
  "adamantine_battleaxe": {
   "name": "Adamantine battleaxe",
@@ -1690,7 +1809,8 @@
   "two_handed": true,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "A heavy head on a long haft."
  },
  "adamantine_warhammer": {
   "name": "Adamantine warhammer",
@@ -1707,7 +1827,8 @@
   "two_handed": true,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "adamantine_mace": {
   "name": "Adamantine mace",
@@ -1724,7 +1845,8 @@
   "two_handed": false,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "adamantine_spear": {
   "name": "Adamantine spear",
@@ -1741,7 +1863,8 @@
   "two_handed": false,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "adamantine_halberd": {
   "name": "Adamantine halberd",
@@ -1758,7 +1881,8 @@
   "two_handed": true,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "adamantine_glaive": {
   "name": "Adamantine glaive",
@@ -1775,7 +1899,8 @@
   "two_handed": true,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "adamantine_scimitar": {
   "name": "Adamantine scimitar",
@@ -1792,7 +1917,8 @@
   "two_handed": false,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "adamantine_khopesh": {
   "name": "Adamantine khopesh",
@@ -1809,7 +1935,8 @@
   "two_handed": false,
   "req": {
    "attack": 50
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "adamantine_head": {
   "name": "Adamantine helm",
@@ -1821,7 +1948,8 @@
   "defence": 19,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "adamantine_body": {
   "name": "Adamantine platebody",
@@ -1833,7 +1961,8 @@
   "defence": 42,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "adamantine_legs": {
   "name": "Adamantine platelegs",
@@ -1845,7 +1974,8 @@
   "defence": 28,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "adamantine_hands": {
   "name": "Adamantine gauntlets",
@@ -1857,7 +1987,8 @@
   "defence": 10,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "adamantine_feet": {
   "name": "Adamantine sabatons",
@@ -1869,7 +2000,8 @@
   "defence": 10,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "adamantine_shield": {
   "name": "Adamantine shield",
@@ -1881,19 +2013,22 @@
   "defence": 30,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "emeraldsteel_ore": {
   "name": "Emeraldsteel ore",
   "icon": "ore",
   "color": "#2fbf7a",
-  "value": 145
+  "value": 145,
+  "examine": "Emeraldsteel still locked in its rock."
  },
  "emeraldsteel_bar": {
   "name": "Emeraldsteel bar",
   "icon": "bar",
   "color": "#2fbf7a",
-  "value": 291
+  "value": 291,
+  "examine": "A bar of Emeraldsteel, ready for the anvil."
  },
  "emeraldsteel_dagger": {
   "name": "Emeraldsteel dagger",
@@ -1910,7 +2045,8 @@
   "two_handed": false,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "Short, quick and easy to hide."
  },
  "emeraldsteel_shortsword": {
   "name": "Emeraldsteel shortsword",
@@ -1927,7 +2063,8 @@
   "two_handed": false,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "Emeraldsteel, with an edge worth respecting."
  },
  "emeraldsteel_longsword": {
   "name": "Emeraldsteel longsword",
@@ -1944,7 +2081,8 @@
   "two_handed": false,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "Emeraldsteel, with an edge worth respecting."
  },
  "emeraldsteel_bastard": {
   "name": "Emeraldsteel bastard sword",
@@ -1961,7 +2099,8 @@
   "two_handed": false,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "Emeraldsteel, with an edge worth respecting."
  },
  "emeraldsteel_greatsword": {
   "name": "Emeraldsteel greatsword",
@@ -1978,7 +2117,8 @@
   "two_handed": true,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "Emeraldsteel, with an edge worth respecting."
  },
  "emeraldsteel_battleaxe": {
   "name": "Emeraldsteel battleaxe",
@@ -1995,7 +2135,8 @@
   "two_handed": true,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "A heavy head on a long haft."
  },
  "emeraldsteel_warhammer": {
   "name": "Emeraldsteel warhammer",
@@ -2012,7 +2153,8 @@
   "two_handed": true,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "emeraldsteel_mace": {
   "name": "Emeraldsteel mace",
@@ -2029,7 +2171,8 @@
   "two_handed": false,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "emeraldsteel_spear": {
   "name": "Emeraldsteel spear",
@@ -2046,7 +2189,8 @@
   "two_handed": false,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "emeraldsteel_halberd": {
   "name": "Emeraldsteel halberd",
@@ -2063,7 +2207,8 @@
   "two_handed": true,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "emeraldsteel_glaive": {
   "name": "Emeraldsteel glaive",
@@ -2080,7 +2225,8 @@
   "two_handed": true,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "emeraldsteel_scimitar": {
   "name": "Emeraldsteel scimitar",
@@ -2097,7 +2243,8 @@
   "two_handed": false,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "emeraldsteel_khopesh": {
   "name": "Emeraldsteel khopesh",
@@ -2114,7 +2261,8 @@
   "two_handed": false,
   "req": {
    "attack": 60
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "emeraldsteel_head": {
   "name": "Emeraldsteel helm",
@@ -2126,7 +2274,8 @@
   "defence": 23,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "emeraldsteel_body": {
   "name": "Emeraldsteel platebody",
@@ -2138,7 +2287,8 @@
   "defence": 51,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "emeraldsteel_legs": {
   "name": "Emeraldsteel platelegs",
@@ -2150,7 +2300,8 @@
   "defence": 34,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "emeraldsteel_hands": {
   "name": "Emeraldsteel gauntlets",
@@ -2162,7 +2313,8 @@
   "defence": 12,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "emeraldsteel_feet": {
   "name": "Emeraldsteel sabatons",
@@ -2174,7 +2326,8 @@
   "defence": 12,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "emeraldsteel_shield": {
   "name": "Emeraldsteel shield",
@@ -2186,19 +2339,22 @@
   "defence": 37,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "sapphiresteel_ore": {
   "name": "Sapphiresteel ore",
   "icon": "ore",
   "color": "#2f6fd8",
-  "value": 253
+  "value": 253,
+  "examine": "Sapphiresteel still locked in its rock."
  },
  "sapphiresteel_bar": {
   "name": "Sapphiresteel bar",
   "icon": "bar",
   "color": "#2f6fd8",
-  "value": 506
+  "value": 506,
+  "examine": "A bar of Sapphiresteel, ready for the anvil."
  },
  "sapphiresteel_dagger": {
   "name": "Sapphiresteel dagger",
@@ -2215,7 +2371,8 @@
   "two_handed": false,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "Short, quick and easy to hide."
  },
  "sapphiresteel_shortsword": {
   "name": "Sapphiresteel shortsword",
@@ -2232,7 +2389,8 @@
   "two_handed": false,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "Sapphiresteel, with an edge worth respecting."
  },
  "sapphiresteel_longsword": {
   "name": "Sapphiresteel longsword",
@@ -2249,7 +2407,8 @@
   "two_handed": false,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "Sapphiresteel, with an edge worth respecting."
  },
  "sapphiresteel_bastard": {
   "name": "Sapphiresteel bastard sword",
@@ -2266,7 +2425,8 @@
   "two_handed": false,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "Sapphiresteel, with an edge worth respecting."
  },
  "sapphiresteel_greatsword": {
   "name": "Sapphiresteel greatsword",
@@ -2283,7 +2443,8 @@
   "two_handed": true,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "Sapphiresteel, with an edge worth respecting."
  },
  "sapphiresteel_battleaxe": {
   "name": "Sapphiresteel battleaxe",
@@ -2300,7 +2461,8 @@
   "two_handed": true,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "A heavy head on a long haft."
  },
  "sapphiresteel_warhammer": {
   "name": "Sapphiresteel warhammer",
@@ -2317,7 +2479,8 @@
   "two_handed": true,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "sapphiresteel_mace": {
   "name": "Sapphiresteel mace",
@@ -2334,7 +2497,8 @@
   "two_handed": false,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "sapphiresteel_spear": {
   "name": "Sapphiresteel spear",
@@ -2351,7 +2515,8 @@
   "two_handed": false,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "sapphiresteel_halberd": {
   "name": "Sapphiresteel halberd",
@@ -2368,7 +2533,8 @@
   "two_handed": true,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "sapphiresteel_glaive": {
   "name": "Sapphiresteel glaive",
@@ -2385,7 +2551,8 @@
   "two_handed": true,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "sapphiresteel_scimitar": {
   "name": "Sapphiresteel scimitar",
@@ -2402,7 +2569,8 @@
   "two_handed": false,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "sapphiresteel_khopesh": {
   "name": "Sapphiresteel khopesh",
@@ -2419,7 +2587,8 @@
   "two_handed": false,
   "req": {
    "attack": 70
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "sapphiresteel_head": {
   "name": "Sapphiresteel helm",
@@ -2431,7 +2600,8 @@
   "defence": 27,
   "req": {
    "defense": 70
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "sapphiresteel_body": {
   "name": "Sapphiresteel platebody",
@@ -2443,7 +2613,8 @@
   "defence": 59,
   "req": {
    "defense": 70
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "sapphiresteel_legs": {
   "name": "Sapphiresteel platelegs",
@@ -2455,7 +2626,8 @@
   "defence": 40,
   "req": {
    "defense": 70
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "sapphiresteel_hands": {
   "name": "Sapphiresteel gauntlets",
@@ -2467,7 +2639,8 @@
   "defence": 14,
   "req": {
    "defense": 70
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "sapphiresteel_feet": {
   "name": "Sapphiresteel sabatons",
@@ -2479,7 +2652,8 @@
   "defence": 14,
   "req": {
    "defense": 70
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "sapphiresteel_shield": {
   "name": "Sapphiresteel shield",
@@ -2491,19 +2665,22 @@
   "defence": 43,
   "req": {
    "defense": 70
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "celestial_ore": {
   "name": "Celestial ore",
   "icon": "ore",
   "color": "#e8e2ff",
-  "value": 441
+  "value": 441,
+  "examine": "Celestial still locked in its rock."
  },
  "celestial_bar": {
   "name": "Celestial bar",
   "icon": "bar",
   "color": "#e8e2ff",
-  "value": 883
+  "value": 883,
+  "examine": "A bar of Celestial, ready for the anvil."
  },
  "celestial_dagger": {
   "name": "Celestial dagger",
@@ -2520,7 +2697,8 @@
   "two_handed": false,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "Short, quick and easy to hide."
  },
  "celestial_shortsword": {
   "name": "Celestial shortsword",
@@ -2537,7 +2715,8 @@
   "two_handed": false,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "Celestial, with an edge worth respecting."
  },
  "celestial_longsword": {
   "name": "Celestial longsword",
@@ -2554,7 +2733,8 @@
   "two_handed": false,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "Celestial, with an edge worth respecting."
  },
  "celestial_bastard": {
   "name": "Celestial bastard sword",
@@ -2571,7 +2751,8 @@
   "two_handed": false,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "Celestial, with an edge worth respecting."
  },
  "celestial_greatsword": {
   "name": "Celestial greatsword",
@@ -2588,7 +2769,8 @@
   "two_handed": true,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "Celestial, with an edge worth respecting."
  },
  "celestial_battleaxe": {
   "name": "Celestial battleaxe",
@@ -2605,7 +2787,8 @@
   "two_handed": true,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "A heavy head on a long haft."
  },
  "celestial_warhammer": {
   "name": "Celestial warhammer",
@@ -2622,7 +2805,8 @@
   "two_handed": true,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "celestial_mace": {
   "name": "Celestial mace",
@@ -2639,7 +2823,8 @@
   "two_handed": false,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "celestial_spear": {
   "name": "Celestial spear",
@@ -2656,7 +2841,8 @@
   "two_handed": false,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "celestial_halberd": {
   "name": "Celestial halberd",
@@ -2673,7 +2859,8 @@
   "two_handed": true,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "celestial_glaive": {
   "name": "Celestial glaive",
@@ -2690,7 +2877,8 @@
   "two_handed": true,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "celestial_scimitar": {
   "name": "Celestial scimitar",
@@ -2707,7 +2895,8 @@
   "two_handed": false,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "celestial_khopesh": {
   "name": "Celestial khopesh",
@@ -2724,7 +2913,8 @@
   "two_handed": false,
   "req": {
    "attack": 80
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "celestial_head": {
   "name": "Celestial helm",
@@ -2736,7 +2926,8 @@
   "defence": 32,
   "req": {
    "defense": 80
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "celestial_body": {
   "name": "Celestial platebody",
@@ -2748,7 +2939,8 @@
   "defence": 70,
   "req": {
    "defense": 80
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "celestial_legs": {
   "name": "Celestial platelegs",
@@ -2760,7 +2952,8 @@
   "defence": 48,
   "req": {
    "defense": 80
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "celestial_hands": {
   "name": "Celestial gauntlets",
@@ -2772,7 +2965,8 @@
   "defence": 16,
   "req": {
    "defense": 80
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "celestial_feet": {
   "name": "Celestial sabatons",
@@ -2784,7 +2978,8 @@
   "defence": 16,
   "req": {
    "defense": 80
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "celestial_shield": {
   "name": "Celestial shield",
@@ -2796,19 +2991,22 @@
   "defence": 51,
   "req": {
    "defense": 80
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "resonance_ore": {
   "name": "Divine Resonance ore",
   "icon": "ore",
   "color": "#7fe8ff",
-  "value": 771
+  "value": 771,
+  "examine": "Divine still locked in its rock."
  },
  "resonance_bar": {
   "name": "Divine Resonance bar",
   "icon": "bar",
   "color": "#7fe8ff",
-  "value": 1543
+  "value": 1543,
+  "examine": "A bar of Divine, ready for the anvil."
  },
  "resonance_dagger": {
   "name": "Divine Resonance dagger",
@@ -2825,7 +3023,8 @@
   "two_handed": false,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "Short, quick and easy to hide."
  },
  "resonance_shortsword": {
   "name": "Divine Resonance shortsword",
@@ -2842,7 +3041,8 @@
   "two_handed": false,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "Divine, with an edge worth respecting."
  },
  "resonance_longsword": {
   "name": "Divine Resonance longsword",
@@ -2859,7 +3059,8 @@
   "two_handed": false,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "Divine, with an edge worth respecting."
  },
  "resonance_bastard": {
   "name": "Divine Resonance bastard sword",
@@ -2876,7 +3077,8 @@
   "two_handed": false,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "Divine, with an edge worth respecting."
  },
  "resonance_greatsword": {
   "name": "Divine Resonance greatsword",
@@ -2893,7 +3095,8 @@
   "two_handed": true,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "Divine, with an edge worth respecting."
  },
  "resonance_battleaxe": {
   "name": "Divine Resonance battleaxe",
@@ -2910,7 +3113,8 @@
   "two_handed": true,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "A heavy head on a long haft."
  },
  "resonance_warhammer": {
   "name": "Divine Resonance warhammer",
@@ -2927,7 +3131,8 @@
   "two_handed": true,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "resonance_mace": {
   "name": "Divine Resonance mace",
@@ -2944,7 +3149,8 @@
   "two_handed": false,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "resonance_spear": {
   "name": "Divine Resonance spear",
@@ -2961,7 +3167,8 @@
   "two_handed": false,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "resonance_halberd": {
   "name": "Divine Resonance halberd",
@@ -2978,7 +3185,8 @@
   "two_handed": true,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "resonance_glaive": {
   "name": "Divine Resonance glaive",
@@ -2995,7 +3203,8 @@
   "two_handed": true,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "resonance_scimitar": {
   "name": "Divine Resonance scimitar",
@@ -3012,7 +3221,8 @@
   "two_handed": false,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "resonance_khopesh": {
   "name": "Divine Resonance khopesh",
@@ -3029,7 +3239,8 @@
   "two_handed": false,
   "req": {
    "attack": 90
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "resonance_head": {
   "name": "Divine Resonance helm",
@@ -3041,7 +3252,8 @@
   "defence": 37,
   "req": {
    "defense": 90
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "resonance_body": {
   "name": "Divine Resonance platebody",
@@ -3053,7 +3265,8 @@
   "defence": 81,
   "req": {
    "defense": 90
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "resonance_legs": {
   "name": "Divine Resonance platelegs",
@@ -3065,7 +3278,8 @@
   "defence": 56,
   "req": {
    "defense": 90
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "resonance_hands": {
   "name": "Divine Resonance gauntlets",
@@ -3077,7 +3291,8 @@
   "defence": 18,
   "req": {
    "defense": 90
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "resonance_feet": {
   "name": "Divine Resonance sabatons",
@@ -3089,7 +3304,8 @@
   "defence": 18,
   "req": {
    "defense": 90
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "resonance_shield": {
   "name": "Divine Resonance shield",
@@ -3101,19 +3317,22 @@
   "defence": 59,
   "req": {
    "defense": 90
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "sevenfold_ore": {
   "name": "Sevenfold Sacred ore",
   "icon": "ore",
   "color": "#ffe27a",
-  "value": 1348
+  "value": 1348,
+  "examine": "Sevenfold still locked in its rock."
  },
  "sevenfold_bar": {
   "name": "Sevenfold Sacred bar",
   "icon": "bar",
   "color": "#ffe27a",
-  "value": 2697
+  "value": 2697,
+  "examine": "A bar of Sevenfold, ready for the anvil."
  },
  "sevenfold_dagger": {
   "name": "Sevenfold Sacred dagger",
@@ -3130,7 +3349,8 @@
   "two_handed": false,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "Short, quick and easy to hide."
  },
  "sevenfold_shortsword": {
   "name": "Sevenfold Sacred shortsword",
@@ -3147,7 +3367,8 @@
   "two_handed": false,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "Sevenfold, with an edge worth respecting."
  },
  "sevenfold_longsword": {
   "name": "Sevenfold Sacred longsword",
@@ -3164,7 +3385,8 @@
   "two_handed": false,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "Sevenfold, with an edge worth respecting."
  },
  "sevenfold_bastard": {
   "name": "Sevenfold Sacred bastard sword",
@@ -3181,7 +3403,8 @@
   "two_handed": false,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "Sevenfold, with an edge worth respecting."
  },
  "sevenfold_greatsword": {
   "name": "Sevenfold Sacred greatsword",
@@ -3198,7 +3421,8 @@
   "two_handed": true,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "Sevenfold, with an edge worth respecting."
  },
  "sevenfold_battleaxe": {
   "name": "Sevenfold Sacred battleaxe",
@@ -3215,7 +3439,8 @@
   "two_handed": true,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "A heavy head on a long haft."
  },
  "sevenfold_warhammer": {
   "name": "Sevenfold Sacred warhammer",
@@ -3232,7 +3457,8 @@
   "two_handed": true,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "sevenfold_mace": {
   "name": "Sevenfold Sacred mace",
@@ -3249,7 +3475,8 @@
   "two_handed": false,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "Subtlety is not its strength."
  },
  "sevenfold_spear": {
   "name": "Sevenfold Sacred spear",
@@ -3266,7 +3493,8 @@
   "two_handed": false,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "sevenfold_halberd": {
   "name": "Sevenfold Sacred halberd",
@@ -3283,7 +3511,8 @@
   "two_handed": true,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "sevenfold_glaive": {
   "name": "Sevenfold Sacred glaive",
@@ -3300,7 +3529,8 @@
   "two_handed": true,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "sevenfold_scimitar": {
   "name": "Sevenfold Sacred scimitar",
@@ -3317,7 +3547,8 @@
   "two_handed": false,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "sevenfold_khopesh": {
   "name": "Sevenfold Sacred khopesh",
@@ -3334,7 +3565,8 @@
   "two_handed": false,
   "req": {
    "attack": 99
-  }
+  },
+  "examine": "A curved blade, quick in the hand."
  },
  "sevenfold_head": {
   "name": "Sevenfold Sacred helm",
@@ -3346,7 +3578,8 @@
   "defence": 44,
   "req": {
    "defense": 99
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "sevenfold_body": {
   "name": "Sevenfold Sacred platebody",
@@ -3358,7 +3591,8 @@
   "defence": 97,
   "req": {
    "defense": 99
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "sevenfold_legs": {
   "name": "Sevenfold Sacred platelegs",
@@ -3370,7 +3604,8 @@
   "defence": 66,
   "req": {
    "defense": 99
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "sevenfold_hands": {
   "name": "Sevenfold Sacred gauntlets",
@@ -3382,7 +3617,8 @@
   "defence": 22,
   "req": {
    "defense": 99
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "sevenfold_feet": {
   "name": "Sevenfold Sacred sabatons",
@@ -3394,7 +3630,8 @@
   "defence": 22,
   "req": {
    "defense": 99
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "sevenfold_shield": {
   "name": "Sevenfold Sacred shield",
@@ -3406,7 +3643,8 @@
   "defence": 70,
   "req": {
    "defense": 99
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "ash_shortbow": {
   "name": "Ash shortbow",
@@ -3425,7 +3663,8 @@
   "ammo": "arrows",
   "req": {
    "archery": 1
-  }
+  },
+  "examine": "It creaks a little when drawn."
  },
  "yew_longbow": {
   "name": "Yew longbow",
@@ -3444,7 +3683,8 @@
   "ammo": "arrows",
   "req": {
    "archery": 20
-  }
+  },
+  "examine": "It creaks a little when drawn."
  },
  "crossbow": {
   "name": "Watch crossbow",
@@ -3463,7 +3703,8 @@
   "ammo": "arrows",
   "req": {
    "archery": 30
-  }
+  },
+  "examine": "It creaks a little when drawn."
  },
  "oak_shortbow": {
   "name": "Oak shortbow",
@@ -3482,7 +3723,8 @@
   "ammo": "arrows",
   "req": {
    "archery": 10
-  }
+  },
+  "examine": "It creaks a little when drawn."
  },
  "horn_crossbow": {
   "name": "Horn crossbow",
@@ -3501,7 +3743,8 @@
   "ammo": "arrows",
   "req": {
    "archery": 45
-  }
+  },
+  "examine": "It creaks a little when drawn."
  },
  "starwood_longbow": {
   "name": "Starwood longbow",
@@ -3520,7 +3763,8 @@
   "ammo": "arrows",
   "req": {
    "archery": 58
-  }
+  },
+  "examine": "It creaks a little when drawn."
  },
  "reed_scepter": {
   "name": "Reedwood sceptre",
@@ -3539,7 +3783,8 @@
   "ammo": "sigil_stone",
   "req": {
    "sorcery": 10
-  }
+  },
+  "examine": "Old wood that hums when you hold it."
  },
  "crystal_scepter": {
   "name": "Crystal sceptre",
@@ -3558,7 +3803,8 @@
   "ammo": "sigil_stone",
   "req": {
    "sorcery": 22
-  }
+  },
+  "examine": "Old wood that hums when you hold it."
  },
  "moonsilver_scepter": {
   "name": "Moonsilver sceptre",
@@ -3577,7 +3823,8 @@
   "ammo": "sigil_stone",
   "req": {
    "sorcery": 34
-  }
+  },
+  "examine": "Old wood that hums when you hold it."
  },
  "starglass_scepter": {
   "name": "Starglass sceptre",
@@ -3596,7 +3843,8 @@
   "ammo": "sigil_stone",
   "req": {
    "sorcery": 48
-  }
+  },
+  "examine": "Old wood that hums when you hold it."
  },
  "ash_quarterstaff": {
   "name": "Ash quarterstaff",
@@ -3611,7 +3859,8 @@
   "speed": 4,
   "damage": "crush",
   "two_handed": true,
-  "req": {}
+  "req": {},
+  "examine": "Old wood that hums when you hold it."
  },
  "pilgrim_scepter": {
   "name": "Pilgrim's sceptre",
@@ -3628,7 +3877,8 @@
   "two_handed": false,
   "range": 6,
   "ammo": "sigil_stone",
-  "req": {}
+  "req": {},
+  "examine": "Old wood that hums when you hold it."
  },
  "emerald_judgment": {
   "name": "Emerald Judgment",
@@ -3646,7 +3896,8 @@
   "req": {
    "attack": 80
   },
-  "legendary": true
+  "legendary": true,
+  "examine": "Emerald, with an edge worth respecting."
  },
  "sapphire_wisdom": {
   "name": "Sapphire Wisdom",
@@ -3664,7 +3915,8 @@
   "req": {
    "attack": 80
   },
-  "legendary": true
+  "legendary": true,
+  "examine": "A curved blade, quick in the hand."
  },
  "staff_seven_mysteries": {
   "name": "Staff of the Seven Mysteries",
@@ -3684,7 +3936,8 @@
   "req": {
    "sorcery": 80
   },
-  "legendary": true
+  "legendary": true,
+  "examine": "Old wood that hums when you hold it."
  },
  "blade_open_path": {
   "name": "Blade of the Open Path",
@@ -3702,7 +3955,8 @@
   "req": {
    "attack": 40
   },
-  "legendary": true
+  "legendary": true,
+  "examine": "Blade, with an edge worth respecting."
  },
  "river_khopesh": {
   "name": "Khopesh of the Sacred River",
@@ -3720,7 +3974,8 @@
   "req": {
    "attack": 35
   },
-  "legendary": true
+  "legendary": true,
+  "examine": "A curved blade, quick in the hand."
  },
  "radiant_hammer": {
   "name": "Hammer of the Radiant Guardian",
@@ -3738,7 +3993,8 @@
   "req": {
    "attack": 60
   },
-  "legendary": true
+  "legendary": true,
+  "examine": "Subtlety is not its strength."
  },
  "bow_seven_stars": {
   "name": "Bow of the Seven Stars",
@@ -3758,7 +4014,8 @@
   "req": {
    "archery": 75
   },
-  "legendary": true
+  "legendary": true,
+  "examine": "It creaks a little when drawn."
  },
  "obsidian_dominion": {
   "name": "Obsidian Dominion",
@@ -3776,7 +4033,8 @@
   "req": {
    "attack": 15
   },
-  "legendary": true
+  "legendary": true,
+  "examine": "Obsidian, with an edge worth respecting."
  },
  "architect_spear": {
   "name": "Spear of the Forgotten Architect",
@@ -3794,7 +4052,8 @@
   "req": {
    "attack": 65
   },
-  "legendary": true
+  "legendary": true,
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "regeneration_scepter": {
   "name": "Scepter of Divine Regeneration",
@@ -3814,7 +4073,8 @@
   "req": {
    "sorcery": 60
   },
-  "legendary": true
+  "legendary": true,
+  "examine": "Old wood that hums when you hold it."
  },
  "emerald_knight_head": {
   "name": "Emerald Knight helm",
@@ -3827,7 +4087,8 @@
   "defence": 14,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "emerald_knight_body": {
   "name": "Emerald Knight cuirass",
@@ -3840,7 +4101,8 @@
   "defence": 31,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "emerald_knight_legs": {
   "name": "Emerald Knight greaves",
@@ -3853,7 +4115,8 @@
   "defence": 21,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "sapphire_guard_head": {
   "name": "Sapphire Royal Guard helm",
@@ -3866,7 +4129,8 @@
   "defence": 14,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "sapphire_guard_body": {
   "name": "Sapphire Royal Guard cuirass",
@@ -3879,7 +4143,8 @@
   "defence": 31,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "sapphire_guard_legs": {
   "name": "Sapphire Royal Guard greaves",
@@ -3892,7 +4157,8 @@
   "defence": 21,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "temple_guardian_head": {
   "name": "Temple Guardian helm",
@@ -3906,7 +4172,8 @@
   "req": {
    "defense": 45
   },
-  "devotion_bonus": 4
+  "devotion_bonus": 4,
+  "examine": "It keeps the inside of your head inside."
  },
  "temple_guardian_body": {
   "name": "Temple Guardian cuirass",
@@ -3920,7 +4187,8 @@
   "req": {
    "defense": 45
   },
-  "devotion_bonus": 4
+  "devotion_bonus": 4,
+  "examine": "It takes most of the blows meant for you."
  },
  "temple_guardian_legs": {
   "name": "Temple Guardian greaves",
@@ -3934,7 +4202,8 @@
   "req": {
    "defense": 45
   },
-  "devotion_bonus": 4
+  "devotion_bonus": 4,
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "prophetic_head": {
   "name": "Prophetic hood",
@@ -3948,7 +4217,8 @@
   "req": {
    "defense": 20
   },
-  "devotion_bonus": 4
+  "devotion_bonus": 4,
+  "examine": "It keeps the inside of your head inside."
  },
  "prophetic_body": {
   "name": "Prophetic vestments",
@@ -3962,7 +4232,8 @@
   "req": {
    "defense": 20
   },
-  "devotion_bonus": 4
+  "devotion_bonus": 4,
+  "examine": "It takes most of the blows meant for you."
  },
  "prophetic_legs": {
   "name": "Prophetic robe skirt",
@@ -3976,7 +4247,8 @@
   "req": {
    "defense": 20
   },
-  "devotion_bonus": 4
+  "devotion_bonus": 4,
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "radiant_path_head": {
   "name": "Radiant Path helm",
@@ -3989,7 +4261,8 @@
   "defence": 22,
   "req": {
    "defense": 55
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "radiant_path_body": {
   "name": "Radiant Path cuirass",
@@ -4002,7 +4275,8 @@
   "defence": 48,
   "req": {
    "defense": 55
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "radiant_path_legs": {
   "name": "Radiant Path greaves",
@@ -4015,7 +4289,8 @@
   "defence": 33,
   "req": {
    "defense": 55
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "obsidian_legion_head": {
   "name": "Obsidian Legion helm",
@@ -4028,7 +4303,8 @@
   "defence": 12,
   "req": {
    "defense": 25
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "obsidian_legion_body": {
   "name": "Obsidian Legion cuirass",
@@ -4041,7 +4317,8 @@
   "defence": 26,
   "req": {
    "defense": 25
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "obsidian_legion_legs": {
   "name": "Obsidian Legion greaves",
@@ -4054,7 +4331,8 @@
   "defence": 18,
   "req": {
    "defense": 25
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "mantid_chitin_head": {
   "name": "Mantid Chitin helm",
@@ -4067,7 +4345,8 @@
   "defence": 16,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "mantid_chitin_body": {
   "name": "Mantid Chitin cuirass",
@@ -4080,7 +4359,8 @@
   "defence": 35,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "mantid_chitin_legs": {
   "name": "Mantid Chitin greaves",
@@ -4093,7 +4373,8 @@
   "defence": 24,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "saturnian_head": {
   "name": "Saturnian Clockwork helm",
@@ -4106,7 +4387,8 @@
   "defence": 24,
   "req": {
    "defense": 65
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "saturnian_body": {
   "name": "Saturnian Clockwork cuirass",
@@ -4119,7 +4401,8 @@
   "defence": 53,
   "req": {
    "defense": 65
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "saturnian_legs": {
   "name": "Saturnian Clockwork greaves",
@@ -4132,7 +4415,8 @@
   "defence": 36,
   "req": {
    "defense": 65
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "sevenfold_divine_head": {
   "name": "Sevenfold Divine helm",
@@ -4146,7 +4430,8 @@
   "req": {
    "defense": 90
   },
-  "devotion_bonus": 4
+  "devotion_bonus": 4,
+  "examine": "It keeps the inside of your head inside."
  },
  "sevenfold_divine_body": {
   "name": "Sevenfold Divine cuirass",
@@ -4160,7 +4445,8 @@
   "req": {
    "defense": 90
   },
-  "devotion_bonus": 4
+  "devotion_bonus": 4,
+  "examine": "It takes most of the blows meant for you."
  },
  "sevenfold_divine_legs": {
   "name": "Sevenfold Divine greaves",
@@ -4174,7 +4460,8 @@
   "req": {
    "defense": 90
   },
-  "devotion_bonus": 4
+  "devotion_bonus": 4,
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "traveller_tunic": {
   "name": "Traveller's tunic",
@@ -4184,7 +4471,8 @@
   "slot": "body",
   "kind": "cloth",
   "defence": 2,
-  "req": {}
+  "req": {},
+  "examine": "It takes most of the blows meant for you."
  },
  "traveller_hose": {
   "name": "Traveller's hose",
@@ -4194,7 +4482,8 @@
   "slot": "legs",
   "kind": "cloth",
   "defence": 1,
-  "req": {}
+  "req": {},
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "leather_gloves": {
   "name": "Leather gloves",
@@ -4204,7 +4493,8 @@
   "slot": "hands",
   "kind": "cloth",
   "defence": 1,
-  "req": {}
+  "req": {},
+  "examine": "Knuckles are worth protecting."
  },
  "leather_boots": {
   "name": "Leather boots",
@@ -4214,7 +4504,8 @@
   "slot": "feet",
   "kind": "cloth",
   "defence": 1,
-  "req": {}
+  "req": {},
+  "examine": "For keeping your toes out of harm."
  },
  "wool_cape": {
   "name": "Green wool cape",
@@ -4223,7 +4514,8 @@
   "value": 30,
   "slot": "cape",
   "defence": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "emerald_cape": {
   "name": "Cape of the Emerald Crown",
@@ -4232,7 +4524,8 @@
   "value": 400,
   "slot": "cape",
   "defence": 5,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "sapphire_cape": {
   "name": "Cape of the Sapphire Crown",
@@ -4241,7 +4534,8 @@
   "value": 400,
   "slot": "cape",
   "defence": 5,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "seven_amulet": {
   "name": "Amulet of the Seven Arms",
@@ -4252,7 +4546,8 @@
   "defence": 2,
   "accuracy": 4,
   "devotion_bonus": 3,
-  "req": {}
+  "req": {},
+  "examine": "Something worn close to the heart."
  },
  "copper_ring": {
   "name": "Copper ring",
@@ -4261,7 +4556,8 @@
   "value": 25,
   "slot": "ring",
   "defence": 1,
-  "req": {}
+  "req": {},
+  "examine": "A small circle that means something to someone."
  },
  "river_ring": {
   "name": "Ring of the Sacred River",
@@ -4271,7 +4567,8 @@
   "slot": "ring",
   "power": 2,
   "accuracy": 3,
-  "req": {}
+  "req": {},
+  "examine": "A small circle that means something to someone."
  },
  "cape_attack": {
   "name": "Attack mastery cape",
@@ -4284,7 +4581,8 @@
   "req": {
    "attack": 99
   },
-  "mastery": "attack"
+  "mastery": "attack",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_strength": {
   "name": "Strength mastery cape",
@@ -4297,7 +4595,8 @@
   "req": {
    "strength": 99
   },
-  "mastery": "strength"
+  "mastery": "strength",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_defense": {
   "name": "Defense mastery cape",
@@ -4310,7 +4609,8 @@
   "req": {
    "defense": 99
   },
-  "mastery": "defense"
+  "mastery": "defense",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_vitality": {
   "name": "Vitality mastery cape",
@@ -4323,7 +4623,8 @@
   "req": {
    "vitality": 99
   },
-  "mastery": "vitality"
+  "mastery": "vitality",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_archery": {
   "name": "Archery mastery cape",
@@ -4336,7 +4637,8 @@
   "req": {
    "archery": 99
   },
-  "mastery": "archery"
+  "mastery": "archery",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_sorcery": {
   "name": "Sorcery mastery cape",
@@ -4349,7 +4651,8 @@
   "req": {
    "sorcery": 99
   },
-  "mastery": "sorcery"
+  "mastery": "sorcery",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_devotion": {
   "name": "Devotion mastery cape",
@@ -4362,7 +4665,8 @@
   "req": {
    "devotion": 99
   },
-  "mastery": "devotion"
+  "mastery": "devotion",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_resonance": {
   "name": "Resonance mastery cape",
@@ -4375,7 +4679,8 @@
   "req": {
    "resonance": 99
   },
-  "mastery": "resonance"
+  "mastery": "resonance",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_mining": {
   "name": "Mining mastery cape",
@@ -4388,7 +4693,8 @@
   "req": {
    "mining": 99
   },
-  "mastery": "mining"
+  "mastery": "mining",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_woodcutting": {
   "name": "Woodcutting mastery cape",
@@ -4401,7 +4707,8 @@
   "req": {
    "woodcutting": 99
   },
-  "mastery": "woodcutting"
+  "mastery": "woodcutting",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_fishing": {
   "name": "Fishing mastery cape",
@@ -4414,7 +4721,8 @@
   "req": {
    "fishing": 99
   },
-  "mastery": "fishing"
+  "mastery": "fishing",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_hunting": {
   "name": "Hunting mastery cape",
@@ -4427,7 +4735,8 @@
   "req": {
    "hunting": 99
   },
-  "mastery": "hunting"
+  "mastery": "hunting",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_farming": {
   "name": "Farming mastery cape",
@@ -4440,7 +4749,8 @@
   "req": {
    "farming": 99
   },
-  "mastery": "farming"
+  "mastery": "farming",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_herbalism": {
   "name": "Herbalism mastery cape",
@@ -4453,7 +4763,8 @@
   "req": {
    "herbalism": 99
   },
-  "mastery": "herbalism"
+  "mastery": "herbalism",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_archaeology": {
   "name": "Archaeology mastery cape",
@@ -4466,7 +4777,8 @@
   "req": {
    "archaeology": 99
   },
-  "mastery": "archaeology"
+  "mastery": "archaeology",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_smithing": {
   "name": "Smithing mastery cape",
@@ -4479,7 +4791,8 @@
   "req": {
    "smithing": 99
   },
-  "mastery": "smithing"
+  "mastery": "smithing",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_crafting": {
   "name": "Crafting mastery cape",
@@ -4492,7 +4805,8 @@
   "req": {
    "crafting": 99
   },
-  "mastery": "crafting"
+  "mastery": "crafting",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_cooking": {
   "name": "Cooking mastery cape",
@@ -4505,7 +4819,8 @@
   "req": {
    "cooking": 99
   },
-  "mastery": "cooking"
+  "mastery": "cooking",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_alchemy": {
   "name": "Alchemy mastery cape",
@@ -4518,7 +4833,8 @@
   "req": {
    "alchemy": 99
   },
-  "mastery": "alchemy"
+  "mastery": "alchemy",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_fletching": {
   "name": "Fletching mastery cape",
@@ -4531,7 +4847,8 @@
   "req": {
    "fletching": 99
   },
-  "mastery": "fletching"
+  "mastery": "fletching",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_enchanting": {
   "name": "Enchanting mastery cape",
@@ -4544,7 +4861,8 @@
   "req": {
    "enchanting": 99
   },
-  "mastery": "enchanting"
+  "mastery": "enchanting",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_construction": {
   "name": "Construction mastery cape",
@@ -4557,7 +4875,8 @@
   "req": {
    "construction": 99
   },
-  "mastery": "construction"
+  "mastery": "construction",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_tailoring": {
   "name": "Tailoring mastery cape",
@@ -4570,7 +4889,8 @@
   "req": {
    "tailoring": 99
   },
-  "mastery": "tailoring"
+  "mastery": "tailoring",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_armour_trimming": {
   "name": "Armour Trimming mastery cape",
@@ -4583,7 +4903,8 @@
   "req": {
    "armour_trimming": 99
   },
-  "mastery": "armour_trimming"
+  "mastery": "armour_trimming",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_firemaking": {
   "name": "Firemaking mastery cape",
@@ -4596,7 +4917,8 @@
   "req": {
    "firemaking": 99
   },
-  "mastery": "firemaking"
+  "mastery": "firemaking",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_agility": {
   "name": "Agility mastery cape",
@@ -4609,7 +4931,8 @@
   "req": {
    "agility": 99
   },
-  "mastery": "agility"
+  "mastery": "agility",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_stealth": {
   "name": "Stealth mastery cape",
@@ -4622,7 +4945,8 @@
   "req": {
    "stealth": 99
   },
-  "mastery": "stealth"
+  "mastery": "stealth",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_navigation": {
   "name": "Navigation mastery cape",
@@ -4635,7 +4959,8 @@
   "req": {
    "navigation": 99
   },
-  "mastery": "navigation"
+  "mastery": "navigation",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_contemplation": {
   "name": "Contemplation mastery cape",
@@ -4648,7 +4973,8 @@
   "req": {
    "contemplation": 99
   },
-  "mastery": "contemplation"
+  "mastery": "contemplation",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_discernment": {
   "name": "Discernment mastery cape",
@@ -4661,7 +4987,8 @@
   "req": {
    "discernment": 99
   },
-  "mastery": "discernment"
+  "mastery": "discernment",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_beast_lore": {
   "name": "Beast Lore mastery cape",
@@ -4674,7 +5001,8 @@
   "req": {
    "beast_lore": 99
   },
-  "mastery": "beast_lore"
+  "mastery": "beast_lore",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_dimensional_studies": {
   "name": "Dimensional Studies mastery cape",
@@ -4687,7 +5015,8 @@
   "req": {
    "dimensional_studies": 99
   },
-  "mastery": "dimensional_studies"
+  "mastery": "dimensional_studies",
+  "examine": "It hangs well from the shoulders."
  },
  "cape_sailing": {
   "name": "Sailing mastery cape",
@@ -4700,7 +5029,8 @@
   "req": {
    "sailing": 99
   },
-  "mastery": "sailing"
+  "mastery": "sailing",
+  "examine": "It hangs well from the shoulders."
  },
  "knights_cape": {
   "name": "Cloak of the Emerald Knights",
@@ -4710,7 +5040,8 @@
   "slot": "cape",
   "defence": 8,
   "power": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "guardians_cape": {
   "name": "Cloak of the Sapphire Guardians",
@@ -4720,7 +5051,8 @@
   "slot": "cape",
   "defence": 8,
   "accuracy": 4,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "wanderers_cape": {
   "name": "Road-worn cloak",
@@ -4730,46 +5062,53 @@
   "slot": "cape",
   "defence": 7,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "raw_beef": {
   "name": "Raw beef",
   "icon": "food",
   "color": "#a84850",
-  "value": 6
+  "value": 6,
+  "examine": "A meal, more or less."
  },
  "roast_beef": {
   "name": "Roast beef",
   "icon": "food",
   "color": "#8a4a30",
   "value": 14,
-  "heal": 8
+  "heal": 8,
+  "examine": "A meal, more or less."
  },
  "raw_fowl": {
   "name": "Raw fowl",
   "icon": "food",
   "color": "#d8a898",
-  "value": 4
+  "value": 4,
+  "examine": "A meal, more or less."
  },
  "roast_fowl": {
   "name": "Roast fowl",
   "icon": "food",
   "color": "#c88a50",
   "value": 9,
-  "heal": 5
+  "heal": 5,
+  "examine": "A meal, more or less."
  },
  "wool": {
   "name": "Wool",
   "icon": "hide",
   "color": "#f4f0e4",
-  "value": 6
+  "value": 6,
+  "examine": "Soft enough to work, tough enough to wear."
  },
  "feather": {
   "name": "Feathers",
   "icon": "herb",
   "color": "#e8e8f0",
   "value": 2,
-  "stack": true
+  "stack": true,
+  "examine": "Light as anything. Fish are fooled by them."
  },
  "oak_log": {
   "name": "Oak logs",
@@ -4779,7 +5118,8 @@
   "fire": [
    15,
    60
-  ]
+  ],
+  "examine": "Good for a fire, or a fletcher."
  },
  "yew_log": {
   "name": "Yew logs",
@@ -4789,120 +5129,139 @@
   "fire": [
    60,
    200
-  ]
+  ],
+  "examine": "Good for a fire, or a fletcher."
  },
  "raw_trout": {
   "name": "Raw river trout",
   "icon": "fish",
   "color": "#8fb8c8",
-  "value": 6
+  "value": 6,
+  "examine": "Fresh from the water, or recently so."
  },
  "cooked_trout": {
   "name": "Cooked river trout",
   "icon": "fish",
   "color": "#d99a5b",
   "value": 12,
-  "heal": 7
+  "heal": 7,
+  "examine": "Fresh from the water, or recently so."
  },
  "raw_sturgeon": {
   "name": "Raw sturgeon",
   "icon": "fish",
   "color": "#7f93a8",
-  "value": 30
+  "value": 30,
+  "examine": "Fresh from the water, or recently so."
  },
  "cooked_sturgeon": {
   "name": "Cooked sturgeon",
   "icon": "fish",
   "color": "#c9784a",
   "value": 55,
-  "heal": 15
+  "heal": 15,
+  "examine": "Fresh from the water, or recently so."
  },
  "burnt_food": {
   "name": "Charred remains",
   "icon": "food",
   "color": "#3b332e",
-  "value": 0
+  "value": 0,
+  "examine": "That was food once."
  },
  "bread": {
   "name": "Barley bread",
   "icon": "food",
   "color": "#d8b071",
   "value": 8,
-  "heal": 4
+  "heal": 4,
+  "examine": "Yesterday's, but sound."
  },
  "barley": {
   "name": "Barley",
   "icon": "herb",
   "color": "#e0c868",
-  "value": 3
+  "value": 3,
+  "examine": "It smells of the field it came from."
  },
  "river_herb": {
   "name": "Rivermint",
   "icon": "herb",
   "color": "#5fbf78",
-  "value": 7
+  "value": 7,
+  "examine": "It smells of the field it came from."
  },
  "healing_draught": {
   "name": "Healing draught",
   "icon": "potion",
   "color": "#e0506a",
   "value": 40,
-  "heal": 12
+  "heal": 12,
+  "examine": "Bitter, warm and good for wounds."
  },
  "hide": {
   "name": "Deer hide",
   "icon": "hide",
   "color": "#b08a60",
-  "value": 10
+  "value": 10,
+  "examine": "Soft enough to work, tough enough to wear."
  },
  "raw_venison": {
   "name": "Raw venison",
   "icon": "food",
   "color": "#a8404a",
-  "value": 8
+  "value": 8,
+  "examine": "A meal, more or less."
  },
  "venison": {
   "name": "Roast venison",
   "icon": "food",
   "color": "#8a4a30",
   "value": 16,
-  "heal": 9
+  "heal": 9,
+  "examine": "A meal, more or less."
  },
  "flax": {
   "name": "Flax",
   "icon": "herb",
   "color": "#b8c8e8",
-  "value": 3
+  "value": 3,
+  "examine": "It smells of the field it came from."
  },
  "linen": {
   "name": "Linen",
   "icon": "hide",
   "color": "#efe8d8",
-  "value": 9
+  "value": 9,
+  "examine": "Soft enough to work, tough enough to wear."
  },
  "relic": {
   "name": "Old relic",
   "icon": "coin",
   "color": "#b9f0e0",
-  "value": 90
+  "value": 90,
+  "examine": "Money, or what once was."
  },
  "resonance_crystal": {
   "name": "Resonance crystal",
   "icon": "shard",
   "color": "#7fd8ff",
-  "value": 18
+  "value": 18,
+  "examine": "It catches light that is not there."
  },
  "glyph_rubbing": {
   "name": "Glyph rubbing",
   "icon": "scroll",
   "color": "#e8d8b0",
-  "value": 12
+  "value": 12,
+  "examine": "Sealed, rolled or both."
  },
  "bone": {
   "name": "Old bones",
   "icon": "bone",
   "color": "#e0d8c0",
-  "value": 2
+  "value": 2,
+  "examine": "Someone, or something, has finished with these."
  },
  "lamp_of_wisdom": {
   "name": "Lamp of Wisdom",
@@ -4914,7 +5273,8 @@
   "quest": true,
   "defence": 3,
   "accuracy": 5,
-  "devotion_bonus": 2
+  "devotion_bonus": 2,
+  "examine": "Something worn close to the heart."
  },
  "mantle_of_sovereignty": {
   "name": "Mantle of Sovereignty",
@@ -4925,7 +5285,8 @@
   "req": {},
   "quest": true,
   "defence": 7,
-  "devotion_bonus": 2
+  "devotion_bonus": 2,
+  "examine": "It hangs well from the shoulders."
  },
  "hands_of_compassion": {
   "name": "Hands of Compassion",
@@ -4936,7 +5297,8 @@
   "req": {},
   "quest": true,
   "defence": 6,
-  "devotion_bonus": 3
+  "devotion_bonus": 3,
+  "examine": "Knuckles are worth protecting."
  },
  "circlet_of_discernment": {
   "name": "Circlet of Discernment",
@@ -4948,7 +5310,8 @@
   "quest": true,
   "defence": 9,
   "accuracy": 6,
-  "devotion_bonus": 2
+  "devotion_bonus": 2,
+  "examine": "It keeps the inside of your head inside."
  },
  "shield_of_courage": {
   "name": "Shield of Courage",
@@ -4959,7 +5322,8 @@
   "req": {},
   "quest": true,
   "defence": 20,
-  "power": 2
+  "power": 2,
+  "examine": "Hold it between yourself and the problem."
  },
  "steps_of_regeneration": {
   "name": "Steps of Regeneration",
@@ -4970,7 +5334,8 @@
   "req": {},
   "quest": true,
   "defence": 6,
-  "devotion_bonus": 2
+  "devotion_bonus": 2,
+  "examine": "For keeping your toes out of harm."
  },
  "ring_of_liberation": {
   "name": "Ring of Liberation",
@@ -4982,7 +5347,8 @@
   "quest": true,
   "power": 3,
   "accuracy": 4,
-  "devotion_bonus": 4
+  "devotion_bonus": 4,
+  "examine": "A small circle that means something to someone."
  },
  "cape_mark_marches": {
   "name": "Cape of the Open March",
@@ -4992,7 +5358,8 @@
   "slot": "cape",
   "defence": 10,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "discernment_staff": {
   "name": "Staff of discernment",
@@ -5008,27 +5375,31 @@
   "damage": "crush",
   "two_handed": true,
   "req": {},
-  "quest": true
+  "quest": true,
+  "examine": "Old wood that hums when you hold it."
  },
  "emerald_seal": {
   "name": "Emerald royal seal",
   "icon": "scroll",
   "color": "#35d18a",
   "value": 1,
-  "quest": true
+  "quest": true,
+  "examine": "Sealed, rolled or both."
  },
  "sapphire_seal": {
   "name": "Sapphire royal seal",
   "icon": "scroll",
   "color": "#3f7fe8",
   "value": 1,
-  "quest": true
+  "quest": true,
+  "examine": "Sealed, rolled or both."
  },
  "knight_crest": {
   "name": "Black Knight's crest",
   "icon": "amulet",
   "color": "#c8283a",
-  "value": 120
+  "value": 120,
+  "examine": "Something worn close to the heart."
  },
  "giants_knuckle": {
   "name": "Giant's knucklebone",
@@ -5039,7 +5410,8 @@
   "power": 6,
   "defence": 2,
   "req": {},
-  "quest": true
+  "quest": true,
+  "examine": "A small circle that means something to someone."
  },
  "serpent_eyes": {
   "name": "Necklace of the serpent's eyes",
@@ -5050,7 +5422,8 @@
   "accuracy": 8,
   "power": 3,
   "req": {},
-  "quest": true
+  "quest": true,
+  "examine": "Something worn close to the heart."
  },
  "pharaoh_hands": {
   "name": "Gauntlets of the Clockwork Pharaoh",
@@ -5062,7 +5435,8 @@
   "accuracy": 5,
   "power": 4,
   "req": {},
-  "quest": true
+  "quest": true,
+  "examine": "Knuckles are worth protecting."
  },
  "dragonscale_shield": {
   "name": "Dragonscale shield",
@@ -5075,7 +5449,8 @@
   "req": {
    "defense": 40
   },
-  "quest": true
+  "quest": true,
+  "examine": "Hold it between yourself and the problem."
  },
  "champion_covenant": {
   "name": "Champion's cloak of the Covenant of Min-Hapi",
@@ -5087,7 +5462,8 @@
   "power": 2,
   "accuracy": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "champion_emerald_crown": {
   "name": "Champion's cloak of the Emerald Crown",
@@ -5099,7 +5475,8 @@
   "power": 2,
   "accuracy": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "champion_sapphire_crown": {
   "name": "Champion's cloak of the Sapphire Crown",
@@ -5111,7 +5488,8 @@
   "power": 2,
   "accuracy": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "champion_free_merchants": {
   "name": "Champion's cloak of the Free Merchants",
@@ -5123,7 +5501,8 @@
   "power": 2,
   "accuracy": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "champion_open_current": {
   "name": "Champion's cloak of the Open Current",
@@ -5135,7 +5514,8 @@
   "power": 2,
   "accuracy": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "champion_emerald_knights": {
   "name": "Champion's cloak of the Emerald Knights",
@@ -5147,7 +5527,8 @@
   "power": 2,
   "accuracy": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "champion_sapphire_guardians": {
   "name": "Champion's cloak of the Sapphire Guardians",
@@ -5159,7 +5540,8 @@
   "power": 2,
   "accuracy": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "champion_seven_armed": {
   "name": "Champion's cloak of the Seven-Armed Order",
@@ -5171,7 +5553,8 @@
   "power": 2,
   "accuracy": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "champion_radiant_path": {
   "name": "Champion's cloak of the Radiant Path",
@@ -5183,7 +5566,8 @@
   "power": 2,
   "accuracy": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "champion_pale_architects": {
   "name": "Champion's cloak of the Pale Architects",
@@ -5195,7 +5579,8 @@
   "power": 2,
   "accuracy": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "champion_saturnian_wardens": {
   "name": "Champion's cloak of the Saturnian Wardens",
@@ -5207,7 +5592,8 @@
   "power": 2,
   "accuracy": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "champion_nameless_wanderers": {
   "name": "Champion's cloak of the Nameless Wanderers",
@@ -5219,7 +5605,8 @@
   "power": 2,
   "accuracy": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "novice_cord": {
   "name": "Novice's knotted cord",
@@ -5230,7 +5617,8 @@
   "req": {},
   "quest": true,
   "defence": 4,
-  "devotion_bonus": 5
+  "devotion_bonus": 5,
+  "examine": "Something worn close to the heart."
  },
  "crown_signet": {
   "name": "Emerald signet",
@@ -5242,7 +5630,8 @@
   "quest": true,
   "defence": 4,
   "power": 3,
-  "accuracy": 3
+  "accuracy": 3,
+  "examine": "A small circle that means something to someone."
  },
  "librarians_lens": {
   "name": "Librarian's lens",
@@ -5253,7 +5642,8 @@
   "req": {},
   "quest": true,
   "accuracy": 6,
-  "devotion_bonus": 3
+  "devotion_bonus": 3,
+  "examine": "Something worn close to the heart."
  },
  "merchants_scales": {
   "name": "Merchant's lucky weight",
@@ -5265,7 +5655,8 @@
   "quest": true,
   "defence": 2,
   "accuracy": 5,
-  "power": 2
+  "power": 2,
+  "examine": "A small circle that means something to someone."
  },
  "current_band": {
   "name": "Open Current armband",
@@ -5277,7 +5668,8 @@
   "quest": true,
   "defence": 7,
   "power": 3,
-  "accuracy": 3
+  "accuracy": 3,
+  "examine": "Knuckles are worth protecting."
  },
  "knights_spurs": {
   "name": "Ysara's old spurs",
@@ -5288,7 +5680,8 @@
   "req": {},
   "quest": true,
   "defence": 8,
-  "power": 2
+  "power": 2,
+  "examine": "For keeping your toes out of harm."
  },
  "sluice_key": {
   "name": "The sluice-warden's key",
@@ -5299,7 +5692,8 @@
   "req": {},
   "quest": true,
   "defence": 5,
-  "power": 4
+  "power": 4,
+  "examine": "Something worn close to the heart."
  },
  "healers_wraps": {
   "name": "Healer's wraps",
@@ -5310,7 +5704,8 @@
   "req": {},
   "quest": true,
   "defence": 5,
-  "devotion_bonus": 4
+  "devotion_bonus": 4,
+  "examine": "Knuckles are worth protecting."
  },
  "path_lantern": {
   "name": "Lantern of the Path",
@@ -5322,7 +5717,8 @@
   "quest": true,
   "defence": 16,
   "accuracy": 4,
-  "devotion_bonus": 3
+  "devotion_bonus": 3,
+  "examine": "Hold it between yourself and the problem."
  },
  "census_shard": {
   "name": "Shard of the census",
@@ -5334,7 +5730,8 @@
   "quest": true,
   "power": 4,
   "accuracy": 6,
-  "defence": 3
+  "defence": 3,
+  "examine": "A small circle that means something to someone."
  },
  "warden_core": {
   "name": "Warden's spare heart",
@@ -5346,7 +5743,8 @@
   "quest": true,
   "defence": 8,
   "power": 3,
-  "devotion_bonus": 2
+  "devotion_bonus": 2,
+  "examine": "Something worn close to the heart."
  },
  "road_stone": {
   "name": "A stone from every road",
@@ -5357,7 +5755,8 @@
   "req": {},
   "quest": true,
   "defence": 7,
-  "devotion_bonus": 4
+  "devotion_bonus": 4,
+  "examine": "For keeping your toes out of harm."
  },
  "cartographers_ring": {
   "name": "Cartographer's ring",
@@ -5369,7 +5768,8 @@
   "accuracy": 5,
   "defence": 3,
   "req": {},
-  "quest": true
+  "quest": true,
+  "examine": "A small circle that means something to someone."
  },
  "unruled_seal": {
   "name": "Seal of the Unruled",
@@ -5381,7 +5781,8 @@
   "accuracy": 7,
   "defence": 6,
   "req": {},
-  "quest": true
+  "quest": true,
+  "examine": "Something worn close to the heart."
  },
  "ironwood_log": {
   "name": "Ironwood logs",
@@ -5391,7 +5792,8 @@
   "fire": [
    50,
    160
-  ]
+  ],
+  "examine": "Good for a fire, or a fletcher."
  },
  "sunwood_log": {
   "name": "Sunwood logs",
@@ -5401,19 +5803,22 @@
   "fire": [
    75,
    300
-  ]
+  ],
+  "examine": "Good for a fire, or a fletcher."
  },
  "moonwort": {
   "name": "Moonwort",
   "icon": "herb",
   "color": "#a8c8f0",
-  "value": 22
+  "value": 22,
+  "examine": "It smells of the field it came from."
  },
  "starbloom": {
   "name": "Starbloom",
   "icon": "herb",
   "color": "#f0c0f8",
-  "value": 70
+  "value": 70,
+  "examine": "It smells of the field it came from."
  },
  "strong_draught": {
   "name": "Strong healing draught",
@@ -5421,7 +5826,8 @@
   "color": "#c83a90",
   "value": 120,
   "heal": 20,
-  "cures": true
+  "cures": true,
+  "examine": "It tastes of boiled meadow."
  },
  "great_draught": {
   "name": "Great healing draught",
@@ -5429,34 +5835,39 @@
   "color": "#8a2ad8",
   "value": 320,
   "heal": 30,
-  "cures": true
+  "cures": true,
+  "examine": "It tastes of boiled meadow."
  },
  "wheat": {
   "name": "Wheat",
   "icon": "herb",
   "color": "#e8d060",
-  "value": 9
+  "value": 9,
+  "examine": "It smells of the field it came from."
  },
  "sunfruit": {
   "name": "Sunfruit",
   "icon": "food",
   "color": "#f08830",
   "value": 30,
-  "heal": 4
+  "heal": 4,
+  "examine": "A meal, more or less."
  },
  "loaf": {
   "name": "Country loaf",
   "icon": "food",
   "color": "#c8903c",
   "value": 40,
-  "heal": 12
+  "heal": 12,
+  "examine": "A meal, more or less."
  },
  "sunfruit_pie": {
   "name": "Sunfruit pie",
   "icon": "food",
   "color": "#e8a848",
   "value": 120,
-  "heal": 21
+  "heal": 21,
+  "examine": "A meal, more or less."
  },
  "fen_cloak": {
   "name": "Fenweave cloak",
@@ -5468,7 +5879,8 @@
   "devotion_bonus": 2,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "It hangs well from the shoulders."
  },
  "sun_cloak": {
   "name": "Sunweave cloak",
@@ -5480,7 +5892,8 @@
   "devotion_bonus": 4,
   "req": {
    "defense": 55
-  }
+  },
+  "examine": "It hangs well from the shoulders."
  },
  "ironwood_longbow": {
   "name": "Ironwood longbow",
@@ -5499,7 +5912,8 @@
   "ammo": "arrows",
   "req": {
    "archery": 72
-  }
+  },
+  "examine": "It creaks a little when drawn."
  },
  "sunwood_longbow": {
   "name": "Sunwood longbow",
@@ -5518,7 +5932,8 @@
   "ammo": "arrows",
   "req": {
    "archery": 90
-  }
+  },
+  "examine": "It creaks a little when drawn."
  },
  "ironwood_scepter": {
   "name": "Ironwood sceptre",
@@ -5537,7 +5952,8 @@
   "ammo": "sigil_stone",
   "req": {
    "sorcery": 70
-  }
+  },
+  "examine": "Old wood that hums when you hold it."
  },
  "sunwood_scepter": {
   "name": "Sunwood sceptre",
@@ -5556,14 +5972,16 @@
   "ammo": "sigil_stone",
   "req": {
    "sorcery": 90
-  }
+  },
+  "examine": "Old wood that hums when you hold it."
  },
  "bronze_edging": {
   "name": "Bronze edging (cream)",
   "icon": "edging",
   "color": "#f2e6c4",
   "value": 4,
-  "stack": true
+  "stack": true,
+  "examine": "A strip of Bronze to finish a piece of armour."
  },
  "bronze_head_trimmed": {
   "name": "Bronze helm (cream trim)",
@@ -5577,7 +5995,8 @@
   "defence": 3,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "bronze_body_trimmed": {
   "name": "Bronze platebody (cream trim)",
@@ -5591,7 +6010,8 @@
   "defence": 7,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "bronze_legs_trimmed": {
   "name": "Bronze platelegs (cream trim)",
@@ -5605,7 +6025,8 @@
   "defence": 4,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "bronze_hands_trimmed": {
   "name": "Bronze gauntlets (cream trim)",
@@ -5619,7 +6040,8 @@
   "defence": 2,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "bronze_feet_trimmed": {
   "name": "Bronze sabatons (cream trim)",
@@ -5633,7 +6055,8 @@
   "defence": 2,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "bronze_shield_trimmed": {
   "name": "Bronze shield (cream trim)",
@@ -5647,14 +6070,16 @@
   "defence": 5,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "iron_edging": {
   "name": "Iron edging (black)",
   "icon": "edging",
   "color": "#1c1e24",
   "value": 6,
-  "stack": true
+  "stack": true,
+  "examine": "A strip of Iron to finish a piece of armour."
  },
  "iron_head_trimmed": {
   "name": "Iron helm (black trim)",
@@ -5668,7 +6093,8 @@
   "defence": 6,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "iron_body_trimmed": {
   "name": "Iron platebody (black trim)",
@@ -5682,7 +6108,8 @@
   "defence": 13,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "iron_legs_trimmed": {
   "name": "Iron platelegs (black trim)",
@@ -5696,7 +6123,8 @@
   "defence": 9,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "iron_hands_trimmed": {
   "name": "Iron gauntlets (black trim)",
@@ -5710,7 +6138,8 @@
   "defence": 3,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "iron_feet_trimmed": {
   "name": "Iron sabatons (black trim)",
@@ -5724,7 +6153,8 @@
   "defence": 3,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "iron_shield_trimmed": {
   "name": "Iron shield (black trim)",
@@ -5738,14 +6168,16 @@
   "defence": 10,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "steel_edging": {
   "name": "Steel edging (red)",
   "icon": "edging",
   "color": "#c02820",
   "value": 9,
-  "stack": true
+  "stack": true,
+  "examine": "A strip of Steel to finish a piece of armour."
  },
  "steel_head_trimmed": {
   "name": "Steel helm (red trim)",
@@ -5759,7 +6191,8 @@
   "defence": 9,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "steel_body_trimmed": {
   "name": "Steel platebody (red trim)",
@@ -5773,7 +6206,8 @@
   "defence": 20,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "steel_legs_trimmed": {
   "name": "Steel platelegs (red trim)",
@@ -5787,7 +6221,8 @@
   "defence": 14,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "steel_hands_trimmed": {
   "name": "Steel gauntlets (red trim)",
@@ -5801,7 +6236,8 @@
   "defence": 4,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "steel_feet_trimmed": {
   "name": "Steel sabatons (red trim)",
@@ -5815,7 +6251,8 @@
   "defence": 4,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "steel_shield_trimmed": {
   "name": "Steel shield (red trim)",
@@ -5829,14 +6266,16 @@
   "defence": 14,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "silversteel_edging": {
   "name": "Silversteel edging (blue)",
   "icon": "edging",
   "color": "#2450c8",
   "value": 15,
-  "stack": true
+  "stack": true,
+  "examine": "A strip of Silversteel to finish a piece of armour."
  },
  "silversteel_head_trimmed": {
   "name": "Silversteel helm (blue trim)",
@@ -5850,7 +6289,8 @@
   "defence": 12,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "silversteel_body_trimmed": {
   "name": "Silversteel platebody (blue trim)",
@@ -5864,7 +6304,8 @@
   "defence": 26,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "silversteel_legs_trimmed": {
   "name": "Silversteel platelegs (blue trim)",
@@ -5878,7 +6319,8 @@
   "defence": 18,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "silversteel_hands_trimmed": {
   "name": "Silversteel gauntlets (blue trim)",
@@ -5892,7 +6334,8 @@
   "defence": 6,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "silversteel_feet_trimmed": {
   "name": "Silversteel sabatons (blue trim)",
@@ -5906,7 +6349,8 @@
   "defence": 6,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "silversteel_shield_trimmed": {
   "name": "Silversteel shield (blue trim)",
@@ -5920,14 +6364,16 @@
   "defence": 19,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "mithralite_edging": {
   "name": "Mithralite edging (silver)",
   "icon": "edging",
   "color": "#f4f6ff",
   "value": 25,
-  "stack": true
+  "stack": true,
+  "examine": "A strip of Mithralite to finish a piece of armour."
  },
  "mithralite_head_trimmed": {
   "name": "Mithralite helm (silver trim)",
@@ -5941,7 +6387,8 @@
   "defence": 15,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "mithralite_body_trimmed": {
   "name": "Mithralite platebody (silver trim)",
@@ -5955,7 +6402,8 @@
   "defence": 33,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "mithralite_legs_trimmed": {
   "name": "Mithralite platelegs (silver trim)",
@@ -5969,7 +6417,8 @@
   "defence": 22,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "mithralite_hands_trimmed": {
   "name": "Mithralite gauntlets (silver trim)",
@@ -5983,7 +6432,8 @@
   "defence": 8,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "mithralite_feet_trimmed": {
   "name": "Mithralite sabatons (silver trim)",
@@ -5997,7 +6447,8 @@
   "defence": 8,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "mithralite_shield_trimmed": {
   "name": "Mithralite shield (silver trim)",
@@ -6011,14 +6462,16 @@
   "defence": 24,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "adamantine_edging": {
   "name": "Adamantine edging (gold)",
   "icon": "edging",
   "color": "#e8b830",
   "value": 43,
-  "stack": true
+  "stack": true,
+  "examine": "A strip of Adamantine to finish a piece of armour."
  },
  "adamantine_head_trimmed": {
   "name": "Adamantine helm (gold trim)",
@@ -6032,7 +6485,8 @@
   "defence": 19,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "adamantine_body_trimmed": {
   "name": "Adamantine platebody (gold trim)",
@@ -6046,7 +6500,8 @@
   "defence": 42,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "adamantine_legs_trimmed": {
   "name": "Adamantine platelegs (gold trim)",
@@ -6060,7 +6515,8 @@
   "defence": 28,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "adamantine_hands_trimmed": {
   "name": "Adamantine gauntlets (gold trim)",
@@ -6074,7 +6530,8 @@
   "defence": 10,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "adamantine_feet_trimmed": {
   "name": "Adamantine sabatons (gold trim)",
@@ -6088,7 +6545,8 @@
   "defence": 10,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "adamantine_shield_trimmed": {
   "name": "Adamantine shield (gold trim)",
@@ -6102,14 +6560,16 @@
   "defence": 30,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "emeraldsteel_edging": {
   "name": "Emeraldsteel edging (ivory)",
   "icon": "edging",
   "color": "#fff4d0",
   "value": 73,
-  "stack": true
+  "stack": true,
+  "examine": "A strip of Emeraldsteel to finish a piece of armour."
  },
  "emeraldsteel_head_trimmed": {
   "name": "Emeraldsteel helm (ivory trim)",
@@ -6123,7 +6583,8 @@
   "defence": 23,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "emeraldsteel_body_trimmed": {
   "name": "Emeraldsteel platebody (ivory trim)",
@@ -6137,7 +6598,8 @@
   "defence": 51,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "emeraldsteel_legs_trimmed": {
   "name": "Emeraldsteel platelegs (ivory trim)",
@@ -6151,7 +6613,8 @@
   "defence": 34,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "emeraldsteel_hands_trimmed": {
   "name": "Emeraldsteel gauntlets (ivory trim)",
@@ -6165,7 +6628,8 @@
   "defence": 12,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "emeraldsteel_feet_trimmed": {
   "name": "Emeraldsteel sabatons (ivory trim)",
@@ -6179,7 +6643,8 @@
   "defence": 12,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "emeraldsteel_shield_trimmed": {
   "name": "Emeraldsteel shield (ivory trim)",
@@ -6193,14 +6658,16 @@
   "defence": 37,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "sapphiresteel_edging": {
   "name": "Sapphiresteel edging (sunset)",
   "icon": "edging",
   "color": "#f07820",
   "value": 127,
-  "stack": true
+  "stack": true,
+  "examine": "A strip of Sapphiresteel to finish a piece of armour."
  },
  "sapphiresteel_head_trimmed": {
   "name": "Sapphiresteel helm (sunset trim)",
@@ -6214,7 +6681,8 @@
   "defence": 27,
   "req": {
    "defense": 70
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "sapphiresteel_body_trimmed": {
   "name": "Sapphiresteel platebody (sunset trim)",
@@ -6228,7 +6696,8 @@
   "defence": 59,
   "req": {
    "defense": 70
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "sapphiresteel_legs_trimmed": {
   "name": "Sapphiresteel platelegs (sunset trim)",
@@ -6242,7 +6711,8 @@
   "defence": 40,
   "req": {
    "defense": 70
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "sapphiresteel_hands_trimmed": {
   "name": "Sapphiresteel gauntlets (sunset trim)",
@@ -6256,7 +6726,8 @@
   "defence": 14,
   "req": {
    "defense": 70
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "sapphiresteel_feet_trimmed": {
   "name": "Sapphiresteel sabatons (sunset trim)",
@@ -6270,7 +6741,8 @@
   "defence": 14,
   "req": {
    "defense": 70
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "sapphiresteel_shield_trimmed": {
   "name": "Sapphiresteel shield (sunset trim)",
@@ -6284,14 +6756,16 @@
   "defence": 43,
   "req": {
    "defense": 70
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "celestial_edging": {
   "name": "Celestial edging (violet)",
   "icon": "edging",
   "color": "#8a3ad8",
   "value": 221,
-  "stack": true
+  "stack": true,
+  "examine": "A strip of Celestial to finish a piece of armour."
  },
  "celestial_head_trimmed": {
   "name": "Celestial helm (violet trim)",
@@ -6305,7 +6779,8 @@
   "defence": 32,
   "req": {
    "defense": 80
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "celestial_body_trimmed": {
   "name": "Celestial platebody (violet trim)",
@@ -6319,7 +6794,8 @@
   "defence": 70,
   "req": {
    "defense": 80
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "celestial_legs_trimmed": {
   "name": "Celestial platelegs (violet trim)",
@@ -6333,7 +6809,8 @@
   "defence": 48,
   "req": {
    "defense": 80
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "celestial_hands_trimmed": {
   "name": "Celestial gauntlets (violet trim)",
@@ -6347,7 +6824,8 @@
   "defence": 16,
   "req": {
    "defense": 80
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "celestial_feet_trimmed": {
   "name": "Celestial sabatons (violet trim)",
@@ -6361,7 +6839,8 @@
   "defence": 16,
   "req": {
    "defense": 80
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "celestial_shield_trimmed": {
   "name": "Celestial shield (violet trim)",
@@ -6375,14 +6854,16 @@
   "defence": 51,
   "req": {
    "defense": 80
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "resonance_edging": {
   "name": "Divine Resonance edging (rose)",
   "icon": "edging",
   "color": "#f060a8",
   "value": 386,
-  "stack": true
+  "stack": true,
+  "examine": "A strip of Divine to finish a piece of armour."
  },
  "resonance_head_trimmed": {
   "name": "Divine Resonance helm (rose trim)",
@@ -6396,7 +6877,8 @@
   "defence": 37,
   "req": {
    "defense": 90
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "resonance_body_trimmed": {
   "name": "Divine Resonance platebody (rose trim)",
@@ -6410,7 +6892,8 @@
   "defence": 81,
   "req": {
    "defense": 90
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "resonance_legs_trimmed": {
   "name": "Divine Resonance platelegs (rose trim)",
@@ -6424,7 +6907,8 @@
   "defence": 56,
   "req": {
    "defense": 90
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "resonance_hands_trimmed": {
   "name": "Divine Resonance gauntlets (rose trim)",
@@ -6438,7 +6922,8 @@
   "defence": 18,
   "req": {
    "defense": 90
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "resonance_feet_trimmed": {
   "name": "Divine Resonance sabatons (rose trim)",
@@ -6452,7 +6937,8 @@
   "defence": 18,
   "req": {
    "defense": 90
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "resonance_shield_trimmed": {
   "name": "Divine Resonance shield (rose trim)",
@@ -6466,14 +6952,16 @@
   "defence": 59,
   "req": {
    "defense": 90
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "sevenfold_edging": {
   "name": "Sevenfold Sacred edging (seven-fold)",
   "icon": "edging",
   "color": "#ffffff",
   "value": 675,
-  "stack": true
+  "stack": true,
+  "examine": "A strip of Sevenfold to finish a piece of armour."
  },
  "sevenfold_head_trimmed": {
   "name": "Sevenfold Sacred helm (seven-fold trim)",
@@ -6487,7 +6975,8 @@
   "defence": 44,
   "req": {
    "defense": 99
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "sevenfold_body_trimmed": {
   "name": "Sevenfold Sacred platebody (seven-fold trim)",
@@ -6501,7 +6990,8 @@
   "defence": 97,
   "req": {
    "defense": 99
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "sevenfold_legs_trimmed": {
   "name": "Sevenfold Sacred platelegs (seven-fold trim)",
@@ -6515,7 +7005,8 @@
   "defence": 66,
   "req": {
    "defense": 99
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "sevenfold_hands_trimmed": {
   "name": "Sevenfold Sacred gauntlets (seven-fold trim)",
@@ -6529,7 +7020,8 @@
   "defence": 22,
   "req": {
    "defense": 99
-  }
+  },
+  "examine": "Knuckles are worth protecting."
  },
  "sevenfold_feet_trimmed": {
   "name": "Sevenfold Sacred sabatons (seven-fold trim)",
@@ -6543,7 +7035,8 @@
   "defence": 22,
   "req": {
    "defense": 99
-  }
+  },
+  "examine": "For keeping your toes out of harm."
  },
  "sevenfold_shield_trimmed": {
   "name": "Sevenfold Sacred shield (seven-fold trim)",
@@ -6557,7 +7050,8 @@
   "defence": 70,
   "req": {
    "defense": 99
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "book_of_return": {
   "name": "Book of the Way Home",
@@ -6565,7 +7059,8 @@
   "color": "#8a2a3a",
   "value": 0,
   "quest": true,
-  "recall": true
+  "recall": true,
+  "examine": "Its pages always fall open at the way home."
  },
  "presence_cloak": {
   "name": "Cloak of the Presence",
@@ -6577,7 +7072,8 @@
   "accuracy": 3,
   "power": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "unsaid_cloak": {
   "name": "Cloak of the Unsaid",
@@ -6589,7 +7085,8 @@
   "accuracy": 3,
   "power": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "mending_hand_cloak": {
   "name": "Cloak of the Mending Hand",
@@ -6601,7 +7098,8 @@
   "accuracy": 3,
   "power": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "open_question_cloak": {
   "name": "Cloak of the Open Question",
@@ -6613,46 +7111,53 @@
   "accuracy": 3,
   "power": 2,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "raw_mackerel": {
   "name": "Raw mackerel",
   "icon": "fish",
   "color": "#5a8aa8",
-  "value": 12
+  "value": 12,
+  "examine": "Fresh from the water, or recently so."
  },
  "cooked_mackerel": {
   "name": "Cooked mackerel",
   "icon": "fish",
   "color": "#d8a060",
   "value": 24,
-  "heal": 9
+  "heal": 9,
+  "examine": "Fresh from the water, or recently so."
  },
  "raw_tuna": {
   "name": "Raw tuna",
   "icon": "fish",
   "color": "#3a5a88",
-  "value": 45
+  "value": 45,
+  "examine": "Fresh from the water, or recently so."
  },
  "cooked_tuna": {
   "name": "Cooked tuna",
   "icon": "fish",
   "color": "#d8a060",
   "value": 90,
-  "heal": 18
+  "heal": 18,
+  "examine": "Fresh from the water, or recently so."
  },
  "raw_moonray": {
   "name": "Raw moonray",
   "icon": "fish",
   "color": "#a8a0e8",
-  "value": 110
+  "value": 110,
+  "examine": "Fresh from the water, or recently so."
  },
  "cooked_moonray": {
   "name": "Cooked moonray",
   "icon": "fish",
   "color": "#d8a060",
   "value": 220,
-  "heal": 24
+  "heal": 24,
+  "examine": "Fresh from the water, or recently so."
  },
  "circlet_of_the_sky": {
   "name": "Circlet of the Open Sky",
@@ -6666,7 +7171,8 @@
   "req": {
    "defense": 60
   },
-  "quest": true
+  "quest": true,
+  "examine": "It keeps the inside of your head inside."
  },
  "trident_of_currents": {
   "name": "Trident of the Currents",
@@ -6684,7 +7190,8 @@
   "req": {
    "attack": 70
   },
-  "quest": true
+  "quest": true,
+  "examine": "Keeps trouble at arm's length, and a bit more."
  },
  "logos_cloak": {
   "name": "Cloak of the Way of the Logos",
@@ -6696,7 +7203,8 @@
   "accuracy": 4,
   "power": 3,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "current_cloak": {
   "name": "Cloak of the Way of the Open Current",
@@ -6708,7 +7216,8 @@
   "accuracy": 4,
   "power": 3,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "face_blade": {
   "name": "Blade of the Sixth Face",
@@ -6726,7 +7235,8 @@
   "req": {
    "attack": 80
   },
-  "quest": true
+  "quest": true,
+  "examine": "Blade, with an edge worth respecting."
  },
  "null_scepter": {
   "name": "Sceptre of the Null Throne",
@@ -6746,7 +7256,8 @@
   "req": {
    "sorcery": 80
   },
-  "quest": true
+  "quest": true,
+  "examine": "Old wood that hums when you hold it."
  },
  "six_faces_cloak": {
   "name": "Cloak of the Covenant of the Six Faces",
@@ -6758,7 +7269,8 @@
   "accuracy": 5,
   "power": 5,
   "devotion_bonus": 1,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "calculation_cloak": {
   "name": "Cloak of the Creed of Calculation",
@@ -6770,7 +7282,8 @@
   "accuracy": 5,
   "power": 5,
   "devotion_bonus": 1,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "order_presence_head": {
   "name": "Set Place helm",
@@ -6786,7 +7299,8 @@
   "req": {
    "defense": 40
   },
-  "crest": "plume"
+  "crest": "plume",
+  "examine": "It keeps the inside of your head inside."
  },
  "order_presence_body": {
   "name": "Set Place platebody",
@@ -6802,7 +7316,8 @@
   "req": {
    "defense": 40
   },
-  "tabard": "#f4ecd0"
+  "tabard": "#f4ecd0",
+  "examine": "It takes most of the blows meant for you."
  },
  "order_presence_legs": {
   "name": "Set Place platelegs",
@@ -6817,7 +7332,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "order_presence_shield": {
   "name": "Set Place shield",
@@ -6832,7 +7348,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "order_presence_cape": {
   "name": "Mantle of the Set Place",
@@ -6844,7 +7361,8 @@
   "accuracy": 3,
   "power": 3,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "order_unsaid_head": {
   "name": "Unlit Lamp helm",
@@ -6860,7 +7378,8 @@
   "req": {
    "defense": 40
   },
-  "crest": "halo"
+  "crest": "halo",
+  "examine": "It keeps the inside of your head inside."
  },
  "order_unsaid_body": {
   "name": "Unlit Lamp platebody",
@@ -6876,7 +7395,8 @@
   "req": {
    "defense": 40
   },
-  "tabard": "#e8c050"
+  "tabard": "#e8c050",
+  "examine": "It takes most of the blows meant for you."
  },
  "order_unsaid_legs": {
   "name": "Unlit Lamp platelegs",
@@ -6891,7 +7411,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "order_unsaid_shield": {
   "name": "Unlit Lamp shield",
@@ -6906,7 +7427,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "order_unsaid_cape": {
   "name": "Mantle of the Unlit Lamp",
@@ -6918,7 +7440,8 @@
   "accuracy": 3,
   "power": 3,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "order_mending_hand_head": {
   "name": "Mended Plate helm",
@@ -6934,7 +7457,8 @@
   "req": {
    "defense": 40
   },
-  "crest": "crest"
+  "crest": "crest",
+  "examine": "It keeps the inside of your head inside."
  },
  "order_mending_hand_body": {
   "name": "Mended Plate platebody",
@@ -6950,7 +7474,8 @@
   "req": {
    "defense": 40
   },
-  "tabard": "#e8a030"
+  "tabard": "#e8a030",
+  "examine": "It takes most of the blows meant for you."
  },
  "order_mending_hand_legs": {
   "name": "Mended Plate platelegs",
@@ -6965,7 +7490,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "order_mending_hand_shield": {
   "name": "Mended Plate shield",
@@ -6980,7 +7506,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "order_mending_hand_cape": {
   "name": "Mantle of the Mended Plate",
@@ -6992,7 +7519,8 @@
   "accuracy": 3,
   "power": 3,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "order_open_question_head": {
   "name": "Long Question helm",
@@ -7008,7 +7536,8 @@
   "req": {
    "defense": 40
   },
-  "crest": "fin"
+  "crest": "fin",
+  "examine": "It keeps the inside of your head inside."
  },
  "order_open_question_body": {
   "name": "Long Question platebody",
@@ -7024,7 +7553,8 @@
   "req": {
    "defense": 40
   },
-  "tabard": "#c0d8ff"
+  "tabard": "#c0d8ff",
+  "examine": "It takes most of the blows meant for you."
  },
  "order_open_question_legs": {
   "name": "Long Question platelegs",
@@ -7039,7 +7569,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "order_open_question_shield": {
   "name": "Long Question shield",
@@ -7054,7 +7585,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "order_open_question_cape": {
   "name": "Mantle of the Long Question",
@@ -7066,7 +7598,8 @@
   "accuracy": 3,
   "power": 3,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "order_logos_head": {
   "name": "Open Sky helm",
@@ -7082,7 +7615,8 @@
   "req": {
    "defense": 50
   },
-  "crest": "wings"
+  "crest": "wings",
+  "examine": "It keeps the inside of your head inside."
  },
  "order_logos_body": {
   "name": "Open Sky platebody",
@@ -7098,7 +7632,8 @@
   "req": {
    "defense": 50
   },
-  "tabard": "#5078e8"
+  "tabard": "#5078e8",
+  "examine": "It takes most of the blows meant for you."
  },
  "order_logos_legs": {
   "name": "Open Sky platelegs",
@@ -7113,7 +7648,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "order_logos_shield": {
   "name": "Open Sky shield",
@@ -7128,7 +7664,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "order_logos_cape": {
   "name": "Mantle of the Open Sky",
@@ -7140,7 +7677,8 @@
   "accuracy": 3,
   "power": 3,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "order_current_head": {
   "name": "Current helm",
@@ -7156,7 +7694,8 @@
   "req": {
    "defense": 50
   },
-  "crest": "fin"
+  "crest": "fin",
+  "examine": "It keeps the inside of your head inside."
  },
  "order_current_body": {
   "name": "Current platebody",
@@ -7172,7 +7711,8 @@
   "req": {
    "defense": 50
   },
-  "tabard": "#a8f0e0"
+  "tabard": "#a8f0e0",
+  "examine": "It takes most of the blows meant for you."
  },
  "order_current_legs": {
   "name": "Current platelegs",
@@ -7187,7 +7727,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "order_current_shield": {
   "name": "Current shield",
@@ -7202,7 +7743,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "order_current_cape": {
   "name": "Mantle of the Current",
@@ -7214,7 +7756,8 @@
   "accuracy": 3,
   "power": 3,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "order_six_faces_head": {
   "name": "Six Faces helm",
@@ -7230,7 +7773,8 @@
   "req": {
    "defense": 60
   },
-  "crest": "horns"
+  "crest": "horns",
+  "examine": "It keeps the inside of your head inside."
  },
  "order_six_faces_body": {
   "name": "Six Faces platebody",
@@ -7246,7 +7790,8 @@
   "req": {
    "defense": 60
   },
-  "tabard": "#c8202a"
+  "tabard": "#c8202a",
+  "examine": "It takes most of the blows meant for you."
  },
  "order_six_faces_legs": {
   "name": "Six Faces platelegs",
@@ -7261,7 +7806,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "order_six_faces_shield": {
   "name": "Six Faces shield",
@@ -7276,7 +7822,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "order_six_faces_cape": {
   "name": "Mantle of the Six Faces",
@@ -7288,7 +7835,8 @@
   "accuracy": 3,
   "power": 3,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "order_calculation_head": {
   "name": "Null Throne helm",
@@ -7304,7 +7852,8 @@
   "req": {
    "defense": 60
   },
-  "crest": "gears"
+  "crest": "gears",
+  "examine": "It keeps the inside of your head inside."
  },
  "order_calculation_body": {
   "name": "Null Throne platebody",
@@ -7320,7 +7869,8 @@
   "req": {
    "defense": 60
   },
-  "tabard": "#50f0d0"
+  "tabard": "#50f0d0",
+  "examine": "It takes most of the blows meant for you."
  },
  "order_calculation_legs": {
   "name": "Null Throne platelegs",
@@ -7335,7 +7885,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "order_calculation_shield": {
   "name": "Null Throne shield",
@@ -7350,7 +7901,8 @@
   "devotion_bonus": 1,
   "req": {
    "defense": 60
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "order_calculation_cape": {
   "name": "Mantle of the Null Throne",
@@ -7362,55 +7914,64 @@
   "accuracy": 3,
   "power": 3,
   "devotion_bonus": 2,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "uncut_sapphire": {
   "name": "Uncut sapphire",
   "icon": "shard",
   "color": "#3f7fe8",
-  "value": 120
+  "value": 120,
+  "examine": "It catches light that is not there."
  },
  "cut_sapphire": {
   "name": "Cut sapphire",
   "icon": "ring",
   "color": "#3f7fe8",
-  "value": 216
+  "value": 216,
+  "examine": "A small circle that means something to someone."
  },
  "uncut_emerald": {
   "name": "Uncut emerald",
   "icon": "shard",
   "color": "#35d18a",
-  "value": 260
+  "value": 260,
+  "examine": "It catches light that is not there."
  },
  "cut_emerald": {
   "name": "Cut emerald",
   "icon": "ring",
   "color": "#35d18a",
-  "value": 468
+  "value": 468,
+  "examine": "A small circle that means something to someone."
  },
  "uncut_ruby": {
   "name": "Uncut ruby",
   "icon": "shard",
   "color": "#e8303a",
-  "value": 520
+  "value": 520,
+  "examine": "It catches light that is not there."
  },
  "cut_ruby": {
   "name": "Cut ruby",
   "icon": "ring",
   "color": "#e8303a",
-  "value": 936
+  "value": 936,
+  "examine": "A small circle that means something to someone."
  },
  "uncut_diamond": {
   "name": "Uncut diamond",
   "icon": "shard",
   "color": "#e8f8ff",
-  "value": 1100
+  "value": 1100,
+  "examine": "It catches light that is not there."
  },
  "cut_diamond": {
   "name": "Cut diamond",
   "icon": "ring",
   "color": "#e8f8ff",
-  "value": 1980
+  "value": 1980,
+  "examine": "A small circle that means something to someone."
  },
  "bird_nest": {
   "name": "Bird's nest",
@@ -7448,7 +8009,8 @@
     1,
     1
    ]
-  ]
+  ],
+  "examine": "It smells of the field it came from."
  },
  "seed_pouch": {
   "name": "Old seed pouch",
@@ -7486,7 +8048,8 @@
     150,
     400
    ]
-  ]
+  ],
+  "examine": "It smells of the field it came from."
  },
  "sunken_casket": {
   "name": "Sunken casket",
@@ -7536,7 +8099,8 @@
     1,
     3
    ]
-  ]
+  ],
+  "examine": "Sealed, rolled or both."
  },
  "hunter_head": {
   "name": "Hunter's hood",
@@ -7549,7 +8113,8 @@
   "accuracy": 6,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "Keeps the rain off and your thoughts in."
  },
  "hunter_body": {
   "name": "Hunter's coat",
@@ -7563,7 +8128,8 @@
   "power": 3,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "hunter_legs": {
   "name": "Hunter's leggings",
@@ -7577,7 +8143,8 @@
   "power": 2,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "hunter_cape": {
   "name": "Hunter's cloak",
@@ -7588,7 +8155,8 @@
   "defence": 7,
   "accuracy": 5,
   "power": 4,
-  "req": {}
+  "req": {},
+  "examine": "It hangs well from the shoulders."
  },
  "logs": {
   "name": "Logs",
@@ -7598,7 +8166,8 @@
   "fire": [
    1,
    40
-  ]
+  ],
+  "examine": "Good for a fire, or a fletcher."
  },
  "willow_log": {
   "name": "Willow logs",
@@ -7608,7 +8177,8 @@
   "fire": [
    30,
    90
-  ]
+  ],
+  "examine": "Good for a fire, or a fletcher."
  },
  "maple_log": {
   "name": "Maple logs",
@@ -7618,7 +8188,8 @@
   "fire": [
    45,
    135
-  ]
+  ],
+  "examine": "Good for a fire, or a fletcher."
  },
  "iron_hatchet": {
   "name": "Iron hatchet",
@@ -7631,7 +8202,8 @@
   "use": [
    "woodcutting",
    6
-  ]
+  ],
+  "examine": "A heavy head on a long haft."
  },
  "iron_pickaxe": {
   "name": "Iron pickaxe",
@@ -7644,7 +8216,8 @@
   "use": [
    "mining",
    6
-  ]
+  ],
+  "examine": "Rock gives way to it, eventually."
  },
  "steel_hatchet": {
   "name": "Steel hatchet",
@@ -7657,7 +8230,8 @@
   "use": [
    "woodcutting",
    16
-  ]
+  ],
+  "examine": "A heavy head on a long haft."
  },
  "steel_pickaxe": {
   "name": "Steel pickaxe",
@@ -7670,7 +8244,8 @@
   "use": [
    "mining",
    16
-  ]
+  ],
+  "examine": "Rock gives way to it, eventually."
  },
  "mithralite_hatchet": {
   "name": "Mithralite hatchet",
@@ -7683,7 +8258,8 @@
   "use": [
    "woodcutting",
    30
-  ]
+  ],
+  "examine": "A heavy head on a long haft."
  },
  "mithralite_pickaxe": {
   "name": "Mithralite pickaxe",
@@ -7696,7 +8272,8 @@
   "use": [
    "mining",
    30
-  ]
+  ],
+  "examine": "Rock gives way to it, eventually."
  },
  "adamantine_hatchet": {
   "name": "Adamantine hatchet",
@@ -7709,7 +8286,8 @@
   "use": [
    "woodcutting",
    45
-  ]
+  ],
+  "examine": "A heavy head on a long haft."
  },
  "adamantine_pickaxe": {
   "name": "Adamantine pickaxe",
@@ -7722,7 +8300,8 @@
   "use": [
    "mining",
    45
-  ]
+  ],
+  "examine": "Rock gives way to it, eventually."
  },
  "celestial_hatchet": {
   "name": "Celestial hatchet",
@@ -7735,7 +8314,8 @@
   "use": [
    "woodcutting",
    65
-  ]
+  ],
+  "examine": "A heavy head on a long haft."
  },
  "celestial_pickaxe": {
   "name": "Celestial pickaxe",
@@ -7748,133 +8328,153 @@
   "use": [
    "mining",
    65
-  ]
+  ],
+  "examine": "Rock gives way to it, eventually."
  },
  "fishing_rod": {
   "name": "Fishing rod",
   "icon": "rod",
   "color": "#8a6a3a",
   "value": 8,
-  "tool": true
+  "tool": true,
+  "examine": "Patience, on a stick."
  },
  "fly_rod": {
   "name": "Fly fishing rod",
   "icon": "rod",
   "color": "#3a7a5a",
   "value": 12,
-  "tool": true
+  "tool": true,
+  "examine": "Patience, on a stick."
  },
  "harpoon": {
   "name": "Harpoon",
   "icon": "harpoon",
   "color": "#8a8f96",
   "value": 30,
-  "tool": true
+  "tool": true,
+  "examine": "For fish that argue back."
  },
  "lobster_pot": {
   "name": "Lobster pot",
   "icon": "pot",
   "color": "#a8884a",
   "value": 20,
-  "tool": true
+  "tool": true,
+  "examine": "Lobsters walk in and cannot think how to leave."
  },
  "fishing_bait": {
   "name": "Fishing bait",
   "icon": "bait",
   "color": "#a86a4a",
   "value": 2,
-  "stack": true
+  "stack": true,
+  "examine": "It wriggles less than you feared."
  },
  "raw_shrimp": {
   "name": "Raw shrimp",
   "icon": "fish",
   "color": "#e89878",
-  "value": 3
+  "value": 3,
+  "examine": "Fresh from the water, or recently so."
  },
  "cooked_shrimp": {
   "name": "Cooked shrimp",
   "icon": "fish",
   "color": "#d8a060",
   "value": 6,
-  "heal": 3
+  "heal": 3,
+  "examine": "Fresh from the water, or recently so."
  },
  "raw_sardine": {
   "name": "Raw sardine",
   "icon": "fish",
   "color": "#88a8c0",
-  "value": 6
+  "value": 6,
+  "examine": "Fresh from the water, or recently so."
  },
  "cooked_sardine": {
   "name": "Cooked sardine",
   "icon": "fish",
   "color": "#d8a060",
   "value": 12,
-  "heal": 4
+  "heal": 4,
+  "examine": "Fresh from the water, or recently so."
  },
  "raw_herring": {
   "name": "Raw herring",
   "icon": "fish",
   "color": "#90b0b0",
-  "value": 10
+  "value": 10,
+  "examine": "Fresh from the water, or recently so."
  },
  "cooked_herring": {
   "name": "Cooked herring",
   "icon": "fish",
   "color": "#d8a060",
   "value": 20,
-  "heal": 5
+  "heal": 5,
+  "examine": "Fresh from the water, or recently so."
  },
  "raw_salmon": {
   "name": "Raw salmon",
   "icon": "fish",
   "color": "#e8806a",
-  "value": 40
+  "value": 40,
+  "examine": "Fresh from the water, or recently so."
  },
  "cooked_salmon": {
   "name": "Cooked salmon",
   "icon": "fish",
   "color": "#d8a060",
   "value": 80,
-  "heal": 9
+  "heal": 9,
+  "examine": "Fresh from the water, or recently so."
  },
  "raw_pike": {
   "name": "Raw pike",
   "icon": "fish",
   "color": "#6a8a4a",
-  "value": 34
+  "value": 34,
+  "examine": "Fresh from the water, or recently so."
  },
  "cooked_pike": {
   "name": "Cooked pike",
   "icon": "fish",
   "color": "#d8a060",
   "value": 68,
-  "heal": 8
+  "heal": 8,
+  "examine": "Fresh from the water, or recently so."
  },
  "raw_lobster": {
   "name": "Raw lobster",
   "icon": "fish",
   "color": "#c83a2a",
-  "value": 90
+  "value": 90,
+  "examine": "Fresh from the water, or recently so."
  },
  "cooked_lobster": {
   "name": "Cooked lobster",
   "icon": "fish",
   "color": "#d8a060",
   "value": 180,
-  "heal": 12
+  "heal": 12,
+  "examine": "Fresh from the water, or recently so."
  },
  "raw_swordfish": {
   "name": "Raw swordfish",
   "icon": "fish",
   "color": "#8a90b8",
-  "value": 140
+  "value": 140,
+  "examine": "Fresh from the water, or recently so."
  },
  "cooked_swordfish": {
   "name": "Cooked swordfish",
   "icon": "fish",
   "color": "#d8a060",
   "value": 280,
-  "heal": 14
+  "heal": 14,
+  "examine": "Fresh from the water, or recently so."
  },
  "bronze_head_gilded": {
   "name": "Gilded bronze helm",
@@ -7888,7 +8488,8 @@
   "defence": 3,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "bronze_body_gilded": {
   "name": "Gilded bronze platebody",
@@ -7902,7 +8503,8 @@
   "defence": 7,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "bronze_legs_gilded": {
   "name": "Gilded bronze platelegs",
@@ -7916,7 +8518,8 @@
   "defence": 4,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "bronze_shield_gilded": {
   "name": "Gilded bronze shield",
@@ -7930,7 +8533,8 @@
   "defence": 5,
   "req": {
    "defense": 1
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "iron_head_gilded": {
   "name": "Gilded iron helm",
@@ -7944,7 +8548,8 @@
   "defence": 6,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "iron_body_gilded": {
   "name": "Gilded iron platebody",
@@ -7958,7 +8563,8 @@
   "defence": 13,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "iron_legs_gilded": {
   "name": "Gilded iron platelegs",
@@ -7972,7 +8578,8 @@
   "defence": 9,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "iron_shield_gilded": {
   "name": "Gilded iron shield",
@@ -7986,7 +8593,8 @@
   "defence": 10,
   "req": {
    "defense": 10
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "steel_head_gilded": {
   "name": "Gilded steel helm",
@@ -8000,7 +8608,8 @@
   "defence": 9,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "steel_body_gilded": {
   "name": "Gilded steel platebody",
@@ -8014,7 +8623,8 @@
   "defence": 20,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "steel_legs_gilded": {
   "name": "Gilded steel platelegs",
@@ -8028,7 +8638,8 @@
   "defence": 14,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "steel_shield_gilded": {
   "name": "Gilded steel shield",
@@ -8042,7 +8653,8 @@
   "defence": 14,
   "req": {
    "defense": 20
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "wayfarer_hood": {
   "name": "Wayfarer's hood",
@@ -8054,7 +8666,8 @@
   "req": {},
   "defence": 2,
   "accuracy": 1,
-  "devotion_bonus": 1
+  "devotion_bonus": 1,
+  "examine": "Keeps the rain off and your thoughts in."
  },
  "wayfarer_cloak": {
   "name": "Wayfarer's cloak",
@@ -8066,7 +8679,8 @@
   "req": {},
   "defence": 2,
   "accuracy": 1,
-  "devotion_bonus": 1
+  "devotion_bonus": 1,
+  "examine": "It hangs well from the shoulders."
  },
  "trail_casket_near": {
   "name": "Trail casket",
@@ -8177,7 +8791,8 @@
     1
    ]
   ],
-  "rolls": 2
+  "rolls": 2,
+  "examine": "Sealed, rolled or both."
  },
  "clue_near": {
   "name": "Clue scroll",
@@ -8185,7 +8800,8 @@
   "color": "#e8c890",
   "value": 0,
   "clue": "near",
-  "quest": true
+  "quest": true,
+  "examine": "Sealed, rolled or both."
  },
  "silversteel_head_gilded": {
   "name": "Gilded silversteel helm",
@@ -8199,7 +8815,8 @@
   "defence": 12,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "silversteel_body_gilded": {
   "name": "Gilded silversteel platebody",
@@ -8213,7 +8830,8 @@
   "defence": 26,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "silversteel_legs_gilded": {
   "name": "Gilded silversteel platelegs",
@@ -8227,7 +8845,8 @@
   "defence": 18,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "silversteel_shield_gilded": {
   "name": "Gilded silversteel shield",
@@ -8241,7 +8860,8 @@
   "defence": 19,
   "req": {
    "defense": 30
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "mithralite_head_gilded": {
   "name": "Gilded mithralite helm",
@@ -8255,7 +8875,8 @@
   "defence": 15,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "mithralite_body_gilded": {
   "name": "Gilded mithralite platebody",
@@ -8269,7 +8890,8 @@
   "defence": 33,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "mithralite_legs_gilded": {
   "name": "Gilded mithralite platelegs",
@@ -8283,7 +8905,8 @@
   "defence": 22,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "mithralite_shield_gilded": {
   "name": "Gilded mithralite shield",
@@ -8297,7 +8920,8 @@
   "defence": 24,
   "req": {
    "defense": 40
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "adamantine_head_gilded": {
   "name": "Gilded adamantine helm",
@@ -8311,7 +8935,8 @@
   "defence": 19,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "It keeps the inside of your head inside."
  },
  "adamantine_body_gilded": {
   "name": "Gilded adamantine platebody",
@@ -8325,7 +8950,8 @@
   "defence": 42,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "It takes most of the blows meant for you."
  },
  "adamantine_legs_gilded": {
   "name": "Gilded adamantine platelegs",
@@ -8339,7 +8965,8 @@
   "defence": 28,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "Armour for the legs. Walking is louder now."
  },
  "adamantine_shield_gilded": {
   "name": "Gilded adamantine shield",
@@ -8353,7 +8980,8 @@
   "defence": 30,
   "req": {
    "defense": 50
-  }
+  },
+  "examine": "Hold it between yourself and the problem."
  },
  "stargazer_hood": {
   "name": "Stargazer's hood",
@@ -8365,7 +8993,8 @@
   "req": {},
   "defence": 6,
   "accuracy": 4,
-  "devotion_bonus": 1
+  "devotion_bonus": 1,
+  "examine": "Keeps the rain off and your thoughts in."
  },
  "stargazer_cloak": {
   "name": "Stargazer's cloak",
@@ -8377,7 +9006,8 @@
   "req": {},
   "defence": 6,
   "accuracy": 4,
-  "devotion_bonus": 1
+  "devotion_bonus": 1,
+  "examine": "It hangs well from the shoulders."
  },
  "trail_casket_far": {
   "name": "Great trail casket",
@@ -8488,7 +9118,8 @@
     1
    ]
   ],
-  "rolls": 3
+  "rolls": 3,
+  "examine": "Sealed, rolled or both."
  },
  "clue_far": {
   "name": "Sealed clue scroll",
@@ -8496,7 +9127,8 @@
   "color": "#c8d8f8",
   "value": 0,
   "clue": "far",
-  "quest": true
+  "quest": true,
+  "examine": "Sealed, rolled or both."
  },
  "diary_cloak_amenthara": {
   "name": "Cloak of Amenthara",
@@ -8510,7 +9142,8 @@
   "accuracy": 1,
   "power": 0,
   "devotion_bonus": 1,
-  "quest": true
+  "quest": true,
+  "examine": "It hangs well from the shoulders."
  },
  "diary_cloak_isles": {
   "name": "Cloak of the Four Isles",
@@ -8524,7 +9157,8 @@
   "accuracy": 2,
   "power": 1,
   "devotion_bonus": 1,
-  "quest": true
+  "quest": true,
+  "examine": "It hangs well from the shoulders."
  },
  "diary_cloak_asterra": {
   "name": "Cloak of Asterra",
@@ -8538,7 +9172,8 @@
   "accuracy": 2,
   "power": 1,
   "devotion_bonus": 2,
-  "quest": true
+  "quest": true,
+  "examine": "It hangs well from the shoulders."
  },
  "diary_cloak_thalmar": {
   "name": "Cloak of Thalmar",
@@ -8552,7 +9187,8 @@
   "accuracy": 3,
   "power": 2,
   "devotion_bonus": 2,
-  "quest": true
+  "quest": true,
+  "examine": "It hangs well from the shoulders."
  },
  "diary_cloak_vezzhar": {
   "name": "Cloak of Vezzhar",
@@ -8566,7 +9202,8 @@
   "accuracy": 3,
   "power": 2,
   "devotion_bonus": 2,
-  "quest": true
+  "quest": true,
+  "examine": "It hangs well from the shoulders."
  },
  "diary_cloak_axiom": {
   "name": "Cloak of Axiom",
@@ -8580,6 +9217,7 @@
   "accuracy": 4,
   "power": 3,
   "devotion_bonus": 3,
-  "quest": true
+  "quest": true,
+  "examine": "It hangs well from the shoulders."
  }
 }

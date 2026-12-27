@@ -42,7 +42,8 @@
   "colors": {
    "skin": "#6fa04a",
    "cloth": "#6a4a30"
-  }
+  },
+  "examine": "Small, green and after your things."
  },
  "cultist_scout": {
   "name": "Obsidian scout",
@@ -81,7 +82,8 @@
   "colors": {
    "skin": "#8a7a6a",
    "cloth": "#2a1c26"
-  }
+  },
+  "examine": "The hood hides less than it means to."
  },
  "dire_wolf": {
   "name": "Dire wolf",
@@ -119,7 +121,8 @@
   "range": 1,
   "colors": {
    "skin": "#6a6a72"
-  }
+  },
+  "examine": "It circles, looking for the slow one."
  },
  "scarab": {
   "name": "Giant scarab",
@@ -158,7 +161,8 @@
   "colors": {
    "skin": "#1f6a6a"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Its shell clicks as it walks."
  },
  "skeleton": {
   "name": "Restless skeleton",
@@ -204,7 +208,8 @@
    "skin": "#e0d8c0",
    "cloth": "#4a4440"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Nobody told it to lie down."
  },
  "obsidian_cultist": {
   "name": "Obsidian cultist",
@@ -244,7 +249,8 @@
    "skin": "#7a6a60",
    "cloth": "#3a1020"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "The hood hides less than it means to."
  },
  "black_knight": {
   "name": "The Black Knight of the Marches",
@@ -305,7 +311,8 @@
    "weapon": "obsidian_dominion",
    "cape": "sapphire_cape"
   },
-  "rests_after": "beneath_abbey"
+  "rests_after": "beneath_abbey",
+  "examine": "This one is no ordinary foe. Black plate, and no face behind it that you can see."
  },
  "obsidian_legionary": {
   "name": "Obsidian legionary",
@@ -350,7 +357,8 @@
    "body": "obsidian_legion_body",
    "weapon": "iron_scimitar"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "Cold eyes, wet skin and a soldier's posture."
  },
  "legion_archer": {
   "name": "Legion archer",
@@ -393,7 +401,8 @@
   "wears": {
    "body": "obsidian_legion_body",
    "weapon": "ash_shortbow"
-  }
+  },
+  "examine": "Cold eyes, wet skin and a soldier's posture."
  },
  "black_priest": {
   "name": "Priest of the Cube",
@@ -433,7 +442,8 @@
    "skin": "#8a7a6a",
    "cloth": "#2a0c14"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "The hood hides less than it means to."
  },
  "corrupted_knight": {
   "name": "Corrupted knight",
@@ -485,7 +495,8 @@
    "legs": "obsidian_legion_legs",
    "weapon": "steel_longsword"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Black plate, and no face behind it that you can see."
  },
  "raider": {
   "name": "Siege raider",
@@ -528,7 +539,8 @@
   "wears": {
    "weapon": "iron_battleaxe"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "Cold eyes, wet skin and a soldier's posture."
  },
  "siege_captain": {
   "name": "Vrask, captain of the siege",
@@ -576,7 +588,8 @@
    "delay": 3,
    "damage": 11
   },
-  "rests_after": "ironvale"
+  "rests_after": "ironvale",
+  "examine": "This one is no ordinary foe. Cold eyes, wet skin and a soldier's posture."
  },
  "high_priest": {
   "name": "The Obsidian High Priest",
@@ -636,7 +649,8 @@
     "sorcery"
    ]
   },
-  "rests_after": "high_priest"
+  "rests_after": "high_priest",
+  "examine": "This one is no ordinary foe. The hood hides less than it means to."
  },
  "pale_wraith": {
   "name": "Unremembered wraith",
@@ -682,7 +696,8 @@
    "skin": "#dbe4ee",
    "cloth": "#8c9ab0"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "Cold air where a person should be."
  },
  "rime_troll": {
   "name": "Rime troll",
@@ -729,7 +744,8 @@
    "cloth": "#4c4a52"
   },
   "weak": "stab",
-  "scale": 1.15
+  "scale": 1.15,
+  "examine": "Built like a hillside, and about as clever."
  },
  "architect_sentinel": {
   "name": "Architect sentinel",
@@ -787,7 +803,8 @@
    "skin": "#cfd8b0",
    "cloth": "#6fae8a"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "It was built to stand here, and does."
  },
  "gate_warden": {
   "name": "The Warden of the Last Gate",
@@ -849,7 +866,8 @@
     "archery"
    ]
   },
-  "rests_after": "pale_warden"
+  "rests_after": "pale_warden",
+  "examine": "This one is no ordinary foe. It was built to stand here, and does."
  },
  "clock_drone": {
   "name": "Clockwork drone",
@@ -895,7 +913,8 @@
    "skin": "#b8924a",
    "cloth": "#5a6478"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "A little engine that watches."
  },
  "gear_hound": {
   "name": "Gear hound",
@@ -935,7 +954,8 @@
    "skin": "#7a8090",
    "cloth": "#c89838"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "Brass jaws on a spring."
  },
  "saturnian_automaton": {
   "name": "Saturnian automaton",
@@ -993,7 +1013,8 @@
    "skin": "#5a6478",
    "cloth": "#d8a83a"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "It ticks while it thinks."
  },
  "regulator": {
   "name": "The Regulator",
@@ -1049,7 +1070,8 @@
     "melee"
    ]
   },
-  "rests_after": "depths_regulator"
+  "rests_after": "depths_regulator",
+  "examine": "This one is no ordinary foe. It ticks while it thinks."
  },
  "star_husk": {
   "name": "Star husk",
@@ -1095,7 +1117,8 @@
    "skin": "#cfd8ff",
    "cloth": "#232850"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "Something left when the light was taken out."
  },
  "seraph_engine": {
   "name": "Seraph engine",
@@ -1141,7 +1164,8 @@
    "skin": "#e8e4f4",
    "cloth": "#d8b13c"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Wings of metal, and too many of them."
  },
  "administrator": {
   "name": "The Last Administrator",
@@ -1197,7 +1221,8 @@
     "melee"
    ]
   },
-  "rests_after": "frontier_throne"
+  "rests_after": "frontier_throne",
+  "examine": "This one is no ordinary foe. It regards you as an entry to be corrected."
  },
  "residue": {
   "name": "Residue of the harvest",
@@ -1243,7 +1268,8 @@
    "skin": "#ff8a7a",
    "cloth": "#3a0c10"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "Something left when the light was taken out."
  },
  "samael_echo": {
   "name": "The Echo of Samael",
@@ -1293,7 +1319,8 @@
     "archery"
    ]
   },
-  "rests_after": "beyond_samael"
+  "rests_after": "beyond_samael",
+  "examine": "This one is no ordinary foe. Something left when the light was taken out."
  },
  "false_herald": {
   "name": "Herald of the First",
@@ -1339,7 +1366,8 @@
    "skin": "#ffd8a0",
    "cloth": "#a81c2a"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Wings of metal, and too many of them."
  },
  "archonic_king": {
   "name": "The Archonic King",
@@ -1402,7 +1430,8 @@
    "weapon": "obsidian_dominion",
    "cape": "mantle_of_sovereignty"
   },
-  "rests_after": "revelation"
+  "rests_after": "revelation",
+  "examine": "This one is no ordinary foe. Black plate, and no face behind it that you can see."
  },
  "pale_wolf": {
   "name": "White wolf",
@@ -1441,7 +1470,8 @@
   "colors": {
    "skin": "#dfe4ea"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "It circles, looking for the slow one."
  },
  "tower_watcher": {
   "name": "Tower watcher",
@@ -1481,7 +1511,8 @@
    "skin": "#b8b0d8",
    "cloth": "#4a4c66"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "A little engine that watches."
  },
  "failed_construct": {
   "name": "Unfinished construct",
@@ -1521,7 +1552,8 @@
    "skin": "#a898b0",
    "cloth": "#4ab8a8"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "It was built to stand here, and does."
  },
  "archon_soldier": {
   "name": "Archonic soldier",
@@ -1568,7 +1600,8 @@
    "shield": "steel_shield"
   },
   "weak": "crush",
-  "wakes_after": "pale_warden"
+  "wakes_after": "pale_warden",
+  "examine": "Black plate, and no face behind it that you can see."
  },
  "archon_archer": {
   "name": "Archonic bowman",
@@ -1613,7 +1646,8 @@
    "weapon": "ash_shortbow"
   },
   "weak": "slash",
-  "wakes_after": "pale_warden"
+  "wakes_after": "pale_warden",
+  "examine": "Somebody who means you harm."
  },
  "archon_marshal": {
   "name": "Marshal of the Black Citadel",
@@ -1677,7 +1711,8 @@
    "weapon": "obsidian_dominion",
    "cape": "sapphire_cape"
   },
-  "rests_after": "black_citadel"
+  "rests_after": "black_citadel",
+  "examine": "This one is no ordinary foe. Black plate, and no face behind it that you can see."
  },
  "hill_giant": {
   "name": "Grum, the hill giant",
@@ -1732,7 +1767,8 @@
    "damage": 14,
    "shape": "turns",
    "warn": "lifts both fists. Get close, or get away!"
-  }
+  },
+  "examine": "This one is no ordinary foe. Built like a hillside, and about as clever."
  },
  "seven_eyed_serpent": {
   "name": "The Seven-Eyed Serpent",
@@ -1775,7 +1811,8 @@
   "scale": 1.3,
   "boss": true,
   "weak": "slash",
-  "venom": 24
+  "venom": 24,
+  "examine": "This one is no ordinary foe. It watches without blinking."
  },
  "tomb_scarab": {
   "name": "Tomb scarab",
@@ -1802,7 +1839,8 @@
   "colors": {
    "skin": "#a88028"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Its shell clicks as it walks."
  },
  "clockwork_pharaoh": {
   "name": "The Clockwork Pharaoh",
@@ -1857,7 +1895,8 @@
    "delay": 3,
    "damage": 12,
    "warn": "points at the ground. Move!"
-  }
+  },
+  "examine": "This one is no ordinary foe. A crown on something that should be at rest."
  },
  "frost_dragon": {
   "name": "The Forgotten Dragon of Frostpeak",
@@ -1906,7 +1945,8 @@
    "damage": 16,
    "shape": "line",
    "warn": "draws a long breath. Out of its path!"
-  }
+  },
+  "examine": "This one is no ordinary foe. Old, vast and not at all forgotten by itself."
  },
  "cow": {
   "name": "Cow",
@@ -1944,7 +1984,8 @@
   "range": 1,
   "colors": {
    "skin": "#8a5a3a"
-  }
+  },
+  "examine": "It chews and considers you."
  },
  "sheep": {
   "name": "Sheep",
@@ -1976,7 +2017,8 @@
   "range": 1,
   "colors": {
    "skin": "#ece6d8"
-  }
+  },
+  "examine": "Woolly and unconcerned."
  },
  "chicken": {
   "name": "Chicken",
@@ -2014,7 +2056,8 @@
   "range": 1,
   "colors": {
    "skin": "#f4f0e6"
-  }
+  },
+  "examine": "It has no opinion about the war."
  },
  "elder_maren": {
   "name": "Elder Maren",
@@ -2031,7 +2074,8 @@
   "level": 0,
   "hp": 1,
   "trim": "#c8b060",
-  "robe": true
+  "robe": true,
+  "examine": "Greenriver's elder. Not much gets past Maren."
  },
  "pilgrim_anwe": {
   "name": "Anwe, a stranger",
@@ -2047,7 +2091,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "hood": "#8a7a5a"
+  "hood": "#8a7a5a",
+  "examine": "One of the people of these lands."
  },
  "smith_bram": {
   "name": "Bram the smith",
@@ -2066,7 +2111,8 @@
   "level": 0,
   "hp": 1,
   "apron": "#6a4426",
-  "beard": "#3a2618"
+  "beard": "#3a2618",
+  "examine": "Arms like anvils. Smells of the forge."
  },
  "merchant_tilda": {
   "name": "Tilda the merchant",
@@ -2083,7 +2129,8 @@
   "level": 0,
   "hp": 1,
   "apron": "#d8c8a0",
-  "pouch": "#8a5a2a"
+  "pouch": "#8a5a2a",
+  "examine": "She has one of most things, at a price."
  },
  "moshe_reed": {
   "name": "Moshe Reed, Prophet of Min-Hapi",
@@ -2105,7 +2152,8 @@
   "trim": "#f0e8d0",
   "staff": "#d8b13c",
   "robe": true,
-  "beard": "#5a3a22"
+  "beard": "#5a3a22",
+  "examine": "One of the people of these lands."
  },
  "sir_jacob": {
   "name": "Sir Jacob, King of the Emerald Crown",
@@ -2129,7 +2177,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "crown": "#f2c84a"
+  "crown": "#f2c84a",
+  "examine": "One of the people of these lands."
  },
  "master_sean": {
   "name": "Master Sean, King of the Sapphire Crown",
@@ -2152,7 +2201,8 @@
   "level": 0,
   "hp": 1,
   "crown": "#3f7fe8",
-  "trim": "#e0b83a"
+  "trim": "#e0b83a",
+  "examine": "One of the people of these lands."
  },
  "captain_aldric": {
   "name": "Captain Aldric",
@@ -2173,7 +2223,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "A soldier who has not slept enough."
  },
  "scholar_nefret": {
   "name": "Scholar Nefret",
@@ -2190,7 +2241,8 @@
   "level": 0,
   "hp": 1,
   "trim": "#2257b8",
-  "robe": true
+  "robe": true,
+  "examine": "Ink, dust and questions."
  },
  "emerald_knight": {
   "name": "Emerald Knight",
@@ -2210,7 +2262,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "sapphire_guard": {
   "name": "Sapphire Guardian",
@@ -2230,7 +2283,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "keeper_ysolde": {
   "name": "Keeper Ysolde",
@@ -2247,7 +2301,8 @@
   "level": 0,
   "hp": 1,
   "trim": "#1f9a62",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "old_hathra": {
   "name": "Hathra, an old keeper",
@@ -2265,7 +2320,8 @@
   "hp": 1,
   "only": "reed",
   "hood": "#6a6a58",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "miller_orrin": {
   "name": "Orrin the miller",
@@ -2283,7 +2339,8 @@
   "hp": 1,
   "only": "reed",
   "apron": "#e8e0d0",
-  "beard": "#8a7a66"
+  "beard": "#8a7a66",
+  "examine": "One of the people of these lands."
  },
  "novice_ysolde": {
   "name": "Ysolde, a novice",
@@ -2300,7 +2357,8 @@
   "level": 0,
   "hp": 1,
   "only": "reed",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "prince_jacob": {
   "name": "Jacob, a prince",
@@ -2321,7 +2379,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "only": "reed"
+  "only": "reed",
+  "examine": "One of the people of these lands."
  },
  "student_sean": {
   "name": "Sean, a student",
@@ -2338,7 +2397,8 @@
   "level": 0,
   "hp": 1,
   "only": "reed",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "captain_rhaz": {
   "name": "Rhaz of the Open Current",
@@ -2356,7 +2416,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "Of the old legions' people, with a story of their own."
  },
  "overseer_skarn": {
   "name": "Skarn, a bound overseer",
@@ -2371,7 +2432,8 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "Of the old legions' people, with a story of their own."
  },
  "miner_wat": {
   "name": "Wat of Ironvale",
@@ -2389,7 +2451,8 @@
   "hp": 1,
   "apron": "#4a3a2a",
   "pouch": "#6a4426",
-  "beard": "#6a4426"
+  "beard": "#6a4426",
+  "examine": "One of the people of these lands."
  },
  "brother_ilan": {
   "name": "Brother Ilan",
@@ -2406,7 +2469,8 @@
   "level": 0,
   "hp": 1,
   "hood": "#8a8478",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "vesh": {
   "name": "Vesh, once of the legion",
@@ -2421,7 +2485,8 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "Of the old legions' people, with a story of their own."
  },
  "nameless_wanderer": {
   "name": "A nameless wanderer",
@@ -2438,7 +2503,8 @@
   "level": 0,
   "hp": 1,
   "hood": "#3a3a42",
-  "staff": "#8a8f96"
+  "staff": "#8a8f96",
+  "examine": "One of the people of these lands."
  },
  "river_lady": {
   "name": "The Lady between the rivers",
@@ -2453,7 +2519,8 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "You find it hard to look, and harder to look away."
  },
  "tzira": {
   "name": "Tz'ira, the Architect who stayed",
@@ -2470,7 +2537,8 @@
   "level": 0,
   "hp": 1,
   "trim": "#cfd8e8",
-  "robe": true
+  "robe": true,
+  "examine": "Tall, still and very old."
  },
  "dame_ysara": {
   "name": "Dame Ysara, Knight-Marshal",
@@ -2490,7 +2558,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "warden_hapu": {
   "name": "Hapu, Sapphire Guardian",
@@ -2510,7 +2579,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "sister_neru": {
   "name": "Sister Neru of the Seven-Armed Order",
@@ -2528,7 +2598,8 @@
   "hp": 1,
   "hood": "#e9e4cf",
   "trim": "#d8b13c",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "aster": {
   "name": "Aster of the Radiant Path",
@@ -2545,7 +2616,8 @@
   "level": 0,
   "hp": 1,
   "trim": "#59b8ff",
-  "robe": true
+  "robe": true,
+  "examine": "Far from home, and bearing it well."
  },
  "unit_seven": {
   "name": "Unit Seven, last of the Saturnian Wardens",
@@ -2562,7 +2634,8 @@
   "level": 0,
   "hp": 1,
   "trim": "#d8a83a",
-  "staff": "#d8a83a"
+  "staff": "#d8a83a",
+  "examine": "An engine that answers when spoken to."
  },
  "tally": {
   "name": "Tally, the counting-engine",
@@ -2577,7 +2650,8 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "An engine that answers when spoken to."
  },
  "sela": {
   "name": "Sela, who keeps the last beacon",
@@ -2594,7 +2668,8 @@
   "level": 0,
   "hp": 1,
   "trim": "#d8b13c",
-  "robe": true
+  "robe": true,
+  "examine": "Far from home, and bearing it well."
  },
  "envoy_talia": {
   "name": "Talia, envoy of the Seven Stars",
@@ -2610,7 +2685,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "trim": "#e0e8f8"
+  "trim": "#e0e8f8",
+  "examine": "Far from home, and bearing it well."
  },
  "captain_oren": {
   "name": "Oren of the lost expedition",
@@ -2627,7 +2703,8 @@
   "level": 0,
   "hp": 1,
   "trim": "#d8a83a",
-  "beard": "#c8c4bc"
+  "beard": "#c8c4bc",
+  "examine": "Far from home, and bearing it well."
  },
  "keeper_of_hours": {
   "name": "The keeper of no hours",
@@ -2644,7 +2721,8 @@
   "level": 0,
   "hp": 1,
   "hood": "#b89a58",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "sand_serpent": {
   "name": "Desert serpent",
@@ -2685,7 +2763,8 @@
    "cloth": "#f0e0a8"
   },
   "scale": 0.55,
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "It watches without blinking."
  },
  "river_crocodile": {
   "name": "Sacred crocodile",
@@ -2725,7 +2804,8 @@
    "skin": "#4a6a3a",
    "cloth": "#c8c890"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "Mostly teeth, and patient about it."
  },
  "tomb_guardian": {
   "name": "Tomb guardian",
@@ -2777,7 +2857,8 @@
    "skin": "#d8c8a0",
    "cloth": "#2257b8"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Nobody told it to lie down."
  },
  "steward_hollin": {
   "name": "Hollin, steward of the city",
@@ -2794,7 +2875,8 @@
   "level": 0,
   "hp": 1,
   "apron": "#d8c8a0",
-  "pouch": "#8a5a2a"
+  "pouch": "#8a5a2a",
+  "examine": "One of the people of these lands."
  },
  "squire_pim": {
   "name": "Pim, a squire",
@@ -2809,7 +2891,8 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "watcher_oda": {
   "name": "Oda of the watch",
@@ -2827,7 +2910,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "abbess_ymma": {
   "name": "Abbess Ymma",
@@ -2845,7 +2929,8 @@
   "hp": 1,
   "hood": "#e9e4cf",
   "trim": "#1f9a62",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "copyist_teti": {
   "name": "Teti, a copyist",
@@ -2861,7 +2946,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "ferrywoman_ahset": {
   "name": "Ahset the ferrywoman",
@@ -2876,7 +2962,8 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "harbour_anu": {
   "name": "Anu, harbourmaster",
@@ -2892,7 +2979,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "beard": "#2a2a30"
+  "beard": "#2a2a30",
+  "examine": "One of the people of these lands."
  },
  "oasis_sennu": {
   "name": "Sennu of the oasis",
@@ -2908,7 +2996,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "tombwarden_meri": {
   "name": "Meri, warden of the tombs",
@@ -2925,7 +3014,8 @@
   "level": 0,
   "hp": 1,
   "hood": "#2a2244",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "old_paser": {
   "name": "Old Paser",
@@ -2942,7 +3032,8 @@
   "level": 0,
   "hp": 1,
   "beard": "#e8e4d0",
-  "staff": "#8a6a40"
+  "staff": "#8a6a40",
+  "examine": "One of the people of these lands."
  },
  "crystal_guardian": {
   "name": "Crystal guardian",
@@ -2982,7 +3073,8 @@
    "skin": "#8fd8e8",
    "cloth": "#d8f4ff"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Light moves slowly inside it."
  },
  "cube_parasite": {
   "name": "Cube parasite",
@@ -3016,7 +3108,8 @@
    "skin": "#5a1420"
   },
   "scale": 0.6,
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "Its shell clicks as it walks."
  },
  "guardian_authority": {
   "name": "Guardian of Authority",
@@ -3073,7 +3166,8 @@
     "archery",
     "sorcery"
    ]
-  }
+  },
+  "examine": "This one is no ordinary foe. It keeps a door that was not meant to be opened."
  },
  "guardian_hierarchy": {
   "name": "Guardian of Hierarchy",
@@ -3131,7 +3225,8 @@
     55,
     25
    ]
-  }
+  },
+  "examine": "This one is no ordinary foe. It keeps a door that was not meant to be opened."
  },
  "guardian_conquest": {
   "name": "Guardian of Conquest",
@@ -3187,7 +3282,8 @@
    "damage": 18,
    "shape": "line",
    "warn": "levels its spear. Out of its path!"
-  }
+  },
+  "examine": "This one is no ordinary foe. It keeps a door that was not meant to be opened."
  },
  "guardian_assimilation": {
   "name": "Guardian of Assimilation",
@@ -3237,7 +3333,8 @@
   "scale": 1.2,
   "weak": "crush",
   "mark": "guardian_assimilation",
-  "adapts": 15
+  "adapts": 15,
+  "examine": "This one is no ordinary foe. It keeps a door that was not meant to be opened."
  },
  "guardian_sacrifice": {
   "name": "Guardian of Sacrifice",
@@ -3287,7 +3384,8 @@
   "scale": 1.2,
   "weak": "slash",
   "mark": "guardian_sacrifice",
-  "drains": 2
+  "drains": 2,
+  "examine": "This one is no ordinary foe. It keeps a door that was not meant to be opened."
  },
  "guardian_perpetuity": {
   "name": "Guardian of Perpetuity",
@@ -3344,7 +3442,8 @@
    "damage": 17,
    "shape": "ring",
    "warn": "turns like a wheel. Close in, or far off!"
-  }
+  },
+  "examine": "This one is no ordinary foe. It keeps a door that was not meant to be opened."
  },
  "giant_rat": {
   "name": "Giant rat",
@@ -3378,7 +3477,8 @@
    "skin": "#7a6a5a",
    "cloth": "#4a3a30"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "Far too big to be reasonable."
  },
  "cave_bat": {
   "name": "Cave bat",
@@ -3412,7 +3512,8 @@
    "skin": "#4a3a5a",
    "cloth": "#4a3a30"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "All ears and leather."
  },
  "wild_boar": {
   "name": "Wild boar",
@@ -3452,7 +3553,8 @@
    "skin": "#5a3a28",
    "cloth": "#4a3a30"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "Tusks first, questions never."
  },
  "brown_bear": {
   "name": "Brown bear",
@@ -3492,7 +3594,8 @@
    "skin": "#6a4426",
    "cloth": "#4a3a30"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "Much larger than it looked from over there."
  },
  "bandit": {
   "name": "Blackmoor bandit",
@@ -3547,7 +3650,8 @@
   "weak": "slash",
   "wears": {
    "weapon": "iron_shortsword"
-  }
+  },
+  "examine": "Somebody who means you harm."
  },
  "bandit_archer": {
   "name": "Bandit archer",
@@ -3596,7 +3700,8 @@
   "weak": "crush",
   "wears": {
    "weapon": "ash_shortbow"
-  }
+  },
+  "examine": "Somebody who means you harm."
  },
  "swamp_adder": {
   "name": "Fen adder",
@@ -3638,7 +3743,8 @@
   },
   "weak": "slash",
   "scale": 0.6,
-  "venom": 12
+  "venom": 12,
+  "examine": "It watches without blinking."
  },
  "bog_lurker": {
   "name": "Bog lurker",
@@ -3685,7 +3791,8 @@
    "cloth": "#2a3a24"
   },
   "weak": "crush",
-  "scale": 0.9
+  "scale": 0.9,
+  "examine": "Built like a hillside, and about as clever."
  },
  "cave_spider": {
   "name": "Cave spider",
@@ -3720,7 +3827,8 @@
    "cloth": "#4a3a30"
   },
   "weak": "slash",
-  "venom": 12
+  "venom": 12,
+  "examine": "Eight legs and no manners."
  },
  "barrow_wight": {
   "name": "Barrow wight",
@@ -3776,7 +3884,8 @@
   "wears": {
    "weapon": "steel_longsword",
    "body": "steel_body"
-  }
+  },
+  "examine": "Nobody told it to lie down."
  },
  "rock_golem": {
   "name": "Rock golem",
@@ -3817,7 +3926,8 @@
    "cloth": "#5a564e"
   },
   "weak": "crush",
-  "scale": 1.1
+  "scale": 1.1,
+  "examine": "Built like a hillside, and about as clever."
  },
  "castle_sentry": {
   "name": "Black sentry",
@@ -3870,7 +3980,8 @@
    "legs": "steel_legs",
    "weapon": "steel_longsword",
    "shield": "steel_shield"
-  }
+  },
+  "examine": "Black plate, and no face behind it that you can see."
  },
  "bandit_captain": {
   "name": "Red Hark, bandit captain",
@@ -3927,7 +4038,8 @@
   "wears": {
    "weapon": "steel_longsword",
    "body": "iron_body"
-  }
+  },
+  "examine": "This one is no ordinary foe. Somebody who means you harm."
  },
  "brood_mother": {
   "name": "The Brood Mother",
@@ -3984,7 +4096,8 @@
    "delay": 3,
    "damage": 13,
    "warn": "rears up. Move!"
-  }
+  },
+  "examine": "This one is no ordinary foe. Eight legs and no manners."
  },
  "crypt_lord": {
   "name": "The Lord Under Eastwold",
@@ -4057,7 +4170,8 @@
    "head": "adamantine_head",
    "body": "adamantine_body",
    "weapon": "adamantine_longsword"
-  }
+  },
+  "examine": "This one is no ordinary foe. Nobody told it to lie down."
  },
  "armourer_hode": {
   "name": "Hode, castle armourer",
@@ -4076,7 +4190,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "beard": "#8a8478"
+  "beard": "#8a8478",
+  "examine": "One of the people of these lands."
  },
  "warden_ashby": {
   "name": "Ashby, forest warden",
@@ -4093,7 +4208,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "foreman_dun": {
   "name": "Dun, mine foreman",
@@ -4109,7 +4225,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "beard": "#2a2a30"
+  "beard": "#2a2a30",
+  "examine": "One of the people of these lands."
  },
  "farmer_tibb": {
   "name": "Goodwife Tibb",
@@ -4125,7 +4242,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "apron": "#e0d8c0"
+  "apron": "#e0d8c0",
+  "examine": "One of the people of these lands."
  },
  "ratcatcher_nim": {
   "name": "Nim, the ratcatcher",
@@ -4142,7 +4260,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "herbwife_moll": {
   "name": "Moll, fen herbwife",
@@ -4159,7 +4278,8 @@
   "level": 0,
   "hp": 1,
   "hood": "#3a5030",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "trader_corbin": {
   "name": "Corbin, a robbed trader",
@@ -4176,7 +4296,8 @@
   "level": 0,
   "hp": 1,
   "beard": "#3a2618",
-  "pouch": "#8a5a2a"
+  "pouch": "#8a5a2a",
+  "examine": "One of the people of these lands."
  },
  "dame_aveline": {
   "name": "Dame Aveline of the gate",
@@ -4195,7 +4316,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "master_ostrec": {
   "name": "Ostrec, master artificer",
@@ -4212,7 +4334,8 @@
   "level": 0,
   "hp": 1,
   "beard": "#c8c4bc",
-  "apron": "#4a2a1a"
+  "apron": "#4a2a1a",
+  "examine": "One of the people of these lands."
  },
  "trimmer_oriel": {
   "name": "Oriel, the trimmer",
@@ -4229,7 +4352,8 @@
   "level": 0,
   "hp": 1,
   "apron": "#3a2a4a",
-  "pouch": "#8a5a2a"
+  "pouch": "#8a5a2a",
+  "examine": "Has never met a plain edge worth leaving."
  },
  "quartermaster_bree": {
   "name": "Bree, quartermaster",
@@ -4246,7 +4370,8 @@
   "level": 0,
   "hp": 1,
   "apron": "#6a4426",
-  "pouch": "#8a5a2a"
+  "pouch": "#8a5a2a",
+  "examine": "One of the people of these lands."
  },
  "reef_crab": {
   "name": "Reef crab",
@@ -4285,7 +4410,8 @@
   "colors": {
    "skin": "#d8643a"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Sideways, and very sure of itself."
  },
  "mist_drifter": {
   "name": "Mist drifter",
@@ -4325,7 +4451,8 @@
    "skin": "#f4e8b0",
    "cloth": "#8a7ac8"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "Cold air where a person should be."
  },
  "cinder_salamander": {
   "name": "Cinder salamander",
@@ -4366,7 +4493,8 @@
    "cloth": "#f0a030"
   },
   "scale": 0.75,
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "Mostly teeth, and patient about it."
  },
  "clay_walker": {
   "name": "Clay walker",
@@ -4406,7 +4534,8 @@
    "skin": "#c09058",
    "cloth": "#f0d898"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Light moves slowly inside it."
  },
  "nerea": {
   "name": "Nerea of the Presence",
@@ -4422,7 +4551,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "old_cask": {
   "name": "Old Cask",
@@ -4438,7 +4568,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "beard": "#c8c4bc"
+  "beard": "#c8c4bc",
+  "examine": "One of the people of these lands."
  },
  "aumery": {
   "name": "Aumery of the Unsaid",
@@ -4455,7 +4586,8 @@
   "level": 0,
   "hp": 1,
   "hood": "#8a6a28",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "novice_wren": {
   "name": "Wren, a novice",
@@ -4471,7 +4603,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "mother_sabet": {
   "name": "Mother Sabet, a mender",
@@ -4488,7 +4621,8 @@
   "level": 0,
   "hp": 1,
   "apron": "#4a2a1a",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "tongsman_ferro": {
   "name": "Ferro the tongsman",
@@ -4505,7 +4639,8 @@
   "level": 0,
   "hp": 1,
   "apron": "#6a4426",
-  "beard": "#2a2a30"
+  "beard": "#2a2a30",
+  "examine": "One of the people of these lands."
  },
  "clerk_ibi": {
   "name": "Ibi, who asks",
@@ -4523,7 +4658,8 @@
   "hp": 1,
   "beard": "#e8e4d0",
   "staff": "#8a6a40",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "sighter_mela": {
   "name": "Mela the sighter",
@@ -4538,7 +4674,8 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "sky_hare_wolf": {
   "name": "Ridge wolf",
@@ -4578,7 +4715,8 @@
    "skin": "#c8ccd8",
    "cloth": "#4a3a30"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "It circles, looking for the slow one."
  },
  "field_boar": {
   "name": "Gilt boar",
@@ -4618,7 +4756,8 @@
    "skin": "#c89848",
    "cloth": "#4a3a30"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "Tusks first, questions never."
  },
  "glass_spider": {
   "name": "Glass spider",
@@ -4659,7 +4798,8 @@
    "cloth": "#4a3a30"
   },
   "weak": "crush",
-  "venom": 12
+  "venom": 12,
+  "examine": "Eight legs and no manners."
  },
  "hill_troll": {
   "name": "Down troll",
@@ -4705,7 +4845,8 @@
    "skin": "#98a878",
    "cloth": "#5a5a3a"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Built like a hillside, and about as clever."
  },
  "star_sentinel": {
   "name": "Broken sentinel",
@@ -4745,7 +4886,8 @@
    "skin": "#d8e0f0",
    "cloth": "#8a9ad8"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "It was built to stand here, and does."
  },
  "barrow_knight": {
   "name": "Hollow knight",
@@ -4796,7 +4938,8 @@
    "head": "mithralite_head",
    "body": "mithralite_body",
    "weapon": "mithralite_longsword"
-  }
+  },
+  "examine": "Black plate, and no face behind it that you can see."
  },
  "peak_wraith": {
   "name": "Summit wraith",
@@ -4836,7 +4979,8 @@
    "skin": "#e8f0ff",
    "cloth": "#7a80c0"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "Cold air where a person should be."
  },
  "void_husk": {
   "name": "Starless husk",
@@ -4882,7 +5026,8 @@
    "skin": "#cfd8ff",
    "cloth": "#232850"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "Something left when the light was taken out."
  },
  "marsh_snapper": {
   "name": "Marsh snapper",
@@ -4923,7 +5068,8 @@
    "cloth": "#a8c890"
   },
   "weak": "stab",
-  "scale": 0.8
+  "scale": 0.8,
+  "examine": "Mostly teeth, and patient about it."
  },
  "shore_crab": {
   "name": "Iron crab",
@@ -4963,7 +5109,8 @@
    "skin": "#8a3a2a",
    "cloth": "#4a3a30"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Sideways, and very sure of itself."
  },
  "dune_adder": {
   "name": "Red adder",
@@ -5005,7 +5152,8 @@
   },
   "weak": "slash",
   "venom": 12,
-  "scale": 0.8
+  "scale": 0.8,
+  "examine": "It watches without blinking."
  },
  "deserter": {
   "name": "Obsidian deserter",
@@ -5056,7 +5204,8 @@
    "head": "obsidian_legion_head",
    "body": "obsidian_legion_body",
    "weapon": "steel_longsword"
-  }
+  },
+  "examine": "Somebody who means you harm."
  },
  "drowned": {
   "name": "Drowned dweller",
@@ -5102,7 +5251,8 @@
    "skin": "#88b0a8",
    "cloth": "#2a4a4a"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Nobody told it to lie down."
  },
  "ash_golem": {
   "name": "Ash golem",
@@ -5143,7 +5293,8 @@
    "cloth": "#d8582a"
   },
   "weak": "crush",
-  "scale": 1.15
+  "scale": 1.15,
+  "examine": "Built like a hillside, and about as clever."
  },
  "tide_engine": {
   "name": "Tide engine",
@@ -5183,7 +5334,8 @@
    "skin": "#4a6a78",
    "cloth": "#50d8d0"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "It ticks while it thinks."
  },
  "salt_seraph": {
   "name": "Salt seraph",
@@ -5229,7 +5381,8 @@
    "skin": "#f0e8e0",
    "cloth": "#3ac0b0"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "Wings of metal, and too many of them."
  },
  "old_antler": {
   "name": "Vael, the Old Antler",
@@ -5282,7 +5435,8 @@
    "every": 10,
    "delay": 3,
    "damage": 9
-  }
+  },
+  "examine": "This one is no ordinary foe. Much larger than it looked from over there."
  },
  "glass_queen": {
   "name": "The Glass Queen",
@@ -5338,7 +5492,8 @@
    "every": 10,
    "delay": 3,
    "damage": 12
-  }
+  },
+  "examine": "This one is no ordinary foe. Eight legs and no manners."
  },
  "hollow_regent": {
   "name": "The Hollow Regent",
@@ -5404,7 +5559,8 @@
    "every": 10,
    "delay": 3,
    "damage": 15
-  }
+  },
+  "examine": "This one is no ordinary foe. Black plate, and no face behind it that you can see."
  },
  "unlit_sovereign": {
   "name": "The Unlit Sovereign",
@@ -5465,7 +5621,8 @@
    "every": 10,
    "delay": 3,
    "damage": 18
-  }
+  },
+  "examine": "This one is no ordinary foe. Wings of metal, and too many of them."
  },
  "mud_tyrant": {
   "name": "Grath, the Mud Tyrant",
@@ -5518,7 +5675,8 @@
    "every": 10,
    "delay": 3,
    "damage": 13
-  }
+  },
+  "examine": "This one is no ordinary foe. Mostly teeth, and patient about it."
  },
  "forge_warden": {
   "name": "The Forge Warden",
@@ -5567,7 +5725,8 @@
    "damage": 15,
    "shape": "ring",
    "warn": "lifts both arms. Close in, or far off!"
-  }
+  },
+  "examine": "This one is no ordinary foe. It keeps a door that was not meant to be opened."
  },
  "deep_mouth": {
   "name": "The Deep Mouth",
@@ -5629,7 +5788,8 @@
    "every": 10,
    "delay": 3,
    "damage": 19
-  }
+  },
+  "examine": "This one is no ordinary foe. It watches without blinking."
  },
  "dry_king": {
   "name": "The Dry King",
@@ -5697,7 +5857,8 @@
    "every": 10,
    "delay": 3,
    "damage": 21
-  }
+  },
+  "examine": "This one is no ordinary foe. A crown on something that should be at rest."
  },
  "master_ilen": {
   "name": "Ilen, teacher of the Logos",
@@ -5715,7 +5876,8 @@
   "hp": 1,
   "beard": "#e8e4d0",
   "robe": true,
-  "staff": "#c8d0ff"
+  "staff": "#c8d0ff",
+  "examine": "One of the people of these lands."
  },
  "queen_maelis": {
   "name": "Maelis, queen of Caer Astra",
@@ -5732,7 +5894,8 @@
   "level": 0,
   "hp": 1,
   "trim": "#e8d080",
-  "robe": true
+  "robe": true,
+  "examine": "One of the people of these lands."
  },
  "harbour_ysolt": {
   "name": "Ysolt, harbourmistress",
@@ -5747,7 +5910,8 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "ranger_corvin": {
   "name": "Corvin, ridge ranger",
@@ -5764,7 +5928,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "farmer_elsbet": {
   "name": "Elsbet of the Skyfields",
@@ -5780,7 +5945,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "apron": "#e8e0c8"
+  "apron": "#e8e0c8",
+  "examine": "One of the people of these lands."
  },
  "speaker_nahra": {
   "name": "Nahra, speaker of the Current",
@@ -5796,7 +5962,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "robe": true
+  "robe": true,
+  "examine": "Of the old legions' people, with a story of their own."
  },
  "regent_ormun": {
   "name": "Ormun, regent of Kharzum",
@@ -5813,7 +5980,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "Of the old legions' people, with a story of their own."
  },
  "dockmaster_quell": {
   "name": "Quell, dockmaster",
@@ -5828,7 +5996,8 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "Of the old legions' people, with a story of their own."
  },
  "delver_brakka": {
   "name": "Brakka, delver",
@@ -5844,7 +6013,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "beard": "#2a2a30"
+  "beard": "#2a2a30",
+  "examine": "One of the people of these lands."
  },
  "diver_sennet": {
   "name": "Sennet, diver",
@@ -5859,7 +6029,8 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "Of the old legions' people, with a story of their own."
  },
  "ash_hound": {
   "name": "Ash hound",
@@ -5899,7 +6070,8 @@
    "skin": "#3a3034",
    "cloth": "#2a1418"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "It circles, looking for the slow one."
  },
  "tithe_zealot": {
   "name": "Tithe zealot",
@@ -5939,7 +6111,8 @@
    "skin": "#9a7a6a",
    "cloth": "#6a0a14"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "The hood hides less than it means to."
  },
  "iron_stalker": {
   "name": "Iron-wood stalker",
@@ -5980,7 +6153,8 @@
    "cloth": "#2a1418"
   },
   "weak": "crush",
-  "venom": 14
+  "venom": 14,
+  "examine": "Eight legs and no manners."
  },
  "scoria_brute": {
   "name": "Scoria brute",
@@ -6021,7 +6195,8 @@
    "cloth": "#c83a10"
   },
   "weak": "crush",
-  "scale": 1.15
+  "scale": 1.15,
+  "examine": "Built like a hillside, and about as clever."
  },
  "legion_revenant": {
   "name": "Legion revenant",
@@ -6073,7 +6248,8 @@
    "body": "obsidian_legion_body",
    "legs": "obsidian_legion_legs",
    "weapon": "steel_longsword"
-  }
+  },
+  "examine": "Nobody told it to lie down."
  },
  "pit_wyrm": {
   "name": "Pit wyrm",
@@ -6114,7 +6290,8 @@
    "cloth": "#c8605a"
   },
   "weak": "slash",
-  "venom": 16
+  "venom": 16,
+  "examine": "It watches without blinking."
  },
  "face_inquisitor": {
   "name": "Inquisitor of the Faces",
@@ -6166,7 +6343,8 @@
    "body": "obsidian_legion_body",
    "legs": "obsidian_legion_legs",
    "weapon": "steel_longsword"
-  }
+  },
+  "examine": "Black plate, and no face behind it that you can see."
  },
  "peak_gargoyle": {
   "name": "Peak gargoyle",
@@ -6206,7 +6384,8 @@
    "skin": "#6a5a60",
    "cloth": "#c8202a"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Something left when the light was taken out."
  },
  "hollow_priest": {
   "name": "Hollow priest",
@@ -6246,7 +6425,8 @@
    "skin": "#d8a0a0",
    "cloth": "#4a0a20"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "Cold air where a person should be."
  },
  "scrap_crawler": {
   "name": "Scrap crawler",
@@ -6286,7 +6466,8 @@
    "skin": "#8a7a50",
    "cloth": "#2a1418"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Its shell clicks as it walks."
  },
  "survey_drone": {
   "name": "Survey drone",
@@ -6320,7 +6501,8 @@
    "skin": "#b8c8d0",
    "cloth": "#2a3a48"
   },
-  "weak": "stab"
+  "weak": "stab",
+  "examine": "A little engine that watches."
  },
  "audit_hound": {
   "name": "Audit hound",
@@ -6354,7 +6536,8 @@
    "skin": "#607078",
    "cloth": "#50f0d0"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Brass jaws on a spring."
  },
  "glass_reckoner": {
   "name": "Glass reckoner",
@@ -6394,7 +6577,8 @@
    "skin": "#a0fff0",
    "cloth": "#e0ffff"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "Light moves slowly inside it."
  },
  "tally_engine": {
   "name": "Tally engine",
@@ -6434,7 +6618,8 @@
    "skin": "#48525e",
    "cloth": "#50f0d0"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "It ticks while it thinks."
  },
  "choir_adept": {
   "name": "Adept of the computing choir",
@@ -6468,7 +6653,8 @@
    "skin": "#a0b0b8",
    "cloth": "#103a40"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "The hood hides less than it means to."
  },
  "proof_sentinel": {
   "name": "Proof sentinel",
@@ -6508,7 +6694,8 @@
    "skin": "#e0f0ff",
    "cloth": "#20a898"
   },
-  "weak": "crush"
+  "weak": "crush",
+  "examine": "It was built to stand here, and does."
  },
  "antenna_seraph": {
   "name": "Signal seraph",
@@ -6548,7 +6735,8 @@
    "skin": "#d8f8ff",
    "cloth": "#50f0d0"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "Wings of metal, and too many of them."
  },
  "null_husk": {
   "name": "Null husk",
@@ -6588,7 +6776,8 @@
    "skin": "#10181c",
    "cloth": "#50f0d0"
   },
-  "weak": "slash"
+  "weak": "slash",
+  "examine": "Something left when the light was taken out."
  },
  "tallow_shepherd": {
   "name": "Hesk, the Tallow Shepherd",
@@ -6635,7 +6824,8 @@
    "every": 10,
    "delay": 3,
    "damage": 13
-  }
+  },
+  "examine": "This one is no ordinary foe. Built like a hillside, and about as clever."
  },
  "pit_mother": {
   "name": "The Mother of Pits",
@@ -6691,7 +6881,8 @@
    "every": 10,
    "delay": 3,
    "damage": 17
-  }
+  },
+  "examine": "This one is no ordinary foe. It watches without blinking."
  },
  "red_hierarch": {
   "name": "The Red Hierarch",
@@ -6752,7 +6943,8 @@
    "every": 10,
    "delay": 3,
    "damage": 19
-  }
+  },
+  "examine": "This one is no ordinary foe. The hood hides less than it means to."
  },
  "sixth_face": {
   "name": "Aeternax, the Sixth Face",
@@ -6816,7 +7008,8 @@
     "archery",
     "sorcery"
    ]
-  }
+  },
+  "examine": "This one is no ordinary foe. It keeps a door that was not meant to be opened."
  },
  "scrap_colossus": {
   "name": "The Scrap Colossus",
@@ -6863,7 +7056,8 @@
    "every": 10,
    "delay": 3,
    "damage": 15
-  }
+  },
+  "examine": "This one is no ordinary foe. It ticks while it thinks."
  },
  "coolant_leviathan": {
   "name": "The Coolant Leviathan",
@@ -6911,7 +7105,8 @@
    "delay": 3,
    "damage": 18,
    "warn": "rears up. Move!"
-  }
+  },
+  "examine": "This one is no ordinary foe. Mostly teeth, and patient about it."
  },
  "cantor_prime": {
   "name": "The Cantor Prime",
@@ -6966,7 +7161,8 @@
    "every": 10,
    "delay": 3,
    "damage": 20
-  }
+  },
+  "examine": "This one is no ordinary foe. It regards you as an entry to be corrected."
  },
  "null_throne": {
   "name": "The Occupant of the Null Throne",
@@ -7021,7 +7217,8 @@
    "every": 10,
    "delay": 3,
    "damage": 22
-  }
+  },
+  "examine": "This one is no ordinary foe. Wings of metal, and too many of them."
  },
  "confessor_mazra": {
   "name": "Mazra, last confessor",
@@ -7037,7 +7234,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "robe": true
+  "robe": true,
+  "examine": "Of the old legions' people, with a story of their own."
  },
  "warden_ozh": {
   "name": "Ozh, warden of Zul Karath",
@@ -7055,7 +7253,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "Of the old legions' people, with a story of their own."
  },
  "ferrywoman_sarn": {
   "name": "Sarn, ferrywoman",
@@ -7071,7 +7270,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "hood": "#3a2a2a"
+  "hood": "#3a2a2a",
+  "examine": "One of the people of these lands."
  },
  "cantor_veil": {
   "name": "Veil, cantor of the sum",
@@ -7087,7 +7287,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "robe": true
+  "robe": true,
+  "examine": "An engine that answers when spoken to."
  },
  "custodian_tal": {
   "name": "Tal, custodian",
@@ -7102,7 +7303,8 @@
   "wears": {},
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "An engine that answers when spoken to."
  },
  "rigger_pell": {
   "name": "Pell, salvage rigger",
@@ -7118,7 +7320,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "beard": "#e8e4d0"
+  "beard": "#e8e4d0",
+  "examine": "One of the people of these lands."
  },
  "kt_ilse": {
   "name": "Dame Ilse",
@@ -7140,7 +7343,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "kt_auber": {
   "name": "Sir Auber",
@@ -7162,7 +7366,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "kt_hollis": {
   "name": "Sir Hollis",
@@ -7184,7 +7389,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "kt_ysra": {
   "name": "Dame Ysra",
@@ -7206,7 +7412,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "One of the people of these lands."
  },
  "kt_cael": {
   "name": "Sir Cael",
@@ -7228,7 +7435,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "Far from home, and bearing it well."
  },
  "kt_ossa": {
   "name": "Commander Ossa",
@@ -7250,7 +7458,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "Of the old legions' people, with a story of their own."
  },
  "kt_vrakh": {
   "name": "Commander Vrakh",
@@ -7272,7 +7481,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "Of the old legions' people, with a story of their own."
  },
  "kt_unit": {
   "name": "Marshal Theorem",
@@ -7294,7 +7504,8 @@
   },
   "wander": 0,
   "level": 0,
-  "hp": 1
+  "hp": 1,
+  "examine": "An engine that answers when spoken to."
  },
  "stall_smith": {
   "name": "Hedda, ironmonger",
@@ -7310,7 +7521,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "apron": "#6a4426"
+  "apron": "#6a4426",
+  "examine": "Sells the iron, and knows what it is worth."
  },
  "stall_food": {
   "name": "Osk, victualler",
@@ -7326,7 +7538,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "apron": "#6a4426"
+  "apron": "#6a4426",
+  "examine": "Keeps half the city fed."
  },
  "stall_bows": {
   "name": "Wenna, fletcher",
@@ -7342,7 +7555,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "apron": "#6a4426"
+  "apron": "#6a4426",
+  "examine": "Feathers in her hair, not all on purpose."
  },
  "stall_runes": {
   "name": "Ambrel, sigil-seller",
@@ -7358,7 +7572,8 @@
   "wander": 0,
   "level": 0,
   "hp": 1,
-  "apron": "#6a4426"
+  "apron": "#6a4426",
+  "examine": "One of the people of these lands."
  },
  "huntmaster": {
   "name": "Garran, huntmaster",
@@ -7739,6 +7954,7 @@
     96,
     "The Null Throne"
    ]
-  ]
+  ],
+  "examine": "Reads tracks the way others read letters."
  }
 }

@@ -11,7 +11,8 @@
   "respawn": 8,
   "chance": 0.7,
   "tool": "pickaxe",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "There is metal in it."
  },
  "iron_rock": {
   "name": "Iron vein",
@@ -25,7 +26,8 @@
   "respawn": 11,
   "chance": 0.6499999999999999,
   "tool": "pickaxe",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "There is metal in it."
  },
  "steel_rock": {
   "name": "Steel vein",
@@ -39,7 +41,8 @@
   "respawn": 14,
   "chance": 0.6,
   "tool": "pickaxe",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "There is metal in it."
  },
  "silversteel_rock": {
   "name": "Silversteel vein",
@@ -53,7 +56,8 @@
   "respawn": 17,
   "chance": 0.5499999999999999,
   "tool": "pickaxe",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "There is metal in it."
  },
  "mithralite_rock": {
   "name": "Mithralite vein",
@@ -67,7 +71,8 @@
   "respawn": 20,
   "chance": 0.49999999999999994,
   "tool": "pickaxe",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "There is metal in it."
  },
  "adamantine_rock": {
   "name": "Adamantine vein",
@@ -81,7 +86,8 @@
   "respawn": 23,
   "chance": 0.44999999999999996,
   "tool": "pickaxe",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "There is metal in it."
  },
  "emeraldsteel_rock": {
   "name": "Emeraldsteel vein",
@@ -95,7 +101,8 @@
   "respawn": 26,
   "chance": 0.3999999999999999,
   "tool": "pickaxe",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "There is metal in it."
  },
  "sapphiresteel_rock": {
   "name": "Sapphiresteel vein",
@@ -109,7 +116,8 @@
   "respawn": 29,
   "chance": 0.3499999999999999,
   "tool": "pickaxe",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "There is metal in it."
  },
  "celestial_rock": {
   "name": "Celestial vein",
@@ -123,7 +131,8 @@
   "respawn": 32,
   "chance": 0.29999999999999993,
   "tool": "pickaxe",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "There is metal in it."
  },
  "resonance_rock": {
   "name": "Divine Resonance vein",
@@ -137,7 +146,8 @@
   "respawn": 35,
   "chance": 0.25,
   "tool": "pickaxe",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "There is metal in it."
  },
  "sevenfold_rock": {
   "name": "Sevenfold Sacred vein",
@@ -151,7 +161,8 @@
   "respawn": 38,
   "chance": 0.25,
   "tool": "pickaxe",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "There is metal in it."
  },
  "oak_tree": {
   "name": "Oak",
@@ -166,7 +177,8 @@
   "chance": 0.6,
   "tool": "hatchet",
   "kind": "resource",
-  "falls": 0.3
+  "falls": 0.3,
+  "examine": "A fine old tree with a broad crown."
  },
  "yew_tree": {
   "name": "Old yew",
@@ -181,7 +193,8 @@
   "chance": 0.35,
   "tool": "hatchet",
   "kind": "resource",
-  "falls": 0.2
+  "falls": 0.2,
+  "examine": "Dark, slow-grown and very hard."
  },
  "trout_water": {
   "name": "River pool",
@@ -195,7 +208,8 @@
   "respawn": 0,
   "chance": 0.45,
   "tool": "fishing_net",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Something moves under the surface."
  },
  "sturgeon_water": {
   "name": "Deep river pool",
@@ -209,7 +223,8 @@
   "respawn": 0,
   "chance": 0.3,
   "tool": "fishing_net",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Something moves under the surface."
  },
  "game_trail": {
   "name": "Game trail",
@@ -224,7 +239,8 @@
   "chance": 0.45,
   "tool": "",
   "kind": "resource",
-  "bonus": "hide"
+  "bonus": "hide",
+  "examine": "Fresh hoof prints lead away."
  },
  "barley_field": {
   "name": "Barley",
@@ -238,7 +254,8 @@
   "respawn": 9,
   "chance": 0.8,
   "tool": "",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Nearly ready for gathering."
  },
  "flax_field": {
   "name": "Flax",
@@ -252,7 +269,8 @@
   "respawn": 9,
   "chance": 0.75,
   "tool": "",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Nearly ready for gathering."
  },
  "herb_patch": {
   "name": "Rivermint",
@@ -266,7 +284,8 @@
   "respawn": 12,
   "chance": 0.6,
   "tool": "",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Useful, if you know what to do with it."
  },
  "old_ruin": {
   "name": "Buried stones",
@@ -280,7 +299,8 @@
   "respawn": 20,
   "chance": 0.3,
   "tool": "",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Someone built here, long ago."
  },
  "resonance_bloom": {
   "name": "Resonance crystal",
@@ -294,7 +314,8 @@
   "respawn": 18,
   "chance": 0.4,
   "tool": "",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "It rings faintly if you stand close."
  },
  "lore_stone": {
   "name": "Carved inscription",
@@ -308,7 +329,8 @@
   "respawn": 14,
   "chance": 0.45,
   "tool": "",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "locked_coffer": {
   "name": "Forgotten coffer",
@@ -326,7 +348,8 @@
   "amount": [
    8,
    40
-  ]
+  ],
+  "examine": "Lids were made to be lifted."
  },
  "balance_beam": {
   "name": "Balance beam",
@@ -336,7 +359,8 @@
   "level": 1,
   "xp": 22,
   "action": "Cross",
-  "kind": "practice"
+  "kind": "practice",
+  "examine": "Narrower than you would like."
  },
  "beast_den": {
   "name": "Creature tracks",
@@ -346,7 +370,8 @@
   "level": 1,
   "xp": 22,
   "action": "Observe",
-  "kind": "practice"
+  "kind": "practice",
+  "examine": "Something lives near here."
  },
  "veil_rift": {
   "name": "Thinning of the veil",
@@ -356,84 +381,96 @@
   "level": 1,
   "xp": 24,
   "action": "Study",
-  "kind": "practice"
+  "kind": "practice",
+  "examine": "The air is thin and bright here."
  },
  "furnace": {
   "name": "Furnace",
   "model": "furnace",
   "color": "#ff9a3c",
   "action": "Smelt",
-  "kind": "station"
+  "kind": "station",
+  "examine": "Hot enough to make metal change its mind."
  },
  "anvil": {
   "name": "Anvil",
   "model": "anvil",
   "color": "#59606c",
   "action": "Smith",
-  "kind": "station"
+  "kind": "station",
+  "examine": "Scarred by a great many hammers."
  },
  "range": {
   "name": "Cooking range",
   "model": "range",
   "color": "#c96f4a",
   "action": "Cook",
-  "kind": "station"
+  "kind": "station",
+  "examine": "It has cooked and burnt many a fish."
  },
  "workbench": {
   "name": "Workbench",
   "model": "bench",
   "color": "#8a6a48",
   "action": "Craft",
-  "kind": "station"
+  "kind": "station",
+  "examine": "A sturdy place to work."
  },
  "loom": {
   "name": "Loom",
   "model": "loom",
   "color": "#b8986a",
   "action": "Weave",
-  "kind": "station"
+  "kind": "station",
+  "examine": "A half-finished cloth waits on it."
  },
  "cauldron": {
   "name": "Cauldron",
   "model": "cauldron",
   "color": "#4a5a52",
   "action": "Brew",
-  "kind": "station"
+  "kind": "station",
+  "examine": "Something simmered here for a long time."
  },
  "altar": {
   "name": "Enchanting altar",
   "model": "altar",
   "color": "#7fe8b0",
   "action": "Enchant",
-  "kind": "station"
+  "kind": "station",
+  "examine": "A place to set something down and be thankful."
  },
  "site": {
   "name": "Fallen shrine stones",
   "model": "site",
   "color": "#b8b0a0",
   "action": "Build",
-  "kind": "station"
+  "kind": "station",
+  "examine": "Fallen stones that once stood for something."
  },
  "bank": {
   "name": "Pilgrims' strongbox",
   "model": "vault",
   "color": "#d8b13c",
   "action": "Bank",
-  "kind": "station"
+  "kind": "station",
+  "examine": "What you leave here will be here."
  },
  "prayer_altar": {
   "name": "Altar of Min-Hapi",
   "model": "prayer",
   "color": "#35d18a",
   "action": "Pray",
-  "kind": "station"
+  "kind": "station",
+  "examine": "Knees have worn the ground smooth."
  },
  "spring": {
   "name": "Healing spring",
   "model": "spring",
   "color": "#7fe8d0",
   "action": "Bathe",
-  "kind": "station"
+  "kind": "station",
+  "examine": "Clear water, welling up of its own accord."
  },
  "shrine_wisdom": {
   "name": "Shrine of Wisdom",
@@ -441,7 +478,8 @@
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
-  "principle": "Wisdom"
+  "principle": "Wisdom",
+  "examine": "It asks you to listen."
  },
  "shrine_sovereignty": {
   "name": "Shrine of Sovereignty",
@@ -449,7 +487,8 @@
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
-  "principle": "Sovereignty"
+  "principle": "Sovereignty",
+  "examine": "It asks who rules you."
  },
  "shrine_compassion": {
   "name": "Shrine of Compassion",
@@ -457,7 +496,8 @@
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
-  "principle": "Compassion"
+  "principle": "Compassion",
+  "examine": "It asks you to think of another."
  },
  "shrine_discernment": {
   "name": "Shrine of Discernment",
@@ -465,7 +505,8 @@
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
-  "principle": "Discernment"
+  "principle": "Discernment",
+  "examine": "It asks you to look twice."
  },
  "shrine_courage": {
   "name": "Shrine of Courage",
@@ -473,7 +514,8 @@
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
-  "principle": "Courage"
+  "principle": "Courage",
+  "examine": "It asks you to stand."
  },
  "shrine_regeneration": {
   "name": "Shrine of Regeneration",
@@ -481,7 +523,8 @@
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
-  "principle": "Regeneration"
+  "principle": "Regeneration",
+  "examine": "It asks you to begin again."
  },
  "shrine_liberation": {
   "name": "Shrine of Liberation",
@@ -489,14 +532,16 @@
   "color": "#8dffc0",
   "action": "Meditate",
   "kind": "station",
-  "principle": "Liberation"
+  "principle": "Liberation",
+  "examine": "It asks you to let go."
  },
  "offering_bowl": {
   "name": "Offering table",
   "model": "offering",
   "color": "#f2c84a",
   "action": "Offer at",
-  "kind": "station"
+  "kind": "station",
+  "examine": "What is left here is not asked back."
  },
  "lectern_hymn_rivers": {
   "name": "Hymn of the Seven Rivers",
@@ -504,7 +549,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "hymn_rivers"
+  "book": "hymn_rivers",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_seven_arms": {
   "name": "The Book of the Seven Arms",
@@ -512,7 +558,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "seven_arms"
+  "book": "seven_arms",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_two_seers": {
   "name": "On the Lady Who Is Loved and the Lady Who Cannot Be Said",
@@ -520,7 +567,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "two_seers"
+  "book": "two_seers",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_monad_vessel": {
   "name": "The Cup and the River",
@@ -528,7 +576,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "monad_vessel"
+  "book": "monad_vessel",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_logos_treatise": {
   "name": "Of the Logos, Who Is Not a King",
@@ -536,7 +585,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "logos_treatise"
+  "book": "logos_treatise",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_empty_names": {
   "name": "Against Making a Throne of Emptiness",
@@ -544,7 +594,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "empty_names"
+  "book": "empty_names",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_sovereign_rule": {
   "name": "Seven Principles of Sovereignty",
@@ -552,7 +603,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "sovereign_rule"
+  "book": "sovereign_rule",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_kings_charter": {
   "name": "The Covenant of the Two Crowns",
@@ -560,7 +612,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "kings_charter"
+  "book": "kings_charter",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_makers_made": {
   "name": "The Makers Who Were Made",
@@ -568,7 +621,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "makers_made"
+  "book": "makers_made",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_black_catechism": {
   "name": "Catechism of the Six Faces",
@@ -576,7 +630,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "black_catechism"
+  "book": "black_catechism",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_architect_note": {
   "name": "Marginal Note of an Architect",
@@ -584,7 +639,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "architect_note"
+  "book": "architect_note",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_tally_of_hours": {
   "name": "The Tally of Hours",
@@ -592,7 +648,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "tally_of_hours"
+  "book": "tally_of_hours",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_last_ledger": {
   "name": "The Last Ledger",
@@ -600,7 +657,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "last_ledger"
+  "book": "last_ledger",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_expedition_log": {
   "name": "Log of the Seventh Light",
@@ -608,7 +666,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "expedition_log"
+  "book": "expedition_log",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_last_vision": {
   "name": "The Prophet's Last Vision",
@@ -616,7 +675,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "last_vision"
+  "book": "last_vision",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_tower_notes": {
   "name": "Notes from the Impossible Tower",
@@ -624,7 +684,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "tower_notes"
+  "book": "tower_notes",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_cube_ledger": {
   "name": "Ledger of Extraction",
@@ -632,7 +693,8 @@
   "color": "#e8d8b0",
   "action": "Read",
   "kind": "station",
-  "book": "cube_ledger"
+  "book": "cube_ledger",
+  "examine": "A book lies open, waiting for a reader."
  },
  "abbey_stair": {
   "name": "Stair beneath the ruined abbey",
@@ -647,7 +709,8 @@
   ],
   "require": {
    "quest": "covenant"
-  }
+  },
+  "examine": "It marks a way on."
  },
  "abbey_exit": {
   "name": "Stair to Greenriver",
@@ -660,7 +723,8 @@
    194,
    143
   ],
-  "require": {}
+  "require": {},
+  "examine": "It marks a way on."
  },
  "veil_door": {
   "name": "Way between the rivers",
@@ -678,7 +742,8 @@
     "dimensional_studies",
     5
    ]
-  }
+  },
+  "examine": "The air is thin and bright here."
  },
  "veil_return": {
   "name": "Way back to the Sanctuary",
@@ -691,7 +756,8 @@
    152,
    148
   ],
-  "require": {}
+  "require": {},
+  "examine": "It marks a way on."
  },
  "face_authority": {
   "name": "Face of Authority",
@@ -700,7 +766,8 @@
   "action": "Topple",
   "kind": "station",
   "task": true,
-  "done": "The Face of Authority cracks and falls."
+  "done": "The Face of Authority cracks and falls.",
+  "examine": "It seems to face you wherever you stand."
  },
  "face_hierarchy": {
   "name": "Face of Hierarchy",
@@ -709,7 +776,8 @@
   "action": "Topple",
   "kind": "station",
   "task": true,
-  "done": "The Face of Hierarchy cracks and falls."
+  "done": "The Face of Hierarchy cracks and falls.",
+  "examine": "It seems to face you wherever you stand."
  },
  "face_conquest": {
   "name": "Face of Conquest",
@@ -718,7 +786,8 @@
   "action": "Topple",
   "kind": "station",
   "task": true,
-  "done": "The Face of Conquest cracks and falls."
+  "done": "The Face of Conquest cracks and falls.",
+  "examine": "It seems to face you wherever you stand."
  },
  "face_assimilation": {
   "name": "Face of Assimilation",
@@ -727,7 +796,8 @@
   "action": "Topple",
   "kind": "station",
   "task": true,
-  "done": "The Face of Assimilation cracks and falls."
+  "done": "The Face of Assimilation cracks and falls.",
+  "examine": "It seems to face you wherever you stand."
  },
  "face_sacrifice": {
   "name": "Face of Sacrifice",
@@ -736,7 +806,8 @@
   "action": "Topple",
   "kind": "station",
   "task": true,
-  "done": "The Face of Sacrifice cracks and falls."
+  "done": "The Face of Sacrifice cracks and falls.",
+  "examine": "It seems to face you wherever you stand."
  },
  "face_perpetuity": {
   "name": "Face of Perpetuity",
@@ -745,7 +816,8 @@
   "action": "Topple",
   "kind": "station",
   "task": true,
-  "done": "The Face of Perpetuity cracks and falls."
+  "done": "The Face of Perpetuity cracks and falls.",
+  "examine": "It seems to face you wherever you stand."
  },
  "cage_1": {
   "name": "Prison cage",
@@ -754,7 +826,8 @@
   "action": "Unlock",
   "kind": "station",
   "task": true,
-  "done": "The lock gives. The one inside looks at the open door for a long time."
+  "done": "The lock gives. The one inside looks at the open door for a long time.",
+  "examine": "Built to hold something that did not wish to be held."
  },
  "cage_2": {
   "name": "Prison cage",
@@ -763,7 +836,8 @@
   "action": "Unlock",
   "kind": "station",
   "task": true,
-  "done": "The lock gives. The one inside looks at the open door for a long time."
+  "done": "The lock gives. The one inside looks at the open door for a long time.",
+  "examine": "Built to hold something that did not wish to be held."
  },
  "cage_3": {
   "name": "Prison cage",
@@ -772,7 +846,8 @@
   "action": "Unlock",
   "kind": "station",
   "task": true,
-  "done": "The lock gives. The one inside looks at the open door for a long time."
+  "done": "The lock gives. The one inside looks at the open door for a long time.",
+  "examine": "Built to hold something that did not wish to be held."
  },
  "road_cube": {
   "name": "Doors of the Black Temple",
@@ -787,7 +862,8 @@
   ],
   "require": {
    "quest": "six_faces"
-  }
+  },
+  "examine": "It marks a way on."
  },
  "road_from_cube": {
   "name": "Doors to the Marches",
@@ -800,7 +876,8 @@
    222,
    72
   ],
-  "require": {}
+  "require": {},
+  "examine": "It marks a way on."
  },
  "memory_first": {
   "name": "First memory stone",
@@ -809,7 +886,8 @@
   "action": "Listen to",
   "kind": "station",
   "task": true,
-  "done": "Frost runs off the first stone. Something in it is still counting."
+  "done": "Frost runs off the first stone. Something in it is still counting.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "memory_kept": {
   "name": "Kept memory stone",
@@ -818,7 +896,8 @@
   "action": "Listen to",
   "kind": "station",
   "task": true,
-  "done": "Frost runs off the kept stone. Something in it is still counting."
+  "done": "Frost runs off the kept stone. Something in it is still counting.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "memory_last": {
   "name": "Last memory stone",
@@ -827,7 +906,8 @@
   "action": "Listen to",
   "kind": "station",
   "task": true,
-  "done": "Frost runs off the last stone. Something in it is still counting."
+  "done": "Frost runs off the last stone. Something in it is still counting.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "governor_1": {
   "name": "Stopped governor",
@@ -836,7 +916,8 @@
   "action": "Wind",
   "kind": "station",
   "task": true,
-  "done": "The weights drop, the arms spread, and somewhere far off a wheel steadies."
+  "done": "The weights drop, the arms spread, and somewhere far off a wheel steadies.",
+  "examine": "Scarred by a great many hammers."
  },
  "governor_2": {
   "name": "Stopped governor",
@@ -845,7 +926,8 @@
   "action": "Wind",
   "kind": "station",
   "task": true,
-  "done": "The weights drop, the arms spread, and somewhere far off a wheel steadies."
+  "done": "The weights drop, the arms spread, and somewhere far off a wheel steadies.",
+  "examine": "Scarred by a great many hammers."
  },
  "governor_3": {
   "name": "Stopped governor",
@@ -854,7 +936,8 @@
   "action": "Wind",
   "kind": "station",
   "task": true,
-  "done": "The weights drop, the arms spread, and somewhere far off a wheel steadies."
+  "done": "The weights drop, the arms spread, and somewhere far off a wheel steadies.",
+  "examine": "Scarred by a great many hammers."
  },
  "shaft_down": {
   "name": "Shaft into the Depths",
@@ -869,7 +952,8 @@
   ],
   "require": {
    "quest": "pale_warden"
-  }
+  },
+  "examine": "It marks a way on."
  },
  "shaft_up": {
   "name": "Shaft up to the snow",
@@ -882,7 +966,8 @@
    237,
    214
   ],
-  "require": {}
+  "require": {},
+  "examine": "It marks a way on."
  },
  "beacon_1": {
   "name": "Dark beacon",
@@ -891,7 +976,8 @@
   "action": "Kindle",
   "kind": "station",
   "task": true,
-  "done": "The light goes up, and somewhere below a child points at a new star."
+  "done": "The light goes up, and somewhere below a child points at a new star.",
+  "examine": "Knees have worn the ground smooth."
  },
  "beacon_2": {
   "name": "Dark beacon",
@@ -900,7 +986,8 @@
   "action": "Kindle",
   "kind": "station",
   "task": true,
-  "done": "The light goes up, and somewhere below a child points at a new star."
+  "done": "The light goes up, and somewhere below a child points at a new star.",
+  "examine": "Knees have worn the ground smooth."
  },
  "beacon_3": {
   "name": "Dark beacon",
@@ -909,7 +996,8 @@
   "action": "Kindle",
   "kind": "station",
   "task": true,
-  "done": "The light goes up, and somewhere below a child points at a new star."
+  "done": "The light goes up, and somewhere below a child points at a new star.",
+  "examine": "Knees have worn the ground smooth."
  },
  "sky_stair": {
   "name": "Stair into the sky",
@@ -924,7 +1012,8 @@
   ],
   "require": {
    "quest": "depths_regulator"
-  }
+  },
+  "examine": "It marks a way on."
  },
  "sky_down": {
   "name": "Stair down to the wheel",
@@ -937,7 +1026,8 @@
    40,
    10
   ],
-  "require": {}
+  "require": {},
+  "examine": "It marks a way on."
  },
  "gate_seal_1": {
   "name": "Gateway seal",
@@ -946,7 +1036,8 @@
   "action": "Turn",
   "kind": "station",
   "task": true,
-  "done": "The seal turns a quarter and holds."
+  "done": "The seal turns a quarter and holds.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "gate_seal_2": {
   "name": "Gateway seal",
@@ -955,7 +1046,8 @@
   "action": "Turn",
   "kind": "station",
   "task": true,
-  "done": "The seal turns a quarter and holds."
+  "done": "The seal turns a quarter and holds.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "gate_seal_3": {
   "name": "Gateway seal",
@@ -964,7 +1056,8 @@
   "action": "Turn",
   "kind": "station",
   "task": true,
-  "done": "The seal turns a quarter and holds."
+  "done": "The seal turns a quarter and holds.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "sky_gate": {
   "name": "The Celestial Gateway",
@@ -979,7 +1072,8 @@
   ],
   "require": {
    "quest": "beyond_gateway"
-  }
+  },
+  "examine": "It marks a way on."
  },
  "gate_home": {
   "name": "Gateway to the Frontier",
@@ -992,7 +1086,8 @@
    22,
    15
   ],
-  "require": {}
+  "require": {},
+  "examine": "It marks a way on."
  },
  "time_door": {
   "name": "Door outside time",
@@ -1007,7 +1102,8 @@
   ],
   "require": {
    "quest": "seven_rivers"
-  }
+  },
+  "examine": "It marks a way on."
  },
  "time_exit": {
   "name": "Door to the Sanctuary",
@@ -1020,7 +1116,8 @@
    121,
    147
   ],
-  "require": {}
+  "require": {},
+  "examine": "It marks a way on."
  },
  "river_1": {
   "name": "Riverhead stone",
@@ -1029,7 +1126,8 @@
   "action": "Wash at",
   "kind": "station",
   "task": true,
-  "done": "The water is cold, and going somewhere."
+  "done": "The water is cold, and going somewhere.",
+  "examine": "Clear water, welling up of its own accord."
  },
  "river_2": {
   "name": "Riverhead stone",
@@ -1038,7 +1136,8 @@
   "action": "Wash at",
   "kind": "station",
   "task": true,
-  "done": "The water is cold, and going somewhere."
+  "done": "The water is cold, and going somewhere.",
+  "examine": "Clear water, welling up of its own accord."
  },
  "river_3": {
   "name": "Riverhead stone",
@@ -1047,7 +1146,8 @@
   "action": "Wash at",
   "kind": "station",
   "task": true,
-  "done": "The water is cold, and going somewhere."
+  "done": "The water is cold, and going somewhere.",
+  "examine": "Clear water, welling up of its own accord."
  },
  "river_4": {
   "name": "Riverhead stone",
@@ -1056,7 +1156,8 @@
   "action": "Wash at",
   "kind": "station",
   "task": true,
-  "done": "The water is cold, and going somewhere."
+  "done": "The water is cold, and going somewhere.",
+  "examine": "Clear water, welling up of its own accord."
  },
  "river_5": {
   "name": "Riverhead stone",
@@ -1065,7 +1166,8 @@
   "action": "Wash at",
   "kind": "station",
   "task": true,
-  "done": "The water is cold, and going somewhere."
+  "done": "The water is cold, and going somewhere.",
+  "examine": "Clear water, welling up of its own accord."
  },
  "river_6": {
   "name": "Riverhead stone",
@@ -1074,7 +1176,8 @@
   "action": "Wash at",
   "kind": "station",
   "task": true,
-  "done": "The water is cold, and going somewhere."
+  "done": "The water is cold, and going somewhere.",
+  "examine": "Clear water, welling up of its own accord."
  },
  "river_7": {
   "name": "Riverhead stone",
@@ -1083,7 +1186,8 @@
   "action": "Wash at",
   "kind": "station",
   "task": true,
-  "done": "The water is cold, and going somewhere."
+  "done": "The water is cold, and going somewhere.",
+  "examine": "Clear water, welling up of its own accord."
  },
  "white_pine_1": {
   "name": "Whispering white pine",
@@ -1092,7 +1196,8 @@
   "action": "Listen at",
   "kind": "station",
   "task": true,
-  "done": "The needles move with no wind. It sounds like counting."
+  "done": "The needles move with no wind. It sounds like counting.",
+  "examine": "A fine old tree with a broad crown."
  },
  "tank_1": {
   "name": "Sealed glass tank",
@@ -1101,7 +1206,8 @@
   "action": "Open",
   "kind": "station",
   "task": true,
-  "done": "Old water runs out across the floor. What was in it is long past waking."
+  "done": "Old water runs out across the floor. What was in it is long past waking.",
+  "examine": "Built to hold something that did not wish to be held."
  },
  "muster_1": {
   "name": "Muster drum",
@@ -1110,7 +1216,8 @@
   "action": "Beat",
   "kind": "station",
   "task": true,
-  "done": "The sound goes out over the fields, and after a while another answers."
+  "done": "The sound goes out over the fields, and after a while another answers.",
+  "examine": "A sturdy place to work."
  },
  "horn_1": {
   "name": "Bridge horn",
@@ -1119,7 +1226,8 @@
   "action": "Sound",
   "kind": "station",
   "task": true,
-  "done": "The note runs along the water to the next bridge."
+  "done": "The note runs along the water to the next bridge.",
+  "examine": "A sturdy place to work."
  },
  "archon_standard_1": {
   "name": "Archonic standard",
@@ -1128,7 +1236,8 @@
   "action": "Pull down",
   "kind": "station",
   "task": true,
-  "done": "The gold eagle topples into the ash."
+  "done": "The gold eagle topples into the ash.",
+  "examine": "It seems to face you wherever you stand."
  },
  "white_pine_2": {
   "name": "Whispering white pine",
@@ -1137,7 +1246,8 @@
   "action": "Listen at",
   "kind": "station",
   "task": true,
-  "done": "The needles move with no wind. It sounds like counting."
+  "done": "The needles move with no wind. It sounds like counting.",
+  "examine": "A fine old tree with a broad crown."
  },
  "tank_2": {
   "name": "Sealed glass tank",
@@ -1146,7 +1256,8 @@
   "action": "Open",
   "kind": "station",
   "task": true,
-  "done": "Old water runs out across the floor. What was in it is long past waking."
+  "done": "Old water runs out across the floor. What was in it is long past waking.",
+  "examine": "Built to hold something that did not wish to be held."
  },
  "muster_2": {
   "name": "Muster drum",
@@ -1155,7 +1266,8 @@
   "action": "Beat",
   "kind": "station",
   "task": true,
-  "done": "The sound goes out over the fields, and after a while another answers."
+  "done": "The sound goes out over the fields, and after a while another answers.",
+  "examine": "A sturdy place to work."
  },
  "horn_2": {
   "name": "Bridge horn",
@@ -1164,7 +1276,8 @@
   "action": "Sound",
   "kind": "station",
   "task": true,
-  "done": "The note runs along the water to the next bridge."
+  "done": "The note runs along the water to the next bridge.",
+  "examine": "A sturdy place to work."
  },
  "archon_standard_2": {
   "name": "Archonic standard",
@@ -1173,7 +1286,8 @@
   "action": "Pull down",
   "kind": "station",
   "task": true,
-  "done": "The gold eagle topples into the ash."
+  "done": "The gold eagle topples into the ash.",
+  "examine": "It seems to face you wherever you stand."
  },
  "white_pine_3": {
   "name": "Whispering white pine",
@@ -1182,7 +1296,8 @@
   "action": "Listen at",
   "kind": "station",
   "task": true,
-  "done": "The needles move with no wind. It sounds like counting."
+  "done": "The needles move with no wind. It sounds like counting.",
+  "examine": "A fine old tree with a broad crown."
  },
  "tank_3": {
   "name": "Sealed glass tank",
@@ -1191,7 +1306,8 @@
   "action": "Open",
   "kind": "station",
   "task": true,
-  "done": "Old water runs out across the floor. What was in it is long past waking."
+  "done": "Old water runs out across the floor. What was in it is long past waking.",
+  "examine": "Built to hold something that did not wish to be held."
  },
  "muster_3": {
   "name": "Muster drum",
@@ -1200,7 +1316,8 @@
   "action": "Beat",
   "kind": "station",
   "task": true,
-  "done": "The sound goes out over the fields, and after a while another answers."
+  "done": "The sound goes out over the fields, and after a while another answers.",
+  "examine": "A sturdy place to work."
  },
  "horn_3": {
   "name": "Bridge horn",
@@ -1209,7 +1326,8 @@
   "action": "Sound",
   "kind": "station",
   "task": true,
-  "done": "The note runs along the water to the next bridge."
+  "done": "The note runs along the water to the next bridge.",
+  "examine": "A sturdy place to work."
  },
  "archon_standard_3": {
   "name": "Archonic standard",
@@ -1218,7 +1336,8 @@
   "action": "Pull down",
   "kind": "station",
   "task": true,
-  "done": "The gold eagle topples into the ash."
+  "done": "The gold eagle topples into the ash.",
+  "examine": "It seems to face you wherever you stand."
  },
  "tower_door": {
   "name": "Door of the Impossible Tower",
@@ -1233,7 +1352,8 @@
   ],
   "require": {
    "quest": "pale_forest"
-  }
+  },
+  "examine": "It marks a way on."
  },
  "tower_out": {
   "name": "Down to the snow",
@@ -1246,7 +1366,8 @@
    254,
    260
   ],
-  "require": {}
+  "require": {},
+  "examine": "It marks a way on."
  },
  "bridges_road": {
   "name": "Road to the Seven Bridges",
@@ -1261,7 +1382,8 @@
   ],
   "require": {
    "quest": "river_defense"
-  }
+  },
+  "examine": "It marks a way on."
  },
  "bridges_back": {
   "name": "Road to Aurelheim",
@@ -1274,7 +1396,8 @@
    130,
    99
   ],
-  "require": {}
+  "require": {},
+  "examine": "It marks a way on."
  },
  "citadel_gate": {
   "name": "Gate of the Black Citadel",
@@ -1289,7 +1412,8 @@
   ],
   "require": {
    "quest": "marches_freed"
-  }
+  },
+  "examine": "It marks a way on."
  },
  "citadel_out": {
   "name": "Back to the Marches",
@@ -1302,7 +1426,8 @@
    202,
    74
   ],
-  "require": {}
+  "require": {},
+  "examine": "It marks a way on."
  },
  "seer_stone": {
   "name": "Standing stone",
@@ -1311,7 +1436,8 @@
   "action": "Sit at",
   "kind": "station",
   "task": true,
-  "done": "You sit until the stone is warm, or you are cold. It is hard to say which."
+  "done": "You sit until the stone is warm, or you are cold. It is hard to say which.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "cairn_1": {
   "name": "A knight's cairn",
@@ -1320,7 +1446,8 @@
   "action": "Tend",
   "kind": "station",
   "task": true,
-  "done": "You set the fallen stones back. A name is cut underneath."
+  "done": "You set the fallen stones back. A name is cut underneath.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "cairn_2": {
   "name": "A knight's cairn",
@@ -1329,7 +1456,8 @@
   "action": "Tend",
   "kind": "station",
   "task": true,
-  "done": "You set the fallen stones back. A name is cut underneath."
+  "done": "You set the fallen stones back. A name is cut underneath.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "cairn_3": {
   "name": "A knight's cairn",
@@ -1338,7 +1466,8 @@
   "action": "Tend",
   "kind": "station",
   "task": true,
-  "done": "You set the fallen stones back. A name is cut underneath."
+  "done": "You set the fallen stones back. A name is cut underneath.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "gauge_1": {
   "name": "River gauge",
@@ -1347,7 +1476,8 @@
   "action": "Read",
   "kind": "station",
   "task": true,
-  "done": "The water stands a hand lower than the old cuts."
+  "done": "The water stands a hand lower than the old cuts.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "gauge_2": {
   "name": "River gauge",
@@ -1356,7 +1486,8 @@
   "action": "Read",
   "kind": "station",
   "task": true,
-  "done": "The water stands a hand lower than the old cuts."
+  "done": "The water stands a hand lower than the old cuts.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "gauge_3": {
   "name": "River gauge",
@@ -1365,7 +1496,8 @@
   "action": "Read",
   "kind": "station",
   "task": true,
-  "done": "The water stands a hand lower than the old cuts."
+  "done": "The water stands a hand lower than the old cuts.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "wagon_1": {
   "name": "A broken wagon",
@@ -1374,7 +1506,8 @@
   "action": "Search",
   "kind": "station",
   "task": true,
-  "done": "Bales slashed, the strongbox gone, and small tracks leading off."
+  "done": "Bales slashed, the strongbox gone, and small tracks leading off.",
+  "examine": "Lids were made to be lifted."
  },
  "wagon_2": {
   "name": "A broken wagon",
@@ -1383,7 +1516,8 @@
   "action": "Search",
   "kind": "station",
   "task": true,
-  "done": "Bales slashed, the strongbox gone, and small tracks leading off."
+  "done": "Bales slashed, the strongbox gone, and small tracks leading off.",
+  "examine": "Lids were made to be lifted."
  },
  "wagon_3": {
   "name": "A broken wagon",
@@ -1392,7 +1526,8 @@
   "action": "Search",
   "kind": "station",
   "task": true,
-  "done": "Bales slashed, the strongbox gone, and small tracks leading off."
+  "done": "Bales slashed, the strongbox gone, and small tracks leading off.",
+  "examine": "Lids were made to be lifted."
  },
  "standard_1": {
   "name": "Legion standard",
@@ -1401,7 +1536,8 @@
   "action": "Pull down",
   "kind": "station",
   "task": true,
-  "done": "It comes out of the earth more easily than it was put in."
+  "done": "It comes out of the earth more easily than it was put in.",
+  "examine": "It seems to face you wherever you stand."
  },
  "standard_2": {
   "name": "Legion standard",
@@ -1410,7 +1546,8 @@
   "action": "Pull down",
   "kind": "station",
   "task": true,
-  "done": "It comes out of the earth more easily than it was put in."
+  "done": "It comes out of the earth more easily than it was put in.",
+  "examine": "It seems to face you wherever you stand."
  },
  "standard_3": {
   "name": "Legion standard",
@@ -1419,7 +1556,8 @@
   "action": "Pull down",
   "kind": "station",
   "task": true,
-  "done": "It comes out of the earth more easily than it was put in."
+  "done": "It comes out of the earth more easily than it was put in.",
+  "examine": "It seems to face you wherever you stand."
  },
  "relay_1": {
   "name": "Silent relay",
@@ -1428,7 +1566,8 @@
   "action": "Restart",
   "kind": "station",
   "task": true,
-  "done": "A tone, then another answering from far off."
+  "done": "A tone, then another answering from far off.",
+  "examine": "A book lies open, waiting for a reader."
  },
  "relay_2": {
   "name": "Silent relay",
@@ -1437,7 +1576,8 @@
   "action": "Restart",
   "kind": "station",
   "task": true,
-  "done": "Numbers stream past. One of them is your pulse."
+  "done": "Numbers stream past. One of them is your pulse.",
+  "examine": "A book lies open, waiting for a reader."
  },
  "relay_3": {
   "name": "Silent relay",
@@ -1446,7 +1586,8 @@
   "action": "Restart",
   "kind": "station",
   "task": true,
-  "done": "The relay computes you, and returns an error. It seems upset."
+  "done": "The relay computes you, and returns an error. It seems upset.",
+  "examine": "A book lies open, waiting for a reader."
  },
  "waylamp_1": {
   "name": "Cold wayside lamp",
@@ -1455,7 +1596,8 @@
   "action": "Light",
   "kind": "station",
   "task": true,
-  "done": "A small flame. Whoever comes after will see it."
+  "done": "A small flame. Whoever comes after will see it.",
+  "examine": "A place to set something down and be thankful."
  },
  "waylamp_2": {
   "name": "Cold wayside lamp",
@@ -1464,7 +1606,8 @@
   "action": "Light",
   "kind": "station",
   "task": true,
-  "done": "A small flame. Whoever comes after will see it."
+  "done": "A small flame. Whoever comes after will see it.",
+  "examine": "A place to set something down and be thankful."
  },
  "waylamp_3": {
   "name": "Cold wayside lamp",
@@ -1473,7 +1616,8 @@
   "action": "Light",
   "kind": "station",
   "task": true,
-  "done": "A small flame. Whoever comes after will see it."
+  "done": "A small flame. Whoever comes after will see it.",
+  "examine": "A place to set something down and be thankful."
  },
  "brazier_1": {
   "name": "Signal brazier",
@@ -1482,7 +1626,8 @@
   "action": "Light",
   "kind": "station",
   "task": true,
-  "done": "It catches. Far off, somebody will be glad to see it."
+  "done": "It catches. Far off, somebody will be glad to see it.",
+  "examine": "A place to set something down and be thankful."
  },
  "fallen_god_1": {
   "name": "Fallen image",
@@ -1491,7 +1636,8 @@
   "action": "Raise",
   "kind": "station",
   "task": true,
-  "done": "You stand it upright. The face is too worn to say whose it was."
+  "done": "You stand it upright. The face is too worn to say whose it was.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "brazier_2": {
   "name": "Signal brazier",
@@ -1500,7 +1646,8 @@
   "action": "Light",
   "kind": "station",
   "task": true,
-  "done": "It catches. Far off, somebody will be glad to see it."
+  "done": "It catches. Far off, somebody will be glad to see it.",
+  "examine": "A place to set something down and be thankful."
  },
  "fallen_god_2": {
   "name": "Fallen image",
@@ -1509,7 +1656,8 @@
   "action": "Raise",
   "kind": "station",
   "task": true,
-  "done": "You stand it upright. The face is too worn to say whose it was."
+  "done": "You stand it upright. The face is too worn to say whose it was.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "brazier_3": {
   "name": "Signal brazier",
@@ -1518,7 +1666,8 @@
   "action": "Light",
   "kind": "station",
   "task": true,
-  "done": "It catches. Far off, somebody will be glad to see it."
+  "done": "It catches. Far off, somebody will be glad to see it.",
+  "examine": "A place to set something down and be thankful."
  },
  "fallen_god_3": {
   "name": "Fallen image",
@@ -1527,7 +1676,8 @@
   "action": "Raise",
   "kind": "station",
   "task": true,
-  "done": "You stand it upright. The face is too worn to say whose it was."
+  "done": "You stand it upright. The face is too worn to say whose it was.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "mine_mouth": {
   "name": "Deepdelve Mine",
@@ -1540,7 +1690,8 @@
    28,
    51
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "mine_mouth_out": {
   "name": "Way out",
@@ -1553,7 +1704,8 @@
    320,
    169
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "glow_mouth": {
   "name": "Glowmoss Cavern",
@@ -1566,7 +1718,8 @@
    28,
    51
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "glow_mouth_out": {
   "name": "Way out",
@@ -1579,7 +1732,8 @@
    320,
    239
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "crypt_stair": {
   "name": "Stair to the Sunken Crypt",
@@ -1592,7 +1746,8 @@
    24,
    59
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "crypt_stair_out": {
   "name": "Way out",
@@ -1605,7 +1760,8 @@
    308,
    115
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "hold_door": {
   "name": "Door of Blackmoor Keep",
@@ -1618,7 +1774,8 @@
    22,
    43
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "hold_door_out": {
   "name": "Way out",
@@ -1631,7 +1788,8 @@
    207,
    291
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "keep_door": {
   "name": "Door of the Great Hall",
@@ -1644,7 +1802,8 @@
    21,
    34
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "keep_door_out": {
   "name": "Way out",
@@ -1657,7 +1816,8 @@
    301,
    317
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "hall_door": {
   "name": "Door of the Artificers' Hall",
@@ -1670,7 +1830,8 @@
    19,
    29
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "hall_door_out": {
   "name": "Way out",
@@ -1683,7 +1844,8 @@
    112,
    307
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "sewer_grate": {
   "name": "Grate to the undercity",
@@ -1696,7 +1858,8 @@
    26,
    39
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "sewer_grate_out": {
   "name": "Way out",
@@ -1709,7 +1872,8 @@
    133,
    107
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "ironwood_tree": {
   "name": "Ironwood",
@@ -1724,7 +1888,8 @@
   "chance": 0.3,
   "tool": "hatchet",
   "kind": "resource",
-  "falls": 0.15
+  "falls": 0.15,
+  "examine": "Dark, slow-grown and very hard."
  },
  "sunwood_tree": {
   "name": "Sunwood",
@@ -1739,7 +1904,8 @@
   "chance": 0.25,
   "tool": "hatchet",
   "kind": "resource",
-  "falls": 0.12
+  "falls": 0.12,
+  "examine": "A fine old tree with a broad crown."
  },
  "moonwort_patch": {
   "name": "Moonwort",
@@ -1753,7 +1919,8 @@
   "respawn": 18,
   "chance": 0.5,
   "tool": "",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Useful, if you know what to do with it."
  },
  "starbloom_patch": {
   "name": "Starbloom",
@@ -1767,7 +1934,8 @@
   "respawn": 30,
   "chance": 0.35,
   "tool": "",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Useful, if you know what to do with it."
  },
  "wheat_field": {
   "name": "Wheat",
@@ -1781,7 +1949,8 @@
   "respawn": 14,
   "chance": 0.6,
   "tool": "",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Nearly ready for gathering."
  },
  "sunfruit_vine": {
   "name": "Sunfruit vine",
@@ -1795,7 +1964,8 @@
   "respawn": 25,
   "chance": 0.4,
   "tool": "",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Nearly ready for gathering."
  },
  "deep_trail": {
   "name": "Deer run",
@@ -1810,7 +1980,8 @@
   "chance": 0.45,
   "tool": "",
   "kind": "resource",
-  "bonus": "hide"
+  "bonus": "hide",
+  "examine": "Fresh hoof prints lead away."
  },
  "old_trail": {
   "name": "Great stag's track",
@@ -1829,7 +2000,8 @@
    2,
    3
   ],
-  "bonus": "hide"
+  "bonus": "hide",
+  "examine": "Fresh hoof prints lead away."
  },
  "barrow_dig": {
   "name": "Barrow diggings",
@@ -1843,7 +2015,8 @@
   "respawn": 45,
   "chance": 0.2,
   "tool": "",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Someone built here, long ago."
  },
  "elder_dig": {
   "name": "Elder foundations",
@@ -1857,7 +2030,8 @@
   "respawn": 60,
   "chance": 0.25,
   "tool": "",
-  "kind": "resource"
+  "kind": "resource",
+  "examine": "Someone built here, long ago."
  },
  "strongbox_iron": {
   "name": "Bandit strongbox",
@@ -1875,7 +2049,8 @@
   "amount": [
    30,
    120
-  ]
+  ],
+  "examine": "Lids were made to be lifted."
  },
  "strongbox_gold": {
   "name": "Lord's coffer",
@@ -1893,7 +2068,8 @@
   "amount": [
    90,
    320
-  ]
+  ],
+  "examine": "Lids were made to be lifted."
  },
  "rope_walk": {
   "name": "Rope walk",
@@ -1903,7 +2079,8 @@
   "level": 25,
   "xp": 33,
   "action": "Cross",
-  "kind": "practice"
+  "kind": "practice",
+  "examine": "Narrower than you would like."
  },
  "high_ledge": {
   "name": "High ledge",
@@ -1913,7 +2090,8 @@
   "level": 55,
   "xp": 48,
   "action": "Cross",
-  "kind": "practice"
+  "kind": "practice",
+  "examine": "Narrower than you would like."
  },
  "bear_signs": {
   "name": "Bear signs",
@@ -1923,7 +2101,8 @@
   "level": 35,
   "xp": 34,
   "action": "Observe",
-  "kind": "practice"
+  "kind": "practice",
+  "examine": "Something lives near here."
  },
  "golem_tracks": {
   "name": "Golem scorings",
@@ -1933,7 +2112,8 @@
   "level": 65,
   "xp": 48,
   "action": "Observe",
-  "kind": "practice"
+  "kind": "practice",
+  "examine": "Something lives near here."
  },
  "forged_stele": {
   "name": "Disputed stele",
@@ -1943,7 +2123,8 @@
   "level": 30,
   "xp": 20,
   "action": "Weigh",
-  "kind": "practice"
+  "kind": "practice",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "false_oracle": {
   "name": "Silent oracle",
@@ -1953,7 +2134,8 @@
   "level": 60,
   "xp": 32,
   "action": "Weigh",
-  "kind": "practice"
+  "kind": "practice",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "narrow_rift": {
   "name": "Narrow rift",
@@ -1963,7 +2145,8 @@
   "level": 35,
   "xp": 36,
   "action": "Study",
-  "kind": "practice"
+  "kind": "practice",
+  "examine": "The air is thin and bright here."
  },
  "deep_rift": {
   "name": "Deep rift",
@@ -1973,28 +2156,32 @@
   "level": 65,
   "xp": 50,
   "action": "Study",
-  "kind": "practice"
+  "kind": "practice",
+  "examine": "The air is thin and bright here."
  },
  "trim_bench": {
   "name": "Apprentice's trimming bench",
   "model": "trimming",
   "color": "#8a2a3a",
   "action": "Trim",
-  "kind": "station"
+  "kind": "station",
+  "examine": "Scraps of braid and fine wire litter it."
  },
  "trim_frame": {
   "name": "Journeyman's trimming frame",
   "model": "trimming",
   "color": "#8a2a3a",
   "action": "Trim",
-  "kind": "station"
+  "kind": "station",
+  "examine": "Scraps of braid and fine wire litter it."
  },
  "trim_table": {
   "name": "Master's trimming table",
   "model": "trimming",
   "color": "#8a2a3a",
   "action": "Trim",
-  "kind": "station"
+  "kind": "station",
+  "examine": "Scraps of braid and fine wire litter it."
  },
  "pattern_aurelheim": {
   "name": "Trimmers' pattern board",
@@ -2003,7 +2190,8 @@
   "action": "Study",
   "kind": "station",
   "task": true,
-  "done": "Apprentice's work: a plain band at every edge. Nothing hides a crooked line."
+  "done": "Apprentice's work: a plain band at every edge. Nothing hides a crooked line.",
+  "examine": "A book lies open, waiting for a reader."
  },
  "pattern_ironvale": {
   "name": "Trimmers' pattern board",
@@ -2012,7 +2200,8 @@
   "action": "Study",
   "kind": "station",
   "task": true,
-  "done": "Journeyman's work: the edges, and a stripe down the middle to guide the eye."
+  "done": "Journeyman's work: the edges, and a stripe down the middle to guide the eye.",
+  "examine": "A book lies open, waiting for a reader."
  },
  "pattern_highcrown": {
   "name": "Trimmers' pattern board",
@@ -2021,7 +2210,8 @@
   "action": "Study",
   "kind": "station",
   "task": true,
-  "done": "Master's work: edges, stripe, and the seven-pointed star. Earned, never bought."
+  "done": "Master's work: edges, stripe, and the seven-pointed star. Earned, never bought.",
+  "examine": "A book lies open, waiting for a reader."
  },
  "hearthstone": {
   "name": "Hearthstone of Aurelheim",
@@ -2029,14 +2219,16 @@
   "color": "#e8c050",
   "action": "Touch",
   "kind": "station",
-  "hearth": true
+  "hearth": true,
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "mooring": {
   "name": "Mooring",
   "model": "mooring",
   "color": "#8a6a40",
   "action": "Board / go ashore",
-  "kind": "mooring"
+  "kind": "mooring",
+  "examine": "Somewhere to tie a boat."
  },
  "shrine_of_presence": {
   "name": "Shrine of the Presence",
@@ -2044,7 +2236,8 @@
   "color": "#1fa0b8",
   "action": "Kneel at",
   "kind": "station",
-  "faith": "presence"
+  "faith": "presence",
+  "examine": "Candles here are never left to go out."
  },
  "shrine_of_unsaid": {
   "name": "Shrine of the Unsaid",
@@ -2052,7 +2245,8 @@
   "color": "#e8c050",
   "action": "Kneel at",
   "kind": "station",
-  "faith": "unsaid"
+  "faith": "unsaid",
+  "examine": "Candles here are never left to go out."
  },
  "shrine_of_mending_hand": {
   "name": "Shrine of the Mending Hand",
@@ -2060,7 +2254,8 @@
   "color": "#d8582a",
   "action": "Kneel at",
   "kind": "station",
-  "faith": "mending_hand"
+  "faith": "mending_hand",
+  "examine": "Candles here are never left to go out."
  },
  "shrine_of_open_question": {
   "name": "Shrine of the Open Question",
@@ -2068,7 +2263,8 @@
   "color": "#4a68c8",
   "action": "Kneel at",
   "kind": "station",
-  "faith": "open_question"
+  "faith": "open_question",
+  "examine": "Candles here are never left to go out."
  },
  "quiet_lamp_1": {
   "name": "Unlit lamp",
@@ -2077,7 +2273,8 @@
   "action": "Light",
   "kind": "station",
   "task": true,
-  "done": "It takes the flame and says nothing."
+  "done": "It takes the flame and says nothing.",
+  "examine": "A place to set something down and be thankful."
  },
  "sighting_1": {
   "name": "Sighting stone",
@@ -2086,7 +2283,8 @@
   "action": "Sight along",
   "kind": "station",
   "task": true,
-  "done": "You line the notch up with the horizon and mark where the sun sits."
+  "done": "You line the notch up with the horizon and mark where the sun sits.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "quiet_lamp_2": {
   "name": "Unlit lamp",
@@ -2095,7 +2293,8 @@
   "action": "Light",
   "kind": "station",
   "task": true,
-  "done": "It takes the flame and says nothing."
+  "done": "It takes the flame and says nothing.",
+  "examine": "A place to set something down and be thankful."
  },
  "sighting_2": {
   "name": "Sighting stone",
@@ -2104,7 +2303,8 @@
   "action": "Sight along",
   "kind": "station",
   "task": true,
-  "done": "You line the notch up with the horizon and mark where the sun sits."
+  "done": "You line the notch up with the horizon and mark where the sun sits.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "quiet_lamp_3": {
   "name": "Unlit lamp",
@@ -2113,7 +2313,8 @@
   "action": "Light",
   "kind": "station",
   "task": true,
-  "done": "It takes the flame and says nothing."
+  "done": "It takes the flame and says nothing.",
+  "examine": "A place to set something down and be thankful."
  },
  "sighting_3": {
   "name": "Sighting stone",
@@ -2122,7 +2323,8 @@
   "action": "Sight along",
   "kind": "station",
   "task": true,
-  "done": "You line the notch up with the horizon and mark where the sun sits."
+  "done": "You line the notch up with the horizon and mark where the sun sits.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "mackerel_shoal": {
   "name": "Mackerel shoal",
@@ -2137,7 +2339,8 @@
   "chance": 0.45,
   "tool": "fishing_net",
   "kind": "resource",
-  "afloat": true
+  "afloat": true,
+  "examine": "The water boils with fins."
  },
  "tuna_shoal": {
   "name": "Tuna shoal",
@@ -2152,7 +2355,8 @@
   "chance": 0.32,
   "tool": "fishing_net",
   "kind": "resource",
-  "afloat": true
+  "afloat": true,
+  "examine": "The water boils with fins."
  },
  "moonray_shoal": {
   "name": "Moonray shoal",
@@ -2167,7 +2371,8 @@
   "chance": 0.32,
   "tool": "fishing_net",
   "kind": "resource",
-  "afloat": true
+  "afloat": true,
+  "examine": "The water boils with fins."
  },
  "shipwreck": {
   "name": "Shipwreck",
@@ -2187,7 +2392,8 @@
    1,
    3
   ],
-  "bonus": "copper_coin"
+  "bonus": "copper_coin",
+  "examine": "The sea is not done with it."
  },
  "shrine_of_logos": {
   "name": "Shrine of the Way of the Logos",
@@ -2195,7 +2401,8 @@
   "color": "#c8d0ff",
   "action": "Kneel at",
   "kind": "station",
-  "faith": "logos"
+  "faith": "logos",
+  "examine": "Candles here are never left to go out."
  },
  "shrine_of_current": {
   "name": "Shrine of the Way of the Open Current",
@@ -2203,7 +2410,8 @@
   "color": "#30c8b8",
   "action": "Kneel at",
   "kind": "station",
-  "faith": "current"
+  "faith": "current",
+  "examine": "Candles here are never left to go out."
  },
  "astra_door": {
   "name": "Door of the Hall of Caer Astra",
@@ -2216,7 +2424,8 @@
    21,
    34
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "astra_door_out": {
   "name": "Way out",
@@ -2229,7 +2438,8 @@
    570,
    90
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "glass_mouth": {
   "name": "The Glass Caves",
@@ -2242,7 +2452,8 @@
    28,
    51
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "glass_mouth_out": {
   "name": "Way out",
@@ -2255,7 +2466,8 @@
    578,
    34
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "crown_mouth": {
   "name": "The Crown Delving",
@@ -2268,7 +2480,8 @@
    28,
    51
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "crown_mouth_out": {
   "name": "Way out",
@@ -2281,7 +2494,8 @@
    633,
    53
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "barrow_stair": {
   "name": "Stair into the Regent's Barrow",
@@ -2294,7 +2508,8 @@
    24,
    59
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "barrow_stair_out": {
   "name": "Way out",
@@ -2307,7 +2522,8 @@
    551,
    164
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "unlit_stair": {
   "name": "Stair into the Unlit Deep",
@@ -2320,7 +2536,8 @@
    24,
    59
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "unlit_stair_out": {
   "name": "Way out",
@@ -2333,7 +2550,8 @@
    657,
    191
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "kharzum_door": {
   "name": "Door of the Citadel of Kharzum",
@@ -2346,7 +2564,8 @@
    21,
    34
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "kharzum_door_out": {
   "name": "Way out",
@@ -2359,7 +2578,8 @@
    570,
    308
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "mire_mouth": {
   "name": "The Mire Caves",
@@ -2372,7 +2592,8 @@
    28,
    51
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "mire_mouth_out": {
   "name": "Way out",
@@ -2385,7 +2606,8 @@
    473,
    249
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "ashen_mouth": {
   "name": "The Ember Delving",
@@ -2398,7 +2620,8 @@
    28,
    51
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "ashen_mouth_out": {
   "name": "Way out",
@@ -2411,7 +2634,8 @@
    653,
    275
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "drowned_stair": {
   "name": "Stair to the Drowned Vaults",
@@ -2424,7 +2648,8 @@
    24,
    59
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "drowned_stair_out": {
   "name": "Way out",
@@ -2437,7 +2662,8 @@
    632,
    340
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "dry_stair": {
   "name": "Stair to the Dry Catacombs",
@@ -2450,7 +2676,8 @@
    24,
    59
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "dry_stair_out": {
   "name": "Way out",
@@ -2463,7 +2690,8 @@
    656,
    384
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "sky_stone_1": {
   "name": "Listening stone",
@@ -2472,7 +2700,8 @@
   "action": "Listen at",
   "kind": "station",
   "task": true,
-  "done": "Wind, and under it your own breathing."
+  "done": "Wind, and under it your own breathing.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "sky_stone_2": {
   "name": "Listening stone",
@@ -2481,7 +2710,8 @@
   "action": "Listen at",
   "kind": "station",
   "task": true,
-  "done": "Water, and you notice you had decided what it would say."
+  "done": "Water, and you notice you had decided what it would say.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "sky_stone_3": {
   "name": "Listening stone",
@@ -2490,7 +2720,8 @@
   "action": "Listen at",
   "kind": "station",
   "task": true,
-  "done": "Nothing at all. You wait longer than you meant to."
+  "done": "Nothing at all. You wait longer than you meant to.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "well_mark_1": {
   "name": "Dry well",
@@ -2499,7 +2730,8 @@
   "action": "Open",
   "kind": "station",
   "task": true,
-  "done": "You clear the cap. Water sounds far below."
+  "done": "You clear the cap. Water sounds far below.",
+  "examine": "A book lies open, waiting for a reader."
  },
  "well_mark_2": {
   "name": "Dry well",
@@ -2508,7 +2740,8 @@
   "action": "Open",
   "kind": "station",
   "task": true,
-  "done": "The old seal bears a cube. You break it off."
+  "done": "The old seal bears a cube. You break it off.",
+  "examine": "A book lies open, waiting for a reader."
  },
  "well_mark_3": {
   "name": "Dry well",
@@ -2517,7 +2750,8 @@
   "action": "Open",
   "kind": "station",
   "task": true,
-  "done": "It runs at once, and into three channels."
+  "done": "It runs at once, and into three channels.",
+  "examine": "A book lies open, waiting for a reader."
  },
  "shrine_of_six_faces": {
   "name": "Shrine of the Covenant of the Six Faces",
@@ -2525,7 +2759,8 @@
   "color": "#c8202a",
   "action": "Kneel at",
   "kind": "station",
-  "faith": "six_faces"
+  "faith": "six_faces",
+  "examine": "Candles here are never left to go out."
  },
  "shrine_of_calculation": {
   "name": "Shrine of the Creed of Calculation",
@@ -2533,7 +2768,8 @@
   "color": "#50f0d0",
   "action": "Kneel at",
   "kind": "station",
-  "faith": "calculation"
+  "faith": "calculation",
+  "examine": "Candles here are never left to go out."
  },
  "karath_door": {
   "name": "Door of the Citadel of Zul Karath",
@@ -2546,7 +2782,8 @@
    21,
    34
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "karath_door_out": {
   "name": "Way out",
@@ -2559,7 +2796,8 @@
    854,
    95
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "slag_mouth": {
   "name": "The Slag Warrens",
@@ -2572,7 +2810,8 @@
    28,
    51
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "slag_mouth_out": {
   "name": "Way out",
@@ -2585,7 +2824,8 @@
    857,
    35
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "tithe_mouth": {
   "name": "The Tithe Pits",
@@ -2598,7 +2838,8 @@
    28,
    51
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "tithe_mouth_out": {
   "name": "Way out",
@@ -2611,7 +2852,8 @@
    760,
    58
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "hierarch_stair": {
   "name": "Stair to the Hierarch's Crypt",
@@ -2624,7 +2866,8 @@
    24,
    59
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "hierarch_stair_out": {
   "name": "Way out",
@@ -2637,7 +2880,8 @@
    940,
    100
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "cube_door": {
   "name": "Seam in the Black Cube",
@@ -2650,7 +2894,8 @@
    24,
    59
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "cube_door_out": {
   "name": "Way out",
@@ -2663,7 +2908,8 @@
    911,
    189
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "nave_door": {
   "name": "Door of the Nave of Computation",
@@ -2676,7 +2922,8 @@
    21,
    34
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "nave_door_out": {
   "name": "Way out",
@@ -2689,7 +2936,8 @@
    854,
    310
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "duct_mouth": {
   "name": "The Coolant Ducts",
@@ -2702,7 +2950,8 @@
    28,
    51
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "duct_mouth_out": {
   "name": "Way out",
@@ -2715,7 +2964,8 @@
    836,
    384
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "cog_mouth": {
   "name": "The Cog Shafts",
@@ -2728,7 +2978,8 @@
    28,
    51
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "cog_mouth_out": {
   "name": "Way out",
@@ -2741,7 +2992,8 @@
    837,
    250
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "stacks_stair": {
   "name": "Stair to the Memory Stacks",
@@ -2754,7 +3006,8 @@
    24,
    59
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "stacks_stair_out": {
   "name": "Way out",
@@ -2767,7 +3020,8 @@
    916,
    318
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "null_stair": {
   "name": "Stair to the Null Chamber",
@@ -2780,7 +3034,8 @@
    24,
    59
   ],
-  "require": {}
+  "require": {},
+  "examine": "Cool air breathes out of it."
  },
  "null_stair_out": {
   "name": "Way out",
@@ -2793,7 +3048,8 @@
    942,
    386
   ],
-  "require": {}
+  "require": {},
+  "examine": "Daylight is that way."
  },
  "lectern_faces_catechism": {
   "name": "The Catechism of the Six",
@@ -2801,7 +3057,8 @@
   "color": "#c8b0a0",
   "action": "Read",
   "kind": "station",
-  "book": "faces_catechism"
+  "book": "faces_catechism",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_tithe_ledger": {
   "name": "The Tithe Roll of Zul Karath",
@@ -2809,7 +3066,8 @@
   "color": "#c8b0a0",
   "action": "Read",
   "kind": "station",
-  "book": "tithe_ledger"
+  "book": "tithe_ledger",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_inquisitors_doubt": {
   "name": "A Page Torn Out",
@@ -2817,7 +3075,8 @@
   "color": "#c8b0a0",
   "action": "Read",
   "kind": "station",
-  "book": "inquisitors_doubt"
+  "book": "inquisitors_doubt",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_first_axiom": {
   "name": "The First Axiom",
@@ -2825,7 +3084,8 @@
   "color": "#c8b0a0",
   "action": "Read",
   "kind": "station",
-  "book": "first_axiom"
+  "book": "first_axiom",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_aion_log": {
   "name": "A Log of AION-7",
@@ -2833,7 +3093,8 @@
   "color": "#c8b0a0",
   "action": "Read",
   "kind": "station",
-  "book": "aion_log"
+  "book": "aion_log",
+  "examine": "A book lies open, waiting for a reader."
  },
  "lectern_null_proof": {
   "name": "On the Seventh Throne",
@@ -2841,7 +3102,8 @@
   "color": "#c8b0a0",
   "action": "Read",
   "kind": "station",
-  "book": "null_proof"
+  "book": "null_proof",
+  "examine": "A book lies open, waiting for a reader."
  },
  "face_stone_1": {
   "name": "Oath stone",
@@ -2850,7 +3112,8 @@
   "action": "Lay a hand on",
   "kind": "station",
   "task": true,
-  "done": "It is warm. It asks for your name, and waits."
+  "done": "It is warm. It asks for your name, and waits.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "face_stone_2": {
   "name": "Oath stone",
@@ -2859,7 +3122,8 @@
   "action": "Lay a hand on",
   "kind": "station",
   "task": true,
-  "done": "It asks whom you would give up first."
+  "done": "It asks whom you would give up first.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "face_stone_3": {
   "name": "Oath stone",
@@ -2868,7 +3132,8 @@
   "action": "Lay a hand on",
   "kind": "station",
   "task": true,
-  "done": "It offers to keep you for ever. It does not say as what."
+  "done": "It offers to keep you for ever. It does not say as what.",
+  "examine": "Words were cut here to outlast whoever cut them."
  },
  "delve_door": {
   "name": "Door of the Delvers' Guild",
@@ -2886,7 +3151,8 @@
     "mining",
     60
    ]
-  }
+  },
+  "examine": "A door. It has seen people come and go."
  },
  "delve_door_out": {
   "name": "Way out",
@@ -2899,7 +3165,8 @@
    317,
    190
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "angle_door": {
   "name": "Door of the Anglers' Guild",
@@ -2917,7 +3184,8 @@
     "fishing",
     60
    ]
-  }
+  },
+  "examine": "A door. It has seen people come and go."
  },
  "angle_door_out": {
   "name": "Way out",
@@ -2930,7 +3198,8 @@
    316,
    260
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "grove_gate": {
   "name": "Gate of the Woodwrights' Grove",
@@ -2948,7 +3217,8 @@
     "woodcutting",
     60
    ]
-  }
+  },
+  "examine": "A door. It has seen people come and go."
  },
  "grove_gate_out": {
   "name": "Way out",
@@ -2961,7 +3231,8 @@
    317,
    105
   ],
-  "require": {}
+  "require": {},
+  "examine": "A door. It has seen people come and go."
  },
  "gate_asterra": {
   "name": "Gate to Asterra",
@@ -2976,7 +3247,8 @@
   ],
   "require": {
    "seen": "asterra"
-  }
+  },
+  "examine": "The far side looks a long way off, and near."
  },
  "gate_thalmar": {
   "name": "Gate to Thalmar",
@@ -2991,7 +3263,8 @@
   ],
   "require": {
    "seen": "thalmar"
-  }
+  },
+  "examine": "The far side looks a long way off, and near."
  },
  "gate_vezzhar": {
   "name": "Gate to Vezzhar",
@@ -3006,7 +3279,8 @@
   ],
   "require": {
    "seen": "vezzhar"
-  }
+  },
+  "examine": "The far side looks a long way off, and near."
  },
  "gate_axiom": {
   "name": "Gate to Axiom",
@@ -3021,7 +3295,8 @@
   ],
   "require": {
    "seen": "axiom"
-  }
+  },
+  "examine": "The far side looks a long way off, and near."
  },
  "willow_tree": {
   "name": "Willow",
@@ -3036,7 +3311,8 @@
   "chance": 0.4,
   "tool": "hatchet",
   "kind": "resource",
-  "falls": 0.12
+  "falls": 0.12,
+  "examine": "It trails its fingers in the water."
  },
  "maple_tree": {
   "name": "Maple",
@@ -3051,7 +3327,8 @@
   "chance": 0.32,
   "tool": "hatchet",
   "kind": "resource",
-  "falls": 0.14
+  "falls": 0.14,
+  "examine": "Its leaves are turning already."
  },
  "spot_shallows": {
   "name": "Fishing spot",
@@ -3104,7 +3381,8 @@
     ]
    }
   ],
-  "roams": true
+  "roams": true,
+  "examine": "Rings spread on the water where fish rise."
  },
  "spot_river": {
   "name": "Fishing spot",
@@ -3157,7 +3435,8 @@
     ]
    }
   ],
-  "roams": true
+  "roams": true,
+  "examine": "Rings spread on the water where fish rise."
  },
  "spot_sea": {
   "name": "Fishing spot",
@@ -3210,6 +3489,7 @@
     ]
    }
   ],
-  "roams": true
+  "roams": true,
+  "examine": "Rings spread on the water where fish rise."
  }
 }
