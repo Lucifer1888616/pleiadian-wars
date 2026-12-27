@@ -356,7 +356,8 @@ func kill(type: String, count: Callable) -> void:
 			travel(home_of(type))
 		rearm()
 		dress()
-		if style != "" and p.count(ammo()) == 0 and sim.tick_count % 200 < 2:
+		# A death leaves the bow in the pack or on the ground: take it up again.
+		if style != "" and ((p.count(ammo()) == 0 and sim.tick_count % 200 < 2) or (not p.equip.has("weapon") and sim.tick_count % 200 < 2)):
 			outfit()
 			travel(home_of(type))
 		# Step off glowing ground.
