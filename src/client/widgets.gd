@@ -10,7 +10,7 @@ class IconButton extends Button:
 	func _init(name_of: String, label: String) -> void:
 		icon_name = name_of
 		tooltip_text = label
-		custom_minimum_size = Vector2(52, 32)
+		custom_minimum_size = Vector2(40, 32)
 		focus_mode = Control.FOCUS_NONE
 
 	func _draw() -> void:
@@ -46,6 +46,19 @@ class IconButton extends Button:
 				for s in [-1, 1]:
 					poly.call([[s * 11, -11], [s * 7, -11], [s * -6, 4], [s * -3, 7]], steel)
 					poly.call([[s * -9, 2], [s * -2, 9], [s * -4, 11], [s * -11, 4]], leather)
+			"emotes":
+				draw_circle(c + Vector2(0, -6), 5.0, Color("#e8c090"))
+				poly.call([[-3, 0], [3, 0], [4, 8], [-4, 8]], Color("#3a8a5a"))
+				poly.call([[-3, 1], [-11, -7], [-8, -9], [-1, -2]], Color("#e8c090"))
+				poly.call([[3, 1], [11, -7], [8, -9], [1, -2]], Color("#e8c090"))
+				poly.call([[-4, 8], [-7, 12], [-4, 12], [0, 8]], Color("#4a3322"))
+				poly.call([[4, 8], [7, 12], [4, 12], [0, 8]], Color("#4a3322"))
+			"music":
+				draw_circle(c + Vector2(-5, 7), 4.0, Color("#f0e0b0"))
+				draw_circle(c + Vector2(7, 4), 4.0, Color("#f0e0b0"))
+				poly.call([[-3, 7], [-1, 7], [-1, -9], [-3, -9]], Color("#f0e0b0"))
+				poly.call([[9, 4], [11, 4], [11, -12], [9, -12]], Color("#f0e0b0"))
+				poly.call([[-3, -9], [11, -12], [11, -8], [-3, -5]], Color("#f0e0b0"))
 			"magic":
 				poly.call([[0, -12], [4, -3], [12, -2], [5, 3], [8, 12], [0, 6], [-8, 12], [-5, 3], [-12, -2], [-4, -3]], Color("#6ab8f0"))
 				poly.call([[0, -5], [3, 0], [0, 5], [-3, 0]], Color("#e8f6ff"))

@@ -2,6 +2,8 @@
 
 ## 0.36.6: Help for newcomers
 
+- The right-click menu as it was in the period, eight emotes, a music player with
+  tracks unlocked by exploring, and fireworks on a new level. Protocol 49.
 - Achievement diaries for the home land, the isles and the four continents, each
   with a cloak and coins. Bosses you help bring down are remembered. Protocol 48.
 - A server with many players does much less work each tick: creatures and land

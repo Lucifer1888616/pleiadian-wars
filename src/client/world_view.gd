@@ -374,6 +374,15 @@ func apply(s: Dictionary) -> void:
 		movers["n%d" % n.id].node.scale = Vector3.ONE * float(def.get("scale", 1.0))
 	var fell := {}
 	for event in s.events:
+		if event.t in ["level", "fireworks"]:
+			var whose: Dictionary = movers.get("p%d" % int(event.get("pid", me)), {})
+			if not whose.is_empty():
+				_fireworks(whose.node.position)
+		if event.t == "emote":
+			var doer: Dictionary = movers.get("p%d" % int(event.pid), {})
+			if not doer.is_empty():
+				doer.emote = event.name
+				doer.emoting = EMOTE_TIME
 		if event.t == "recall":
 			_burst(ground_at(Vector2i(event.x, event.y)) + Vector3(0, 0.8, 0), Color("#ffd870"))
 		if event.t == "fall":
@@ -458,6 +467,66 @@ func _shot(from: Vector2i, to: Vector2i, style: String) -> void:
 		node.look_at(end)
 	_effects.append({"node": node, "from": start, "to": end, "t": 0.0, "life": 0.28, "grow": 0.0})
 
+const EMOTE_TIME := 2.4
+
+## Three bursts of coloured sparks above a head, one after another.
+func _fireworks(at: Vector3) -> void:
+	var colours := [Color("#ffe040"), Color("#ff4a6a"), Color("#50d8ff")]
+	for i in 3:
+		var up := at + Vector3((i - 1) * 0.7, 2.3 + i * 0.35, 0)
+		get_tree().create_timer(i * 0.3).timeout.connect(func():
+			if is_inside_tree():
+				_sparks(up, colours[i]))
+
+## A ball of fine sparks that opens and fades.
+func _sparks(at: Vector3, colour: Color) -> void:
+	var b := Models.Builder.new()
+	b.fixed = "grain"
+	for i in 26:
+		# spread evenly over a sphere
+		var y := 1.0 - (i + 0.5) / 13.0
+		var r := sqrt(1.0 - y * y)
+		var turn := i * 2.39996
+		var at_i := Vector3(cos(turn) * r, y, sin(turn) * r) * 0.3
+		b.box(at_i, Vector3.ONE * 0.03, colour if i % 3 else Color.WHITE)
+	var node := b.node()
+	node.position = at
+	add_child(node)
+	_effects.append({"node": node, "from": at, "to": at + Vector3(0, -0.15, 0), "t": 0.0, "life": 0.7, "grow": 2.2})
+
+## Arms, head and body for a gesture, `u` seconds into it.
+static func emote_pose(name: String, u: float, pose: Dictionary) -> void:
+	var wag := sin(u * 9.0)
+	match name:
+		"wave":
+			pose.arm_r = Vector3(-2.7, 0, 0.35 + wag * 0.35)
+		"bow":
+			var down := sin(clampf(u / EMOTE_TIME, 0.0, 1.0) * PI)
+			pose["torso"] = Vector3(0.85 * down, 0, 0)
+			pose.arm_r = Vector3(-0.5 * down, 0, 0.5 * down)
+		"cheer":
+			var hop := absf(sin(u * 6.0))
+			pose.arm_r = Vector3(-2.9, 0, 0.4 + hop * 0.2)
+			pose.arm_l = Vector3(-2.9, 0, -0.4 - hop * 0.2)
+		"dance":
+			pose.arm_r = Vector3(-1.3 - wag * 0.9, 0, 0.6)
+			pose.arm_l = Vector3(-1.3 + wag * 0.9, 0, -0.6)
+			pose.leg_l = Vector3(maxf(wag, 0.0) * 0.7, 0, 0)
+			pose.leg_r = Vector3(maxf(-wag, 0.0) * 0.7, 0, 0)
+			pose["torso"] = Vector3(0, sin(u * 4.5) * 0.45, 0)
+		"yes":
+			pose["torso/head"] = Vector3(maxf(sin(u * 8.0), 0.0) * 0.45, 0, 0)
+		"no":
+			pose["torso/head"] = Vector3(0, sin(u * 8.0) * 0.6, 0)
+		"think":
+			pose.arm_r = Vector3(-1.9, 0, -0.45)
+			pose["torso/head"] = Vector3(0.1, 0.15, 0.2)
+		"laugh":
+			pose["torso"] = Vector3(-0.2 + absf(wag) * 0.18, 0, 0)
+			pose["torso/head"] = Vector3(-0.35, 0, 0)
+			pose.arm_r = Vector3(-0.6, 0, -0.5)
+			pose.arm_l = Vector3(-0.6, 0, 0.5)
+
 ## Shards flying apart where a creature fell.
 func _burst(at: Vector3, color: Color) -> void:
 	var b := Models.Builder.new()
@@ -503,7 +572,7 @@ func _mover(key: String, data: Dictionary, look: String, colors: Dictionary, equ
 		m = {"node": node, "queue": m.get("queue", []), "from": m.get("from", node.position), "t": m.get("t", 0.0), "swing": m.get("swing", 0.0),
 			"walk": m.get("walk", 0.0), "look": stamp, "style": "", "tool": false, "tool_kind": "", "face": node.rotation.y,
 			"combat": m.get("combat", 0.0), "flinch": 0.0, "gait": 1,
-			"block": 0.0}
+			"block": 0.0, "emote": "", "emoting": 0.0}
 		movers[key] = m
 	m.data = data
 	if not data.steps.is_empty():
@@ -697,6 +766,13 @@ func _animate(m: Dictionary, delta: float) -> void:
 		pose[arm + "/elbow"] = Vector3(bend, 0, 0)
 	if node.has_meta("beast"):
 		_beast_pose(m, pose, stride, lift, moving)
+	m.emoting = 0.0 if moving else maxf(m.emoting - delta, 0.0)
+	if m.emoting > 0.0 and not node.has_meta("beast"):
+		emote_pose(m.emote, EMOTE_TIME - m.emoting, pose)
+		if m.emote in ["yes", "no", "think", "laugh"] and not pose.has("torso/head"):
+			pose["torso/head"] = Vector3.ZERO
+	elif node.has_node("torso/head") and not node.has_meta("beast"):
+		pose["torso/head"] = Vector3.ZERO
 	for part in pose:
 		var limb: Node3D = node.get_node_or_null(part)
 		if limb:
@@ -708,6 +784,8 @@ func _animate(m: Dictionary, delta: float) -> void:
 		# leaning into a run; knocked back by a blow
 		var hurt: float = sin(clampf(m.flinch / 0.25, 0.0, 1.0) * PI) if m.flinch < 0.25 else 0.0
 		torso.rotation.x = (0.14 if running else 0.0) - 0.28 * hurt
+		if m.emoting > 0.0 and pose.has("torso"):
+			torso.rotation = pose["torso"]
 	# A small rise and fall with each step.
 	if moving:
 		node.position.y += absf(cos(m.walk)) * 0.035

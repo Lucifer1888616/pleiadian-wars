@@ -229,7 +229,7 @@ func _pick(mouse: Vector2) -> Array:
 				var gap: int = int(kind.level) - int(hud.snapshot.you.level)
 				entry.append_array([int(kind.level), Color("#40ff40") if gap < -3 else (Color("#ffff30") if gap < 3 else Color("#ff4040"))])
 			found.append(entry)
-			extra.append(["Examine %s" % kind.name, examine.call("%s, level %d." % [kind.name, kind.level] if kind.hostile else kind.name + ".")])
+			extra.append(["Examine %s" % kind.name, examine.call("%s, level %d." % [kind.name, kind.level] if kind.hostile else kind.name + "."), "Examine", kind.name, Color("#ffff30")])
 			continue
 		if key.begins_with("p"):
 			var trade: Callable = send.call({"t": "interact", "kind": "player", "id": id})
@@ -263,7 +263,7 @@ func _pick(mouse: Vector2) -> Array:
 		var d: float = near.call(view.ground_at(obj.pos) + Vector3(0, 0.45, 0), 36.0)
 		if d >= 0:
 			found.append([d + 4.0, "%s %s" % [def.action, def.name], send.call({"t": "interact", "kind": "object", "id": obj.id}), def.action, def.name, Color("#30ffff")])
-			extra.append(["Examine %s" % def.name, examine.call(def.name + (". Requires %s level %d." % [Skills.title(def.skill), def.level] if def.has("skill") else "."))])
+			extra.append(["Examine %s" % def.name, examine.call(def.name + (". Requires %s level %d." % [Skills.title(def.skill), def.level] if def.has("skill") else ".")), "Examine", def.name, Color("#30ffff")])
 	found.sort_custom(func(a, b): return a[0] < b[0])
 	var entries: Array = []
 	for f in found:

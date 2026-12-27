@@ -57,6 +57,7 @@ var hunt_points := 0
 var hunts_done := 0
 var clues := {}  # clue item -> {steps: [index], at}
 var trails := 0  # trails finished
+var emote_cooldown := 0
 var special := 100  # energy for special attacks
 var special_armed := false  # the next blow is to be a special one
 var recall := 0  # ticks until the book home has gathered itself again

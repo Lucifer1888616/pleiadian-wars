@@ -42,8 +42,7 @@ var _window: PanelContainer
 var _info: PanelContainer  # map and skill guide: local, the server never knows
 var _info_key := ""
 var _dialogue: PanelContainer
-var _menu: PopupMenu
-var _menu_actions: Array = []
+var _menu: ChooseMenu
 var _tab_stamp := ""
 const HUNT := "hunt"  # tracked in place of a quest
 var _was_hunting := false
@@ -192,7 +191,7 @@ func _ready() -> void:
 	_status = Label.new()
 	_status.add_theme_font_size_override("font_size", 12)
 	col.add_child(_status)
-	var above := _tab_row(col, [["combat", "Combat"], ["skills", "Skills"], ["quests", "Quests"], ["inventory", "Items"]])
+	var above := _tab_row(col, [["combat", "Combat"], ["skills", "Skills"], ["quests", "Quests"], ["inventory", "Items"], ["equipment", "Worn"]])
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -200,7 +199,7 @@ func _ready() -> void:
 	_tab_box = VBoxContainer.new()
 	_tab_box.size_flags_horizontal = SIZE_EXPAND_FILL
 	scroll.add_child(_tab_box)
-	var below := _tab_row(col, [["equipment", "Worn"], ["devotion", "Devotion"], ["magic", "Magic"], ["sound", "Settings"]])
+	var below := _tab_row(col, [["devotion", "Devotion"], ["magic", "Magic"], ["emotes", "Emotes"], ["music", "Music"], ["sound", "Settings"]])
 	for entry in [["map", "Map", toggle_map], ["logout", "Menu", func(): quit_to_menu.emit()]]:
 		var b := Widgets.IconButton.new(entry[0], entry[1])
 		b.pressed.connect(entry[2])
@@ -264,13 +263,7 @@ func _ready() -> void:
 	_creator.visible = false
 	add_child(_creator)
 
-	_menu = PopupMenu.new()
-	_menu.add_theme_stylebox_override("panel", style(Color("#5d5447"), Color("#0e0c08"), 2))
-	_menu.add_theme_stylebox_override("hover", style(Color("#7a6e5a"), Color("#7a6e5a"), 0))
-	_menu.add_theme_color_override("font_color", Color.WHITE)
-	_menu.add_theme_color_override("font_hover_color", Color("#ffff30"))
-	_menu.add_theme_color_override("font_separator_color", Color("#c8b888"))
-	_menu.id_pressed.connect(func(i): _menu_actions[i].call())
+	_menu = ChooseMenu.new()
 	add_child(_menu)
 
 const CHAT_HELP := "/w Name, message   /r reply   /friend Name   /unfriend Name"
@@ -665,16 +658,7 @@ func _portrait(npc: String) -> Control:
 
 ## entries: [[label, Callable], ...]
 func open_menu(entries: Array) -> void:
-	_menu.clear()
-	_menu_actions.clear()
-	_menu.add_separator("Choose Option")
-	entries = entries + [["Cancel", func(): pass]]
-	for e in entries:
-		_menu.add_item(e[0], _menu_actions.size())
-		_menu_actions.append(e[1])
-	_menu.reset_size()
-	_menu.position = Vector2i(get_viewport().get_screen_transform() * get_global_mouse_position())
-	_menu.popup()
+	_menu.open(entries + [["Cancel", func(): pass]], get_local_mouse_position())
 
 ## `kind` is "game", "chat" or "private", for the filters under the box.
 func log_line(text: String, color: Color = INK, kind: String = "game") -> void:
@@ -953,7 +937,7 @@ func _refresh_tab() -> void:
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
 		"quests": [you.quests, you.marks.size(), you.get("riddles", []), you.get("hunt", {}), you.inv, you.faction, you.lore, you.marks, tracked, _show_done, _show_all, you.level, snapshot.map, minimap.centre / 24], "combat": [you.stance, you.retaliate, you.equip.get("weapon", ""), you.level, you.special, you.special_armed], "magic": [you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
-		"sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, hints.enabled, online, you.friends]}[tab]
+		"emotes": [], "music": [you.marks.size(), audio.chosen], "sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, hints.enabled, online, you.friends]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:
 		return
@@ -1073,6 +1057,38 @@ func _refresh_tab() -> void:
 			_tab_box.add_child(_button("Hints: %s" % ("on" if hints.enabled else "off"), func(): hints.toggle()))
 			_tab_box.add_child(_button("How to play", show_help))
 			_tab_box.add_child(_label("Choose Low detail if the game is slow. It draws less far and leaves out small plants.", Color("#d8ccae"), 200))
+		"emotes":
+			var grid := _grid(2)
+			_tab_box.add_child(grid)
+			for id in Sim.EMOTES:
+				var key: String = id
+				var b := _button(id.capitalize(), func(): command.emit({"t": "emote", "id": key}))
+				b.custom_minimum_size = Vector2(106, 40)
+				grid.add_child(b)
+		"music":
+			var tracks := GameAudio.tracks()
+			var heard: int = tracks.filter(func(t): return you.marks.has("music:" + t[0])).size()
+			_tab_box.add_child(_label("Music: %d of %d unlocked" % [heard, tracks.size()], GOLD, 200))
+			var auto := _button("Automatic" + ("  <" if audio.chosen == "" else ""), func():
+				audio.choose("")
+				_tab_stamp = ""
+				_refresh_tab())
+			auto.custom_minimum_size.x = 200
+			_tab_box.add_child(auto)
+			for t in tracks:
+				var id: String = t[0]
+				var open: bool = you.marks.has("music:" + id)
+				var b := _button(t[1] + ("  <" if audio.chosen == id else ""), func():
+					audio.choose(id)
+					_tab_stamp = ""
+					_refresh_tab())
+				b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+				b.clip_text = true
+				b.custom_minimum_size.x = 200
+				b.disabled = not open
+				b.add_theme_color_override("font_color", Color("#30ff30"))
+				b.add_theme_color_override("font_disabled_color", Color("#e83030"))
+				_tab_box.add_child(b)
 		"combat":
 			var held: String = you.equip.get("weapon", "")
 			var arm: Dictionary = DB.item(held) if held != "" else {}

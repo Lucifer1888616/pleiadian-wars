@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -2660,3 +2660,54 @@ func _diaries() -> void:
 	check(p.count("copper_coin") == had, "and only once")
 	var back := Sim.new(191).add_player(1, "Again", p.to_save())
 	check(back.marks.has("diary:axiom") and back.marks.has("slew:null_throne"), "what was done is remembered")
+
+func _manners() -> void:
+	var sim := Sim.new(193)
+	var a := sim.add_player(1, "Bower")
+	var b := sim.add_player(2, "Watcher")
+	a.created = true
+	a.pos = sim.region_spawn("greenriver")
+	b.pos = a.pos
+	sim.clear_events()
+	sim.command(1, {"t": "emote", "id": "bow"})
+	check(b.events.any(func(e): return e.t == "emote" and e.name == "bow" and e.pid == 1), "a bow is seen by others")
+	sim.clear_events()
+	sim.command(1, {"t": "emote", "id": "wave"})
+	check(b.events.is_empty(), "not one on top of another")
+	run(sim, Sim.EMOTE_WAIT)
+	sim.command(1, {"t": "emote", "id": "somersault"})
+	sim.command(1, {"t": "emote", "id": 7})
+	check(a.emote_cooldown == 0, "only the gestures there are")
+	# Every gesture moves something.
+	for id in Sim.EMOTES:
+		var pose := {"arm_l": Vector3.ZERO, "arm_r": Vector3.ZERO, "leg_l": Vector3.ZERO, "leg_r": Vector3.ZERO}
+		var moved := false
+		for u in [0.3, 0.7, 1.1]:
+			WorldView.emote_pose(id, u, pose)
+			moved = moved or pose.values().any(func(v): return v.length() > 0.01)
+		check(moved, "gesture " + id)
+	# Somewhere new unlocks its tune, once.
+	sim.tick()
+	check(a.marks.has("music:greenriver"), "the village's tune")
+	a.pos = sim.region_spawn("aurelheim")
+	sim.clear_events()
+	sim.tick()
+	check(a.marks.has("music:aurelheim") and a.events.any(func(e): return e.t == "msg" and e.text.contains("music track")), "and the capital's")
+	var tracks := GameAudio.tracks()
+	check(tracks.size() == GameAudio.THEMES.size(), "every tune has a name (%d of %d)" % [tracks.size(), GameAudio.THEMES.size()])
+	# A level is seen by those standing by.
+	sim.clear_events()
+	a.pos = b.pos
+	a.gain("mining", 100000)
+	sim.tick()
+	check(b.events.any(func(e): return e.t == "fireworks" and e.pid == 1), "fireworks")
+	# The menu: a row for each choice, and picking does it.
+	var menu := ChooseMenu.new()
+	var done := []
+	menu.entries = [["Attack Goblin", func(): done.append(1), "Attack", "Goblin", Color.YELLOW], ["Cancel", func(): pass]]
+	menu.size = Vector2(120, ChooseMenu.HEAD + ChooseMenu.ROW * 2 + 4)
+	check(menu.row_at(Vector2(10, 5)) == -1 and menu.row_at(Vector2(10, ChooseMenu.HEAD + 3)) == 0 and menu.row_at(Vector2(10, ChooseMenu.HEAD + ChooseMenu.ROW + 3)) == 1, "rows")
+	menu.pick(0)
+	menu.pick(-1)
+	check(done == [1] and not menu.visible, "chosen once, and gone")
+	menu.free()

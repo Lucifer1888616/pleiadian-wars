@@ -188,6 +188,8 @@ func command(id: int, c: Dictionary) -> void:
 			p.dash = true
 		"special":
 			_arm_special(p)
+		"emote":
+			_emote(p, _str(c, "id"))
 		"stance":
 			if _str(c, "style") in PlayerState.STANCES:
 				p.stance = c.style
@@ -366,6 +368,7 @@ func tick() -> void:
 		_tick_npc(n)
 	# After everyone has moved, so stepping away on the last tick still works.
 	_resolve_hazards()
+	_celebrate()
 
 var _near := {}  # map -> {square of AWAKE tiles -> [player] within reach of it}
 
@@ -394,6 +397,14 @@ func _watched(map_id: String, at: Vector2i) -> bool:
 			return true
 	return false
 
+## Those who rose a level this tick are seen by others to have done so.
+func _celebrate() -> void:
+	for p in players.values():
+		if p.events.any(func(e): return e.t == "level"):
+			for other in players.values():
+				if other != p and other.map_id == p.map_id and _distance(other.pos, p.pos) <= VIEW:
+					other.events.append({"t": "fireworks", "pid": p.id})
+
 ## A word on the way into country well above the walker's strength.
 func _warn_of_danger(p: PlayerState) -> void:
 	var map: GameMap = maps[p.map_id]
@@ -401,6 +412,12 @@ func _warn_of_danger(p: PlayerState) -> void:
 	if region == p.region:
 		return
 	p.region = region
+	# Coming somewhere new, you hear its tune, and keep it.
+	var track: String = region if region != "" else p.map_id
+	if not p.marks.has("music:" + track):
+		p.marks["music:" + track] = "heard"
+		if p.created:
+			p.message("You have unlocked a new music track.")
 	var place: Dictionary = map.def.areas.get(region, {}) if map.def.has("areas") else map.def
 	if place.is_empty():
 		return
@@ -433,6 +450,22 @@ func _discover(p: PlayerState) -> void:
 		if p.add_item("cartographers_ring", 1) == 0:
 			p.bank.cartographers_ring = 1
 		p.message("You have walked every named place. A ring for the cartographer.")
+
+const EMOTES: Array[String] = ["wave", "bow", "cheer", "dance", "yes", "no", "think", "laugh"]
+const EMOTE_WAIT := 4  # ticks between one gesture and the next
+
+## A gesture, seen by everyone near enough. It stops whatever was being done.
+func _emote(p: PlayerState, id: String) -> void:
+	if id not in EMOTES or p.emote_cooldown > 0:
+		return
+	p.emote_cooldown = EMOTE_WAIT
+	_interrupt(p)
+	_seen_by_all(p, {"t": "emote", "pid": p.id, "name": id})
+
+func _seen_by_all(p: PlayerState, event: Dictionary) -> void:
+	for other in players.values():
+		if other.map_id == p.map_id and _distance(other.pos, p.pos) <= VIEW:
+			other.events.append(event)
 
 const DIARY_EVERY := 10  # ticks between looks at a character's diaries
 
@@ -468,6 +501,7 @@ func _tick_player(p: PlayerState) -> void:
 	p.steps = []
 	p.cooldown = maxi(p.cooldown - 1, 0)
 	p.eat_cooldown = maxi(p.eat_cooldown - 1, 0)
+	p.emote_cooldown = maxi(p.emote_cooldown - 1, 0)
 	p.recall = maxi(p.recall - 1, 0)
 	if tick_count % SPECIAL_EVERY == 0:
 		p.special = mini(p.special + 10, 100)

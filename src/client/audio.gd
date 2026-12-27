@@ -114,6 +114,8 @@ var _next := 0
 var _sfx := {}
 var _themes := {}
 var _region := ""
+var chosen := ""  # a track picked by hand, played wherever you are
+var _heard := ""  # where you are, for when the choice is let go
 
 func _ready() -> void:
 	var s := Store.read(SETTINGS)
@@ -165,7 +167,32 @@ func toggle_sound() -> void:
 	sound_on = not sound_on
 	_save()
 
+## Picks a track to play everywhere, or "" to go back to the place's own.
+func choose(track: String) -> void:
+	chosen = track
+	music(_heard)
+
+## [id, name] of every place that has a tune, by name.
+static func tracks() -> Array:
+	var out: Array = []
+	var maps := DB.table("maps")
+	for id in THEMES:
+		var name := ""
+		if id == "world":
+			name = "The Open Road"
+		elif maps.world.areas.has(id):
+			name = maps.world.areas[id].name
+		elif maps.has(id):
+			name = maps[id].name
+		if name != "":
+			out.append([id, name.trim_prefix("The ")])
+	out.sort_custom(func(a, b): return a[1] < b[1])
+	return out
+
 func music(region: String) -> void:
+	_heard = region
+	if chosen != "" and region != "":
+		region = chosen
 	if region == _region:
 		return
 	_region = region
