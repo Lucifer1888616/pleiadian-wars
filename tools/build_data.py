@@ -19,6 +19,7 @@ from deeds import do_deeds
 from training import train
 from trimming import set_trimming
 from hub import found_hub
+from landscape import raise_hills
 from continents import raise_continents
 from darklands import raise_darklands
 from knighthoods import found_knighthoods
@@ -1664,6 +1665,7 @@ set_trimming(globals())
 found_hub(globals())
 compose(M, O)
 settle_isles(globals())
+raise_hills(globals())
 raise_continents(globals())
 raise_darklands(globals())
 found_knighthoods(globals())

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The land: winding roads, rivers from the high ground to the sea with fords,
+  mountain ranges on rising ground, beaches, borders that wander, groves and
+  clearings, and volcanoes, great trees, glass spires and stone rings.
 ## 0.36.3: Ways that were shut
 
 - Fixed: taking The Royal Covenant before the Emerald King's quest shut the main

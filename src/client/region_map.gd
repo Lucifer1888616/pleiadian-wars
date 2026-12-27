@@ -35,7 +35,7 @@ func _init(region: GameMap, at: Vector2i, room: Vector2 = Vector2(760, 540)) -> 
 	for x in map.size.x:
 		for y in map.size.y:
 			var t := Vector2i(x, y)
-			var style := map.style_at(t)
+			var style := map.ground_at_spot(t)
 			var c := Color(style.ground[0])
 			if map.void_tiles.has(t):
 				c = Color("#0a0d24")

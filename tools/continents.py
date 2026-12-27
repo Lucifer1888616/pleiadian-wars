@@ -36,6 +36,11 @@ def raise_continents(g):
         realm.lake(*args)
     realm.jetty("asterra", "west", 0, 1); realm.jetty("asterra", "south", 1, 2)
     realm.jetty("thalmar", "west", 0, 1); realm.jetty("thalmar", "north", 1, 0)
+    # rivers come down from the high ground to the sea
+    realm.river("asterra", (2, 0, -8, -6), (2, 1, 40, 6))
+    realm.river("asterra", (1, 0, 6, 10), (0, 2, -40, 30))
+    realm.river("thalmar", (2, 0, -10, -8), (2, 1, 40, -4))
+    realm.river("thalmar", (1, 0, 10, 8), (0, 0, -44, -20))
     realm.keep_clear()
 
     # ================================================================ creatures
@@ -153,9 +158,15 @@ def raise_continents(g):
     # ================================================================ mountains and hills
     for isle, col, row, mountains, hills in [("asterra", 2, 0, 26, 8), ("asterra", 1, 0, 3, 24), ("asterra", 2, 2, 7, 6), ("asterra", 1, 2, 0, 14),
                                              ("thalmar", 2, 0, 26, 8), ("thalmar", 1, 0, 6, 22), ("thalmar", 2, 2, 8, 8), ("thalmar", 0, 2, 0, 14)]:
-        for kind, n in (("mountain", mountains), ("hill", hills)):
-            for _ in range(n):
-                raise_up(isle, col, row, kind, rng.randint(-32, 32), rng.randint(-28, 28))
+        realm.ridge(isle, col, row, min(mountains, 14) if mountains > 8 else mountains, hills)
+        if mountains > 14:
+            realm.ridge(isle, col, row, mountains - 14, 0)
+    for isle, col, row, kind, dx, dy in [("asterra", 0, 2, "great_tree", -6, 6), ("asterra", 1, 2, "stone_ring", 12, 14),
+                                         ("asterra", 2, 1, "crystal_spire", -10, -8), ("asterra", 0, 0, "stone_ring", -14, 14),
+                                         ("thalmar", 2, 0, "volcano", -14, 10), ("thalmar", 0, 0, "great_tree", -10, -14),
+                                         ("thalmar", 1, 2, "great_tree", 10, -12), ("thalmar", 2, 2, "stone_ring", -10, 10),
+                                         ("thalmar", 0, 2, "crystal_spire", 8, -10)]:
+        realm.landmark(isle, col, row, kind, dx, dy)
 
     # ================================================================ ways underground
     way, cavern, mine, vault, hall = realm.way, realm.cavern, realm.mine, realm.vault, realm.hall

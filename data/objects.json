@@ -2223,7 +2223,7 @@
   "dest": "world",
   "arrive": [
    570,
-   88
+   90
   ],
   "require": {}
  },
@@ -2248,8 +2248,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   582,
-   30
+   578,
+   34
   ],
   "require": {}
  },
@@ -2301,7 +2301,7 @@
   "dest": "world",
   "arrive": [
    551,
-   165
+   164
   ],
   "require": {}
  },
@@ -2326,8 +2326,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   656,
-   190
+   657,
+   191
   ],
   "require": {}
  },
@@ -2352,7 +2352,7 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   562,
+   570,
    308
   ],
   "require": {}
@@ -2378,8 +2378,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   476,
-   252
+   473,
+   249
   ],
   "require": {}
  },
@@ -2404,8 +2404,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   659,
-   281
+   653,
+   275
   ],
   "require": {}
  },
@@ -2456,8 +2456,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   658,
-   381
+   656,
+   384
   ],
   "require": {}
  },
@@ -2578,8 +2578,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   862,
-   34
+   857,
+   35
   ],
   "require": {}
  },
@@ -2630,8 +2630,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   939,
-   101
+   940,
+   100
   ],
   "require": {}
  },
@@ -2656,8 +2656,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   912,
-   190
+   911,
+   189
   ],
   "require": {}
  },
@@ -2683,7 +2683,7 @@
   "dest": "world",
   "arrive": [
    854,
-   312
+   310
   ],
   "require": {}
  },
@@ -2734,8 +2734,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   834,
-   254
+   837,
+   250
   ],
   "require": {}
  },
@@ -2786,8 +2786,8 @@
   "kind": "station",
   "dest": "world",
   "arrive": [
-   940,
-   384
+   942,
+   386
   ],
   "require": {}
  },

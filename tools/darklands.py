@@ -33,6 +33,10 @@ def raise_darklands(g):
         realm.lake(*args)
     realm.jetty("vezzhar", "west", 0, 1); realm.jetty("vezzhar", "south", 1, 2)
     realm.jetty("axiom", "west", 0, 1); realm.jetty("axiom", "north", 1, 0)
+    realm.river("vezzhar", (2, 0, -8, -8), (2, 1, 40, -2), 2)
+    realm.river("vezzhar", (1, 0, 8, 10), (1, 2, -10, 44), 2)
+    realm.river("axiom", (2, 0, -8, -8), (2, 1, 40, 0), 2)
+    realm.river("axiom", (1, 0, -6, 10), (0, 2, -40, 20), 2)
     realm.keep_clear()
 
     # ================================================================ things only found here
@@ -158,9 +162,14 @@ def raise_darklands(g):
             thing(isle, col, row, "bank", -6, 5); thing(isle, col, row, "spring", 5, 5); thing(isle, col, row, "range", -10, 5)
     for isle, col, row, big, small in [("vezzhar", 2, 0, 26, 8), ("vezzhar", 1, 0, 5, 22), ("vezzhar", 2, 2, 8, 6), ("vezzhar", 2, 1, 0, 14),
                                        ("axiom", 2, 0, 22, 8), ("axiom", 1, 0, 4, 22), ("axiom", 0, 0, 0, 14), ("axiom", 2, 2, 6, 0)]:
-        for kind, n in (("mountain", big), ("ashhill", small)):
-            for _ in range(n):
-                raise_up(isle, col, row, kind, rng.randint(-32, 32), rng.randint(-28, 28))
+        realm.ridge(isle, col, row, min(big, 14) if big > 8 else big, small, "ashhill")
+        if big > 14:
+            realm.ridge(isle, col, row, big - 14, 0, "ashhill")
+    for isle, col, row, kind, dx, dy in [("vezzhar", 2, 0, "volcano", -10, 12), ("vezzhar", 1, 0, "volcano", 14, -14),
+                                         ("vezzhar", 0, 2, "great_tree", -8, -8), ("vezzhar", 2, 1, "stone_ring", 10, 10),
+                                         ("axiom", 0, 2, "crystal_spire", 6, -6), ("axiom", 0, 2, "crystal_spire", -16, 14),
+                                         ("axiom", 2, 1, "stone_ring", -10, 10), ("axiom", 2, 2, "crystal_spire", 12, -12)]:
+        realm.landmark(isle, col, row, kind, dx, dy)
     for isle, col, row, kind, n in [("vezzhar", 2, 2, "black_cube", 2), ("vezzhar", 2, 1, "obelisk_tall", 6), ("vezzhar", 0, 0, "ruin_house", 4),
                                     ("axiom", 0, 0, "great_gear", 5), ("axiom", 1, 0, "great_gear", 4), ("axiom", 2, 1, "obelisk_tall", 8), ("axiom", 1, 2, "pipe_stack", 8)]:
         for _ in range(n):

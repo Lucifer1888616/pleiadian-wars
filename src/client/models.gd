@@ -2455,6 +2455,61 @@ static func _hill(b: Builder, at: Vector3, burnt: bool = false) -> void:
 		var a := (n >> i) % 7 + i * 2.1
 		b.blob(c + Vector3(cos(a) * 1.8, tall * 0.5, sin(a) * 1.5), Vector3(0.28, 0.22, 0.26), Color("#8a847a"), 6, 0.3)
 
+## A cone with a burning throat.
+static func _volcano(b: Builder, at: Vector3) -> void:
+	var c := at + Vector3(0.5, -0.5, 1.0)
+	var rock := Color("#4a3a38")
+	b.tex = "rock"
+	b.frustum(c, 4.8, 3.0, 2.6, 11, rock)
+	b.frustum(c + Vector3(0, 2.6, 0), 3.0, 1.7, 2.6, 11, rock.darkened(0.12))
+	b.frustum(c + Vector3(0, 5.2, 0), 1.7, 1.35, 0.9, 11, rock.darkened(0.3))
+	b.frustum(c + Vector3(0, 6.0, 0), 1.15, 1.15, 0.12, 11, Color("#ff6a1a"))
+	for i in 4:
+		var a := i * 1.7 + 0.4
+		b.rod(c + Vector3(cos(a) * 1.35, 6.0, sin(a) * 1.35), c + Vector3(cos(a) * 3.4, 2.2, sin(a) * 3.4), 0.2, 0.08, 4, Color("#e8501a"))
+	for i in 3:
+		b.blob(c + Vector3(i * 0.35, 6.9 + i * 0.75, -i * 0.25), Vector3(0.7 + i * 0.25, 0.45, 0.7 + i * 0.25), Color("#6a6468").lightened(i * 0.08), 7, 0.3)
+
+## One very old tree, far taller than the wood about it.
+static func _great_tree(b: Builder, at: Vector3) -> void:
+	var c := at + Vector3(0.5, 0, 0.5)
+	b.tex = "plank"
+	var bark := Color("#6a4a2e")
+	b.frustum(c, 1.0, 0.55, 2.2, 9, bark)
+	b.frustum(c + Vector3(0, 2.2, 0), 0.55, 0.38, 2.0, 8, bark)
+	for i in 5:
+		var a := TAU * i / 5.0
+		b.rod(c + Vector3(0, 0.25, 0), c + Vector3(cos(a) * 1.5, -0.1, sin(a) * 1.5), 0.3, 0.08, 5, bark.darkened(0.15))
+		b.rod(c + Vector3(0, 3.3, 0), c + Vector3(cos(a) * 2.0, 4.6, sin(a) * 2.0), 0.22, 0.1, 5, bark)
+	b.tex = "grass"
+	var leaf := Color("#4f8a3c")
+	b.blob(c + Vector3(0, 5.6, 0), Vector3(2.6, 1.5, 2.6), leaf, 10, 0.2)
+	for i in 5:
+		var a := TAU * i / 5.0 + 0.3
+		b.blob(c + Vector3(cos(a) * 2.0, 4.7, sin(a) * 2.0), Vector3(1.4, 0.9, 1.4), leaf.lightened(0.06 * (i % 3)), 8, 0.25)
+
+## Spires of living glass.
+static func _spire(b: Builder, at: Vector3) -> void:
+	var c := at + Vector3(0.5, -0.2, 0.5)
+	b.tex = "grain"
+	var glass := Color("#a8e8f0")
+	for shard in [[Vector3.ZERO, 0.62, 4.6], [Vector3(0.7, 0, 0.3), 0.34, 2.6], [Vector3(-0.55, 0, 0.5), 0.3, 2.0], [Vector3(-0.2, 0, -0.7), 0.36, 3.0]]:
+		var base: Vector3 = c + shard[0]
+		b.frustum(base, shard[1], shard[1] * 0.8, shard[2] * 0.75, 6, glass.darkened(0.1))
+		b.frustum(base + Vector3(0, shard[2] * 0.75, 0), shard[1] * 0.8, 0.0, shard[2] * 0.25, 6, glass.lightened(0.35))
+
+## A ring of standing stones, older than anyone's account of them.
+static func _stone_ring(b: Builder, at: Vector3) -> void:
+	var c := at + Vector3(0.5, -0.1, 0.5)
+	b.tex = "rock"
+	var stone := Color("#9a968c")
+	for i in 9:
+		var a := TAU * i / 9.0
+		var p := c + Vector3(cos(a) * 2.2, 0, sin(a) * 2.2)
+		var tall := 1.5 + (i * 7 % 4) * 0.3
+		b.frustum(p, 0.34, 0.26, tall, 5, stone.darkened((i % 3) * 0.07), a)
+	b.box(c + Vector3(0, 0.18, 0), Vector3(1.3, 0.36, 0.8), stone.lightened(0.1))
+
 static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = null) -> void:
 	var stone := Color("#a8a69c")
 	var timber := Color("#5a3e28")
@@ -2462,6 +2517,14 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 	match kind:
 		"mountain":
 			_mountain(b, at)
+		"volcano":
+			_volcano(b, at)
+		"great_tree":
+			_great_tree(b, at)
+		"crystal_spire":
+			_spire(b, at)
+		"stone_ring":
+			_stone_ring(b, at)
 		"hill":
 			_hill(b, at)
 		"ashhill":

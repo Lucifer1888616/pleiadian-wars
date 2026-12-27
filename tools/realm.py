@@ -9,7 +9,8 @@ from lands import interiors
 FOOT = {"house": (3, 3), "tower": (2, 2), "well": (1, 1), "tent": (3, 2), "ruin_house": (3, 3), "column": (1, 1),
         "obelisk_tall": (1, 1), "statue_small": (1, 1), "banner_emerald": (1, 1), "banner_sapphire": (1, 1), "banner_black": (1, 1),
         "mountain": (7, 6), "hill": (5, 4), "ashhill": (5, 4), "temple": (7, 2), "monastery": (5, 3), "throne": (1, 1), "tomb": (2, 2), "fence": (1, 1),
-        "black_cube": (3, 3), "great_gear": (3, 2), "pipe_stack": (1, 1)}
+        "black_cube": (3, 3), "great_gear": (3, 2), "pipe_stack": (1, 1),
+        "great_tree": (3, 3), "volcano": (9, 8), "crystal_spire": (2, 2), "stone_ring": (5, 5)}
 
 W, H = 228, 198           # the land of each continent, before its coast wanders
 CELL_W, CELL_H = 76, 66   # nine regions, three by three
@@ -39,17 +40,31 @@ class Realm:
                     depth = 5.0 + 3.5 * math.sin((x + y) / 13.0 + wave[0]) + 2.5 * math.sin((x - y) / 6.0 + wave[1])
                     if edge >= depth:
                         ground.add((x, y))
-            net = set()     # roads through the middle of every region, both ways
+            net = set()     # roads through every region, winding between their hearts
             for row in range(3):
-                y = self.centre(isle, 0, row)[1]
-                net |= _strip(self.centre(isle, 0, row)[0], y - 1, CELL_W * 2 + 1, 3)
-            for col in range(3):
-                x = self.centre(isle, col, 0)[0]
-                net |= _strip(x - 1, self.centre(isle, col, 0)[1], 3, CELL_H * 2 + 1)
+                for col in range(3):
+                    if col < 2:
+                        net |= self.track(isle, (col, row), (col + 1, row))
+                    if row < 2:
+                        net |= self.track(isle, (col, row), (col, row + 1))
             self.roads[isle] = net
             self.land[isle] = ground
 
     # ------------------------------------------------------------- the shape of the land
+    def track(self, isle, a, b):
+        """A road from one region's heart to the next, bowing as old roads do.
+        Those beside a capital run straight, to meet its gates."""
+        (x0, y0), (x1, y1) = self.centre(isle, *a), self.centre(isle, *b)
+        bow = 0 if (1, 1) in (a, b) else self.rng.choice([-1, 1]) * self.rng.randint(5, 10)
+        twist = self.rng.uniform(0.0, 0.45)
+        out = set()
+        steps = max(abs(x1 - x0), abs(y1 - y0))
+        for n in range(steps + 1):
+            t = n / steps
+            off = round(bow * (math.sin(math.pi * t) + twist * math.sin(3 * math.pi * t)))
+            x, y = x0 + (x1 - x0) * n // steps, y0 + (y1 - y0) * n // steps
+            out |= _strip(x + off - 1, y - 1, 3, 3) if x0 == x1 else _strip(x - 1, y + off - 1, 3, 3)
+        return out
     def cell(self, isle, col, row):
         ox, oy = self.at[isle]
         return ox + col * CELL_W, oy + row * CELL_H
@@ -67,6 +82,46 @@ class Realm:
                 r = 1.0 + 0.14 * math.sin(math.atan2(y - cy, x - cx) * 3 + w)
                 if ((x - cx) / (rx * r)) ** 2 + ((y - cy) / (ry * r)) ** 2 <= 1.0 and (x, y) not in self.roads[isle]:
                     self.land[isle].discard((x, y))
+
+    def river(self, isle, source, mouth, width=2):
+        """A winding river from a spring (col, row, dx, dy) to the coast, with a
+        ford every so often so no corner of the land is cut off."""
+        (c0, r0, dx0, dy0), (c1, r1, dx1, dy1) = source, mouth
+        x0, y0 = self.centre(isle, c0, r0)
+        x1, y1 = self.centre(isle, c1, r1)
+        x0, y0, x1, y1 = x0 + dx0, y0 + dy0, x1 + dx1, y1 + dy1
+        length = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = (x1 - x0) / length, (y1 - y0) / length
+        phase = self.rng.uniform(0, 6.28)
+        for n in range(int(length) + 1):
+            sway = 7.0 * math.sin(n / 14.0 + phase) + 3.0 * math.sin(n / 5.5 + phase * 2)
+            if n % 34 in (17, 18, 19, 20):
+                continue          # the ford
+            px, py = x0 + ux * n - uy * sway, y0 + uy * n + ux * sway
+            wide = width if n > length * 0.3 else width - 1
+            for x in range(int(px) - wide, int(px) + wide + 1):
+                for y in range(int(py) - wide, int(py) + wide + 1):
+                    if (x - px) ** 2 + (y - py) ** 2 <= wide * wide + 0.5 and (x, y) not in self.roads[isle]:
+                        self.land[isle].discard((x, y))
+
+    def ridge(self, isle, col, row, peaks, hills, kind="hill"):
+        """Mountains in a range across the region, their foothills along both sides."""
+        slope = self.rng.uniform(-0.7, 0.7)
+        sit = self.rng.choice([-1, 1]) * self.rng.randint(8, 18)
+        wave = self.rng.uniform(0, 6.28)
+        def along(n, count):
+            x = -32 + 64 * n // max(count - 1, 1)
+            return x, round(sit + slope * x * 0.5 + 5.0 * math.sin(x / 9.0 + wave))
+        for n in range(peaks):
+            x, y = along(n, peaks)
+            self.raise_up(isle, col, row, "mountain", x + self.rng.randint(-3, 3), y + self.rng.randint(-4, 4))
+        for n in range(hills):
+            x, y = along(n, hills)
+            side = 1 if n % 2 else -1
+            self.raise_up(isle, col, row, kind, x + self.rng.randint(-4, 4), y + side * self.rng.randint(8, 14) if peaks else y + self.rng.randint(-14, 14))
+
+    def landmark(self, isle, col, row, kind, dx, dy):
+        self.raise_up(isle, col, row, kind, dx, dy)
 
     def jetty(self, isle, side, col, row):
         """A plank way from the road out past the coast, with a mooring at its end."""
@@ -129,7 +184,10 @@ class Realm:
         w, h = FOOT[kind]
         shape = [(x - (w - 1) // 2, y - (h - 1) // 2) for x in range(w) for y in range(h)]
         cx, cy = self.centre(isle, col, row)
-        at = self.spot(isle, col, row, (cx + dx, cy + dy), shape, room=1)
+        try:
+            at = self.spot(isle, col, row, (cx + dx, cy + dy), shape, room=1)
+        except AssertionError:
+            return          # no room left for another crag
         self.world["structures"].append([kind, *at])
         self.claim(self.footprint(kind, *at), 1)
 

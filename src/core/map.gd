@@ -8,7 +8,8 @@ const STRUCTURES := {
 	"column": Vector2i(1, 1), "banner_emerald": Vector2i(1, 1), "banner_sapphire": Vector2i(1, 1),
 	"throne": Vector2i(1, 1), "pylon": Vector2i(2, 1), "obelisk_tall": Vector2i(1, 1), "minhapi_statue": Vector2i(3, 2),
 	"statue_small": Vector2i(1, 1), "tent": Vector2i(3, 2), "ruin_house": Vector2i(3, 3), "palisade": Vector2i(1, 1),
-	"black_cube": Vector2i(3, 3), "mountain": Vector2i(7, 6), "hill": Vector2i(5, 4), "ashhill": Vector2i(5, 4), "great_gear": Vector2i(3, 2), "star_arch": Vector2i(1, 1), "tomb": Vector2i(2, 2), "impossible_tower": Vector2i(3, 3), "pipe_stack": Vector2i(1, 1), "clockface": Vector2i(5, 1), "last_gate": Vector2i(5, 1), "banner_black": Vector2i(1, 1), "temple": Vector2i(7, 2), "monastery": Vector2i(5, 3),
+	"black_cube": Vector2i(3, 3), "mountain": Vector2i(7, 6), "hill": Vector2i(5, 4), "ashhill": Vector2i(5, 4),
+	"great_tree": Vector2i(3, 3), "volcano": Vector2i(9, 8), "crystal_spire": Vector2i(2, 2), "stone_ring": Vector2i(5, 5), "great_gear": Vector2i(3, 2), "star_arch": Vector2i(1, 1), "tomb": Vector2i(2, 2), "impossible_tower": Vector2i(3, 3), "pipe_stack": Vector2i(1, 1), "clockface": Vector2i(5, 1), "last_gate": Vector2i(5, 1), "banner_black": Vector2i(1, 1), "temple": Vector2i(7, 2), "monastery": Vector2i(5, 3),
 }
 
 ## The order a route tries its steps in: the straight ways before the slanted,
@@ -106,9 +107,16 @@ func _scatter(keep: Array[Vector2i]) -> void:
 		plans.append_array(far)
 	for plan in plans:
 		var rect: Rect2i = plan[0]
-		for i in plan[1]:
+		var groves := FastNoiseLite.new()
+		groves.seed = int(def.seed) + 5
+		groves.frequency = 0.075
+		var thick: bool = int(plan[1]) >= 40
+		for i in (int(plan[1]) * 2 if thick else int(plan[1])):
 			var p := Vector2i(rng.randi_range(rect.position.x, rect.end.x - 1), rng.randi_range(rect.position.y, rect.end.y - 1))
 			if blocked.has(p) or path_tiles.has(p) or reserved.has(p):
+				continue
+			# Where much grows, it grows together, with open ground between.
+			if thick and groves.get_noise_2d(p.x, p.y) < 0.08:
 				continue
 			if plan[2] == "wild" and not area_at(p, 0).is_empty():
 				continue
@@ -168,6 +176,20 @@ func _areas_near(p: Vector2i) -> Array:
 		var ground := Rect2i(square * BUCKET, Vector2i(BUCKET, BUCKET)).grow(REACH + 1)
 		_bucketed[square] = _all_areas().filter(func(entry): return ground.intersects(entry[1]))
 	return _bucketed[square]
+
+var _warp: FastNoiseLite
+
+## The look of the ground itself, which wanders across the borders of regions
+## as soil does, rather than changing along a ruled line.
+func ground_at_spot(p: Vector2i) -> Dictionary:
+	if not sea:
+		return style_at(p)
+	if _warp == null:
+		_warp = FastNoiseLite.new()
+		_warp.seed = 11
+		_warp.frequency = 0.045
+	var shift := Vector2i(roundi(_warp.get_noise_2d(p.x, p.y) * 16.0), roundi(_warp.get_noise_2d(p.x + 731.0, p.y - 219.0) * 16.0))
+	return style_at(p + shift)
 
 ## The look of a spot: its region's colours and scenery, else the map's own.
 func style_at(p: Vector2i, near: int = 6) -> Dictionary:

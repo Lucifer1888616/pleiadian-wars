@@ -63,6 +63,28 @@ func _amplitude(c: Vector2i) -> float:
 func _inside(t: Vector2i) -> bool:
 	return t.x >= 0 and t.y >= 0 and t.x < map.size.x and t.y < map.size.y
 
+const RAISED := {"mountain": [11.0, 2.6], "volcano": [13.0, 3.2], "hill": [7.0, 0.9], "ashhill": [7.0, 0.9]}  # reach, height
+var _heaps := {}  # square of 16 -> [[at, reach, height]] that lift it
+
+## How far the land itself is heaved up by the crags standing near.
+func _uplift(c: Vector2i) -> float:
+	if _heaps.is_empty():
+		_heaps[Vector2i(-999, -999)] = []
+		for s in map.structures:
+			if not RAISED.has(s.type):
+				continue
+			var shape: Array = RAISED[s.type]
+			var square := Vector2i(floori(s.pos.x / 16.0), floori(s.pos.y / 16.0))
+			for x in range(-1, 2):
+				for y in range(-1, 2):
+					_heaps.get_or_add(square + Vector2i(x, y), []).append([Vector2(s.pos) + Vector2(0.5, 0.5), shape[0], shape[1]])
+	var rise := 0.0
+	for heap in _heaps.get(Vector2i(floori(c.x / 16.0), floori(c.y / 16.0)), []):
+		var near: float = 1.0 - Vector2(c).distance_to(heap[0]) / heap[1]
+		if near > 0.0:
+			rise = maxf(rise, heap[2] * smoothstep(0.0, 1.0, near))
+	return rise
+
 ## Height of the corner shared by tiles (x-1..x, y-1..y).
 func corner(c: Vector2i) -> float:
 	if _heights.has(c):
@@ -70,6 +92,7 @@ func corner(c: Vector2i) -> float:
 	var h: float = _noise.get_noise_2d(c.x, c.y) * _amplitude(c) * 1.8
 	var wet := false
 	var level := false
+	h += _uplift(c)
 	for d in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
 		var t: Vector2i = c + d
 		wet = wet or map.water.has(t)
@@ -104,7 +127,7 @@ func _tile_colour(t: Vector2i) -> Color:
 	var rng := hash(t) % 1000 / 1000.0
 	# A ragged border between one region's earth and the next.
 	var ragged := t + Vector2i(hash(t) % 7 - 3, hash(t * 3) % 7 - 3)
-	var style := map.style_at(ragged)
+	var style := map.ground_at_spot(ragged)
 	var ground: Array = style.ground
 	var base := Color(ground[hash(t * 7) % ground.size()])
 	# Broad patches of lighter and darker ground.
@@ -118,6 +141,12 @@ func _tile_colour(t: Vector2i) -> Color:
 		if map.water.has(t + d) and not map.water.has(t) and not map.path_tiles.has(t):
 			base = base.lerp(Color("#a8946a"), 0.45)  # a sandy bank
 			break
+	# Beaches: sand runs a little way up from the sea.
+	if map.sea and not map.water.has(t) and not map.path_tiles.has(t):
+		for reach in [2, 3]:
+			if [Vector2i(reach, 0), Vector2i(-reach, 0), Vector2i(0, reach), Vector2i(0, -reach)].any(func(d): return map.water.has(t + d)):
+				base = base.lerp(Color("#d8c48c"), 0.75 if reach == 2 else 0.4)
+				break
 	if map.in_pvp(t):
 		base = base.lerp(Color("#8c2f3f"), 0.3)
 	return Style.ground(Style.vivid(base), Vector3(t.x, 0, t.y))
