@@ -367,33 +367,30 @@ func tick() -> void:
 	# After everyone has moved, so stepping away on the last tick still works.
 	_resolve_hazards()
 
-var _near := {}  # map -> {square of AWAKE tiles -> [[order, player]]}, this tick
+var _near := {}  # map -> {square of AWAKE tiles -> [player] within reach of it}
 
-## Sorts the players into squares, so that a creature asks only those near it
-## rather than everyone on the server.
+## Lists against each square of the map the players near enough to matter to a
+## creature standing there, in the order they arrived, so that a creature makes
+## one look-up rather than asking everyone on the server.
 func _sort_players() -> void:
 	_near = {}
-	var order := 0
 	for p in players.values():
 		var squares: Dictionary = _near.get_or_add(p.map_id, {})
-		squares.get_or_add(Vector2i(p.pos.x / AWAKE, p.pos.y / AWAKE), []).append([order, p, p.pos])
-		order += 1
+		var here := Vector2i(p.pos.x / AWAKE, p.pos.y / AWAKE)
+		for x in range(-1, 2):
+			for y in range(-1, 2):
+				squares.get_or_add(here + Vector2i(x, y), []).append(p)
 
-## Everyone who could be within AWAKE of a spot: its square and those round it.
+const NOBODY: Array = []
+
+## Everyone who could be within AWAKE of a spot.
 func _around(map_id: String, at: Vector2i) -> Array:
 	var squares: Dictionary = _near.get(map_id, {})
-	var found: Array = []
-	if squares.is_empty():
-		return found
-	var here := Vector2i(at.x / AWAKE, at.y / AWAKE)
-	for x in range(-1, 2):
-		for y in range(-1, 2):
-			found.append_array(squares.get(here + Vector2i(x, y), []))
-	return found
+	return squares.get(Vector2i(at.x / AWAKE, at.y / AWAKE), NOBODY)
 
 func _watched(map_id: String, at: Vector2i) -> bool:
-	for entry in _around(map_id, at):
-		if _distance(entry[2], at) <= AWAKE:
+	for p in _around(map_id, at):
+		if _distance(p.pos, at) <= AWAKE:
 			return true
 	return false
 
@@ -956,14 +953,11 @@ func _tick_npc(n: Dictionary) -> void:
 			n.erase("risen")
 			n.erase("wounds")
 	if target == null and int(def.aggro) > 0:
-		# the first to have arrived, of those it can see
-		var first := 1 << 30
-		for entry in _around(n.map, n.pos):
-			var p: PlayerState = entry[1]
-			if entry[0] < first and p.map_id == n.map and not p.aboard and p.active != "unbowed" and _distance(n.pos, p.pos) <= int(def.aggro) \
+		for p in _around(n.map, n.pos):
+			if p.map_id == n.map and not p.aboard and p.active != "unbowed" and _distance(n.pos, p.pos) <= int(def.aggro) \
 					and _distance(n.home, p.pos) <= 11 and notices(def, p.quests) and not _engaged_elsewhere(p, n) and map.line_of_sight(n.pos, p.pos):
-				first = entry[0]
 				target = p
+				break
 		if target != null:
 			n.target = target.id
 			n.cooldown = 2
