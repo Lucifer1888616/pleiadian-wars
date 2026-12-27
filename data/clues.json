@@ -1,0 +1,337 @@
+{
+ "near": {
+  "count": 3,
+  "steps": [
+   {
+    "text": "Where the capital's water leaps and falls, dig.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      117,
+      94
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "Dig where the Lady herself stands in stone.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      129,
+      147
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "Seven stones wide is the house of the old kings. Dig at its step.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      136,
+      221
+     ]
+    ],
+    "reach": 6
+   },
+   {
+    "text": "The cube that would not be moved: dig in its shadow.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      217,
+      90
+     ],
+     [
+      928,
+      196
+     ],
+     [
+      942,
+      167
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "Dig by the watchtower that guards Highcrown.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      283,
+      311
+     ],
+     [
+      317,
+      311
+     ],
+     [
+      283,
+      335
+     ],
+     [
+      317,
+      335
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "The village draws its water here. Dig where Greenriver drinks.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      197,
+      164
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "A brotherhood's walls keep the oldest quiet. Dig outside them.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      108,
+      123
+     ],
+     [
+      111,
+      146
+     ],
+     [
+      244,
+      137
+     ]
+    ],
+    "reach": 5
+   },
+   {
+    "text": "She counts the loaves in Greenriver and frets for strangers. Speak with her.",
+    "kind": "talk",
+    "who": "elder_maren"
+   },
+   {
+    "text": "He beats hot iron where the village began. Speak with him.",
+    "kind": "talk",
+    "who": "smith_bram"
+   },
+   {
+    "text": "A boat is what he is for. Ask him about anything else.",
+    "kind": "talk",
+    "who": "old_cask"
+   },
+   {
+    "text": "She builds what floats, on the northern shore of the sands.",
+    "kind": "talk",
+    "who": "harbour_anu"
+   },
+   {
+    "text": "Two crowns watch each other. Speak to the green one.",
+    "kind": "talk",
+    "who": "sir_jacob"
+   },
+   {
+    "text": "In the capital square, she keeps the kettle on.",
+    "kind": "talk",
+    "who": "quartermaster_bree"
+   },
+   {
+    "text": "He sends others hunting and keeps the tally.",
+    "kind": "talk",
+    "who": "huntmaster"
+   },
+   {
+    "text": "Red thread, black thread, gold: she knows which is which.",
+    "kind": "talk",
+    "who": "trimmer_oriel"
+   }
+  ]
+ },
+ "far": {
+  "count": 4,
+  "steps": [
+   {
+    "text": "Under the oldest boughs in the Silverwood, dig.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      484,
+      183
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "Nine stones stand on Starfall Downs. Dig where they can see you.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      578,
+      191
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "The mere keeps a spire of glass. Dig at its foot.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      632,
+      103
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "Dig where the Ashen Mountains breathe fire.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      612,
+      283
+     ]
+    ],
+    "reach": 7
+   },
+   {
+    "text": "A giant of a tree drinks at Deepwell. Dig in its roots.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      576,
+      383
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "The terraces grew something that never needed water. Dig beside the glass.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      496,
+      380
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "The Dry Throne had a court of stones. Dig among them.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      630,
+      407
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "Fire on the Crimson Peaks: dig below the burning mouth.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      908,
+      71
+     ]
+    ],
+    "reach": 7
+   },
+   {
+    "text": "In the Iron Wood one trunk is older than the Covenant. Dig there.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      766,
+      169
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "The bones have a circle of their own. Dig at its edge.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      935,
+      120
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "Where the Glass Forest grows its tallest, dig.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      782,
+      387
+     ],
+     [
+      758,
+      409
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "Archives keep their oldest entry in a ring of stone. Dig.",
+    "kind": "dig",
+    "map": "world",
+    "spots": [
+     [
+      914,
+      338
+     ]
+    ],
+    "reach": 4
+   },
+   {
+    "text": "A queen who keeps her gates open on an open-skied land.",
+    "kind": "talk",
+    "who": "queen_maelis"
+   },
+   {
+    "text": "She weighs everything twice in Undertow, or her master does. Ask at the dock.",
+    "kind": "talk",
+    "who": "dockmaster_quell"
+   },
+   {
+    "text": "Her family's street is under the water.",
+    "kind": "talk",
+    "who": "diver_sennet"
+   },
+   {
+    "text": "The last to hear confession where the black banner flew.",
+    "kind": "talk",
+    "who": "confessor_mazra"
+   },
+   {
+    "text": "Your access is provisional, says this keeper of filters.",
+    "kind": "talk",
+    "who": "custodian_tal"
+   }
+  ]
+ }
+}

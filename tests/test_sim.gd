@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1461,7 +1461,7 @@ func _guardians() -> void:
 func _obtainable() -> void:
 	var got := {"burnt_food": true, "cartographers_ring": true, "book_of_return": true}
 	for id in DB.table("items"):
-		if id.begins_with("uncut_") or id.begins_with("hunter_") or id in ["bird_nest", "seed_pouch", "sunken_casket"]:
+		if id.begins_with("uncut_") or id.begins_with("hunter_") or id.begins_with("clue_") or id.begins_with("trail_") or id in ["bird_nest", "seed_pouch", "sunken_casket"]:
 			got[id] = true  # found, or bought with hunt points
 		for row in DB.table("items")[id].get("open", []):
 			got[row[0]] = true  # out of something opened
@@ -2518,3 +2518,88 @@ func _specials() -> void:
 	check(to.text.contains("4 left") and to.text.ends_with("(by boat)"), "led to the mooring (%s)" % to.text)
 	check(Wayfinder.hunt({"hunt": {}}, "world", sim.hearth()).is_empty(), "and nowhere with no hunt")
 	check(Guide.unlocks("mining").any(func(e): return e[0] == 60 and e[1].contains("Delvers")), "the guide names the guild")
+
+func _trails() -> void:
+	var sim := Sim.new(181)
+	var map: GameMap = sim.maps.world
+	# Every place a riddle names can be walked to and dug at, and every person
+	# it names is somewhere to be spoken with.
+	var seen := {}
+	var queue: Array[Vector2i] = [map.spawn]
+	for region in map.def.areas:
+		if map.def.areas[region].get("island", false):
+			queue.append(sim.region_spawn(region))
+	for t in queue:
+		seen[t] = true
+	var head := 0
+	while head < queue.size():
+		for dir in GameMap.DIRS:
+			var next: Vector2i = queue[head] + dir
+			if not seen.has(next) and map.can_step(queue[head], next):
+				seen[next] = true
+				queue.append(next)
+		head += 1
+	for tier in DB.table("clues"):
+		for step in DB.table("clues")[tier].steps:
+			if step.kind == "talk":
+				check(sim.npcs.values().any(func(n): return n.type == step.who), "someone to speak with: " + step.who)
+				continue
+			var open := false
+			for spot in step.spots:
+				var reach := int(step.reach)
+				for x in range(-reach, reach + 1):
+					for y in range(-reach, reach + 1):
+						open = open or seen.has(Vector2i(int(spot[0]) + x, int(spot[1]) + y))
+			check(open, "ground to dig: " + step.text)
+	# A trail of each length can be followed to its end.
+	var p := sim.add_player(1, "Seeker")
+	set_level(p, Skills.names(), 90)
+	p.hp = 90
+	for scroll in ["clue_near", "clue_far"]:
+		for round_of in 6:
+			p.inv.fill(null)
+			p.add_item(scroll, 1)
+			var steps := 0
+			while p.count(scroll) > 0 and steps < 8:
+				var step: Dictionary = sim._clue_step(p, scroll)
+				if step.kind == "dig":
+					p.map_id = "world"
+					p.aboard = false
+					var spot := Vector2i(int(step.spots[0][0]), int(step.spots[0][1]))
+					p.pos = spot + Vector2i(60, 0)
+					sim.command(1, {"t": "item", "slot": 0, "action": "dig"})
+					check(p.clues[scroll].at == steps, "nothing far from the place")
+					p.pos = spot + Vector2i(int(step.reach), 0)
+					sim.command(1, {"t": "item", "slot": 0, "action": "dig"})
+				else:
+					sim.command(1, {"t": "close"})
+					for n in sim.npcs.values():
+						if n.type == step.who:
+							p.map_id = n.map
+							p.aboard = false
+							p.pos = beside(sim.maps[n.map], n.pos)
+					talk(sim, p, step.who, [])
+				steps += 1
+			var casket: String = "trail_casket_" + DB.item(scroll).clue
+			check(steps == int(DB.table("clues")[DB.item(scroll).clue].count) and p.count(casket) == 1, "%s ends in a casket (%d steps)" % [scroll, steps])
+			p.inv.fill(null)
+			p.add_item(casket, 1)
+			sim.command(1, {"t": "item", "slot": 0, "action": "open"})
+			check(p.count(casket) == 0 and p.inv.any(func(s): return s != null), "the casket holds something")
+	check(p.trails == 12, "trails are counted")
+	p.inv.fill(null)
+	p.add_item("clue_far", 1)
+	sim.command(1, {"t": "item", "slot": 0, "action": "read"})
+	var back := Sim.new(181).add_player(1, "Again", p.to_save())
+	check(back.clues == p.clues and back.trails == 12, "a trail survives a save")
+	# Scrolls fall now and then, one of a kind at a time.
+	p.inv.fill(null)
+	p.clues.clear()
+	var foe: Dictionary = sim.npcs.values().filter(func(n): return n.type == "hill_troll")[0]
+	var fallen := func() -> int:
+		return sim.ground.values().filter(func(g): return g.item == "clue_near").size()
+	var before: int = fallen.call()
+	for i in 700:
+		sim._maybe_clue(p, foe, 20)
+	var got: int = fallen.call() - before
+	check(got >= 3 and got <= 25, "now and then (%d in 700)" % got)

@@ -151,6 +151,11 @@ Delvers', Anglers' and Woodwrights' guilds, the rare finds, Garran the
 Huntmaster and the hunter's gear; the volcanoes, great trees, glass spires and
 stone rings of the landscape.
 
+### Treasure trails
+
+New for the game: the clue scrolls and their riddles (`tools/clues.py`), the
+trail caskets, the gilded armour and the Wayfarer's and Stargazer's finery.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

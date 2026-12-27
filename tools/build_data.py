@@ -21,6 +21,7 @@ from trimming import set_trimming
 from hub import found_hub
 from landscape import raise_hills
 from grind import grow_rewards, wire_hunts
+from clues import lay_trails
 from continents import raise_continents
 from darklands import raise_darklands
 from knighthoods import found_knighthoods
@@ -1671,6 +1672,8 @@ raise_continents(globals())
 raise_darklands(globals())
 found_knighthoods(globals())
 grow_rewards(globals())
+CLUES = {}
+lay_trails(globals())
 
 for who, said in TALK.items():
     assert who in N, who
@@ -1768,7 +1771,7 @@ def dump(name, data):
     (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")
 
 for name, data in [("skills", SKILLS), ("items", I), ("objects", O), ("recipes", recipes), ("maps", M), ("npcs", N),
-                   ("shops", SHOPS), ("books", BOOKS), ("factions", FACTIONS), ("abilities", ABILITIES), ("spells", SPELLS), ("faiths", FAITHS), ("quests", Q), ("dialogues", D)]:
+                   ("shops", SHOPS), ("books", BOOKS), ("factions", FACTIONS), ("abilities", ABILITIES), ("spells", SPELLS), ("faiths", FAITHS), ("clues", CLUES), ("quests", Q), ("dialogues", D)]:
     dump(name, data)
 print(f"{len(I)} items, {sum(map(len, recipes.values()))} recipes, {len(M)} regions, {len(Q)} quests, {len(ALL_SKILLS)} skills")
 
@@ -1783,6 +1786,8 @@ def how_to_get(k):
     ways += [f"dropped by {n['name']}" for n in N.values() for d in n.get("drops", []) if d["item"] == k]
     ways += [f"sold: {s['name']}" for s in SHOPS.values() for e in s["stock"] if (e["item"] if isinstance(e, dict) else e) == k]
     ways += [f"quest: {q['name']}" for q in Q.values() if k in q["reward"].get("items", {})]
+    ways += ["a clue scroll from creatures of level 8 and up"] if k.startswith("clue_") else []
+    ways += ["for finishing a trail"] if k.startswith("trail_casket") else []
     ways += ["a rare find"] if k.startswith("uncut_") or k in ("bird_nest", "seed_pouch") else []
     ways += [f"from a {I[s]['name'].lower()}" for s in I if any(e[0] == k for e in I[s].get("open", []))]
     ways += ["hunt points from Garran"] if k.startswith("hunter_") else []

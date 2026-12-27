@@ -2,6 +2,9 @@
 
 ## 0.36.5: Special attacks, and hunts that lead
 
+- Treasure trails: clue scrolls from creatures of level 8 and up, riddles that
+  send you digging by landmarks or finding people, and caskets of gilded armour,
+  hoods and cloaks. Save version 12, protocol 47.
 - A special attack for each kind of weapon, against creatures, from energy that
   returns a tenth every fifteen seconds and is kept when you log out.
 - The world map appears at once and sharpens over a few seconds, where opening

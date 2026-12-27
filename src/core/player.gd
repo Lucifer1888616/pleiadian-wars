@@ -4,7 +4,7 @@ extends RefCounted
 
 const INV_SIZE := 28
 const EQUIP_SLOTS := ["head", "neck", "cape", "body", "weapon", "shield", "legs", "hands", "feet", "ring"]
-const SAVE_VERSION := 11
+const SAVE_VERSION := 12
 const SEA_MARGIN := 60  # how far the continent moved when the sea came round it
 const SPECIES := {
 	"human": "Amentharan Human", "pleiadian": "Pleiadian", "amphibinoid": "Amphibinoid Reptilian",
@@ -55,6 +55,8 @@ const RECHARGE := 1000  # ten minutes of play, in ticks
 var hunt := {}  # {foe, left, total}, while the Huntmaster's task is in hand
 var hunt_points := 0
 var hunts_done := 0
+var clues := {}  # clue item -> {steps: [index], at}
+var trails := 0  # trails finished
 var special := 100  # energy for special attacks
 var special_armed := false  # the next blow is to be a special one
 var recall := 0  # ticks until the book home has gathered itself again
@@ -200,7 +202,7 @@ func to_save() -> Dictionary:
 	return {"version": SAVE_VERSION, "map": map_id, "x": pos.x, "y": pos.y, "xp": xp.duplicate(), "hp": hp,
 		"devotion": devotion, "run": run, "energy": energy, "inv": inv.duplicate(true), "species": species,
 		"created": created, "faction": faction.duplicate(), "lore": lore.duplicate(), "marks": marks.duplicate(), "equip": equip.duplicate(), "look": look.duplicate(),
-		"stance": stance, "retaliate": retaliate, "aboard": aboard, "faith": faith, "recall": recall, "special": special, "hunt": hunt.duplicate(), "hunt_points": hunt_points, "hunts_done": hunts_done, "bank": bank.duplicate(), "quests": quests.duplicate(true), "friends": friends.duplicate(), "spell": spell}
+		"stance": stance, "retaliate": retaliate, "aboard": aboard, "faith": faith, "recall": recall, "special": special, "clues": clues.duplicate(true), "trails": trails, "hunt": hunt.duplicate(), "hunt_points": hunt_points, "hunts_done": hunts_done, "bank": bank.duplicate(), "quests": quests.duplicate(true), "friends": friends.duplicate(), "spell": spell}
 
 ## Turns a version 1 (science-fiction) save into this one: experience carries
 ## over to the matching skills; items and quests of that world do not exist here.
@@ -246,7 +248,7 @@ static func migrate(d: Dictionary) -> Dictionary:
 		# Version 7 grew the continent, and two islands moved out to make room.
 		# Version 8 added armour trimming, which starts untrained. Version 9 the
 		# book home, which starts charged. Version 10 hunts, none yet taken.
-		# Version 11 special attack energy, which starts full.
+		# Version 11 special attack energy, which starts full. Version 12 trails.
 		var moved_out := func(entry: Variant):
 			if entry is Dictionary and as_str(entry.get("map")) == "world":
 				var at := Vector2i(as_int(entry.get("x")), as_int(entry.get("y")))
@@ -346,6 +348,17 @@ func load_save(saved_game: Dictionary) -> void:
 	aboard = as_flag(d.get("aboard"), false)
 	recall = clampi(as_int(d.get("recall")), 0, RECHARGE)
 	special = clampi(as_int(d.get("special"), 100), 0, 100)
+	trails = clampi(as_int(d.get("trails")), 0, 1000000)
+	clues = {}
+	var read := as_dict(d.get("clues"))
+	for key in read:
+		if not (key is String and items.has(key) and items[key].has("clue")):
+			continue
+		var trail := as_dict(read[key])
+		var total: int = DB.table("clues")[items[key].clue].steps.size()
+		var steps := as_list(trail.get("steps")).map(func(v): return clampi(as_int(v), 0, total - 1))
+		if not steps.is_empty():
+			clues[key] = {"steps": steps.slice(0, 8), "at": clampi(as_int(trail.get("at")), 0, mini(steps.size(), 8) - 1)}
 	hunt = {}
 	var task := as_dict(d.get("hunt"))
 	if DB.table("npcs").has(as_str(task.get("foe"))) and as_int(task.get("left")) > 0:

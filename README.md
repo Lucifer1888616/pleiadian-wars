@@ -50,6 +50,7 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Ctrl and click | Run there, this once |
 | Talk to Garran in Aurelheim | Take a hunt, or spend hunt points |
 | Special button on the combat tab | Make your next blow a special attack |
+| Right-click a clue scroll | Read its riddle, or dig where you stand |
 | Click the Book of the Way Home | Return to the capital, Aurelheim (recharges in ten minutes) |
 | `/friend Name` | Add to your friends list, shown under Settings |
 

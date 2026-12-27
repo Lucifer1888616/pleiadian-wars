@@ -138,7 +138,7 @@ func sensible(id: int) -> Dictionary:
 		4:
 			return {"t": "interact", "kind": "player", "id": pick(sim.players.keys()), "action": pick(["attack", "trade", "follow"])}
 		5:
-			return {"t": "item", "slot": slot, "action": pick(["eat", "drop", "equip", "bury", "use"])}
+			return {"t": "item", "slot": slot, "action": pick(["eat", "drop", "equip", "bury", "use", "read", "dig", "open"])}
 		6:
 			return {"t": "unequip", "slot": pick(PlayerState.EQUIP_SLOTS)}
 		7:

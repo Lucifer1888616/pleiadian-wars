@@ -7550,5 +7550,627 @@
   "accuracy": 5,
   "power": 4,
   "req": {}
+ },
+ "bronze_head_gilded": {
+  "name": "Gilded bronze helm",
+  "icon": "helm",
+  "color": "#b9824a",
+  "value": 312,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 3,
+  "req": {
+   "defense": 1
+  }
+ },
+ "bronze_body_gilded": {
+  "name": "Gilded bronze platebody",
+  "icon": "body",
+  "color": "#b9824a",
+  "value": 432,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 7,
+  "req": {
+   "defense": 1
+  }
+ },
+ "bronze_legs_gilded": {
+  "name": "Gilded bronze platelegs",
+  "icon": "legs",
+  "color": "#b9824a",
+  "value": 352,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 4,
+  "req": {
+   "defense": 1
+  }
+ },
+ "bronze_shield_gilded": {
+  "name": "Gilded bronze shield",
+  "icon": "shield",
+  "color": "#b9824a",
+  "value": 352,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 5,
+  "req": {
+   "defense": 1
+  }
+ },
+ "iron_head_gilded": {
+  "name": "Gilded iron helm",
+  "icon": "helm",
+  "color": "#8a8f96",
+  "value": 368,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 6,
+  "req": {
+   "defense": 10
+  }
+ },
+ "iron_body_gilded": {
+  "name": "Gilded iron platebody",
+  "icon": "body",
+  "color": "#8a8f96",
+  "value": 572,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 13,
+  "req": {
+   "defense": 10
+  }
+ },
+ "iron_legs_gilded": {
+  "name": "Gilded iron platelegs",
+  "icon": "legs",
+  "color": "#8a8f96",
+  "value": 436,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 9,
+  "req": {
+   "defense": 10
+  }
+ },
+ "iron_shield_gilded": {
+  "name": "Gilded iron shield",
+  "icon": "shield",
+  "color": "#8a8f96",
+  "value": 436,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 10,
+  "req": {
+   "defense": 10
+  }
+ },
+ "steel_head_gilded": {
+  "name": "Gilded steel helm",
+  "icon": "helm",
+  "color": "#b8c0c8",
+  "value": 472,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 9,
+  "req": {
+   "defense": 20
+  }
+ },
+ "steel_body_gilded": {
+  "name": "Gilded steel platebody",
+  "icon": "body",
+  "color": "#b8c0c8",
+  "value": 832,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 20,
+  "req": {
+   "defense": 20
+  }
+ },
+ "steel_legs_gilded": {
+  "name": "Gilded steel platelegs",
+  "icon": "legs",
+  "color": "#b8c0c8",
+  "value": 592,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 14,
+  "req": {
+   "defense": 20
+  }
+ },
+ "steel_shield_gilded": {
+  "name": "Gilded steel shield",
+  "icon": "shield",
+  "color": "#b8c0c8",
+  "value": 592,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 14,
+  "req": {
+   "defense": 20
+  }
+ },
+ "wayfarer_hood": {
+  "name": "Wayfarer's hood",
+  "icon": "hood",
+  "color": "#b84a2a",
+  "value": 900,
+  "slot": "head",
+  "kind": "cloth",
+  "req": {},
+  "defence": 2,
+  "accuracy": 1,
+  "devotion_bonus": 1
+ },
+ "wayfarer_cloak": {
+  "name": "Wayfarer's cloak",
+  "icon": "cape",
+  "color": "#b84a2a",
+  "value": 900,
+  "slot": "cape",
+  "kind": "cloth",
+  "req": {},
+  "defence": 2,
+  "accuracy": 1,
+  "devotion_bonus": 1
+ },
+ "trail_casket_near": {
+  "name": "Trail casket",
+  "icon": "scroll",
+  "color": "#ffd23a",
+  "value": 50,
+  "open": [
+   [
+    "copper_coin",
+    30,
+    500,
+    2500
+   ],
+   [
+    "uncut_sapphire",
+    12,
+    1,
+    1
+   ],
+   [
+    "uncut_emerald",
+    6,
+    1,
+    1
+   ],
+   [
+    "bronze_head_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "bronze_body_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "bronze_legs_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "bronze_shield_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "iron_head_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "iron_body_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "iron_legs_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "iron_shield_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "steel_head_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "steel_body_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "steel_legs_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "steel_shield_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "wayfarer_hood",
+    4,
+    1,
+    1
+   ],
+   [
+    "wayfarer_cloak",
+    4,
+    1,
+    1
+   ]
+  ],
+  "rolls": 2
+ },
+ "clue_near": {
+  "name": "Clue scroll",
+  "icon": "scroll",
+  "color": "#e8c890",
+  "value": 0,
+  "clue": "near",
+  "quest": true
+ },
+ "silversteel_head_gilded": {
+  "name": "Gilded silversteel helm",
+  "icon": "helm",
+  "color": "#dfe6ee",
+  "value": 656,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 12,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_body_gilded": {
+  "name": "Gilded silversteel platebody",
+  "icon": "body",
+  "color": "#dfe6ee",
+  "value": 1292,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 26,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_legs_gilded": {
+  "name": "Gilded silversteel platelegs",
+  "icon": "legs",
+  "color": "#dfe6ee",
+  "value": 868,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 18,
+  "req": {
+   "defense": 30
+  }
+ },
+ "silversteel_shield_gilded": {
+  "name": "Gilded silversteel shield",
+  "icon": "shield",
+  "color": "#dfe6ee",
+  "value": 868,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 19,
+  "req": {
+   "defense": 30
+  }
+ },
+ "mithralite_head_gilded": {
+  "name": "Gilded mithralite helm",
+  "icon": "helm",
+  "color": "#7f9ff0",
+  "value": 976,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 15,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_body_gilded": {
+  "name": "Gilded mithralite platebody",
+  "icon": "body",
+  "color": "#7f9ff0",
+  "value": 2092,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 33,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_legs_gilded": {
+  "name": "Gilded mithralite platelegs",
+  "icon": "legs",
+  "color": "#7f9ff0",
+  "value": 1348,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 22,
+  "req": {
+   "defense": 40
+  }
+ },
+ "mithralite_shield_gilded": {
+  "name": "Gilded mithralite shield",
+  "icon": "shield",
+  "color": "#7f9ff0",
+  "value": 1348,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 24,
+  "req": {
+   "defense": 40
+  }
+ },
+ "adamantine_head_gilded": {
+  "name": "Gilded adamantine helm",
+  "icon": "helm",
+  "color": "#5d8a70",
+  "value": 1544,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "head",
+  "kind": "plate",
+  "defence": 19,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_body_gilded": {
+  "name": "Gilded adamantine platebody",
+  "icon": "body",
+  "color": "#5d8a70",
+  "value": 3512,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "body",
+  "kind": "plate",
+  "defence": 42,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_legs_gilded": {
+  "name": "Gilded adamantine platelegs",
+  "icon": "legs",
+  "color": "#5d8a70",
+  "value": 2200,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "legs",
+  "kind": "plate",
+  "defence": 28,
+  "req": {
+   "defense": 50
+  }
+ },
+ "adamantine_shield_gilded": {
+  "name": "Gilded adamantine shield",
+  "icon": "shield",
+  "color": "#5d8a70",
+  "value": 2200,
+  "edge": "#ffd23a",
+  "grade": 3,
+  "slot": "shield",
+  "kind": "plate",
+  "defence": 30,
+  "req": {
+   "defense": 50
+  }
+ },
+ "stargazer_hood": {
+  "name": "Stargazer's hood",
+  "icon": "hood",
+  "color": "#2a2a6a",
+  "value": 4000,
+  "slot": "head",
+  "kind": "cloth",
+  "req": {},
+  "defence": 6,
+  "accuracy": 4,
+  "devotion_bonus": 1
+ },
+ "stargazer_cloak": {
+  "name": "Stargazer's cloak",
+  "icon": "cape",
+  "color": "#2a2a6a",
+  "value": 4000,
+  "slot": "cape",
+  "kind": "cloth",
+  "req": {},
+  "defence": 6,
+  "accuracy": 4,
+  "devotion_bonus": 1
+ },
+ "trail_casket_far": {
+  "name": "Great trail casket",
+  "icon": "scroll",
+  "color": "#e8f0ff",
+  "value": 50,
+  "open": [
+   [
+    "copper_coin",
+    30,
+    3000,
+    12000
+   ],
+   [
+    "uncut_ruby",
+    10,
+    1,
+    1
+   ],
+   [
+    "uncut_diamond",
+    5,
+    1,
+    1
+   ],
+   [
+    "silversteel_head_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "silversteel_body_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "silversteel_legs_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "silversteel_shield_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "mithralite_head_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "mithralite_body_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "mithralite_legs_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "mithralite_shield_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "adamantine_head_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "adamantine_body_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "adamantine_legs_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "adamantine_shield_gilded",
+    2,
+    1,
+    1
+   ],
+   [
+    "stargazer_hood",
+    4,
+    1,
+    1
+   ],
+   [
+    "stargazer_cloak",
+    4,
+    1,
+    1
+   ]
+  ],
+  "rolls": 3
+ },
+ "clue_far": {
+  "name": "Sealed clue scroll",
+  "icon": "scroll",
+  "color": "#c8d8f8",
+  "value": 0,
+  "clue": "far",
+  "quest": true
  }
 }

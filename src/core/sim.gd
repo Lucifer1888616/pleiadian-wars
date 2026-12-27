@@ -520,6 +520,7 @@ func _act(p: PlayerState) -> void:
 			elif not DB.table("npcs")[n.type].hostile and _approach(p, n.pos, 1):
 				p.action = {}
 				_talk(p, n.type, "")
+				_asked(p, n.type)
 		"object":
 			_use_object(p, maps[p.map_id].objects[a.id])
 		"ground":
@@ -863,6 +864,7 @@ func _kill_npc(p: PlayerState, n: Dictionary) -> void:
 		p.message("Something rare fell: %s." % DB.item(luck).name.to_lower())
 	for who in sharers:
 		_hunted(who, n.type)
+	_maybe_clue(p, n, int(def.level))
 	for who in sharers:
 		for quest in who.quests:
 			var state: Dictionary = who.quests[quest]
@@ -1472,13 +1474,79 @@ func _weighted(rows: Array) -> Array:
 	return rows.back()
 
 func _open(p: PlayerState, slot: int, def: Dictionary) -> void:
-	var row := _weighted(def.open)
-	var qty := rng.randi_range(int(row[2]), int(row[3]))
 	p.inv[slot] = null
-	var got := p.add_item(row[0], qty)
-	if got < qty:
-		_drop(p.map_id, p.pos, row[0], qty - got, p.name, LOOT_LIFE, false)
-	p.message("Inside the %s: %s%s." % [def.name.to_lower(), DB.item(row[0]).name.to_lower(), " x%d" % qty if qty > 1 else ""])
+	for roll in int(def.get("rolls", 1)):
+		var row := _weighted(def.open)
+		var qty := rng.randi_range(int(row[2]), int(row[3]))
+		var got := p.add_item(row[0], qty)
+		if got < qty:
+			_drop(p.map_id, p.pos, row[0], qty - got, p.name, LOOT_LIFE, false)
+		p.message("Inside the %s: %s%s." % [def.name.to_lower(), DB.item(row[0]).name.to_lower(), " x%d" % qty if qty > 1 else ""])
+
+# ------------------------------------------------------------------- trails
+
+const CLUE_ODDS := 70  # one fall in this many, from level CLUE_FROM up
+const CLUE_FROM := 8
+const CLUE_FAR := 40  # creatures this strong carry the longer trail
+
+## The riddle a scroll is showing, choosing its trail the first time it is read.
+func _clue_step(p: PlayerState, scroll: String) -> Dictionary:
+	var tier: String = DB.item(scroll).clue
+	var table: Dictionary = DB.table("clues")[tier]
+	if not p.clues.has(scroll):
+		var left: Array = range(table.steps.size())
+		var chosen: Array = []
+		for i in int(table.count):
+			chosen.append(left.pop_at(rng.randi_range(0, left.size() - 1)))
+		p.clues[scroll] = {"steps": chosen, "at": 0}
+	var trail: Dictionary = p.clues[scroll]
+	return table.steps[int(trail.steps[int(trail.at)])]
+
+func _dig(p: PlayerState, scroll: String) -> void:
+	var step := _clue_step(p, scroll)
+	if step.kind != "dig" or p.aboard:
+		p.message("There is nothing to dig for here.")
+		return
+	var nearest := 9999
+	if p.map_id == step.map:
+		for spot in step.spots:
+			nearest = mini(nearest, _distance(p.pos, Vector2i(int(spot[0]), int(spot[1]))))
+	if nearest <= int(step.reach):
+		_solved(p, scroll)
+	else:
+		p.message("You dig. Nothing, but this feels close." if nearest <= int(step.reach) + 14 else "You dig, and find nothing.")
+
+## Someone a scroll points at has been spoken to.
+func _asked(p: PlayerState, npc: String) -> void:
+	for scroll in p.clues.keys():
+		if p.count(scroll) > 0:
+			var step := _clue_step(p, scroll)
+			if step.kind == "talk" and step.who == npc:
+				_solved(p, scroll)
+
+func _solved(p: PlayerState, scroll: String) -> void:
+	var trail: Dictionary = p.clues[scroll]
+	trail.at = int(trail.at) + 1
+	if trail.at < trail.steps.size():
+		p.message("You find the next riddle: %s" % _clue_step(p, scroll).text)
+		return
+	p.clues.erase(scroll)
+	p.remove_item(scroll, 1)
+	var casket: String = "trail_casket_" + DB.item(scroll).clue
+	if p.add_item(casket, 1) == 0:
+		p.bank[casket] = int(p.bank.get(casket, 0)) + 1
+	p.trails += 1
+	p.message("The trail ends! You receive: %s. (%d trails finished)" % [DB.item(casket).name.to_lower(), p.trails])
+
+## A creature of some strength may have been carrying a scroll.
+func _maybe_clue(p: PlayerState, n: Dictionary, level: int) -> void:
+	if level < CLUE_FROM or rng.randi_range(1, CLUE_ODDS) != 1:
+		return
+	var scroll := "clue_far" if level >= CLUE_FAR else "clue_near"
+	if p.count(scroll) == 0 and int(p.bank.get(scroll, 0)) == 0:
+		p.clues.erase(scroll)
+		_drop(n.map, n.pos, scroll, 1, p.name, LOOT_LIFE, false)
+		p.message("A clue scroll fell!")
 
 # ------------------------------------------------------------------- hunts
 
@@ -1692,6 +1760,11 @@ func _item_action(p: PlayerState, slot: int, verb: String) -> void:
 		"read":
 			if def.get("recall", false):
 				_begin_recall(p)
+			elif def.has("clue"):
+				p.message("The scroll reads: %s" % _clue_step(p, item).text)
+		"dig":
+			if def.has("clue"):
+				_dig(p, item)
 		"eat":
 			if def.has("heal") and p.eat_cooldown == 0:
 				p.eat_cooldown = 3
@@ -2163,7 +2236,8 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 		"run": p.run, "energy": p.energy, "active": p.active, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
 		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
-		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "aboard": p.aboard, "faith": p.faith, "recall": p.recall, "special": p.special, "special_armed": p.special_armed, "hunt": p.hunt.duplicate(), "hunt_points": p.hunt_points, "spell": p.spell, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
+		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "aboard": p.aboard, "faith": p.faith, "recall": p.recall, "trails": p.trails,
+		"riddles": p.clues.keys().filter(func(k): return p.count(k) > 0).map(func(k): return _clue_step(p, k).text), "special": p.special, "special_armed": p.special_armed, "hunt": p.hunt.duplicate(), "hunt_points": p.hunt_points, "spell": p.spell, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
 	s.events = p.events.duplicate()
 	return s
 
