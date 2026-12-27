@@ -5,6 +5,8 @@
 - Fixed where things are drawn: large scenery was off its ground by half a tile,
   a few things stood in walls, water or each other, roads on slopes could swallow
   your feet, and trees grew through buildings. Hills take the colour of the land.
+- Hatchets and pickaxes of iron, steel, mithralite, adamantine and celestial,
+  each surer than the last. Mountains stand out from dark ground. Protocol 52.
 - Any tree of the scenery can be chopped; willow and maple trees; fishing spots
   with two methods each, tackle and bait sold by Tilda and Osk. Protocol 51.
 - A classic look, chosen by default, beside the earlier carved one. Firemaking,

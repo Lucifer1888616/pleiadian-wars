@@ -477,6 +477,22 @@ func _felled(map_id: String, at: Vector2i) -> bool:
 	return felled.get(map_id, {}).has(at)
 
 ## Any tree of the scenery yields ordinary logs, then falls, and in time regrows.
+## The best of a kind of tool carried that the character can use: how much it
+## adds to each stroke, or -1 with none. A plain one asks no level.
+func tool_edge(p: PlayerState, kind: String) -> float:
+	var best := -1.0
+	for slot in p.inv:
+		if slot == null:
+			continue
+		var def := DB.item(slot[0])
+		if def.get("tool_for", "") != kind:
+			continue
+		var use: Array = def.get("use", [])
+		if use.size() == 2 and p.level(use[0]) < int(use[1]):
+			continue
+		best = maxf(best, float(def.get("edge_bonus", 0.0)))
+	return best
+
 func _chop(p: PlayerState) -> void:
 	var at: Vector2i = p.action.pos
 	if _felled(p.map_id, at):
@@ -484,7 +500,8 @@ func _chop(p: PlayerState) -> void:
 		return
 	if not _approach(p, at, 1):
 		return
-	if p.count("hatchet") == 0:
+	var edge := tool_edge(p, "hatchet")
+	if edge < 0.0:
 		p.message("You need a hatchet for that.")
 		p.action = {}
 		return
@@ -495,7 +512,7 @@ func _chop(p: PlayerState) -> void:
 	p.action.wait = int(p.action.get("wait", 0)) + 1
 	if p.action.wait % 3 != 0:
 		return
-	if rng.randf() >= minf(0.95, 0.45 + (p.level("woodcutting") - 1) * 0.012):
+	if rng.randf() >= minf(0.95, (0.45 + (p.level("woodcutting") - 1) * 0.012) * (1.0 + edge)):
 		return
 	p.add_item("logs", 1)
 	p.gain("woodcutting", TREE_XP)
@@ -1667,7 +1684,10 @@ func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
 		p.action = {}
 		return
 	var tool: String = def.get("tool", "")
-	if tool != "" and p.count(tool) == 0:
+	var keen := 0.0
+	if tool == "hatchet" or tool == "pickaxe":
+		keen = tool_edge(p, tool)
+	if keen < 0.0 or (tool != "" and tool != "hatchet" and tool != "pickaxe" and p.count(tool) == 0):
 		p.message("You need a %s for that." % DB.item(tool).name.to_lower())
 		p.action = {}
 		return
@@ -1680,7 +1700,7 @@ func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
 		return
 	var blessing := 0.15 if p.active == "blessing_of_abundance" else 0.0
 	var gift: float = DB.table("faiths").get(p.faith, {}).get("gather", {}).get(def.skill, 0.0)
-	var chance := minf(0.95, float(def.chance) + (p.level(def.skill) - int(def.level)) * 0.01 + blessing + gift)
+	var chance := minf(0.95, (float(def.chance) + (p.level(def.skill) - int(def.level)) * 0.01) * (1.0 + keen) + blessing + gift)
 	if rng.randf() >= chance:
 		return
 	var span: Array = def.get("amount", [1, 1])

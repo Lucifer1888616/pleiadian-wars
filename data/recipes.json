@@ -2641,6 +2641,126 @@
    "output": "sevenfold_shield",
    "qty": 1,
    "burn": false
+  },
+  {
+   "name": "Iron hatchet",
+   "skill": "smithing",
+   "level": 12,
+   "xp": 78,
+   "inputs": {
+    "iron_bar": 2
+   },
+   "output": "iron_hatchet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Iron pickaxe",
+   "skill": "smithing",
+   "level": 12,
+   "xp": 78,
+   "inputs": {
+    "iron_bar": 2
+   },
+   "output": "iron_pickaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel hatchet",
+   "skill": "smithing",
+   "level": 22,
+   "xp": 118,
+   "inputs": {
+    "steel_bar": 2
+   },
+   "output": "steel_hatchet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Steel pickaxe",
+   "skill": "smithing",
+   "level": 22,
+   "xp": 118,
+   "inputs": {
+    "steel_bar": 2
+   },
+   "output": "steel_pickaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite hatchet",
+   "skill": "smithing",
+   "level": 42,
+   "xp": 198,
+   "inputs": {
+    "mithralite_bar": 2
+   },
+   "output": "mithralite_hatchet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Mithralite pickaxe",
+   "skill": "smithing",
+   "level": 42,
+   "xp": 198,
+   "inputs": {
+    "mithralite_bar": 2
+   },
+   "output": "mithralite_pickaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine hatchet",
+   "skill": "smithing",
+   "level": 52,
+   "xp": 238,
+   "inputs": {
+    "adamantine_bar": 2
+   },
+   "output": "adamantine_hatchet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Adamantine pickaxe",
+   "skill": "smithing",
+   "level": 52,
+   "xp": 238,
+   "inputs": {
+    "adamantine_bar": 2
+   },
+   "output": "adamantine_pickaxe",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial hatchet",
+   "skill": "smithing",
+   "level": 82,
+   "xp": 358,
+   "inputs": {
+    "celestial_bar": 2
+   },
+   "output": "celestial_hatchet",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Celestial pickaxe",
+   "skill": "smithing",
+   "level": 82,
+   "xp": 358,
+   "inputs": {
+    "celestial_bar": 2
+   },
+   "output": "celestial_pickaxe",
+   "qty": 1,
+   "burn": false
   }
  ],
  "range": [

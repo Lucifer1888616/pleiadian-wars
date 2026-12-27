@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -2830,3 +2830,44 @@ func _outdoors() -> void:
 	check(not quiet.is_empty(), "some spots are quiet")
 	sim.tick_count += Sim.SPOT_TURN
 	check(not sim.spot_quiet(quiet[0].id), "and the fish move about")
+
+func _tools() -> void:
+	var sim := Sim.new(211)
+	var p := sim.add_player(1, "Hewer")
+	p.inv.fill(null)
+	check(sim.tool_edge(p, "hatchet") < 0.0, "nothing to cut with")
+	p.add_item("hatchet", 1)
+	check(sim.tool_edge(p, "hatchet") == 0.0 and sim.tool_edge(p, "pickaxe") < 0.0, "a plain hatchet")
+	p.add_item("celestial_hatchet", 1)
+	p.add_item("iron_hatchet", 1)
+	check(sim.tool_edge(p, "hatchet") == 0.0, "nothing better until the skill is there")
+	set_level(p, ["woodcutting"], 6)
+	var iron: float = sim.tool_edge(p, "hatchet")
+	set_level(p, ["woodcutting"], 65)
+	check(iron > 0.0 and sim.tool_edge(p, "hatchet") > iron, "the best that can be used counts")
+	# A keener hatchet fells more in the same time.
+	var map: GameMap = sim.maps.world
+	var home := sim.region_spawn("greenriver")
+	var trees := map.props.filter(func(t): return map.tree_at(t) != "" and Sim._distance(t, home) < 45 and GameMap.DIRS.slice(0, 4).any(func(d): return map.walkable(t + d)))
+	check(trees.size() > 10, "trees enough")
+	var count := func(axe: String) -> int:
+		p.inv.fill(null)
+		p.add_item(axe, 1)
+		set_level(p, ["woodcutting"], 65)
+		sim.rng.seed = 5
+		var ticks := 0
+		for i in 12:
+			sim.felled.clear()
+			p.map_id = "world"
+			p.pos = beside(map, trees[i])
+			p.action = {"kind": "chop", "pos": trees[i]}
+			while not p.action.is_empty() and ticks < 2000:
+				sim.tick()
+				sim.clear_events()
+				ticks += 1
+		return ticks
+	var slow: int = count.call("hatchet")
+	var fast: int = count.call("celestial_hatchet")
+	check(fast <= slow, "quicker with the better one (%d against %d ticks)" % [fast, slow])
+	for id in ["iron_pickaxe", "steel_hatchet", "celestial_pickaxe"]:
+		check(DB.table("recipes").anvil.any(func(r): return r.output == id), "smithed: " + id)

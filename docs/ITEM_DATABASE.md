@@ -575,6 +575,16 @@
 | Logs |  |  |  | chopped from any tree |
 | Willow logs |  |  |  | gathered from willow |
 | Maple logs |  |  |  | gathered from maple |
+| Iron hatchet |  |  |  | made (smithing 12); sold: Hedda's stall |
+| Iron pickaxe |  |  |  | made (smithing 12); sold: Hedda's stall |
+| Steel hatchet |  |  |  | made (smithing 22); sold: Hedda's stall |
+| Steel pickaxe |  |  |  | made (smithing 22); sold: Hedda's stall |
+| Mithralite hatchet |  |  |  | made (smithing 42) |
+| Mithralite pickaxe |  |  |  | made (smithing 42) |
+| Adamantine hatchet |  |  |  | made (smithing 52) |
+| Adamantine pickaxe |  |  |  | made (smithing 52) |
+| Celestial hatchet |  |  |  | made (smithing 82) |
+| Celestial pickaxe |  |  |  | made (smithing 82) |
 | Fishing rod |  |  |  | sold: Tilda's stall; sold: Osk's stall |
 | Fly fishing rod |  |  |  | sold: Tilda's stall; sold: Osk's stall |
 | Harpoon |  |  |  | sold: Tilda's stall; sold: Osk's stall |

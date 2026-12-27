@@ -356,9 +356,12 @@ func _raise(s: Dictionary, b: Models.Builder, root: Node3D, key: Vector2i) -> vo
 		var node := roof.node()
 		root.add_child(node)
 		_roofs.append({"node": node, "at": at, "chunk": key})
-	elif s.type == "hill" or s.type == "ashhill":
-		var ground: Array = map.ground_at_spot(s.pos).ground
-		Models.hill(b, at, Color(ground[0]))
+	elif s.type in ["mountain", "hill", "ashhill"]:
+		var ground := Color(map.ground_at_spot(s.pos).ground[0])
+		if s.type == "mountain":
+			Models.mountain(b, at, ground)
+		else:
+			Models.hill(b, at, ground)
 	else:
 		Models.structure(b, s.type, at)
 

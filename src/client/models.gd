@@ -2461,10 +2461,17 @@ static func wall(b: Builder, at: Vector3, stone: Color, tile: Vector2i) -> void:
 	b.tex = was
 
 ## A crag over seven tiles by six: three peaks with snow on the tall ones.
-static func _mountain(b: Builder, at: Vector3) -> void:
+static func mountain(b: Builder, at: Vector3, ground: Color) -> void:
+	_mountain(b, at, ground)
+
+## Grey crag, taking a little of the land's colour, and paler where the land is
+## dark, so that it never sinks from sight into its own ground.
+static func _mountain(b: Builder, at: Vector3, ground: Color = Color("#7a7a6a")) -> void:
 	var c := at + Vector3(0.0, -0.4, 0.5)
 	var n := absi(hash(Vector2i(int(at.x), int(at.z))))
-	var rock := Color("#7d766e").darkened((n % 5) * 0.035)
+	var rock := Color("#7d766e").lerp(ground, 0.22).darkened((n % 5) * 0.035)
+	var dark := clampf((0.5 - ground.v) * 2.0, 0.0, 1.0)
+	rock = rock.lerp(Color("#b4aca4"), dark * 0.65)
 	b.tex = "rock"
 	var peaks := [[Vector3(0, 0, 0), 3.4, 5.6 + (n % 7) * 0.45], [Vector3(-1.9, 0, 0.7), 2.0, 3.2 + (n % 3) * 0.5], [Vector3(1.8, 0, -0.5), 2.2, 3.7 + (n % 4) * 0.4]]
 	for i in peaks.size():

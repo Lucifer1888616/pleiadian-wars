@@ -22,6 +22,21 @@ def set_skilling(g):
     recipe("workbench", "Willow arrows x30", "fletching", 30, 120, {"willow_log": 1, "feather": 6}, "arrows", 30)
     recipe("workbench", "Maple arrows x40", "fletching", 45, 220, {"maple_log": 1, "feather": 8}, "arrows", 40)
 
+    # ------------------------------------------------------------- better tools
+    # metal, level to use, level to smith, colour, how much surer each stroke is
+    for tid, level, smith, color, edge in [("iron", 6, 12, "#8a8f96", 0.12), ("steel", 16, 22, "#b8c0c8", 0.24),
+            ("mithralite", 30, 42, "#7f9ff0", 0.38), ("adamantine", 45, 52, "#5d8a70", 0.52), ("celestial", 65, 82, "#e8e2ff", 0.72)]:
+        metal = tid.capitalize()
+        for base, noun, icon, skill in [("hatchet", "hatchet", "axe", "woodcutting"), ("pickaxe", "pickaxe", "pickaxe", "mining")]:
+            key = f"{tid}_{base}"
+            item(key, f"{metal} {noun}", icon, color, int(20 + level * level * 0.8), tool=True, tool_for=base, edge_bonus=edge,
+                 use=[skill, level])
+            recipe("anvil", f"{metal} {noun}", "smithing", smith, 30 + smith * 4, {f"{tid}_bar": 2}, key)
+            if tid in ("iron", "steel"):
+                SHOPS["stall_smith"]["stock"].append(key)
+    for base in ("hatchet", "pickaxe"):
+        I[base]["tool_for"] = base
+
     # ------------------------------------------------------------- fish and tackle
     for k, name, icon, color, value in [("fishing_rod", "Fishing rod", "rod", "#8a6a3a", 8), ("fly_rod", "Fly fishing rod", "rod", "#3a7a5a", 12),
                                         ("harpoon", "Harpoon", "harpoon", "#8a8f96", 30), ("lobster_pot", "Lobster pot", "pot", "#a8884a", 20)]:

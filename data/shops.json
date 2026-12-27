@@ -830,7 +830,11 @@
    "iron_bar",
    "steel_bar",
    "iron_longsword",
-   "steel_longsword"
+   "steel_longsword",
+   "iron_hatchet",
+   "iron_pickaxe",
+   "steel_hatchet",
+   "steel_pickaxe"
   ]
  },
  "stall_food": {

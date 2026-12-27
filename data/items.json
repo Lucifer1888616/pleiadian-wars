@@ -27,14 +27,16 @@
   "icon": "pickaxe",
   "color": "#c08a50",
   "value": 12,
-  "tool": true
+  "tool": true,
+  "tool_for": "pickaxe"
  },
  "hatchet": {
   "name": "Bronze hatchet",
   "icon": "axe",
   "color": "#c08a50",
   "value": 12,
-  "tool": true
+  "tool": true,
+  "tool_for": "hatchet"
  },
  "fishing_net": {
   "name": "Fishing net",
@@ -7616,6 +7618,136 @@
   "fire": [
    45,
    135
+  ]
+ },
+ "iron_hatchet": {
+  "name": "Iron hatchet",
+  "icon": "axe",
+  "color": "#8a8f96",
+  "value": 48,
+  "tool": true,
+  "tool_for": "hatchet",
+  "edge_bonus": 0.12,
+  "use": [
+   "woodcutting",
+   6
+  ]
+ },
+ "iron_pickaxe": {
+  "name": "Iron pickaxe",
+  "icon": "pickaxe",
+  "color": "#8a8f96",
+  "value": 48,
+  "tool": true,
+  "tool_for": "pickaxe",
+  "edge_bonus": 0.12,
+  "use": [
+   "mining",
+   6
+  ]
+ },
+ "steel_hatchet": {
+  "name": "Steel hatchet",
+  "icon": "axe",
+  "color": "#b8c0c8",
+  "value": 224,
+  "tool": true,
+  "tool_for": "hatchet",
+  "edge_bonus": 0.24,
+  "use": [
+   "woodcutting",
+   16
+  ]
+ },
+ "steel_pickaxe": {
+  "name": "Steel pickaxe",
+  "icon": "pickaxe",
+  "color": "#b8c0c8",
+  "value": 224,
+  "tool": true,
+  "tool_for": "pickaxe",
+  "edge_bonus": 0.24,
+  "use": [
+   "mining",
+   16
+  ]
+ },
+ "mithralite_hatchet": {
+  "name": "Mithralite hatchet",
+  "icon": "axe",
+  "color": "#7f9ff0",
+  "value": 740,
+  "tool": true,
+  "tool_for": "hatchet",
+  "edge_bonus": 0.38,
+  "use": [
+   "woodcutting",
+   30
+  ]
+ },
+ "mithralite_pickaxe": {
+  "name": "Mithralite pickaxe",
+  "icon": "pickaxe",
+  "color": "#7f9ff0",
+  "value": 740,
+  "tool": true,
+  "tool_for": "pickaxe",
+  "edge_bonus": 0.38,
+  "use": [
+   "mining",
+   30
+  ]
+ },
+ "adamantine_hatchet": {
+  "name": "Adamantine hatchet",
+  "icon": "axe",
+  "color": "#5d8a70",
+  "value": 1640,
+  "tool": true,
+  "tool_for": "hatchet",
+  "edge_bonus": 0.52,
+  "use": [
+   "woodcutting",
+   45
+  ]
+ },
+ "adamantine_pickaxe": {
+  "name": "Adamantine pickaxe",
+  "icon": "pickaxe",
+  "color": "#5d8a70",
+  "value": 1640,
+  "tool": true,
+  "tool_for": "pickaxe",
+  "edge_bonus": 0.52,
+  "use": [
+   "mining",
+   45
+  ]
+ },
+ "celestial_hatchet": {
+  "name": "Celestial hatchet",
+  "icon": "axe",
+  "color": "#e8e2ff",
+  "value": 3400,
+  "tool": true,
+  "tool_for": "hatchet",
+  "edge_bonus": 0.72,
+  "use": [
+   "woodcutting",
+   65
+  ]
+ },
+ "celestial_pickaxe": {
+  "name": "Celestial pickaxe",
+  "icon": "pickaxe",
+  "color": "#e8e2ff",
+  "value": 3400,
+  "tool": true,
+  "tool_for": "pickaxe",
+  "edge_bonus": 0.72,
+  "use": [
+   "mining",
+   65
   ]
  },
  "fishing_rod": {
