@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.36.4: A land with a shape, and work worth doing
 
 - Aurelheim's square is paved, with a fountain, four stalls, a row of bank
   booths, and gates to any continent you have already reached by boat.
