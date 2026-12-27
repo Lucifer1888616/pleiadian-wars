@@ -390,6 +390,10 @@ const CELL := 24  # tiles to a side of the squares creatures are sorted into
 ## and whoever has seen them all has earned a ring.
 func _discover(p: PlayerState) -> void:
 	var map: GameMap = maps[p.map_id]
+	if map.sea and not p.aboard:
+		var land := Wayfinder.island_at(p.pos)
+		if land != "" and not p.marks.has("seen:" + land):
+			p.marks["seen:" + land] = "found"
 	var name := map.place_at(p.pos)
 	if name == "" or p.marks.has("place:" + name):
 		return
@@ -803,6 +807,13 @@ func _kill_npc(p: PlayerState, n: Dictionary) -> void:
 	for drop in def.drops:
 		if rng.randf() < float(drop.chance):
 			_drop(n.map, n.pos, drop.item, rng.randi_range(int(drop.min), int(drop.max)), p.name, LOOT_LIFE, false)
+	# Now and then anything of some strength was carrying something better.
+	if int(def.level) >= RARE_FROM and rng.randi_range(1, RARE_ODDS) == 1:
+		var luck: String = _gem() if rng.randf() < 0.6 else "sunken_casket"
+		_drop(n.map, n.pos, luck, 1, p.name, LOOT_LIFE, false)
+		p.message("Something rare fell: %s." % DB.item(luck).name.to_lower())
+	for who in sharers:
+		_hunted(who, n.type)
 	for who in sharers:
 		for quest in who.quests:
 			var state: Dictionary = who.quests[quest]
@@ -1336,6 +1347,9 @@ func _use_gate(p: PlayerState, def: Dictionary) -> void:
 	if need.has("quest") and not p.quests.get(need.quest, {}).get("done", false):
 		p.message("The road is watched. Complete %s first." % DB.table("quests")[need.quest].name)
 		return
+	if need.has("seen") and not p.marks.has("seen:" + need.seen):
+		p.message("The gate will open once you have set foot on %s by boat." % String(need.seen).capitalize())
+		return
 	if need.has("skill") and p.level(need.skill[0]) < int(need.skill[1]):
 		p.message("You need %s level %d to use this gate." % [Skills.title(need.skill[0]), int(need.skill[1])])
 		return
@@ -1373,11 +1387,111 @@ func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
 	var got := p.add_item(def.gives, rng.randi_range(int(span[0]), int(span[1])))
 	p.gain(def.skill, int(def.xp))
 	p.message("You get: %s%s." % [DB.item(def.gives).name, " x%d" % got if got > 1 else ""])
+	if FINDS.has(def.skill) and rng.randi_range(1, FIND_ODDS) == 1:
+		var find: String = FINDS[def.skill]
+		if find == "gem":
+			find = _gem()
+		if p.add_item(find, 1) == 0:
+			_drop(p.map_id, p.pos, find, 1, p.name, LOOT_LIFE, false)
+		p.message("A rare find: %s!" % DB.item(find).name.to_lower())
 	if def.has("bonus"):
 		p.add_item(def.bonus, 1)
 	if int(def.respawn) > 0:
 		depleted[key] = tick_count + int(def.respawn)
 		p.action = {}
+
+const FIND_ODDS := 90  # one gathering success in this many turns something up
+const FINDS := {"mining": "gem", "woodcutting": "bird_nest", "hunting": "bird_nest", "fishing": "sunken_casket",
+	"archaeology": "sunken_casket", "farming": "seed_pouch", "herbalism": "seed_pouch"}
+const RARE_ODDS := 50  # and one fall in this many, from level RARE_FROM up
+const RARE_FROM := 15
+const GEMS := [["uncut_sapphire", 55], ["uncut_emerald", 28], ["uncut_ruby", 13], ["uncut_diamond", 4]]
+
+func _gem() -> String:
+	return _weighted(GEMS)[0]
+
+## A row of [..., weight at index 1, ...] picked by weight.
+func _weighted(rows: Array) -> Array:
+	var total := 0
+	for row in rows:
+		total += int(row[1])
+	var roll := rng.randi_range(1, total)
+	for row in rows:
+		roll -= int(row[1])
+		if roll <= 0:
+			return row
+	return rows.back()
+
+func _open(p: PlayerState, slot: int, def: Dictionary) -> void:
+	var row := _weighted(def.open)
+	var qty := rng.randi_range(int(row[2]), int(row[3]))
+	p.inv[slot] = null
+	var got := p.add_item(row[0], qty)
+	if got < qty:
+		_drop(p.map_id, p.pos, row[0], qty - got, p.name, LOOT_LIFE, false)
+	p.message("Inside the %s: %s%s." % [def.name.to_lower(), DB.item(row[0]).name.to_lower(), " x%d" % qty if qty > 1 else ""])
+
+# ------------------------------------------------------------------- hunts
+
+## Quarry suited to the hunter: nothing far above them, nothing long outgrown.
+func _give_hunt(p: PlayerState) -> void:
+	if not p.hunt.is_empty():
+		p.message("Your hunt: %d more %s, %s." % [int(p.hunt.left), DB.table("npcs")[p.hunt.foe].name.to_lower(), _haunt(p.hunt.foe)])
+		return
+	var level := p.combat_level()
+	var prey: Array = DB.table("npcs").huntmaster.prey
+	var fit := prey.filter(func(row): return int(row[1]) <= level + 4 and int(row[1]) >= level * 2 / 3 - 8)
+	if fit.is_empty():
+		fit = prey.filter(func(row): return int(row[1]) <= maxi(level + 4, int(prey[0][1])))
+		fit = fit.slice(maxi(fit.size() - 5, 0))
+	var row: Array = fit[rng.randi_range(0, fit.size() - 1)]
+	var count := rng.randi_range(12, 30)
+	p.hunt = {"foe": row[0], "left": count, "total": count}
+	p.message("Hunt %d of %s, %s." % [count, DB.table("npcs")[row[0]].name.to_lower(), _haunt(row[0])])
+
+func _haunt(foe: String) -> String:
+	for row in DB.table("npcs").huntmaster.prey:
+		if row[0] == foe:
+			return "in " + String(row[2]).trim_prefix("The ").insert(0, "the " if String(row[2]).begins_with("The ") else "")
+	return "abroad"
+
+func _hunted(p: PlayerState, type: String) -> void:
+	if p.hunt.is_empty() or p.hunt.foe != type:
+		return
+	p.hunt.left = int(p.hunt.left) - 1
+	if p.hunt.left > 0:
+		if int(p.hunt.left) % 5 == 0:
+			p.message("Hunt: %d to go." % p.hunt.left)
+		return
+	var level := int(DB.table("npcs")[type].level)
+	var total := int(p.hunt.total)
+	p.hunt = {}
+	p.hunts_done += 1
+	var points := (3 + level / 12) * (5 if p.hunts_done % 10 == 0 else 1)
+	p.hunt_points += points
+	p.gain("vitality", total * level * 4)
+	if p.add_item(COIN, total * level) == 0:
+		p.bank[COIN] = int(p.bank.get(COIN, 0)) + total * level
+	p.message("Hunt finished! %d hunt points (%d in all). Return to Garran for another." % [points, p.hunt_points])
+
+func _drop_hunt(p: PlayerState) -> void:
+	if p.hunt.is_empty():
+		p.message("You have no hunt to call off.")
+	elif p.hunt_points < 2:
+		p.message("That costs 2 hunt points.")
+	else:
+		p.hunt_points -= 2
+		p.hunt = {}
+		p.message("The hunt is called off.")
+
+func _redeem(p: PlayerState, item: String, cost: int) -> void:
+	if p.hunt_points < cost:
+		p.message("You need %d hunt points; you have %d." % [cost, p.hunt_points])
+	elif p.add_item(item, 1) == 0:
+		p.message("Your inventory is full.")
+	else:
+		p.hunt_points -= cost
+		p.message("You receive: %s." % DB.item(item).name)
 
 func _craft(p: PlayerState) -> void:
 	var a := p.action
@@ -1523,6 +1637,9 @@ func _item_action(p: PlayerState, slot: int, verb: String) -> void:
 				p.add_item(p.equip[clash], 1)
 				p.equip.erase(clash)
 			p.devotion = mini(p.devotion, p.max_devotion())
+		"open":
+			if def.has("open"):
+				_open(p, slot, def)
 		"read":
 			if def.get("recall", false):
 				_begin_recall(p)
@@ -1735,6 +1852,12 @@ func _choose(p: PlayerState, choice: int) -> void:
 				_raise_standing(p, act[1], int(act[2]))
 			"shop":
 				p.ui = {"type": "shop", "shop": act[1]}
+			"hunt":
+				_give_hunt(p)
+			"hunt_drop":
+				_drop_hunt(p)
+			"redeem":
+				_redeem(p, act[1], int(act[2]))
 	if option.has("goto"):
 		_talk(p, npc, option.goto)
 
@@ -1991,7 +2114,7 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 		"run": p.run, "energy": p.energy, "active": p.active, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
 		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
-		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "aboard": p.aboard, "faith": p.faith, "recall": p.recall, "spell": p.spell, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
+		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "aboard": p.aboard, "faith": p.faith, "recall": p.recall, "hunt": p.hunt.duplicate(), "hunt_points": p.hunt_points, "spell": p.spell, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
 	s.events = p.events.duplicate()
 	return s
 

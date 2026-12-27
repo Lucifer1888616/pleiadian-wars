@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -110,7 +110,8 @@ func _data() -> void:
 	check(skills.size() == 32, "32 skills")
 	for l in range(2, 100):
 		check(Skills.level_for_xp(Skills.xp_for_level(l)) == l and Skills.level_for_xp(Skills.xp_for_level(l) - 1) == l - 1, "threshold %d" % l)
-	var obtainable := {"copper_coin": true, "burnt_food": true}
+	var obtainable := {"copper_coin": true, "burnt_food": true, "uncut_sapphire": true, "uncut_emerald": true,
+		"uncut_ruby": true, "uncut_diamond": true}  # the gems are rare finds
 	for o in DB.table("objects").values():
 		if o.kind == "resource":
 			check(items.has(o.gives), "resource gives a known item")
@@ -1398,6 +1399,8 @@ func _guardians() -> void:
 	var p := sim.add_player(1, "Unruled")
 	set_level(p, ["attack", "strength", "defense", "vitality"], 90)
 	p.hp = 90
+	# a fit weapon: one of the six mends itself faster than a bronze blade cuts
+	p.equip.weapon = "mithralite_longsword"
 	var found := {}
 	for n in sim.npcs.values():
 		if n.type.begins_with("guardian_"):
@@ -1456,7 +1459,12 @@ func _guardians() -> void:
 	check(sim.stage_ready(p, "guardians"), "all six complete the task")
 
 func _obtainable() -> void:
-	var got := {"burnt_food": true, "cartographers_ring": true, "book_of_return": true}  # made by failing; given in code
+	var got := {"burnt_food": true, "cartographers_ring": true, "book_of_return": true}
+	for id in DB.table("items"):
+		if id.begins_with("uncut_") or id.begins_with("hunter_") or id in ["bird_nest", "seed_pouch", "sunken_casket"]:
+			got[id] = true  # found, or bought with hunt points
+		for row in DB.table("items")[id].get("open", []):
+			got[row[0]] = true  # out of something opened
 	for n in DB.table("npcs").values():
 		for d in n.get("drops", []):
 			got[d.item] = true
@@ -2372,3 +2380,95 @@ func _marker() -> void:
 			for item in stage.get("bring", {}):
 				slots += 1 if DB.stackable(item) else int(stage.bring[item])
 			check(slots <= 20, "%s fits in the pack (%d)" % [id, slots])
+
+func _rewards() -> void:
+	var sim := Sim.new(173)
+	var p := sim.add_player(1, "Grinder")
+	set_level(p, Skills.names(), 60)
+	p.hp = 60
+	var map: GameMap = sim.maps.world
+	var objects := DB.table("objects")
+	# No training ground is a long haul from a bank.
+	var banks := map.objects.filter(func(o): return o.type == "bank")
+	var worst := 0
+	for o in map.objects:
+		if objects[o.type].kind in ["resource", "practice"] and not objects[o.type].get("afloat", false):
+			var near := 999
+			for b in banks:
+				near = mini(near, Sim._distance(o.pos, b.pos))
+			worst = maxi(worst, near)
+	check(worst <= 36, "a bank within reach of every spot (%d)" % worst)
+	# The square has what a capital should.
+	var home := sim.hearth()
+	var stalls := 0
+	for n in sim.npcs.values():
+		if n.type.begins_with("stall_") and Sim._distance(n.pos, home) <= 30:
+			stalls += 1
+	check(stalls == 4, "four stalls about the square (%d)" % stalls)
+	check(map.objects.filter(func(o): return o.type == "bank" and Sim._distance(o.pos, home) <= 16).size() >= 3, "a row of booths")
+	# A gate opens once its land has been walked.
+	var gate: Dictionary = map.objects.filter(func(o): return o.type == "gate_asterra")[0]
+	var use_gate := func():
+		p.map_id = "world"
+		p.pos = beside(map, gate.pos)
+		sim.command(1, {"t": "interact", "kind": "object", "id": gate.id})
+		run(sim, 3)
+	use_gate.call()
+	check(Wayfinder.island_at(p.pos) == "", "shut to the untravelled")
+	p.pos = sim.region_spawn("ast_clearwater")
+	sim.tick()
+	check(p.marks.has("seen:asterra"), "landfall is remembered")
+	use_gate.call()
+	check(p.pos == sim.region_spawn("ast_clearwater"), "and the gate opens")
+	# Guilds want the skill, and then hold banks and richer ground.
+	for door in ["delve_door", "angle_door", "grove_gate"]:
+		check(int(objects[door].require.skill[1]) == 60 and sim.maps[objects[door].dest].objects.any(func(o): return o.type == "bank"), door)
+	# Work turns up rare things, and each opens into something.
+	p.inv.fill(null)
+	var finds := 0
+	for i in 40:
+		for item in ["bird_nest", "sunken_casket", "seed_pouch"]:
+			p.inv.fill(null)
+			p.add_item(item, 1)
+			sim.command(1, {"t": "item", "slot": 0, "action": "open"})
+			finds += 1 if p.count(item) == 0 and p.inv.any(func(s): return s != null) else 0
+	check(finds == 120, "every find holds something (%d)" % finds)
+	p.inv.fill(null)
+	p.add_item("pickaxe", 1)
+	var rock: Dictionary = map.objects.filter(func(o): return o.type == "bronze_rock")[0]
+	p.map_id = "world"
+	p.pos = beside(map, rock.pos)
+	var gems := 0
+	for i in 4000:
+		if p.action.is_empty():
+			sim.command(1, {"t": "interact", "kind": "object", "id": rock.id})
+		sim.tick()
+		for k in p.INV_SIZE:
+			if p.inv[k] != null and p.inv[k][0] != "pickaxe":
+				gems += 1 if p.inv[k][0].begins_with("uncut_") else 0
+				p.inv[k] = null
+		sim.clear_events()
+	check(gems >= 1 and gems <= 25, "a gem now and then, not often (%d)" % gems)
+	# A hunt: given, counted, paid, and its points spent.
+	sim._give_hunt(p)
+	var foe: String = p.hunt.foe
+	var total: int = p.hunt.total
+	var level := int(DB.table("npcs")[foe].level)
+	check(total >= 12 and total <= 30 and level <= p.combat_level() + 4, "quarry to suit (%s %d)" % [foe, level])
+	var again: Dictionary = p.hunt.duplicate()
+	sim._give_hunt(p)
+	check(p.hunt == again, "one hunt at a time")
+	for i in total:
+		sim._hunted(p, foe)
+	check(p.hunt.is_empty() and p.hunts_done == 1 and p.hunt_points == 3 + level / 12, "paid in points (%d)" % p.hunt_points)
+	p.hunt_points = 100
+	p.inv.fill(null)
+	sim._redeem(p, "hunter_cape", 25)
+	check(p.count("hunter_cape") == 1 and p.hunt_points == 75, "points buy the cloak")
+	sim._redeem(p, "hunter_body", 999)
+	check(p.count("hunter_body") == 0, "and no more than they are worth")
+	sim._give_hunt(p)
+	var back := Sim.new(173).add_player(1, "Again", p.to_save())
+	check(back.hunt == p.hunt and back.hunt_points == 75 and back.hunts_done == 1, "a hunt survives a save")
+	talk(sim, p, "huntmaster", ["Spend my hunt points.", "A sunken casket"])
+	check(p.count("sunken_casket") == 1, "bought at the huntmaster's")

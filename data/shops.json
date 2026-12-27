@@ -811,5 +811,44 @@
     "rep": 200
    }
   ]
+ },
+ "stall_smith": {
+  "name": "Hedda's stall",
+  "stock": [
+   "pickaxe",
+   "hatchet",
+   "bronze_bar",
+   "iron_bar",
+   "steel_bar",
+   "iron_longsword",
+   "steel_longsword"
+  ]
+ },
+ "stall_food": {
+  "name": "Osk's stall",
+  "stock": [
+   "bread",
+   "cooked_trout",
+   "cooked_sturgeon",
+   "healing_draught",
+   "fishing_net"
+  ]
+ },
+ "stall_bows": {
+  "name": "Wenna's stall",
+  "stock": [
+   "arrows",
+   "ash_shortbow",
+   "oak_shortbow",
+   "yew_longbow"
+  ]
+ },
+ "stall_runes": {
+  "name": "Ambrel's stall",
+  "stock": [
+   "sigil_stone",
+   "resonance_crystal",
+   "pilgrim_scepter"
+  ]
  }
 }

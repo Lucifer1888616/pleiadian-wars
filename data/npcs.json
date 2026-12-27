@@ -7295,5 +7295,450 @@
   "wander": 0,
   "level": 0,
   "hp": 1
+ },
+ "stall_smith": {
+  "name": "Hedda, ironmonger",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#c89878",
+   "cloth": "#8a5a2a",
+   "hair": "#3a2618",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "apron": "#6a4426"
+ },
+ "stall_food": {
+  "name": "Osk, victualler",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#c89878",
+   "cloth": "#4a6a7a",
+   "hair": "#3a2618",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "apron": "#6a4426"
+ },
+ "stall_bows": {
+  "name": "Wenna, fletcher",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#c89878",
+   "cloth": "#4a6a7a",
+   "hair": "#3a2618",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "apron": "#6a4426"
+ },
+ "stall_runes": {
+  "name": "Ambrel, sigil-seller",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#c89878",
+   "cloth": "#4a6a7a",
+   "hair": "#3a2618",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {},
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "apron": "#6a4426"
+ },
+ "huntmaster": {
+  "name": "Garran, huntmaster",
+  "look": "human",
+  "hostile": false,
+  "colors": {
+   "skin": "#a06a48",
+   "cloth": "#3a5a2a",
+   "hair": "#8a8478",
+   "eyes": "#4a2f1e"
+  },
+  "wears": {
+   "weapon": "yew_longbow",
+   "cape": "wool_cape"
+  },
+  "wander": 0,
+  "level": 0,
+  "hp": 1,
+  "beard": "#8a8478",
+  "prey": [
+   [
+    "chicken",
+    1,
+    "Goldmere Fields"
+   ],
+   [
+    "sheep",
+    1,
+    "Goldmere Fields"
+   ],
+   [
+    "cow",
+    2,
+    "Goldmere Fields"
+   ],
+   [
+    "goblin",
+    3,
+    "Greenriver Village"
+   ],
+   [
+    "giant_rat",
+    4,
+    "Under Aurelheim"
+   ],
+   [
+    "cultist_scout",
+    7,
+    "Greenriver Village"
+   ],
+   [
+    "cave_bat",
+    9,
+    "Deepdelve Mine"
+   ],
+   [
+    "reef_crab",
+    12,
+    "The Isle of Tides"
+   ],
+   [
+    "skeleton",
+    12,
+    "The Sunken Crypt"
+   ],
+   [
+    "wild_boar",
+    12,
+    "Eastwold Forest"
+   ],
+   [
+    "dire_wolf",
+    14,
+    "Kingdom of Aurelheim"
+   ],
+   [
+    "scarab",
+    16,
+    "Kingdom of Nefershal"
+   ],
+   [
+    "bandit",
+    18,
+    "Blackmoor Keep"
+   ],
+   [
+    "sand_serpent",
+    18,
+    "Kingdom of Nefershal"
+   ],
+   [
+    "cube_parasite",
+    20,
+    "Greenriver Village"
+   ],
+   [
+    "sky_hare_wolf",
+    20,
+    "The Skyfields"
+   ],
+   [
+    "tomb_guardian",
+    20,
+    "Kingdom of Nefershal"
+   ],
+   [
+    "bandit_archer",
+    22,
+    "Blackmoor Keep"
+   ],
+   [
+    "obsidian_legionary",
+    22,
+    "The Obsidian Marches"
+   ],
+   [
+    "raider",
+    22,
+    "Ironvale under Siege"
+   ],
+   [
+    "river_crocodile",
+    22,
+    "Kingdom of Nefershal"
+   ],
+   [
+    "brown_bear",
+    24,
+    "Eastwold Forest"
+   ],
+   [
+    "field_boar",
+    24,
+    "The Skyfields"
+   ],
+   [
+    "legion_archer",
+    24,
+    "The Obsidian Marches"
+   ],
+   [
+    "mist_drifter",
+    24,
+    "Lantern Isle"
+   ],
+   [
+    "black_priest",
+    26,
+    "The Obsidian Marches"
+   ],
+   [
+    "swamp_adder",
+    26,
+    "Marrowfen"
+   ],
+   [
+    "cave_spider",
+    28,
+    "Glowmoss Cavern"
+   ],
+   [
+    "corrupted_knight",
+    30,
+    "The Obsidian Marches"
+   ],
+   [
+    "glass_spider",
+    30,
+    "The Silverwood"
+   ],
+   [
+    "pale_wolf",
+    30,
+    "The Pale Wilderness"
+   ],
+   [
+    "bog_lurker",
+    32,
+    "Marrowfen"
+   ],
+   [
+    "pale_wraith",
+    32,
+    "The Pale Wilderness"
+   ],
+   [
+    "marsh_snapper",
+    34,
+    "Reedmarsh"
+   ],
+   [
+    "cinder_salamander",
+    36,
+    "Emberholm"
+   ],
+   [
+    "hill_troll",
+    36,
+    "The Thornhills"
+   ],
+   [
+    "crystal_guardian",
+    38,
+    "The Pale Wilderness"
+   ],
+   [
+    "rime_troll",
+    38,
+    "The Pale Wilderness"
+   ],
+   [
+    "architect_sentinel",
+    40,
+    "The Pale Wilderness"
+   ],
+   [
+    "ash_hound",
+    40,
+    "The Tallow Fields"
+   ],
+   [
+    "barrow_wight",
+    40,
+    "The Sunken Crypt"
+   ],
+   [
+    "shore_crab",
+    40,
+    "The Coral Terraces"
+   ],
+   [
+    "star_sentinel",
+    44,
+    "The Mirror Mere"
+   ],
+   [
+    "tithe_zealot",
+    44,
+    "The Tallow Fields"
+   ],
+   [
+    "rock_golem",
+    45,
+    "Deepdelve Mine"
+   ],
+   [
+    "scrap_crawler",
+    45,
+    "The Scrap Flats"
+   ],
+   [
+    "dune_adder",
+    46,
+    "The Redstone Hills"
+   ],
+   [
+    "clay_walker",
+    48,
+    "The Reading Stones"
+   ],
+   [
+    "survey_drone",
+    50,
+    "The Scrap Flats"
+   ],
+   [
+    "barrow_knight",
+    52,
+    "Starfall Downs"
+   ],
+   [
+    "deserter",
+    52,
+    "The Redstone Hills"
+   ],
+   [
+    "iron_stalker",
+    52,
+    "The Iron Wood"
+   ],
+   [
+    "castle_sentry",
+    55,
+    "Blackmoor"
+   ],
+   [
+    "audit_hound",
+    56,
+    "The Glass Forest"
+   ],
+   [
+    "drowned",
+    58,
+    "The Drowned City"
+   ],
+   [
+    "scoria_brute",
+    58,
+    "The Scoria Hills"
+   ],
+   [
+    "peak_wraith",
+    60,
+    "The Crown Peaks"
+   ],
+   [
+    "glass_reckoner",
+    62,
+    "The Glass Forest"
+   ],
+   [
+    "legion_revenant",
+    62,
+    "The Pit Marsh"
+   ],
+   [
+    "ash_golem",
+    66,
+    "The Ashen Mountains"
+   ],
+   [
+    "pit_wyrm",
+    68,
+    "The Pit Marsh"
+   ],
+   [
+    "tally_engine",
+    68,
+    "The Coolant Mere"
+   ],
+   [
+    "void_husk",
+    68,
+    "The Hollow Reach"
+   ],
+   [
+    "choir_adept",
+    74,
+    "The Archive Fields"
+   ],
+   [
+    "face_inquisitor",
+    74,
+    "The Crimson Peaks"
+   ],
+   [
+    "tide_engine",
+    74,
+    "The Drowned City"
+   ],
+   [
+    "peak_gargoyle",
+    80,
+    "The Crimson Peaks"
+   ],
+   [
+    "proof_sentinel",
+    80,
+    "The Antenna Heights"
+   ],
+   [
+    "salt_seraph",
+    84,
+    "The Dry Throne"
+   ],
+   [
+    "hollow_priest",
+    86,
+    "The Sixth Face"
+   ],
+   [
+    "antenna_seraph",
+    88,
+    "The Antenna Heights"
+   ],
+   [
+    "null_husk",
+    96,
+    "The Null Throne"
+   ]
+  ]
  }
 }

@@ -127,6 +127,19 @@ func _play(quest: String) -> String:
 				"" if said.is_empty() else " said: " + said[-1]]
 	return "too long. At %s %s, wants: %s, journal %s" % [p.map_id, p.pos, doing, p.quests.get(quest)]
 
+## A full pack is thinned as a player would: a find is opened, else a meal left.
+func _make_room() -> void:
+	if p.free_slots() > 0 or p.ui.type != "":
+		return
+	for i in p.inv.size():
+		if p.inv[i] != null and DB.item(p.inv[i][0]).has("open"):
+			sim.command(1, {"t": "item", "slot": i, "action": "open"})
+			return
+	for i in p.inv.size():
+		if p.inv[i] != null and DB.item(p.inv[i][0]).has("heal"):
+			sim.command(1, {"t": "item", "slot": i, "action": "drop"})
+			return
+
 ## Steps off ground that is about to erupt, as a player is told to.
 func _dodge() -> bool:
 	var danger: Array = []
@@ -157,6 +170,7 @@ func _eat() -> void:
 
 func _act(quest: String, def: Dictionary, target: Dictionary) -> void:
 	_eat()
+	_make_room()
 	if _dodge():
 		return
 	if p.ui.type == "dialogue":

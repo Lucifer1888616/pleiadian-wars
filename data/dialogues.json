@@ -29962,5 +29962,293 @@
     ]
    }
   }
+ },
+ "stall_smith": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "topic_0": {
+    "text": "Better since the roads opened. Everyone comes through this square sooner or later.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Iron for those who won't dig it.",
+    "options": [
+     {
+      "text": "How is trade?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Let me see your wares.",
+      "do": [
+       [
+        "shop",
+        "stall_smith"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "stall_food": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "topic_0": {
+    "text": "Better since the roads opened. Everyone comes through this square sooner or later.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Hot, mostly.",
+    "options": [
+     {
+      "text": "How is trade?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Let me see your wares.",
+      "do": [
+       [
+        "shop",
+        "stall_food"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "stall_bows": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "topic_0": {
+    "text": "Better since the roads opened. Everyone comes through this square sooner or later.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Straight shafts, honest price.",
+    "options": [
+     {
+      "text": "How is trade?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Let me see your wares.",
+      "do": [
+       [
+        "shop",
+        "stall_bows"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "stall_runes": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "topic_0": {
+    "text": "Better since the roads opened. Everyone comes through this square sooner or later.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "Stones that answer, if you can ask.",
+    "options": [
+     {
+      "text": "How is trade?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Let me see your wares.",
+      "do": [
+       [
+        "shop",
+        "stall_runes"
+       ]
+      ]
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
+ },
+ "huntmaster": {
+  "entry": [
+   {
+    "node": "hello"
+   }
+  ],
+  "nodes": {
+   "topic_0": {
+    "text": "Coin and hardiness when the last one falls, and hunt points: more for harder quarry, five times as many on every tenth hunt.",
+    "options": [
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "hello": {
+    "text": "There is always something that wants thinning. Take a hunt, finish it, spend what you earn.",
+    "options": [
+     {
+      "text": "Give me a hunt.",
+      "do": [
+       [
+        "hunt"
+       ]
+      ]
+     },
+     {
+      "text": "Call off this hunt (2 points).",
+      "do": [
+       [
+        "hunt_drop"
+       ]
+      ]
+     },
+     {
+      "text": "Spend my hunt points.",
+      "goto": "rewards"
+     },
+     {
+      "text": "How do hunts pay?",
+      "goto": "topic_0"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   },
+   "rewards": {
+    "text": "Points well earned are points well spent.",
+    "options": [
+     {
+      "text": "Hunter's cloak (25 points)",
+      "do": [
+       [
+        "redeem",
+        "hunter_cape",
+        25
+       ]
+      ],
+      "goto": "rewards"
+     },
+     {
+      "text": "Hunter's hood (35 points)",
+      "do": [
+       [
+        "redeem",
+        "hunter_head",
+        35
+       ]
+      ],
+      "goto": "rewards"
+     },
+     {
+      "text": "Hunter's leggings (50 points)",
+      "do": [
+       [
+        "redeem",
+        "hunter_legs",
+        50
+       ]
+      ],
+      "goto": "rewards"
+     },
+     {
+      "text": "Hunter's coat (70 points)",
+      "do": [
+       [
+        "redeem",
+        "hunter_body",
+        70
+       ]
+      ],
+      "goto": "rewards"
+     },
+     {
+      "text": "A sunken casket (6 points)",
+      "do": [
+       [
+        "redeem",
+        "sunken_casket",
+        6
+       ]
+      ],
+      "goto": "rewards"
+     },
+     {
+      "text": "Something else.",
+      "goto": "hello"
+     },
+     {
+      "text": "Farewell."
+     }
+    ]
+   }
+  }
  }
 }

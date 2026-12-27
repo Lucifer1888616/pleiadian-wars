@@ -2865,5 +2865,158 @@
   "kind": "station",
   "task": true,
   "done": "It offers to keep you for ever. It does not say as what."
+ },
+ "delve_door": {
+  "name": "Door of the Delvers' Guild",
+  "model": "doorway",
+  "color": "#c8a060",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "delvers_guild",
+  "arrive": [
+   19,
+   32
+  ],
+  "require": {
+   "skill": [
+    "mining",
+    60
+   ]
+  }
+ },
+ "delve_door_out": {
+  "name": "Way out",
+  "model": "doorway",
+  "color": "#c8a060",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   317,
+   190
+  ],
+  "require": {}
+ },
+ "angle_door": {
+  "name": "Door of the Anglers' Guild",
+  "model": "doorway",
+  "color": "#50b0c8",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "anglers_guild",
+  "arrive": [
+   19,
+   32
+  ],
+  "require": {
+   "skill": [
+    "fishing",
+    60
+   ]
+  }
+ },
+ "angle_door_out": {
+  "name": "Way out",
+  "model": "doorway",
+  "color": "#50b0c8",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   316,
+   260
+  ],
+  "require": {}
+ },
+ "grove_gate": {
+  "name": "Gate of the Woodwrights' Grove",
+  "model": "doorway",
+  "color": "#6a9a3a",
+  "action": "Enter",
+  "kind": "station",
+  "dest": "wood_guild",
+  "arrive": [
+   19,
+   32
+  ],
+  "require": {
+   "skill": [
+    "woodcutting",
+    60
+   ]
+  }
+ },
+ "grove_gate_out": {
+  "name": "Way out",
+  "model": "doorway",
+  "color": "#6a9a3a",
+  "action": "Leave",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   317,
+   105
+  ],
+  "require": {}
+ },
+ "gate_asterra": {
+  "name": "Gate to Asterra",
+  "model": "portal",
+  "color": "#8aa0ff",
+  "action": "Step through",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   490,
+   111
+  ],
+  "require": {
+   "seen": "asterra"
+  }
+ },
+ "gate_thalmar": {
+  "name": "Gate to Thalmar",
+  "model": "portal",
+  "color": "#30c8b8",
+  "action": "Step through",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   490,
+   329
+  ],
+  "require": {
+   "seen": "thalmar"
+  }
+ },
+ "gate_vezzhar": {
+  "name": "Gate to Vezzhar",
+  "model": "portal",
+  "color": "#e8404a",
+  "action": "Step through",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   774,
+   111
+  ],
+  "require": {
+   "seen": "vezzhar"
+  }
+ },
+ "gate_axiom": {
+  "name": "Gate to Axiom",
+  "model": "portal",
+  "color": "#50f0d0",
+  "action": "Step through",
+  "kind": "station",
+  "dest": "world",
+  "arrive": [
+   774,
+   329
+  ],
+  "require": {
+   "seen": "axiom"
+  }
  }
 }

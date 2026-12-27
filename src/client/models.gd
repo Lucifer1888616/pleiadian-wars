@@ -2159,6 +2159,16 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 				b.box(Vector3(x, 1.12, 0.23), Vector3(0.07, 0.07, 0.04), color)
 			b.box(Vector3(0, 0.86, 0.245), Vector3(0.06, 0.22, 0.03), color)
 			b.frustum(Vector3(0, 1.7, 0), 0.26, 0.0, 0.34, 4, Color("#2a1c30"), PI / 4.0)
+		"portal":
+			# two piers, a lintel and a sheet of coloured light between
+			b.tex = "brick"
+			for x in [-0.55, 0.55]:
+				b.box(Vector3(x, 0.8, 0), Vector3(0.26, 1.6, 0.34), stone.darkened(0.15))
+			b.box(Vector3(0, 1.72, 0), Vector3(1.5, 0.28, 0.4), stone)
+			b.tex = "grain"
+			for i in 3:
+				b.box(Vector3(0, 0.8, 0), Vector3(0.82 - i * 0.24, 1.5 - i * 0.4, 0.05 + i * 0.012), color.lightened(i * 0.25))
+			b.blob(Vector3(0, 2.05, 0), Vector3(0.14, 0.14, 0.14), color, 7, 0.0)
 		"waypost":
 			for x in [-0.55, 0.55]:
 				b.box(Vector3(x, 0.75, 0), Vector3(0.18, 1.5, 0.18), wood)
@@ -2519,6 +2529,38 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 			_mountain(b, at)
 		"volcano":
 			_volcano(b, at)
+		"fountain":
+			var fc := at + Vector3(0.5, 0, 0.5)
+			b.tex = "brick"
+			b.frustum(fc, 1.45, 1.4, 0.45, 14, stone.lightened(0.1))
+			b.frustum(fc + Vector3(0, 0.45, 0), 1.2, 1.2, 0.02, 14, Color("#50a8d8"))
+			b.frustum(fc + Vector3(0, 0.3, 0), 0.28, 0.2, 1.2, 8, stone)
+			b.frustum(fc + Vector3(0, 1.5, 0), 0.3, 0.62, 0.22, 10, stone.lightened(0.15))
+			b.frustum(fc + Vector3(0, 1.72, 0), 0.52, 0.52, 0.02, 10, Color("#8ad0f0"))
+			b.blob(fc + Vector3(0, 2.05, 0), Vector3(0.14, 0.34, 0.14), Color("#c8ecff"), 6, 0.2)
+		"stall":
+			var sc := at + Vector3(1.0, 0, 0.5)
+			var cloth: Color = [Color("#b83030"), Color("#2f6ab0"), Color("#3a8a3a"), Color("#c89020")][absi(hash(Vector2i(int(at.x), int(at.z)))) % 4]
+			b.tex = "plank"
+			b.box(sc + Vector3(0, 0.45, 0.2), Vector3(2.5, 0.12, 0.7), timber.lightened(0.15))
+			b.box(sc + Vector3(0, 0.22, 0.45), Vector3(2.4, 0.44, 0.08), timber)
+			for x in [-1.25, 1.25]:
+				for z in [-0.55, 0.55]:
+					b.box(sc + Vector3(x, 0.9, z), Vector3(0.1, 1.8, 0.1), timber)
+			b.tex = "cloth"
+			for i in 6:
+				var tone := cloth if i % 2 == 0 else Color("#f0e8d0")
+				b.box(sc + Vector3(-1.1 + i * 0.44, 1.86, 0), Vector3(0.44, 0.09, 1.4), tone)
+				b.box(sc + Vector3(-1.1 + i * 0.44, 1.72, 0.72), Vector3(0.44, 0.22, 0.05), tone)
+			for i in 5:
+				b.blob(sc + Vector3(-0.9 + i * 0.45, 0.6, 0.2), Vector3(0.14, 0.11, 0.14), [Color("#d8a040"), Color("#a84830"), Color("#8a9a50")][i % 3], 6, 0.15)
+		"lamp":
+			var lc := at + Vector3(0.5, 0, 0.5)
+			b.tex = "metal"
+			b.frustum(lc, 0.16, 0.09, 0.18, 8, Color("#3a3c44"))
+			b.box(lc + Vector3(0, 1.0, 0), Vector3(0.08, 1.9, 0.08), Color("#3a3c44"))
+			b.box(lc + Vector3(0, 2.1, 0), Vector3(0.26, 0.3, 0.26), Color("#ffd870"))
+			b.frustum(lc + Vector3(0, 2.26, 0), 0.22, 0.0, 0.18, 4, Color("#3a3c44"))
 		"great_tree":
 			_great_tree(b, at)
 		"crystal_spire":

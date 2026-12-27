@@ -2992,6 +2992,54 @@
    "output": "sunwood_scepter",
    "qty": 1,
    "burn": false
+  },
+  {
+   "name": "Cut sapphire",
+   "skill": "crafting",
+   "level": 1,
+   "xp": 50,
+   "inputs": {
+    "uncut_sapphire": 1
+   },
+   "output": "cut_sapphire",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Cut emerald",
+   "skill": "crafting",
+   "level": 25,
+   "xp": 80,
+   "inputs": {
+    "uncut_emerald": 1
+   },
+   "output": "cut_emerald",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Cut ruby",
+   "skill": "crafting",
+   "level": 40,
+   "xp": 120,
+   "inputs": {
+    "uncut_ruby": 1
+   },
+   "output": "cut_ruby",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Cut diamond",
+   "skill": "crafting",
+   "level": 55,
+   "xp": 180,
+   "inputs": {
+    "uncut_diamond": 1
+   },
+   "output": "cut_diamond",
+   "qty": 1,
+   "burn": false
   }
  ],
  "loom": [

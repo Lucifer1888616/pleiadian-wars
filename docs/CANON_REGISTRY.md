@@ -144,6 +144,13 @@ of the Six Faces, all their commanders, vows and armour.
 New for the game: the Hearthstone of Aurelheim, the Book of the Way Home, and
 Bree the quartermaster.
 
+### The square, the guilds and the hunts
+
+New for the game: the market of Aurelheim and its stallholders, the gates, the
+Delvers', Anglers' and Woodwrights' guilds, the rare finds, Garran the
+Huntmaster and the hunter's gear; the volcanoes, great trees, glass spires and
+stone rings of the landscape.
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and

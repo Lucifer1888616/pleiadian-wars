@@ -491,6 +491,11 @@ func show_guide(skill: String) -> void:
 ## What is in hand, what can be taken up and where, and what is behind you.
 func _journal(you: Dictionary) -> void:
 	var quests := DB.table("quests")
+	var hunt: Dictionary = you.get("hunt", {})
+	if not hunt.is_empty():
+		_tab_box.add_child(_label("Hunt: %d/%d %s" % [int(hunt.total) - int(hunt.left), hunt.total, DB.table("npcs")[hunt.foe].name], Color("#8dffc0"), 200))
+	if int(you.get("hunt_points", 0)) > 0:
+		_tab_box.add_child(_label("Hunt points: %d" % you.hunt_points, Color("#d8ccae"), 200))
 	_tab_box.add_child(_label("Click a quest to be led to it.", Color("#a89c80"), 200))
 	var active := Wayfinder.active(you)
 	if not active.is_empty():
@@ -856,6 +861,8 @@ func _inventory_entries(slot: int, item: String) -> Array:
 				entries.append(["Eat", item_cmd.call("eat")])
 			if def.get("recall", false):
 				entries.append(["Read", item_cmd.call("read")])
+			if def.has("open"):
+				entries.append(["Open", item_cmd.call("open")])
 			entries.append(["Drop", item_cmd.call("drop")])
 			entries.append(["Drop all of these", send.call({"t": "drop_all", "slot": slot})])
 	entries.append(["Examine", func(): log_line("%s. Worth about %d stellar marks." % [def.name, def.value])])
@@ -878,7 +885,7 @@ func _refresh_tab() -> void:
 		_tab_buttons[key].queue_redraw()
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
-		"quests": [you.quests, you.inv, you.faction, you.lore, you.marks, tracked, _show_done, _show_all, you.level, snapshot.map, minimap.centre / 24], "combat": [you.stance, you.retaliate, you.equip.get("weapon", ""), you.level], "magic": [you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
+		"quests": [you.quests, you.get("hunt", {}), you.inv, you.faction, you.lore, you.marks, tracked, _show_done, _show_all, you.level, snapshot.map, minimap.centre / 24], "combat": [you.stance, you.retaliate, you.equip.get("weapon", ""), you.level], "magic": [you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
 		"sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, hints.enabled, online, you.friends]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:

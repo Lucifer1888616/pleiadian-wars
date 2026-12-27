@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Aurelheim's square is paved, with a fountain, four stalls, a row of bank
+  booths, and gates to any continent you have already reached by boat.
+- A bank within 34 tiles of every training ground, and three skill guilds at
+  level 60 (Delvers, Anglers, Woodwrights) with richer ground and their own.
+- Rare finds while gathering (gems to cut, bird's nests, seed pouches, sunken
+  caskets) and a rare drop from creatures of level 15 and up.
+- Garran the Huntmaster: kill tasks for coin, hardiness and hunt points to
+  spend on hunter's gear. Save version 10, protocol 45.
 - The land: winding roads, rivers from the high ground to the sea with fords,
   mountain ranges on rising ground, beaches, borders that wander, groves and
   clearings, and volcanoes, great trees, glass spires and stone rings.

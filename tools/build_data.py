@@ -20,6 +20,7 @@ from training import train
 from trimming import set_trimming
 from hub import found_hub
 from landscape import raise_hills
+from grind import grow_rewards, wire_hunts
 from continents import raise_continents
 from darklands import raise_darklands
 from knighthoods import found_knighthoods
@@ -1669,6 +1670,7 @@ raise_hills(globals())
 raise_continents(globals())
 raise_darklands(globals())
 found_knighthoods(globals())
+grow_rewards(globals())
 
 for who, said in TALK.items():
     assert who in N, who
@@ -1760,6 +1762,8 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
     entry.append({"node": "hello"})
     D[npc] = dict(entry=entry, nodes=nodes)
 
+wire_hunts(D)
+
 def dump(name, data):
     (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")
 
@@ -1779,6 +1783,9 @@ def how_to_get(k):
     ways += [f"dropped by {n['name']}" for n in N.values() for d in n.get("drops", []) if d["item"] == k]
     ways += [f"sold: {s['name']}" for s in SHOPS.values() for e in s["stock"] if (e["item"] if isinstance(e, dict) else e) == k]
     ways += [f"quest: {q['name']}" for q in Q.values() if k in q["reward"].get("items", {})]
+    ways += ["a rare find"] if k.startswith("uncut_") or k in ("bird_nest", "seed_pouch") else []
+    ways += [f"from a {I[s]['name'].lower()}" for s in I if any(e[0] == k for e in I[s].get("open", []))]
+    ways += ["hunt points from Garran"] if k.startswith("hunter_") else []
     if k in ("pickaxe", "hatchet", "fishing_net", "bread", "copper_coin", "bronze_shortsword", "traveller_tunic", "traveller_hose", "book_of_return"):
         ways.append("starting kit")
     return "; ".join(dict.fromkeys(ways)) or "**not yet obtainable**"

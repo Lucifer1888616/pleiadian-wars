@@ -7,6 +7,9 @@ const RATE := 11025
 const SETTINGS := "user://audio.json"
 ## Root note, scale steps and seconds per note for each region's loop.
 const THEMES := {
+	"delvers_guild": [50, [0, 2, 3, 7, 10], 0.46, 411],
+	"anglers_guild": [57, [0, 2, 4, 7, 9], 0.56, 523],
+	"wood_guild": [62, [0, 2, 4, 7, 11], 0.5, 637],
 	"karath_citadel": [43, [0, 1, 4, 7, 8], 0.60, 574],
 	"cathedral_nave": [55, [0, 2, 4, 7, 11], 0.50, 727],
 	"slag_warrens": [41, [0, 1, 5, 7, 8], 0.66, 482],

@@ -4,7 +4,7 @@ extends RefCounted
 
 const INV_SIZE := 28
 const EQUIP_SLOTS := ["head", "neck", "cape", "body", "weapon", "shield", "legs", "hands", "feet", "ring"]
-const SAVE_VERSION := 9
+const SAVE_VERSION := 10
 const SEA_MARGIN := 60  # how far the continent moved when the sea came round it
 const SPECIES := {
 	"human": "Amentharan Human", "pleiadian": "Pleiadian", "amphibinoid": "Amphibinoid Reptilian",
@@ -52,6 +52,9 @@ var devotion := 11
 var run := false
 const BOOK := "book_of_return"
 const RECHARGE := 1000  # ten minutes of play, in ticks
+var hunt := {}  # {foe, left, total}, while the Huntmaster's task is in hand
+var hunt_points := 0
+var hunts_done := 0
 var recall := 0  # ticks until the book home has gathered itself again
 var dash := false  # running just this once, however the run orb is set
 var energy := 100
@@ -195,7 +198,7 @@ func to_save() -> Dictionary:
 	return {"version": SAVE_VERSION, "map": map_id, "x": pos.x, "y": pos.y, "xp": xp.duplicate(), "hp": hp,
 		"devotion": devotion, "run": run, "energy": energy, "inv": inv.duplicate(true), "species": species,
 		"created": created, "faction": faction.duplicate(), "lore": lore.duplicate(), "marks": marks.duplicate(), "equip": equip.duplicate(), "look": look.duplicate(),
-		"stance": stance, "retaliate": retaliate, "aboard": aboard, "faith": faith, "recall": recall, "bank": bank.duplicate(), "quests": quests.duplicate(true), "friends": friends.duplicate(), "spell": spell}
+		"stance": stance, "retaliate": retaliate, "aboard": aboard, "faith": faith, "recall": recall, "hunt": hunt.duplicate(), "hunt_points": hunt_points, "hunts_done": hunts_done, "bank": bank.duplicate(), "quests": quests.duplicate(true), "friends": friends.duplicate(), "spell": spell}
 
 ## Turns a version 1 (science-fiction) save into this one: experience carries
 ## over to the matching skills; items and quests of that world do not exist here.
@@ -240,7 +243,7 @@ static func migrate(d: Dictionary) -> Dictionary:
 				shift.call(pile)
 		# Version 7 grew the continent, and two islands moved out to make room.
 		# Version 8 added armour trimming, which starts untrained. Version 9 the
-		# book home, which starts charged.
+		# book home, which starts charged. Version 10 hunts, none yet taken.
 		var moved_out := func(entry: Variant):
 			if entry is Dictionary and as_str(entry.get("map")) == "world":
 				var at := Vector2i(as_int(entry.get("x")), as_int(entry.get("y")))
@@ -339,6 +342,12 @@ func load_save(saved_game: Dictionary) -> void:
 	stance = chosen if chosen in STANCES else "accurate"
 	aboard = as_flag(d.get("aboard"), false)
 	recall = clampi(as_int(d.get("recall")), 0, RECHARGE)
+	hunt = {}
+	var task := as_dict(d.get("hunt"))
+	if DB.table("npcs").has(as_str(task.get("foe"))) and as_int(task.get("left")) > 0:
+		hunt = {"foe": task.foe, "left": mini(as_int(task.left), 999), "total": clampi(as_int(task.get("total")), 1, 999)}
+	hunt_points = clampi(as_int(d.get("hunt_points")), 0, 1000000)
+	hunts_done = clampi(as_int(d.get("hunts_done")), 0, 1000000)
 	var held := as_str(d.get("faith"))
 	faith = held if DB.table("faiths").has(held) else ""
 	retaliate = as_flag(d.get("retaliate"), true)
