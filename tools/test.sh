@@ -5,6 +5,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 GODOT="${GODOT:-godot}"
+# Nothing is drawn on top of anything else.
+python3 tools/placement.py --list
 saves="user://test-server-$$"
 "$GODOT" --headless --path . --import >/dev/null 2>&1
 # Every script must compile: the rule tests never load the drawing code.

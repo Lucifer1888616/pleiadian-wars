@@ -23,6 +23,7 @@ from landscape import raise_hills
 from grind import grow_rewards, wire_hunts
 from clues import lay_trails
 from skilling import set_skilling
+from tidy import tidy
 from diaries import keep_diaries
 from continents import raise_continents
 from darklands import raise_darklands
@@ -1772,6 +1773,8 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
     D[npc] = dict(entry=entry, nodes=nodes)
 
 wire_hunts(D)
+
+tidy(globals())
 
 def dump(name, data):
     (OUT / f"{name}.json").write_text(json.dumps(data, indent=1) + "\n")

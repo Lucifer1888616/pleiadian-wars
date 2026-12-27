@@ -340,7 +340,10 @@ func _grow(square: Vector2i) -> void:
 
 ## One building, added to its chunk's mesh.
 func _raise(s: Dictionary, b: Models.Builder, root: Node3D, key: Vector2i) -> void:
-	var at := terrain.on_ground(s.pos)
+	# A building stands on the lowest ground under it; a crag, which has broad
+	# skirts of its own, on the ground at its middle.
+	var at := terrain.on_ground(s.pos) - Vector3(0, 0.15, 0) if Terrain.RAISED.has(s.type) \
+		else terrain.footing(s.pos, GameMap.STRUCTURES[s.type])
 	b.tex = "grain"
 	if s.type == "minhapi_statue" or s.type == "statue_small":
 		var statue := Models.statue()
@@ -353,6 +356,9 @@ func _raise(s: Dictionary, b: Models.Builder, root: Node3D, key: Vector2i) -> vo
 		var node := roof.node()
 		root.add_child(node)
 		_roofs.append({"node": node, "at": at, "chunk": key})
+	elif s.type == "hill" or s.type == "ashhill":
+		var ground: Array = map.ground_at_spot(s.pos).ground
+		Models.hill(b, at, Color(ground[0]))
 	else:
 		Models.structure(b, s.type, at)
 

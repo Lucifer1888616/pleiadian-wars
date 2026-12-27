@@ -81,11 +81,21 @@ func _init(map_id: String) -> void:
 			for y in area.y:
 				blocked[origin + Vector2i(x, y)] = true
 		structures.append({"type": entry[0], "pos": at})
-	_scatter(keep)
+	# Nothing sprouts against a wall, where its boughs would pass through it.
+	var yards := {}
+	for s in structures:
+		if s.type in ["mountain", "hill", "ashhill", "volcano"]:
+			continue
+		var area: Vector2i = STRUCTURES[s.type]
+		var origin: Vector2i = s.pos - (area - Vector2i.ONE) / 2
+		for x in range(-1, area.x + 1):
+			for y in range(-1, area.y + 1):
+				yards[origin + Vector2i(x, y)] = true
+	_scatter(keep, yards)
 
 ## Trees, rocks and the like, so many per region, never crowding what matters.
-func _scatter(keep: Array[Vector2i]) -> void:
-	var reserved := {}
+func _scatter(keep: Array[Vector2i], yards: Dictionary) -> void:
+	var reserved := yards.duplicate()
 	for k in keep:
 		for dx in range(-2, 3):
 			for dy in range(-2, 3):

@@ -2462,7 +2462,7 @@ static func wall(b: Builder, at: Vector3, stone: Color, tile: Vector2i) -> void:
 
 ## A crag over seven tiles by six: three peaks with snow on the tall ones.
 static func _mountain(b: Builder, at: Vector3) -> void:
-	var c := at + Vector3(0.5, -0.4, 1.0)
+	var c := at + Vector3(0.0, -0.4, 0.5)
 	var n := absi(hash(Vector2i(int(at.x), int(at.z))))
 	var rock := Color("#7d766e").darkened((n % 5) * 0.035)
 	b.tex = "rock"
@@ -2481,11 +2481,16 @@ static func _mountain(b: Builder, at: Vector3) -> void:
 		b.frustum(base + Vector3(0.18, shoulder + tall * 0.33, -0.12), wide * 0.26, 0.0, tall * 0.24, 6, crown, turn + 1.0)
 
 ## A rounded rise over five tiles by four, turfed, with a stone or two.
-static func _hill(b: Builder, at: Vector3, burnt: bool = false) -> void:
-	var c := at + Vector3(0.5, -0.3, 1.0)
+static func hill(b: Builder, at: Vector3, ground: Color) -> void:
+	_hill(b, at, ground)
+
+## Turfed, sanded or snowed over as the land about it is.
+static func _hill(b: Builder, at: Vector3, ground: Color) -> void:
+	var c := at + Vector3(0.0, -0.3, 0.5)
 	var n := absi(hash(Vector2i(int(at.x), int(at.z))))
-	var turf := Color((["#4e4448", "#5a4a42", "#46484e", "#5c5450"] if burnt else ["#6f9a4a", "#8a9050", "#9a8a5a", "#758a58"])[n % 4])
-	b.tex = "rock" if burnt else "grass"
+	var turf := ground.darkened(0.04 * (n % 4))
+	# greens take a turf; bare or frozen ground a finer grain
+	b.tex = "grass" if turf.h > 0.18 and turf.h < 0.45 and turf.s > 0.2 else "rock"
 	var tall := 1.3 + (n % 5) * 0.2
 	b.frustum(c, 2.6, 2.0, tall * 0.55, 10, turf.darkened(0.08))
 	b.frustum(c + Vector3(0, tall * 0.55, 0), 2.0, 1.1, tall * 0.3, 10, turf)
@@ -2497,7 +2502,7 @@ static func _hill(b: Builder, at: Vector3, burnt: bool = false) -> void:
 
 ## A cone with a burning throat.
 static func _volcano(b: Builder, at: Vector3) -> void:
-	var c := at + Vector3(0.5, -0.5, 1.0)
+	var c := at + Vector3(0.0, -0.5, 0.5)
 	var rock := Color("#4a3a38")
 	b.tex = "rock"
 	b.frustum(c, 4.8, 3.0, 2.6, 11, rock)
@@ -2512,7 +2517,7 @@ static func _volcano(b: Builder, at: Vector3) -> void:
 
 ## One very old tree, far taller than the wood about it.
 static func _great_tree(b: Builder, at: Vector3) -> void:
-	var c := at + Vector3(0.5, 0, 0.5)
+	var c := at
 	b.tex = "plank"
 	var bark := Color("#6a4a2e")
 	b.frustum(c, 1.0, 0.55, 2.2, 9, bark)
@@ -2540,7 +2545,7 @@ static func _spire(b: Builder, at: Vector3) -> void:
 
 ## A ring of standing stones, older than anyone's account of them.
 static func _stone_ring(b: Builder, at: Vector3) -> void:
-	var c := at + Vector3(0.5, -0.1, 0.5)
+	var c := at + Vector3(0, -0.1, 0)
 	b.tex = "rock"
 	var stone := Color("#9a968c")
 	for i in 9:
@@ -2560,7 +2565,7 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 		"volcano":
 			_volcano(b, at)
 		"fountain":
-			var fc := at + Vector3(0.5, 0, 0.5)
+			var fc := at
 			b.tex = "brick"
 			b.frustum(fc, 1.45, 1.4, 0.45, 14, stone.lightened(0.1))
 			b.frustum(fc + Vector3(0, 0.45, 0), 1.2, 1.2, 0.02, 14, Color("#50a8d8"))
@@ -2569,7 +2574,7 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 			b.frustum(fc + Vector3(0, 1.72, 0), 0.52, 0.52, 0.02, 10, Color("#8ad0f0"))
 			b.blob(fc + Vector3(0, 2.05, 0), Vector3(0.14, 0.34, 0.14), Color("#c8ecff"), 6, 0.2)
 		"stall":
-			var sc := at + Vector3(1.0, 0, 0.5)
+			var sc := at + Vector3(0, 0, 0.5)
 			var cloth: Color = [Color("#b83030"), Color("#2f6ab0"), Color("#3a8a3a"), Color("#c89020")][absi(hash(Vector2i(int(at.x), int(at.z)))) % 4]
 			b.tex = "plank"
 			b.box(sc + Vector3(0, 0.45, 0.2), Vector3(2.5, 0.12, 0.7), timber.lightened(0.15))
@@ -2585,7 +2590,7 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 			for i in 5:
 				b.blob(sc + Vector3(-0.9 + i * 0.45, 0.6, 0.2), Vector3(0.14, 0.11, 0.14), [Color("#d8a040"), Color("#a84830"), Color("#8a9a50")][i % 3], 6, 0.15)
 		"lamp":
-			var lc := at + Vector3(0.5, 0, 0.5)
+			var lc := at
 			b.tex = "metal"
 			b.frustum(lc, 0.16, 0.09, 0.18, 8, Color("#3a3c44"))
 			b.box(lc + Vector3(0, 1.0, 0), Vector3(0.08, 1.9, 0.08), Color("#3a3c44"))
@@ -2598,9 +2603,9 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 		"stone_ring":
 			_stone_ring(b, at)
 		"hill":
-			_hill(b, at)
+			_hill(b, at, Color("#7a9a50"))
 		"ashhill":
-			_hill(b, at, true)
+			_hill(b, at, Color("#4e4448"))
 		"house":
 			_house(b, at, roof)
 		"tower":
@@ -2727,6 +2732,7 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 			b.blob(at + Vector3(0, 1.62, 0.11), Vector3(0.15, 0.17, 0.012), Color("#c8283a"), 8, 0.0)
 			b.box(at + Vector3(0, 1.62, 0.125), Vector3(0.12, 0.12, 0.006), Color("#0e0a12"))
 		"tent":
+			at += Vector3(0, 0, 0.5)  # its ground is two tiles deep
 			var hide := Color("#5a423a") if absi(int(at.x)) % 2 == 0 else Color("#4a3430")
 			var ridge := 1.55
 			b.tex = "cloth"
@@ -2836,6 +2842,7 @@ static func structure(b: Builder, kind: String, at: Vector3, roof: Builder = nul
 			b.tex = "metal"
 			b.blob(c + Vector3(0, 0.35, 0.88), Vector3(0.08, 0.08, 0.02), Color("#f2c84a"), 10, 0.0)
 		"great_gear":
+			at += Vector3(0, 0, 0.5)  # its ground is two tiles deep
 			# a wheel as tall as a house, half sunk in its pit, meshed with a smaller
 			_masonry(b, at + Vector3(0, 0.12, 0), Vector3(3.0, 0.24, 1.6), Color("#5a5048"), 0.24)
 			b.tex = "metal"

@@ -25,6 +25,7 @@ var _buckets := {}  # "kind:chunk" -> tiles, so a patch finds its own quickly
 var _heights := {}  # corner -> height
 var _noise := FastNoiseLite.new()
 var _flat := {}  # tiles that must stay level
+var _calm := {}  # tiles under crags, which only rise smoothly
 
 func _init(region: GameMap) -> void:
 	map = region
@@ -38,9 +39,12 @@ func _init(region: GameMap) -> void:
 	for s in map.structures:
 		var area: Vector2i = GameMap.STRUCTURES[s.type]
 		var origin: Vector2i = s.pos - (area - Vector2i.ONE) / 2
+		# Under a crag the ground is calmed but still rises to meet it; under a
+		# building it is made level.
+		var into: Dictionary = _calm if RAISED.has(s.type) else _flat
 		for x in range(-1, area.x + 1):
 			for y in range(-1, area.y + 1):
-				_flat[origin + Vector2i(x, y)] = true
+				into[origin + Vector2i(x, y)] = true
 
 func theme_at(t: Vector2i) -> Array:
 	var region := map.area_at(t, 6)
@@ -92,8 +96,14 @@ func corner(c: Vector2i) -> float:
 	var h: float = _noise.get_noise_2d(c.x, c.y) * _amplitude(c) * 1.8
 	var wet := false
 	var level := false
-	h += _uplift(c)
+	# Near a range the land stops heaving in mounds of its own, which would
+	# bury the crags, and slopes gently up to them instead.
+	var lift := _uplift(c)
+	var rise := lift * 0.35
+	h *= 1.0 - 0.8 * clampf(lift / 1.2, 0.0, 1.0)
+	var calm := false
 	for d in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
+		calm = calm or _calm.has(c + d)
 		var t: Vector2i = c + d
 		wet = wet or map.water.has(t)
 		level = level or _flat.has(t)
@@ -104,7 +114,11 @@ func corner(c: Vector2i) -> float:
 	if wet:
 		h = WATER_LEVEL - 0.14
 	elif level:
-		h *= 0.15
+		h = (h + rise) * 0.15
+	elif calm:
+		h = h * 0.15 + rise
+	else:
+		h += rise
 	if out > 0.0 and not wet:
 		h += minf(out, 4.0) * 0.55 + _noise.get_noise_2d(c.x * 3.0, c.y * 3.0) * 0.8
 	_heights[c] = h
@@ -120,8 +134,18 @@ func height(x: float, z: float) -> float:
 func on_ground(t: Vector2i) -> Vector3:
 	var x := t.x + 0.5
 	var z := t.y + 0.5
-	# Bridges carry you over the water.
-	return Vector3(x, 0.02 if map.path_tiles.has(t) else height(x, z), z)
+	# Bridges carry you over the water; a road up a slope climbs with it.
+	return Vector3(x, maxf(height(x, z), 0.02) if map.path_tiles.has(t) else height(x, z), z)
+
+## Where a building's foot goes: the lowest ground under it, so that no corner
+## hangs in the air on a slope.
+func footing(at: Vector2i, size: Vector2i) -> Vector3:
+	var origin := at - (size - Vector2i.ONE) / 2
+	var low := height(at.x + 0.5, at.y + 0.5)
+	for x in [origin.x, origin.x + size.x]:
+		for y in [origin.y, origin.y + size.y]:
+			low = minf(low, height(x, y))
+	return Vector3(at.x + 0.5, low, at.y + 0.5)
 
 func _tile_colour(t: Vector2i) -> Color:
 	var rng := hash(t) % 1000 / 1000.0
