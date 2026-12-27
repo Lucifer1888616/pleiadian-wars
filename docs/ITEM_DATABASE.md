@@ -602,3 +602,9 @@
 | Stargazer's cloak | cape | accuracy 4, defence 6 |  | from a great trail casket |
 | Great trail casket |  |  |  | for finishing a trail |
 | Sealed clue scroll |  |  |  | a clue scroll from creatures of level 8 and up |
+| Cloak of Amenthara | cape | power 0, accuracy 1, defence 5 |  | for completing a diary |
+| Cloak of the Four Isles | cape | power 1, accuracy 2, defence 6 |  | for completing a diary |
+| Cloak of Asterra | cape | power 1, accuracy 2, defence 7 |  | for completing a diary |
+| Cloak of Thalmar | cape | power 2, accuracy 3, defence 8 |  | for completing a diary |
+| Cloak of Vezzhar | cape | power 2, accuracy 3, defence 9 |  | for completing a diary |
+| Cloak of Axiom | cape | power 3, accuracy 4, defence 10 |  | for completing a diary |

@@ -488,8 +488,27 @@ const HELP := [
 	["Keeping", "Banks hold what you cannot carry. If you die you keep your three most valuable things; the rest waits where you fell, for a short while."],
 	["Training", "Every skill lists what opens at each level: click it on the skills tab. Guilds open at level 60. Trimming benches put coloured edges on plate."],
 	["Rewards", "Gathering sometimes turns up a gem, nest or casket. Garran in the square sets hunts for points. Creatures drop clue scrolls that start treasure trails."],
+	["Diaries", "Each land has a short list of tasks, on the quest tab. Finish a whole list for its cloak and coins."],
 	["Belonging", "Each religion has a shrine and a first quest, then a knighthood with armour of its own. You may hold one at a time, or none."],
 ]
+
+func show_diaries() -> void:
+	var you: Dictionary = snapshot.you
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(460, 340)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var col := VBoxContainer.new()
+	scroll.add_child(col)
+	var diaries := DB.table("diaries")
+	for key in Diary.order():
+		var diary: Dictionary = diaries[key]
+		var finished: bool = you.marks.has("diary:" + key)
+		col.add_child(_label("%s  %d/%d%s" % [diary.name, Diary.count(diary, you), diary.tasks.size(), "  (complete)" if finished else ""], GOLD))
+		for task in diary.tasks:
+			var ticked := finished or Diary.done(task, you)
+			col.add_child(_label("%s %s" % ["[x]" if ticked else "[  ]", task[0]], Color("#8dffc0") if ticked else Color("#f3e7c9"), 440))
+		col.add_child(_label("Reward: %s and %d coins." % [DB.item(diary.cloak).name, int(diary.coins)], Color("#d8ccae"), 440))
+	_open_info("diaries", "Achievement diaries", scroll)
 
 func show_help() -> void:
 	var scroll := ScrollContainer.new()
@@ -531,6 +550,10 @@ func _journal(you: Dictionary) -> void:
 		_tab_box.add_child(lead)
 	if int(you.get("hunt_points", 0)) > 0:
 		_tab_box.add_child(_label("Hunt points: %d" % you.hunt_points, Color("#d8ccae"), 200))
+	var diaries := DB.table("diaries")
+	var book := _button("Achievement diaries (%d/%d)" % [diaries.keys().filter(func(k): return you.marks.has("diary:" + k)).size(), diaries.size()], show_diaries)
+	book.custom_minimum_size.x = 200
+	_tab_box.add_child(book)
 	_tab_box.add_child(_label("Click a quest to be led to it.", Color("#a89c80"), 200))
 	var active := Wayfinder.active(you)
 	if not active.is_empty():
@@ -929,7 +952,7 @@ func _refresh_tab() -> void:
 		_tab_buttons[key].queue_redraw()
 	var you: Dictionary = snapshot.you
 	var data = {"inventory": [you.inv, you.ui.type], "equipment": [you.equip, you.look], "skills": you.xp,
-		"quests": [you.quests, you.get("riddles", []), you.get("hunt", {}), you.inv, you.faction, you.lore, you.marks, tracked, _show_done, _show_all, you.level, snapshot.map, minimap.centre / 24], "combat": [you.stance, you.retaliate, you.equip.get("weapon", ""), you.level, you.special, you.special_armed], "magic": [you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
+		"quests": [you.quests, you.marks.size(), you.get("riddles", []), you.get("hunt", {}), you.inv, you.faction, you.lore, you.marks, tracked, _show_done, _show_all, you.level, snapshot.map, minimap.centre / 24], "combat": [you.stance, you.retaliate, you.equip.get("weapon", ""), you.level, you.special, you.special_armed], "magic": [you.spell, you.xp.sorcery], "devotion": [you.active, you.xp.devotion, you.xp.resonance, you.quests],
 		"sound": [audio.music_on, audio.sound_on, audio.volume, audio.detail, audio.markers_on, hints.enabled, online, you.friends]}[tab]
 	var stamp := tab + var_to_str(data)
 	if stamp == _tab_stamp:

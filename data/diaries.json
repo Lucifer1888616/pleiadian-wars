@@ -1,0 +1,242 @@
+{
+ "amenthara": {
+  "name": "Amenthara",
+  "tasks": [
+   [
+    "Meet the stranger at Greenriver.",
+    "quest",
+    "stranger"
+   ],
+   [
+    "Own a boat.",
+    "mark",
+    "boat"
+   ],
+   [
+    "Reach Mining 20.",
+    "level",
+    "mining",
+    20
+   ],
+   [
+    "Reach Cooking 20.",
+    "level",
+    "cooking",
+    20
+   ],
+   [
+    "Finish the trimming lessons.",
+    "quest",
+    "trim_lessons"
+   ],
+   [
+    "Finish three of Garran's hunts.",
+    "hunts",
+    3
+   ],
+   [
+    "Defeat the Black Knight of the Marches.",
+    "slew",
+    "black_knight"
+   ]
+  ],
+  "cloak": "diary_cloak_amenthara",
+  "coins": 1000,
+  "rank": 1
+ },
+ "isles": {
+  "name": "The Four Isles",
+  "tasks": [
+   [
+    "Keep the supper on the Isle of Tides.",
+    "quest",
+    "tide_rite"
+   ],
+   [
+    "Light the lamps of Lantern Isle.",
+    "quest",
+    "lantern_rite"
+   ],
+   [
+    "Mend with the menders of Emberholm.",
+    "quest",
+    "ember_rite"
+   ],
+   [
+    "Sight along the Reading Stones.",
+    "quest",
+    "oru_rite"
+   ],
+   [
+    "Reach Sailing 30.",
+    "level",
+    "sailing",
+    30
+   ],
+   [
+    "Finish a treasure trail.",
+    "trails",
+    1
+   ]
+  ],
+  "cloak": "diary_cloak_isles",
+  "coins": 4000,
+  "rank": 2
+ },
+ "asterra": {
+  "name": "Asterra",
+  "tasks": [
+   [
+    "Set foot on Asterra.",
+    "mark",
+    "seen:asterra"
+   ],
+   [
+    "Report to the queen of Caer Astra.",
+    "quest",
+    "ast_landfall"
+   ],
+   [
+    "Bring in Elsbet's wheat.",
+    "quest",
+    "ast_harvest"
+   ],
+   [
+    "Bring down the Old Antler.",
+    "slew",
+    "old_antler"
+   ],
+   [
+    "End the Glass Queen.",
+    "slew",
+    "glass_queen"
+   ],
+   [
+    "Reach Woodcutting 50.",
+    "level",
+    "woodcutting",
+    50
+   ]
+  ],
+  "cloak": "diary_cloak_asterra",
+  "coins": 9000,
+  "rank": 3
+ },
+ "thalmar": {
+  "name": "Thalmar",
+  "tasks": [
+   [
+    "Set foot on Thalmar.",
+    "mark",
+    "seen:thalmar"
+   ],
+   [
+    "Carry the manifest to Kharzum.",
+    "quest",
+    "thl_landfall"
+   ],
+   [
+    "Kill Grath, the Mud Tyrant.",
+    "slew",
+    "mud_tyrant"
+   ],
+   [
+    "Break the Forge Warden.",
+    "slew",
+    "forge_warden"
+   ],
+   [
+    "Reach Fishing 60.",
+    "level",
+    "fishing",
+    60
+   ],
+   [
+    "Finish fifteen hunts.",
+    "hunts",
+    15
+   ]
+  ],
+  "cloak": "diary_cloak_thalmar",
+  "coins": 16000,
+  "rank": 4
+ },
+ "vezzhar": {
+  "name": "Vezzhar",
+  "tasks": [
+   [
+    "Set foot on Vezzhar.",
+    "mark",
+    "seen:vezzhar"
+   ],
+   [
+    "Present yourself to Warden Ozh.",
+    "quest",
+    "vez_landfall"
+   ],
+   [
+    "Kill the Mother of Pits.",
+    "slew",
+    "pit_mother"
+   ],
+   [
+    "Silence the Red Hierarch.",
+    "slew",
+    "red_hierarch"
+   ],
+   [
+    "Reach Smithing 60.",
+    "level",
+    "smithing",
+    60
+   ],
+   [
+    "Finish five treasure trails.",
+    "trails",
+    5
+   ]
+  ],
+  "cloak": "diary_cloak_vezzhar",
+  "coins": 25000,
+  "rank": 5
+ },
+ "axiom": {
+  "name": "Axiom",
+  "tasks": [
+   [
+    "Set foot on Axiom.",
+    "mark",
+    "seen:axiom"
+   ],
+   [
+    "Be logged at the Cathedral of Machines.",
+    "quest",
+    "axi_landfall"
+   ],
+   [
+    "Bring down the Scrap Colossus.",
+    "slew",
+    "scrap_colossus"
+   ],
+   [
+    "Stop the Cantor Prime.",
+    "slew",
+    "cantor_prime"
+   ],
+   [
+    "Reach Crafting 60.",
+    "level",
+    "crafting",
+    60
+   ],
+   [
+    "Unseat the Occupant of the Null Throne.",
+    "slew",
+    "null_throne"
+   ]
+  ],
+  "cloak": "diary_cloak_axiom",
+  "coins": 36000,
+  "rank": 6
+ }
+}

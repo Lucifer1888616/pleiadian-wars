@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1475,7 +1475,7 @@ func _guardians() -> void:
 func _obtainable() -> void:
 	var got := {"burnt_food": true, "cartographers_ring": true, "book_of_return": true}
 	for id in DB.table("items"):
-		if id.begins_with("uncut_") or id.begins_with("hunter_") or id.begins_with("clue_") or id.begins_with("trail_") or id in ["bird_nest", "seed_pouch", "sunken_casket"]:
+		if id.begins_with("uncut_") or id.begins_with("hunter_") or id.begins_with("clue_") or id.begins_with("trail_") or id.begins_with("diary_") or id in ["bird_nest", "seed_pouch", "sunken_casket"]:
 			got[id] = true  # found, or bought with hunt points
 		for row in DB.table("items")[id].get("open", []):
 			got[row[0]] = true  # out of something opened
@@ -2617,3 +2617,46 @@ func _trails() -> void:
 		sim._maybe_clue(p, foe, 20)
 	var got: int = fallen.call() - before
 	check(got >= 3 and got <= 25, "now and then (%d in 700)" % got)
+
+func _diaries() -> void:
+	var sim := Sim.new(191)
+	var p := sim.add_player(1, "Chronicler")
+	p.created = true
+	var diaries := DB.table("diaries")
+	check(Diary.order()[0] == "amenthara" and diaries.size() == 6, "six diaries, the home land first")
+	for key in Diary.order():
+		var diary: Dictionary = diaries[key]
+		p.inv.fill(null)
+		# All but the last task done earns nothing.
+		for i in diary.tasks.size():
+			check(not p.marks.has("diary:" + key), "not before the last of %s" % key)
+			var task: Array = diary.tasks[i]
+			match task[1]:
+				"level":
+					check(task[2] in Skills.names(), "a real skill: " + task[2])
+					p.xp[task[2]] = maxi(p.xp[task[2]], Skills.xp_for_level(int(task[3])))
+				"quest":
+					p.quests[task[2]] = {"stage": 0, "kills": 0, "done": true}
+				"mark":
+					p.marks[task[2]] = "found"
+				"slew":
+					var foe: Array = sim.npcs.values().filter(func(n): return n.type == task[2])
+					check(not foe.is_empty(), "there to be slain: " + task[2])
+					sim._kill_npc(p, foe[0])
+					foe[0].alive = false
+					if not p.marks.has("slew:" + str(task[2])):
+						sim._kill_npc(p, foe[0])  # one stands up again
+				"trails":
+					p.trails = int(task[2])
+				"hunts":
+					p.hunts_done = int(task[2])
+			for t in Sim.DIARY_EVERY:
+				p.hp = p.level("vitality")
+				sim.tick()
+		check(p.marks.has("diary:" + key) and p.count(diary.cloak) == 1, "the %s diary is rewarded" % key)
+	var had: int = p.count("copper_coin")
+	for t in Sim.DIARY_EVERY * 3:
+		sim.tick()
+	check(p.count("copper_coin") == had, "and only once")
+	var back := Sim.new(191).add_player(1, "Again", p.to_save())
+	check(back.marks.has("diary:axiom") and back.marks.has("slew:null_throne"), "what was done is remembered")

@@ -434,8 +434,28 @@ func _discover(p: PlayerState) -> void:
 			p.bank.cartographers_ring = 1
 		p.message("You have walked every named place. A ring for the cartographer.")
 
+const DIARY_EVERY := 10  # ticks between looks at a character's diaries
+
+## Whoever has done all a land's tasks is rewarded, once.
+func _keep_diaries(p: PlayerState) -> void:
+	var you := {"xp": p.xp, "quests": p.quests, "marks": p.marks, "trails": p.trails, "hunts_done": p.hunts_done}
+	var diaries := DB.table("diaries")
+	for key in diaries:
+		var diary: Dictionary = diaries[key]
+		if p.marks.has("diary:" + key) or Diary.count(diary, you) < diary.tasks.size():
+			continue
+		p.marks["diary:" + key] = "done"
+		if p.add_item(diary.cloak, 1) == 0:
+			p.bank[diary.cloak] = 1
+		var coins := int(diary.coins)
+		if p.add_item(COIN, coins) == 0:
+			p.bank[COIN] = int(p.bank.get(COIN, 0)) + coins
+		p.message("You have completed the %s diary! You receive the %s and %d coins." % [diary.name, DB.item(diary.cloak).name, coins])
+
 func _tick_player(p: PlayerState) -> void:
 	_warn_of_danger(p)
+	if tick_count % DIARY_EVERY == 0 and p.created:
+		_keep_diaries(p)
 	_discover(p)
 	if p.venom > 0:
 		p.venom -= 1
@@ -889,6 +909,8 @@ func _kill_npc(p: PlayerState, n: Dictionary) -> void:
 		p.message("Something rare fell: %s." % DB.item(luck).name.to_lower())
 	for who in sharers:
 		_hunted(who, n.type)
+		if def.get("boss", false):
+			who.marks["slew:" + n.type] = "slain"
 	_maybe_clue(p, n, int(def.level))
 	for who in sharers:
 		for quest in who.quests:
@@ -2262,7 +2284,7 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 		"run": p.run, "energy": p.energy, "active": p.active, "xp": p.xp.duplicate(),
 		"inv": p.inv.duplicate(true), "equip": p.equip.duplicate(), "quests": quest_view,
 		"level": p.combat_level(), "ui": ui, "stance": p.stance, "retaliate": p.retaliate,
-		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "aboard": p.aboard, "faith": p.faith, "recall": p.recall, "trails": p.trails,
+		"look": p.look.duplicate(), "pvp": in_pvp(p), "venom": p.venom > 0, "aboard": p.aboard, "faith": p.faith, "recall": p.recall, "trails": p.trails, "hunts_done": p.hunts_done,
 		"riddles": p.clues.keys().filter(func(k): return p.count(k) > 0).map(func(k): return _clue_step(p, k).text), "special": p.special, "special_armed": p.special_armed, "hunt": p.hunt.duplicate(), "hunt_points": p.hunt_points, "spell": p.spell, "friends": p.friends.map(func(f): return {"name": f, "online": _online(f) != null}), "campaign": campaign, "lore": p.lore.duplicate(), "marks": p.marks.duplicate()}
 	s.events = p.events.duplicate()
 	return s

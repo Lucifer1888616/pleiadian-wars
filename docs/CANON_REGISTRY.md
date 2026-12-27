@@ -156,6 +156,11 @@ stone rings of the landscape.
 New for the game: the clue scrolls and their riddles (`tools/clues.py`), the
 trail caskets, the gilded armour and the Wayfarer's and Stargazer's finery.
 
+### Achievement diaries
+
+New for the game: the six diaries, their tasks and their cloaks
+(`tools/diaries.py`).
+
 ## Theological framework (added by the author, after the slice was begun)
 
 `MIN_HAPI_THEOLOGY.md`, `MONAD_LOGOS_FRAMEWORK.md` and
