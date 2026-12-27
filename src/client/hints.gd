@@ -14,6 +14,13 @@ const TEXT := {
 	"fell": "What you dropped lies where you fell, for a short while. The line under your combat level counts it down.",
 	"ranged": "Bows and sceptres need arrows or sigil stones. Bows beat casters, sceptres beat fighters, blades beat archers.",
 	"level": "Open the skills tab to see how far you are from the next level.",
+	"run": "A long way to go? Click the boot by the little map to run, or hold Ctrl as you click.",
+	"book": "The book in your pack takes you home to Aurelheim from anywhere. It then needs ten minutes to recharge.",
+	"special": "The combat tab has a special attack. Arm it and your next blow spends some of the green bar.",
+	"find": "A rare find! Right-click it in your pack and choose Open.",
+	"clue": "A clue scroll. Right-click it to Read the riddle, then Dig where it means, or speak with who it means.",
+	"hunt": "The gold diamond now leads to your quarry. Click the hunt in your journal to switch it off.",
+	"gate": "You have set foot on a far land. A gate in Aurelheim's square now leads straight back to it.",
 }
 
 var seen := {}
@@ -69,4 +76,19 @@ func _applies(key: String, s: Dictionary) -> bool:
 				or inv.any(func(slot): return DB.item(slot[0]).get("style", "melee") != "melee")
 		"level":
 			return s.events.any(func(e): return e.t == "level")
+		"run":
+			# once someone has been spoken to and there are places to go
+			return not you.quests.is_empty() and not you.get("run", false)
+		"book":
+			return you.quests.values().any(func(q): return q.done)
+		"special":
+			return seen.has("fight") and you.get("special", 0) >= 100 and s.events.any(func(e): return e.t == "hit")
+		"find":
+			return inv.any(func(slot): return DB.item(slot[0]).has("open"))
+		"clue":
+			return inv.any(func(slot): return DB.item(slot[0]).has("clue"))
+		"hunt":
+			return not you.get("hunt", {}).is_empty()
+		"gate":
+			return you.get("marks", {}).keys().any(func(k): return str(k).begins_with("seen:"))
 	return false

@@ -1360,6 +1360,20 @@ func _hints() -> void:
 	check(hints.check(sim.snapshot(1)) == "", "hints can be turned off")
 	hints.toggle()
 	check(hints.check(sim.snapshot(1)) != "", "and start again")
+	# Every piece of advice can come to apply.
+	var every := Hints.new(path)
+	every.enabled = true
+	every.seen = {"fight": true}
+	var shown := {"you": {"id": 1, "created": true, "quests": {}, "inv": [], "equip": {}, "run": false, "special": 100,
+		"hunt": {"foe": "goblin"}, "marks": {"seen:asterra": "found"}}, "players": [{"id": 1, "hp": 1, "max_hp": 10}],
+		"events": [{"t": "hit"}, {"t": "level"}], "pile": {"x": 1}}
+	var when := {"run": {"quests": {"q": {"done": false}}}, "book": {"quests": {"q": {"done": true}}},
+		"find": {"inv": [["bird_nest", 1]]}, "clue": {"inv": [["clue_near", 1]]}, "eat": {"inv": [["bread", 1]]},
+		"full": {"inv": [["bread", 1], ["bread", 1]]}, "ranged": {"inv": [["ash_shortbow", 1]]}}
+	for key in Hints.TEXT:
+		var sample: Dictionary = shown.duplicate(true)
+		sample.you.merge(when.get(key, {}), true)
+		check(every._applies(key, sample), "the hint about %s can apply" % key)
 	DirAccess.remove_absolute(path)
 
 func _second_chapters() -> void:

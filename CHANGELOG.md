@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.36.6: Help for newcomers
+
+- One-time hints for running, the book home, special attacks, rare finds, clue
+  scrolls, hunts and gates, and a "How to play" page under Settings.
+
 ## 0.36.5: Special attacks, and hunts that lead
 
 - Treasure trails: clue scrolls from creatures of level 8 and up, riddles that

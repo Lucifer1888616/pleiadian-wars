@@ -479,6 +479,29 @@ func show_faith(id: String) -> void:
 func _turn(id: String, page: int) -> void:
 	show_book.call_deferred(id, page)
 
+## The whole game on one page, for whoever wants it.
+const HELP := [
+	["Moving", "Left-click to walk. Ctrl and click runs there once; the boot by the map turns running on. Arrow keys or middle-drag turn the camera, the wheel zooms. Click the little map or the world map to walk far."],
+	["Doing", "Left-click does the usual thing; right-click shows every choice. The gold diamond leads to your next step; click a quest in the journal to follow that one."],
+	["Fighting", "The combat tab sets your stance, which decides the skill trained, and holds your special attack. Eat by clicking food. Red ground is about to erupt: move."],
+	["Travel", "Read the Book of the Way Home to return to Aurelheim. Moorings let you sail once you own a boat. Gates in the square lead to lands you have already reached."],
+	["Keeping", "Banks hold what you cannot carry. If you die you keep your three most valuable things; the rest waits where you fell, for a short while."],
+	["Training", "Every skill lists what opens at each level: click it on the skills tab. Guilds open at level 60. Trimming benches put coloured edges on plate."],
+	["Rewards", "Gathering sometimes turns up a gem, nest or casket. Garran in the square sets hunts for points. Creatures drop clue scrolls that start treasure trails."],
+	["Belonging", "Each religion has a shrine and a first quest, then a knighthood with armour of its own. You may hold one at a time, or none."],
+]
+
+func show_help() -> void:
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(460, 340)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var col := VBoxContainer.new()
+	scroll.add_child(col)
+	for part in HELP:
+		col.add_child(_label(part[0], GOLD))
+		col.add_child(_label(part[1], Color("#f3e7c9"), 440))
+	_open_info("help", "How to play", scroll)
+
 func show_guide(skill: String) -> void:
 	var level := Skills.level_for_xp(snapshot.you.xp[skill])
 	var scroll := ScrollContainer.new()
@@ -1025,6 +1048,7 @@ func _refresh_tab() -> void:
 				view.set_detail(audio.detail)))
 			_tab_box.add_child(_button("Quest markers: %s" % ("on" if audio.markers_on else "off"), func(): audio.toggle_markers()))
 			_tab_box.add_child(_button("Hints: %s" % ("on" if hints.enabled else "off"), func(): hints.toggle()))
+			_tab_box.add_child(_button("How to play", show_help))
 			_tab_box.add_child(_label("Choose Low detail if the game is slow. It draws less far and leaves out small plants.", Color("#d8ccae"), 200))
 		"combat":
 			var held: String = you.equip.get("weapon", "")
