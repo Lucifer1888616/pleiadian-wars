@@ -27,31 +27,61 @@ func _init(region: GameMap, at: Vector2i, room: Vector2 = Vector2(760, 540)) -> 
 	mouse_filter = MOUSE_FILTER_STOP
 	clip_contents = true
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	# The ground does not change, so it is painted once for each map.
+	# The ground does not change, so it is painted once for each map: roughly at
+	# once, then row by row, so that opening a great map never stalls the game.
 	if map.has_meta("picture"):
 		_image = map.get_meta("picture")
-		return
-	var img := Image.create(map.size.x, map.size.y, false, Image.FORMAT_RGB8)
-	for x in map.size.x:
-		for y in map.size.y:
-			var t := Vector2i(x, y)
-			var style := map.ground_at_spot(t)
-			var c := Color(style.ground[0])
-			if map.void_tiles.has(t):
-				c = Color("#0a0d24")
-			elif map.water.has(t):
-				c = Color("#3f7fae")
-			elif map.walls.has(t):
-				c = Color("#eeeeee")
-			elif map.path_tiles.has(t):
-				c = Color(style.path).lightened(0.25)
-			elif map.blocked.has(t):
-				c = c.darkened(0.3)
-			if map.in_pvp(t):
-				c = c.lerp(Color("#c0283a"), 0.5)
-			img.set_pixel(x, y, c)
-	_image = ImageTexture.create_from_image(img)
+		_picture = map.get_meta("canvas")
+		_next_row = map.get_meta("painted")
+	else:
+		_picture = Image.create(map.size.x, map.size.y, false, Image.FORMAT_RGB8)
+		for x in range(0, map.size.x, ROUGH):
+			for y in range(0, map.size.y, ROUGH):
+				_picture.fill_rect(Rect2i(x, y, ROUGH, ROUGH), _colour(Vector2i(x + ROUGH / 2, y + ROUGH / 2).min(map.size - Vector2i.ONE)))
+		_image = ImageTexture.create_from_image(_picture)
+		_next_row = 0
+		_keep()
+	set_process(_next_row < map.size.y)
+
+const ROUGH := 6  # tiles to a block in the first sketch
+const PAINT_USEC := 7000  # painting done in a frame
+
+var _picture: Image
+var _next_row := 0
+
+func _keep() -> void:
 	map.set_meta("picture", _image)
+	map.set_meta("canvas", _picture)
+	map.set_meta("painted", _next_row)
+
+func _process(_delta: float) -> void:
+	var start := Time.get_ticks_usec()
+	while _next_row < map.size.y and Time.get_ticks_usec() - start < PAINT_USEC:
+		for x in map.size.x:
+			_picture.set_pixel(x, _next_row, _colour(Vector2i(x, _next_row)))
+		_next_row += 1
+	_image.update(_picture)
+	_keep()
+	queue_redraw()
+	if _next_row >= map.size.y:
+		set_process(false)
+
+func _colour(t: Vector2i) -> Color:
+	var style := map.ground_at_spot(t)
+	if map.void_tiles.has(t):
+		return Color("#0a0d24")
+	var c := Color(style.ground[0])
+	if map.water.has(t):
+		c = Color("#3f7fae")
+	elif map.walls.has(t):
+		c = Color("#eeeeee")
+	elif map.path_tiles.has(t):
+		c = Color(style.path).lightened(0.25)
+	elif map.blocked.has(t):
+		c = c.darkened(0.3)
+	if map.in_pvp(t):
+		c = c.lerp(Color("#c0283a"), 0.5)
+	return c
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

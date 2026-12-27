@@ -4,6 +4,8 @@
 
 - A special attack for each kind of weapon, against creatures, from energy that
   returns a tenth every fifteen seconds and is kept when you log out.
+- The world map appears at once and sharpens over a few seconds, where opening
+  it first had stalled the game for two.
 - A hunt in hand has its own gold marker. Save version 11, protocol 46.
 
 ## 0.36.4: A land with a shape, and work worth doing
