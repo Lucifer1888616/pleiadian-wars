@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Choose how many to make: right-click in a make window for 1, 5, 10 or All.
+  Banks, shops and trades offer 5 as well. Protocol 53.
+
 ## 0.36.6: Help for newcomers
 
 - Fixed where things are drawn: large scenery was off its ground by half a tile,

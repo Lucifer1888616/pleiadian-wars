@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -2871,3 +2871,29 @@ func _tools() -> void:
 	check(fast <= slow, "quicker with the better one (%d against %d ticks)" % [fast, slow])
 	for id in ["iron_pickaxe", "steel_hatchet", "celestial_pickaxe"]:
 		check(DB.table("recipes").anvil.any(func(r): return r.output == id), "smithed: " + id)
+
+func _make_some() -> void:
+	var sim := Sim.new(311)
+	var p := sim.add_player(1, "Maker")
+	set_level(p, ["smithing"], 99)
+	var list: Array = DB.table("recipes").anvil
+	var at := -1
+	for i in list.size():
+		if list[i].output == "iron_hatchet":
+			at = i
+	var make := func(qty) -> int:
+		p.inv.fill(null)
+		for i in 10:
+			p.add_item("iron_bar", 1)
+		p.ui = {"type": "craft", "station": "anvil"}
+		var c := {"t": "craft", "index": at}
+		if qty != null:
+			c.qty = qty
+		sim.command(1, c)
+		for t in 40:
+			sim.tick()
+			sim.clear_events()
+		return p.count("iron_hatchet")
+	check(make.call(2) == 2 and p.action.is_empty(), "made just the two")
+	check(make.call(null) == 5, "without a number, all the bars allow")
+	check(make.call(-4) == 1, "a silly number makes one")

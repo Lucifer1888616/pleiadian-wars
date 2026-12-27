@@ -259,7 +259,9 @@ func command(id: int, c: Dictionary) -> void:
 				var list: Array = DB.table("recipes")[p.ui.station]
 				var i := _int(c, "index")
 				if i >= 0 and i < list.size():
-					p.action = {"kind": "craft", "station": p.ui.station, "index": i, "wait": 0}
+					# Without a number, as many as the materials allow.
+					p.action = {"kind": "craft", "station": p.ui.station, "index": i, "wait": 0,
+						"left": clampi(_int(c, "qty", 10000), 1, 10000)}
 		"trade":
 			_trade_command(p, c)
 		"chat":
@@ -1908,6 +1910,7 @@ func _craft(p: PlayerState) -> void:
 		p.gain(r.skill, int(r.xp) * (2 if festival() else 1))
 		p.devotion = mini(p.devotion + 5, p.max_devotion())
 		p.message("You leave your offering. Nothing is asked in return.")
+		_made_one(p)
 		return
 	var burnt: bool = r.burn and rng.randf() < maxf(0.0, 0.35 - (p.level(r.skill) - int(r.level)) * 0.02)
 	var out: String = "burnt_food" if burnt else r.output
@@ -1922,6 +1925,13 @@ func _craft(p: PlayerState) -> void:
 	else:
 		p.gain(r.skill, int(r.xp))
 		p.message("You make: %s." % r.name)
+	_made_one(p)
+
+## Counts off one of the number asked for, burnt or not.
+func _made_one(p: PlayerState) -> void:
+	p.action.left -= 1
+	if p.action.left <= 0:
+		p.action = {}
 
 # -------------------------------------------------- items, shields, bank, shop
 

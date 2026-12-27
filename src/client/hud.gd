@@ -859,12 +859,17 @@ func _recipe_cell(r: Dictionary, index: int) -> Button:
 			if slot != null and slot[0] == item:
 				held += int(slot[1])
 		ready = ready and held >= int(r.inputs[item])
-	var b := _button("", func(): command.emit({"t": "craft", "index": index}))
+	var make := func(qty: int) -> Callable:
+		return func(): command.emit({"t": "craft", "index": index, "qty": qty})
+	var b := _button("", make.call(10000))
+	b.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+			open_menu([["Make 1 %s" % r.name, make.call(1)], ["Make 5", make.call(5)], ["Make 10", make.call(10)], ["Make All", make.call(10000)]]))
 	b.icon = Icons.texture(r.output if r.output != "" else r.inputs.keys()[0])
 	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	b.custom_minimum_size = Vector2(58, 50)
-	b.tooltip_text = "%s\n%s %d\nNeeds %s" % [r.name, Skills.title(r.skill), r.level, ", ".join(needs)]
+	b.tooltip_text = "%s\n%s %d\nNeeds %s\nRight-click to choose how many" % [r.name, Skills.title(r.skill), r.level, ", ".join(needs)]
 	if not ready:
 		b.modulate = Color(0.55, 0.55, 0.55)
 	return b
@@ -903,13 +908,13 @@ func _inventory_entries(slot: int, item: String) -> Array:
 		return func(): command.emit(cmd)
 	var item_cmd := func(action: String) -> Callable:
 		return send.call({"t": "item", "slot": slot, "action": action})
-	var amounts := [["1", 1], ["10", 10], ["All", 1000000000]]
+	var amounts := [["1", 1], ["5", 5], ["10", 10], ["All", 1000000000]]
 	match ui.type:
 		"bank":
 			for a in amounts:
 				entries.append(["Deposit %s" % a[0], send.call({"t": "bank", "op": "deposit", "slot": slot, "qty": a[1]})])
 		"shop":
-			for a in amounts.slice(0, 2):
+			for a in amounts.slice(0, 3):
 				entries.append(["Sell %s (%d each)" % [a[0], Sim.sell_price(item)], send.call({"t": "shop", "op": "sell", "slot": slot, "qty": a[1]})])
 		"trade":
 			for a in amounts:
@@ -1297,7 +1302,7 @@ func _refresh_windows() -> void:
 					if button == MOUSE_BUTTON_LEFT:
 						take.call(1).call()
 					else:
-						open_menu([["Withdraw 1", take.call(1)], ["Withdraw 10", take.call(10)], ["Withdraw All", take.call(1000000000)]]))
+						open_menu([["Withdraw 1", take.call(1)], ["Withdraw 5", take.call(5)], ["Withdraw 10", take.call(10)], ["Withdraw All", take.call(1000000000)]]))
 				slot.name = id
 				slot.visible = bank_match(id, _bank_search)
 				grid.add_child(slot)
@@ -1325,7 +1330,7 @@ func _refresh_windows() -> void:
 					if button == MOUSE_BUTTON_LEFT:
 						buy.call(1).call()
 					else:
-						open_menu([["Buy 1", buy.call(1)], ["Buy 10", buy.call(10)], ["Buy 100", buy.call(100)]]))
+						open_menu([["Buy 1", buy.call(1)], ["Buy 5", buy.call(5)], ["Buy 10", buy.call(10)], ["Buy 100", buy.call(100)]]))
 				cell.add_child(slot)
 				var rank := ""
 				if entry is Dictionary and int(snapshot.you.faction.get(entry.faction, 0)) < int(entry.rep):
