@@ -788,22 +788,29 @@ static func tool_in_hand(b: Builder, id: String) -> void:
 			b.box(Vector3(0, y, 0.52), Vector3(0.06, 0.2, 0.08), c)
 			for side in [-1.0, 1.0]:
 				b.rod(Vector3(0, y + side * 0.08, 0.52), Vector3(0, y + side * 0.27, 0.46), 0.04, 0.006, 4, c.lightened(0.1))
+		# While fishing the arm is held out level, so from here -y is out over
+		# the water and +z is up.
 		"fishing_rod", "fly_rod":
-			var tip := Vector3(0, y + 0.55, 1.15)
-			b.rod(Vector3(0, y, 0.0), tip, 0.028, 0.008, 5, wood.lightened(0.2) if id == "fly_rod" else wood)
-			b.rod(tip, tip + Vector3(0, -0.95, 0.22), 0.004, 0.004, 3, cord)
+			var tip := Vector3(0, y - 0.95, 0.62)
+			b.rod(Vector3(0, y + 0.18, -0.1), tip, 0.028, 0.008, 5, wood.lightened(0.2) if id == "fly_rod" else wood)
+			b.rod(tip, tip + Vector3(0, -0.16, -1.05), 0.004, 0.004, 3, cord)
 		"harpoon":
-			b.box(Vector3(0, y, 0.34), Vector3(0.045, 0.045, 1.3), wood)
-			b.rod(Vector3(0, y, 0.99), Vector3(0, y, 1.3), 0.04, 0.004, 4, c)
+			var along := Vector3(0, -0.86, -0.5)
+			var butt := Vector3(0, y, 0) - along * 0.45
+			var neck := Vector3(0, y, 0) + along * 0.72
+			b.rod(butt, neck, 0.026, 0.022, 5, wood)
+			b.rod(neck, neck + along * 0.3, 0.04, 0.004, 4, c)
 			for side in [-1.0, 1.0]:
-				b.rod(Vector3(0, y, 1.12), Vector3(0, y + side * 0.1, 0.98), 0.018, 0.004, 4, c)
+				b.rod(neck + along * 0.14, neck + Vector3(side * 0.1, 0, 0), 0.018, 0.004, 4, c)
 		"fishing_net":
-			b.box(Vector3(0, y, 0.2), Vector3(0.045, 0.045, 0.44), wood)
+			var hoop := Vector3(0, y - 0.6, -0.14)
+			b.rod(Vector3(0, y + 0.08, 0.02), hoop + Vector3(0, 0.17, 0), 0.024, 0.02, 5, wood)
 			for i in 8:
 				var a := TAU * i / 8.0
 				var next := TAU * (i + 1) / 8.0
-				b.rod(Vector3(cos(a) * 0.17, y + sin(a) * 0.17, 0.5), Vector3(cos(next) * 0.17, y + sin(next) * 0.17, 0.5), 0.016, 0.016, 4, wood)
-				b.rod(Vector3(cos(a) * 0.17, y + sin(a) * 0.17, 0.5), Vector3(0, y, 0.68), 0.006, 0.006, 3, cord)
+				var from := hoop + Vector3(cos(a) * 0.17, sin(a) * 0.17, 0)
+				b.rod(from, hoop + Vector3(cos(next) * 0.17, sin(next) * 0.17, 0), 0.016, 0.016, 4, wood)
+				b.rod(from, hoop + Vector3(0, 0, -0.2), 0.006, 0.006, 3, cord)
 		"lobster_pot":
 			for x in [-0.16, 0.16]:
 				for z in [0.14, 0.44]:
