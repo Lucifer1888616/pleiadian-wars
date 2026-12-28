@@ -1723,6 +1723,9 @@ func _gather(p: PlayerState, obj: Dictionary, def: Dictionary) -> void:
 	var gift: float = DB.table("faiths").get(p.faith, {}).get("gather", {}).get(def.skill, 0.0)
 	var chance := minf(0.95, (float(def.chance) + (p.level(def.skill) - int(def.level)) * 0.01) * (1.0 + keen) + blessing + gift)
 	if rng.randf() >= chance:
+		if def.has("watched") and rng.randf() < float(def.watched):
+			p.message("You are noticed, and think better of it.")
+			p.action = {}
 		return
 	var span: Array = def.get("amount", [1, 1])
 	var got := p.add_item(def.gives, rng.randi_range(int(span[0]), int(span[1])))

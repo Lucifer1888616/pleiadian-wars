@@ -161,6 +161,11 @@ trail caskets, the gilded armour and the Wayfarer's and Stargazer's finery.
 New for the game: the six diaries, their tasks and their cloaks
 (`tools/diaries.py`).
 
+### Market stalls
+
+New for the game: stalls in Aurelheim and Greenriver that can be stolen from
+(`tools/thieving.py`).
+
 ### Burying bones
 
 New for the game: laying bones to rest gives a little Devotion.

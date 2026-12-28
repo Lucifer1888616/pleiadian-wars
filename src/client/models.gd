@@ -1945,8 +1945,30 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 	var iron := Color("#4a4e58")
 	b.tex = {"rock": "rock", "oak": "plank", "yew": "plank", "bench": "plank", "vault": "plank", "chest": "plank", "waypost": "plank",
 		"loom": "plank", "beam": "plank", "furnace": "brick", "range": "brick", "altar": "brick", "prayer": "brick", "anvil": "metal",
-		"cauldron": "metal", "cage": "metal", "trimming": "plank", "face": "rock", "obelisk": "rock", "ruin": "brick", "site": "rock"}.get(model, "grain")
+		"cauldron": "metal", "cage": "metal", "trimming": "plank", "goods_stall": "plank", "face": "rock", "obelisk": "rock", "ruin": "brick", "site": "rock"}.get(model, "grain")
 	match model:
+		"goods_stall":
+			# a counter under a striped awning, heaped with what is for sale
+			b.box(Vector3(0, 0.3, 0.05), Vector3(0.9, 0.5, 0.5), wood)
+			b.box(Vector3(0, 0.57, 0.05), Vector3(0.98, 0.05, 0.6), wood.lightened(0.15))
+			for x in [-0.45, 0.45]:
+				b.box(Vector3(x, 0.72, -0.24), Vector3(0.06, 1.44, 0.06), wood.darkened(0.2))
+			b.tex = "cloth"
+			for i in 6:
+				var stripe := color if i % 2 == 0 else Color("#e8e0cc")
+				var x := -0.475 + i * 0.19
+				var back_l := Vector3(x - 0.095, 1.5, -0.3)
+				var back_r := Vector3(x + 0.095, 1.5, -0.3)
+				var front_l := Vector3(x - 0.095, 1.22, 0.3)
+				var front_r := Vector3(x + 0.095, 1.22, 0.3)
+				for face in [Vector3(x, 0, 0), Vector3(x, 3, 0)]:
+					b.tri(back_l, back_r, front_r, stripe, face)
+					b.tri(back_l, front_r, front_l, stripe, face)
+			if not spent:
+				b.tex = "grain"
+				for p in [Vector3(-0.28, 0.66, 0.02), Vector3(-0.1, 0.66, 0.16), Vector3(0.08, 0.66, 0.0), Vector3(0.27, 0.66, 0.13),
+						Vector3(-0.19, 0.74, 0.08), Vector3(0.17, 0.74, 0.07)]:
+					b.blob(p, Vector3(0.09, 0.07, 0.09), color.lightened(0.08), 6, 0.2)
 		"crystal":
 			b.frustum(Vector3.ZERO, 0.4, 0.3, 0.12, 6, stone)
 			if not spent:

@@ -53,6 +53,7 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Right-click a clue scroll | Read its riddle, or dig where you stand |
 | Quest tab, Achievement diaries | Each land's tasks and reward |
 | Withdraw as note, in the bank | Goods come out as one stacking slip |
+| A market stall | Steal from it, for Stealth |
 | Bones in your pack | Bury them for Devotion |
 | A tree, with a hatchet | Chop it down for logs; better hatchets cut faster |
 | Right-click in a make window | Make 1, 5, 10 or All |

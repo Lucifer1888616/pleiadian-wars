@@ -24,6 +24,7 @@ from grind import grow_rewards, wire_hunts
 from clues import lay_trails
 from skilling import set_skilling
 from tidy import tidy
+from thieving import set_thieving
 from shore import set_shore
 from examine import set_examine
 from notes import set_notes
@@ -1680,6 +1681,7 @@ raise_darklands(globals())
 found_knighthoods(globals())
 grow_rewards(globals())
 set_skilling(globals())
+set_thieving(globals())
 CLUES = {}
 lay_trails(globals())
 DIARY = {}

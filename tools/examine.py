@@ -135,6 +135,7 @@ OBJECTS = {
     "doorway": "A door. It has seen people come and go.",
     "face": "It seems to face you wherever you stand.",
     "faith_shrine": "Candles here are never left to go out.",
+    "goods_stall": "The stallholder is looking the other way. Mostly.",
     "furnace": "Hot enough to make metal change its mind.",
     "herb": "Useful, if you know what to do with it.",
     "lectern": "A book lies open, waiting for a reader.",

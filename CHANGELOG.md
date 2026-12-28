@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Market stalls in Aurelheim and Greenriver to steal from, for Stealth.
+  Protocol 61.
 - The landscape builds nearly three times as fast, and crowded places are built
   over several frames, so walking stutters less.
 - Slanting river banks, coasts and roads are drawn as clean diagonals, not stairs.

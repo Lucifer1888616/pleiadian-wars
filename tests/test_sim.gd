@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows, _burial, _notes, _amounts, _shores, _banks]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows, _burial, _notes, _amounts, _shores, _banks, _stalls]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -3098,3 +3098,42 @@ func _banks() -> void:
 	var a := Vector2(Vector2i(43, 42)) + terrain.shore_shift(Vector2i(43, 42))
 	var b := Vector2(Vector2i(45, 45)) + terrain.shore_shift(Vector2i(45, 45))
 	check(absf((a.y - a.x) - (b.y - b.x)) < 0.001, "a road's stair is straightened too")
+
+func _stalls() -> void:
+	var sim := Sim.new(443)
+	var p := sim.add_player(1, "Light Fingers")
+	var map: GameMap = sim.maps.world
+	var find := func(type: String) -> Dictionary:
+		return map.objects.filter(func(o): return o.type == type)[0]
+	var at := func(o: Dictionary) -> void:
+		p.map_id = "world"
+		p.pos = beside(map, o.pos)
+		p.steps = []
+		p.path.clear()
+	var bread: Dictionary = find.call("stall_bread")
+	p.inv.fill(null)
+	var noticed := false
+	for attempt in 40:
+		at.call(bread)
+		sim.depleted.clear()
+		sim.command(1, {"t": "interact", "kind": "object", "id": bread.id})
+		for t in 12:
+			sim.tick()
+			noticed = noticed or p.events.any(func(e): return e.t == "msg" and e.text.contains("noticed"))
+			sim.clear_events()
+		if p.count("bread") > 2 and noticed:
+			break
+	check(p.count("bread") > 2 and p.xp.stealth >= 18 * 3, "bread and Stealth from the baker's stall")
+	check(noticed, "and now and then a reach is noticed")
+	var gems: Dictionary = find.call("stall_gems")
+	p.inv.fill(null)
+	at.call(gems)
+	sim.command(1, {"t": "interact", "kind": "object", "id": gems.id})
+	for t in 30:
+		sim.tick()
+		sim.clear_events()
+	check(p.count("uncut_sapphire") == 0, "the jeweller's is beyond a beginner")
+	for type in ["stall_bread", "stall_fish", "stall_cloth", "stall_gems"]:
+		var stall: Dictionary = find.call(type)
+		check(GameMap.DIRS.slice(0, 4).any(func(d): return map.walkable(stall.pos + d)), "%s can be reached" % type)
+	check(Guide.unlocks("stealth").any(func(e): return e[0] == 55 and e[1].contains("jeweller")), "the guide lists the stalls")
