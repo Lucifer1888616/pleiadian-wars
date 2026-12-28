@@ -312,9 +312,9 @@ func _build_chunk(key: Vector2i, spent: Array) -> void:
 				node.visibility_range_end = DETAIL[detail].litter
 				root.add_child(node)])
 	# Objects appear with the ground they stand on.
-	_jobs.append([root, func():
-		for obj in things.objects:
-			_place_object(obj, obj.id in _spent)])
+	# one job each: a crowded square held many, and building them all at once stuck
+	for obj in things.objects:
+		_jobs.append([root, func(): _place_object(obj, obj.id in _spent)])
 
 ## Draws one square of scenery, with stumps where trees are down.
 func _grow(square: Vector2i) -> void:
