@@ -2068,16 +2068,26 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 					b.blob(p, Vector3(0.05, 0.05, 0.05), Color.WHITE, 5, 0.0)
 		"willow":
 			b.tex = "plank"
-			b.frustum(Vector3.ZERO, 0.24, 0.15, 1.0, 8, wood)
+			b.frustum(Vector3.ZERO, 0.2, 0.11, 1.15, 8, wood)
 			if spent:
 				b.frustum(Vector3(0, 0.3, 0), 0.2, 0.2, 0.02, 8, Color("#c8a468"))
 			else:
+				# boughs that arch out, each letting fall a curtain of thin withies
+				for i in 7:
+					var a := TAU * i / 7.0 + 0.3
+					b.rod(Vector3(0, 1.05, 0), Vector3(cos(a) * 0.55, 1.72, sin(a) * 0.55), 0.06, 0.025, 4, wood)
 				b.tex = "leaf"
-				b.blob(Vector3(0, 1.55, 0), Vector3(0.95, 0.55, 0.95), color, 9, 0.2)
-				for i in 9:
-					var a := TAU * i / 9.0
-					var tip := Vector3(cos(a) * 0.95, 0.55, sin(a) * 0.95)
-					b.rod(Vector3(cos(a) * 0.62, 1.55, sin(a) * 0.62), tip, 0.16, 0.03, 4, color.darkened(0.06 * (i % 3)))
+				b.blob(Vector3(0, 1.82, 0), Vector3(0.6, 0.3, 0.6), color, 8, 0.25)
+				for i in 40:
+					var a := TAU * i / 40.0
+					var reach := 0.5 + 0.34 * ((i * 7) % 5) / 4.0
+					var shade := color.darkened(0.07 * (i % 3)).lightened(0.06 * (i % 2))
+					var crest := Vector3(cos(a) * reach, 1.72, sin(a) * reach)
+					var end := Vector3(cos(a) * (reach + 0.1), 0.45 + 0.17 * ((i * 3) % 5), sin(a) * (reach + 0.1))
+					b.rod(Vector3(cos(a) * 0.3, 1.9, sin(a) * 0.3), crest, 0.05, 0.038, 4, shade)
+					b.rod(crest, end, 0.038, 0.012, 4, shade)
+					# leaves along the withy
+					b.blob(crest.lerp(end, 0.45), Vector3(0.05, 0.11, 0.05), shade.lightened(0.08), 4, 0.3)
 		"maple":
 			b.tex = "plank"
 			b.frustum(Vector3.ZERO, 0.2, 0.13, 1.3, 8, wood.darkened(0.1))
@@ -2147,16 +2157,17 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 				b.box(Vector3(x, 0.34, 0.47), Vector3(0.05, 0.34, 0.04), Color("#3a3c44"))
 		"anvil":
 			b.tex = "plank"
-			b.frustum(Vector3.ZERO, 0.26, 0.21, 0.3, 8, wood)
+			b.frustum(Vector3.ZERO, 0.28, 0.24, 0.3, 8, wood)
 			b.tex = "metal"
-			b.box(Vector3(0, 0.33, 0), Vector3(0.3, 0.06, 0.36), iron.darkened(0.15))
-			b.box(Vector3(0, 0.4, 0), Vector3(0.14, 0.1, 0.2), iron)
-			b.box(Vector3(0, 0.51, -0.04), Vector3(0.24, 0.12, 0.5), color)
-			b.box(Vector3(0, 0.575, -0.04), Vector3(0.22, 0.012, 0.48), color.lightened(0.3))
-			b.rod(Vector3(0, 0.52, 0.21), Vector3(0, 0.53, 0.46), 0.085, 0.006, 6, color)
+			# broad foot, narrow waist, long face, with the horn to one side
+			b.box(Vector3(0, 0.34, 0), Vector3(0.4, 0.08, 0.3), color.darkened(0.25))
+			b.box(Vector3(0, 0.44, 0), Vector3(0.18, 0.14, 0.18), color.darkened(0.15))
+			b.box(Vector3(-0.07, 0.57, 0), Vector3(0.54, 0.14, 0.26), color)
+			b.box(Vector3(-0.07, 0.645, 0), Vector3(0.52, 0.012, 0.24), color.lightened(0.35))
+			b.rod(Vector3(0.19, 0.58, 0), Vector3(0.54, 0.6, 0), 0.085, 0.008, 6, color)
 			# a hammer left leaning
-			b.rod(Vector3(0.22, 0.02, 0.1), Vector3(0.17, 0.42, 0.0), 0.022, 0.022, 4, wood)
-			b.box(Vector3(0.17, 0.44, 0.0), Vector3(0.09, 0.09, 0.17), iron.lightened(0.15))
+			b.rod(Vector3(0.3, 0.02, 0.3), Vector3(0.22, 0.4, 0.2), 0.022, 0.022, 4, wood)
+			b.box(Vector3(0.22, 0.42, 0.2), Vector3(0.17, 0.09, 0.09), iron.lightened(0.15))
 		"range":
 			b.box(Vector3(0, 0.25, 0), Vector3(0.9, 0.5, 0.6), color)
 			b.box(Vector3(0, 0.53, 0), Vector3(0.96, 0.08, 0.66), iron)
@@ -2228,12 +2239,17 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 			b.frustum(Vector3(0.2, 0.5, 0.05), 0.09, 0.06, 0.12, 6, Color("#d8a060"))
 		"cage":
 			b.box(Vector3(0, 0.04, 0), Vector3(0.86, 0.08, 0.86), wood.darkened(0.3))
-			b.box(Vector3(0, 1.16, 0), Vector3(0.86, 0.08, 0.86), color)
-			for x in [-0.39, -0.13, 0.13, 0.39]:
-				for z in [-0.39, 0.39]:
-					b.box(Vector3(x, 0.6, z), Vector3(0.05, 1.1, 0.05), color)
-					b.box(Vector3(z, 0.6, x), Vector3(0.05, 1.1, 0.05), color)
-			b.box(Vector3(0, 0.6, 0.43), Vector3(0.14, 0.16, 0.05), Color("#d8a83a"))
+			# thin bars with room between, so that what is inside can be seen
+			for at in [-0.39, -0.2, 0.0, 0.2, 0.39]:
+				for edge in [-0.39, 0.39]:
+					b.rod(Vector3(at, 0.08, edge), Vector3(at, 1.14, edge), 0.018, 0.018, 4, color)
+					b.rod(Vector3(edge, 0.08, at), Vector3(edge, 1.14, at), 0.018, 0.018, 4, color)
+				b.rod(Vector3(at, 1.15, -0.39), Vector3(at, 1.15, 0.39), 0.018, 0.018, 4, color)
+			for edge in [-0.39, 0.39]:
+				for h in [0.1, 1.15]:
+					b.box(Vector3(0, h, edge), Vector3(0.84, 0.05, 0.05), color.darkened(0.2))
+					b.box(Vector3(edge, h, 0), Vector3(0.05, 0.05, 0.84), color.darkened(0.2))
+			b.box(Vector3(0, 0.6, 0.42), Vector3(0.12, 0.14, 0.05), Color("#d8a83a"))
 		"face":
 			b.box(Vector3(0, 0.1, 0), Vector3(0.8, 0.2, 0.8), Color("#3a3038"))
 			b.frustum(Vector3(0, 0.2, 0), 0.34, 0.26, 1.5, 4, Color("#17121c"), PI / 4.0)
@@ -2264,9 +2280,16 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 				b.box(Vector3(x, 0.14, 0), Vector3(0.14, 0.28, 0.2), wood.darkened(0.2))
 			b.box(Vector3(0, 0.33, 0), Vector3(1.0, 0.09, 0.16), color)
 		"den":
-			for i in 5:
-				b.box(Vector3(-0.3 + i * 0.15, 0.015, -0.3 + i * 0.14 + (0.08 if i % 2 else -0.08)), Vector3(0.11, 0.03, 0.14), color.darkened(0.4))
-			b.frustum(Vector3(0.28, 0, -0.26), 0.2, 0.08, 0.18, 6, stone.darkened(0.2))
+			# a line of paw prints, left and right, and what was left behind
+			var print_colour := color.darkened(0.5)
+			for i in 4:
+				var at := Vector3(-0.38 + i * 0.2 + (0.07 if i % 2 else -0.07), 0.012, 0.36 - i * 0.2)
+				b.blob(at, Vector3(0.075, 0.016, 0.065), print_colour, 7, 0.0)
+				for toe in [-1.0, 0.0, 1.0]:
+					b.blob(at + Vector3(0.02 + toe * 0.055, 0, -0.095 + absf(toe) * 0.02), Vector3(0.028, 0.012, 0.03), print_colour, 5, 0.0)
+			b.rod(Vector3(0.18, 0.04, 0.22), Vector3(0.44, 0.05, 0.12), 0.026, 0.026, 5, Color("#e0d8c0"))
+			for end in [Vector3(0.18, 0.04, 0.22), Vector3(0.44, 0.05, 0.12)]:
+				b.blob(end, Vector3(0.05, 0.04, 0.05), Color("#e0d8c0"), 5, 0.0)
 		"rift":
 			b.frustum(Vector3(0, 0.3, 0), 0.0, 0.3, 0.6, 4, color)
 			b.frustum(Vector3(0, 0.9, 0), 0.3, 0.0, 0.6, 4, color.lightened(0.35))

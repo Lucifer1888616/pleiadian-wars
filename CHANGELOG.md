@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Redrawn: willows weep, anvils have a horn, cages show what is inside, and
+  creature tracks are paw prints.
 - Every fishing place is in real water, fished from the bank; ponds were dug
   where there was none, and the round discs are gone. Protocol 60.
 - Sell All at a stall, and an X option to type your own amount for the bank,
