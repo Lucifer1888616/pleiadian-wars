@@ -184,6 +184,29 @@ func _corner_colour(c: Vector2i) -> Color:
 func _corner_normal(c: Vector2i) -> Vector3:
 	return Vector3(corner(c + Vector2i(-1, 0)) - corner(c + Vector2i(1, 0)), 2.0, corner(c + Vector2i(0, -1)) - corner(c + Vector2i(0, 1))).normalized()
 
+## How far a corner on the edge of water or road is drawn aside. A stair of
+## whole tiles becomes a straight slant, a square corner is eased, and a straight
+## edge stays put. Only the drawing moves: the game still counts in whole tiles.
+func shore_shift(c: Vector2i) -> Vector2:
+	var tiles := [c + Vector2i(-1, -1), c + Vector2i(0, -1), c + Vector2i(-1, 0), c]
+	var road: Array = tiles.map(func(t): return map.path_tiles.has(t))
+	var inside: Array = tiles.map(func(t): return map.water.has(t))
+	if road.any(func(r): return r):
+		# Jetties and bridges are built square.
+		if inside.any(func(w): return w) or tiles.any(func(t): return map.path_tiles.has(t) and _beside_water(t)):
+			return Vector2.ZERO
+		inside = road
+	var ways: Array[Vector2] = []
+	if inside[1] != inside[3]:
+		ways.append(Vector2.RIGHT)
+	if inside[0] != inside[2]:
+		ways.append(Vector2.LEFT)
+	if inside[2] != inside[3]:
+		ways.append(Vector2.DOWN)
+	if inside[0] != inside[1]:
+		ways.append(Vector2.UP)
+	return (ways[0] + ways[1]) * 0.25 if ways.size() == 2 else Vector2.ZERO
+
 func _quad(surfaces: Dictionary, colours: Dictionary, t: Vector2i, kind: String, level: bool) -> void:
 	if not surfaces.has(kind):
 		surfaces[kind] = SurfaceTool.new()
@@ -198,7 +221,8 @@ func _quad(surfaces: Dictionary, colours: Dictionary, t: Vector2i, kind: String,
 		# Mostly each tile's own colour, so the ground reads as a patchwork.
 		st.set_color(colours[c].lerp(_tile_colour(t), Style.PATCHWORK))
 		st.set_normal(_corner_normal(c))
-		st.add_vertex(Vector3(c.x, 0.0 if level else corner(c), c.y))
+		var aside := shore_shift(c)
+		st.add_vertex(Vector3(c.x + aside.x, 0.0 if level else corner(c), c.y + aside.y))
 
 ## Nothing is here: beyond the edge of an island, or past the map of the sky.
 func open_sky(t: Vector2i) -> bool:
@@ -266,7 +290,8 @@ func water(rect: Rect2i) -> MeshInstance3D:
 				var c: Vector2i = t + [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)][i]
 				st.set_color(Color("#3e8ab0").darkened(0.12 if hash(c) % 3 == 0 else 0.0))
 				st.set_normal(Vector3.UP)
-				st.add_vertex(Vector3(c.x, WATER_LEVEL, c.y))
+				var aside := shore_shift(c)
+				st.add_vertex(Vector3(c.x + aside.x, WATER_LEVEL, c.y + aside.y))
 	if not any:
 		return null
 	var node := MeshInstance3D.new()

@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows, _burial, _notes, _amounts, _shores]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows, _burial, _notes, _amounts, _shores, _banks]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -3070,3 +3070,31 @@ func _shores() -> void:
 						queue.append(at + d)
 			check(seen.size() >= 150, "the bank by %s at %s on %s leads somewhere" % [o.type, o.pos, id])
 	check(checked > 100, "fishing places looked at: %d" % checked)
+
+func _banks() -> void:
+	var map := GameMap.new("world")
+	map.water.clear()
+	map.path_tiles.clear()
+	# a stair of water running down to the right
+	for x in range(20, 30):
+		for y in range(20 + (x - 20), 32):
+			map.water[Vector2i(x, y)] = true
+	var terrain := Terrain.new(map)
+	var line: Array = []
+	for i in range(1, 8):
+		for c in [Vector2i(20 + i, 20 + i - 1), Vector2i(20 + i, 20 + i)]:
+			line.append(Vector2(c) + terrain.shore_shift(c))
+	check(line.all(func(p): return absf((p.y - p.x) - (line[0].y - line[0].x)) < 0.001), "a stair is drawn as one straight slant")
+	check(terrain.shore_shift(Vector2i(20, 25)) == Vector2.ZERO, "a straight bank stays put")
+	check(terrain.shore_shift(Vector2i(25, 29)) == Vector2.ZERO and terrain.shore_shift(Vector2i(5, 5)) == Vector2.ZERO, "open water and dry land are left alone")
+	map.path_tiles[Vector2i(23, 22)] = true
+	check(terrain.shore_shift(Vector2i(23, 23)) == Vector2.ZERO, "a jetty stays square")
+	# and a road slanting across dry land
+	map.water.clear()
+	map.path_tiles.clear()
+	for x in range(40, 50):
+		for y in range(40 + (x - 40), 52):
+			map.path_tiles[Vector2i(x, y)] = true
+	var a := Vector2(Vector2i(43, 42)) + terrain.shore_shift(Vector2i(43, 42))
+	var b := Vector2(Vector2i(45, 45)) + terrain.shore_shift(Vector2i(45, 45))
+	check(absf((a.y - a.x) - (b.y - b.x)) < 0.001, "a road's stair is straightened too")
