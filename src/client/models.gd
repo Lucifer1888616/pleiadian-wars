@@ -771,6 +771,49 @@ static func _hood(b: Builder, neck: float, colour: Color) -> void:
 	b.loft([[at.call(-0.055, -0.035), 0.19, 0.15], [at.call(0.03, -0.035), 0.152, 0.146], [at.call(0.13, -0.022), 0.158, 0.16],
 		[at.call(0.236, -0.012), 0.156, 0.165]], 12, colour.darkened(0.08), 0.45, false)
 
+## The working tools, held by the same grip as weapons.
+static func tool_in_hand(b: Builder, id: String) -> void:
+	var def := DB.item(id) if DB.table("items").has(id) else {}
+	var c := Color(def.get("color", "#c08a50"))
+	var wood := Color("#6a4a2a")
+	var cord := Color("#e8e0d0")
+	var y := -0.54
+	match def.get("tool_for", id):
+		"hatchet":
+			b.box(Vector3(0, y, 0.24), Vector3(0.05, 0.05, 0.52), wood)
+			b.box(Vector3(0, y - 0.11, 0.44), Vector3(0.04, 0.17, 0.16), c)
+			b.box(Vector3(0, y - 0.21, 0.44), Vector3(0.03, 0.05, 0.22), c.lightened(0.2))
+		"pickaxe":
+			b.box(Vector3(0, y, 0.26), Vector3(0.05, 0.05, 0.56), wood)
+			b.box(Vector3(0, y, 0.52), Vector3(0.06, 0.2, 0.08), c)
+			for side in [-1.0, 1.0]:
+				b.rod(Vector3(0, y + side * 0.08, 0.52), Vector3(0, y + side * 0.27, 0.46), 0.04, 0.006, 4, c.lightened(0.1))
+		"fishing_rod", "fly_rod":
+			var tip := Vector3(0, y + 0.55, 1.15)
+			b.rod(Vector3(0, y, 0.0), tip, 0.028, 0.008, 5, wood.lightened(0.2) if id == "fly_rod" else wood)
+			b.rod(tip, tip + Vector3(0, -0.95, 0.22), 0.004, 0.004, 3, cord)
+		"harpoon":
+			b.box(Vector3(0, y, 0.34), Vector3(0.045, 0.045, 1.3), wood)
+			b.rod(Vector3(0, y, 0.99), Vector3(0, y, 1.3), 0.04, 0.004, 4, c)
+			for side in [-1.0, 1.0]:
+				b.rod(Vector3(0, y, 1.12), Vector3(0, y + side * 0.1, 0.98), 0.018, 0.004, 4, c)
+		"fishing_net":
+			b.box(Vector3(0, y, 0.2), Vector3(0.045, 0.045, 0.44), wood)
+			for i in 8:
+				var a := TAU * i / 8.0
+				var next := TAU * (i + 1) / 8.0
+				b.rod(Vector3(cos(a) * 0.17, y + sin(a) * 0.17, 0.5), Vector3(cos(next) * 0.17, y + sin(next) * 0.17, 0.5), 0.016, 0.016, 4, wood)
+				b.rod(Vector3(cos(a) * 0.17, y + sin(a) * 0.17, 0.5), Vector3(0, y, 0.68), 0.006, 0.006, 3, cord)
+		"lobster_pot":
+			for x in [-0.16, 0.16]:
+				for z in [0.14, 0.44]:
+					b.box(Vector3(x, y, z), Vector3(0.025, 0.26, 0.025), wood)
+			for h in [-0.13, 0.0, 0.13]:
+				for z in [0.14, 0.44]:
+					b.box(Vector3(0, y + h, z), Vector3(0.34, 0.02, 0.02), wood.lightened(0.15))
+				for x in [-0.16, 0.16]:
+					b.box(Vector3(x, y + h, 0.29), Vector3(0.02, 0.02, 0.3), wood.lightened(0.15))
+
 static func _weapon(b: Builder, id: String) -> void:
 	var def := DB.item(id)
 	var c := Color(def.color)

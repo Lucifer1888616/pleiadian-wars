@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- You can see the tool you work with: your best hatchet or pickaxe in its
+  metal, and the rod, harpoon, net or pot for the fishing. Protocol 55.
 - Skill guides show a picture beside each entry, list each thing once, and now
   cover every fishing catch, the better tools and what burns.
 - Examine everything: a remark of its own for items, people, creatures and

@@ -482,6 +482,11 @@ func _felled(map_id: String, at: Vector2i) -> bool:
 ## The best of a kind of tool carried that the character can use: how much it
 ## adds to each stroke, or -1 with none. A plain one asks no level.
 func tool_edge(p: PlayerState, kind: String) -> float:
+	var id := best_tool(p, kind)
+	return -1.0 if id == "" else float(DB.item(id).get("edge_bonus", 0.0))
+
+func best_tool(p: PlayerState, kind: String) -> String:
+	var found := ""
 	var best := -1.0
 	for slot in p.inv:
 		if slot == null:
@@ -492,8 +497,22 @@ func tool_edge(p: PlayerState, kind: String) -> float:
 		var use: Array = def.get("use", [])
 		if use.size() == 2 and p.level(use[0]) < int(use[1]):
 			continue
-		best = maxf(best, float(def.get("edge_bonus", 0.0)))
-	return best
+		if float(def.get("edge_bonus", 0.0)) > best:
+			best = float(def.get("edge_bonus", 0.0))
+			found = slot[0]
+	return found
+
+## The item seen in the character's hand while at this work, or "".
+func _in_hand(p: PlayerState, doing: String) -> String:
+	if doing == "woodcutting" or doing == "mining":
+		return best_tool(p, "hatchet" if doing == "woodcutting" else "pickaxe")
+	if doing != "fishing" or p.action.get("kind") != "object":
+		return ""
+	var def: Dictionary = DB.table("objects")[maps[p.map_id].objects[p.action.id].type]
+	for way in def.get("methods", []):
+		if way.verb == p.action.get("verb", way.verb):
+			return way.tool
+	return def.get("tool", "")
 
 func _chop(p: PlayerState) -> void:
 	var at: Vector2i = p.action.pos
@@ -2478,7 +2497,7 @@ func snapshot(id: int, views: Dictionary = {}) -> Dictionary:
 		if view.is_empty():
 			view.merge({"id": other.id, "name": other.name, "pos": other.pos, "steps": other.steps,
 				"hp": other.hp, "max_hp": other.level("vitality"), "equip": other.equip,
-				"active": other.active, "aboard": other.aboard, "species": other.species, "doing": _doing(other), "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
+				"active": other.active, "aboard": other.aboard, "species": other.species, "doing": _doing(other), "tool": _in_hand(other, _doing(other)), "face": other.action.pos if other.action.get("kind") == "chop" else null, "look": other.look, "pvp": in_pvp(other), "level": other.combat_level()})
 		s.players.append(view)
 	var cells: Dictionary = views.npcs.get(p.map_id, {})
 	var low := (p.pos - Vector2i(VIEW, VIEW)).maxi(0) / CELL

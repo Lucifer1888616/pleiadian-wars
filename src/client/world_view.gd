@@ -486,7 +486,10 @@ func apply(s: Dictionary) -> void:
 			loot.erase(id)
 	for p in s.players:
 		var m: Dictionary = movers["p%d" % p.id]
-		if p.doing != "":
+		if p.doing != "" and p.face != null:
+			# A tree of the scenery is not an object: the server says which.
+			_turn(m, world_pos(p.face) - world_pos(p.pos))
+		elif p.doing != "":
 			# Face what is being worked on.
 			for obj in map.objects:
 				if Sim._adjacent(obj.pos, p.pos):
@@ -894,8 +897,11 @@ func _beast_pose(m: Dictionary, pose: Dictionary, stride: float, lift: float, mo
 
 ## Puts the right tool in hand while working, and takes it away after.
 func _hold_tool(m: Dictionary, doing: String) -> void:
-	var kind: String = {"woodcutting": "bronze_battleaxe", "mining": "pickaxe", "smithing": "bronze_warhammer",
+	var kind: String = {"woodcutting": "hatchet", "mining": "pickaxe", "smithing": "bronze_warhammer",
 		"construction": "bronze_warhammer"}.get(doing, "")
+	# The very thing carried, where the server says which.
+	if doing != "" and m.data.get("tool", "") != "":
+		kind = m.data.tool
 	if m.tool_kind == kind:
 		return
 	m.tool_kind = kind
@@ -908,11 +914,10 @@ func _hold_tool(m: Dictionary, doing: String) -> void:
 	if arm and kind != "":
 		var b := Models.Builder.new()
 		b.tex = "metal"
-		if kind == "pickaxe":
-			b.box(Vector3(0, -0.54, 0.26), Vector3(0.05, 0.05, 0.56), Color("#6a4a2a"))
-			b.box(Vector3(0, -0.54, 0.52), Vector3(0.05, 0.44, 0.07), Color("#c08a50"))
-		else:
+		if kind.ends_with("hammer"):
 			Models._weapon(b, kind)
+		else:
+			Models.tool_in_hand(b, kind)
 		var mesh := b.node()
 		mesh.name = "tool"
 		# Tools are laid out about the same grip as weapons.

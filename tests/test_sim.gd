@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -2919,3 +2919,32 @@ func _guides() -> void:
 			check(e[2] == "" or DB.table("items").has(e[2]), "a picture that exists: " + e[2])
 			check(not lines.has([e[0], e[1]]), "said once in %s: %s" % [skill, e[1]])
 			lines[[e[0], e[1]]] = true
+
+func _hands() -> void:
+	var sim := Sim.new(401)
+	var p := sim.add_player(1, "Holder")
+	set_level(p, ["woodcutting", "mining", "fishing"], 70)
+	p.inv.fill(null)
+	for id in ["hatchet", "steel_hatchet", "iron_pickaxe"]:
+		p.add_item(id, 1)
+	check(sim._in_hand(p, "woodcutting") == "steel_hatchet", "the best hatchet is in hand")
+	check(sim._in_hand(p, "mining") == "iron_pickaxe", "and the pickaxe")
+	check(sim._in_hand(p, "cooking") == "" and sim._in_hand(p, "") == "", "nothing otherwise")
+	p.action = {"kind": "chop", "pos": p.pos + Vector2i(1, 0)}
+	check(sim.snapshot(1).players[0].face == p.pos + Vector2i(1, 0), "a chopper faces the tree")
+	p.action = {}
+	check(sim.snapshot(1).players[0].face == null, "and nothing in particular otherwise")
+	var map: GameMap = sim.maps.world
+	var seen := 0
+	for o in map.objects:
+		var def: Dictionary = DB.table("objects")[o.type]
+		if def.has("methods") and seen < 3:
+			seen += 1
+			for way in def.methods:
+				p.action = {"kind": "object", "id": o.id, "verb": way.verb}
+				check(sim._in_hand(p, "fishing") == way.tool, "%s holds the %s" % [way.verb, way.tool])
+	check(seen == 3, "fishing spots to try")
+	for id in ["hatchet", "celestial_pickaxe", "fishing_rod", "fly_rod", "harpoon", "fishing_net", "lobster_pot"]:
+		var b := Models.Builder.new()
+		Models.tool_in_hand(b, id)
+		check(not b.parts.is_empty(), "a shape for the " + id)
