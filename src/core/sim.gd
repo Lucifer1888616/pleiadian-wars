@@ -2153,7 +2153,8 @@ static func shop_refusal(p: PlayerState, shop: String, item: String) -> String:
 func _shop(p: PlayerState, c: Dictionary) -> void:
 	if p.ui.type != "shop":
 		return
-	var qty := clampi(_int(c, "qty", 1), 0, 1000)
+	# Buying is capped; selling a stack of notes may run to any number held.
+	var qty := clampi(_int(c, "qty", 1), 0, 1000 if _str(c, "op") == "buy" else 1000000000)
 	match _str(c, "op"):
 		"buy":
 			var item := _str(c, "item")

@@ -39,6 +39,7 @@ var hover_parts: Array = []  # [[text, colour], ...]
 var _log: RichTextLabel
 var _chat: LineEdit
 var _window: PanelContainer
+var _amount: LineEdit  # the "how many?" box, while it is up
 var _noting := false  # bank withdrawals come out as notes
 var _info: PanelContainer  # map and skill guide: local, the server never knows
 var _info_key := ""
@@ -305,7 +306,7 @@ const OFFERED := 6
 var _bank_box: LineEdit
 
 func typing() -> bool:
-	return _chat.has_focus() or (is_instance_valid(_bank_box) and _bank_box.has_focus())
+	return _chat.has_focus() or (is_instance_valid(_bank_box) and _bank_box.has_focus()) or is_instance_valid(_amount)
 
 ## Whether an item answers to what was typed: part of its name, or of the kind
 ## of thing it is.
@@ -671,6 +672,50 @@ func _portrait(npc: String) -> Control:
 	port.add_child(eye)
 	return frame
 
+## "Enter amount": hands the number typed to `then`. "2k" means two thousand.
+func ask_amount(then: Callable) -> void:
+	_close_amount()
+	var panel := PanelContainer.new()
+	var col := VBoxContainer.new()
+	panel.add_child(col)
+	col.add_child(_label("Enter amount:", GOLD))
+	var box := LineEdit.new()
+	box.max_length = 9
+	box.custom_minimum_size.x = 180
+	col.add_child(box)
+	add_child(panel)
+	panel.position = (Vector2(size.x - PANEL_W, size.y) - Vector2(200, 70)) / 2.0
+	_amount = box
+	box.text_submitted.connect(func(text: String):
+		var n := amount_from(text)
+		_close_amount()
+		if n > 0:
+			then.call(n))
+	box.gui_input.connect(func(event: InputEvent):
+		if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+			box.accept_event()
+			_close_amount())
+	box.focus_exited.connect(_close_amount)
+	box.grab_focus.call_deferred()
+
+func _close_amount() -> void:
+	if is_instance_valid(_amount):
+		var panel := _amount.get_parent().get_parent()
+		_amount = null
+		panel.queue_free()
+
+## 0 for anything that is not a plain count.
+static func amount_from(text: String) -> int:
+	var t := text.strip_edges().to_lower()
+	var times := 1
+	if t.ends_with("k"):
+		times = 1000
+		t = t.left(-1)
+	elif t.ends_with("m"):
+		times = 1000000
+		t = t.left(-1)
+	return clampi(int(t) * times, 0, 1000000000) if t.is_valid_int() else 0
+
 ## entries: [[label, Callable], ...]
 func open_menu(entries: Array) -> void:
 	_menu.open(entries + [["Cancel", func(): pass]], get_local_mouse_position())
@@ -878,7 +923,7 @@ func _recipe_cell(r: Dictionary, index: int) -> Button:
 	var b := _button("", make.call(10000))
 	b.gui_input.connect(func(event: InputEvent):
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
-			open_menu([["Make 1 %s" % r.name, make.call(1)], ["Make 5", make.call(5)], ["Make 10", make.call(10)], ["Make All", make.call(10000)]]))
+			open_menu([["Make 1 %s" % r.name, make.call(1)], ["Make 5", make.call(5)], ["Make 10", make.call(10)], ["Make X", func(): ask_amount(func(n): make.call(n).call())], ["Make All", make.call(10000)]]))
 	b.icon = Icons.texture(r.output if r.output != "" else r.inputs.keys()[0])
 	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -931,12 +976,15 @@ func _inventory_entries(slot: int, item: String) -> Array:
 		"bank":
 			for a in amounts:
 				entries.append(["Deposit %s" % a[0], send.call({"t": "bank", "op": "deposit", "slot": slot, "qty": a[1]})])
+			entries.append(["Deposit X", func(): ask_amount(func(n): command.emit({"t": "bank", "op": "deposit", "slot": slot, "qty": n}))])
 		"shop":
-			for a in amounts.slice(0, 3):
+			for a in amounts:
 				entries.append(["Sell %s (%d each)" % [a[0], Sim.sell_price(item)], send.call({"t": "shop", "op": "sell", "slot": slot, "qty": a[1]})])
+			entries.append(["Sell X", func(): ask_amount(func(n): command.emit({"t": "shop", "op": "sell", "slot": slot, "qty": n}))])
 		"trade":
 			for a in amounts:
 				entries.append(["Offer %s" % a[0], send.call({"t": "trade", "op": "offer", "slot": slot, "qty": a[1]})])
+			entries.append(["Offer X", func(): ask_amount(func(n): command.emit({"t": "trade", "op": "offer", "slot": slot, "qty": n}))])
 		_:
 			if def.has("slot"):
 				entries.append(["Equip", item_cmd.call("equip")])
@@ -1322,7 +1370,7 @@ func _refresh_windows() -> void:
 					if button == MOUSE_BUTTON_LEFT:
 						take.call(1).call()
 					else:
-						open_menu([["Withdraw 1", take.call(1)], ["Withdraw 5", take.call(5)], ["Withdraw 10", take.call(10)], ["Withdraw All", take.call(1000000000)], ["Examine", _examine_item(id)]]))
+						open_menu([["Withdraw 1", take.call(1)], ["Withdraw 5", take.call(5)], ["Withdraw 10", take.call(10)], ["Withdraw X", func(): ask_amount(func(n): take.call(n).call())], ["Withdraw All", take.call(1000000000)], ["Examine", _examine_item(id)]]))
 				slot.name = id
 				slot.visible = bank_match(id, _bank_search)
 				grid.add_child(slot)
@@ -1355,7 +1403,7 @@ func _refresh_windows() -> void:
 					if button == MOUSE_BUTTON_LEFT:
 						buy.call(1).call()
 					else:
-						open_menu([["Buy 1", buy.call(1)], ["Buy 5", buy.call(5)], ["Buy 10", buy.call(10)], ["Buy 100", buy.call(100)], ["Examine", _examine_item(id)]]))
+						open_menu([["Buy 1", buy.call(1)], ["Buy 5", buy.call(5)], ["Buy 10", buy.call(10)], ["Buy 100", buy.call(100)], ["Buy X", func(): ask_amount(func(n): buy.call(n).call())], ["Examine", _examine_item(id)]]))
 				cell.add_child(slot)
 				var rank := ""
 				if entry is Dictionary and int(snapshot.you.faction.get(entry.faction, 0)) < int(entry.rep):

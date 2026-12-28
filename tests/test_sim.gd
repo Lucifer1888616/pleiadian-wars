@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows, _burial, _notes]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows, _burial, _notes, _amounts]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -3018,3 +3018,30 @@ func _notes() -> void:
 		var of: String = DB.item(id).get("note_of", "")
 		if of != "":
 			check(DB.table("items").has(of) and DB.stackable(id) and not DB.item(id).has("heal") and not DB.item(id).has("fire"), "a sound note: " + id)
+
+func _amounts() -> void:
+	var hud = load("res://src/client/hud.gd")
+	for case in [["5", 5], [" 250 ", 250], ["2k", 2000], ["1m", 1000000], ["", 0], ["-3", 0], ["ten", 0], ["1.5k", 0], ["999999m", 1000000000]]:
+		check(hud.amount_from(case[0]) == case[1], "amount '%s' is %d" % [case[0], hud.amount_from(case[0])])
+	var sim := Sim.new(433)
+	var a := sim.add_player(1, "Alpha")
+	var b := sim.add_player(2, "Bravo")
+	b.pos = a.pos + Vector2i(3, 0)
+	a.inv.fill(null)
+	b.inv.fill(null)
+	a.add_item("note_oak_log", 3000)
+	a.ui = {"type": "shop", "shop": "merchant_tilda"}
+	sim.command(1, {"t": "shop", "op": "sell", "slot": 0, "qty": 1000000000})
+	check(a.count("note_oak_log") == 0 and a.count("copper_coin") == 3000 * Sim.sell_price("oak_log"), "all of a large stack sells at once")
+	a.ui = {"type": ""}
+	a.inv.fill(null)
+	a.add_item("note_oak_log", 500)
+	sim.command(1, {"t": "interact", "kind": "player", "id": 2})
+	run(sim, 10, func(): return a.trade_request == 2)
+	sim.command(2, {"t": "interact", "kind": "player", "id": 1})
+	check(run(sim, 10, func(): return sim.trades.has(1)), "a trade opens")
+	sim.command(1, {"t": "trade", "op": "offer", "slot": 0, "qty": 400})
+	for stage in [1, 2]:
+		sim.command(1, {"t": "trade", "op": "accept", "stage": stage})
+		sim.command(2, {"t": "trade", "op": "accept", "stage": stage})
+	check(b.count("note_oak_log") == 400 and a.count("note_oak_log") == 100, "notes change hands")

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Sell All at a stall, and an X option to type your own amount for the bank,
+  shops, trading and making. Protocol 59.
 - Bank notes: withdraw goods as a single stacking slip to sell or trade, and
   deposit it to get them back. Protocol 58.
 - Bury bones for a little Devotion, and see trees on the minimap. Protocol 57.
