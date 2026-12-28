@@ -237,7 +237,7 @@ item("linen", "Linen", "hide", "#efe8d8", 9)
 item("relic", "Old relic", "coin", "#b9f0e0", 90)
 item("resonance_crystal", "Resonance crystal", "shard", "#7fd8ff", 18)
 item("glyph_rubbing", "Glyph rubbing", "scroll", "#e8d8b0", 12)
-item("bone", "Old bones", "bone", "#e0d8c0", 2)
+item("bone", "Old bones", "bone", "#e0d8c0", 2, bury=10)
 def relic(k, name, icon, color, slot, **stats):
     item(k, name, icon, color, 0, slot=slot, req={}, quest=True, **stats)
 relic("lamp_of_wisdom", "Lamp of Wisdom", "amulet", "#ffe9a0", "neck", defence=3, accuracy=5, devotion_bonus=2)

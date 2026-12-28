@@ -161,6 +161,10 @@ trail caskets, the gilded armour and the Wayfarer's and Stargazer's finery.
 New for the game: the six diaries, their tasks and their cloaks
 (`tools/diaries.py`).
 
+### Burying bones
+
+New for the game: laying bones to rest gives a little Devotion.
+
 ### Trees and fishing
 
 New for the game: willows and maples, the fishing spots and the further kinds of

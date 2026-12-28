@@ -941,6 +941,8 @@ func _inventory_entries(slot: int, item: String) -> Array:
 				entries.append(["Equip", item_cmd.call("equip")])
 			if def.has("heal"):
 				entries.append(["Eat", item_cmd.call("eat")])
+			if def.has("bury"):
+				entries.append(["Bury", item_cmd.call("bury")])
 			if def.get("lights", false):
 				entries.append(["Use", func(): _using = slot])
 			if def.has("fire"):

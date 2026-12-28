@@ -2060,6 +2060,11 @@ func _item_action(p: PlayerState, slot: int, verb: String) -> void:
 		"open":
 			if def.has("open"):
 				_open(p, slot, def)
+		"bury":
+			if def.has("bury"):
+				p.inv[slot] = null
+				p.message("You dig a hole and lay the bones to rest.")
+				p.gain("devotion", int(def.bury) * (2 if festival() else 1))
 		"read":
 			if def.get("recall", false):
 				_begin_recall(p)

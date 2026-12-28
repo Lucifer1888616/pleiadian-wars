@@ -68,6 +68,8 @@ static func unlocks(skill: String) -> Array:
 		var use: Array = item.get("use", [])
 		if use.size() == 2 and use[0] == skill:
 			out.append([int(use[1]), "Use: %s" % item.name, id])
+		if skill == "devotion" and item.has("bury"):
+			out.append([1, "Bury: %s" % item.name, id])
 		if skill == "firemaking" and item.has("fire"):
 			out.append([int(item.fire[0]), "Burn: %s" % item.name, id])
 	for a in DB.table("abilities").values():

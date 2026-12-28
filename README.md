@@ -52,6 +52,7 @@ info**, then **Run anyway**. On macOS, open the app once, then allow it under
 | Special button on the combat tab | Make your next blow a special attack |
 | Right-click a clue scroll | Read its riddle, or dig where you stand |
 | Quest tab, Achievement diaries | Each land's tasks and reward |
+| Bones in your pack | Bury them for Devotion |
 | A tree, with a hatchet | Chop it down for logs; better hatchets cut faster |
 | Right-click in a make window | Make 1, 5, 10 or All |
 | A fishing spot | Net or bait, lure or bait, cage or harpoon |

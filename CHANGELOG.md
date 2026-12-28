@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Bury bones for a little Devotion, and see trees on the minimap. Protocol 57.
 - Willow and maple shortbows, fletched from the newer logs. Protocol 56.
 - You can see the tool you work with: your best hatchet or pickaxe in its
   metal, and the rod, harpoon, net or pot for the fishing. Protocol 55.

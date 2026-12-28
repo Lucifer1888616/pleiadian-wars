@@ -5261,6 +5261,7 @@
   "icon": "bone",
   "color": "#e0d8c0",
   "value": 2,
+  "bury": 10,
   "examine": "Someone, or something, has finished with these."
  },
  "lamp_of_wisdom": {

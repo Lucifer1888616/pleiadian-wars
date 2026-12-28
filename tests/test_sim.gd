@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows, _burial]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -2975,3 +2975,18 @@ func _bows() -> void:
 					sim.clear_events()
 				made = p.count(id) == 1
 		check(made, "fletched: " + id)
+
+func _burial() -> void:
+	var sim := Sim.new(419)
+	var p := sim.add_player(1, "Sexton")
+	p.inv.fill(null)
+	p.add_item("bone", 1)
+	p.add_item("bread", 1)
+	var before: int = p.xp.devotion
+	sim.command(1, {"t": "item", "slot": 1, "action": "bury"})
+	check(p.count("bread") == 1 and p.xp.devotion == before, "bread is not buried")
+	sim.command(1, {"t": "item", "slot": 0, "action": "bury"})
+	check(p.count("bone") == 0 and p.xp.devotion == before + (20 if sim.festival() else 10), "bones laid to rest")
+	sim.command(1, {"t": "item", "slot": 0, "action": "bury"})
+	check(p.xp.devotion <= before + 20, "and only once")
+	check(Guide.unlocks("devotion").any(func(e): return e[1] == "Bury: Old bones"), "the guide says so")

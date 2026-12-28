@@ -42,6 +42,7 @@ func _dot(tile: Vector2i, color: Color, r: float = 2.5) -> void:
 
 var _ground: ImageTexture
 var _close: Array = []  # the map's objects within reach of the middle
+var _painted_felled := 0  # trees down when the ground was last drawn
 var _painted_at := NOWHERE
 var _painted_map: GameMap
 
@@ -66,6 +67,8 @@ func _repaint(map: GameMap, reach: int) -> void:
 				c = Color("#e8e8e8")
 			elif map.path_tiles.has(t):
 				c = Color(style.path)
+			elif map.tree_at(t) != "" and not view.felled.has(t):
+				c = c.lerp(Color("#123a18"), 0.75)
 			elif map.blocked.has(t):
 				c = c.darkened(0.32)
 			if map.in_pvp(t):
@@ -82,7 +85,8 @@ func _draw() -> void:
 		return
 	var map := view.map
 	var reach := int(RADIUS / SCALE) + 1
-	if _painted_at != centre or _painted_map != map:
+	if _painted_at != centre or _painted_map != map or _painted_felled != view.felled.size():
+		_painted_felled = view.felled.size()
 		_repaint(map, reach)
 	draw_set_transform(mid, deg_to_rad(yaw))
 	var span := (reach * 2 + 1) * SCALE
