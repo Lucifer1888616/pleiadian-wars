@@ -57,6 +57,8 @@ def audit():
             if t in walls:
                 found["a thing inside a wall"].append((mid, kind, x, y))
             model = objects[kind]["model"] if kind in objects else ""
+            if model in {"pool", "spot"} and t not in water:
+                found["a fishing place on dry land"].append((mid, kind, x, y))
             if t in water and model not in AFLOAT:
                 found["a thing standing in water"].append((mid, kind, x, y))
             if kind in objects and t not in water and model in {"spot", "shoal", "wreck"}:

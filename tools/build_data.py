@@ -24,6 +24,7 @@ from grind import grow_rewards, wire_hunts
 from clues import lay_trails
 from skilling import set_skilling
 from tidy import tidy
+from shore import set_shore
 from examine import set_examine
 from notes import set_notes
 from diaries import keep_diaries
@@ -1777,6 +1778,7 @@ for npc in [k for k, v in N.items() if not v["hostile"]]:
 wire_hunts(D)
 
 tidy(globals())
+set_shore(globals())
 set_notes(globals())
 set_examine(globals())
 

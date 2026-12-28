@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows, _burial, _notes, _amounts]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows, _burial, _notes, _amounts, _shores]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -3045,3 +3045,28 @@ func _amounts() -> void:
 		sim.command(1, {"t": "trade", "op": "accept", "stage": stage})
 		sim.command(2, {"t": "trade", "op": "accept", "stage": stage})
 	check(b.count("note_oak_log") == 400 and a.count("note_oak_log") == 100, "notes change hands")
+
+func _shores() -> void:
+	var sim := Sim.new(439)
+	var checked := 0
+	for id in sim.maps:
+		var map: GameMap = sim.maps[id]
+		for o in map.objects:
+			if not DB.table("objects")[o.type].model in ["pool", "spot"]:
+				continue
+			checked += 1
+			var banks: Array = GameMap.DIRS.slice(0, 4).map(func(d): return o.pos + d).filter(func(t): return map.walkable(t))
+			check(map.water.has(o.pos) and not banks.is_empty(), "%s at %s on %s is in water with a bank" % [o.type, o.pos, id])
+			if banks.is_empty():
+				continue
+			# not a pocket cut off from everything: there is room to walk away
+			var seen := {banks[0]: true}
+			var queue: Array = [banks[0]]
+			while not queue.is_empty() and seen.size() < 150:
+				var at: Vector2i = queue.pop_front()
+				for d in GameMap.DIRS.slice(0, 4):
+					if map.walkable(at + d) and not seen.has(at + d):
+						seen[at + d] = true
+						queue.append(at + d)
+			check(seen.size() >= 150, "the bank by %s at %s on %s leads somewhere" % [o.type, o.pos, id])
+	check(checked > 100, "fishing places looked at: %d" % checked)

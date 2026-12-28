@@ -381,7 +381,8 @@ func _place_object(obj: Dictionary, spent: bool) -> void:
 	var def: Dictionary = DB.table("objects")[obj.type]
 	var node := Models.object(def.model, Color(def.color), spent)
 	# Pools lie in the water; everything else stands on the ground.
-	node.position = ground_at(obj.pos) if def.model != "pool" else world_pos(obj.pos)
+	# What lies on the water sits at its surface, not on the bed beneath.
+	node.position = world_pos(obj.pos) if def.model in ["pool", "spot", "shoal"] else ground_at(obj.pos)
 	if def.get("afloat", false):
 		node.position = _afloat(obj.pos)
 	_chunks[chunk_of(obj.pos)].add_child(node)

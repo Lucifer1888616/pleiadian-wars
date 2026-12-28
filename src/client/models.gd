@@ -1953,13 +1953,16 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 				for p in [[0.0, 0.0, 1.0], [-0.22, 0.12, 0.6], [0.22, -0.08, 0.72]]:
 					b.frustum(Vector3(p[0], 0.1, p[1]), 0.12 * p[2], 0.14 * p[2], 0.55 * p[2], 5, color)
 					b.frustum(Vector3(p[0], 0.1 + 0.55 * p[2], p[1]), 0.14 * p[2], 0.0, 0.25 * p[2], 5, color.lightened(0.3))
-		"pool", "spring":
-			b.frustum(Vector3(0, -0.02, 0), 0.5, 0.48, 0.06, 8, Color("#3f7fae"))
-			for p in [Vector3(-0.15, 0.04, 0.1), Vector3(0.18, 0.04, -0.12), Vector3(0.05, 0.04, 0.2)]:
-				b.frustum(p, 0.08, 0.0, 0.07, 3, color)
-			if model == "spring":
-				for i in 7:
-					b.frustum(Vector3(sin(TAU * i / 7.0) * 0.52, 0, cos(TAU * i / 7.0) * 0.52), 0.11, 0.07, 0.16, 5, stone.lightened(0.2))
+		"spring":
+			# water welling from a cleft in a standing rock, and running down its face
+			b.tex = "rock"
+			b.frustum(Vector3(0, 0, -0.08), 0.34, 0.14, 0.82, 6, stone)
+			b.blob(Vector3(-0.3, 0.1, 0.04), Vector3(0.18, 0.14, 0.16), stone.darkened(0.12), 6, 0.3)
+			b.blob(Vector3(0.28, 0.08, 0.02), Vector3(0.15, 0.11, 0.14), stone.lightened(0.08), 6, 0.3)
+			b.rod(Vector3(0, 0.62, 0.11), Vector3(0.02, 0.36, 0.19), 0.035, 0.045, 4, color)
+			b.rod(Vector3(0.02, 0.36, 0.19), Vector3(-0.01, 0.02, 0.29), 0.045, 0.06, 4, color)
+			for p in [Vector3(-0.12, 0.05, 0.3), Vector3(0.1, 0.04, 0.36), Vector3(0.02, 0.08, 0.34)]:
+				b.blob(p, Vector3(0.035, 0.035, 0.035), color.lightened(0.35), 5, 0.0)
 		"oak", "yew":
 			b.smooth = true
 			if spent:
@@ -2054,8 +2057,8 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 				b.box(Vector3(0, y, 0.06), Vector3(0.8, 0.07, 0.04), Color("#3a3a42"))
 			b.blob(Vector3(0.24, 0.65, 0.09), Vector3(0.05, 0.05, 0.03), Color("#d8b13c"), 6, 0.0)
 			b.emblem(Vector3(0, 1.47, 0.2), 0.11, color)
-		"spot":
-			# rings and bubbles where fish are feeding
+		"pool", "spot":
+			# only what fish make of the water: broken rings, bubbles, a back showing
 			if not spent:
 				for ring in [[0.0, 0.0, 0.34], [0.14, -0.1, 0.2]]:
 					for i in 8:
