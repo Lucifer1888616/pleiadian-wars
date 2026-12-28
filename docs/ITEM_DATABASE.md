@@ -575,6 +575,8 @@
 | Logs |  |  |  | chopped from any tree |
 | Willow logs |  |  |  | gathered from willow |
 | Maple logs |  |  |  | gathered from maple |
+| Willow shortbow | weapon | power 13, accuracy 24, speed 3 | Archery 25 | made (fletching 32) |
+| Maple shortbow | weapon | power 17, accuracy 33, speed 3 | Archery 40 | made (fletching 47) |
 | Iron hatchet |  |  |  | made (smithing 12); sold: Hedda's stall |
 | Iron pickaxe |  |  |  | made (smithing 12); sold: Hedda's stall |
 | Steel hatchet |  |  |  | made (smithing 22); sold: Hedda's stall |

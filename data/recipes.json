@@ -3283,6 +3283,30 @@
    "output": "arrows",
    "qty": 40,
    "burn": false
+  },
+  {
+   "name": "Willow shortbow",
+   "skill": "fletching",
+   "level": 32,
+   "xp": 216,
+   "inputs": {
+    "willow_log": 3
+   },
+   "output": "willow_shortbow",
+   "qty": 1,
+   "burn": false
+  },
+  {
+   "name": "Maple shortbow",
+   "skill": "fletching",
+   "level": 47,
+   "xp": 330,
+   "inputs": {
+    "maple_log": 3
+   },
+   "output": "maple_shortbow",
+   "qty": 1,
+   "burn": false
   }
  ],
  "loom": [

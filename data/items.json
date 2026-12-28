@@ -8191,6 +8191,46 @@
   ],
   "examine": "Good for a fire, or a fletcher."
  },
+ "willow_shortbow": {
+  "name": "Willow shortbow",
+  "icon": "bow",
+  "color": "#a8a860",
+  "value": 320,
+  "slot": "weapon",
+  "style": "archery",
+  "family": "shortbow",
+  "power": 13,
+  "accuracy": 24,
+  "speed": 3,
+  "damage": "pierce",
+  "two_handed": true,
+  "range": 6,
+  "ammo": "arrows",
+  "req": {
+   "archery": 25
+  },
+  "examine": "It creaks a little when drawn."
+ },
+ "maple_shortbow": {
+  "name": "Maple shortbow",
+  "icon": "bow",
+  "color": "#c8803c",
+  "value": 540,
+  "slot": "weapon",
+  "style": "archery",
+  "family": "shortbow",
+  "power": 17,
+  "accuracy": 33,
+  "speed": 3,
+  "damage": "pierce",
+  "two_handed": true,
+  "range": 6,
+  "ammo": "arrows",
+  "req": {
+   "archery": 40
+  },
+  "examine": "It creaks a little when drawn."
+ },
  "iron_hatchet": {
   "name": "Iron hatchet",
   "icon": "axe",

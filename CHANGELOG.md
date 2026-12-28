@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Willow and maple shortbows, fletched from the newer logs. Protocol 56.
 - You can see the tool you work with: your best hatchet or pickaxe in its
   metal, and the rod, harpoon, net or pot for the fishing. Protocol 55.
 - Skill guides show a picture beside each entry, list each thing once, and now

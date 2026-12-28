@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -2948,3 +2948,30 @@ func _hands() -> void:
 		var b := Models.Builder.new()
 		Models.tool_in_hand(b, id)
 		check(not b.parts.is_empty(), "a shape for the " + id)
+
+func _bows() -> void:
+	# Among quick bows, asking more of the archer always gives more.
+	var quick: Array = DB.table("items").values().filter(func(i): return i.get("family", "") == "shortbow")
+	quick.sort_custom(func(a, b): return int(a.req.archery) < int(b.req.archery))
+	check(quick.size() == 4, "four shortbows")
+	for n in range(1, quick.size()):
+		check(quick[n].power > quick[n - 1].power and quick[n].accuracy > quick[n - 1].accuracy
+			and quick[n].value > quick[n - 1].value, "%s betters %s" % [quick[n].name, quick[n - 1].name])
+	var sim := Sim.new(409)
+	var p := sim.add_player(1, "Bowyer")
+	set_level(p, ["fletching"], 99)
+	var list: Array = DB.table("recipes").workbench
+	for id in ["willow_shortbow", "maple_shortbow"]:
+		p.inv.fill(null)
+		var made := false
+		for i in list.size():
+			if list[i].output == id:
+				for n in 3:
+					p.add_item(list[i].inputs.keys()[0], 1)
+				p.ui = {"type": "craft", "station": "workbench"}
+				sim.command(1, {"t": "craft", "index": i})
+				for t in 8:
+					sim.tick()
+					sim.clear_events()
+				made = p.count(id) == 1
+		check(made, "fletched: " + id)

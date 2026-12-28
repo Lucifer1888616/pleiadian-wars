@@ -21,6 +21,15 @@ def set_skilling(g):
     recipe("workbench", "Ash arrows x15", "fletching", 1, 14, {"logs": 1, "feather": 3}, "arrows", 15)
     recipe("workbench", "Willow arrows x30", "fletching", 30, 120, {"willow_log": 1, "feather": 6}, "arrows", 30)
     recipe("workbench", "Maple arrows x40", "fletching", 45, 220, {"maple_log": 1, "feather": 8}, "arrows", 40)
+    # Bows from the newer woods. Quick and short-reaching like the oak one, and
+    # set so that none beats a bow that asks more of its owner.
+    for wood, name, color, value, archery, power, accuracy, fletching, xp in [
+            ("willow", "Willow shortbow", "#a8a860", 320, 25, 13, 24, 32, 216),
+            ("maple", "Maple shortbow", "#c8803c", 540, 40, 17, 33, 47, 330)]:
+        key = f"{wood}_shortbow"
+        item(key, name, "bow", color, value, slot="weapon", style="archery", family="shortbow", power=power,
+             accuracy=accuracy, speed=3, damage="pierce", two_handed=True, range=6, ammo="arrows", req={"archery": archery})
+        recipe("workbench", name, "fletching", fletching, xp, {f"{wood}_log": 3}, key)
 
     # ------------------------------------------------------------- better tools
     # metal, level to use, level to smith, colour, how much surer each stroke is
