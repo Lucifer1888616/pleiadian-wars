@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Hills are uneven mounds that rise out of the ground, not smooth domes.
 - Redrawn: willows weep, anvils have a horn, cages show what is inside, and
   creature tracks are paw prints.
 - Every fishing place is in real water, fished from the bank; ponds were dug

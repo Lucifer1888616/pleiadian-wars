@@ -2567,21 +2567,59 @@ static func _mountain(b: Builder, at: Vector3, ground: Color = Color("#7a7a6a"))
 static func hill(b: Builder, at: Vector3, ground: Color) -> void:
 	_hill(b, at, ground)
 
-## Turfed, sanded or snowed over as the land about it is.
+## Turfed, sanded or snowed over as the land about it is. Its foot is ragged
+## and the colour of the ground, so that it rises out of the land rather than
+## sitting on it.
 static func _hill(b: Builder, at: Vector3, ground: Color) -> void:
-	var c := at + Vector3(0.0, -0.3, 0.5)
-	var n := absi(hash(Vector2i(int(at.x), int(at.z))))
-	var turf := ground.darkened(0.04 * (n % 4))
+	var c := at + Vector3(0.0, -0.12, 0.5)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(Vector2i(int(at.x), int(at.z)))
 	# greens take a turf; bare or frozen ground a finer grain
-	b.tex = "grass" if turf.h > 0.18 and turf.h < 0.45 and turf.s > 0.2 else "rock"
-	var tall := 1.3 + (n % 5) * 0.2
-	b.frustum(c, 2.6, 2.0, tall * 0.55, 10, turf.darkened(0.08))
-	b.frustum(c + Vector3(0, tall * 0.55, 0), 2.0, 1.1, tall * 0.3, 10, turf)
-	b.frustum(c + Vector3(0, tall * 0.85, 0), 1.1, 0.25, tall * 0.15, 10, turf.lightened(0.08))
+	b.tex = "grass" if ground.h > 0.18 and ground.h < 0.45 and ground.s > 0.2 else "rock"
+	var tall := rng.randf_range(1.0, 1.7)
+	var sides := 13
+	var lean := Vector3(rng.randf_range(-0.6, 0.6), 0, rng.randf_range(-0.4, 0.4))
+	# rings from the foot up: how wide, how high, how much the colour shifts
+	var shape := [[1.08, 0.0, 0.0], [0.82, 0.24, 0.03], [0.56, 0.62, 0.07], [0.28, 0.9, 0.11]]
+	var rings: Array = []
+	for row in shape.size():
+		var ring: Array[Vector3] = []
+		for i in sides:
+			var a := TAU * (i + 0.5 * (row % 2)) / sides
+			var reach: float = shape[row][0] * rng.randf_range(0.82, 1.16)
+			var up: float = 0.0 if row == 0 else tall * float(shape[row][1]) * rng.randf_range(0.8, 1.2)
+			ring.append(c + lean * float(shape[row][1]) + Vector3(cos(a) * 2.55 * reach, up, sin(a) * 2.1 * reach))
+		rings.append(ring)
+	var crown := c + lean + Vector3(0, tall, 0)
+	var heart := c + Vector3(0, -1.0, 0)
+	for row in shape.size():
+		var shade: float = shape[row][2]
+		for i in sides:
+			var j := (i + 1) % sides
+			var tint := ground.darkened(shade * rng.randf_range(0.5, 1.5))
+			if row == shape.size() - 1:
+				b.tri(rings[row][i], rings[row][j], crown, tint, heart)
+			else:
+				var next := (i + (1 if row % 2 else 0)) % sides
+				var prev := (next + sides - 1) % sides
+				b.tri(rings[row][i], rings[row][j], rings[row + 1][next], tint, heart)
+				b.tri(rings[row][i], rings[row + 1][next], rings[row + 1][prev], tint.darkened(0.03), heart)
+	# stones breaking through, and tufts where anything grows
 	b.tex = "rock"
-	for i in 3:
-		var a := (n >> i) % 7 + i * 2.1
-		b.blob(c + Vector3(cos(a) * 1.8, tall * 0.5, sin(a) * 1.5), Vector3(0.28, 0.22, 0.26), Color("#8a847a"), 6, 0.3)
+	var stone := Color("#8a847a").lerp(ground, 0.35)
+	for i in rng.randi_range(2, 4):
+		var a := rng.randf() * TAU
+		var up := rng.randf_range(0.2, 0.6)
+		var spot := c + lean * up + Vector3(cos(a) * 2.2 * (1.0 - up), tall * up * 0.9, sin(a) * 1.8 * (1.0 - up))
+		b.blob(spot, Vector3(0.24, 0.2, 0.22) * rng.randf_range(0.7, 1.4), stone, 6, 0.35)
+	if ground.s > 0.2 and ground.h > 0.14 and ground.h < 0.45:
+		b.tex = "leaf"
+		for i in 9:
+			var a := rng.randf() * TAU
+			var up := rng.randf_range(0.05, 0.75)
+			var spot := c + lean * up + Vector3(cos(a) * 2.3 * (1.0 - up), tall * up * 0.92, sin(a) * 1.9 * (1.0 - up))
+			for blade in 3:
+				b.rod(spot, spot + Vector3((blade - 1) * 0.08, 0.2, 0.03), 0.03, 0.004, 3, ground.darkened(0.22))
 
 ## A cone with a burning throat.
 static func _volcano(b: Builder, at: Vector3) -> void:
