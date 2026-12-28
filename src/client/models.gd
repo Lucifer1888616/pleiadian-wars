@@ -2078,16 +2078,24 @@ static func object(model: String, color: Color, spent: bool = false) -> MeshInst
 					b.rod(Vector3(0, 1.05, 0), Vector3(cos(a) * 0.55, 1.72, sin(a) * 0.55), 0.06, 0.025, 4, wood)
 				b.tex = "leaf"
 				b.blob(Vector3(0, 1.82, 0), Vector3(0.6, 0.3, 0.6), color, 8, 0.25)
+				var heart := Vector3(0, 1.2, 0)
 				for i in 40:
 					var a := TAU * i / 40.0
 					var reach := 0.5 + 0.34 * ((i * 7) % 5) / 4.0
 					var shade := color.darkened(0.07 * (i % 3)).lightened(0.06 * (i % 2))
-					var crest := Vector3(cos(a) * reach, 1.72, sin(a) * reach)
-					var end := Vector3(cos(a) * (reach + 0.1), 0.45 + 0.17 * ((i * 3) % 5), sin(a) * (reach + 0.1))
-					b.rod(Vector3(cos(a) * 0.3, 1.9, sin(a) * 0.3), crest, 0.05, 0.038, 4, shade)
-					b.rod(crest, end, 0.038, 0.012, 4, shade)
-					# leaves along the withy
-					b.blob(crest.lerp(end, 0.45), Vector3(0.05, 0.11, 0.05), shade.lightened(0.08), 4, 0.3)
+					var out := Vector3(cos(a), 0, sin(a))
+					var wide := Vector3(-sin(a), 0, cos(a))  # across the strand
+					var root := out * 0.3 + Vector3(0, 1.9, 0)
+					var crest := out * reach + Vector3(0, 1.72, 0)
+					var end := out * (reach + 0.1) + Vector3(0, 0.45 + 0.17 * ((i * 3) % 5), 0)
+					var leaf := crest.lerp(end, 0.45)
+					# flat ribbons with a swelling of leaves, seen from either side
+					for face in [heart, out * 4.0 + heart]:
+						b.tri(root - wide * 0.04, root + wide * 0.04, crest, shade, face)
+						b.tri(crest - wide * 0.04, crest + wide * 0.04, end, shade, face)
+						b.tri(crest.lerp(end, 0.2), leaf - wide * 0.085, leaf + wide * 0.085, shade.lightened(0.08), face)
+						b.tri(leaf - wide * 0.085, leaf + wide * 0.085, crest.lerp(end, 0.75), shade.lightened(0.08), face)
+
 		"maple":
 			b.tex = "plank"
 			b.frustum(Vector3.ZERO, 0.2, 0.13, 1.3, 8, wood.darkened(0.1))

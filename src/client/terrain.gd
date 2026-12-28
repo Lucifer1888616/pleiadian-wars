@@ -175,10 +175,24 @@ func _tile_colour(t: Vector2i) -> Color:
 		base = base.lerp(Color("#8c2f3f"), 0.3)
 	return Style.ground(Style.vivid(base), Vector3(t.x, 0, t.y))
 
+# Each of these is asked for many times while a square is built: once is enough.
+var _painted := {}  # tile -> colour
+var _asides := {}  # corner -> shore_shift
+
+func _colour_of(t: Vector2i) -> Color:
+	if not _painted.has(t):
+		_painted[t] = _tile_colour(t)
+	return _painted[t]
+
+func _aside(c: Vector2i) -> Vector2:
+	if not _asides.has(c):
+		_asides[c] = shore_shift(c)
+	return _asides[c]
+
 func _corner_colour(c: Vector2i) -> Color:
 	var sum := Color(0, 0, 0)
 	for d in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(0, 0)]:
-		sum += _tile_colour(c + d)
+		sum += _colour_of(c + d)
 	return sum / 4.0
 
 func _corner_normal(c: Vector2i) -> Vector3:
@@ -219,9 +233,9 @@ func _quad(surfaces: Dictionary, colours: Dictionary, t: Vector2i, kind: String,
 		if not colours.has(c):
 			colours[c] = _corner_colour(c)
 		# Mostly each tile's own colour, so the ground reads as a patchwork.
-		st.set_color(colours[c].lerp(_tile_colour(t), Style.PATCHWORK))
+		st.set_color(colours[c].lerp(_colour_of(t), Style.PATCHWORK))
 		st.set_normal(_corner_normal(c))
-		var aside := shore_shift(c)
+		var aside := _aside(c)
 		st.add_vertex(Vector3(c.x + aside.x, 0.0 if level else corner(c), c.y + aside.y))
 
 ## Nothing is here: beyond the edge of an island, or past the map of the sky.
@@ -232,6 +246,7 @@ func open_sky(t: Vector2i) -> bool:
 func build(rect: Rect2i) -> MeshInstance3D:
 	var surfaces := {}
 	var colours := {}
+	_painted.clear()  # the look may have been changed since
 	for x in range(rect.position.x, rect.end.x):
 		for y in range(rect.position.y, rect.end.y):
 			var t := Vector2i(x, y)
@@ -290,7 +305,7 @@ func water(rect: Rect2i) -> MeshInstance3D:
 				var c: Vector2i = t + [Vector2i(0, 0), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 1)][i]
 				st.set_color(Color("#3e8ab0").darkened(0.12 if hash(c) % 3 == 0 else 0.0))
 				st.set_normal(Vector3.UP)
-				var aside := shore_shift(c)
+				var aside := _aside(c)
 				st.add_vertex(Vector3(c.x + aside.x, WATER_LEVEL, c.y + aside.y))
 	if not any:
 		return null
