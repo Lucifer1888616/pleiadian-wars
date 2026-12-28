@@ -9260,5 +9260,752 @@
   "devotion_bonus": 3,
   "quest": true,
   "examine": "It hangs well from the shoulders."
+ },
+ "note_bronze_ore": {
+  "name": "Bronze ore (note)",
+  "icon": "note",
+  "color": "#b9824a",
+  "value": 7,
+  "stack": true,
+  "note_of": "bronze_ore",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_bronze_bar": {
+  "name": "Bronze bar (note)",
+  "icon": "note",
+  "color": "#b9824a",
+  "value": 14,
+  "stack": true,
+  "note_of": "bronze_bar",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_iron_ore": {
+  "name": "Iron ore (note)",
+  "icon": "note",
+  "color": "#8a8f96",
+  "value": 10,
+  "stack": true,
+  "note_of": "iron_ore",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_iron_bar": {
+  "name": "Iron bar (note)",
+  "icon": "note",
+  "color": "#8a8f96",
+  "value": 21,
+  "stack": true,
+  "note_of": "iron_bar",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_steel_ore": {
+  "name": "Steel ore (note)",
+  "icon": "note",
+  "color": "#b8c0c8",
+  "value": 17,
+  "stack": true,
+  "note_of": "steel_ore",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_steel_bar": {
+  "name": "Steel bar (note)",
+  "icon": "note",
+  "color": "#b8c0c8",
+  "value": 34,
+  "stack": true,
+  "note_of": "steel_bar",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_silversteel_ore": {
+  "name": "Silversteel ore (note)",
+  "icon": "note",
+  "color": "#dfe6ee",
+  "value": 28,
+  "stack": true,
+  "note_of": "silversteel_ore",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_silversteel_bar": {
+  "name": "Silversteel bar (note)",
+  "icon": "note",
+  "color": "#dfe6ee",
+  "value": 57,
+  "stack": true,
+  "note_of": "silversteel_bar",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_mithralite_ore": {
+  "name": "Mithralite ore (note)",
+  "icon": "note",
+  "color": "#7f9ff0",
+  "value": 48,
+  "stack": true,
+  "note_of": "mithralite_ore",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_mithralite_bar": {
+  "name": "Mithralite bar (note)",
+  "icon": "note",
+  "color": "#7f9ff0",
+  "value": 97,
+  "stack": true,
+  "note_of": "mithralite_bar",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_adamantine_ore": {
+  "name": "Adamantine ore (note)",
+  "icon": "note",
+  "color": "#5d8a70",
+  "value": 84,
+  "stack": true,
+  "note_of": "adamantine_ore",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_adamantine_bar": {
+  "name": "Adamantine bar (note)",
+  "icon": "note",
+  "color": "#5d8a70",
+  "value": 168,
+  "stack": true,
+  "note_of": "adamantine_bar",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_emeraldsteel_ore": {
+  "name": "Emeraldsteel ore (note)",
+  "icon": "note",
+  "color": "#2fbf7a",
+  "value": 145,
+  "stack": true,
+  "note_of": "emeraldsteel_ore",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_emeraldsteel_bar": {
+  "name": "Emeraldsteel bar (note)",
+  "icon": "note",
+  "color": "#2fbf7a",
+  "value": 291,
+  "stack": true,
+  "note_of": "emeraldsteel_bar",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_sapphiresteel_ore": {
+  "name": "Sapphiresteel ore (note)",
+  "icon": "note",
+  "color": "#2f6fd8",
+  "value": 253,
+  "stack": true,
+  "note_of": "sapphiresteel_ore",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_sapphiresteel_bar": {
+  "name": "Sapphiresteel bar (note)",
+  "icon": "note",
+  "color": "#2f6fd8",
+  "value": 506,
+  "stack": true,
+  "note_of": "sapphiresteel_bar",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_celestial_ore": {
+  "name": "Celestial ore (note)",
+  "icon": "note",
+  "color": "#e8e2ff",
+  "value": 441,
+  "stack": true,
+  "note_of": "celestial_ore",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_celestial_bar": {
+  "name": "Celestial bar (note)",
+  "icon": "note",
+  "color": "#e8e2ff",
+  "value": 883,
+  "stack": true,
+  "note_of": "celestial_bar",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_resonance_ore": {
+  "name": "Divine Resonance ore (note)",
+  "icon": "note",
+  "color": "#7fe8ff",
+  "value": 771,
+  "stack": true,
+  "note_of": "resonance_ore",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_resonance_bar": {
+  "name": "Divine Resonance bar (note)",
+  "icon": "note",
+  "color": "#7fe8ff",
+  "value": 1543,
+  "stack": true,
+  "note_of": "resonance_bar",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_sevenfold_ore": {
+  "name": "Sevenfold Sacred ore (note)",
+  "icon": "note",
+  "color": "#ffe27a",
+  "value": 1348,
+  "stack": true,
+  "note_of": "sevenfold_ore",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_sevenfold_bar": {
+  "name": "Sevenfold Sacred bar (note)",
+  "icon": "note",
+  "color": "#ffe27a",
+  "value": 2697,
+  "stack": true,
+  "note_of": "sevenfold_bar",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_beef": {
+  "name": "Raw beef (note)",
+  "icon": "note",
+  "color": "#a84850",
+  "value": 6,
+  "stack": true,
+  "note_of": "raw_beef",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_roast_beef": {
+  "name": "Roast beef (note)",
+  "icon": "note",
+  "color": "#8a4a30",
+  "value": 14,
+  "stack": true,
+  "note_of": "roast_beef",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_fowl": {
+  "name": "Raw fowl (note)",
+  "icon": "note",
+  "color": "#d8a898",
+  "value": 4,
+  "stack": true,
+  "note_of": "raw_fowl",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_roast_fowl": {
+  "name": "Roast fowl (note)",
+  "icon": "note",
+  "color": "#c88a50",
+  "value": 9,
+  "stack": true,
+  "note_of": "roast_fowl",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_wool": {
+  "name": "Wool (note)",
+  "icon": "note",
+  "color": "#f4f0e4",
+  "value": 6,
+  "stack": true,
+  "note_of": "wool",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_oak_log": {
+  "name": "Oak logs (note)",
+  "icon": "note",
+  "color": "#9a7444",
+  "value": 6,
+  "stack": true,
+  "note_of": "oak_log",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_yew_log": {
+  "name": "Yew logs (note)",
+  "icon": "note",
+  "color": "#7a4a2a",
+  "value": 30,
+  "stack": true,
+  "note_of": "yew_log",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_trout": {
+  "name": "Raw river trout (note)",
+  "icon": "note",
+  "color": "#8fb8c8",
+  "value": 6,
+  "stack": true,
+  "note_of": "raw_trout",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_cooked_trout": {
+  "name": "Cooked river trout (note)",
+  "icon": "note",
+  "color": "#d99a5b",
+  "value": 12,
+  "stack": true,
+  "note_of": "cooked_trout",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_sturgeon": {
+  "name": "Raw sturgeon (note)",
+  "icon": "note",
+  "color": "#7f93a8",
+  "value": 30,
+  "stack": true,
+  "note_of": "raw_sturgeon",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_cooked_sturgeon": {
+  "name": "Cooked sturgeon (note)",
+  "icon": "note",
+  "color": "#c9784a",
+  "value": 55,
+  "stack": true,
+  "note_of": "cooked_sturgeon",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_bread": {
+  "name": "Barley bread (note)",
+  "icon": "note",
+  "color": "#d8b071",
+  "value": 8,
+  "stack": true,
+  "note_of": "bread",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_barley": {
+  "name": "Barley (note)",
+  "icon": "note",
+  "color": "#e0c868",
+  "value": 3,
+  "stack": true,
+  "note_of": "barley",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_river_herb": {
+  "name": "Rivermint (note)",
+  "icon": "note",
+  "color": "#5fbf78",
+  "value": 7,
+  "stack": true,
+  "note_of": "river_herb",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_healing_draught": {
+  "name": "Healing draught (note)",
+  "icon": "note",
+  "color": "#e0506a",
+  "value": 40,
+  "stack": true,
+  "note_of": "healing_draught",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_hide": {
+  "name": "Deer hide (note)",
+  "icon": "note",
+  "color": "#b08a60",
+  "value": 10,
+  "stack": true,
+  "note_of": "hide",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_venison": {
+  "name": "Raw venison (note)",
+  "icon": "note",
+  "color": "#a8404a",
+  "value": 8,
+  "stack": true,
+  "note_of": "raw_venison",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_venison": {
+  "name": "Roast venison (note)",
+  "icon": "note",
+  "color": "#8a4a30",
+  "value": 16,
+  "stack": true,
+  "note_of": "venison",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_flax": {
+  "name": "Flax (note)",
+  "icon": "note",
+  "color": "#b8c8e8",
+  "value": 3,
+  "stack": true,
+  "note_of": "flax",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_linen": {
+  "name": "Linen (note)",
+  "icon": "note",
+  "color": "#efe8d8",
+  "value": 9,
+  "stack": true,
+  "note_of": "linen",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_resonance_crystal": {
+  "name": "Resonance crystal (note)",
+  "icon": "note",
+  "color": "#7fd8ff",
+  "value": 18,
+  "stack": true,
+  "note_of": "resonance_crystal",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_bone": {
+  "name": "Old bones (note)",
+  "icon": "note",
+  "color": "#e0d8c0",
+  "value": 2,
+  "stack": true,
+  "note_of": "bone",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_ironwood_log": {
+  "name": "Ironwood logs (note)",
+  "icon": "note",
+  "color": "#6a5a52",
+  "value": 34,
+  "stack": true,
+  "note_of": "ironwood_log",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_sunwood_log": {
+  "name": "Sunwood logs (note)",
+  "icon": "note",
+  "color": "#e0a848",
+  "value": 110,
+  "stack": true,
+  "note_of": "sunwood_log",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_moonwort": {
+  "name": "Moonwort (note)",
+  "icon": "note",
+  "color": "#a8c8f0",
+  "value": 22,
+  "stack": true,
+  "note_of": "moonwort",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_starbloom": {
+  "name": "Starbloom (note)",
+  "icon": "note",
+  "color": "#f0c0f8",
+  "value": 70,
+  "stack": true,
+  "note_of": "starbloom",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_strong_draught": {
+  "name": "Strong healing draught (note)",
+  "icon": "note",
+  "color": "#c83a90",
+  "value": 120,
+  "stack": true,
+  "note_of": "strong_draught",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_great_draught": {
+  "name": "Great healing draught (note)",
+  "icon": "note",
+  "color": "#8a2ad8",
+  "value": 320,
+  "stack": true,
+  "note_of": "great_draught",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_wheat": {
+  "name": "Wheat (note)",
+  "icon": "note",
+  "color": "#e8d060",
+  "value": 9,
+  "stack": true,
+  "note_of": "wheat",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_sunfruit": {
+  "name": "Sunfruit (note)",
+  "icon": "note",
+  "color": "#f08830",
+  "value": 30,
+  "stack": true,
+  "note_of": "sunfruit",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_loaf": {
+  "name": "Country loaf (note)",
+  "icon": "note",
+  "color": "#c8903c",
+  "value": 40,
+  "stack": true,
+  "note_of": "loaf",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_sunfruit_pie": {
+  "name": "Sunfruit pie (note)",
+  "icon": "note",
+  "color": "#e8a848",
+  "value": 120,
+  "stack": true,
+  "note_of": "sunfruit_pie",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_mackerel": {
+  "name": "Raw mackerel (note)",
+  "icon": "note",
+  "color": "#5a8aa8",
+  "value": 12,
+  "stack": true,
+  "note_of": "raw_mackerel",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_cooked_mackerel": {
+  "name": "Cooked mackerel (note)",
+  "icon": "note",
+  "color": "#d8a060",
+  "value": 24,
+  "stack": true,
+  "note_of": "cooked_mackerel",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_tuna": {
+  "name": "Raw tuna (note)",
+  "icon": "note",
+  "color": "#3a5a88",
+  "value": 45,
+  "stack": true,
+  "note_of": "raw_tuna",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_cooked_tuna": {
+  "name": "Cooked tuna (note)",
+  "icon": "note",
+  "color": "#d8a060",
+  "value": 90,
+  "stack": true,
+  "note_of": "cooked_tuna",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_moonray": {
+  "name": "Raw moonray (note)",
+  "icon": "note",
+  "color": "#a8a0e8",
+  "value": 110,
+  "stack": true,
+  "note_of": "raw_moonray",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_cooked_moonray": {
+  "name": "Cooked moonray (note)",
+  "icon": "note",
+  "color": "#d8a060",
+  "value": 220,
+  "stack": true,
+  "note_of": "cooked_moonray",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_uncut_sapphire": {
+  "name": "Uncut sapphire (note)",
+  "icon": "note",
+  "color": "#3f7fe8",
+  "value": 120,
+  "stack": true,
+  "note_of": "uncut_sapphire",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_uncut_emerald": {
+  "name": "Uncut emerald (note)",
+  "icon": "note",
+  "color": "#35d18a",
+  "value": 260,
+  "stack": true,
+  "note_of": "uncut_emerald",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_uncut_ruby": {
+  "name": "Uncut ruby (note)",
+  "icon": "note",
+  "color": "#e8303a",
+  "value": 520,
+  "stack": true,
+  "note_of": "uncut_ruby",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_uncut_diamond": {
+  "name": "Uncut diamond (note)",
+  "icon": "note",
+  "color": "#e8f8ff",
+  "value": 1100,
+  "stack": true,
+  "note_of": "uncut_diamond",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_bird_nest": {
+  "name": "Bird's nest (note)",
+  "icon": "note",
+  "color": "#a8864a",
+  "value": 80,
+  "stack": true,
+  "note_of": "bird_nest",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_seed_pouch": {
+  "name": "Old seed pouch (note)",
+  "icon": "note",
+  "color": "#7a9a4a",
+  "value": 80,
+  "stack": true,
+  "note_of": "seed_pouch",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_logs": {
+  "name": "Logs (note)",
+  "icon": "note",
+  "color": "#8a6238",
+  "value": 4,
+  "stack": true,
+  "note_of": "logs",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_willow_log": {
+  "name": "Willow logs (note)",
+  "icon": "note",
+  "color": "#9a9a5a",
+  "value": 18,
+  "stack": true,
+  "note_of": "willow_log",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_maple_log": {
+  "name": "Maple logs (note)",
+  "icon": "note",
+  "color": "#c07038",
+  "value": 45,
+  "stack": true,
+  "note_of": "maple_log",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_shrimp": {
+  "name": "Raw shrimp (note)",
+  "icon": "note",
+  "color": "#e89878",
+  "value": 3,
+  "stack": true,
+  "note_of": "raw_shrimp",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_cooked_shrimp": {
+  "name": "Cooked shrimp (note)",
+  "icon": "note",
+  "color": "#d8a060",
+  "value": 6,
+  "stack": true,
+  "note_of": "cooked_shrimp",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_sardine": {
+  "name": "Raw sardine (note)",
+  "icon": "note",
+  "color": "#88a8c0",
+  "value": 6,
+  "stack": true,
+  "note_of": "raw_sardine",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_cooked_sardine": {
+  "name": "Cooked sardine (note)",
+  "icon": "note",
+  "color": "#d8a060",
+  "value": 12,
+  "stack": true,
+  "note_of": "cooked_sardine",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_herring": {
+  "name": "Raw herring (note)",
+  "icon": "note",
+  "color": "#90b0b0",
+  "value": 10,
+  "stack": true,
+  "note_of": "raw_herring",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_cooked_herring": {
+  "name": "Cooked herring (note)",
+  "icon": "note",
+  "color": "#d8a060",
+  "value": 20,
+  "stack": true,
+  "note_of": "cooked_herring",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_salmon": {
+  "name": "Raw salmon (note)",
+  "icon": "note",
+  "color": "#e8806a",
+  "value": 40,
+  "stack": true,
+  "note_of": "raw_salmon",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_cooked_salmon": {
+  "name": "Cooked salmon (note)",
+  "icon": "note",
+  "color": "#d8a060",
+  "value": 80,
+  "stack": true,
+  "note_of": "cooked_salmon",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_pike": {
+  "name": "Raw pike (note)",
+  "icon": "note",
+  "color": "#6a8a4a",
+  "value": 34,
+  "stack": true,
+  "note_of": "raw_pike",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_cooked_pike": {
+  "name": "Cooked pike (note)",
+  "icon": "note",
+  "color": "#d8a060",
+  "value": 68,
+  "stack": true,
+  "note_of": "cooked_pike",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_lobster": {
+  "name": "Raw lobster (note)",
+  "icon": "note",
+  "color": "#c83a2a",
+  "value": 90,
+  "stack": true,
+  "note_of": "raw_lobster",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_cooked_lobster": {
+  "name": "Cooked lobster (note)",
+  "icon": "note",
+  "color": "#d8a060",
+  "value": 180,
+  "stack": true,
+  "note_of": "cooked_lobster",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_raw_swordfish": {
+  "name": "Raw swordfish (note)",
+  "icon": "note",
+  "color": "#8a90b8",
+  "value": 140,
+  "stack": true,
+  "note_of": "raw_swordfish",
+  "examine": "A banker will honour it, in full."
+ },
+ "note_cooked_swordfish": {
+  "name": "Cooked swordfish (note)",
+  "icon": "note",
+  "color": "#d8a060",
+  "value": 280,
+  "stack": true,
+  "note_of": "cooked_swordfish",
+  "examine": "A banker will honour it, in full."
  }
 }

@@ -36,6 +36,7 @@ ITEMS = {
     "log": "Good for a fire, or a fletcher.",
     "net": "Mostly holes, usefully arranged.",
     "ore": "{metal} still locked in its rock.",
+    "note": "A banker will honour it, in full.",
     "pickaxe": "Rock gives way to it, eventually.",
     "pot": "Lobsters walk in and cannot think how to leave.",
     "potion": "It tastes of boiled meadow.",

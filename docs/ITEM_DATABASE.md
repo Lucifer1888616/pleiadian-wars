@@ -644,3 +644,86 @@
 | Cloak of Thalmar | cape | power 2, accuracy 3, defence 8 |  | for completing a diary |
 | Cloak of Vezzhar | cape | power 2, accuracy 3, defence 9 |  | for completing a diary |
 | Cloak of Axiom | cape | power 3, accuracy 4, defence 10 |  | for completing a diary |
+| Bronze ore (note) |  |  |  | **not yet obtainable** |
+| Bronze bar (note) |  |  |  | **not yet obtainable** |
+| Iron ore (note) |  |  |  | **not yet obtainable** |
+| Iron bar (note) |  |  |  | **not yet obtainable** |
+| Steel ore (note) |  |  |  | **not yet obtainable** |
+| Steel bar (note) |  |  |  | **not yet obtainable** |
+| Silversteel ore (note) |  |  |  | **not yet obtainable** |
+| Silversteel bar (note) |  |  |  | **not yet obtainable** |
+| Mithralite ore (note) |  |  |  | **not yet obtainable** |
+| Mithralite bar (note) |  |  |  | **not yet obtainable** |
+| Adamantine ore (note) |  |  |  | **not yet obtainable** |
+| Adamantine bar (note) |  |  |  | **not yet obtainable** |
+| Emeraldsteel ore (note) |  |  |  | **not yet obtainable** |
+| Emeraldsteel bar (note) |  |  |  | **not yet obtainable** |
+| Sapphiresteel ore (note) |  |  |  | **not yet obtainable** |
+| Sapphiresteel bar (note) |  |  |  | **not yet obtainable** |
+| Celestial ore (note) |  |  |  | **not yet obtainable** |
+| Celestial bar (note) |  |  |  | **not yet obtainable** |
+| Divine Resonance ore (note) |  |  |  | **not yet obtainable** |
+| Divine Resonance bar (note) |  |  |  | **not yet obtainable** |
+| Sevenfold Sacred ore (note) |  |  |  | **not yet obtainable** |
+| Sevenfold Sacred bar (note) |  |  |  | **not yet obtainable** |
+| Raw beef (note) |  |  |  | **not yet obtainable** |
+| Roast beef (note) |  |  |  | **not yet obtainable** |
+| Raw fowl (note) |  |  |  | **not yet obtainable** |
+| Roast fowl (note) |  |  |  | **not yet obtainable** |
+| Wool (note) |  |  |  | **not yet obtainable** |
+| Oak logs (note) |  |  |  | **not yet obtainable** |
+| Yew logs (note) |  |  |  | **not yet obtainable** |
+| Raw river trout (note) |  |  |  | **not yet obtainable** |
+| Cooked river trout (note) |  |  |  | **not yet obtainable** |
+| Raw sturgeon (note) |  |  |  | **not yet obtainable** |
+| Cooked sturgeon (note) |  |  |  | **not yet obtainable** |
+| Barley bread (note) |  |  |  | **not yet obtainable** |
+| Barley (note) |  |  |  | **not yet obtainable** |
+| Rivermint (note) |  |  |  | **not yet obtainable** |
+| Healing draught (note) |  |  |  | **not yet obtainable** |
+| Deer hide (note) |  |  |  | **not yet obtainable** |
+| Raw venison (note) |  |  |  | **not yet obtainable** |
+| Roast venison (note) |  |  |  | **not yet obtainable** |
+| Flax (note) |  |  |  | **not yet obtainable** |
+| Linen (note) |  |  |  | **not yet obtainable** |
+| Resonance crystal (note) |  |  |  | **not yet obtainable** |
+| Old bones (note) |  |  |  | **not yet obtainable** |
+| Ironwood logs (note) |  |  |  | **not yet obtainable** |
+| Sunwood logs (note) |  |  |  | **not yet obtainable** |
+| Moonwort (note) |  |  |  | **not yet obtainable** |
+| Starbloom (note) |  |  |  | **not yet obtainable** |
+| Strong healing draught (note) |  |  |  | **not yet obtainable** |
+| Great healing draught (note) |  |  |  | **not yet obtainable** |
+| Wheat (note) |  |  |  | **not yet obtainable** |
+| Sunfruit (note) |  |  |  | **not yet obtainable** |
+| Country loaf (note) |  |  |  | **not yet obtainable** |
+| Sunfruit pie (note) |  |  |  | **not yet obtainable** |
+| Raw mackerel (note) |  |  |  | **not yet obtainable** |
+| Cooked mackerel (note) |  |  |  | **not yet obtainable** |
+| Raw tuna (note) |  |  |  | **not yet obtainable** |
+| Cooked tuna (note) |  |  |  | **not yet obtainable** |
+| Raw moonray (note) |  |  |  | **not yet obtainable** |
+| Cooked moonray (note) |  |  |  | **not yet obtainable** |
+| Uncut sapphire (note) |  |  |  | **not yet obtainable** |
+| Uncut emerald (note) |  |  |  | **not yet obtainable** |
+| Uncut ruby (note) |  |  |  | **not yet obtainable** |
+| Uncut diamond (note) |  |  |  | **not yet obtainable** |
+| Bird's nest (note) |  |  |  | **not yet obtainable** |
+| Old seed pouch (note) |  |  |  | **not yet obtainable** |
+| Logs (note) |  |  |  | **not yet obtainable** |
+| Willow logs (note) |  |  |  | **not yet obtainable** |
+| Maple logs (note) |  |  |  | **not yet obtainable** |
+| Raw shrimp (note) |  |  |  | **not yet obtainable** |
+| Cooked shrimp (note) |  |  |  | **not yet obtainable** |
+| Raw sardine (note) |  |  |  | **not yet obtainable** |
+| Cooked sardine (note) |  |  |  | **not yet obtainable** |
+| Raw herring (note) |  |  |  | **not yet obtainable** |
+| Cooked herring (note) |  |  |  | **not yet obtainable** |
+| Raw salmon (note) |  |  |  | **not yet obtainable** |
+| Cooked salmon (note) |  |  |  | **not yet obtainable** |
+| Raw pike (note) |  |  |  | **not yet obtainable** |
+| Cooked pike (note) |  |  |  | **not yet obtainable** |
+| Raw lobster (note) |  |  |  | **not yet obtainable** |
+| Cooked lobster (note) |  |  |  | **not yet obtainable** |
+| Raw swordfish (note) |  |  |  | **not yet obtainable** |
+| Cooked swordfish (note) |  |  |  | **not yet obtainable** |

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Bank notes: withdraw goods as a single stacking slip to sell or trade, and
+  deposit it to get them back. Protocol 58.
 - Bury bones for a little Devotion, and see trees on the minimap. Protocol 57.
 - Willow and maple shortbows, fletched from the newer logs. Protocol 56.
 - You can see the tool you work with: your best hatchet or pickaxe in its

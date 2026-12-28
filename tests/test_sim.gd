@@ -84,7 +84,7 @@ func _init() -> void:
 			if f.ends_with(".gd"):
 				check(load("res://src/%s/%s" % [dir, f]).can_instantiate(), "compiles: " + f)
 	for test in [_data, _maps, _creation_and_saves, _equipment, _skilling, _devotion, _quests, _boss, _death,
-			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows, _burial]:
+			_trade, _hostile, _pvp, _single_combat, _server_rules, _art, _wire, _theology, _seven_arms, _marches, _prophet, _continent, _factions, _tales, _havens, _wayfinder, _beasts, _crowds, _friends, _spells, _ammunition, _places, _notice, _hints, _second_chapters, _guardians, _obtainable, _sailing, _doors, _deeds, _routes, _at_sea, _fishing_at_sea, _bank_search, _world_map, _suggestions, _training, _regions, _revisit, _ladders, _conversation, _fellowship, _backups, _first_fight, _bring_way, _gait, _following, _trimming, _continents, _knights, _hub, _marker, _rewards, _specials, _trails, _diaries, _manners, _fires, _outdoors, _tools, _make_some, _remarks, _guides, _hands, _bows, _burial, _notes]:
 		test.call()
 	print("%d checks, %d failures" % [checks, failures])
 	quit(1 if failures else 0)
@@ -1478,6 +1478,9 @@ func _guardians() -> void:
 
 func _obtainable() -> void:
 	var got := {"burnt_food": true, "cartographers_ring": true, "book_of_return": true}
+	for id in DB.table("items"):
+		if DB.item(id).has("note_of"):
+			got[id] = true  # written out by a banker
 	for id in DB.table("items"):
 		if id.begins_with("uncut_") or id.begins_with("hunter_") or id.begins_with("clue_") or id.begins_with("trail_") or id.begins_with("diary_") or id in ["bird_nest", "seed_pouch", "sunken_casket"]:
 			got[id] = true  # found, or bought with hunt points
@@ -2990,3 +2993,28 @@ func _burial() -> void:
 	sim.command(1, {"t": "item", "slot": 0, "action": "bury"})
 	check(p.xp.devotion <= before + 20, "and only once")
 	check(Guide.unlocks("devotion").any(func(e): return e[1] == "Bury: Old bones"), "the guide says so")
+
+func _notes() -> void:
+	var sim := Sim.new(431)
+	var p := sim.add_player(1, "Clerk")
+	p.inv.fill(null)
+	p.bank = {"oak_log": 200, "hatchet": 1}
+	p.ui = {"type": "bank"}
+	sim.command(1, {"t": "bank", "op": "withdraw", "item": "oak_log", "qty": 150, "note": true})
+	check(p.count("note_oak_log") == 150 and p.free_slots() == p.INV_SIZE - 1 and p.bank.oak_log == 50, "150 logs in one slot")
+	check(p.count("oak_log") == 0, "a note is not the logs")
+	sim.command(1, {"t": "bank", "op": "withdraw", "item": "hatchet", "qty": 1, "note": true})
+	check(p.count("hatchet") == 1, "what cannot be noted comes out as itself")
+	sim.command(1, {"t": "bank", "op": "withdraw", "item": "oak_log", "qty": 2, "note": "yes"})
+	check(p.count("oak_log") == 2, "only a true yes writes a note")
+	sim.command(1, {"t": "bank", "op": "deposit_all"})
+	check(p.bank.oak_log == 200 and not p.bank.has("note_oak_log"), "the bank takes a note back as goods")
+	sim.command(1, {"t": "bank", "op": "withdraw", "item": "oak_log", "qty": 100, "note": true})
+	var coins := p.count("copper_coin")
+	p.ui = {"type": "shop", "shop": "merchant_tilda"}
+	sim.command(1, {"t": "shop", "op": "sell", "slot": 0, "qty": 100})
+	check(p.count("copper_coin") == coins + 100 * Sim.sell_price("oak_log") and p.count("note_oak_log") == 0, "a stall buys the note at the price of the goods")
+	for id in DB.table("items"):
+		var of: String = DB.item(id).get("note_of", "")
+		if of != "":
+			check(DB.table("items").has(of) and DB.stackable(id) and not DB.item(id).has("heal") and not DB.item(id).has("fire"), "a sound note: " + id)

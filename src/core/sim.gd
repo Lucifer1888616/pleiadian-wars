@@ -2103,21 +2103,32 @@ func _bank(p: PlayerState, c: Dictionary) -> void:
 				var item: String = p.inv[slot][0]
 				var qty := p.remove_item(item, maxi(_int(c, "qty", 1), 0))
 				if qty > 0:
-					p.bank[item] = p.bank.get(item, 0) + qty
+					_into_bank(p, item, qty)
 		"deposit_all":
 			for slot in p.inv:
 				if slot != null:
-					p.bank[slot[0]] = p.bank.get(slot[0], 0) + slot[1]
+					_into_bank(p, slot[0], slot[1])
 			p.inv.fill(null)
 		"withdraw":
 			var item := _str(c, "item")
 			if p.bank.has(item):
-				var got := p.add_item(item, clampi(_int(c, "qty", 1), 0, p.bank[item]))
+				var out := item
+				if c.get("note") is bool and c.note:
+					if DB.table("items").has("note_" + item):
+						out = "note_" + item
+					else:
+						p.message("That cannot be withdrawn as a note.")
+				var got := p.add_item(out, clampi(_int(c, "qty", 1), 0, p.bank[item]))
 				p.bank[item] -= got
 				if p.bank[item] <= 0:
 					p.bank.erase(item)
 				if got == 0:
 					p.message("Your inventory is full.")
+
+## A note goes back into the strongbox as the goods it stands for.
+func _into_bank(p: PlayerState, item: String, qty: int) -> void:
+	var goods: String = DB.item(item).get("note_of", item)
+	p.bank[goods] = p.bank.get(goods, 0) + qty
 
 static func buy_price(item: String) -> int:
 	return maxi(1, int(DB.item(item).value))

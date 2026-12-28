@@ -39,6 +39,7 @@ var hover_parts: Array = []  # [[text, colour], ...]
 var _log: RichTextLabel
 var _chat: LineEdit
 var _window: PanelContainer
+var _noting := false  # bank withdrawals come out as notes
 var _info: PanelContainer  # map and skill guide: local, the server never knows
 var _info_key := ""
 var _dialogue: PanelContainer
@@ -1317,7 +1318,7 @@ func _refresh_windows() -> void:
 				var id: String = item
 				slot.picked.connect(func(button):
 					var take := func(qty: int) -> Callable:
-						return func(): command.emit({"t": "bank", "op": "withdraw", "item": id, "qty": qty})
+						return func(): command.emit({"t": "bank", "op": "withdraw", "item": id, "qty": qty, "note": _noting})
 					if button == MOUSE_BUTTON_LEFT:
 						take.call(1).call()
 					else:
@@ -1329,6 +1330,11 @@ func _refresh_windows() -> void:
 				_bank_search = text
 				for child in grid.get_children():
 					child.visible = bank_match(String(child.name), text))
+			var noting := _button("Withdraw as note: %s" % ("On" if _noting else "Off"), func(): pass)
+			noting.pressed.connect(func():
+				_noting = not _noting
+				noting.text = "Withdraw as note: %s" % ("On" if _noting else "Off"))
+			col.add_child(noting)
 			col.add_child(_button("Deposit inventory", func(): command.emit({"t": "bank", "op": "deposit_all"})))
 			col.add_child(_label("Click to withdraw or deposit one; right-click for more."))
 		"shop":

@@ -426,6 +426,18 @@ static func _shapes(s: Array, id: String, def: Dictionary, c: Color) -> void:
 				var at := Vector2(18, 15) + Vector2.from_angle(TAU * i / 14.0 - PI / 2.0) * (6.5 if i % 2 == 0 else 2.8)
 				star.append([at.x, at.y])
 			_p(s, star, BRASS)
+		"note":
+			# a slip of paper with a small picture of what it stands for
+			_p(s, [[5, 3], [23, 3], [28, 8], [28, 29], [5, 29]], Color("#e8d8b0"))
+			_p(s, [[23, 3], [28, 8], [23, 8]], Color("#b8a070"))
+			var goods := DB.item(def.note_of)
+			var small: Array = []
+			_shapes(small, def.note_of, goods, Color(goods.color))
+			for shape in small:
+				var pts := PackedVector2Array()
+				for v in shape[0]:
+					pts.append(v * 0.6 + Vector2(7, 8))
+				s.append([pts, shape[1]])
 		"scroll":
 			if "seal" in id:
 				_p(s, [[9, 3], [15, 3], [14, 17], [8, 15]], dark)
